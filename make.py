@@ -17,7 +17,7 @@ PAGES = [
 ]
 
 FACTS = [
-    ("Compiler, built by itself", "518,888 bytes"),
+    ("UART driver on the SiFive E", "628 bytes"),
     ("Hello on x86-64 Linux", "304 bytes"),
     ("Targets that build", "9"),
     ("Measured", "17 Dec 2026"),

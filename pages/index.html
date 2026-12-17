@@ -1,8 +1,66 @@
-<h1>An IPv4 header in Ves</h1>
+<h1>A UART driver in Ves</h1>
 
-<p>The record <code>ipv4</code> lists the fields of an IPv4 header in the order and width that
-RFC 791 gives them. The word <code>big</code> lays the record out in network byte order, so the
-program reads a header where it lies in memory and writes no shift and no mask.</p>
+<p>The two records below are the transmit registers of the UART on the SiFive FE310, written
+field by field as the manual of the chip draws them. <code>txdata.at(uart0).full</code> reads bit
+31 of the register at 0x10013000, and the program holds no shift and no mask.</p>
+
+<div class="bits" style="--n: 16">
+<p class="title">txdata at 0x10013000</p>
+<div class="row">
+<span class="at">31:16</span>
+<div class="f set" style="--w: 1"><b>full</b><i>31</i></div>
+<div class="f res" style="--w: 15"><b>unused</b><i>30:16</i></div>
+</div>
+<div class="row">
+<span class="at">15:0</span>
+<div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
+<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
+</div>
+<p class="title">txctrl at 0x10013008</p>
+<div class="row">
+<span class="at">31:16</span>
+<div class="f res" style="--w: 13"><b>rest</b><i>31:19</i></div>
+<div class="f" style="--w: 3"><b>txcnt</b><i>18:16</i></div>
+</div>
+<div class="row">
+<span class="at">15:0</span>
+<div class="f res" style="--w: 14"><b>unused</b><i>15:2</i></div>
+<div class="f" style="--w: 1"><b>nstop</b><i>1</i></div>
+<div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
+</div>
+</div>
+<p class="cap">The layouts of <code>txdata</code> and <code>txctrl</code>. The program reads
+<code>full</code>, sets <code>txen</code> and writes each byte to <code>data</code>.</p>
+
+<div class="panel">
+<div class="bar">uart.ves <span>628 bytes as an image for the SiFive E</span></div>
+<pre><code>@@code uart.ves@@</code></pre>
+</div>
+
+<div class="panel">
+<div class="bar">Serial output <span>qemu-system-riscv32 -M sifive_e</span></div>
+<pre><code>hello from the uart</code></pre>
+</div>
+
+<p><code>txctrl.at(uart0 + 0x08).txen = true</code> loads the control register, sets bit 0 and
+stores the register. <code>send</code> waits while the transmit queue is full and then writes the
+byte with one 32 bit store, since the registers of this UART take whole words.</p>
+
+<p><code>use board</code> loads the board file of the target, which gives the range of addresses
+that hold device registers. The checks call each function on small values before a build, and
+they set aside and list a function that reaches that range.</p>
+
+<div class="panel">
+<div class="bar">Report <span>ves debug --test --target riscv32-bare-sifive_e uart.ves</span></div>
+<pre><code>@@code uart.out@@</code></pre>
+</div>
+
+<h2>A packet header</h2>
+
+<p>Firmware with a network stack reads its headers the same way. The record <code>ipv4</code>
+lists the fields of an IPv4 header in the order and width that RFC 791 gives them. The word
+<code>big</code> lays the record out in network byte order, so the program reads a header where
+it lies in memory.</p>
 
 <div class="bits" style="--n: 32">
 <div class="row">
@@ -138,8 +196,8 @@ of an STM32F405. Streams are specified, and the compiler does not build them yet
 <div class="scroll">
 <table>
 <tr><th>Part</th><th>State</th></tr>
-<tr><td>The compiler, written in Ves</td><td>Built. It compiles its own 12,220 lines, and a
-second build by the result gives the same 518,888 bytes.</td></tr>
+<tr><td>The compiler, written in Ves</td><td>Built. It compiles its own source, and a second
+build by the result gives the same file byte for byte.</td></tr>
 <tr><td>The runner behind <code>ves debug</code></td><td>Built. It interprets a program, tests
 every rule on every step, steps back and takes new definitions at its prompt.</td></tr>
 <tr><td>Checks on small values</td><td>Built. The report names each function and each

@@ -220,9 +220,8 @@ takes its address.</li>
 <li><code>T.at(a)</code> is the <code>T</code> that lies at address <code>a</code>. It is a
 place: the program reads it, assigns it, and reads and assigns its fields and items.</li>
 <li>Each read or write through <code>T.at</code> touches memory in the order the code says.
-When <code>T</code> is 1, 2, 4 or 8 bytes, a read of a field reads all of <code>T</code> at once,
-and a write of a field reads all of <code>T</code>, changes the field and writes all of
-<code>T</code>. A device register is such a <code>T</code>.</li>
+The UART driver on the <a href="index.html">overview</a> reads and writes device registers this
+way.</li>
 <li><code>addr(x)</code> gives the address of a named value.</li>
 <li>Ves has no other way to reach memory. A pointer is a type the program defines, with rules on
 its functions, as <code>region</code> is here.</li>

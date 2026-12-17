@@ -54,6 +54,11 @@ under Debian 13.</p>
 <td class="num">632</td><td class="num">824</td><td></td>
 <td class="num">1,104</td><td></td><td></td><td></td><td></td><td></td>
 </tr>
+<tr>
+<td><code>uart</code></td>
+<td></td><td></td><td></td><td></td><td></td>
+<td class="num">628</td><td></td><td></td><td></td>
+</tr>
 </table>
 </div>
 
@@ -62,7 +67,8 @@ under Debian 13.</p>
 items. <code>packet</code> reads an IPv4 header and tests its rules. <code>region</code> is an
 allocator that gives its memory back when its scope ends.</li>
 <li><code>file</code> makes Linux system calls, so its row holds the Linux targets.
-<code>add3</code> binds 64 bit registers, so its row holds the 64 bit targets.</li>
+<code>add3</code> binds 64 bit registers, so its row holds the 64 bit targets.
+<code>uart</code> drives the UART of the SiFive E, so its row holds that board.</li>
 <li>A UF2 file carries 256 bytes of the program in each block of 512 bytes. The Pico 2 column is
 therefore twice the bytes that reach the flash, rounded up to a whole block.</li>
 <li>The test suite stores each of these sizes and fails when an image grows.</li>
@@ -122,9 +128,9 @@ code and data. It has no section table.</p>
 
 <h2>Time for the compiler to build itself</h2>
 
-<p>The compiler is 12,220 lines of Ves, blank lines left out. It builds itself in 2.2 seconds:
-five runs took between 2.23 and 2.29 seconds. That time includes the calls the build makes on
-small values before it writes the image. The image is 518,888 bytes, and a compiler built by
+<p>The compiler is 13,598 lines of Ves, blank lines left out. It builds itself in 3.4 seconds:
+three runs took between 3.39 and 3.41 seconds. That time includes the calls the build makes on
+small values before it writes the image. The image is 565,816 bytes, and a compiler built by
 that image is the same file byte for byte.</p>
 
 <h2>What the test suite runs</h2>

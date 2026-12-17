@@ -1,0 +1,26 @@
+use board
+
+txdata = { data uint8, unused bits(23) unsigned, full bool } little
+txctrl = {
+    txen bool
+    nstop bool
+    unused bits(14) unsigned
+    txcnt bits(3) unsigned
+    rest bits(13) unsigned
+} little
+
+uart0 = address(0x10013000)
+
+send(b uint8) =
+    while txdata.at(uart0).full
+    uint32.at(uart0) = uint32(b)
+
+say(n address, s [uint8; n]) =
+    i = address(0)
+    while i < n
+        send(s[i])
+        i = i + 1
+
+main() =
+    txctrl.at(uart0 + 0x08).txen = true
+    say("hello from the uart\n")
