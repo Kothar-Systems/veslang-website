@@ -45,8 +45,8 @@
 <table class="facts">
 <tr><td>UART driver on the SiFive E</td><td>628 bytes</td></tr>
 <tr><td>Hello on x86-64 Linux</td><td>304 bytes</td></tr>
-<tr><td>Targets that build</td><td>9</td></tr>
-<tr><td>Measured</td><td>17 Dec 2026</td></tr>
+<tr><td>Targets that build</td><td>32</td></tr>
+<tr><td>Measured</td><td>18 Dec 2026</td></tr>
 </table>
 </div>
 </header>
@@ -58,22 +58,71 @@
 <a href="benchmarks.html">Benchmarks</a>
 <a href="streams.html">DMA streams</a>
 <a href="philosophy.html">Philosophy</a>
+<a href="sponsor.html">Sponsor</a>
 </div>
 </nav>
 <div class="wrap cols">
 <main>
-<h1>What Ves does</h1>
+<h1>Registers, instructions and DMA transfers written as plain code</h1>
+
+<p class="lead">C has no form of its own for what a chip does. A register field is a mask and a
+shift, a machine instruction is a string with a list of clobbered registers, and a DMA transfer
+is a run of register writes. Ves gives each of them a form of the language, and the build checks
+it.</p>
 
 <ul class="claims">
+<li><a href="#dma">A DMA transfer is an assignment.</a> The DMA engine makes it on each request
+of a peripheral, with no interrupt. This form is designed, and the compiler does not build it
+yet.</li>
 <li><a href="#driver">A device register is a record.</a>
 <code>txdata.at(uart0).full</code> reads bit 31 of the register at 0x10013000. The driver below
-holds no shift and no mask.</li>
+holds no shift and no mask, and it runs on the SiFive E.</li>
+<li><a href="philosophy.html#instruction">A machine instruction is a line of an
+<code>asm</code> block.</a> A register has a type, and the build gives each operand a free
+register that passes the rules of that type.</li>
 <li><a href="#checks">The build calls each function before it writes an image.</a> It tried
 <code>half_up</code> on all 256 values of a <code>uint8</code> and reports it as proven.</li>
 <li><a href="#debugger">The debugger steps back.</a> At a stop it takes a new definition of a
 function, undoes 15 statements and runs the program again.</li>
 <li><a href="#image">The compiler writes the whole image.</a> It uses no LLVM, assembler, linker
-or libc. Hello for x86-64 Linux is 304 bytes.</li>
+or libc. It writes images for 32 targets, and hello for x86-64 Linux is 304 bytes.</li>
+</ul>
+
+<h2 id="dma">A DMA transfer as an assignment</h2>
+
+<p>The compiler does not accept <code>on</code> yet. The language reference specifies it, and
+stage 16 of the plan builds it. The tasks, agents and threads of that stage run today.</p>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">In Ves <span>designed</span></div>
+<pre><code>s = on tim5_update
+    stamps = uint32.at(tim2 + 0x24)</code></pre>
+</div>
+<div class="panel">
+<div class="bar">In C <span>STM32F405, CMSIS</span></div>
+<pre><code>DMA1_Stream0-&gt;PAR = (uint32_t)&amp;TIM2-&gt;CNT;
+DMA1_Stream0-&gt;M0AR = (uint32_t)stamps;
+DMA1_Stream0-&gt;NDTR = 8;
+DMA1_Stream0-&gt;CR = (6u &lt;&lt; DMA_SxCR_CHSEL_Pos)
+                 | DMA_SxCR_MSIZE_1
+                 | DMA_SxCR_PSIZE_1
+                 | DMA_SxCR_MINC;
+DMA1_Stream0-&gt;CR |= DMA_SxCR_EN;</code></pre>
+</div>
+</div>
+
+<p>On each update event of TIM5 the DMA engine of the chip copies the counter of TIM2 into the
+next item of <code>stamps</code>, beside the processor, with no interrupt. The line under
+<code>on</code> is an assignment like any other in Ves. The build takes the DMA stream and its
+channel from the board file, where the C programmer reads them from the request table of the
+reference manual.</p>
+
+<ul>
+<li>The page on <a href="streams.html">DMA streams</a> maps each part of the two lines onto a
+field of the DMA registers of the STM32F405.</li>
+<li>The STM32F405 is a target today. Every other line of the sample program builds for it as an
+image of 1,596 bytes, and hello prints on QEMU's model of the chip.</li>
 </ul>
 
 <h2 id="driver">A UART driver for the SiFive E</h2>
@@ -199,7 +248,7 @@ main() =
 <pre><code>proven.ves:3:1: half_up proven over 256 cases
 proven.ves:6:1: triple tested on 6 cases
 proven.ves:9:1: set aside, main reaches the ground
-1 proven, 1 tested, 5 functions tried on small values, 13 set aside</code></pre>
+1 proven, 3 tested, 16 functions tried on small values, 13 set aside</code></pre>
 </div>
 </div>
 
@@ -279,7 +328,7 @@ main() =
 </div>
 
 <p>The first run adds 1, 4 and 9. The second run adds 2, 3 and 4. The runner works on the build
-machine, and debug on the board over a wire is planned as stage 16.</p>
+machine, and debug on the board over a wire is planned as stage 24.</p>
 
 <h2 id="image">The image of hello, all 304 bytes</h2>
 
@@ -963,22 +1012,13 @@ machine, and debug on the board over a wire is planned as stage 16.</p>
 
 <p>The <a href="benchmarks.html">benchmarks</a> give the command and the source of each row, and
 the size of each example on each target.</p>
-
-<h2 id="dma">A DMA transfer as an assignment, planned for stage 13</h2>
-
-<pre><code>s = on tim5_update
-    stamps = uint32.at(tim2 + 0x24)</code></pre>
-
-<p>Under <code>on tim5_update</code> the DMA engine of the chip makes the assignment on each
-update event of TIM5, beside the processor, with no interrupt. The reference specifies it and
-the compiler does not accept <code>on</code> yet. The page on
-<a href="streams.html">DMA streams</a> maps the two lines onto the registers of an
-STM32F405.</p>
 </main>
 <aside class="side">
 <div class="box">
 <p class="bar">What Ves is</p>
 <p>Ves is a language for drivers, kernels, boot code and board firmware.</p>
+<p>It is being built to write the firmware of sensors, drones and robots that explore other
+planets.</p>
 <p>The compiler is written in Ves. It builds itself, and the second build equals the first byte
 for byte.</p>
 </div>
@@ -987,39 +1027,46 @@ for byte.</p>
 <p class="bar">Status</p>
 <p>Ves is closed source and has no release.</p>
 <table>
-<tr><td>Compiler</td><td>built</td></tr>
+<tr><td>Compiler, 19,291 lines of Ves</td><td>built</td></tr>
 <tr><td>Runner and debugger</td><td>built</td></tr>
 <tr><td>Checks on small values</td><td>built</td></tr>
-<tr><td>x86-64 and RISC-V</td><td>built</td></tr>
+<tr><td>Tasks, agents and threads</td><td>built</td></tr>
+<tr><td>Images for 32 targets</td><td>built</td></tr>
 </table>
 <table class="stages">
-<tr><td>9</td><td>AArch64</td></tr>
-<tr><td>10</td><td>Thumb-2 for Cortex-M, STM32</td></tr>
-<tr><td>11</td><td>AVR, ATmega328P</td></tr>
-<tr><td>12</td><td>UEFI on x86-64</td></tr>
-<tr><td>13</td><td>Streams, agents, tasks, threads</td></tr>
-<tr><td>14</td><td>Code as data</td></tr>
-<tr><td>15</td><td>Floats, 128 bit integers, vectors</td></tr>
-<tr><td>16</td><td>Debug on the board</td></tr>
+<tr><td>16</td><td>Streams on a DMA engine</td></tr>
+<tr><td>17</td><td>Code as data</td></tr>
+<tr><td>18</td><td>Floats, 128 bit integers, vectors</td></tr>
+<tr><td>19</td><td>Xtensa for the ESP32, and RV32E</td></tr>
+<tr><td>20</td><td>TriCore, RX, RH850, RL78</td></tr>
+<tr><td>21</td><td>MSP430, dsPIC, C2000, ARC, Hexagon</td></tr>
+<tr><td>22</td><td>8051, 8 bit PIC, STM8</td></tr>
+<tr><td>23</td><td>PTX and SPIR-V for GPUs</td></tr>
+<tr><td>24</td><td>Debug on the board over a wire</td></tr>
 </table>
 <p>A number is the stage of the plan that builds the part.</p>
 </div>
 
 <div class="box">
-<p class="bar">Hello on each target <span>bytes</span></p>
+<p class="bar">Hello on 14 of the 32 targets <span>bytes</span></p>
 <table>
-<tr><td>x86_64-linux-pc</td><td>304</td></tr>
-<tr><td>riscv64-linux-qemu_virt</td><td>392</td></tr>
-<tr><td>riscv32-linux-qemu_virt</td><td>472</td></tr>
-<tr><td>riscv64-bare-qemu_virt</td><td>672</td></tr>
-<tr><td>riscv32-bare-qemu_virt</td><td>868</td></tr>
-<tr><td>riscv32-bare-sifive_e</td><td>764</td></tr>
-<tr><td>riscv32-bare-esp32c3</td><td>1,040</td></tr>
-<tr><td>riscv32-bare-esp32c6</td><td>1,040</td></tr>
-<tr><td>riscv32-bare-pico2</td><td>2,560</td></tr>
+<tr><td>x86-64 Linux</td><td>304</td></tr>
+<tr><td>RV64 Linux</td><td>392</td></tr>
+<tr><td>Arm Thumb Linux</td><td>408</td></tr>
+<tr><td>AArch64 Linux</td><td>440</td></tr>
+<tr><td>micro:bit, Cortex-M0</td><td>612</td></tr>
+<tr><td>STM32F405, Cortex-M4F</td><td>756</td></tr>
+<tr><td>SiFive E, RV32</td><td>764</td></tr>
+<tr><td>Raspberry Pi 4, AArch64</td><td>776</td></tr>
+<tr><td>ESP32-C3, RV32</td><td>1,040</td></tr>
+<tr><td>ATmega328P, AVR</td><td>1,152</td></tr>
+<tr><td>UEFI on x86-64</td><td>1,536</td></tr>
+<tr><td>Pico, RP2040, UF2</td><td>2,048</td></tr>
+<tr><td>Pico 2, RV32, UF2</td><td>2,560</td></tr>
+<tr><td>BIOS disk, 16 bit x86</td><td>2,560</td></tr>
 </table>
-<p>The <a href="targets.html">targets</a> page gives the image format of each and how the test
-suite checks it.</p>
+<p>The <a href="targets.html">targets</a> page lists all 32 with the image format of each and
+how it was run.</p>
 </div>
 
 <div class="box">
@@ -1031,14 +1078,15 @@ suite checks it.</p>
 <li><code>pub</code></li>
 <li>A garbage collector</li>
 <li>An optimiser for speed</li>
+<li>Floats, until stage 18</li>
 <li>A tab at the start of a line</li>
 </ul>
-<p>The <a href="philosophy.html">philosophy</a> page gives the reason for each.</p>
+<p>The <a href="philosophy.html">philosophy</a> page gives the problem behind each choice.</p>
 </div>
 
 <div class="box">
 <p class="bar">Measured</p>
-<p>17 December 2026, on a Ryzen 7 8845HS under Debian 13, with QEMU 10 and GCC 14.2.</p>
+<p>18 December 2026, on a Ryzen 7 8845HS under Debian 13, with QEMU 10.0 and GCC 14.2.</p>
 </div>
 </aside>
 </div>

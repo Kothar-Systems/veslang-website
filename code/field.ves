@@ -1,0 +1,18 @@
+use out
+
+txctrl = {
+    txen bool
+    nstop bool
+    unused bits(14) unsigned
+    txcnt bits(3) unsigned
+    rest bits(13) unsigned
+} little
+
+set_level(n uint8) = uint32
+    c = txctrl.zero
+    c.txcnt = bits(3) unsigned(n)
+    uint32.at(addr(c))
+
+main() =
+    out.nat(uint64(set_level(9)))
+    out.text("\n")

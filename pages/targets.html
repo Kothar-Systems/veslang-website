@@ -1,7 +1,15 @@
 <h1>Targets</h1>
 
-<p>A target is <code>ARCH-GROUND-BOARD</code>, as in <code>riscv32-bare-pico2</code>. Three Ves
-files make it, and <code>--target</code> picks it.</p>
+<p>A target is <code>ARCH-GROUND-BOARD</code>, as in <code>thumb-bare-stm32f405</code>, and
+<code>--target</code> picks it. The compiler writes images for 32 targets. Each row below was
+checked on 18 December 2026 by building <code>hello.ves</code> for it and running the image as
+the last column says.</p>
+
+<pre><code>ves release --target riscv32-bare-pico2 hello.ves -o hello.uf2</code></pre>
+
+<p>This command writes a UF2 file of 2,560 bytes for the RISC-V cores of the Pico 2.</p>
+
+<h2 id="parts">The three files of a target</h2>
 
 <div class="scroll">
 <table>
@@ -9,122 +17,181 @@ files make it, and <code>--target</code> picks it.</p>
 <tr>
 <td>Arch</td>
 <td>The registers, the instruction table and the encoder of one processor family.</td>
-<td>x86-64 in 828 lines. RISC-V in 1,369 lines, which serve 32 and 64 bits.</td>
+<td>x86-64 in 944 lines, RISC-V in 1,399, Thumb in 1,284, AArch64 in 915 and AVR in 1,358. The
+RISC-V file serves 32 and 64 bits.</td>
 </tr>
 <tr>
 <td>Ground</td>
 <td>How a program starts, writes bytes out, gets memory and ends.</td>
-<td><code>linux</code>, which makes system calls and links no libc. <code>bare</code>, whose
-entry sets the stack, copies the data, zeroes the rest and calls <code>main</code>.</td>
+<td><code>linux</code>, <code>bare</code>, <code>bios</code> and <code>uefi</code>.</td>
 </tr>
 <tr>
 <td>Board</td>
 <td>Where code and data lie, the image format, and the setup of the clock and the serial
 port.</td>
-<td>Five boards, each one file of 16 to 34 lines.</td>
+<td>18 boards.</td>
 </tr>
 </table>
 </div>
 
-<pre><code>ves release --target riscv32-bare-pico2 examples/hello.ves -o hello.uf2</code></pre>
+<h2 id="linux">Linux</h2>
 
-<p>This command writes a UF2 file of 2,560 bytes for the RISC-V cores of the Pico 2.</p>
-
-<h2 id="built">Targets that build</h2>
+<p>Each image is a static ELF file that makes system calls and links no libc.</p>
 
 <div class="scroll">
 <table>
-<tr><th>Target</th><th>Image</th><th>How the test suite checks it</th></tr>
-<tr>
-<td><code>x86_64-linux-pc</code></td>
-<td>Static ELF, loaded at 0x400000</td>
-<td>Runs each test image on the build machine and compares its output.</td>
-</tr>
-<tr>
-<td><code>riscv32-linux-qemu_virt</code></td>
-<td>Static ELF</td>
-<td>Runs each test image under <code>qemu-riscv32</code> 10.0.</td>
-</tr>
-<tr>
-<td><code>riscv64-linux-qemu_virt</code></td>
-<td>Static ELF</td>
-<td>Runs each test image under <code>qemu-riscv64</code> 10.0.</td>
-</tr>
-<tr>
-<td><code>riscv32-bare-qemu_virt</code></td>
-<td>ELF, code at 0x80000000</td>
-<td>Boots each test image with <code>qemu-system-riscv32 -M virt -bios none</code> and compares
-the serial output.</td>
-</tr>
-<tr>
-<td><code>riscv64-bare-qemu_virt</code></td>
-<td>ELF, code at 0x80000000</td>
-<td>Boots each test image with <code>qemu-system-riscv64 -M virt -bios none</code> and compares
-the serial output.</td>
-</tr>
-<tr>
-<td><code>riscv32-bare-sifive_e</code></td>
-<td>ELF, code in flash at 0x20400000, 16 KB of RAM at 0x80000000</td>
-<td>Boots each test image with <code>qemu-system-riscv32 -M sifive_e</code> and compares the
-serial output.</td>
-</tr>
-<tr>
-<td><code>riscv32-bare-pico2</code></td>
-<td>UF2 with the family number 0xE48BFF5A, code in flash at 0x10000000, RAM at 0x20000000</td>
-<td>Compares the image of <code>hello.ves</code> byte for byte with a stored image.</td>
-</tr>
-<tr>
-<td><code>riscv32-bare-esp32c3</code></td>
-<td>ESP image with the chip number 5, which the chip's loader reads at flash offset 0 and
-copies to RAM at 0x403CBF10</td>
-<td>Compares the image of <code>hello.ves</code> byte for byte with a stored image.</td>
-</tr>
-<tr>
-<td><code>riscv32-bare-esp32c6</code></td>
-<td>ESP image with the chip number 13, which the chip's loader reads at flash offset 0 and
-copies to RAM at 0x4086B910</td>
-<td>Compares the image of <code>hello.ves</code> byte for byte with a stored image.</td>
-</tr>
+<tr><th>Target</th><th>Processor</th><th class="num">Hello, bytes</th><th>How it ran</th></tr>
+<tr><td><code>x86_64-linux-pc</code></td><td>x86-64</td><td class="num">304</td>
+<td>On the build machine.</td></tr>
+<tr><td><code>x86_32-linux-pc</code></td><td>x86, 32 bit</td><td class="num">696</td>
+<td>Under <code>qemu-i386</code>.</td></tr>
+<tr><td><code>riscv64-linux-qemu_virt</code></td><td>RV64</td><td class="num">392</td>
+<td>Under <code>qemu-riscv64</code>.</td></tr>
+<tr><td><code>riscv32-linux-qemu_virt</code></td><td>RV32</td><td class="num">472</td>
+<td>Under <code>qemu-riscv32</code>.</td></tr>
+<tr><td><code>aarch64-linux-qemu_virt</code></td><td>AArch64</td><td class="num">440</td>
+<td>Under <code>qemu-aarch64</code>.</td></tr>
+<tr><td><code>thumb-linux-qemu_virt</code></td><td>Arm, Thumb code</td><td class="num">408</td>
+<td>Under <code>qemu-arm</code>.</td></tr>
 </table>
 </div>
 
-<p>QEMU 10 emulates no Pico 2 and no ESP32, so the suite runs no code for those three
-boards.</p>
+<h2 id="riscv">RISC-V boards</h2>
 
-<h2 id="one-source">One source on six machines</h2>
+<div class="scroll">
+<table>
+<tr><th>Target</th><th>Chip or machine</th><th>Image</th><th class="num">Hello, bytes</th>
+<th>How it ran</th></tr>
+<tr><td><code>riscv32-bare-qemu_virt</code></td><td>QEMU's virt machine, RV32</td>
+<td>ELF, code at 0x80000000</td><td class="num">868</td>
+<td>Under <code>qemu-system-riscv32 -M virt</code>.</td></tr>
+<tr><td><code>riscv64-bare-qemu_virt</code></td><td>QEMU's virt machine, RV64</td>
+<td>ELF, code at 0x80000000</td><td class="num">672</td>
+<td>Under <code>qemu-system-riscv64 -M virt</code>.</td></tr>
+<tr><td><code>riscv32-bare-sifive_e</code></td><td>SiFive FE310</td>
+<td>ELF, code in flash at 0x20400000</td><td class="num">764</td>
+<td>Under <code>qemu-system-riscv32 -M sifive_e</code>.</td></tr>
+<tr><td><code>riscv32-bare-esp32c3</code></td><td>ESP32-C3</td>
+<td>ESP image for flash offset 0</td><td class="num">1,040</td>
+<td>The image equals a stored image byte for byte.</td></tr>
+<tr><td><code>riscv32-bare-esp32c6</code></td><td>ESP32-C6</td>
+<td>ESP image for flash offset 0</td><td class="num">1,040</td>
+<td>The image equals a stored image byte for byte.</td></tr>
+<tr><td><code>riscv32-bare-pico2</code></td><td>RP2350, RISC-V cores</td>
+<td>UF2</td><td class="num">2,560</td>
+<td>The image equals a stored image byte for byte.</td></tr>
+</table>
+</div>
 
-<p>The image of <code>examples/packet.ves</code> for each of these targets prints
-<code>84 bytes, ttl 64</code>: x86-64 Linux on the build machine, RV32 and RV64 Linux under QEMU
-user mode, QEMU's virt machine at 32 and 64 bits, and QEMU's SiFive E. The examples
-<code>hello</code>, <code>slice</code> and <code>region</code> print the same output on all
-six.</p>
+<h2 id="cortex-m">Cortex-M boards</h2>
+
+<p>The code is the ARMv6-M Thumb set, which every Cortex-M runs. A bare image is an ELF file
+whose first words are the vector table.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Target</th><th>Chip</th><th>Image</th><th class="num">Hello, bytes</th>
+<th>How it ran</th></tr>
+<tr><td><code>thumb-bare-microbit</code></td><td>nRF51, Cortex-M0</td><td>ELF</td>
+<td class="num">612</td><td>Under <code>qemu-system-arm -M microbit</code>.</td></tr>
+<tr><td><code>thumb-bare-stm32f100</code></td><td>STM32F100, Cortex-M3</td><td>ELF</td>
+<td class="num">684</td><td>Under <code>qemu-system-arm -M stm32vldiscovery</code>.</td></tr>
+<tr><td><code>thumb-bare-stm32f405</code></td><td>STM32F405, Cortex-M4F</td><td>ELF</td>
+<td class="num">756</td><td>Under <code>qemu-system-arm -M olimex-stm32-h405</code>.</td></tr>
+<tr><td><code>thumb-bare-mps2_an505</code></td><td>Cortex-M33</td><td>ELF</td>
+<td class="num">604</td><td>Under <code>qemu-system-arm -M mps2-an505</code>.</td></tr>
+<tr><td><code>thumb-bare-mps3_an547</code></td><td>Cortex-M55</td><td>ELF</td>
+<td class="num">604</td><td>Under <code>qemu-system-arm -M mps3-an547</code>.</td></tr>
+<tr><td><code>thumb-bare-pico</code></td><td>RP2040, Cortex-M0+</td><td>UF2</td>
+<td class="num">2,048</td><td>The image equals a stored image byte for byte.</td></tr>
+<tr><td><code>thumb-bare-pico2</code></td><td>RP2350, Cortex-M33 cores</td><td>UF2</td>
+<td class="num">1,536</td><td>The image equals a stored image byte for byte.</td></tr>
+</table>
+</div>
+
+<h2 id="cortex-a">Cortex-A and Cortex-R boards</h2>
+
+<p>The 32 bit boards take the same Thumb code. Their image starts with A32 words that park every
+core but the first and switch to Thumb.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Target</th><th>Chip</th><th>Image</th><th class="num">Hello, bytes</th>
+<th>How it ran</th></tr>
+<tr><td><code>thumb-bare-mps3_an536</code></td><td>Cortex-R52</td><td>ELF</td>
+<td class="num">636</td><td>Under <code>qemu-system-arm -M mps3-an536</code>.</td></tr>
+<tr><td><code>thumb-bare-zynq</code></td><td>Zynq-7000, Cortex-A9</td><td>ELF</td>
+<td class="num">676</td><td>Under <code>qemu-system-arm -M xilinx-zynq-a9</code>.</td></tr>
+<tr><td><code>thumb-bare-raspi2</code></td><td>BCM2836, Cortex-A7</td><td>Flat, loaded at
+0x10000</td><td class="num">648</td>
+<td>Under <code>qemu-system-arm -M raspi2b</code>.</td></tr>
+<tr><td><code>aarch64-bare-qemu_virt</code></td><td>QEMU's virt machine, Cortex-A53</td>
+<td>ELF</td><td class="num">728</td>
+<td>Under <code>qemu-system-aarch64 -M virt</code>.</td></tr>
+<tr><td><code>aarch64-bare-raspi4</code></td><td>Raspberry Pi 4</td>
+<td>Flat <code>kernel8.img</code>, loaded at 0x80000</td><td class="num">776</td>
+<td>Under <code>qemu-system-aarch64 -M raspi4b</code>.</td></tr>
+</table>
+</div>
+
+<h2 id="avr">AVR boards</h2>
+
+<p>The image is the flat bytes of flash from address 0, or Intel HEX when the name given to
+<code>-o</code> ends in <code>.hex</code>. The registers of the chip are 8 bits wide, and the
+compiler builds each wider number from 8 bit steps.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Target</th><th>Chip</th><th class="num">Hello, bytes</th><th>How it ran</th></tr>
+<tr><td><code>avr-bare-atmega328p</code></td><td>ATmega328P, 32 KB of flash and 2 KB of
+RAM</td><td class="num">1,152</td><td>Under <code>qemu-system-avr -M uno</code>.</td></tr>
+<tr><td><code>avr-bare-atmega2560</code></td><td>ATmega2560</td><td class="num">1,160</td>
+<td>Under <code>qemu-system-avr -M mega2560</code>.</td></tr>
+</table>
+</div>
+
+<h2 id="pc">PC boot: BIOS and UEFI</h2>
+
+<p>A BIOS image is a disk whose first sector the BIOS starts, and <code>main</code> runs in real
+mode, in protected mode or in long mode. A UEFI image is a PE file that a FAT drive holds as
+<code>EFI/BOOT/BOOTX64.EFI</code>, <code>BOOTAA64.EFI</code> or
+<code>BOOTRISCV64.EFI</code>.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Target</th><th>Mode</th><th class="num">Hello, bytes</th><th>How it ran</th></tr>
+<tr><td><code>x86_16-bios-pc</code></td><td>Real mode, 16 bit</td><td class="num">2,560</td>
+<td>Under <code>qemu-system-i386 -M pc</code>.</td></tr>
+<tr><td><code>x86_32-bios-pc</code></td><td>Protected mode, 32 bit</td><td class="num">2,048</td>
+<td>Under <code>qemu-system-i386 -M pc</code>.</td></tr>
+<tr><td><code>x86_64-bios-pc</code></td><td>Long mode, 64 bit</td><td class="num">1,024</td>
+<td>Under <code>qemu-system-x86_64 -M pc</code>.</td></tr>
+<tr><td><code>x86_64-uefi-pc</code></td><td>UEFI, x86-64</td><td class="num">1,536</td>
+<td>Under <code>qemu-system-x86_64 -M q35</code> with the OVMF firmware.</td></tr>
+<tr><td><code>aarch64-uefi-pc</code></td><td>UEFI, AArch64</td><td class="num">1,536</td>
+<td>Under <code>qemu-system-aarch64 -M virt</code> with the AAVMF firmware.</td></tr>
+<tr><td><code>riscv64-uefi-pc</code></td><td>UEFI, RV64</td><td class="num">2,048</td>
+<td>The image equals a stored image byte for byte.</td></tr>
+</table>
+</div>
+
+<h2 id="unrun">Six targets that no emulator ran</h2>
+
+<p>QEMU 10 emulates no Pico, no Pico 2 and no ESP32, and this machine holds no RISC-V UEFI
+firmware. For the ESP32-C3, the ESP32-C6, the Pico, both Pico 2 targets and UEFI on RV64, the
+build compares the image with a stored image. No test has run their code.</p>
 
 <h2 id="planned">Planned targets</h2>
 
 <div class="scroll">
 <table>
-<tr><th>Target</th><th>Stage</th><th>Notes from the plan</th></tr>
-<tr>
-<td>AArch64 on Linux and on QEMU's virt machine</td>
-<td class="num">9</td>
-<td></td>
-</tr>
-<tr>
-<td>Thumb-2 for Cortex-M, with the STM32 board and the ARM cores of the Pico 2</td>
-<td class="num">10</td>
-<td>The STM32 image is flat. QEMU's <code>mps2-an505</code> runs the Cortex-M33 code.</td>
-</tr>
-<tr>
-<td>AVR, with the ATmega328P</td>
-<td class="num">11</td>
-<td>The chip has 32 KB of flash and 2 KB of RAM. Its registers are 8 bits wide, so a wider
-number takes several instructions for each operation.</td>
-</tr>
-<tr>
-<td>UEFI on x86-64</td>
-<td class="num">12</td>
-<td>The image is a PE file. A FAT stick that holds it as <code>EFI/BOOT/BOOTX64.EFI</code>
-starts a PC.</td>
-</tr>
+<tr><th class="num">Stage</th><th>Targets</th></tr>
+<tr><td class="num">19</td><td>Xtensa with the ESP32 and ESP32-S3 boards, and RV32E with the
+CH32V003 board.</td></tr>
+<tr><td class="num">20</td><td>TriCore, RX, RH850 and RL78, with S-record images.</td></tr>
+<tr><td class="num">21</td><td>MSP430, dsPIC and PIC24, TI C2000, Synopsys ARC and
+Hexagon.</td></tr>
+<tr><td class="num">22</td><td>The 8051, the 8 bit PIC, the STM8, Holtek and Padauk.</td></tr>
+<tr><td class="num">23</td><td>PTX for the Jetson GPUs and SPIR-V for Vulkan compute.</td></tr>
 </table>
 </div>

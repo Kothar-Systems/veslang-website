@@ -5,7 +5,7 @@ request, while the processor runs other code. In C the transfer is a set of writ
 registers of the DMA controller, and no line of the source reads as a copy. In Ves the transfer
 is an assignment under the word <code>on</code>.</p>
 
-<p>The language reference specifies streams, and the plan builds them in stage 13. The compiler
+<p>The language reference specifies streams, and the plan builds them in stage 16. The compiler
 does not accept <code>on</code> yet.</p>
 
 <h2 id="assignment">One assignment, run by the processor or by the DMA engine</h2>
@@ -45,8 +45,8 @@ and ends it through <code>s</code>.</p>
 lets the update event raise a DMA request. <code>board.moved(addr(s))</code> gives the number of
 items that have moved, and the program waits until it gives 8.</p>
 
-<p>The compiler today builds every line of this program other than the two lines of the stream
-and the call of <code>board.moved</code>.</p>
+<p>The STM32F405 is a target today. With the two lines of the stream and the call of
+<code>board.moved</code> taken out, the program builds for it as an image of 1,596 bytes.</p>
 
 <h2 id="registers">What the build reads from the two lines</h2>
 
@@ -177,8 +177,8 @@ the slot of a call that has ended.</li>
 <h2 id="processor">Work that needs the processor</h2>
 
 <p>A move runs no code. A stream tests no rule, adds nothing and calls nothing. A transfer that
-needs a sum, a test or a call belongs in an agent that an interrupt feeds. Agents come in the
-same stage as streams.</p>
+needs a sum, a test or a call belongs in an agent that an interrupt feeds. The compiler builds
+<a href="docs.html#agents">agents</a> today.</p>
 
 <h2 id="writer">One writer for each byte</h2>
 

@@ -8,19 +8,20 @@ import re
 ROOT = pathlib.Path(__file__).parent
 
 PAGES = [
-    ("index", "Overview", "Ves, a language for firmware and drivers", False),
-    ("docs", "Docs", "The Ves language", True),
-    ("targets", "Targets", "Targets of the Ves compiler", True),
-    ("benchmarks", "Benchmarks", "Image sizes and build times of Ves", True),
-    ("streams", "DMA streams", "DMA written as an assignment", True),
-    ("philosophy", "Philosophy", "Design decisions of Ves", True),
+    ("index", "Overview", "Ves, a language for firmware and drivers", "side"),
+    ("docs", "Docs", "The Ves language", "drawer"),
+    ("targets", "Targets", "Targets of the Ves compiler", "toc"),
+    ("benchmarks", "Benchmarks", "Speed, size and build time of Ves", "toc"),
+    ("streams", "DMA streams", "DMA written as an assignment", "toc"),
+    ("philosophy", "Philosophy", "The problems Ves is built around", "toc"),
+    ("sponsor", "Sponsor", "Sponsor Ves", "side"),
 ]
 
 FACTS = [
     ("UART driver on the SiFive E", "628 bytes"),
     ("Hello on x86-64 Linux", "304 bytes"),
-    ("Targets that build", "9"),
-    ("Measured", "17 Dec 2026"),
+    ("Targets that build", "32"),
+    ("Measured", "18 Dec 2026"),
 ]
 
 # Byte ranges of code/hello.bin: ELF header, program header, code, padding, text.
@@ -64,12 +65,9 @@ HEAD = """<!DOCTYPE html>
 {nav}
 </div>
 </nav>
-<div class="wrap cols">
-<main>
 """
 
-FOOT = """</div>
-<footer>
+FOOT = """<footer>
 <div class="wrap">
 Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
 56 65 73, one row for each byte.
@@ -79,7 +77,7 @@ Ves is closed source and has no release. The mark beside the name is its three b
 </html>
 """
 
-TOC = re.compile(r'<(?:h2|section) id="([\w-]+)">(?:\s*<h2>)?(.*?)</h2>', re.S)
+TOC = re.compile(r'<!--g (.*?)-->|<(?:h2|section) id="([\w-]+)">(?:\s*<h2>)?(.*?)</h2>', re.S)
 
 
 def mark():
@@ -127,16 +125,29 @@ def hexdump(match):
     return "\n".join(out)
 
 
-def contents(body):
-    links = []
-    for anchor, text in TOC.findall(body):
+def links(body):
+    out = []
+    for group, anchor, text in TOC.findall(body):
+        if group:
+            out.append(f'<p class="group">{group}</p>')
+            continue
         text = re.sub(r"<.*?>", "", text)
         text = " ".join(text.split())
-        links.append(f'<a href="#{anchor}">{text}</a>')
-    if not links:
-        return ""
+        out.append(f'<a href="#{anchor}">{text}</a>')
+    return "\n".join(out)
+
+
+def contents(body):
     box = '<div class="box toc">\n<p class="bar">On this page</p>\n<nav>\n{}\n</nav>\n</div>\n'
-    return box.format("\n".join(links))
+    return box.format(links(body))
+
+
+def drawer(body):
+    nav = f"<nav>\n{links(body)}\n</nav>\n"
+    summary = '<summary class="bar">Contents</summary>'
+    small = f'<details class="drawer small">\n{summary}\n{nav}</details>\n'
+    wide = f'<aside class="drawer wide">\n<p class="bar">Contents</p>\n{nav}</aside>\n'
+    return small, wide
 
 
 def fill(text):
@@ -144,22 +155,26 @@ def fill(text):
     return re.sub(r"@@hex ([\w.]+)@@", hexdump, text)
 
 
-def page(slug, title, toc):
+def page(slug, title, layout):
     facts = "\n".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in FACTS)
-    links = []
+    tabs = []
     for other, label, _, _ in PAGES:
         current = ' aria-current="page"' if other == slug else ""
-        links.append(f'<a href="{other}.html"{current}>{label}</a>')
+        tabs.append(f'<a href="{other}.html"{current}>{label}</a>')
+    head = HEAD.format(title=title, mark=mark(), facts=facts, nav="\n".join(tabs))
     body = fill((ROOT / "pages" / f"{slug}.html").read_text())
-    side = ROOT / "pages" / f"{slug}.side.html"
-    boxes = contents(body) if toc else ""
-    if side.exists():
-        boxes += fill(side.read_text())
-    head = HEAD.format(title=title, mark=mark(), facts=facts, nav="\n".join(links))
-    sticky = "" if side.exists() else " sticky"
-    aside = f'</main>\n<aside class="side{sticky}">\n{boxes}</aside>\n'
-    (ROOT / f"{slug}.html").write_text(head + body + aside + FOOT)
+    if layout == "drawer":
+        small, wide = drawer(body)
+        text = f'<div class="wrap cols left">\n{wide}<main>\n{small}{body}</main>\n</div>\n'
+    else:
+        boxes = contents(body) if layout == "toc" else ""
+        side = ROOT / "pages" / f"{slug}.side.html"
+        if side.exists():
+            boxes += fill(side.read_text())
+        aside = f'<aside class="side">\n{boxes}</aside>\n'
+        text = f'<div class="wrap cols">\n<main>\n{body}</main>\n{aside}</div>\n'
+    (ROOT / f"{slug}.html").write_text(head + text + FOOT)
 
 
-for slug, _, title, toc in PAGES:
-    page(slug, title, toc)
+for slug, _, title, layout in PAGES:
+    page(slug, title, layout)

@@ -1,0 +1,24 @@
+use out
+
+state = locked | unlocked
+event = coin | push
+
+turnstile = agent(state, event)
+    locked, coin -> unlocked
+    unlocked, coin -> unlocked
+
+check turnstile.step(locked, coin) == unlocked
+check all s state -> turnstile.step(turnstile.step(s, coin), push) == locked
+check all s state, e event -> turnstile.step(turnstile.step(s, e), e) == turnstile.step(s, e)
+
+name(s state) = [uint8; 8]
+    when s
+        locked -> "locked  "
+        unlocked -> "unlocked"
+
+main() =
+    t = turnstile.start(locked, 4)
+    _ = send(t, coin)
+    _ = send(t, push)
+    out.text(name(stop(t)))
+    out.text("\n")

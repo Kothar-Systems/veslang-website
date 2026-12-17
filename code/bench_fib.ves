@@ -1,0 +1,9 @@
+use out
+
+fib(n uint32) = uint32
+    n < 2 -> n
+    fib(n - 1) + fib(n - 2)
+
+main() =
+    out.nat(uint64(fib(35)))
+    out.text("\n")

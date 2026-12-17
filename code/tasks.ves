@@ -1,0 +1,17 @@
+use out
+
+count(n uint16) = uint64
+    s = uint64(0)
+    i = uint32(0)
+    while i < uint32(n) * 1000
+        s = s + uint64(i & 1)
+        i = i + 1
+    s
+
+main() =
+    t = thread count(5000)
+    q = task count(1)
+    out.nat(wait(q))
+    out.text("\n")
+    out.nat(wait(t))
+    out.text("\n")

@@ -1,0 +1,67 @@
+<h1>Sponsor Ves</h1>
+
+<p class="lead">Ves is being built to write the firmware of sensors, drones and robots that
+explore other planets. It is closed source and has no release, and this page lists what is
+built, what is left and what the work needs.</p>
+
+<h2 id="how">How to sponsor</h2>
+
+<p>No way to pay is set up yet. This section will hold it.</p>
+
+<h2 id="built">What is built</h2>
+
+<div class="scroll">
+<table>
+<tr><th>Part</th><th>Evidence on this site</th></tr>
+<tr><td>A compiler of 19,291 lines of Ves that builds itself in 2.0 seconds</td>
+<td><a href="benchmarks.html#self">The compiler building itself</a></td></tr>
+<tr><td>Images for 32 targets, from the ATmega328P to UEFI on AArch64</td>
+<td><a href="targets.html">Targets</a>, with how each image was run</td></tr>
+<tr><td>A runner that tests every rule on every step, steps back and takes new
+definitions</td>
+<td><a href="index.html#debugger">The debugger</a></td></tr>
+<tr><td>Checks that call each function on small values before a build</td>
+<td><a href="index.html#checks">Checks during the build</a></td></tr>
+<tr><td>Tasks, agents and threads</td>
+<td><a href="docs.html#agents">Agents</a> and <a href="docs.html#tasks">tasks</a></td></tr>
+</table>
+</div>
+
+<h2 id="left">What is left to build</h2>
+
+<div class="scroll">
+<table>
+<tr><th class="num">Stage</th><th>Part</th><th>What it gives a firmware engineer</th></tr>
+<tr><td class="num">16</td><td>Streams on a DMA engine</td>
+<td>A DMA transfer written as an <a href="streams.html">assignment</a>.</td></tr>
+<tr><td class="num">17</td><td>Code as data</td>
+<td>Functions that run during the build and write code.</td></tr>
+<tr><td class="num">18</td><td>Floats, 128 bit integers and vector registers</td>
+<td>Control loops and filters, with the DSP instructions of Cortex-M and RISC-V.</td></tr>
+<tr><td class="num">19</td><td>Xtensa and RV32E</td>
+<td>The ESP32, the ESP32-S3 and the CH32V003.</td></tr>
+<tr><td class="num">20</td><td>TriCore, RX, RH850 and RL78</td>
+<td>The processors of car and factory controllers.</td></tr>
+<tr><td class="num">21</td><td>MSP430, dsPIC, C2000, ARC and Hexagon</td>
+<td>Low power sensors, motor drives and modems.</td></tr>
+<tr><td class="num">22</td><td>The 8051, the 8 bit PIC and the STM8</td>
+<td>The smallest chips, with fixed slots where a chip has no stack for frames.</td></tr>
+<tr><td class="num">23</td><td>PTX and SPIR-V</td>
+<td>Kernels for the GPUs of a Jetson and for Vulkan compute.</td></tr>
+<tr><td class="num">24</td><td>Debug on the board over a wire</td>
+<td>The runner's prompt and <code>back</code> on the chip itself.</td></tr>
+<tr><td class="num">25</td><td>Docs and examples</td>
+<td>One line for each library function and a program for each board.</td></tr>
+</table>
+</div>
+
+<h2 id="boards">Hardware the tests lack</h2>
+
+<ul>
+<li>QEMU 10 emulates no Pico, no Pico 2 and no ESP32. The images for the Pico, the Pico 2, the
+ESP32-C3 and the ESP32-C6 are compared with stored images, and no test has run their code.</li>
+<li>QEMU's model of the STM32F405 has timers and USARTs and no DMA engine. The streams of stage
+16 can be tested on that chip only with a board.</li>
+<li>A time under QEMU says nothing about a chip, so the <a href="benchmarks.html">benchmarks</a>
+hold no speed figure for a board.</li>
+</ul>

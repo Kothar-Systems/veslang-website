@@ -45,8 +45,8 @@
 <table class="facts">
 <tr><td>UART driver on the SiFive E</td><td>628 bytes</td></tr>
 <tr><td>Hello on x86-64 Linux</td><td>304 bytes</td></tr>
-<tr><td>Targets that build</td><td>9</td></tr>
-<tr><td>Measured</td><td>17 Dec 2026</td></tr>
+<tr><td>Targets that build</td><td>32</td></tr>
+<tr><td>Measured</td><td>18 Dec 2026</td></tr>
 </table>
 </div>
 </header>
@@ -58,15 +58,73 @@
 <a href="benchmarks.html">Benchmarks</a>
 <a href="streams.html">DMA streams</a>
 <a href="philosophy.html">Philosophy</a>
+<a href="sponsor.html">Sponsor</a>
 </div>
 </nav>
-<div class="wrap cols">
+<div class="wrap cols left">
+<aside class="drawer wide">
+<p class="bar">Contents</p>
+<nav>
+<p class="group">Start</p>
+<a href="#commands">Commands</a>
+<a href="#text">Source text</a>
+<p class="group">Types</p>
+<a href="#types">Types</a>
+<a href="#layout">Layout</a>
+<a href="#rows">Rows of bits</a>
+<a href="#rules">Rules</a>
+<p class="group">Code</p>
+<a href="#functions">Functions</a>
+<a href="#branches">Branches and loops</a>
+<a href="#once">Once</a>
+<a href="#memory">Memory</a>
+<a href="#assembly">Assembly</a>
+<p class="group">Jobs</p>
+<a href="#agents">Agents</a>
+<a href="#tasks">Tasks and threads</a>
+<p class="group">Tools</p>
+<a href="#checks">Checks</a>
+<a href="#modules">Modules</a>
+<a href="#prompt">The prompt</a>
+<p class="group">State</p>
+<a href="#later">Parts not built</a>
+</nav>
+</aside>
 <main>
+<details class="drawer small">
+<summary class="bar">Contents</summary>
+<nav>
+<p class="group">Start</p>
+<a href="#commands">Commands</a>
+<a href="#text">Source text</a>
+<p class="group">Types</p>
+<a href="#types">Types</a>
+<a href="#layout">Layout</a>
+<a href="#rows">Rows of bits</a>
+<a href="#rules">Rules</a>
+<p class="group">Code</p>
+<a href="#functions">Functions</a>
+<a href="#branches">Branches and loops</a>
+<a href="#once">Once</a>
+<a href="#memory">Memory</a>
+<a href="#assembly">Assembly</a>
+<p class="group">Jobs</p>
+<a href="#agents">Agents</a>
+<a href="#tasks">Tasks and threads</a>
+<p class="group">Tools</p>
+<a href="#checks">Checks</a>
+<a href="#modules">Modules</a>
+<a href="#prompt">The prompt</a>
+<p class="group">State</p>
+<a href="#later">Parts not built</a>
+</nav>
+</details>
 <h1>The Ves language</h1>
 
-<p>The compiler built on 17 December 2026 accepts every form on this page, and each listing with
+<p>The compiler built on 18 December 2026 accepts every form on this page, and each listing with
 an output was run with it.</p>
 
+<!--g Start-->
 <section id="commands">
 <h2>Commands</h2>
 <pre><code>ves debug FILE [ARGS]
@@ -109,6 +167,7 @@ start of a line is a build error.</li>
 </ul>
 </section>
 
+<!--g Types-->
 <section id="types">
 <h2>Types</h2>
 <pre><code>flags = bits(3) unsigned
@@ -262,6 +321,52 @@ came from outside the program: <code>version_four</code> on the first four bits 
 E board and a 2,800 byte image for the ESP32-C3.</p>
 </section>
 
+<section id="rows">
+<h2>Rows of bits</h2>
+<div class="pair">
+<div class="panel">
+<div class="bar">rows.ves</div>
+<pre><code>use out
+
+gpr = bits(5) unsigned
+
+addi(rd gpr, rs gpr, imm int64) = imm[11:0] rs 000 rd 0010011
+ecall() = 000000000000 00000 000 00000 1110011
+
+status = { enable 1, _ 7, txe 1, rxe 1, _ 22 } little
+
+main() =
+    out.nat(uint64(addi(10, 0, 42)))
+    out.text("\n")
+    out.nat(uint64(ecall()))
+    out.text("\n")
+    s = status { enable = 1, txe = 1, rxe = 0 }
+    out.nat(uint64(uint32.at(addr(s))))
+    out.text("\n")</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output</div>
+<pre><code>44041491
+115
+257</code></pre>
+</div>
+</div>
+<ul>
+<li>A function whose right side is items side by side on its first line is a row of bits. It
+gives an unsigned number as wide as the sum of its items, and the first item takes the highest
+bits. A row is written as the manual of a processor prints an instruction.</li>
+<li>An item is a run of <code>0</code> and <code>1</code>, a parameter, or bits of a parameter:
+<code>imm[11:0]</code> is bits 11 down to 0 of <code>imm</code>.</li>
+<li><code>addi(10, 0, 42)</code> is the RISC-V instruction <code>addi a0, zero, 42</code>. Its
+word is 0x02A00513, which is 44041491.</li>
+<li>A parameter that a row takes bits of must fit in those bits, and the row tests that at each
+call.</li>
+<li>A field of a record may give its width as a plain number of bits, and a field named
+<code>_</code> holds bits with no name. <code>status</code> takes 4 bytes. With
+<code>enable</code> and <code>txe</code> set it reads as 257, which is bit 0 and bit 8.</li>
+</ul>
+</section>
+
 <section id="rules">
 <h2>Rules</h2>
 <pre><code>small(x percent) ? x &lt;= 100
@@ -288,6 +393,7 @@ program and gives a <code>bool</code>. <code>T.wrap(x)</code> keeps the low bits
 </ul>
 </section>
 
+<!--g Code-->
 <section id="functions">
 <h2>Functions</h2>
 <pre><code>slice(T type) = { at address, len address }
@@ -515,6 +621,90 @@ does.</li>
 </ul>
 </section>
 
+<!--g Jobs-->
+<section id="agents">
+<h2>Agents</h2>
+<div class="panel">
+<div class="bar">turnstile.ves <span>prints locked</span></div>
+<pre><code>use out
+
+state = locked | unlocked
+event = coin | push
+
+turnstile = agent(state, event)
+    locked, coin -&gt; unlocked
+    unlocked, coin -&gt; unlocked
+    any, push -&gt; locked
+
+check turnstile.step(locked, coin) == unlocked
+check all s state -&gt; turnstile.step(turnstile.step(s, coin), push) == locked
+check all s state, e event -&gt; turnstile.step(turnstile.step(s, e), e) == turnstile.step(s, e)
+
+name(s state) = [uint8; 8]
+    when s
+        locked -&gt; "locked  "
+        unlocked -&gt; "unlocked"
+
+main() =
+    t = turnstile.start(locked, 4)
+    _ = send(t, coin)
+    _ = send(t, push)
+    out.text(name(stop(t)))
+    out.text("\n")</code></pre>
+</div>
+<ul>
+<li>An agent names a state type, an event type and one arm for each pair of their alternatives.
+<code>turnstile.step(s, e)</code> runs one arm and gives the next state.</li>
+<li><code>turnstile.start(s, n)</code> starts the agent with the state <code>s</code> and a ring
+of <code>n</code> events. <code>send(t, e)</code> queues an event, and <code>stop(t)</code> ends
+the agent and gives its state.</li>
+<li>The build refuses an agent that leaves a pair out. With the arm for <code>push</code> taken
+out, it prints the error below.</li>
+</ul>
+<pre><code>gate.ves:6:1: error: this agent does not answer locked, push
+    turnstile = agent(state, event)
+    ^</code></pre>
+</section>
+
+<section id="tasks">
+<h2>Tasks and threads</h2>
+<div class="pair">
+<div class="panel">
+<div class="bar">tasks.ves</div>
+<pre><code>use out
+
+count(n uint16) = uint64
+    s = uint64(0)
+    i = uint32(0)
+    while i &lt; uint32(n) * 1000
+        s = s + uint64(i &amp; 1)
+        i = i + 1
+    s
+
+main() =
+    t = thread count(5000)
+    q = task count(1)
+    out.nat(wait(q))
+    out.text("\n")
+    out.nat(wait(t))
+    out.text("\n")</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output</div>
+<pre><code>500
+2500000</code></pre>
+</div>
+</div>
+<ul>
+<li><code>task f(x)</code> queues a call that runs to its end. <code>thread f(x)</code> runs a
+call on a stack of its own. <code>wait(t)</code> gives the result.</li>
+<li>An agent, a task and a thread are each a <code>once</code> value, so each has exactly one
+taker.</li>
+<li>Arguments, results and events are copied.</li>
+</ul>
+</section>
+
+<!--g Tools-->
 <section id="checks">
 <h2>Checks</h2>
 <div class="pair">
@@ -630,38 +820,22 @@ prompt.</li>
 </ul>
 </section>
 
+<!--g State-->
 <section id="later">
 <h2>Parts not built</h2>
 <ul>
-<li>Streams, agents, tasks and threads come in stage 13. The page on
-<a href="streams.html">DMA streams</a> describes the stream.</li>
-<li>Code as data and functions that run during the build come in stage 14.</li>
-<li>Floats, 128 bit integers and vector registers come in stage 15.</li>
-<li>Debug on the board over a wire comes in stage 16.</li>
+<li>Streams on a DMA engine come in stage 16. The compiler does not accept <code>on</code>, and
+the page on <a href="streams.html">DMA streams</a> describes the form.</li>
+<li>Code as data and functions that run during the build come in stage 17.</li>
+<li>Floats, 128 bit integers and vector registers come in stage 18. The compiler today refuses
+<code>uint128(1)</code> and a number with a fraction.</li>
+<li><code>ves deploy</code> and debug on the board over a wire come in stage 24.</li>
+<li>Writing a register field of a whole byte through <code>T.at</code> stores one byte. The
+UART of the SiFive E takes 32 bit stores only, so its driver writes each byte with
+<code>uint32.at</code>.</li>
 </ul>
 </section>
 </main>
-<aside class="side sticky">
-<div class="box toc">
-<p class="bar">On this page</p>
-<nav>
-<a href="#commands">Commands</a>
-<a href="#text">Source text</a>
-<a href="#types">Types</a>
-<a href="#layout">Layout</a>
-<a href="#rules">Rules</a>
-<a href="#functions">Functions</a>
-<a href="#branches">Branches and loops</a>
-<a href="#once">Once</a>
-<a href="#memory">Memory</a>
-<a href="#assembly">Assembly</a>
-<a href="#checks">Checks</a>
-<a href="#modules">Modules</a>
-<a href="#prompt">The prompt</a>
-<a href="#later">Parts not built</a>
-</nav>
-</div>
-</aside>
 </div>
 <footer>
 <div class="wrap">

@@ -679,9 +679,82 @@ td pre {
     text-decoration-color: var(--accent);
 }
 
-.side.sticky {
+.toc .group,
+.drawer .group {
+    margin: 10px 0 0;
+    max-width: none;
+    color: var(--dim);
+    font-size: 12.5px;
+}
+
+.drawer .group:first-child {
+    margin-top: 0;
+}
+
+.cols.left {
+    grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.drawer {
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.drawer.wide {
     position: sticky;
     top: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+.drawer.small {
+    display: none;
+    margin: 0 0 18px;
+}
+
+.drawer summary {
+    cursor: pointer;
+}
+
+.drawer nav {
+    padding: 8px 12px 12px;
+    font: 13.5px/1.85 var(--mono);
+}
+
+.drawer a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.drawer a:hover {
+    color: var(--bright);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+details.more {
+    margin: 14px 0;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+details.more > summary {
+    cursor: pointer;
+}
+
+details.more > .pair,
+details.more > .panel,
+details.more > p {
+    margin: 14px;
+}
+
+.lead {
+    font-size: 18.5px;
+    line-height: 1.5;
+    color: var(--bright);
 }
 
 footer {
@@ -730,6 +803,18 @@ footer .wrap {
 
     .hex {
         overflow-x: auto;
+    }
+
+    .cols.left {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .drawer.wide {
+        display: none;
+    }
+
+    .drawer.small {
+        display: block;
     }
 
     .session th,
