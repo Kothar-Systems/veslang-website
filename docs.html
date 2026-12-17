@@ -11,7 +11,35 @@
 <header class="band">
 <div class="wrap">
 <div>
-<a class="name" href="index.html">Ves</a>
+<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
+<span class="mark" aria-hidden="true">
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+</span>
+<span class="name">Ves</span>
+</a>
 <p class="what">A language for drivers, kernels, boot code and board firmware.</p>
 </div>
 <table class="facts">
@@ -25,33 +53,15 @@
 <nav class="nav">
 <div class="wrap">
 <a href="index.html">Overview</a>
-<a href="streams.html">DMA streams</a>
 <a href="docs.html" aria-current="page">Docs</a>
 <a href="targets.html">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
+<a href="streams.html">DMA streams</a>
 <a href="philosophy.html">Philosophy</a>
 </div>
 </nav>
-<main class="wrap">
-<div class="docs">
-<aside>
-<a href="#commands">Commands</a>
-<a href="#text">Source text</a>
-<a href="#types">Types</a>
-<a href="#layout">Layout</a>
-<a href="#rules">Rules</a>
-<a href="#functions">Functions</a>
-<a href="#branches">Branches and loops</a>
-<a href="#once">Once</a>
-<a href="#memory">Memory</a>
-<a href="#assembly">Assembly</a>
-<a href="#checks">Checks</a>
-<a href="#modules">Modules</a>
-<a href="#prompt">The prompt</a>
-<a href="#later">Parts not built</a>
-</aside>
-
-<div>
+<div class="wrap cols">
+<main>
 <h1>The Ves language</h1>
 
 <p>The compiler built on 17 December 2026 accepts every form on this page, and each listing with
@@ -163,6 +173,93 @@ main() =
 </div>
 <p><code>requests</code> is 32 bits wide and takes 4 bytes. <code>ude</code> is bit 8, where the
 STM32 manual puts UDE in the DIER register of a timer, and setting it gives the word 256.</p>
+<h3>A packet header read in place</h3>
+
+<p>The record <code>ipv4</code>
+lists the fields of an IPv4 header in the order and width that RFC 791 gives them. The word
+<code>big</code> lays the record out in network byte order, so the program reads a header where
+it lies in memory.</p>
+
+<div class="bits" style="--n: 32">
+<div class="row">
+<span class="at">byte 0</span>
+<div class="f" style="--w: 4"><b>version</b><i>4 bits</i><u>4</u></div>
+<div class="f" style="--w: 4"><b>ihl</b><i>4 bits</i><u>5</u></div>
+<div class="f" style="--w: 8"><b>tos</b><i>8 bits</i><u>0</u></div>
+<div class="f" style="--w: 16"><b>length</b><i>16 bits</i><u>84</u></div>
+</div>
+<div class="row">
+<span class="at">byte 4</span>
+<div class="f" style="--w: 16"><b>id</b><i>16 bits</i><u>0x1c46</u></div>
+<div class="f" style="--w: 3"><b>flags</b><i>3 bits</i><u>0b010</u></div>
+<div class="f" style="--w: 13"><b>fragment</b><i>13 bits</i><u>0</u></div>
+</div>
+<div class="row">
+<span class="at">byte 8</span>
+<div class="f" style="--w: 8"><b>ttl</b><i>8 bits</i><u>64</u></div>
+<div class="f" style="--w: 8"><b>protocol</b><i>8 bits</i><u>1</u></div>
+<div class="f" style="--w: 16"><b>checksum</b><i>16 bits</i><u>0</u></div>
+</div>
+<div class="row">
+<span class="at">byte 12</span>
+<div class="f" style="--w: 32"><b>source</b><i>32 bits</i><u>192.168.0.1</u></div>
+</div>
+<div class="row">
+<span class="at">byte 16</span>
+<div class="f" style="--w: 32"><b>dest</b><i>32 bits</i><u>192.168.0.199</u></div>
+</div>
+</div>
+<p class="cap">The layout of <code>ipv4</code>, with the values of the 20 bytes in the program
+below.</p>
+
+<div class="panel">
+<div class="bar">examples/packet.ves <span>960 bytes as an x86-64 Linux image</span></div>
+<pre><code>use out
+
+version_four(v version) ? v == 4
+header_whole(h ipv4) ? h.ihl &gt;= 5
+
+version = bits(4) unsigned ? version_four
+
+ipv4 = {
+    version version
+    ihl bits(4) unsigned
+    tos uint8
+    length uint16
+    id uint16
+    flags bits(3) unsigned
+    fragment bits(13) unsigned
+    ttl uint8
+    protocol uint8
+    checksum uint16
+    source uint32
+    dest uint32
+} big ? header_whole
+
+main() =
+    raw = [uint8; 20] {
+        0x45, 0x00, 0x00, 0x54, 0x1c, 0x46, 0x40, 0x00, 0x40, 0x01, 0x00, 0x00, 0xc0, 0xa8, 0x00,
+        0x01, 0xc0, 0xa8, 0x00, 0xc7
+    }
+    h = ipv4.at(addr(raw))
+    ipv4.passes(h) -&gt;
+        out.nat(uint64(h.length))
+        out.text(" bytes, ttl ")
+        out.nat(uint64(h.ttl))
+        out.text("\n")
+    | out.text("not an ipv4 header\n")</code></pre>
+</div>
+
+<div class="panel">
+<div class="bar">Output <span>ves debug examples/packet.ves</span></div>
+<pre><code>84 bytes, ttl 64</code></pre>
+</div>
+
+<p><code>? header_whole</code> after the record names a rule that every <code>ipv4</code> value
+must pass. <code>ipv4.passes(h)</code> runs each rule of the type and of its fields on bytes that
+came from outside the program: <code>version_four</code> on the first four bits and
+<code>header_whole</code> on the record. The same source builds a 2,532 byte image for the SiFive
+E board and a 2,800 byte image for the ESP32-C3.</p>
 </section>
 
 <section id="rules">
@@ -528,7 +625,8 @@ overwrites and writes them back.</li>
 <li>A line that defines a function replaces it, and each call made after it runs the new
 function. At the first stop of <code>count.ves</code>, a new <code>square</code> that gives
 <code>x + 1</code>, followed by <code>back 40</code> and <code>go</code>, brings the program to
-the same stop with <code>sum</code> at 9.</li>
+the same stop with <code>sum</code> at 9. An empty line ends a definition typed at the
+prompt.</li>
 </ul>
 </section>
 
@@ -542,11 +640,34 @@ the same stop with <code>sum</code> at 9.</li>
 <li>Debug on the board over a wire comes in stage 16.</li>
 </ul>
 </section>
-</div>
-</div>
 </main>
+<aside class="side sticky">
+<div class="box toc">
+<p class="bar">On this page</p>
+<nav>
+<a href="#commands">Commands</a>
+<a href="#text">Source text</a>
+<a href="#types">Types</a>
+<a href="#layout">Layout</a>
+<a href="#rules">Rules</a>
+<a href="#functions">Functions</a>
+<a href="#branches">Branches and loops</a>
+<a href="#once">Once</a>
+<a href="#memory">Memory</a>
+<a href="#assembly">Assembly</a>
+<a href="#checks">Checks</a>
+<a href="#modules">Modules</a>
+<a href="#prompt">The prompt</a>
+<a href="#later">Parts not built</a>
+</nav>
+</div>
+</aside>
+</div>
 <footer>
-<div class="wrap">Ves is closed source.</div>
+<div class="wrap">
+Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
+56 65 73, one row for each byte.
+</div>
 </footer>
 </body>
 </html>

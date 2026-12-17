@@ -11,7 +11,35 @@
 <header class="band">
 <div class="wrap">
 <div>
-<a class="name" href="index.html">Ves</a>
+<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
+<span class="mark" aria-hidden="true">
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+</span>
+<span class="name">Ves</span>
+</a>
 <p class="what">A language for drivers, kernels, boot code and board firmware.</p>
 </div>
 <table class="facts">
@@ -25,34 +53,35 @@
 <nav class="nav">
 <div class="wrap">
 <a href="index.html">Overview</a>
-<a href="streams.html">DMA streams</a>
 <a href="docs.html">Docs</a>
 <a href="targets.html">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
+<a href="streams.html">DMA streams</a>
 <a href="philosophy.html" aria-current="page">Philosophy</a>
 </div>
 </nav>
-<main class="wrap">
+<div class="wrap cols">
+<main>
 <h1>Design decisions</h1>
 
 <p>Ves is for drivers, kernels, boot code, board firmware and network code at layers 3 and 4. It
 serves no web server and no desktop program, and its library holds nothing for them.</p>
 
-<h2>Three ideas</h2>
+<h2 id="three">Three ideas</h2>
 
 <p>A type says how big a thing is and where its bits lie. A rule says what must be true. A
 function does a thing. Every definition in a Ves file is one of the three, and the mark after
 its name says which: <code>=</code> with a layout for a type, <code>?</code> for a rule, and
 <code>=</code> with a body for a function.</p>
 
-<h2>A value is its bits</h2>
+<h2 id="bits">A value is its bits</h2>
 
 <p>Every value is a row of bits that its type describes. Ves adds no header and no padding. A
 record of a <code>bool</code> and 31 more bits takes 4 bytes and is the layout of a control
 register. A record marked <code>big</code> reads a network header in place. The program never
 writes a shift or a mask to reach a field.</p>
 
-<h2>Rules are tested, and proven where the values are few</h2>
+<h2 id="rules">Rules are tested, and proven where the values are few</h2>
 
 <p>The compiler has one loop that tries a set of values against a rule. That loop finds the case
 a <code>when</code> left out, finds the call that breaks a rule, and picks the machine register
@@ -60,7 +89,7 @@ for an operand of an <code>asm</code> block. When the set is every value of the 
 the build reports the rule as proven. Otherwise it reports it as tested. Ves has no general
 prover, and the report states which of the two each function got.</p>
 
-<h2>A release image holds no tests</h2>
+<h2 id="release">A release image holds no tests</h2>
 
 <p><code>ves debug</code> tests every rule on every step and checks each read and write against
 the memory the program owns. <code>ves release</code> writes an image with no rule test, no
@@ -68,7 +97,7 @@ range test and no array bound. <code>ves release --keep-rules</code> keeps each 
 could not prove. Hello is 304 bytes on x86-64 Linux and 764 bytes on the SiFive E, and the
 <a href="benchmarks.html">benchmarks</a> list every example.</p>
 
-<h2>Parts for memory management</h2>
+<h2 id="memory">Parts for memory management</h2>
 
 <p>Ves provides no pointer, no destructor, no collector and no scheduler. It provides the parts
 to write each of them. <code>T.at(address)</code> is the one way to reach memory.
@@ -77,14 +106,14 @@ type names when the value's scope ends. <code>examples/region.ves</code> is an a
 lines that gives its memory back by this means, and <code>examples/file.ves</code> closes a file
 on every path with no call of <code>close</code> in <code>main</code>.</p>
 
-<h2>Nothing outside the compiler</h2>
+<h2 id="compiler">Nothing outside the compiler</h2>
 
 <p>The compiler writes the machine code and the ELF, UF2 and ESP images itself. It uses no LLVM,
 no assembler, no linker and no libc, and an image needs nothing beside itself. The compiler is
 written in Ves. One stored binary builds it from source, the result builds itself again, and the
 two results are equal byte for byte.</p>
 
-<h2>One way to write each thing</h2>
+<h2 id="one-way">One way to write each thing</h2>
 
 <ul>
 <li>Ves has no comments.</li>
@@ -97,21 +126,60 @@ rules guard the values.</li>
 <code>mat4.add</code> are two names.</li>
 </ul>
 
-<h2>The debugger runs the program</h2>
+<h2 id="debugger">The debugger runs the program</h2>
 
 <p>The interpreter, the debugger and the test runner are one program, the runner.
 <code>ves debug</code> stops at <code>run.stop()</code> and at a fault, steps forward and back,
 and takes a new definition of a function while the program runs. The runner records the bytes
 each statement overwrites, so <code>back</code> writes them back.</p>
 
-<h2>Hardware operations in the language's own forms</h2>
+<h2 id="hardware">Hardware operations in the language's own forms</h2>
 
 <p>A device register is a record. A machine instruction is a line of an <code>asm</code> block
 with typed registers. A DMA transfer is an assignment under <code>on</code>, which the
 <a href="streams.html">page on streams</a> maps onto the registers of an STM32F405.</p>
 </main>
+<aside class="side">
+<div class="box toc">
+<p class="bar">On this page</p>
+<nav>
+<a href="#three">Three ideas</a>
+<a href="#bits">A value is its bits</a>
+<a href="#rules">Rules are tested, and proven where the values are few</a>
+<a href="#release">A release image holds no tests</a>
+<a href="#memory">Parts for memory management</a>
+<a href="#compiler">Nothing outside the compiler</a>
+<a href="#one-way">One way to write each thing</a>
+<a href="#debugger">The debugger runs the program</a>
+<a href="#hardware">Hardware operations in the language's own forms</a>
+</nav>
+</div>
+<div class="box">
+<p class="bar">Not in Ves</p>
+<ul>
+<li>Comments</li>
+<li>Pointers</li>
+<li>Overloading</li>
+<li><code>pub</code></li>
+<li>A destructor</li>
+<li>A garbage collector</li>
+<li>A scheduler</li>
+<li>An optimiser for speed</li>
+<li>A tab at the start of a line</li>
+</ul>
+</div>
+
+<div class="box">
+<p class="bar">What Ves is for</p>
+<p>Drivers, kernels, boot code, board firmware and network code at layers 3 and 4.</p>
+</div>
+</aside>
+</div>
 <footer>
-<div class="wrap">Ves is closed source.</div>
+<div class="wrap">
+Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
+56 65 73, one row for each byte.
+</div>
 </footer>
 </body>
 </html>

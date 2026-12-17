@@ -1,0 +1,64 @@
+<div class="box">
+<p class="bar">What Ves is</p>
+<p>Ves is a language for drivers, kernels, boot code and board firmware.</p>
+<p>The compiler is written in Ves. It builds itself, and the second build equals the first byte
+for byte.</p>
+</div>
+
+<div class="box">
+<p class="bar">Status</p>
+<p>Ves is closed source and has no release.</p>
+<table>
+<tr><td>Compiler</td><td>built</td></tr>
+<tr><td>Runner and debugger</td><td>built</td></tr>
+<tr><td>Checks on small values</td><td>built</td></tr>
+<tr><td>x86-64 and RISC-V</td><td>built</td></tr>
+</table>
+<table class="stages">
+<tr><td>9</td><td>AArch64</td></tr>
+<tr><td>10</td><td>Thumb-2 for Cortex-M, STM32</td></tr>
+<tr><td>11</td><td>AVR, ATmega328P</td></tr>
+<tr><td>12</td><td>UEFI on x86-64</td></tr>
+<tr><td>13</td><td>Streams, agents, tasks, threads</td></tr>
+<tr><td>14</td><td>Code as data</td></tr>
+<tr><td>15</td><td>Floats, 128 bit integers, vectors</td></tr>
+<tr><td>16</td><td>Debug on the board</td></tr>
+</table>
+<p>A number is the stage of the plan that builds the part.</p>
+</div>
+
+<div class="box">
+<p class="bar">Hello on each target <span>bytes</span></p>
+<table>
+<tr><td>x86_64-linux-pc</td><td>304</td></tr>
+<tr><td>riscv64-linux-qemu_virt</td><td>392</td></tr>
+<tr><td>riscv32-linux-qemu_virt</td><td>472</td></tr>
+<tr><td>riscv64-bare-qemu_virt</td><td>672</td></tr>
+<tr><td>riscv32-bare-qemu_virt</td><td>868</td></tr>
+<tr><td>riscv32-bare-sifive_e</td><td>764</td></tr>
+<tr><td>riscv32-bare-esp32c3</td><td>1,040</td></tr>
+<tr><td>riscv32-bare-esp32c6</td><td>1,040</td></tr>
+<tr><td>riscv32-bare-pico2</td><td>2,560</td></tr>
+</table>
+<p>The <a href="targets.html">targets</a> page gives the image format of each and how the test
+suite checks it.</p>
+</div>
+
+<div class="box">
+<p class="bar">Not in Ves</p>
+<ul>
+<li>Comments</li>
+<li>Pointers</li>
+<li>Overloading</li>
+<li><code>pub</code></li>
+<li>A garbage collector</li>
+<li>An optimiser for speed</li>
+<li>A tab at the start of a line</li>
+</ul>
+<p>The <a href="philosophy.html">philosophy</a> page gives the reason for each.</p>
+</div>
+
+<div class="box">
+<p class="bar">Measured</p>
+<p>17 December 2026, on a Ryzen 7 8845HS under Debian 13, with QEMU 10 and GCC 14.2.</p>
+</div>

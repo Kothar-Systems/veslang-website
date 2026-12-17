@@ -1,10 +1,9 @@
 <h1>Image sizes and build times</h1>
 
 <p>Ves measures an image in bytes. The plan for Ves holds no optimiser for speed, and this page
-holds no speed figures. Every figure here was measured on 17 December 2026 on a Ryzen 7 8845HS
-under Debian 13.</p>
+holds no speed figures.</p>
 
-<h2>Size of each example image</h2>
+<h2 id="sizes">Size of each example image</h2>
 
 <div class="scroll">
 <table>
@@ -62,6 +61,7 @@ under Debian 13.</p>
 </table>
 </div>
 
+<div class="note">
 <ul>
 <li><code>hello</code> prints one line. <code>slice</code> defines a checked slice and reads two
 items. <code>packet</code> reads an IPv4 header and tests its rules. <code>region</code> is an
@@ -73,8 +73,9 @@ allocator that gives its memory back when its scope ends.</li>
 therefore twice the bytes that reach the flash, rounded up to a whole block.</li>
 <li>The test suite stores each of these sizes and fails when an image grows.</li>
 </ul>
+</div>
 
-<h2>Hello on x86-64 Linux, in Ves and in C</h2>
+<h2 id="hello">Hello on x86-64 Linux, in Ves and in C</h2>
 
 <div class="scroll">
 <table>
@@ -108,7 +109,8 @@ therefore twice the bytes that reach the flash, rounded up to a whole block.</li
 </div>
 
 <p>The Ves image is an ELF header of 64 bytes, one program header of 56 bytes and 184 bytes of
-code and data. It has no section table.</p>
+code and data. It has no section table, and the <a href="index.html#image">overview</a> prints
+each of its bytes.</p>
 
 <div class="pair">
 <div class="panel">
@@ -126,14 +128,14 @@ code and data. It has no section table.</p>
 <pre><code>@@code hello_bare.c@@</code></pre>
 </div>
 
-<h2>Time for the compiler to build itself</h2>
+<h2 id="self">Time for the compiler to build itself</h2>
 
 <p>The compiler is 13,598 lines of Ves, blank lines left out. It builds itself in 3.4 seconds:
 three runs took between 3.39 and 3.41 seconds. That time includes the calls the build makes on
 small values before it writes the image. The image is 565,816 bytes, and a compiler built by
 that image is the same file byte for byte.</p>
 
-<h2>What the test suite runs</h2>
+<h2 id="suite">What the test suite runs</h2>
 
 <ul>
 <li>Each test program runs nine ways: in the runner and as an image for x86-64, RV32 and RV64 on

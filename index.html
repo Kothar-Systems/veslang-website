@@ -11,7 +11,35 @@
 <header class="band">
 <div class="wrap">
 <div>
-<a class="name" href="index.html">Ves</a>
+<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
+<span class="mark" aria-hidden="true">
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+</span>
+<span class="name">Ves</span>
+</a>
 <p class="what">A language for drivers, kernels, boot code and board firmware.</p>
 </div>
 <table class="facts">
@@ -25,50 +53,37 @@
 <nav class="nav">
 <div class="wrap">
 <a href="index.html" aria-current="page">Overview</a>
-<a href="streams.html">DMA streams</a>
 <a href="docs.html">Docs</a>
 <a href="targets.html">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
+<a href="streams.html">DMA streams</a>
 <a href="philosophy.html">Philosophy</a>
 </div>
 </nav>
-<main class="wrap">
-<h1>A UART driver in Ves</h1>
+<div class="wrap cols">
+<main>
+<h1>What Ves does</h1>
 
-<p>The two records below are the transmit registers of the UART on the SiFive FE310, written
-field by field as the manual of the chip draws them. <code>txdata.at(uart0).full</code> reads bit
-31 of the register at 0x10013000, and the program holds no shift and no mask.</p>
+<ul class="claims">
+<li><a href="#driver">A device register is a record.</a>
+<code>txdata.at(uart0).full</code> reads bit 31 of the register at 0x10013000. The driver below
+holds no shift and no mask.</li>
+<li><a href="#checks">The build calls each function before it writes an image.</a> It tried
+<code>half_up</code> on all 256 values of a <code>uint8</code> and reports it as proven.</li>
+<li><a href="#debugger">The debugger steps back.</a> At a stop it takes a new definition of a
+function, undoes 15 statements and runs the program again.</li>
+<li><a href="#image">The compiler writes the whole image.</a> It uses no LLVM, assembler, linker
+or libc. Hello for x86-64 Linux is 304 bytes.</li>
+</ul>
 
-<div class="bits" style="--n: 16">
-<p class="title">txdata at 0x10013000</p>
-<div class="row">
-<span class="at">31:16</span>
-<div class="f set" style="--w: 1"><b>full</b><i>31</i></div>
-<div class="f res" style="--w: 15"><b>unused</b><i>30:16</i></div>
-</div>
-<div class="row">
-<span class="at">15:0</span>
-<div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
-</div>
-<p class="title">txctrl at 0x10013008</p>
-<div class="row">
-<span class="at">31:16</span>
-<div class="f res" style="--w: 13"><b>rest</b><i>31:19</i></div>
-<div class="f" style="--w: 3"><b>txcnt</b><i>18:16</i></div>
-</div>
-<div class="row">
-<span class="at">15:0</span>
-<div class="f res" style="--w: 14"><b>unused</b><i>15:2</i></div>
-<div class="f" style="--w: 1"><b>nstop</b><i>1</i></div>
-<div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
-</div>
-</div>
-<p class="cap">The layouts of <code>txdata</code> and <code>txctrl</code>. The program reads
-<code>full</code>, sets <code>txen</code> and writes each byte to <code>data</code>.</p>
+<h2 id="driver">A UART driver for the SiFive E</h2>
+
+<p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
+the manual of the chip draws them. The two marked lines read <code>full</code> and set
+<code>txen</code>.</p>
 
 <div class="panel">
-<div class="bar">uart.ves <span>628 bytes as an image for the SiFive E</span></div>
+<div class="bar">uart.ves <span>21 lines of code, 628 bytes as an image</span></div>
 <pre><code>use board
 
 txdata = { data uint8, unused bits(23) unsigned, full bool } little
@@ -83,7 +98,7 @@ txctrl = {
 uart0 = address(0x10013000)
 
 send(b uint8) =
-    while txdata.at(uart0).full
+    <b>while txdata.at(uart0).full</b>
     uint32.at(uart0) = uint32(b)
 
 say(n address, s [uint8; n]) =
@@ -93,161 +108,78 @@ say(n address, s [uint8; n]) =
         i = i + 1
 
 main() =
-    txctrl.at(uart0 + 0x08).txen = true
+    <b>txctrl.at(uart0 + 0x08).txen = true</b>
     say("hello from the uart\n")</code></pre>
 </div>
 
+<div class="bits" style="--n: 16">
+<p class="title">txdata at 0x10013000</p>
+<div class="row">
+<span class="at">31:16</span>
+<div class="f set" style="--w: 1"><b>full</b><i>31</i></div>
+<div class="f res" style="--w: 15"><b>unused</b><i>30:16</i></div>
+</div>
+<div class="row">
+<span class="at">15:0</span>
+<div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
+<div class="f" style="--w: 8"><b>data</b><i>7:0</i></div>
+</div>
+<p class="title">txctrl at 0x10013008</p>
+<div class="row">
+<span class="at">31:16</span>
+<div class="f res" style="--w: 13"><b>rest</b><i>31:19</i></div>
+<div class="f" style="--w: 3"><b>txcnt</b><i>18:16</i></div>
+</div>
+<div class="row">
+<span class="at">15:0</span>
+<div class="f res" style="--w: 14"><b>unused</b><i>15:2</i></div>
+<div class="f" style="--w: 1"><b>nstop</b><i>1</i></div>
+<div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
+</div>
+</div>
+<p class="cap">The layouts that the records <code>txdata</code> and <code>txctrl</code> give. The
+filled cells are the two bits the marked lines reach.</p>
+
+<div class="pair">
 <div class="panel">
 <div class="bar">Serial output <span>qemu-system-riscv32 -M sifive_e</span></div>
 <pre><code>hello from the uart</code></pre>
 </div>
-
-<p><code>txctrl.at(uart0 + 0x08).txen = true</code> loads the control register, sets bit 0 and
-stores the register. <code>send</code> waits while the transmit queue is full and then writes the
-byte with one 32 bit store, since the registers of this UART take whole words.</p>
-
-<p><code>use board</code> loads the board file of the target, which gives the range of addresses
-that hold device registers. The checks call each function on small values before a build, and
-they set aside and list a function that reaches that range.</p>
-
 <div class="panel">
-<div class="bar">Report <span>ves debug --test --target riscv32-bare-sifive_e uart.ves</span></div>
+<div class="bar">Report <span>ves debug --test</span></div>
 <pre><code>uart.ves:14:1: set aside, send reaches a device
 uart.ves:24:1: set aside, main reaches a device
 0 proven, 0 tested, 0 functions tried on small values, 5 set aside</code></pre>
 </div>
+</div>
 
-<h2>A packet header</h2>
-
-<p>Firmware with a network stack reads its headers the same way. The record <code>ipv4</code>
-lists the fields of an IPv4 header in the order and width that RFC 791 gives them. The word
-<code>big</code> lays the record out in network byte order, so the program reads a header where
-it lies in memory.</p>
-
-<div class="bits" style="--n: 32">
-<div class="row">
-<span class="at">byte 0</span>
-<div class="f" style="--w: 4"><b>version</b><i>4 bits</i><u>4</u></div>
-<div class="f" style="--w: 4"><b>ihl</b><i>4 bits</i><u>5</u></div>
-<div class="f" style="--w: 8"><b>tos</b><i>8 bits</i><u>0</u></div>
-<div class="f" style="--w: 16"><b>length</b><i>16 bits</i><u>84</u></div>
-</div>
-<div class="row">
-<span class="at">byte 4</span>
-<div class="f" style="--w: 16"><b>id</b><i>16 bits</i><u>0x1c46</u></div>
-<div class="f" style="--w: 3"><b>flags</b><i>3 bits</i><u>0b010</u></div>
-<div class="f" style="--w: 13"><b>fragment</b><i>13 bits</i><u>0</u></div>
-</div>
-<div class="row">
-<span class="at">byte 8</span>
-<div class="f" style="--w: 8"><b>ttl</b><i>8 bits</i><u>64</u></div>
-<div class="f" style="--w: 8"><b>protocol</b><i>8 bits</i><u>1</u></div>
-<div class="f" style="--w: 16"><b>checksum</b><i>16 bits</i><u>0</u></div>
-</div>
-<div class="row">
-<span class="at">byte 12</span>
-<div class="f" style="--w: 32"><b>source</b><i>32 bits</i><u>192.168.0.1</u></div>
-</div>
-<div class="row">
-<span class="at">byte 16</span>
-<div class="f" style="--w: 32"><b>dest</b><i>32 bits</i><u>192.168.0.199</u></div>
-</div>
-</div>
-<p class="cap">The layout of <code>ipv4</code>, with the values of the 20 bytes in the program
-below.</p>
+<h3>The same two operations in C</h3>
 
 <div class="panel">
-<div class="bar">examples/packet.ves <span>960 bytes as an x86-64 Linux image</span></div>
-<pre><code>use out
+<div class="bar">uart.c <span>C11</span></div>
+<pre><code>#define UART0_TXDATA (*(volatile uint32_t *)0x10013000)
+#define UART0_TXCTRL (*(volatile uint32_t *)0x10013008)
+#define TXDATA_FULL (1u &lt;&lt; 31)
+#define TXCTRL_TXEN (1u &lt;&lt; 0)
 
-version_four(v version) ? v == 4
-header_whole(h ipv4) ? h.ihl &gt;= 5
-
-version = bits(4) unsigned ? version_four
-
-ipv4 = {
-    version version
-    ihl bits(4) unsigned
-    tos uint8
-    length uint16
-    id uint16
-    flags bits(3) unsigned
-    fragment bits(13) unsigned
-    ttl uint8
-    protocol uint8
-    checksum uint16
-    source uint32
-    dest uint32
-} big ? header_whole
-
-main() =
-    raw = [uint8; 20] {
-        0x45, 0x00, 0x00, 0x54, 0x1c, 0x46, 0x40, 0x00, 0x40, 0x01, 0x00, 0x00, 0xc0, 0xa8, 0x00,
-        0x01, 0xc0, 0xa8, 0x00, 0xc7
+    while (UART0_TXDATA &amp; TXDATA_FULL) {
     }
-    h = ipv4.at(addr(raw))
-    ipv4.passes(h) -&gt;
-        out.nat(uint64(h.length))
-        out.text(" bytes, ttl ")
-        out.nat(uint64(h.ttl))
-        out.text("\n")
-    | out.text("not an ipv4 header\n")</code></pre>
+    UART0_TXCTRL |= TXCTRL_TXEN;</code></pre>
 </div>
 
-<div class="panel">
-<div class="bar">Output <span>ves debug examples/packet.ves</span></div>
-<pre><code>84 bytes, ttl 64</code></pre>
-</div>
+<p>C leaves the order of bit fields in a struct to each compiler (C11, 6.7.2.1), so a C driver
+keeps the place of each field in a mask that the programmer writes. A Ves record holds the place
+of each field, and the build works out the shift and the mask.</p>
 
-<p><code>? header_whole</code> after the record names a rule that every <code>ipv4</code> value
-must pass. <code>ipv4.passes(h)</code> runs each rule of the type and of its fields on bytes that
-came from outside the program: <code>version_four</code> on the first four bits and
-<code>header_whole</code> on the record. The same source builds a 2,532 byte image for the SiFive
-E board and a 2,800 byte image for the ESP32-C3.</p>
-
-<h2>Types, rules and functions</h2>
-
-<p>A Ves file is a list of definitions. Each definition is a type, a rule or a function, and the
-mark after its name says which of the three it is.</p>
-
-<div class="scroll">
-<table>
-<tr><th>Definition</th><th>Kind</th><th>Meaning</th></tr>
-<tr>
-<td><pre><code>percent = uint8 ? small</code></pre></td>
-<td>Type</td>
-<td>A value of 8 bits that must pass the rule <code>small</code>.</td>
-</tr>
-<tr>
-<td><pre><code>small(x percent) ? x &lt;= 100</code></pre></td>
-<td>Rule</td>
-<td>A test with a name.</td>
-</tr>
-<tr>
-<td><pre><code>half(x uint32) = uint32
-    ? even(x)
-    x / 2</code></pre></td>
-<td>Function</td>
-<td>Takes a <code>uint32</code> that passes <code>even</code> and gives a <code>uint32</code>. The
-last line of the body is the value.</td>
-</tr>
-</table>
-</div>
-
-<p>A type says how big a value is and where its bits lie. Ves adds no header and no padding to a
-value, so one record describes a device register, a packet header or a file header bit for
-bit.</p>
-
-<h2>What the build checks</h2>
+<h2 id="checks">Checks during the build</h2>
 
 <p>Before the build writes an image, it calls each function on small values of its parameter
-types and runs every <code>check</code>. A <code>uint8</code> has 256 values and the build tries
-each one, so it reports <code>half_up</code> as proven. A <code>uint32</code> has 4,294,967,296
-values, so the build tries six of them and reports <code>triple</code> as tested.</p>
+types. A <code>uint8</code> has 256 values and the build tries each one. A <code>uint32</code>
+has 4,294,967,296 values, so the build tries six and reports <code>triple</code> as tested.</p>
 
 <div class="pair">
 <div class="panel">
-<div class="bar">tests/report/proven.ves</div>
+<div class="bar">proven.ves</div>
 <pre><code>use out
 
 half_up(x uint8) = uint8
@@ -264,16 +196,15 @@ main() =
 </div>
 <div class="panel">
 <div class="bar">Report <span>ves debug --test</span></div>
-<pre><code>tests/report/proven.ves:3:1: half_up proven over 256 cases
-tests/report/proven.ves:6:1: triple tested on 6 cases
-tests/report/proven.ves:9:1: set aside, main reaches the ground
-1 proven, 1 tested, 4 functions tried on small values, 11 set aside</code></pre>
+<pre><code>proven.ves:3:1: half_up proven over 256 cases
+proven.ves:6:1: triple tested on 6 cases
+proven.ves:9:1: set aside, main reaches the ground
+1 proven, 1 tested, 5 functions tried on small values, 13 set aside</code></pre>
 </div>
 </div>
 
-<p>A function that reaches the ground, as <code>main</code> does when it prints, is set aside and
-listed. A broken rule is a fault. The runner names the rule, the value that broke it and the
-call.</p>
+<p>A rule is a test with a name. A call that breaks a rule is a fault, and the runner names the
+rule, the value and the call.</p>
 
 <div class="pair">
 <div class="panel">
@@ -283,13 +214,13 @@ call.</p>
 even(x uint32) ? x % 2 == 0
 
 half(x uint32) = uint32
-    ? even(x)
+    <b>? even(x)</b>
     x / 2
 
 main() =
     out.nat(uint64(half(10)))
     out.text("\n")
-    _ = half(7)</code></pre>
+    <b>_ = half(7)</b></code></pre>
 </div>
 <div class="panel">
 <div class="bar">Output <span>ves debug half.ves</span></div>
@@ -304,51 +235,818 @@ half.ves:12:13: the call is here
 </div>
 
 <p><code>ves debug</code> tests every rule on every step. <code>ves release</code> writes an image
-with no rule tests, and <code>ves release --keep-rules</code> keeps each test the build could not
-prove.</p>
+with no rule tests, and <code>--keep-rules</code> keeps each test the build could not prove.</p>
 
-<h2>A DMA transfer as an assignment</h2>
+<h2 id="debugger">The debugger</h2>
+
+<p><code>ves debug</code> runs the program in the runner, which records the bytes each statement
+overwrites. The session stops at <code>run.stop()</code> with <code>sum</code> at 14, takes a new
+<code>square</code>, goes back to the start of <code>main</code> and runs again.</p>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">count.ves</div>
+<pre><code>use out
+use run
+
+square(x uint32) = uint32
+    y = x * x
+    y
+
+main() =
+    sum = uint32(0)
+    k = uint32(1)
+    while k &lt;= 3
+        sum = sum + square(k)
+        k = k + 1
+    <b>run.stop()</b>
+    out.nat(uint64(sum))
+    out.text("\n")</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Session <span>ves debug count.ves</span></div>
+<table class="session">
+<tr><th>Typed</th><th>Printed</th></tr>
+<tr><td></td><td>stop at count.ves:14</td></tr>
+<tr><td>sum</td><td>14</td></tr>
+<tr><td>square(x uint32) = uint32
+    x + 1</td><td></td></tr>
+<tr><td>back 40</td><td>the record ends 15 steps back from here<br>stop at count.ves:9</td></tr>
+<tr><td>go</td><td>stop at count.ves:14</td></tr>
+<tr><td>sum</td><td>9</td></tr>
+</table>
+</div>
+</div>
+
+<p>The first run adds 1, 4 and 9. The second run adds 2, 3 and 4. The runner works on the build
+machine, and debug on the board over a wire is planned as stage 16.</p>
+
+<h2 id="image">The image of hello, all 304 bytes</h2>
+
+<div class="panel">
+<div class="bar">hello <span>ves release hello.ves</span></div>
+<div class="image">
+<div class="hex">
+<s>0000</s>
+<i class="eh">7f</i>
+<i class="eh">45</i>
+<i class="eh">4c</i>
+<i class="eh">46</i>
+<i class="eh">02</i>
+<i class="eh">01</i>
+<i class="eh">01</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<s></s>
+<i class="eh">.</i>
+<i class="eh">E</i>
+<i class="eh">L</i>
+<i class="eh">F</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<s>0010</s>
+<i class="eh">02</i>
+<i class="eh">00</i>
+<i class="eh">3e</i>
+<i class="eh">00</i>
+<i class="eh">01</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">78</i>
+<i class="eh">00</i>
+<i class="eh">40</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<s></s>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">&gt;</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">x</i>
+<i class="eh">.</i>
+<i class="eh">@</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<s>0020</s>
+<i class="eh">40</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<s></s>
+<i class="eh">@</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<s>0030</s>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">40</i>
+<i class="eh">00</i>
+<i class="eh">38</i>
+<i class="eh">00</i>
+<i class="eh">01</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<i class="eh">00</i>
+<s></s>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">@</i>
+<i class="eh">.</i>
+<i class="eh">8</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<i class="eh">.</i>
+<s>0040</s>
+<i class="ph">01</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">07</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<s></s>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<s>0050</s>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">40</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">40</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<s></s>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">@</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">@</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<s>0060</s>
+<i class="ph">30</i>
+<i class="ph">01</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">38</i>
+<i class="ph">01</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<s></s>
+<i class="ph">0</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">8</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<s>0070</s>
+<i class="ph">00</i>
+<i class="ph">10</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="ph">00</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">e7</i>
+<i class="co">e8</i>
+<i class="co">98</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<s></s>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="ph">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>0080</s>
+<i class="co">e8</i>
+<i class="co">09</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">31</i>
+<i class="co">ff</i>
+<i class="co">b8</i>
+<i class="co">e7</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">0f</i>
+<i class="co">05</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">1</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<s>0090</s>
+<i class="co">3d</i>
+<i class="co">93</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">e8</i>
+<i class="co">01</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">c3</i>
+<i class="co">55</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">e5</i>
+<i class="co">48</i>
+<s></s>
+<i class="co">=</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">U</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<s>00a0</s>
+<i class="co">83</i>
+<i class="co">ec</i>
+<i class="co">08</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<i class="co">45</i>
+<i class="co">f8</i>
+<i class="co">50</i>
+<i class="co">57</i>
+<i class="co">5e</i>
+<i class="co">5f</i>
+<i class="co">b9</i>
+<i class="co">06</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">E</i>
+<i class="co">.</i>
+<i class="co">P</i>
+<i class="co">W</i>
+<i class="co">^</i>
+<i class="co">_</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>00b0</s>
+<i class="co">f3</i>
+<i class="co">a4</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<i class="co">7d</i>
+<i class="co">f8</i>
+<i class="co">be</i>
+<i class="co">06</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">e8</i>
+<i class="co">02</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">}</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>00c0</s>
+<i class="co">c9</i>
+<i class="co">c3</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">f8</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">f1</i>
+<i class="co">bf</i>
+<i class="co">01</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">be</i>
+<i class="co">01</i>
+<i class="co">00</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>00d0</s>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">45</i>
+<i class="co">31</i>
+<i class="co">c0</i>
+<i class="co">45</i>
+<i class="co">31</i>
+<i class="co">c9</i>
+<i class="co">31</i>
+<i class="co">d2</i>
+<i class="co">52</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">c2</i>
+<i class="co">e8</i>
+<i class="co">05</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">E</i>
+<i class="co">1</i>
+<i class="co">.</i>
+<i class="co">E</i>
+<i class="co">1</i>
+<i class="co">.</i>
+<i class="co">1</i>
+<i class="co">.</i>
+<i class="co">R</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>00e0</s>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">48</i>
+<i class="co">83</i>
+<i class="co">c4</i>
+<i class="co">08</i>
+<i class="co">c3</i>
+<i class="co">55</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">e5</i>
+<i class="co">53</i>
+<i class="co">48</i>
+<i class="co">8b</i>
+<i class="co">5d</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">U</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">S</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">]</i>
+<s>00f0</s>
+<i class="co">10</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">f8</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">f7</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">d6</i>
+<i class="co">48</i>
+<i class="co">89</i>
+<i class="co">ca</i>
+<i class="co">4d</i>
+<i class="co">89</i>
+<i class="co">c2</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">M</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<s>0100</s>
+<i class="co">4d</i>
+<i class="co">89</i>
+<i class="co">c8</i>
+<i class="co">49</i>
+<i class="co">89</i>
+<i class="co">d9</i>
+<i class="co">0f</i>
+<i class="co">05</i>
+<i class="co">eb</i>
+<i class="co">07</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<i class="co">65</i>
+<i class="co">f8</i>
+<i class="co">5b</i>
+<i class="co">5d</i>
+<s></s>
+<i class="co">M</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">I</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">e</i>
+<i class="co">.</i>
+<i class="co">[</i>
+<i class="co">]</i>
+<s>0110</s>
+<i class="co">c3</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<i class="co">65</i>
+<i class="co">f8</i>
+<i class="co">5b</i>
+<i class="co">5d</i>
+<i class="co">c3</i>
+<i class="co">48</i>
+<i class="co">8d</i>
+<i class="co">05</i>
+<i class="co">11</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">00</i>
+<i class="co">48</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">e</i>
+<i class="co">.</i>
+<i class="co">[</i>
+<i class="co">]</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">.</i>
+<i class="co">H</i>
+<s>0120</s>
+<i class="co">89</i>
+<i class="co">38</i>
+<i class="co">c3</i>
+<i class="pa">00</i>
+<i class="pa">00</i>
+<i class="pa">00</i>
+<i class="pa">00</i>
+<i class="pa">00</i>
+<i class="tx">68</i>
+<i class="tx">65</i>
+<i class="tx">6c</i>
+<i class="tx">6c</i>
+<i class="tx">6f</i>
+<i class="tx">0a</i>
+<i class="pa">00</i>
+<i class="pa">00</i>
+<s></s>
+<i class="co">.</i>
+<i class="co">8</i>
+<i class="co">.</i>
+<i class="pa">.</i>
+<i class="pa">.</i>
+<i class="pa">.</i>
+<i class="pa">.</i>
+<i class="pa">.</i>
+<i class="tx">h</i>
+<i class="tx">e</i>
+<i class="tx">l</i>
+<i class="tx">l</i>
+<i class="tx">o</i>
+<i class="tx">.</i>
+<i class="pa">.</i>
+<i class="pa">.</i>
+</div>
+<div class="key">
+<table>
+<tr><td class="eh">ELF header</td><td class="num">64</td></tr>
+<tr><td class="ph">Program header</td><td class="num">56</td></tr>
+<tr><td class="co">Code</td><td class="num">171</td></tr>
+<tr><td class="tx">hello and a line break</td><td class="num">6</td></tr>
+<tr><td class="pa">Padding</td><td class="num">7</td></tr>
+<tr><td>Bytes</td><td class="num">304</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<div class="scroll">
+<table>
+<tr><th>Hello for x86-64 Linux</th><th class="num">Bytes</th>
+<th class="num">Times the Ves image</th><th>Needs when it runs</th></tr>
+<tr><td>Ves</td><td class="num">304</td><td class="num">1</td><td>Nothing</td></tr>
+<tr><td>GCC 14.2 with no libc</td><td class="num">600</td><td class="num">2.0</td>
+<td>Nothing</td></tr>
+<tr><td>GCC 14.2 with glibc, dynamic</td><td class="num">14,472</td><td class="num">47.6</td>
+<td>The loader and <code>libc.so.6</code></td></tr>
+<tr><td>GCC 14.2 with glibc, static</td><td class="num">676,288</td>
+<td class="num">2,224.6</td><td>Nothing</td></tr>
+</table>
+</div>
+
+<p>The <a href="benchmarks.html">benchmarks</a> give the command and the source of each row, and
+the size of each example on each target.</p>
+
+<h2 id="dma">A DMA transfer as an assignment, planned for stage 13</h2>
 
 <pre><code>s = on tim5_update
     stamps = uint32.at(tim2 + 0x24)</code></pre>
 
-<p>The second line is an assignment like any other in Ves. Under <code>on tim5_update</code> the
-DMA engine of the chip makes it on each update event of TIM5, beside the processor, with no
-interrupt. The build picks the DMA stream from the board file and refuses a move the chip cannot
-make. The page on <a href="streams.html">DMA streams</a> maps the two lines onto the registers
-of an STM32F405. Streams are specified, and the compiler does not build them yet.</p>
-
-<h2>State of the work</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Part</th><th>State</th></tr>
-<tr><td>The compiler, written in Ves</td><td>Built. It compiles its own source, and a second
-build by the result gives the same file byte for byte.</td></tr>
-<tr><td>The runner behind <code>ves debug</code></td><td>Built. It interprets a program, tests
-every rule on every step, steps back and takes new definitions at its prompt.</td></tr>
-<tr><td>Checks on small values</td><td>Built. The report names each function and each
-<code>check</code> as proven or tested.</td></tr>
-<tr><td>x86-64 on Linux</td><td>Built.</td></tr>
-<tr><td>RV32 and RV64 on Linux</td><td>Built. The test suite runs the images under QEMU
-10.</td></tr>
-<tr><td>RV32 on bare metal</td><td>Built for QEMU's virt machine, the SiFive E, the Pico 2, the
-ESP32-C3 and the ESP32-C6.</td></tr>
-<tr><td>RV64 on bare metal</td><td>Built for QEMU's virt machine.</td></tr>
-<tr><td>AArch64</td><td>Planned, stage 9.</td></tr>
-<tr><td>Thumb-2 for Cortex-M, with the STM32 board</td><td>Planned, stage 10.</td></tr>
-<tr><td>AVR, with the ATmega328P</td><td>Planned, stage 11.</td></tr>
-<tr><td>UEFI on x86-64</td><td>Planned, stage 12.</td></tr>
-<tr><td>Streams, agents, tasks and threads</td><td>Planned, stage 13. The reference specifies
-them.</td></tr>
-<tr><td>Code as data and functions that run during the build</td><td>Planned, stage 14.</td></tr>
-<tr><td>Floats, 128 bit integers and vector registers</td><td>Planned, stage 15.</td></tr>
-<tr><td>Debug on the board over a wire</td><td>Planned, stage 16.</td></tr>
-</table>
-</div>
+<p>Under <code>on tim5_update</code> the DMA engine of the chip makes the assignment on each
+update event of TIM5, beside the processor, with no interrupt. The reference specifies it and
+the compiler does not accept <code>on</code> yet. The page on
+<a href="streams.html">DMA streams</a> maps the two lines onto the registers of an
+STM32F405.</p>
 </main>
+<aside class="side">
+<div class="box">
+<p class="bar">What Ves is</p>
+<p>Ves is a language for drivers, kernels, boot code and board firmware.</p>
+<p>The compiler is written in Ves. It builds itself, and the second build equals the first byte
+for byte.</p>
+</div>
+
+<div class="box">
+<p class="bar">Status</p>
+<p>Ves is closed source and has no release.</p>
+<table>
+<tr><td>Compiler</td><td>built</td></tr>
+<tr><td>Runner and debugger</td><td>built</td></tr>
+<tr><td>Checks on small values</td><td>built</td></tr>
+<tr><td>x86-64 and RISC-V</td><td>built</td></tr>
+</table>
+<table class="stages">
+<tr><td>9</td><td>AArch64</td></tr>
+<tr><td>10</td><td>Thumb-2 for Cortex-M, STM32</td></tr>
+<tr><td>11</td><td>AVR, ATmega328P</td></tr>
+<tr><td>12</td><td>UEFI on x86-64</td></tr>
+<tr><td>13</td><td>Streams, agents, tasks, threads</td></tr>
+<tr><td>14</td><td>Code as data</td></tr>
+<tr><td>15</td><td>Floats, 128 bit integers, vectors</td></tr>
+<tr><td>16</td><td>Debug on the board</td></tr>
+</table>
+<p>A number is the stage of the plan that builds the part.</p>
+</div>
+
+<div class="box">
+<p class="bar">Hello on each target <span>bytes</span></p>
+<table>
+<tr><td>x86_64-linux-pc</td><td>304</td></tr>
+<tr><td>riscv64-linux-qemu_virt</td><td>392</td></tr>
+<tr><td>riscv32-linux-qemu_virt</td><td>472</td></tr>
+<tr><td>riscv64-bare-qemu_virt</td><td>672</td></tr>
+<tr><td>riscv32-bare-qemu_virt</td><td>868</td></tr>
+<tr><td>riscv32-bare-sifive_e</td><td>764</td></tr>
+<tr><td>riscv32-bare-esp32c3</td><td>1,040</td></tr>
+<tr><td>riscv32-bare-esp32c6</td><td>1,040</td></tr>
+<tr><td>riscv32-bare-pico2</td><td>2,560</td></tr>
+</table>
+<p>The <a href="targets.html">targets</a> page gives the image format of each and how the test
+suite checks it.</p>
+</div>
+
+<div class="box">
+<p class="bar">Not in Ves</p>
+<ul>
+<li>Comments</li>
+<li>Pointers</li>
+<li>Overloading</li>
+<li><code>pub</code></li>
+<li>A garbage collector</li>
+<li>An optimiser for speed</li>
+<li>A tab at the start of a line</li>
+</ul>
+<p>The <a href="philosophy.html">philosophy</a> page gives the reason for each.</p>
+</div>
+
+<div class="box">
+<p class="bar">Measured</p>
+<p>17 December 2026, on a Ryzen 7 8845HS under Debian 13, with QEMU 10 and GCC 14.2.</p>
+</div>
+</aside>
+</div>
 <footer>
-<div class="wrap">Ves is closed source.</div>
+<div class="wrap">
+Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
+56 65 73, one row for each byte.
+</div>
 </footer>
 </body>
 </html>

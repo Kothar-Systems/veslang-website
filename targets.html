@@ -11,7 +11,35 @@
 <header class="band">
 <div class="wrap">
 <div>
-<a class="name" href="index.html">Ves</a>
+<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
+<span class="mark" aria-hidden="true">
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+<i class="on"></i>
+<i></i>
+<i></i>
+<i class="on"></i>
+<i class="on"></i>
+</span>
+<span class="name">Ves</span>
+</a>
 <p class="what">A language for drivers, kernels, boot code and board firmware.</p>
 </div>
 <table class="facts">
@@ -25,14 +53,15 @@
 <nav class="nav">
 <div class="wrap">
 <a href="index.html">Overview</a>
-<a href="streams.html">DMA streams</a>
 <a href="docs.html">Docs</a>
 <a href="targets.html" aria-current="page">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
+<a href="streams.html">DMA streams</a>
 <a href="philosophy.html">Philosophy</a>
 </div>
 </nav>
-<main class="wrap">
+<div class="wrap cols">
+<main>
 <h1>Targets</h1>
 
 <p>A target is <code>ARCH-GROUND-BOARD</code>, as in <code>riscv32-bare-pico2</code>. Three Ves
@@ -65,7 +94,7 @@ port.</td>
 
 <p>This command writes a UF2 file of 2,560 bytes for the RISC-V cores of the Pico 2.</p>
 
-<h2>Targets that build</h2>
+<h2 id="built">Targets that build</h2>
 
 <div class="scroll">
 <table>
@@ -126,7 +155,7 @@ copies to RAM at 0x4086B910</td>
 <p>QEMU 10 emulates no Pico 2 and no ESP32, so the suite runs no code for those three
 boards.</p>
 
-<h2>One source on six machines</h2>
+<h2 id="one-source">One source on six machines</h2>
 
 <p>The image of <code>examples/packet.ves</code> for each of these targets prints
 <code>84 bytes, ttl 64</code>: x86-64 Linux on the build machine, RV32 and RV64 Linux under QEMU
@@ -134,7 +163,7 @@ user mode, QEMU's virt machine at 32 and 64 bits, and QEMU's SiFive E. The examp
 <code>hello</code>, <code>slice</code> and <code>region</code> print the same output on all
 six.</p>
 
-<h2>Planned targets</h2>
+<h2 id="planned">Planned targets</h2>
 
 <div class="scroll">
 <table>
@@ -164,8 +193,51 @@ starts a PC.</td>
 </table>
 </div>
 </main>
+<aside class="side">
+<div class="box toc">
+<p class="bar">On this page</p>
+<nav>
+<a href="#built">Targets that build</a>
+<a href="#one-source">One source on six machines</a>
+<a href="#planned">Planned targets</a>
+</nav>
+</div>
+<div class="box">
+<p class="bar">Name of a target</p>
+<p><code>ARCH-GROUND-BOARD</code></p>
+<table>
+<tr><td>Arch</td><td>x86_64, riscv32, riscv64</td></tr>
+<tr><td>Ground</td><td>linux, bare</td></tr>
+<tr><td>Board</td><td>5 boards and pc</td></tr>
+</table>
+</div>
+
+<div class="box">
+<p class="bar">Checked by the test suite</p>
+<table>
+<tr><td>Run on the build machine</td><td>1</td></tr>
+<tr><td>Run under QEMU 10</td><td>5</td></tr>
+<tr><td>Compared with a stored image</td><td>3</td></tr>
+</table>
+</div>
+
+<div class="box">
+<p class="bar">Planned</p>
+<table class="stages">
+<tr><td>9</td><td>AArch64</td></tr>
+<tr><td>10</td><td>Thumb-2 for Cortex-M, STM32</td></tr>
+<tr><td>11</td><td>AVR, ATmega328P</td></tr>
+<tr><td>12</td><td>UEFI on x86-64</td></tr>
+</table>
+<p>A number is the stage of the plan that builds the target.</p>
+</div>
+</aside>
+</div>
 <footer>
-<div class="wrap">Ves is closed source.</div>
+<div class="wrap">
+Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
+56 65 73, one row for each byte.
+</div>
 </footer>
 </body>
 </html>

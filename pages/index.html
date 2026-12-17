@@ -1,8 +1,27 @@
-<h1>A UART driver in Ves</h1>
+<h1>What Ves does</h1>
 
-<p>The two records below are the transmit registers of the UART on the SiFive FE310, written
-field by field as the manual of the chip draws them. <code>txdata.at(uart0).full</code> reads bit
-31 of the register at 0x10013000, and the program holds no shift and no mask.</p>
+<ul class="claims">
+<li><a href="#driver">A device register is a record.</a>
+<code>txdata.at(uart0).full</code> reads bit 31 of the register at 0x10013000. The driver below
+holds no shift and no mask.</li>
+<li><a href="#checks">The build calls each function before it writes an image.</a> It tried
+<code>half_up</code> on all 256 values of a <code>uint8</code> and reports it as proven.</li>
+<li><a href="#debugger">The debugger steps back.</a> At a stop it takes a new definition of a
+function, undoes 15 statements and runs the program again.</li>
+<li><a href="#image">The compiler writes the whole image.</a> It uses no LLVM, assembler, linker
+or libc. Hello for x86-64 Linux is 304 bytes.</li>
+</ul>
+
+<h2 id="driver">A UART driver for the SiFive E</h2>
+
+<p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
+the manual of the chip draws them. The two marked lines read <code>full</code> and set
+<code>txen</code>.</p>
+
+<div class="panel">
+<div class="bar">uart.ves <span>21 lines of code, 628 bytes as an image</span></div>
+<pre><code>@@code uart.ves 15 25@@</code></pre>
+</div>
 
 <div class="bits" style="--n: 16">
 <p class="title">txdata at 0x10013000</p>
@@ -14,7 +33,7 @@ field by field as the manual of the chip draws them. <code>txdata.at(uart0).full
 <div class="row">
 <span class="at">15:0</span>
 <div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
+<div class="f" style="--w: 8"><b>data</b><i>7:0</i></div>
 </div>
 <p class="title">txctrl at 0x10013008</p>
 <div class="row">
@@ -29,130 +48,47 @@ field by field as the manual of the chip draws them. <code>txdata.at(uart0).full
 <div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
 </div>
 </div>
-<p class="cap">The layouts of <code>txdata</code> and <code>txctrl</code>. The program reads
-<code>full</code>, sets <code>txen</code> and writes each byte to <code>data</code>.</p>
+<p class="cap">The layouts that the records <code>txdata</code> and <code>txctrl</code> give. The
+filled cells are the two bits the marked lines reach.</p>
 
-<div class="panel">
-<div class="bar">uart.ves <span>628 bytes as an image for the SiFive E</span></div>
-<pre><code>@@code uart.ves@@</code></pre>
-</div>
-
+<div class="pair">
 <div class="panel">
 <div class="bar">Serial output <span>qemu-system-riscv32 -M sifive_e</span></div>
 <pre><code>hello from the uart</code></pre>
 </div>
-
-<p><code>txctrl.at(uart0 + 0x08).txen = true</code> loads the control register, sets bit 0 and
-stores the register. <code>send</code> waits while the transmit queue is full and then writes the
-byte with one 32 bit store, since the registers of this UART take whole words.</p>
-
-<p><code>use board</code> loads the board file of the target, which gives the range of addresses
-that hold device registers. The checks call each function on small values before a build, and
-they set aside and list a function that reaches that range.</p>
-
 <div class="panel">
-<div class="bar">Report <span>ves debug --test --target riscv32-bare-sifive_e uart.ves</span></div>
+<div class="bar">Report <span>ves debug --test</span></div>
 <pre><code>@@code uart.out@@</code></pre>
 </div>
+</div>
 
-<h2>A packet header</h2>
-
-<p>Firmware with a network stack reads its headers the same way. The record <code>ipv4</code>
-lists the fields of an IPv4 header in the order and width that RFC 791 gives them. The word
-<code>big</code> lays the record out in network byte order, so the program reads a header where
-it lies in memory.</p>
-
-<div class="bits" style="--n: 32">
-<div class="row">
-<span class="at">byte 0</span>
-<div class="f" style="--w: 4"><b>version</b><i>4 bits</i><u>4</u></div>
-<div class="f" style="--w: 4"><b>ihl</b><i>4 bits</i><u>5</u></div>
-<div class="f" style="--w: 8"><b>tos</b><i>8 bits</i><u>0</u></div>
-<div class="f" style="--w: 16"><b>length</b><i>16 bits</i><u>84</u></div>
-</div>
-<div class="row">
-<span class="at">byte 4</span>
-<div class="f" style="--w: 16"><b>id</b><i>16 bits</i><u>0x1c46</u></div>
-<div class="f" style="--w: 3"><b>flags</b><i>3 bits</i><u>0b010</u></div>
-<div class="f" style="--w: 13"><b>fragment</b><i>13 bits</i><u>0</u></div>
-</div>
-<div class="row">
-<span class="at">byte 8</span>
-<div class="f" style="--w: 8"><b>ttl</b><i>8 bits</i><u>64</u></div>
-<div class="f" style="--w: 8"><b>protocol</b><i>8 bits</i><u>1</u></div>
-<div class="f" style="--w: 16"><b>checksum</b><i>16 bits</i><u>0</u></div>
-</div>
-<div class="row">
-<span class="at">byte 12</span>
-<div class="f" style="--w: 32"><b>source</b><i>32 bits</i><u>192.168.0.1</u></div>
-</div>
-<div class="row">
-<span class="at">byte 16</span>
-<div class="f" style="--w: 32"><b>dest</b><i>32 bits</i><u>192.168.0.199</u></div>
-</div>
-</div>
-<p class="cap">The layout of <code>ipv4</code>, with the values of the 20 bytes in the program
-below.</p>
+<h3>The same two operations in C</h3>
 
 <div class="panel">
-<div class="bar">examples/packet.ves <span>960 bytes as an x86-64 Linux image</span></div>
-<pre><code>@@code packet.ves@@</code></pre>
+<div class="bar">uart.c <span>C11</span></div>
+<pre><code>#define UART0_TXDATA (*(volatile uint32_t *)0x10013000)
+#define UART0_TXCTRL (*(volatile uint32_t *)0x10013008)
+#define TXDATA_FULL (1u &lt;&lt; 31)
+#define TXCTRL_TXEN (1u &lt;&lt; 0)
+
+    while (UART0_TXDATA &amp; TXDATA_FULL) {
+    }
+    UART0_TXCTRL |= TXCTRL_TXEN;</code></pre>
 </div>
 
-<div class="panel">
-<div class="bar">Output <span>ves debug examples/packet.ves</span></div>
-<pre><code>84 bytes, ttl 64</code></pre>
-</div>
+<p>C leaves the order of bit fields in a struct to each compiler (C11, 6.7.2.1), so a C driver
+keeps the place of each field in a mask that the programmer writes. A Ves record holds the place
+of each field, and the build works out the shift and the mask.</p>
 
-<p><code>? header_whole</code> after the record names a rule that every <code>ipv4</code> value
-must pass. <code>ipv4.passes(h)</code> runs each rule of the type and of its fields on bytes that
-came from outside the program: <code>version_four</code> on the first four bits and
-<code>header_whole</code> on the record. The same source builds a 2,532 byte image for the SiFive
-E board and a 2,800 byte image for the ESP32-C3.</p>
-
-<h2>Types, rules and functions</h2>
-
-<p>A Ves file is a list of definitions. Each definition is a type, a rule or a function, and the
-mark after its name says which of the three it is.</p>
-
-<div class="scroll">
-<table>
-<tr><th>Definition</th><th>Kind</th><th>Meaning</th></tr>
-<tr>
-<td><pre><code>percent = uint8 ? small</code></pre></td>
-<td>Type</td>
-<td>A value of 8 bits that must pass the rule <code>small</code>.</td>
-</tr>
-<tr>
-<td><pre><code>small(x percent) ? x &lt;= 100</code></pre></td>
-<td>Rule</td>
-<td>A test with a name.</td>
-</tr>
-<tr>
-<td><pre><code>half(x uint32) = uint32
-    ? even(x)
-    x / 2</code></pre></td>
-<td>Function</td>
-<td>Takes a <code>uint32</code> that passes <code>even</code> and gives a <code>uint32</code>. The
-last line of the body is the value.</td>
-</tr>
-</table>
-</div>
-
-<p>A type says how big a value is and where its bits lie. Ves adds no header and no padding to a
-value, so one record describes a device register, a packet header or a file header bit for
-bit.</p>
-
-<h2>What the build checks</h2>
+<h2 id="checks">Checks during the build</h2>
 
 <p>Before the build writes an image, it calls each function on small values of its parameter
-types and runs every <code>check</code>. A <code>uint8</code> has 256 values and the build tries
-each one, so it reports <code>half_up</code> as proven. A <code>uint32</code> has 4,294,967,296
-values, so the build tries six of them and reports <code>triple</code> as tested.</p>
+types. A <code>uint8</code> has 256 values and the build tries each one. A <code>uint32</code>
+has 4,294,967,296 values, so the build tries six and reports <code>triple</code> as tested.</p>
 
 <div class="pair">
 <div class="panel">
-<div class="bar">tests/report/proven.ves</div>
+<div class="bar">proven.ves</div>
 <pre><code>@@code proven.ves@@</code></pre>
 </div>
 <div class="panel">
@@ -161,14 +97,13 @@ values, so the build tries six of them and reports <code>triple</code> as tested
 </div>
 </div>
 
-<p>A function that reaches the ground, as <code>main</code> does when it prints, is set aside and
-listed. A broken rule is a fault. The runner names the rule, the value that broke it and the
-call.</p>
+<p>A rule is a test with a name. A call that breaks a rule is a fault, and the runner names the
+rule, the value and the call.</p>
 
 <div class="pair">
 <div class="panel">
 <div class="bar">half.ves</div>
-<pre><code>@@code half.ves@@</code></pre>
+<pre><code>@@code half.ves 6 12@@</code></pre>
 </div>
 <div class="panel">
 <div class="bar">Output <span>ves debug half.ves</span></div>
@@ -177,45 +112,80 @@ call.</p>
 </div>
 
 <p><code>ves debug</code> tests every rule on every step. <code>ves release</code> writes an image
-with no rule tests, and <code>ves release --keep-rules</code> keeps each test the build could not
-prove.</p>
+with no rule tests, and <code>--keep-rules</code> keeps each test the build could not prove.</p>
 
-<h2>A DMA transfer as an assignment</h2>
+<h2 id="debugger">The debugger</h2>
+
+<p><code>ves debug</code> runs the program in the runner, which records the bytes each statement
+overwrites. The session stops at <code>run.stop()</code> with <code>sum</code> at 14, takes a new
+<code>square</code>, goes back to the start of <code>main</code> and runs again.</p>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">count.ves</div>
+<pre><code>@@code count.ves 14@@</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Session <span>ves debug count.ves</span></div>
+<table class="session">
+<tr><th>Typed</th><th>Printed</th></tr>
+<tr><td></td><td>stop at count.ves:14</td></tr>
+<tr><td>sum</td><td>14</td></tr>
+<tr><td>square(x uint32) = uint32
+    x + 1</td><td></td></tr>
+<tr><td>back 40</td><td>the record ends 15 steps back from here<br>stop at count.ves:9</td></tr>
+<tr><td>go</td><td>stop at count.ves:14</td></tr>
+<tr><td>sum</td><td>9</td></tr>
+</table>
+</div>
+</div>
+
+<p>The first run adds 1, 4 and 9. The second run adds 2, 3 and 4. The runner works on the build
+machine, and debug on the board over a wire is planned as stage 16.</p>
+
+<h2 id="image">The image of hello, all 304 bytes</h2>
+
+<div class="panel">
+<div class="bar">hello <span>ves release hello.ves</span></div>
+<div class="image">
+@@hex hello.bin@@
+<div class="key">
+<table>
+<tr><td class="eh">ELF header</td><td class="num">64</td></tr>
+<tr><td class="ph">Program header</td><td class="num">56</td></tr>
+<tr><td class="co">Code</td><td class="num">171</td></tr>
+<tr><td class="tx">hello and a line break</td><td class="num">6</td></tr>
+<tr><td class="pa">Padding</td><td class="num">7</td></tr>
+<tr><td>Bytes</td><td class="num">304</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<div class="scroll">
+<table>
+<tr><th>Hello for x86-64 Linux</th><th class="num">Bytes</th>
+<th class="num">Times the Ves image</th><th>Needs when it runs</th></tr>
+<tr><td>Ves</td><td class="num">304</td><td class="num">1</td><td>Nothing</td></tr>
+<tr><td>GCC 14.2 with no libc</td><td class="num">600</td><td class="num">2.0</td>
+<td>Nothing</td></tr>
+<tr><td>GCC 14.2 with glibc, dynamic</td><td class="num">14,472</td><td class="num">47.6</td>
+<td>The loader and <code>libc.so.6</code></td></tr>
+<tr><td>GCC 14.2 with glibc, static</td><td class="num">676,288</td>
+<td class="num">2,224.6</td><td>Nothing</td></tr>
+</table>
+</div>
+
+<p>The <a href="benchmarks.html">benchmarks</a> give the command and the source of each row, and
+the size of each example on each target.</p>
+
+<h2 id="dma">A DMA transfer as an assignment, planned for stage 13</h2>
 
 <pre><code>s = on tim5_update
     stamps = uint32.at(tim2 + 0x24)</code></pre>
 
-<p>The second line is an assignment like any other in Ves. Under <code>on tim5_update</code> the
-DMA engine of the chip makes it on each update event of TIM5, beside the processor, with no
-interrupt. The build picks the DMA stream from the board file and refuses a move the chip cannot
-make. The page on <a href="streams.html">DMA streams</a> maps the two lines onto the registers
-of an STM32F405. Streams are specified, and the compiler does not build them yet.</p>
-
-<h2>State of the work</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Part</th><th>State</th></tr>
-<tr><td>The compiler, written in Ves</td><td>Built. It compiles its own source, and a second
-build by the result gives the same file byte for byte.</td></tr>
-<tr><td>The runner behind <code>ves debug</code></td><td>Built. It interprets a program, tests
-every rule on every step, steps back and takes new definitions at its prompt.</td></tr>
-<tr><td>Checks on small values</td><td>Built. The report names each function and each
-<code>check</code> as proven or tested.</td></tr>
-<tr><td>x86-64 on Linux</td><td>Built.</td></tr>
-<tr><td>RV32 and RV64 on Linux</td><td>Built. The test suite runs the images under QEMU
-10.</td></tr>
-<tr><td>RV32 on bare metal</td><td>Built for QEMU's virt machine, the SiFive E, the Pico 2, the
-ESP32-C3 and the ESP32-C6.</td></tr>
-<tr><td>RV64 on bare metal</td><td>Built for QEMU's virt machine.</td></tr>
-<tr><td>AArch64</td><td>Planned, stage 9.</td></tr>
-<tr><td>Thumb-2 for Cortex-M, with the STM32 board</td><td>Planned, stage 10.</td></tr>
-<tr><td>AVR, with the ATmega328P</td><td>Planned, stage 11.</td></tr>
-<tr><td>UEFI on x86-64</td><td>Planned, stage 12.</td></tr>
-<tr><td>Streams, agents, tasks and threads</td><td>Planned, stage 13. The reference specifies
-them.</td></tr>
-<tr><td>Code as data and functions that run during the build</td><td>Planned, stage 14.</td></tr>
-<tr><td>Floats, 128 bit integers and vector registers</td><td>Planned, stage 15.</td></tr>
-<tr><td>Debug on the board over a wire</td><td>Planned, stage 16.</td></tr>
-</table>
-</div>
+<p>Under <code>on tim5_update</code> the DMA engine of the chip makes the assignment on each
+update event of TIM5, beside the processor, with no interrupt. The reference specifies it and
+the compiler does not accept <code>on</code> yet. The page on
+<a href="streams.html">DMA streams</a> maps the two lines onto the registers of an
+STM32F405.</p>
