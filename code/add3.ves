@@ -1,0 +1,13 @@
+use out
+
+add3(a int64, b int64, c int64) = int64
+    asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)
+        add x, y
+        add x, z
+        x
+
+check add3(1, 2, 3) == 6
+
+main() =
+    out.int(add3(40, 1, 1))
+    out.text("\n")

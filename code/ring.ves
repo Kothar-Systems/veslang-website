@@ -1,0 +1,23 @@
+use board
+use ground
+
+cr3 = {
+    low bits(6) unsigned
+    dmar bool
+    dmat bool
+    rest bits(24) unsigned
+} little
+
+usart1 = address(0x40011000)
+
+ring [uint8; 16]
+
+main() =
+    cr3.at(usart1 + 0x14).dmar = true
+[[b]]    rx = on every usart1_rx
+        ring = uint8.at(usart1 + 0x04)[[/b]]
+    seen = address(0)
+    while true
+        while seen != board.moved(addr(rx))
+            ground.put(addr(ring[seen]), 1)
+            seen = (seen + 1) % 16

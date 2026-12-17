@@ -1,0 +1,14 @@
+light = red | amber | green
+
+next(l light) = light
+    when l
+        red -> green
+        green -> amber
+        amber -> red
+
+check next(red) == green
+check all l light -> next(next(next(l))) == l
+check all a uint8 -> uint8.wrap(a + 1) != a
+
+main() =
+    _ = next(red)

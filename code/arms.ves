@@ -1,0 +1,25 @@
+lines uint32
+cols uint32
+
+clamp(x uint32, top uint32) = uint32
+    x > top -> top
+    x
+
+count(c uint8) =
+    c == '\n' ->
+        lines = lines + 1
+        cols = 0
+    | cols = cols + 1
+
+area(s shape) = uint64
+    when s
+        dot -> 0
+        square(n) -> uint64(n) * uint64(n)
+        rect(r) -> uint64(r.w) * uint64(r.h)
+
+pair(a level, b level) = uint8
+    when a, b
+        low, low -> 1
+        low, any -> 2
+        any, high -> 3
+        _ -> 4

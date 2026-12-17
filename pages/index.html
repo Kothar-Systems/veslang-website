@@ -1,0 +1,163 @@
+<h1>An IPv4 header in Ves</h1>
+
+<p>The record <code>ipv4</code> lists the fields of an IPv4 header in the order and width that
+RFC 791 gives them. The word <code>big</code> lays the record out in network byte order, so the
+program reads a header where it lies in memory and writes no shift and no mask.</p>
+
+<div class="bits" style="--n: 32">
+<div class="row">
+<span class="at">byte 0</span>
+<div class="f" style="--w: 4"><b>version</b><i>4 bits</i><u>4</u></div>
+<div class="f" style="--w: 4"><b>ihl</b><i>4 bits</i><u>5</u></div>
+<div class="f" style="--w: 8"><b>tos</b><i>8 bits</i><u>0</u></div>
+<div class="f" style="--w: 16"><b>length</b><i>16 bits</i><u>84</u></div>
+</div>
+<div class="row">
+<span class="at">byte 4</span>
+<div class="f" style="--w: 16"><b>id</b><i>16 bits</i><u>0x1c46</u></div>
+<div class="f" style="--w: 3"><b>flags</b><i>3 bits</i><u>0b010</u></div>
+<div class="f" style="--w: 13"><b>fragment</b><i>13 bits</i><u>0</u></div>
+</div>
+<div class="row">
+<span class="at">byte 8</span>
+<div class="f" style="--w: 8"><b>ttl</b><i>8 bits</i><u>64</u></div>
+<div class="f" style="--w: 8"><b>protocol</b><i>8 bits</i><u>1</u></div>
+<div class="f" style="--w: 16"><b>checksum</b><i>16 bits</i><u>0</u></div>
+</div>
+<div class="row">
+<span class="at">byte 12</span>
+<div class="f" style="--w: 32"><b>source</b><i>32 bits</i><u>192.168.0.1</u></div>
+</div>
+<div class="row">
+<span class="at">byte 16</span>
+<div class="f" style="--w: 32"><b>dest</b><i>32 bits</i><u>192.168.0.199</u></div>
+</div>
+</div>
+<p class="cap">The layout of <code>ipv4</code>, with the values of the 20 bytes in the program
+below.</p>
+
+<div class="panel">
+<div class="bar">examples/packet.ves <span>960 bytes as an x86-64 Linux image</span></div>
+<pre><code>@@code packet.ves@@</code></pre>
+</div>
+
+<div class="panel">
+<div class="bar">Output <span>ves debug examples/packet.ves</span></div>
+<pre><code>84 bytes, ttl 64</code></pre>
+</div>
+
+<p><code>? header_whole</code> after the record names a rule that every <code>ipv4</code> value
+must pass. <code>ipv4.passes(h)</code> runs each rule of the type and of its fields on bytes that
+came from outside the program: <code>version_four</code> on the first four bits and
+<code>header_whole</code> on the record. The same source builds a 2,532 byte image for the SiFive
+E board and a 2,800 byte image for the ESP32-C3.</p>
+
+<h2>Types, rules and functions</h2>
+
+<p>A Ves file is a list of definitions. Each definition is a type, a rule or a function, and the
+mark after its name says which of the three it is.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Definition</th><th>Kind</th><th>Meaning</th></tr>
+<tr>
+<td><pre><code>percent = uint8 ? small</code></pre></td>
+<td>Type</td>
+<td>A value of 8 bits that must pass the rule <code>small</code>.</td>
+</tr>
+<tr>
+<td><pre><code>small(x percent) ? x &lt;= 100</code></pre></td>
+<td>Rule</td>
+<td>A test with a name.</td>
+</tr>
+<tr>
+<td><pre><code>half(x uint32) = uint32
+    ? even(x)
+    x / 2</code></pre></td>
+<td>Function</td>
+<td>Takes a <code>uint32</code> that passes <code>even</code> and gives a <code>uint32</code>. The
+last line of the body is the value.</td>
+</tr>
+</table>
+</div>
+
+<p>A type says how big a value is and where its bits lie. Ves adds no header and no padding to a
+value, so one record describes a device register, a packet header or a file header bit for
+bit.</p>
+
+<h2>What the build checks</h2>
+
+<p>Before the build writes an image, it calls each function on small values of its parameter
+types and runs every <code>check</code>. A <code>uint8</code> has 256 values and the build tries
+each one, so it reports <code>half_up</code> as proven. A <code>uint32</code> has 4,294,967,296
+values, so the build tries six of them and reports <code>triple</code> as tested.</p>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">tests/report/proven.ves</div>
+<pre><code>@@code proven.ves@@</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Report <span>ves debug --test</span></div>
+<pre><code>@@code proven.out@@</code></pre>
+</div>
+</div>
+
+<p>A function that reaches the ground, as <code>main</code> does when it prints, is set aside and
+listed. A broken rule is a fault. The runner names the rule, the value that broke it and the
+call.</p>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">half.ves</div>
+<pre><code>@@code half.ves@@</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output <span>ves debug half.ves</span></div>
+<pre><code>@@code half.out@@</code></pre>
+</div>
+</div>
+
+<p><code>ves debug</code> tests every rule on every step. <code>ves release</code> writes an image
+with no rule tests, and <code>ves release --keep-rules</code> keeps each test the build could not
+prove.</p>
+
+<h2>A DMA transfer as an assignment</h2>
+
+<pre><code>s = on tim5_update
+    stamps = uint32.at(tim2 + 0x24)</code></pre>
+
+<p>The second line is an assignment like any other in Ves. Under <code>on tim5_update</code> the
+DMA engine of the chip makes it on each update event of TIM5, beside the processor, with no
+interrupt. The build picks the DMA stream from the board file and refuses a move the chip cannot
+make. The page on <a href="streams.html">DMA streams</a> maps the two lines onto the registers
+of an STM32F405. Streams are specified, and the compiler does not build them yet.</p>
+
+<h2>State of the work</h2>
+
+<div class="scroll">
+<table>
+<tr><th>Part</th><th>State</th></tr>
+<tr><td>The compiler, written in Ves</td><td>Built. It compiles its own 12,220 lines, and a
+second build by the result gives the same 518,888 bytes.</td></tr>
+<tr><td>The runner behind <code>ves debug</code></td><td>Built. It interprets a program, tests
+every rule on every step, steps back and takes new definitions at its prompt.</td></tr>
+<tr><td>Checks on small values</td><td>Built. The report names each function and each
+<code>check</code> as proven or tested.</td></tr>
+<tr><td>x86-64 on Linux</td><td>Built.</td></tr>
+<tr><td>RV32 and RV64 on Linux</td><td>Built. The test suite runs the images under QEMU
+10.</td></tr>
+<tr><td>RV32 on bare metal</td><td>Built for QEMU's virt machine, the SiFive E, the Pico 2, the
+ESP32-C3 and the ESP32-C6.</td></tr>
+<tr><td>RV64 on bare metal</td><td>Built for QEMU's virt machine.</td></tr>
+<tr><td>AArch64</td><td>Planned, stage 9.</td></tr>
+<tr><td>Thumb-2 for Cortex-M, with the STM32 board</td><td>Planned, stage 10.</td></tr>
+<tr><td>AVR, with the ATmega328P</td><td>Planned, stage 11.</td></tr>
+<tr><td>UEFI on x86-64</td><td>Planned, stage 12.</td></tr>
+<tr><td>Streams, agents, tasks and threads</td><td>Planned, stage 13. The reference specifies
+them.</td></tr>
+<tr><td>Code as data and functions that run during the build</td><td>Planned, stage 14.</td></tr>
+<tr><td>Floats, 128 bit integers and vector registers</td><td>Planned, stage 15.</td></tr>
+<tr><td>Debug on the board over a wire</td><td>Planned, stage 16.</td></tr>
+</table>
+</div>

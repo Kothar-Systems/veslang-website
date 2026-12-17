@@ -1,0 +1,34 @@
+use board
+use out
+
+clocks = {
+    tim2 bool
+    tim3 bool
+    tim4 bool
+    tim5 bool
+    rest bits(28) unsigned
+} little
+control = { cen bool, rest bits(31) unsigned } little
+requests = { low uint8, ude bool, rest bits(23) unsigned } little
+
+apb1enr = address(0x40023840)
+tim2 = address(0x40000000)
+tim5 = address(0x40000c00)
+
+stamps [uint32; 8]
+
+main() =
+    clocks.at(apb1enr).tim2 = true
+    clocks.at(apb1enr).tim5 = true
+    uint32.at(tim5 + 0x2c) = 999
+    requests.at(tim5 + 0x0c).ude = true
+[[b]]    s = on tim5_update
+        stamps = uint32.at(tim2 + 0x24)[[/b]]
+    control.at(tim2).cen = true
+    control.at(tim5).cen = true
+    while board.moved(addr(s)) < 8
+    i = address(1)
+    while i < 8
+        out.nat(uint64(stamps[i] - stamps[i - 1]))
+        out.text("\n")
+        i = i + 1

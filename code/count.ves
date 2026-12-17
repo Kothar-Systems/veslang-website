@@ -1,0 +1,16 @@
+use out
+use run
+
+square(x uint32) = uint32
+    y = x * x
+    y
+
+main() =
+    sum = uint32(0)
+    k = uint32(1)
+    while k <= 3
+        sum = sum + square(k)
+        k = k + 1
+    run.stop()
+    out.nat(uint64(sum))
+    out.text("\n")

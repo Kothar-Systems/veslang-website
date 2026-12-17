@@ -1,0 +1,9 @@
+light = red | amber | green
+
+next(l light) = light
+    when l
+        red -> green
+        green -> amber
+
+main() =
+    _ = next(red)

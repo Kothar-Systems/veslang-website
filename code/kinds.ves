@@ -1,0 +1,10 @@
+small(x percent) ? x <= 100
+even(x uint32) ? x % 2 == 0
+twice(x uint32, r uint32) ? r * 2 == x
+
+percent = uint8 ? small
+
+half(x uint32) = uint32
+    ? even(x)
+    ? twice(x, result)
+    x / 2

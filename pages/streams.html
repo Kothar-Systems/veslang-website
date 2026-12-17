@@ -1,0 +1,194 @@
+<h1>DMA written as an assignment</h1>
+
+<p>A DMA transfer copies data between a peripheral and memory each time the peripheral raises a
+request, while the processor runs other code. In C the transfer is a set of writes to the
+registers of the DMA controller, and no line of the source reads as a copy. In Ves the transfer
+is an assignment under the word <code>on</code>.</p>
+
+<p>The language reference specifies streams, and the build plan schedules them as stage 13
+together with the STM32 board file. The compiler today does not accept <code>on</code>.</p>
+
+<h2>One assignment, run by the processor or by the DMA engine</h2>
+
+<div class="pair">
+<div class="panel">
+<div class="bar">Run once by the processor</div>
+<pre><code>stamps[0] = uint32.at(tim2 + 0x24)</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Run by the DMA engine on each TIM5 update</div>
+<pre><code>s = on tim5_update
+    stamps = uint32.at(tim2 + 0x24)</code></pre>
+</div>
+</div>
+
+<p><code>uint32.at(tim2 + 0x24)</code> is the counter register of TIM2. The statement on the left
+copies the counter into one item of <code>stamps</code> when the processor reaches it. The
+statement on the right starts a stream. From then on the DMA engine copies the counter into the
+next item of <code>stamps</code> on each update event of TIM5. The program goes on at the next
+line as soon as the stream starts. A move raises no interrupt and runs no code of the
+program.</p>
+
+<p>The line under <code>on</code> has the form of every assignment in Ves: a place,
+<code>=</code> and a value. <code>s</code> holds the stream, and the program reads its progress
+and ends it through <code>s</code>.</p>
+
+<h2>A program that logs TIM2 on each TIM5 update</h2>
+
+<div class="panel">
+<div class="bar">sample.ves <span>STM32F405</span></div>
+<pre><code>@@code stream.ves@@</code></pre>
+</div>
+
+<p>TIM5 counts to 999 and starts again, and each new start is an update event. The line
+<code>requests.at(tim5 + 0x0c).ude = true</code> sets UDE in the DIER register of TIM5, which
+lets the update event raise a DMA request. <code>board.moved(addr(s))</code> gives the number of
+items that have moved, and the program waits until it gives 8.</p>
+
+<p>The compiler today builds every line of this program other than the two lines of the stream
+and the call of <code>board.moved</code>.</p>
+
+<h2>What the build reads from the two lines</h2>
+
+<p>On the STM32F405 a DMA stream has four registers: a control register, a count, a peripheral
+address and a memory address. The build fills each of them from the request, the two types and
+the two addresses.</p>
+
+<div class="scroll">
+<table>
+<tr><th>Part of the source</th><th>What the build reads</th><th>Register field</th></tr>
+<tr>
+<td><code>on tim5_update</code></td>
+<td>The request. The board file lists the streams that serve it: DMA1 stream 0 and DMA1 stream
+6, both on channel 6. The build takes stream 0.</td>
+<td>CHSEL = 6</td>
+</tr>
+<tr>
+<td><code>uint32.at(tim2 + 0x24)</code></td>
+<td>One place at a fixed address inside the board's device range.</td>
+<td>S0PAR = 0x40000024<br>PINC = 0</td>
+</tr>
+<tr>
+<td><code>stamps</code></td>
+<td>A top level <code>[uint32; 8]</code> in RAM. The address steps after each move, and one pass
+has 8 items.</td>
+<td>S0M0AR = address of <code>stamps</code><br>MINC = 1<br>S0NDTR = 8</td>
+</tr>
+<tr>
+<td>The type <code>uint32</code> on both sides</td>
+<td>One item is 32 bits.</td>
+<td>PSIZE = 2<br>MSIZE = 2</td>
+</tr>
+<tr>
+<td>A device register on the right, RAM on the left</td>
+<td>The move runs from the peripheral to memory.</td>
+<td>DIR = 0</td>
+</tr>
+<tr>
+<td><code>on</code> with no <code>every</code></td>
+<td>The stream makes one pass and ends.</td>
+<td>CIRC = 0</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>A <code>once</code> value of the type <code>board.stream</code>. The stream runs from this
+line until <code>board.stop(s)</code> takes it or its scope ends.</td>
+<td>EN = 1, then EN = 0</td>
+</tr>
+</table>
+</div>
+
+<div class="bits" style="--n: 16">
+<div class="row">
+<span class="at">31:16</span>
+<div class="f res" style="--w: 4"><b>reserved</b><i>31:28</i><u>0000</u></div>
+<div class="f set" style="--w: 3"><b>CHSEL</b><i>27:25</i><u>110</u></div>
+<div class="f" style="--w: 2"><b>MBURST</b><i>24:23</i><u>00</u></div>
+<div class="f" style="--w: 2"><b>PBURST</b><i>22:21</i><u>00</u></div>
+<div class="f res" style="--w: 1"><b>res.</b><i>20</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>CT</b><i>19</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>DBM</b><i>18</i><u>0</u></div>
+<div class="f" style="--w: 2"><b>PL</b><i>17:16</i><u>00</u></div>
+</div>
+<div class="row">
+<span class="at">15:0</span>
+<div class="f" style="--w: 1"><b>PINCOS</b><i>15</i><u>0</u></div>
+<div class="f set" style="--w: 2"><b>MSIZE</b><i>14:13</i><u>10</u></div>
+<div class="f set" style="--w: 2"><b>PSIZE</b><i>12:11</i><u>10</u></div>
+<div class="f set" style="--w: 1"><b>MINC</b><i>10</i><u>1</u></div>
+<div class="f set" style="--w: 1"><b>PINC</b><i>9</i><u>0</u></div>
+<div class="f set" style="--w: 1"><b>CIRC</b><i>8</i><u>0</u></div>
+<div class="f set" style="--w: 2"><b>DIR</b><i>7:6</i><u>00</u></div>
+<div class="f" style="--w: 1"><b>PFCTRL</b><i>5</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>TCIE</b><i>4</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>HTIE</b><i>3</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>TEIE</b><i>2</i><u>0</u></div>
+<div class="f" style="--w: 1"><b>DMEIE</b><i>1</i><u>0</u></div>
+<div class="f set" style="--w: 1"><b>EN</b><i>0</i><u>1</u></div>
+</div>
+</div>
+<p class="cap">DMA_S0CR for the stream above, value 0x0C005401. The assignment sets the shaded
+fields. TCIE, HTIE, TEIE and DMEIE are 0, so the transfer raises no interrupt.</p>
+
+<h2>The same transfer in C</h2>
+
+<p>The C below starts the same transfer with the names of the CMSIS header for the STM32F405.
+The programmer finds stream 0 and channel 6 in the DMA1 request mapping table of the reference
+manual RM0090 and works out each field of the control register by hand.</p>
+
+<div class="panel">
+<div class="bar">sample.c <span>STM32F405, CMSIS</span></div>
+<pre><code>@@code stream.c@@</code></pre>
+</div>
+
+<h2>A ring filled from a serial port</h2>
+
+<div class="panel">
+<div class="bar">echo.ves <span>STM32F405, pin and receiver setup left out</span></div>
+<pre><code>@@code ring.ves@@</code></pre>
+</div>
+
+<p><code>on every</code> starts the pass again each time it ends, which on the STM32 is the
+circular mode of the DMA stream, CIRC = 1. The stream stores each byte that USART1 receives in
+the next item of <code>ring</code>, and <code>board.moved(addr(rx))</code> gives the number of
+items of the current pass that have moved. The loop writes out each new byte, and the program
+holds no interrupt routine. On the STM32F405 the request <code>usart1_rx</code> is served by DMA2
+stream 2 and DMA2 stream 5 on channel 4.</p>
+
+<h2>Moves the build refuses</h2>
+
+<p>The build gives each <code>on</code> a DMA stream of its own. It takes the first stream that
+passes the board's rules for the request, both addresses and the item size. The same search
+picks a machine register for an operand of an <code>asm</code> block. When no stream passes, the
+build stops and names the rule that failed.</p>
+
+<ul>
+<li>Two DMA streams serve the update event of TIM5 on the STM32F405. A program with three
+<code>on tim5_update</code> statements does not build.</li>
+<li>Only DMA2 copies memory to memory on the STM32F405. A stream on the request
+<code>now</code>, which asks for each move as soon as the bus allows, takes a stream of
+DMA2.</li>
+<li>A place of a stream is a top level variable or a <code>T.at</code> place, or a field or item
+of one, and it starts on a byte. Each of these outlives the stream, so a stream never writes to
+the slot of a call that has ended.</li>
+<li>The block under <code>on</code> holds one assignment.</li>
+</ul>
+
+<h2>Work that needs the processor</h2>
+
+<p>A move runs no code. A stream tests no rule, adds nothing and calls nothing. A transfer that
+needs a sum, a test or a call belongs in an agent that an interrupt feeds. Agents come in the
+same stage as streams.</p>
+
+<h2>One writer for each byte</h2>
+
+<p>The stream and the program run at the same time, so each byte needs one writer. In
+<code>ves debug</code> the runner's model of the board's DMA engine makes each move between two
+steps of the program and checks it against the memory map. A write by the program to a byte that
+a living stream writes is a fault. <code>back</code> undoes a move as it undoes a step.</p>
+
+<h2>Tests without the board</h2>
+
+<p>QEMU 10 emulates the STM32F405 as the machine <code>olimex-stm32-h405</code>, with timers and
+USARTs and no DMA engine. Streams are tested against the runner's model and then on the
+board.</p>

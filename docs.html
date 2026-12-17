@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Ves language</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<div>
+<a class="name" href="index.html">Ves</a>
+<p class="what">A language for drivers, kernels, boot code and board firmware.</p>
+</div>
+<table class="facts">
+<tr><td>Compiler, built by itself</td><td>518,888 bytes</td></tr>
+<tr><td>Hello on x86-64 Linux</td><td>304 bytes</td></tr>
+<tr><td>Targets that build</td><td>9</td></tr>
+<tr><td>Measured</td><td>17 Dec 2026</td></tr>
+</table>
+</div>
+</header>
+<nav class="nav">
+<div class="wrap">
+<a href="index.html">Overview</a>
+<a href="streams.html">DMA streams</a>
+<a href="docs.html" aria-current="page">Docs</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="philosophy.html">Philosophy</a>
+</div>
+</nav>
+<main class="wrap">
+<div class="docs">
+<aside>
+<a href="#commands">Commands</a>
+<a href="#text">Source text</a>
+<a href="#types">Types</a>
+<a href="#layout">Layout</a>
+<a href="#rules">Rules</a>
+<a href="#functions">Functions</a>
+<a href="#branches">Branches and loops</a>
+<a href="#once">Once</a>
+<a href="#memory">Memory</a>
+<a href="#assembly">Assembly</a>
+<a href="#checks">Checks</a>
+<a href="#modules">Modules</a>
+<a href="#prompt">The prompt</a>
+<a href="#later">Parts not built</a>
+</aside>
+
+<div>
+<h1>The Ves language</h1>
+
+<p>The compiler built on 17 December 2026 accepts every form on this page, and each listing with
+an output was run with it.</p>
+
+<section id="commands">
+<h2>Commands</h2>
+<pre><code>ves debug FILE [ARGS]
+ves debug --test FILE
+ves release FILE [-o OUT]
+ves release --keep-rules FILE [-o OUT]
+ves format FILE [-o OUT]</code></pre>
+<ul>
+<li><code>ves debug</code> runs the program in the runner. The runner interprets the program,
+tests every rule on every step, and opens a prompt at each <code>run.stop()</code> and at a
+fault.</li>
+<li><code>ves debug --test</code> runs the checks of the program, prints the report and
+ends.</li>
+<li><code>ves release</code> runs the checks and, when they pass, writes the image. The image
+tests no rule, no range and no array bound.</li>
+<li><code>--keep-rules</code> keeps each test the build could not prove.</li>
+<li><code>--target ARCH-GROUND-BOARD</code> picks one of the <a href="targets.html">targets</a>
+for <code>debug</code> and <code>release</code>. The default is
+<code>x86_64-linux-pc</code>.</li>
+<li><code>ves format</code> writes the file again in the one layout Ves has.</li>
+</ul>
+</section>
+
+<section id="text">
+<h2>Source text</h2>
+<ul>
+<li>A name starts with a letter or <code>_</code> and goes on with letters, digits and
+<code>_</code>.</li>
+<li>A number is decimal digits, <code>0x</code> and hex digits, or <code>0b</code> and binary
+digits.</li>
+<li><code>'a'</code> is the number of one byte. <code>"abc"</code> is an array of
+<code>uint8</code> that holds its bytes and no ending zero. Both take the escapes
+<code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\0</code>, <code>\\</code>,
+<code>\'</code>, <code>\"</code> and <code>\xHH</code>.</li>
+<li>A line break ends a statement, unless the line ends in an operator or the break lies inside
+<code>( )</code>, <code>[ ]</code> or <code>{ }</code>.</li>
+<li>A block is the lines indented four spaces more than the line that opens it. A tab at the
+start of a line is a build error.</li>
+<li>Ves has no comments.</li>
+</ul>
+</section>
+
+<section id="types">
+<h2>Types</h2>
+<pre><code>flags = bits(3) unsigned
+size = { w uint32, h uint32 }
+row = [uint8; 16]
+shape = dot | square(uint32) | rect(size)
+level = low = 1 | mid = 5 | high as uint8
+cents = uint32
+slice(T type) = { at address, len address }</code></pre>
+<ul>
+<li><code>bits(n) unsigned</code> holds 0 to 2<sup>n</sup> - 1, and <code>bits(n) signed</code>
+holds two's complement numbers of <code>n</code> bits. The compiler today computes with numbers
+of up to 64 bits.</li>
+<li>Every file sees the names <code>int8</code> to <code>int64</code>, <code>uint8</code> to
+<code>uint64</code>, <code>bool</code>, <code>none</code> and <code>address</code>, an unsigned
+number as wide as an address of the target.</li>
+<li><code>{ w uint32, h uint32 }</code> is a record. Its fields follow one another with no
+gap.</li>
+<li><code>[uint8; 16]</code> is an array of 16 items with no gap between them. An item outside
+the array is a fault.</li>
+<li><code>dot | square(uint32) | rect(size)</code> is a choice. An alternative may carry one
+value and may give its number, and <code>as uint8</code> gives the type of the number. The value
+of a choice is its number followed by room for the largest value an alternative carries, so
+<code>shape</code> takes 9 bytes.</li>
+<li>A definition makes a new type. <code>cents</code> holds what <code>uint32</code> holds and
+is a type of its own, and <code>cents(x)</code> converts to it.</li>
+<li>A type takes parameters that are types or numbers, as <code>slice(T type)</code> does.</li>
+<li><code>T.size</code> gives the bytes of <code>T</code>, and <code>T.zero</code> is the
+<code>T</code> whose bits are all zero.</li>
+</ul>
+</section>
+
+<section id="layout">
+<h2>Layout</h2>
+<ul>
+<li>A record or array of N bits takes N / 8 bytes, rounded up.</li>
+<li><code>big</code> or <code>little</code> after the <code>}</code> of a record gives its byte
+order. With no word the record has the order of the target.</li>
+<li>In a <code>little</code> record the first field takes the lowest bits, and in a
+<code>big</code> record the highest.</li>
+<li>A field that is a record, or an array of more than one byte, starts on a byte.</li>
+</ul>
+<div class="pair">
+<div class="panel">
+<div class="bar">requests.ves</div>
+<pre><code>use out
+
+requests = { low uint8, ude bool, rest bits(23) unsigned } little
+
+main() =
+    word = uint32(0)
+    requests.at(addr(word)).ude = true
+    out.nat(uint64(word))
+    out.text(" ")
+    out.nat(uint64(requests.size))
+    out.text("\n")</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output</div>
+<pre><code>256 4</code></pre>
+</div>
+</div>
+<p><code>requests</code> is 32 bits wide and takes 4 bytes. <code>ude</code> is bit 8, where the
+STM32 manual puts UDE in the DIER register of a timer, and setting it gives the word 256.</p>
+</section>
+
+<section id="rules">
+<h2>Rules</h2>
+<pre><code>small(x percent) ? x &lt;= 100
+even(x uint32) ? x % 2 == 0
+twice(x uint32, r uint32) ? r * 2 == x
+
+percent = uint8 ? small
+
+half(x uint32) = uint32
+    ? even(x)
+    ? twice(x, result)
+    x / 2</code></pre>
+<ul>
+<li>A rule is a test with a name. Its test gives a <code>bool</code>.</li>
+<li><code>?</code> after a type names the rules that its values must pass. The runner tests them
+on each value of that type that comes into being: a number, the result of an operation, a
+conversion, a literal, the result of a call and a write to a field.</li>
+<li>The <code>?</code> lines of a function come first in its body and call rules by name.
+<code>result</code> is the value the function gives. Rules join with <code>and</code>,
+<code>or</code> and <code>not</code>.</li>
+<li><code>T.passes(x)</code> runs the rules of <code>T</code> on bits that came from outside the
+program and gives a <code>bool</code>. <code>T.wrap(x)</code> keeps the low bits of
+<code>x</code> and tests nothing.</li>
+</ul>
+</section>
+
+<section id="functions">
+<h2>Functions</h2>
+<pre><code>slice(T type) = { at address, len address }
+
+inside(T type, s slice(T), i address) ? i &lt; s.len
+
+get(T type, s slice(T), i address) = T
+    ? inside(s, i)
+    T.at(s.at + i * T.size)</code></pre>
+<ul>
+<li>The header names each parameter with its type. The type after <code>=</code> is the type of
+the result, and a function with nothing after <code>=</code> gives nothing.</li>
+<li>The last line of the body is the value of the function.</li>
+<li>Arguments and results are copied.</li>
+<li>A parameter of the type <code>type</code> is filled in during the build, and each set of
+such arguments makes its own copy of the function. A call leaves out a build time parameter that
+the type of a later parameter names: <code>get(s, 1)</code> takes <code>T</code> from
+<code>s</code>.</li>
+<li>A program starts at <code>main()</code>.</li>
+</ul>
+</section>
+
+<section id="branches">
+<h2>Branches and loops</h2>
+<pre><code>lines uint32
+cols uint32
+
+clamp(x uint32, top uint32) = uint32
+    x &gt; top -&gt; top
+    x
+
+count(c uint8) =
+    c == '\n' -&gt;
+        lines = lines + 1
+        cols = 0
+    | cols = cols + 1
+
+area(s shape) = uint64
+    when s
+        dot -&gt; 0
+        square(n) -&gt; uint64(n) * uint64(n)
+        rect(r) -&gt; uint64(r.w) * uint64(r.h)
+
+pair(a level, b level) = uint8
+    when a, b
+        low, low -&gt; 1
+        low, any -&gt; 2
+        any, high -&gt; 3
+        _ -&gt; 4</code></pre>
+<ul>
+<li><code>test -&gt; value</code> ends the function with that value when the test holds.
+<code>test -&gt;</code> with a step or a block runs it when the test holds, and a line that
+starts with <code>|</code> runs when the arm above it did not.</li>
+<li><code>when s</code> matches a choice against its alternatives, and <code>square(n)</code>
+binds the value the alternative carries. <code>when a, b</code> matches several values at once.
+<code>any</code> matches every value in its place and <code>_</code> takes every case that is
+left.</li>
+<li>A <code>when</code> over a choice answers every alternative, or the build stops.</li>
+<li><code>while TEST</code> runs its block while the test holds. <code>break</code> leaves the
+loop and <code>continue</code> goes to the test.</li>
+<li><code>x = v</code> sets a variable and makes it when no variable of that name is in view. A
+variable that is set and never read is a build error, so a misspelt name fails the build.
+<code>_ = f()</code> drops a result.</li>
+<li>A top level variable is written as a name and a type, as <code>lines uint32</code>, and
+starts at zero.</li>
+</ul>
+<div class="pair">
+<div class="panel">
+<div class="bar">light.ves</div>
+<pre><code>light = red | amber | green
+
+next(l light) = light
+    when l
+        red -&gt; green
+        green -&gt; amber
+
+main() =
+    _ = next(red)</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output <span>ves debug light.ves</span></div>
+<pre><code>light.ves:4:5: error: this when does not answer amber
+        when l
+        ^</code></pre>
+</div>
+</div>
+</section>
+
+<section id="once">
+<h2>Once</h2>
+<div class="pair">
+<div class="panel">
+<div class="bar">once.ves</div>
+<pre><code>ticket = { n uint8 } once punch
+
+punch(t ticket) =
+
+keep(t ticket) = ticket
+    t
+
+main() =
+    a = ticket { n = 1 }
+    b = keep(a)
+    c = keep(a)</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Output <span>ves debug once.ves</span></div>
+<pre><code>once.ves:11:14: error: 'a' was taken already
+        c = keep(a)
+                 ^</code></pre>
+</div>
+</div>
+<ul>
+<li><code>once</code> after a type makes each of its values go to exactly one taker on every
+path through the code. A taker is a parameter the value is passed to, the result of the
+function, a name it is bound to, or a field of a record that is itself <code>once</code>.</li>
+<li>A value that is taken twice, taken inside a loop it was made outside of, or taken on some
+paths and left on others is a build error.</li>
+<li><code>once punch</code> names a function of one parameter of that type. When a value that
+nothing took reaches the end of its scope, the build calls <code>punch</code> on it.</li>
+<li><code>addr(x)</code> takes nothing, so a function that only uses a <code>once</code> value
+takes its address.</li>
+</ul>
+<p>The example <code>file.ves</code> closes a file this way. <code>main</code> never calls
+<code>close</code>, and the file is closed when the scope of <code>g</code> ends.</p>
+<div class="panel">
+<div class="bar">examples/file.ves <span>680 bytes as an x86-64 Linux image</span></div>
+<pre><code>use linux
+use out
+
+open(f file) ? f.fd &gt;= 0
+
+file = { fd int32 } ? open once close
+
+create(n address, path [uint8; n]) = file
+    name = path
+    fd = linux.call(linux.openat, address.wrap(0 - 100), addr(name), 0x241, 0x1a4, 0, 0)
+    file { fd = int32(fd) }
+
+write(f file, n address, text [uint8; n]) = file
+    bytes = text
+    _ = linux.call(linux.write, address(f.fd), addr(bytes), n, 0, 0, 0)
+    f
+
+close(f file) =
+    _ = linux.call(linux.close, address(f.fd), 0, 0, 0, 0, 0)
+
+main() =
+    f = create("ves-file-example.txt\0")
+    g = write(f, "written through a once value\n")
+    out.text("the scope ends and close runs\n")</code></pre>
+</div>
+</section>
+
+<section id="memory">
+<h2>Memory</h2>
+<div class="panel">
+<div class="bar">examples/region.ves <span>prints 42</span></div>
+<pre><code>use ground
+use out
+
+region = { at address, used address, size address } once give_back
+
+fits(r address, n address) ? region.at(r).used + n &lt;= region.at(r).size
+
+make(size address) = region
+    region { at = ground.memory(size), used = 0, size = size }
+
+take(r address, n address) = address
+    ? fits(r, n)
+    at = region.at(r).at + region.at(r).used
+    region.at(r).used = region.at(r).used + n
+    at
+
+give_back(r region) =
+    ground.free(r.at, r.size)
+
+main() =
+    r = make(4096)
+    a = take(addr(r), 8)
+    b = take(addr(r), 8)
+    uint64.at(a) = 40
+    uint64.at(b) = 2
+    out.nat(uint64.at(a) + uint64.at(b))
+    out.text("\n")</code></pre>
+</div>
+<ul>
+<li><code>T.at(a)</code> is the <code>T</code> that lies at address <code>a</code>. It is a
+place: the program reads it, assigns it, and reads and assigns its fields and items.</li>
+<li>Each read or write through <code>T.at</code> touches memory in the order the code says.
+When <code>T</code> is 1, 2, 4 or 8 bytes, a read of a field reads all of <code>T</code> at once,
+and a write of a field reads all of <code>T</code>, changes the field and writes all of
+<code>T</code>. A device register is such a <code>T</code>.</li>
+<li><code>addr(x)</code> gives the address of a named value.</li>
+<li>Ves has no other way to reach memory. A pointer is a type the program defines, with rules on
+its functions, as <code>region</code> is here.</li>
+<li>The runner checks each read and each write against the memory the program owns.</li>
+</ul>
+</section>
+
+<section id="assembly">
+<h2>Assembly</h2>
+<div class="panel">
+<div class="bar">examples/add3.ves <span>prints 42</span></div>
+<pre><code>use out
+
+add3(a int64, b int64, c int64) = int64
+    asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)
+        add x, y
+        add x, z
+        x
+
+check add3(1, 2, 3) == 6
+
+main() =
+    out.int(add3(40, 1, 1))
+    out.text("\n")</code></pre>
+</div>
+<ul>
+<li>An <code>asm</code> block binds registers to values and lists one operation on each line.
+Its last line names the register whose value the block gives.</li>
+<li>Each operation is one machine instruction from the table of the target's arch file.</li>
+<li><code>reg(64)</code> is a machine register of 64 bits. The build gives each operand the
+first free register that passes the rules of its type, and refuses the block when none
+does.</li>
+</ul>
+</section>
+
+<section id="checks">
+<h2>Checks</h2>
+<div class="pair">
+<div class="panel">
+<div class="bar">checks.ves</div>
+<pre><code>light = red | amber | green
+
+next(l light) = light
+    when l
+        red -&gt; green
+        green -&gt; amber
+        amber -&gt; red
+
+check next(red) == green
+check all l light -&gt; next(next(next(l))) == l
+check all a uint8 -&gt; uint8.wrap(a + 1) != a
+
+main() =
+    _ = next(red)</code></pre>
+</div>
+<div class="panel">
+<div class="bar">Report <span>ves debug --test checks.ves</span></div>
+<pre><code>checks.ves:9:1: proven over 1 case
+checks.ves:10:1: proven over 3 cases
+checks.ves:11:1: proven over 256 cases
+3 proven, 0 tested, 2 functions tried on small values, 0 set aside</code></pre>
+</div>
+</div>
+<ul>
+<li><code>check TEST</code> must hold. <code>check all x T -&gt; TEST</code> must hold for each
+small value of <code>T</code>.</li>
+<li>The small values of a number type of 8 bits or fewer are all its values. Those of a wider
+number type are 0, 1, 2, 3, its least and greatest values, and each number in the text of the
+function with the numbers one below and one above it. Those of a choice are its
+alternatives.</li>
+<li>Before each build the runner calls each function on up to 256 combinations of small values
+and runs each <code>check</code> on up to 65,536. A broken rule, a fault or a read or write
+outside the program's memory stops the build.</li>
+<li>When the combinations are every value of the types, the report says proven. Otherwise it
+says tested.</li>
+<li>A function that reaches the ground or a top level variable, or that runs for more than
+100,000 steps, is set aside and listed.</li>
+</ul>
+</section>
+
+<section id="modules">
+<h2>Modules</h2>
+<ul>
+<li><code>use out</code> loads <code>out.ves</code> from the folder of the file, or else from the
+library, and binds the name <code>out</code>. A name of another file is written with the name of
+its file in front, as <code>out.text</code>.</li>
+<li>Every file reaches every name and every field of another file. Ves has no
+<code>pub</code>, and rules guard the values.</li>
+<li><code>out.text(s)</code> writes text, <code>out.nat(x)</code> writes a
+<code>uint64</code> and <code>out.int(x)</code> writes an <code>int64</code>.</li>
+<li><code>use ground</code> loads the ground of the target. Every ground gives
+<code>put(at, len)</code> to write bytes out, <code>stop(status)</code> to end the program,
+<code>memory(size)</code> to get bytes and <code>free(at, size)</code> to give them back.</li>
+</ul>
+</section>
+
+<section id="prompt">
+<h2>The prompt</h2>
+<div class="panel">
+<div class="bar">count.ves</div>
+<pre><code>use out
+use run
+
+square(x uint32) = uint32
+    y = x * x
+    y
+
+main() =
+    sum = uint32(0)
+    k = uint32(1)
+    while k &lt;= 3
+        sum = sum + square(k)
+        k = k + 1
+    run.stop()
+    out.nat(uint64(sum))
+    out.text("\n")</code></pre>
+</div>
+<div class="scroll">
+<table>
+<tr><th>Typed</th><th>Printed</th><th>What happened</th></tr>
+<tr><td></td><td><code>stop at count.ves:14</code></td><td>The program reached
+<code>run.stop()</code>.</td></tr>
+<tr><td><code>sum</code></td><td><code>14</code></td><td>A line that is a value prints
+it.</td></tr>
+<tr><td><code>k</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><code>back</code></td><td><code>stop at count.ves:13</code></td><td>The runner undid one
+statement, <code>k = k + 1</code>.</td></tr>
+<tr><td><code>k</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><code>go</code></td><td><code>stop at count.ves:14</code></td><td>The program ran on to
+<code>run.stop()</code> again.</td></tr>
+<tr><td><code>go</code></td><td><code>14</code></td><td>The program printed <code>sum</code>
+and ended.</td></tr>
+</table>
+</div>
+<ul>
+<li><code>run.stop()</code> stops the program in <code>ves debug</code> and prints the place. In
+an image it is nothing, and the image with it equals the image without it byte for byte.</li>
+<li>A line at the prompt is a Ves statement with the locals of the stopped function in reach. A
+line may assign a local or a field.</li>
+<li><code>go</code> runs on, <code>step</code> runs one statement, <code>back</code> undoes one
+and <code>back N</code> undoes <code>N</code>. The runner records the bytes each statement
+overwrites and writes them back.</li>
+<li>A line that defines a function replaces it, and each call made after it runs the new
+function. At the first stop of <code>count.ves</code>, a new <code>square</code> that gives
+<code>x + 1</code>, followed by <code>back 40</code> and <code>go</code>, brings the program to
+the same stop with <code>sum</code> at 9.</li>
+</ul>
+</section>
+
+<section id="later">
+<h2>Parts not built</h2>
+<ul>
+<li>Streams, agents, tasks and threads come in stage 13. The page on
+<a href="streams.html">DMA streams</a> describes the stream.</li>
+<li>Code as data and functions that run during the build come in stage 14.</li>
+<li>Floats, 128 bit integers and vector registers come in stage 15.</li>
+<li>Debug on the board over a wire comes in stage 16.</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer>
+<div class="wrap">Ves is closed source.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+slice(T type) = { at address, len address }
+
+inside(T type, s slice(T), i address) ? i < s.len
+
+get(T type, s slice(T), i address) = T
+    ? inside(s, i)
+    T.at(s.at + i * T.size)

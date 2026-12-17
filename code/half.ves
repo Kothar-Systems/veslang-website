@@ -1,0 +1,12 @@
+use out
+
+even(x uint32) ? x % 2 == 0
+
+half(x uint32) = uint32
+    ? even(x)
+    x / 2
+
+main() =
+    out.nat(uint64(half(10)))
+    out.text("\n")
+    _ = half(7)

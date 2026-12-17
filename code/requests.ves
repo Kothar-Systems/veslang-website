@@ -1,0 +1,11 @@
+use out
+
+requests = { low uint8, ude bool, rest bits(23) unsigned } little
+
+main() =
+    word = uint32(0)
+    requests.at(addr(word)).ude = true
+    out.nat(uint64(word))
+    out.text(" ")
+    out.nat(uint64(requests.size))
+    out.text("\n")
