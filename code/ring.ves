@@ -1,6 +1,16 @@
 use board
 use ground
 
+mode = input | output | alt | analog as bits(2) unsigned
+moder = { pin [mode; 16] } little
+afrh = { pin [bits(4) unsigned; 8] } little
+cr1 = {
+    sbk bool
+    rwu bool
+    re bool
+    te bool
+    rest bits(28) unsigned
+} little
 cr3 = {
     low bits(6) unsigned
     dmar bool
@@ -8,11 +18,15 @@ cr3 = {
     rest bits(24) unsigned
 } little
 
+gpioa = address(0x40020000)
 usart1 = address(0x40011000)
 
 ring [uint8; 16]
 
 main() =
+    moder.at(gpioa).pin[10] = alt
+    afrh.at(gpioa + 0x24).pin[2] = 7
+    cr1.at(usart1 + 0x0c).re = true
     cr3.at(usart1 + 0x14).dmar = true
 [[b]]    rx = on every usart1_rx
         ring = uint8.at(usart1 + 0x04)[[/b]]

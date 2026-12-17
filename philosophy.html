@@ -276,8 +276,8 @@ the other for a big endian one. A field wider than a byte then needs <code>ntohs
 
 <p>The word <code>big</code> lays the record out in network order on every target, and
 <code>h.length</code> reads the two bytes as one number. The whole program is in the
-<a href="docs.html#layout">docs</a>. It prints <code>84 bytes, ttl 64</code> on 21 targets,
-from the ATmega328P to UEFI on AArch64.</p>
+<a href="docs.html#layout">docs</a>. It prints <code>84 bytes, ttl 64</code> on the 26
+targets that ran, from the ATmega328P to UEFI on AArch64.</p>
 
 <h2 id="case">A case left out</h2>
 
@@ -452,7 +452,8 @@ as a copy. Ves writes it as an assignment under <code>on</code>:</p>
 <pre><code>s = on tim5_update
     stamps = uint32.at(tim2 + 0x24)</code></pre>
 
-<p>This form is designed, and the compiler does not build it yet. The page on
+<p>The compiler builds this form for the STM32F405, and the sample runs in the runner's model
+of that chip. No stream has run on a chip yet. The page on
 <a href="streams.html">DMA streams</a> maps it onto the registers of the STM32F405 and sets the
 C beside it.</p>
 

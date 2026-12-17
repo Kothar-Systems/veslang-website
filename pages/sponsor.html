@@ -25,6 +25,8 @@ definitions</td>
 <td><a href="index.html#checks">Checks during the build</a></td></tr>
 <tr><td>Tasks, agents and threads</td>
 <td><a href="docs.html#agents">Agents</a> and <a href="docs.html#tasks">tasks</a></td></tr>
+<tr><td>A DMA transfer written as an assignment, for the STM32F405</td>
+<td><a href="streams.html">DMA streams</a>, run in the runner's model</td></tr>
 </table>
 </div>
 
@@ -33,8 +35,9 @@ definitions</td>
 <div class="scroll">
 <table>
 <tr><th class="num">Stage</th><th>Part</th><th>What it gives a firmware engineer</th></tr>
-<tr><td class="num">16</td><td>Streams on a DMA engine</td>
-<td>A DMA transfer written as an <a href="streams.html">assignment</a>.</td></tr>
+<tr><td class="num">16</td><td>Streams on a chip and on more boards</td>
+<td>The <a href="streams.html">DMA form</a> proven on an STM32F405 board, then on the DMA
+engines of other chips.</td></tr>
 <tr><td class="num">17</td><td>Code as data</td>
 <td>Functions that run during the build and write code.</td></tr>
 <tr><td class="num">18</td><td>Floats, 128 bit integers and vector registers</td>
@@ -61,8 +64,8 @@ definitions</td>
 <ul>
 <li>QEMU 10 emulates no Pico, no Pico 2 and no ESP32. The images for the Pico, the Pico 2, the
 ESP32-C3 and the ESP32-C6 are compared with stored images, and no test has run their code.</li>
-<li>QEMU's model of the STM32F405 has timers and USARTs and no DMA engine. The streams of stage
-16 can be tested on that chip only with a board.</li>
+<li>QEMU's model of the STM32F405 has timers and USARTs and no DMA engine. Streams run in the
+runner's model, and on the chip they can be tested only with a board.</li>
 <li>A time under QEMU says nothing about a chip, so the <a href="benchmarks.html">benchmarks</a>
 hold no speed figure for a board.</li>
 </ul>

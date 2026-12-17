@@ -5,8 +5,9 @@ request, while the processor runs other code. In C the transfer is a set of writ
 registers of the DMA controller, and no line of the source reads as a copy. In Ves the transfer
 is an assignment under the word <code>on</code>.</p>
 
-<p>The language reference specifies streams, and the plan builds them in stage 16. The compiler
-does not accept <code>on</code> yet.</p>
+<p>The compiler builds streams for the STM32F405. <code>ves debug</code> runs them against a
+model of the chip's DMA engine, and <code>ves release</code> writes the image. No stream has run
+on a chip yet.</p>
 
 <h2 id="assignment">One assignment, run by the processor or by the DMA engine</h2>
 
@@ -45,8 +46,20 @@ and ends it through <code>s</code>.</p>
 lets the update event raise a DMA request. <code>board.moved(addr(s))</code> gives the number of
 items that have moved, and the program waits until it gives 8.</p>
 
-<p>The STM32F405 is a target today. With the two lines of the stream and the call of
-<code>board.moved</code> taken out, the program builds for it as an image of 1,596 bytes.</p>
+<div class="panel">
+<div class="bar">Output <span>ves debug --target thumb-bare-stm32f405 sample.ves</span></div>
+<pre><code>1000
+1000
+1000
+1000
+1000
+1000
+1000</code></pre>
+</div>
+
+<p>Each line is the count of TIM2 between two moves, and TIM5 asks for a move every 1,000
+steps. <code>ves release --target thumb-bare-stm32f405 sample.ves</code> writes an image of 4,148
+bytes.</p>
 
 <h2 id="registers">What the build reads from the two lines</h2>
 
@@ -144,30 +157,35 @@ manual RM0090 and works out each field of the control register by hand.</p>
 <h2 id="ring">A ring filled from a serial port</h2>
 
 <div class="panel">
-<div class="bar">echo.ves <span>STM32F405, pin and receiver setup left out</span></div>
+<div class="bar">echo.ves <span>STM32F405</span></div>
 <pre><code>@@code ring.ves@@</code></pre>
 </div>
 
+<div class="panel">
+<div class="bar">Session <span>ves debug --target thumb-bare-stm32f405 echo.ves</span></div>
+<table class="session">
+<tr><th>Typed</th><th>Printed</th></tr>
+<tr><td>ves</td><td>ves</td></tr>
+</table>
+</div>
+
 <p><code>on every</code> starts the pass again each time it ends, which on the STM32 is the
-circular mode of the DMA stream, CIRC = 1. The stream stores each byte that USART1 receives in
-the next item of <code>ring</code>, and <code>board.moved(addr(rx))</code> gives the number of
-items of the current pass that have moved. The loop writes out each new byte, and the program
-holds no interrupt routine. On the STM32F405 the request <code>usart1_rx</code> is served by DMA2
-stream 2 and DMA2 stream 5 on channel 4.</p>
+circular mode of the DMA stream. The stream stores each byte that USART1 receives in the next
+item of <code>ring</code>, and <code>board.moved(addr(rx))</code> gives the number of items of
+the current pass that have moved. The loop writes out each new byte, and the program holds no
+interrupt routine. In the runner the bytes typed at the terminal arrive at the model of
+USART1.</p>
 
 <h2 id="refused">Moves the build refuses</h2>
 
-<p>The build gives each <code>on</code> a DMA stream of its own. It takes the first stream that
-passes the board's rules for the request, both addresses and the item size. The same search
-picks a machine register for an operand of an <code>asm</code> block. When no stream passes, the
-build stops and names the rule that failed.</p>
+<p>The build gives each <code>on</code> a DMA stream of its own. It takes the first that passes
+the board's rules for the request, both addresses and the item size. Two DMA streams serve the
+update event of TIM5 on the STM32F405, so a third <code>on tim5_update</code> stops the
+build:</p>
+
+<pre><code>@@code three.out@@</code></pre>
 
 <ul>
-<li>Two DMA streams serve the update event of TIM5 on the STM32F405. A program with three
-<code>on tim5_update</code> statements does not build.</li>
-<li>Only DMA2 copies memory to memory on the STM32F405. A stream on the request
-<code>now</code>, which asks for each move as soon as the bus allows, takes a stream of
-DMA2.</li>
 <li>A place of a stream is a top level variable or a <code>T.at</code> place, or a field or item
 of one, and it starts on a byte. Each of these outlives the stream, so a stream never writes to
 the slot of a call that has ended.</li>
@@ -183,12 +201,28 @@ needs a sum, a test or a call belongs in an agent that an interrupt feeds. The c
 <h2 id="writer">One writer for each byte</h2>
 
 <p>The stream and the program run at the same time, so each byte needs one writer. In
-<code>ves debug</code> the runner's model of the board's DMA engine makes each move between two
-steps of the program and checks it against the memory map. A write by the program to a byte that
-a living stream writes is a fault. <code>back</code> undoes a move as it undoes a step.</p>
+<code>ves debug</code> the runner's model makes each move between two steps of the program and
+checks it against the memory map. A write by the program to a byte that a living stream writes
+is a fault. With <code>stamps[0] = 5</code> added after the stream starts, the sample stops:</p>
 
-<h2 id="tests">Tests without the board</h2>
+<pre><code>write.ves:29:5: fault: a living stream writes address 2952986624
+        stamps[0] = 5
+        ^</code></pre>
 
-<p>QEMU 10 emulates the STM32F405 as the machine <code>olimex-stm32-h405</code>, with timers and
-USARTs and no DMA engine. Streams are tested against the runner's model and then on the
-board.</p>
+<p><code>back</code> undoes a move as it undoes a step.</p>
+
+<h2 id="tests">What has run and what has not</h2>
+
+<ul>
+<li>Both programs on this page ran on 18 December 2026 in <code>ves debug</code>, against the
+runner's model of the DMA engine of the STM32F405.</li>
+<li><code>ves release</code> writes both images, of 4,148 and 3,572 bytes. The image of the first
+holds the address of DMA1, 0x40026000, the address of the counter of TIM2 and the address of
+the register that turns the clock of DMA1 on.</li>
+<li>QEMU 10 emulates the STM32F405 as the machine <code>olimex-stm32-h405</code>, with timers and
+USARTs and no DMA engine, so neither image has run under QEMU.</li>
+<li>No stream has run on a chip. The register values in the table above come from the reference
+manual of the chip, and no test has read them back from a board.</li>
+<li>The STM32F405 is the one board that takes streams today. On any other target the build
+stops with <code>the board has no request, so it takes no stream</code>.</li>
+</ul>

@@ -7,8 +7,8 @@ it.</p>
 
 <ul class="claims">
 <li><a href="#dma">A DMA transfer is an assignment.</a> The DMA engine makes it on each request
-of a peripheral, with no interrupt. This form is designed, and the compiler does not build it
-yet.</li>
+of a peripheral, with no interrupt. The compiler builds it for the STM32F405, and the sample
+below runs in the runner's model of that chip. No stream has run on a chip yet.</li>
 <li><a href="#driver">A device register is a record.</a>
 <code>txdata.at(uart0).full</code> reads bit 31 of the register at 0x10013000. The driver below
 holds no shift and no mask, and it runs on the SiFive E.</li>
@@ -25,12 +25,13 @@ or libc. It writes images for 32 targets, and hello for x86-64 Linux is 304 byte
 
 <h2 id="dma">A DMA transfer as an assignment</h2>
 
-<p>The compiler does not accept <code>on</code> yet. The language reference specifies it, and
-stage 16 of the plan builds it. The tasks, agents and threads of that stage run today.</p>
+<p>The compiler builds this form for the STM32F405. <code>ves debug</code> runs it against a
+model of the chip's DMA engine, and <code>ves release</code> writes the image. No stream has run
+on a chip yet.</p>
 
 <div class="pair">
 <div class="panel">
-<div class="bar">In Ves <span>designed</span></div>
+<div class="bar">In Ves</div>
 <pre><code>s = on tim5_update
     stamps = uint32.at(tim2 + 0x24)</code></pre>
 </div>
@@ -53,11 +54,24 @@ next item of <code>stamps</code>, beside the processor, with no interrupt. The l
 channel from the board file, where the C programmer reads them from the request table of the
 reference manual.</p>
 
+<div class="panel">
+<div class="bar">Output <span>ves debug --target thumb-bare-stm32f405 sample.ves</span></div>
+<pre><code>1000
+1000
+1000
+1000
+1000
+1000
+1000</code></pre>
+</div>
+
 <ul>
-<li>The page on <a href="streams.html">DMA streams</a> maps each part of the two lines onto a
-field of the DMA registers of the STM32F405.</li>
-<li>The STM32F405 is a target today. Every other line of the sample program builds for it as an
-image of 1,596 bytes, and hello prints on QEMU's model of the chip.</li>
+<li>The sample program sets TIM5 to count 1,000 steps and prints the count of TIM2 between each
+two moves. The whole program is on the page on <a href="streams.html">DMA streams</a>, which
+maps each part of the two lines onto a field of the DMA registers.</li>
+<li><code>ves release</code> writes the program as an image of 4,148 bytes for the
+STM32F405.</li>
+<li>QEMU's model of the chip has no DMA engine, so the image waits for a board.</li>
 </ul>
 
 <h2 id="driver">A UART driver for the SiFive E</h2>
