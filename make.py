@@ -16,8 +16,6 @@ PAGES = [
     ("philosophy", "Philosophy", "Design decisions of Ves"),
 ]
 
-CDN = "https://cdn.jsdelivr.net/npm"
-
 FACTS = [
     ("Compiler, built by itself", "518,888 bytes"),
     ("Hello on x86-64 Linux", "304 bytes"),
@@ -32,9 +30,6 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>{title}</title>
-<link rel="stylesheet" href="{cdn}/geist@1.10.0/dist/css/serif.css">
-<link rel="stylesheet"
-    href="{cdn}/@ibm/plex-mono@2.5.0/css/ibm-plex-mono-default.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -80,7 +75,7 @@ def page(slug, title):
         links.append(f'<a href="{other}.html"{current}>{label}</a>')
     body = (ROOT / "pages" / f"{slug}.html").read_text()
     body = re.sub(r"@@code ([\w.]+)@@", code, body)
-    head = HEAD.format(title=title, cdn=CDN, facts=facts, nav="\n".join(links))
+    head = HEAD.format(title=title, facts=facts, nav="\n".join(links))
     (ROOT / f"{slug}.html").write_text(head + body + FOOT)
 
 

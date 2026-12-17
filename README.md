@@ -1,7 +1,7 @@
 # Ves website
 
 The pages of the Ves language site. `pages/` holds the body of each page and `code/` holds each
-listing and its captured output.
+listing and its captured output. `fonts/` holds Geist Serif and IBM Plex Mono with their licences.
 
 ```bash
 python3 make.py
