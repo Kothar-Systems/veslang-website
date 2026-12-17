@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Image sizes and build times of Ves</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.10.0/dist/css/serif.css">
+<link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@ibm/plex-mono@2.5.0/css/ibm-plex-mono-default.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -159,7 +162,8 @@ int main(void) { puts("hello"); return 0; }</code></pre>
 <pre><code>void _start(void) {
     static const char m[] = "hello\n";
     long r;
-    __asm__ volatile ("syscall" : "=a"(r) : "a"(1), "D"(1), "S"(m), "d"(6) : "rcx", "r11", "memory");
+    __asm__ volatile ("syscall" : "=a"(r) : "a"(1), "D"(1), "S"(m), "d"(6)
+                      : "rcx", "r11", "memory");
     __asm__ volatile ("syscall" : : "a"(60), "D"(0) : "rcx", "r11", "memory");
     __builtin_unreachable();
 }</code></pre>

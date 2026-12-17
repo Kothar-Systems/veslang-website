@@ -10,9 +10,8 @@
     --text: #d3d3cf;
     --bright: #f2f2ee;
     --dim: #92928c;
-    --sans: Verdana, "DejaVu Sans", Geneva, sans-serif;
-    --serif: Georgia, "DejaVu Serif", "Times New Roman", serif;
-    --mono: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: "Geist Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
 }
 
 * {
@@ -27,7 +26,8 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 15px/1.62 var(--sans);
+    font: 17px/1.6 var(--serif);
+    font-synthesis: none;
 }
 
 a {
@@ -69,13 +69,12 @@ a:hover {
 
 .what {
     margin: 12px 0 0;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .facts {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.75;
+    font: 12.5px/1.75 var(--mono);
     color: var(--dim);
     border-collapse: collapse;
     width: auto;
@@ -93,7 +92,7 @@ a:hover {
 
 .facts td:last-child {
     color: var(--bright);
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .nav {
@@ -106,11 +105,11 @@ a:hover {
     gap: 4px 28px;
     padding-top: 11px;
     padding-bottom: 11px;
-    font-size: 14px;
+    font: 13px/1.6 var(--mono);
 }
 
 .nav a[aria-current="page"] {
-    font-weight: bold;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -128,13 +127,13 @@ h3 {
 }
 
 h1 {
-    font-size: 33px;
-    line-height: 1.2;
-    margin: 0 0 16px;
+    font-size: 38px;
+    line-height: 1.15;
+    margin: 0 0 18px;
 }
 
 h2 {
-    font-size: 23px;
+    font-size: 26px;
     line-height: 1.25;
     margin: 56px 0 14px;
     padding-bottom: 8px;
@@ -142,14 +141,14 @@ h2 {
 }
 
 h3 {
-    font-size: 18px;
+    font-size: 20px;
     margin: 32px 0 8px;
 }
 
 p,
 ul,
 ol {
-    max-width: 74ch;
+    max-width: 70ch;
     margin: 0 0 14px;
 }
 
@@ -169,7 +168,12 @@ pre {
 }
 
 code {
+    font-size: 0.8em;
     color: var(--bright);
+}
+
+pre code {
+    font-size: inherit;
 }
 
 pre {
@@ -190,7 +194,7 @@ pre code {
 pre b {
     color: var(--bright);
     background: var(--mark);
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .panel {
@@ -205,13 +209,12 @@ pre b {
     padding: 7px 16px;
     background: var(--bar);
     border-bottom: 1px solid var(--line);
-    font-size: 13px;
-    font-weight: bold;
+    font: 600 12.5px/1.6 var(--mono);
     color: var(--bright);
 }
 
 .panel .bar span {
-    font-weight: normal;
+    font-weight: 400;
     color: var(--dim);
     text-align: right;
 }
@@ -244,7 +247,7 @@ pre b {
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 th,
@@ -257,7 +260,7 @@ td {
 
 th {
     vertical-align: bottom;
-    font-size: 13px;
+    font: 500 12.5px/1.5 var(--mono);
     color: var(--dim);
     border-bottom-color: var(--cell);
 }
@@ -266,12 +269,22 @@ td.num,
 th.num {
     text-align: right;
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--mono);
+    font-size: 13px;
 }
 
 td:last-child,
 th:last-child {
     padding-right: 0;
+}
+
+table.fields td:last-child {
+    font: 13px/1.75 var(--mono);
+    white-space: nowrap;
+}
+
+table.fields td:last-child code {
+    font-size: inherit;
 }
 
 td pre {
@@ -283,8 +296,13 @@ td pre {
 
 .cap {
     margin-top: -6px;
-    font-size: 13px;
+    font: 12.5px/1.6 var(--mono);
     color: var(--dim);
+    max-width: 90ch;
+}
+
+.cap code {
+    font-size: inherit;
 }
 
 .bits {
@@ -341,7 +359,7 @@ td pre {
 
 .bits .f.set u {
     color: var(--bright);
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .bits .f.res b {
@@ -358,8 +376,7 @@ td pre {
 .docs aside {
     position: sticky;
     top: 24px;
-    font-size: 14px;
-    line-height: 1.95;
+    font: 13px/2 var(--mono);
 }
 
 .docs aside a {
@@ -380,7 +397,7 @@ td pre {
 
 footer {
     border-top: 1px solid var(--line);
-    font-size: 13px;
+    font: 12.5px/1.6 var(--mono);
     color: var(--dim);
 }
 
