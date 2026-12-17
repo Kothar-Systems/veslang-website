@@ -8,20 +8,13 @@ import re
 ROOT = pathlib.Path(__file__).parent
 
 PAGES = [
-    ("index", "Overview", "Ves, a language for firmware and drivers", "side"),
+    ("index", "Overview", "Ves, a language for firmware and drivers", "front"),
     ("docs", "Docs", "The Ves language", "drawer"),
     ("targets", "Targets", "Targets of the Ves compiler", "toc"),
     ("benchmarks", "Benchmarks", "Speed, size and build time of Ves", "toc"),
     ("streams", "DMA streams", "DMA written as an assignment", "toc"),
     ("philosophy", "Philosophy", "The problems Ves is built around", "toc"),
     ("sponsor", "Sponsor", "Sponsor Ves", "side"),
-]
-
-FACTS = [
-    ("UART driver on the SiFive E", "628 bytes"),
-    ("Hello on x86-64 Linux", "304 bytes"),
-    ("Targets that build", "32"),
-    ("Measured", "18 Dec 2026"),
 ]
 
 # Byte ranges of code/hello.bin: ELF header, program header, code, padding, text.
@@ -43,28 +36,20 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="band">
+<body class="kind-{kind}">
+<header class="top">
 <div class="wrap">
-<div>
 <a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
 <span class="mark" aria-hidden="true">
 {mark}
 </span>
 <span class="name">Ves</span>
 </a>
-<p class="what">A language for drivers, kernels, boot code and board firmware.</p>
-</div>
-<table class="facts">
-{facts}
-</table>
+<nav>
+{nav}
+</nav>
 </div>
 </header>
-<nav class="nav">
-<div class="wrap">
-{nav}
-</div>
-</nav>
 """
 
 FOOT = """<footer>
@@ -156,23 +141,24 @@ def fill(text):
 
 
 def page(slug, title, layout):
-    facts = "\n".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in FACTS)
     tabs = []
-    for other, label, _, _ in PAGES:
+    for other, label, _, _ in PAGES[1:]:
         current = ' aria-current="page"' if other == slug else ""
         tabs.append(f'<a href="{other}.html"{current}>{label}</a>')
-    head = HEAD.format(title=title, mark=mark(), facts=facts, nav="\n".join(tabs))
+    head = HEAD.format(title=title, kind=layout, mark=mark(), nav="\n".join(tabs))
     body = fill((ROOT / "pages" / f"{slug}.html").read_text())
-    if layout == "drawer":
+    if layout == "front":
+        text = f"{body}<script src=\"hero.js\"></script>\n"
+    elif layout == "drawer":
         small, wide = drawer(body)
-        text = f'<div class="wrap cols left">\n{wide}<main>\n{small}{body}</main>\n</div>\n'
+        text = f'<div class="wrap cols left page">\n{wide}<main>\n{small}{body}</main>\n</div>\n'
     else:
         boxes = contents(body) if layout == "toc" else ""
         side = ROOT / "pages" / f"{slug}.side.html"
         if side.exists():
             boxes += fill(side.read_text())
         aside = f'<aside class="side">\n{boxes}</aside>\n'
-        text = f'<div class="wrap cols">\n<main>\n{body}</main>\n{aside}</div>\n'
+        text = f'<div class="wrap cols page">\n<main>\n{body}</main>\n{aside}</div>\n'
     (ROOT / f"{slug}.html").write_text(head + text + FOOT)
 
 
