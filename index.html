@@ -67,7 +67,7 @@ attaches a debugger.</p>
 <div class="figures">
 <div><b>32</b><span>targets, from the ATmega328P to UEFI on AArch64</span></div>
 <div><b>304 bytes</b><span>hello for x86-64 Linux, the whole file</span></div>
-<div><b>628 bytes</b><span>a UART driver for the SiFive E</span></div>
+<div><b>708 bytes</b><span>a UART driver for the SiFive E</span></div>
 <div><b>2.0 s</b><span>for the compiler to build its 19,291 lines</span></div>
 </div>
 </div>
@@ -126,9 +126,9 @@ DMA1_Stream0-&gt;CR |= DMA_SxCR_EN;</code></pre>
 <div class="say">
 <h3>A device register is a record</h3>
 <p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
-the manual of the chip draws them. The marked lines read <code>full</code> and set
-<code>txen</code>, and the program holds no shift and no mask.</p>
-<p>The image is 628 bytes and prints on QEMU's SiFive E machine.</p>
+the manual of the chip draws them. The marked lines read <code>full</code>, write
+<code>data</code> and set <code>txen</code>, and the program holds no shift and no mask.</p>
+<p>The image is 708 bytes and prints on QEMU's SiFive E machine.</p>
 </div>
 <div class="show">
 <div class="panel">
@@ -148,7 +148,7 @@ uart0 = address(0x10013000)
 
 send(b uint8) =
     <b>while txdata.at(uart0).full</b>
-    uint32.at(uart0) = uint32(b)
+    <b>txdata.at(uart0).data = b</b>
 
 say(n address, s [uint8; n]) =
     i = address(0)
@@ -168,7 +168,7 @@ main() =
 </div>
 <div class="row">
 <div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f" style="--w: 8"><b>data</b><i>7:0</i></div>
+<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
 </div>
 <p class="title">txctrl at 0x10013008</p>
 <div class="row">
@@ -191,7 +191,8 @@ main() =
 <div class="row" id="instruction">
 <div class="say">
 <h3>A machine instruction is a line of code</h3>
-<p>A register is a value of the type <code>reg(64)</code>. The build gives each operand a free
+<p>A register is a value of the type <code>reg(target.word)</code>, as wide as an address of the
+target. The build gives each operand a free
 register, and each line of the block is one instruction from the table of the target.</p>
 <p>The <code>check</code> under the function runs before each build. The program prints 42.</p>
 </div>
@@ -200,8 +201,8 @@ register, and each line of the block is one instruction from the table of the ta
 <div class="bar">add3.ves</div>
 <pre><code>use out
 
-add3(a int64, b int64, c int64) = int64
-    <b>asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)</b>
+add3(a address, b address, c address) = address
+    <b>asm(x reg(target.word) = a, y reg(target.word) = b, z reg(target.word) = c)</b>
         <b>add x, y</b>
         <b>add x, z</b>
         <b>x</b>
@@ -209,7 +210,7 @@ add3(a int64, b int64, c int64) = int64
 check add3(1, 2, 3) == 6
 
 main() =
-    out.int(add3(40, 1, 1))
+    out.nat(uint64(add3(40, 1, 1)))
     out.text("\n")</code></pre>
 </div>
 </div>

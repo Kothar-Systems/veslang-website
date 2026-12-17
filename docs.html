@@ -587,8 +587,8 @@ its functions, as <code>region</code> is here.</li>
 <div class="bar">examples/add3.ves <span>prints 42</span></div>
 <pre><code>use out
 
-add3(a int64, b int64, c int64) = int64
-    asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)
+add3(a address, b address, c address) = address
+    asm(x reg(target.word) = a, y reg(target.word) = b, z reg(target.word) = c)
         add x, y
         add x, z
         x
@@ -596,16 +596,18 @@ add3(a int64, b int64, c int64) = int64
 check add3(1, 2, 3) == 6
 
 main() =
-    out.int(add3(40, 1, 1))
+    out.nat(uint64(add3(40, 1, 1)))
     out.text("\n")</code></pre>
 </div>
 <ul>
 <li>An <code>asm</code> block binds registers to values and lists one operation on each line.
 Its last line names the register whose value the block gives.</li>
 <li>Each operation is one machine instruction from the table of the target's arch file.</li>
-<li><code>reg(64)</code> is a machine register of 64 bits. The build gives each operand the
-first free register that passes the rules of its type, and refuses the block when none
-does.</li>
+<li><code>reg(n)</code> is a machine register of <code>n</code> bits, and
+<code>target.word</code> is the bits of an address of the target. The build refuses a register
+type wider than the registers of the target.</li>
+<li>The build gives each operand the first free register that passes the rules of its type, and
+refuses the block when none does.</li>
 </ul>
 </section>
 
@@ -818,9 +820,6 @@ prompt.</li>
 <li>Floats, 128 bit integers and vector registers come in stage 18. The compiler today refuses
 <code>uint128(1)</code> and a number with a fraction.</li>
 <li><code>ves deploy</code> and debug on the board over a wire come in stage 24.</li>
-<li>Writing a register field of a whole byte through <code>T.at</code> stores one byte. The
-UART of the SiFive E takes 32 bit stores only, so its driver writes each byte with
-<code>uint32.at</code>.</li>
 </ul>
 </section>
 </main>

@@ -223,7 +223,8 @@ __asm__ volatile ("syscall"
 <p>GCC takes the instruction as a string, the operands through letters that name registers, and
 the registers the instruction changes as a list. A register left off that list builds and runs
 until the compiler keeps a value in it. In Ves a register is a value of the type
-<code>reg(64)</code>. The build gives each operand a free register, and each line of the block
+<code>reg(target.word)</code>, as wide as an address of the target. The build gives each operand
+a free register, and each line of the block
 is one instruction from the table of the target. The <code>check</code> under the function runs
 before each build.</p>
 

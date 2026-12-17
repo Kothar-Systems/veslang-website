@@ -16,7 +16,7 @@ attaches a debugger.</p>
 <div class="figures">
 <div><b>32</b><span>targets, from the ATmega328P to UEFI on AArch64</span></div>
 <div><b>304 bytes</b><span>hello for x86-64 Linux, the whole file</span></div>
-<div><b>628 bytes</b><span>a UART driver for the SiFive E</span></div>
+<div><b>708 bytes</b><span>a UART driver for the SiFive E</span></div>
 <div><b>2.0 s</b><span>for the compiler to build its 19,291 lines</span></div>
 </div>
 </div>
@@ -75,14 +75,14 @@ DMA1_Stream0-&gt;CR |= DMA_SxCR_EN;</code></pre>
 <div class="say">
 <h3>A device register is a record</h3>
 <p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
-the manual of the chip draws them. The marked lines read <code>full</code> and set
-<code>txen</code>, and the program holds no shift and no mask.</p>
-<p>The image is 628 bytes and prints on QEMU's SiFive E machine.</p>
+the manual of the chip draws them. The marked lines read <code>full</code>, write
+<code>data</code> and set <code>txen</code>, and the program holds no shift and no mask.</p>
+<p>The image is 708 bytes and prints on QEMU's SiFive E machine.</p>
 </div>
 <div class="show">
 <div class="panel">
 <div class="bar">uart.ves</div>
-<pre><code>@@code uart.ves 15 25@@</code></pre>
+<pre><code>@@code uart.ves 15 16 25@@</code></pre>
 </div>
 <div class="bits" style="--n: 16">
 <p class="title">txdata at 0x10013000</p>
@@ -92,7 +92,7 @@ the manual of the chip draws them. The marked lines read <code>full</code> and s
 </div>
 <div class="row">
 <div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f" style="--w: 8"><b>data</b><i>7:0</i></div>
+<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
 </div>
 <p class="title">txctrl at 0x10013008</p>
 <div class="row">
@@ -115,7 +115,8 @@ the manual of the chip draws them. The marked lines read <code>full</code> and s
 <div class="row" id="instruction">
 <div class="say">
 <h3>A machine instruction is a line of code</h3>
-<p>A register is a value of the type <code>reg(64)</code>. The build gives each operand a free
+<p>A register is a value of the type <code>reg(target.word)</code>, as wide as an address of the
+target. The build gives each operand a free
 register, and each line of the block is one instruction from the table of the target.</p>
 <p>The <code>check</code> under the function runs before each build. The program prints 42.</p>
 </div>

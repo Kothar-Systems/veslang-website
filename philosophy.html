@@ -410,8 +410,8 @@ __asm__ volatile ("syscall"
 <div class="bar">add3.ves <span>prints 42</span></div>
 <pre><code>use out
 
-add3(a int64, b int64, c int64) = int64
-    <b>asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)</b>
+add3(a address, b address, c address) = address
+    <b>asm(x reg(target.word) = a, y reg(target.word) = b, z reg(target.word) = c)</b>
         <b>add x, y</b>
         <b>add x, z</b>
         <b>x</b>
@@ -419,7 +419,7 @@ add3(a int64, b int64, c int64) = int64
 check add3(1, 2, 3) == 6
 
 main() =
-    out.int(add3(40, 1, 1))
+    out.nat(uint64(add3(40, 1, 1)))
     out.text("\n")</code></pre>
 </div>
 </div>
@@ -427,7 +427,8 @@ main() =
 <p>GCC takes the instruction as a string, the operands through letters that name registers, and
 the registers the instruction changes as a list. A register left off that list builds and runs
 until the compiler keeps a value in it. In Ves a register is a value of the type
-<code>reg(64)</code>. The build gives each operand a free register, and each line of the block
+<code>reg(target.word)</code>, as wide as an address of the target. The build gives each operand
+a free register, and each line of the block
 is one instruction from the table of the target. The <code>check</code> under the function runs
 before each build.</p>
 

@@ -1,7 +1,7 @@
 use out
 
-add3(a int64, b int64, c int64) = int64
-    asm(x reg(64) = a, y reg(64) = b, z reg(64) = c)
+add3(a address, b address, c address) = address
+    asm(x reg(target.word) = a, y reg(target.word) = b, z reg(target.word) = c)
         add x, y
         add x, z
         x
@@ -9,5 +9,5 @@ add3(a int64, b int64, c int64) = int64
 check add3(1, 2, 3) == 6
 
 main() =
-    out.int(add3(40, 1, 1))
+    out.nat(uint64(add3(40, 1, 1)))
     out.text("\n")

@@ -13,7 +13,7 @@ uart0 = address(0x10013000)
 
 send(b uint8) =
     while txdata.at(uart0).full
-    uint32.at(uart0) = uint32(b)
+    txdata.at(uart0).data = b
 
 say(n address, s [uint8; n]) =
     i = address(0)

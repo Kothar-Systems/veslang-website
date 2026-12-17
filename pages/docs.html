@@ -305,9 +305,11 @@ its functions, as <code>region</code> is here.</li>
 <li>An <code>asm</code> block binds registers to values and lists one operation on each line.
 Its last line names the register whose value the block gives.</li>
 <li>Each operation is one machine instruction from the table of the target's arch file.</li>
-<li><code>reg(64)</code> is a machine register of 64 bits. The build gives each operand the
-first free register that passes the rules of its type, and refuses the block when none
-does.</li>
+<li><code>reg(n)</code> is a machine register of <code>n</code> bits, and
+<code>target.word</code> is the bits of an address of the target. The build refuses a register
+type wider than the registers of the target.</li>
+<li>The build gives each operand the first free register that passes the rules of its type, and
+refuses the block when none does.</li>
 </ul>
 </section>
 
@@ -446,8 +448,5 @@ prompt.</li>
 <li>Floats, 128 bit integers and vector registers come in stage 18. The compiler today refuses
 <code>uint128(1)</code> and a number with a fraction.</li>
 <li><code>ves deploy</code> and debug on the board over a wire come in stage 24.</li>
-<li>Writing a register field of a whole byte through <code>T.at</code> stores one byte. The
-UART of the SiFive E takes 32 bit stores only, so its driver writes each byte with
-<code>uint32.at</code>.</li>
 </ul>
 </section>
