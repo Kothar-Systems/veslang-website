@@ -24,19 +24,20 @@
 
 :root {
     color-scheme: dark;
-    --bg: #141413;
-    --band: #0a0a09;
-    --panel: #1b1b19;
-    --code: #0e0e0d;
-    --line: #37362f;
-    --bone: #dcd8ca;
-    --ink: #121211;
-    --text: #cdcabf;
-    --bright: #f4f2ea;
-    --dim: #aeab9f;
-    --faint: #7d7a70;
-    --mark: #2d2b25;
-    --accent: #e4572e;
+    --bg: #101116;
+    --band: #1b1e49;
+    --panel: #181a22;
+    --code: #0b0c11;
+    --line: #2e3140;
+    --bar: #4a5385;
+    --bar-text: #ffffff;
+    --sub: #23263a;
+    --text: #d6d8e2;
+    --bright: #f5f6fb;
+    --dim: #a3a7bb;
+    --faint: #6f7389;
+    --mark: #262a45;
+    --accent: #d9a520;
     --serif: "Geist Serif", Georgia, "Times New Roman", serif;
     --mono: "IBM Plex Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
 }
@@ -69,7 +70,7 @@ a:hover {
 }
 
 .wrap {
-    max-width: 1240px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 28px;
 }
@@ -103,7 +104,7 @@ a:hover {
 }
 
 .mark i {
-    background: var(--mark);
+    background: #343a72;
 }
 
 .mark i.on {
@@ -209,7 +210,6 @@ h3 {
 p,
 ul,
 ol {
-    max-width: 74ch;
     margin: 0 0 12px;
 }
 
@@ -274,8 +274,8 @@ pre b {
     margin: 0;
     max-width: none;
     padding: 4px 12px;
-    background: var(--bone);
-    color: var(--ink);
+    background: var(--bar);
+    color: var(--bar-text);
     font: 600 13px/1.55 var(--mono);
 }
 
@@ -296,17 +296,36 @@ pre b {
 }
 
 .pair {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: 14px 0;
 }
 
 .pair .panel {
-    flex: 1 1 auto;
-    max-width: 100%;
     margin: 0;
+}
+
+.pair .panel + .panel {
+    border-top: 0;
+}
+
+.pair .panel + .panel .bar {
+    background: var(--sub);
+    color: var(--text);
+}
+
+.pair.split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+.pair.split .panel + .panel {
+    border-top: 1px solid var(--line);
+}
+
+.pair.split .panel + .panel .bar {
+    background: var(--bar);
+    color: var(--bar-text);
 }
 
 .claims {
@@ -424,7 +443,6 @@ td pre {
     margin-top: -4px;
     font: 13.5px/1.6 var(--mono);
     color: var(--dim);
-    max-width: 88ch;
 }
 
 .cap code {
@@ -439,13 +457,13 @@ td pre {
 
 .bits .row {
     display: grid;
-    grid-template-columns: 58px repeat(var(--n), minmax(0, 1fr));
-    min-width: 840px;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    min-width: 780px;
     padding-right: 1px;
 }
 
 .bits .title {
-    margin: 14px 0 6px 58px;
+    margin: 14px 0 6px;
     font: 600 14px/1.6 var(--mono);
     color: var(--bright);
 }
@@ -455,9 +473,7 @@ td pre {
 }
 
 .bits .at {
-    align-self: center;
-    font: 13px var(--mono);
-    color: var(--dim);
+    display: none;
 }
 
 .bits .f {
@@ -490,17 +506,17 @@ td pre {
 }
 
 .bits .f.set {
-    background: var(--bone);
+    background: var(--bar);
 }
 
 .bits .f.set b,
 .bits .f.set u {
-    color: var(--ink);
+    color: var(--bar-text);
     font-weight: 600;
 }
 
 .bits .f.set i {
-    color: #45433b;
+    color: #d5d9f0;
 }
 
 .bits .f.res b {
@@ -530,7 +546,7 @@ td pre {
 }
 
 .hex .ph {
-    color: #b9b6aa;
+    color: #c3c6d6;
 }
 
 .hex .co {
@@ -548,7 +564,7 @@ td pre {
 
 .hex .eh,
 .key .eh {
-    color: #a09d91;
+    color: #9296ad;
 }
 
 .key {
@@ -571,7 +587,7 @@ td pre {
 }
 
 .key .ph {
-    color: #b9b6aa;
+    color: #c3c6d6;
 }
 
 .key .co {
