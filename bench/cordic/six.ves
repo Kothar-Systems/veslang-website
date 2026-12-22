@@ -1,0 +1,46 @@
+module Job {
+    angles: [i32; 24] = [
+        210828714, 124459457, 65760959, 33381290, 16755422, 8385879, 4193963, 2097109,
+        1048571, 524287, 262144, 131072, 65536, 32768, 16384, 8192,
+        4096, 2048, 1024, 512, 256, 128, 64, 32,
+    ]
+
+    type State: record {
+        unused: u32
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    sine(angle: i32) = i32 {
+        (_, result, _) = for index in 0..23, reduce at: (i32, i32, i32) = (163008219, 0, angle) {
+            (x, y, left) = at
+            dx = y >> index
+            dy = x >> index
+            when left >= 0 {
+                true -> (x -% dx, y +% dy, left -% angles[index])
+                false -> (x +% dx, y -% dy, left +% angles[index])
+            }
+        }
+
+        result
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        _ = state
+        for _ in 1..rounds, reduce total: u32 = 0 {
+            low: i32 = total & 0xFFFF
+            first: i32 = low - 400_000_000
+            for index in 0..15, reduce sum: u32 = total {
+                angle: i32 = first +% (index * 50_000_000)
+                (sum *% 31) +% wrap(sine(angle), u32)
+            }
+        }
+    } $ {
+        public
+    }
+}

@@ -1,0 +1,281 @@
+{
+ "when": "23 December 2026, 05:14",
+ "rows": [
+  {
+   "part": "Types with rules, proofs, `when`, loops, promises",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "170 test programs on each processor, 1,272 cases of the reference, 510 programs that have to be refused, random functions on all five processors against exact answers from Python",
+   "missing": "A list that a row knows to be empty still asks for `ret` there"
+  },
+  {
+   "part": "Floats, `f32` and `f64`, the same bits on every processor",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "39.7 million cases against exact arithmetic, and 3,000 written decimals with powers of ten",
+   "missing": "Arithmetic on secret floats is refused"
+  },
+  {
+   "part": "Units and frames of reference",
+   "works on": "every target",
+   "proven by": "the cases of the reference",
+   "missing": "`Transform` and frames as type arguments"
+  },
+  {
+   "part": "Single owner values, release, lists of them",
+   "works on": "every target",
+   "proven by": "3,230 random programs in functions and in the state of reactors: 1,110 were accepted, and each of them ended every value exactly once",
+   "missing": ""
+  },
+  {
+   "part": "Reactors, ports, timers, priorities, overrun, gap",
+   "works on": "Linux and boards",
+   "proven by": "207 board programs in the emulators, random reactors with interrupts at up to 15 levels against a model in Python",
+   "missing": ""
+  },
+  {
+   "part": "Deadlines: the build proves that a reaction ends in time after its trigger",
+   "works on": "Cortex-M4",
+   "proven by": "743 deadlines of random programs measured in the emulator, none above the bound the build gave, the closest at 0.90 of it. 27 of 28 planted mistakes are found by these tests, and the last one by a second rule",
+   "missing": "Other chips stop, since they have no table of cycles. No chip was measured. A program that writes its flash can't have one"
+  },
+  {
+   "part": "Faults and restarts, safe levels of output pins",
+   "works on": "Linux and boards",
+   "proven by": "restart and fault programs, register writes compared one by one in the emulator",
+   "missing": ""
+  },
+  {
+   "part": "Tail recursion in constant stack",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "3,000,000 steps with a stack of 512 KB",
+   "missing": ""
+  },
+  {
+   "part": "Generators and build time functions",
+   "works on": "every target",
+   "proven by": "the documented cases",
+   "missing": ""
+  },
+  {
+   "part": "Journals that survive a power cut",
+   "works on": "STM32F405 and Pico 2, both in simulators, and a model of flash on Linux",
+   "proven by": "cuts at each step of a write and an erase, with one cut and with two, on the shapes of seven chips, also with two versions of a program in turn. The last version gave 0 wrong in 176,728 cuts of the two searches that had failed before it",
+   "missing": "When a region can't be erased any more and several cuts in a row have used up its last places, two starts can give different values, each the last kept one or one begun after it: 3 of 6,428 histories. No physical flash was written. A journal keeps a secret field as it is, until its sector is erased"
+  },
+  {
+   "part": "`asm` blocks and naked functions",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "instructions with the same bytes as GNU as: 12,002 for the Cortex-M4, 12,653 for the Cortex-M33, 16,889 for RISC-V 32, 21,127 for RISC-V 64, 15,644 for Arm 64 and 5,815 for x86-64, 0 wrong. Up to 900 on each processor were run, and what they change was compared",
+   "missing": "The privileged instructions of Arm 64 and x86-64 never ran"
+  },
+  {
+   "part": "`reserve`, a register the compiler leaves free",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "each register alone in a dense program, and all of them at once in every test program",
+   "missing": ""
+  },
+  {
+   "part": "Regions for values, types and functions, memory that survives a reset",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "board programs in the emulator",
+   "missing": ""
+  },
+  {
+   "part": "Calls of C functions",
+   "works on": "",
+   "proven by": "",
+   "missing": "The build stops, since C archives can't be linked yet"
+  },
+  {
+   "part": "Vector loops",
+   "works on": "x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
+   "proven by": "random loops, short rests, overlapping lists and faults part way give the same as plain loops",
+   "missing": "Arm 64 and RISC-V stop with V0421. Nothing ran on a physical Cortex-M"
+  },
+  {
+   "part": "GPU kernels, page tables",
+   "works on": "",
+   "proven by": "",
+   "missing": "The build stops and says that no target has them"
+  },
+  {
+   "part": "Math functions for `f32` and `f64`",
+   "works on": "x86-64, Arm 64, RISC-V 64, RISC-V 32, Thumb",
+   "proven by": "215 runs against MPFR with hard inputs, edges and 100,000 random inputs for each function, 0 wrong",
+   "missing": ""
+  },
+  {
+   "part": "Whole number and fixed point math",
+   "works on": "x86-64, RISC-V 64, RISC-V 32, Thumb",
+   "proven by": "1,176 runs, 0 wrong",
+   "missing": "Arm 64 was not run"
+  },
+  {
+   "part": "Random numbers",
+   "works on": "x86-64, RISC-V 64, RISC-V 32, Thumb",
+   "proven by": "16 of 16 groups of tests on each",
+   "missing": ""
+  },
+  {
+   "part": "Cryptography",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "published test vectors in 21 groups",
+   "missing": ""
+  },
+  {
+   "part": "Secrets never decide a branch, an address or a division",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "the finished machine code of each function that holds a secret is walked, and the walk alone finds 34 of 34 planted cases",
+   "missing": "Equal times on x86-64 need a mode that only the kernel can turn on, and on RISC-V a core with Zkt. The build checks neither"
+  },
+  {
+   "part": "Secrets are cleared from registers, every stack, ports, DMA buffers and the copy a restart uses, and before `Boot::jump` starts another program",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "139 of 139 runs with two keys end alike. An interrupt at each of 720 places and a hardware fault at each of 240 leave nothing in the emulator, and the crash record holds nothing at 233 places. 18 planted mistakes are all found",
+   "missing": ""
+  },
+  {
+   "part": "A secret becomes a plain value only through `declassify`",
+   "works on": "every target",
+   "proven by": "122 other ways are refused",
+   "missing": ""
+  },
+  {
+   "part": "Data from outside can't index, size, point or branch before it is checked",
+   "works on": "every target",
+   "proven by": "the refused files and the documented cases",
+   "missing": ""
+  },
+  {
+   "part": "Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule",
+   "works on": "every target",
+   "proven by": "78 cases",
+   "missing": "A choice whose cases carry values can't be read from raw memory"
+  },
+  {
+   "part": "Stack",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "1,659 figures compared with programs that were stepped, none too low",
+   "missing": ""
+  },
+  {
+   "part": "Cycles",
+   "works on": "Cortex-M4",
+   "proven by": "665 figures compared with the path the emulator took, none too low",
+   "missing": "The table of cycles was never measured on a chip"
+  },
+  {
+   "part": "Bytes",
+   "works on": "every target",
+   "proven by": "the documented cases",
+   "missing": ""
+  },
+  {
+   "part": "Energy and power",
+   "works on": "STM32F405",
+   "proven by": "worked out from ST's data sheet",
+   "missing": "Never measured. Power counts a core that never sleeps"
+  },
+  {
+   "part": "Pins and devices put back after a fault",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "register writes in the emulator, the simulator",
+   "missing": ""
+  },
+  {
+   "part": "Wheel encoder on a timer",
+   "works on": "STM32F405",
+   "proven by": "its registers read back in the emulator",
+   "missing": "The emulator counts no steps"
+  },
+  {
+   "part": "Startup, clocks, pins, interrupts, log",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "the emulator, the simulator, and a second model that followed the finished bytes",
+   "missing": ""
+  },
+  {
+   "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
+   "works on": "the machine `virt` of QEMU",
+   "proven by": "39 board programs at 32 bits and 38 at 64, 1,639 random programs with interrupts like the model",
+   "missing": "No RISC-V chip yet, and no DMA, flash journal or watchdog there"
+  },
+  {
+   "part": "UART, GPIO, timers, PWM, SPI, I2C, ADC",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "register writes in the emulator, transfers in the simulator",
+   "missing": "No I2C byte and no conversion has been seen on the STM32F405"
+  },
+  {
+   "part": "DMA with single owner buffers",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "register writes in the emulator, transfers in the simulator",
+   "missing": "The emulator has no DMA for the STM32F405"
+  },
+  {
+   "part": "Log over USB",
+   "works on": "Pico 2",
+   "proven by": "the simulator",
+   "missing": ""
+  },
+  {
+   "part": "Watchdog and crash record",
+   "works on": "STM32F405, Pico 2",
+   "proven by": "board programs in the emulator, a reset by the watchdog in the simulator",
+   "missing": "The emulator can't show a reset by the watchdog of the STM32F405"
+  },
+  {
+   "part": "Sensor drivers BMP280 and LIS3DH",
+   "works on": "Pico 2",
+   "proven by": "the simulator",
+   "missing": ""
+  },
+  {
+   "part": "`ves check`, `ves build`, `ves fmt`, `ves report`, `ves value`",
+   "works on": "x86-64 Linux",
+   "proven by": "their own tests",
+   "missing": ""
+  },
+  {
+   "part": "`ves run` and `ves live`: build, run, stop, explain a fault",
+   "works on": "x86-64 Linux, and programs for Thumb and RISC-V in an emulator",
+   "proven by": "29 tests",
+   "missing": "Looking into a running program, and boards. A program for the Feather is built for the clock of the emulator and goes to `build/emulated`"
+  },
+  {
+   "part": "`ves new`, `ves explain`, `ves show` with ir, ast, rows, stack and layout",
+   "works on": "x86-64 Linux",
+   "proven by": "their own tests, and a text with two programs for each of 156 codes",
+   "missing": "`ves show asm`"
+  },
+  {
+   "part": "`ves serve`, the language service for editors",
+   "works on": "x86-64 Linux",
+   "proven by": "15 tests",
+   "missing": ""
+  },
+  {
+   "part": "Grammar for tree-sitter, Emacs and VS Code",
+   "works on": "Emacs, VS Code",
+   "proven by": "2,798 files and blocks compared with the compiler's parser, 12 differ",
+   "missing": "The parser file has to be made again with the tree-sitter command"
+  },
+  {
+   "part": "`ves test`, `ves debug`, `ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`",
+   "works on": "",
+   "proven by": "",
+   "missing": "Not written"
+  },
+  {
+   "part": "The compiler builds itself to equal bytes",
+   "works on": "x86-64, Arm 64, RISC-V 64",
+   "proven by": "a check in every full test",
+   "missing": "Its tables no longer fit a 32 bit processor"
+  },
+  {
+   "part": "The compiler starts on a computer with 3 GB of memory",
+   "works on": "x86-64",
+   "proven by": "a Linux kernel with 3 GB in QEMU",
+   "missing": "It names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
+  }
+ ]
+}

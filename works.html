@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:title" content="What works in Ves">
+<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>What works in Ves</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-works">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
+<main id="main" class="wrap plain">
+<h1>What works</h1>
+<p class="about">Version 6 of the compiler on 23 December 2026, 05:14. Each part here has a test that ran. Nothing has
+run on a physical board yet.</p>
+
+<h2 id="whole">Works</h2>
+<table class="rows thirds"><tr><th>Part</th><th>Works on</th><th>Checked by</th></tr><tr><td>Single owner values, release, lists of them</td><td data-in="Works on">Every target</td><td data-in="Checked by">3,230 random programs in functions and in the state of reactors: 1,110 were accepted, and each of them ended every value exactly once</td></tr>
+<tr><td>Reactors, ports, timers, priorities, overrun, gap</td><td data-in="Works on">Linux and boards</td><td data-in="Checked by">207 board programs in the emulators, random reactors with interrupts at up to 15 levels against a model in Python</td></tr>
+<tr><td>Faults and restarts, safe levels of output pins</td><td data-in="Works on">Linux and boards</td><td data-in="Checked by">Restart and fault programs, register writes compared one by one in the emulator</td></tr>
+<tr><td>Tail recursion in constant stack</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">3,000,000 steps with a stack of 512 KB</td></tr>
+<tr><td>Generators and build time functions</td><td data-in="Works on">Every target</td><td data-in="Checked by">The documented cases</td></tr>
+<tr><td><code class="s">reserve</code>, a register the compiler leaves free</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">Each register alone in a dense program, and all of them at once in every test program</td></tr>
+<tr><td>Regions for values, types and functions, memory that survives a reset</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">Board programs in the emulator</td></tr>
+<tr><td>Math functions for <code class="s">f32</code> and <code class="s">f64</code></td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span>, Thumb</td><td data-in="Checked by">215 runs against MPFR with hard inputs, edges and 100,000 random inputs for each function, 0 wrong</td></tr>
+<tr><td>Random numbers</td><td data-in="Works on">x86-64, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span>, Thumb</td><td data-in="Checked by">16 of 16 groups of tests on each</td></tr>
+<tr><td>Cryptography</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">Published test vectors in 21 groups</td></tr>
+<tr><td>Secrets are cleared from registers, every stack, ports, DMA buffers and the copy a restart uses, and before <code class="s">Boot::jump</code> starts another program</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">139 of 139 runs with two keys end alike. An interrupt at each of 720 places and a hardware fault at each of 240 leave nothing in the emulator, and the crash record holds nothing at 233 places. 18 planted mistakes are all found</td></tr>
+<tr><td>A secret becomes a plain value only through <code class="s">declassify</code></td><td data-in="Works on">Every target</td><td data-in="Checked by">122 other ways are refused</td></tr>
+<tr><td>Data from outside can't index, size, point or branch before it is checked</td><td data-in="Works on">Every target</td><td data-in="Checked by">The refused files and the documented cases</td></tr>
+<tr><td>Stack</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">1,659 figures compared with programs that were stepped, none too low</td></tr>
+<tr><td>Bytes</td><td data-in="Works on">Every target</td><td data-in="Checked by">The documented cases</td></tr>
+<tr><td>Pins and devices put back after a fault</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">Register writes in the emulator, the simulator</td></tr>
+<tr><td>Startup, clocks, pins, interrupts, log</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">The emulator, the simulator, and a second model that followed the finished bytes</td></tr>
+<tr><td>Log over USB</td><td data-in="Works on">Pico 2</td><td data-in="Checked by">The simulator</td></tr>
+<tr><td>Sensor drivers BMP280 and LIS3DH</td><td data-in="Works on">Pico 2</td><td data-in="Checked by">The simulator</td></tr>
+<tr><td><code class="s">ves check</code>, <code class="s">ves build</code>, <code class="s">ves fmt</code>, <code class="s">ves report</code>, <code class="s">ves value</code></td><td data-in="Works on">x86-64 Linux</td><td data-in="Checked by">Their own tests</td></tr>
+<tr><td><code class="s">ves serve</code>, the language service for editors</td><td data-in="Works on">x86-64 Linux</td><td data-in="Checked by">15 tests</td></tr></table>
+
+<h2 id="gap">Works, with a gap</h2>
+<table class="rows fourths"><tr><th>Part</th><th>Works on</th><th>Checked by</th><th>Missing</th></tr><tr><td>Types with rules, proofs, <code class="s">when</code>, loops, promises</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">170 test programs on each processor, 1,272 cases of the reference, 510 programs that have to be refused, random functions on all five processors against exact answers from Python</td><td data-in="Missing">A list that a row knows to be empty still asks for <code class="s">ret</code> there</td></tr>
+<tr><td>Floats, <code class="s">f32</code> and <code class="s">f64</code>, the same bits on every processor</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">39.7 million cases against exact arithmetic, and 3,000 written decimals with powers of ten</td><td data-in="Missing">Arithmetic on secret floats is refused</td></tr>
+<tr><td>Units and frames of reference</td><td data-in="Works on">Every target</td><td data-in="Checked by">The cases of the reference</td><td data-in="Missing"><code class="s">Transform</code> and frames as type arguments</td></tr>
+<tr><td>Deadlines: the build proves that a reaction ends in time after its trigger</td><td data-in="Works on">Cortex-M4</td><td data-in="Checked by">743 deadlines of random programs measured in the emulator, none above the bound the build gave, the closest at 0.90 of it. 27 of 28 planted mistakes are found by these tests, and the last one by a second rule</td><td data-in="Missing">Other chips stop, since they have no table of cycles. No chip was measured. A program that writes its flash can't have one</td></tr>
+<tr><td>Journals that survive a power cut</td><td data-in="Works on">STM32F405 and Pico 2, both in simulators, and a model of flash on Linux</td><td data-in="Checked by">Cuts at each step of a write and an erase, with one cut and with two, on the shapes of seven chips, also with two versions of a program in turn. The last version gave 0 wrong in 176,728 cuts of the two searches that had failed before it</td><td data-in="Missing">When a region can't be erased any more and several cuts in a row have used up its last places, two starts can give different values, each the last kept one or one begun after it: 3 of 6,428 histories. No physical flash was written. A journal keeps a secret field as it is, until its sector is erased</td></tr>
+<tr><td><code class="s">asm</code> blocks and naked functions</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">Instructions with the same bytes as GNU as: 12,002 for the Cortex-M4, 12,653 for the Cortex-M33, 16,889 for <span class="s">RISC-V 32</span>, 21,127 for <span class="s">RISC-V 64</span>, 15,644 for <span class="s">Arm 64</span> and 5,815 for x86-64, 0 wrong. Up to 900 on each processor were run, and what they change was compared</td><td data-in="Missing">The privileged instructions of <span class="s">Arm 64</span> and x86-64 never ran</td></tr>
+<tr><td>Vector loops</td><td data-in="Works on">x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register</td><td data-in="Checked by">Random loops, short rests, overlapping lists and faults part way give the same as plain loops</td><td data-in="Missing"><span class="s">Arm 64</span> and RISC-V stop with V0421. Nothing ran on a physical Cortex-M</td></tr>
+<tr><td>Whole number and fixed point math</td><td data-in="Works on">x86-64, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span>, Thumb</td><td data-in="Checked by">1,176 runs, 0 wrong</td><td data-in="Missing"><span class="s">Arm 64</span> was not run</td></tr>
+<tr><td>Secrets never decide a branch, an address or a division</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, Thumb, <span class="s">RISC-V 64</span>, <span class="s">RISC-V 32</span></td><td data-in="Checked by">The finished machine code of each function that holds a secret is walked, and the walk alone finds 34 of 34 planted cases</td><td data-in="Missing">Equal times on x86-64 need a mode that only the kernel can turn on, and on RISC-V a core with Zkt. The build checks neither</td></tr>
+<tr><td>Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule</td><td data-in="Works on">Every target</td><td data-in="Checked by">78 cases</td><td data-in="Missing">A choice whose cases carry values can't be read from raw memory</td></tr>
+<tr><td>Cycles</td><td data-in="Works on">Cortex-M4</td><td data-in="Checked by">665 figures compared with the path the emulator took, none too low</td><td data-in="Missing">The table of cycles was never measured on a chip</td></tr>
+<tr><td>Energy and power</td><td data-in="Works on">STM32F405</td><td data-in="Checked by">Worked out from ST's data sheet</td><td data-in="Missing">Never measured. Power counts a core that never sleeps</td></tr>
+<tr><td>Wheel encoder on a timer</td><td data-in="Works on">STM32F405</td><td data-in="Checked by">Its registers read back in the emulator</td><td data-in="Missing">The emulator counts no steps</td></tr>
+<tr><td>Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record</td><td data-in="Works on">The machine <code class="s">virt</code> of QEMU</td><td data-in="Checked by">39 board programs at 32 bits and 38 at 64, 1,639 random programs with interrupts like the model</td><td data-in="Missing">No RISC-V chip yet, and no DMA, flash journal or watchdog there</td></tr>
+<tr><td>UART, GPIO, timers, PWM, SPI, I2C, ADC</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">Register writes in the emulator, transfers in the simulator</td><td data-in="Missing">No I2C byte and no conversion has been seen on the STM32F405</td></tr>
+<tr><td>DMA with single owner buffers</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">Register writes in the emulator, transfers in the simulator</td><td data-in="Missing">The emulator has no DMA for the STM32F405</td></tr>
+<tr><td>Watchdog and crash record</td><td data-in="Works on">STM32F405, Pico 2</td><td data-in="Checked by">Board programs in the emulator, a reset by the watchdog in the simulator</td><td data-in="Missing">The emulator can't show a reset by the watchdog of the STM32F405</td></tr>
+<tr><td><code class="s">ves run</code> and <code class="s">ves live</code>: build, run, stop, explain a fault</td><td data-in="Works on">x86-64 Linux, and programs for Thumb and RISC-V in an emulator</td><td data-in="Checked by">29 tests</td><td data-in="Missing">Looking into a running program, and boards. A program for the Feather is built for the clock of the emulator and goes to <code class="s">build/emulated</code></td></tr>
+<tr><td><code class="s">ves new</code>, <code class="s">ves explain</code>, <code class="s">ves show</code> with ir, ast, rows, stack and layout</td><td data-in="Works on">x86-64 Linux</td><td data-in="Checked by">Their own tests, and a text with two programs for each of 156 codes</td><td data-in="Missing"><code class="s">ves show asm</code></td></tr>
+<tr><td>Grammar for tree-sitter, Emacs and VS Code</td><td data-in="Works on">Emacs, VS Code</td><td data-in="Checked by">2,798 files and blocks compared with the compiler's parser, 12 differ</td><td data-in="Missing">The parser file has to be made again with the tree-sitter command</td></tr>
+<tr><td>The compiler builds itself to equal bytes</td><td data-in="Works on">x86-64, <span class="s">Arm 64</span>, <span class="s">RISC-V 64</span></td><td data-in="Checked by">A check in every full test</td><td data-in="Missing">Its tables no longer fit a 32 bit processor</td></tr>
+<tr><td>The compiler starts on a computer with 3 GB of memory</td><td data-in="Works on">x86-64</td><td data-in="Checked by">A Linux kernel with 3 GB in QEMU</td><td data-in="Missing">It names 6.4 GB of addresses, so under <code class="s">ulimit -v</code> below that Linux ends it with signal 11 before its first instruction</td></tr></table>
+
+<h2 id="missing">Not there yet</h2>
+<table class="rows two"><tr><td>Calls of C functions</td><td>The build stops, since C archives can't be linked yet</td></tr>
+<tr><td>GPU kernels, page tables</td><td>The build stops and says that no target has them</td></tr>
+<tr><td><code class="s">ves test</code>, <code class="s">ves debug</code>, <code class="s">ves trace</code>, <code class="s">ves replay</code>, <code class="s">ves costs</code>, <code class="s">ves import</code>, <code class="s">ves export</code></td><td>Not written</td></tr></table>
+</main>
+<script src="stars.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

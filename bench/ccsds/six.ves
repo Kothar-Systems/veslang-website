@@ -1,0 +1,80 @@
+module Job {
+    type State: record {
+        packet: [u8; 56]
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    crc16(packet: [u8; 56], count: Size) = u16 {
+        for index in 0..(count - 1), reduce crc: u16 = 0xFFFF {
+            part: u16 = packet[index]
+            for _ in 1..8, reduce rest: u16 = crc ^ (part << 8) {
+                when rest & 0x8000 {
+                    0 -> rest << 1
+                    _ -> (rest << 1) ^ 0x1021
+                }
+            }
+        }
+    }
+
+    type Place: usize ? 0..54
+    type Size: usize ? 1..56
+
+    put(change state: State, at: Place, value: u16) = none {
+        state.packet[at] = wrap(value >> 8, u8)
+        state.packet[at + 1] = wrap(value, u8)
+    }
+
+    get(state: State, at: Place) = u16 {
+        high: u16 = state.packet[at]
+        (high << 8) | state.packet[at + 1]
+    }
+
+    make(change state: State, sequence: u16, seed: u8) = none {
+        put(state, 0, 0x0923)
+        put(state, 2, 0xC000 | (sequence & 0x3FFF))
+        put(state, 4, 49)
+        for index in 0..47 {
+            state.packet[index + 6] = wrap((index * 5) + seed, u8)
+        }
+
+        put(state, 54, crc16(state.packet, 54))
+    }
+
+    accept(state: State, sequence: u16) = u16 {
+        when crc16(state.packet, 56) {
+            0 -> none
+            _ -> ret 0
+        }
+
+        kind = get(state, 0) & 0x7FF
+        when (state.packet[0] >> 5) != 0 or kind != 0x123 {
+            true -> ret 0
+            false -> none
+        }
+
+        given: u16 = get(state, 2) & 0x3FFF
+        wanted: u16 = sequence & 0x3FFF
+        when given != wanted or get(state, 4) != 49 {
+            true -> ret 0
+            false -> none
+        }
+
+        get(state, 54)
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        for round in 0..(rounds - 1), reduce total: u32 = 0 {
+            sequence = wrap(round, u16)
+            make(state, sequence, wrap(total, u8))
+            (total *% 31) +% accept(state, sequence)
+        }
+    } $ {
+        public
+    }
+}

@@ -3,7 +3,8 @@
 
 usage: python3 tools/works.py REPORT "23 December 2026, 06:30"
 
-It takes every table whose heads are Part, Works on, Proven by and Missing, in any order.
+It takes every table whose heads are Part, Works on, Proven by and Missing, in any order. Size and
+speed stand on the benchmarks page, so their rows are left out.
 """
 
 import json
@@ -14,6 +15,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HEADS = ["part", "works on", "proven by", "missing"]
 NOTHING = {"", "none", "nothing", "no"}
+MEASURED = ("Size with", "Instructions run", "Vector loops against")
+PLAIN = [
+    (r"(\d+) parts of tests/\w+", r"\1 tests"),
+    (r"tests/run_hosts\.sh, in every full test", "a check in every full test"),
+    (r"\btests/\w+(\.\w+)?", "their own tests"),
+]
 
 
 def cells(line):
@@ -38,7 +45,10 @@ def main():
     found = list(rows(pathlib.Path(sys.argv[1]).read_text()))
     if not found:
         sys.exit("no table with the heads Part, Works on, Proven by and Missing")
+    found = [row for row in found if not row["part"].startswith(MEASURED)]
     for row in found:
+        for pattern, words in PLAIN:
+            row["proven by"] = re.sub(pattern, words, row["proven by"])
         if row["missing"].lower().rstrip(".") in NOTHING:
             row["missing"] = ""
     held = {"when": sys.argv[2], "rows": found}

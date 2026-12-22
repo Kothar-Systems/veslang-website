@@ -254,17 +254,23 @@ BUGS = [
 ]
 
 
+def works_cell(text):
+    """A cell of the report with a capital at its start and each processor's name on one line."""
+    text = re.sub(r"\b(RISC-V|Arm) (32|64)\b", r'<span class="s">\1 \2</span>', inline(text))
+    return text if text.startswith(("<", "x86")) else text[:1].upper() + text[1:]
+
+
 def works(whole):
     """The parts of the compiler that work, from works.json, whole or with a gap."""
     out = []
     for row in json.loads((ROOT / "works.json").read_text())["rows"]:
         if bool(row["missing"]) == whole or not row["works on"]:
             continue
-        gap = "" if whole else f"<td data-in=\"Missing\">{inline(row['missing'])}</td>"
+        gap = "" if whole else f"<td data-in=\"Missing\">{works_cell(row['missing'])}</td>"
         out.append(
-            f"<tr><td>{inline(row['part'])}</td>"
-            f"<td data-in=\"Works on\">{inline(row['works on'])}</td>"
-            f"<td data-in=\"Checked by\">{inline(row['proven by'])}</td>{gap}</tr>"
+            f"<tr><td>{works_cell(row['part'])}</td>"
+            f"<td data-in=\"Works on\">{works_cell(row['works on'])}</td>"
+            f"<td data-in=\"Checked by\">{works_cell(row['proven by'])}</td>{gap}</tr>"
         )
     last = "" if whole else "<th>Missing</th>"
     heads = f"<tr><th>Part</th><th>Works on</th><th>Checked by</th>{last}</tr>"
@@ -280,7 +286,7 @@ def works_missing():
     """The parts that work nowhere yet."""
     rows = json.loads((ROOT / "works.json").read_text())["rows"]
     out = [
-        f"<tr><td>{inline(row['part'])}</td><td>{inline(row['missing'])}</td></tr>"
+        f"<tr><td>{works_cell(row['part'])}</td><td>{works_cell(row['missing'])}</td></tr>"
         for row in rows
         if not row["works on"]
     ]
@@ -546,17 +552,21 @@ PARTS = {
     "speed": benchmarks.speed_table,
     "jobs": benchmarks.job_list,
     "build-time": lambda: benchmarks.bars(
-        [
-            ("Ves", "with its checks", SIZES.get("build", BUILD_TIMES["Ves release"])),
-            ("C", "GCC -O2", BUILD_TIMES["C GCC -O2"]),
-            ("C++", "GCC -O2", BUILD_TIMES["C++ GCC -O2"]),
-            ("Ada", "GNAT -O2", BUILD_TIMES["Ada GNAT -O2"]),
-            ("C", "Clang -O2", BUILD_TIMES["C Clang -O2"]),
-            ("Rust", "opt-level=3", BUILD_TIMES["Rust opt-level=3"]),
-        ],
+        sorted(
+            [
+                ("Ves", "with its checks", BUILD_TIMES["Ves"]),
+                ("C", "GCC -O2", BUILD_TIMES["C GCC -O2"]),
+                ("C++", "GCC -O2", BUILD_TIMES["C++ GCC -O2"]),
+                ("Ada", "GNAT -O2", BUILD_TIMES["Ada GNAT -O2"]),
+                ("C", "Clang -O2", BUILD_TIMES["C Clang -O2"]),
+                ("Rust", "opt-level=3", BUILD_TIMES["Rust opt-level=3"]),
+            ],
+            key=lambda bar: bar[2],
+        ),
         "s",
     ),
     "since": benchmarks.since_table,
+    "program-size": benchmarks.size_table,
     "works-whole": lambda: works(True),
     "works-gap": lambda: works(False),
     "works-missing": works_missing,

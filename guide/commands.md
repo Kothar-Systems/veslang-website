@@ -23,7 +23,7 @@ These work today. Leave the folder out to use the one you're in.
 
 Add `all` after a command to see every error. Without it you get the first ones.
 
-`ves run` builds for the 168 MHz clock of the emulator. Run `ves build` again before you load a board.
+`ves run` keeps its build for the emulator in `build/emulated`, and leaves `build/program` for your board as it is.
 
 These are on the way:
 

@@ -1,0 +1,65 @@
+module Job {
+    type Word: u8 ? 0..15
+    type Turn: u32 ? 1..31
+
+    type State: record {
+        given: [u32; 16]
+        x: [u32; 16]
+    } $ {
+        public
+    }
+
+    first: [u32; 16] = [
+        0x61707865, 0x3320646E, 0x79622D32, 0x6B206574,
+        0x03020100, 0x07060504, 0x0B0A0908, 0x0F0E0D0C,
+        0x13121110, 0x17161514, 0x1B1A1918, 0x1F1E1D1C,
+        0x00000001, 0x09000000, 0x4A000000, 0x00000000,
+    ]
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    turned(value: u32, by: Turn) = u32 -> (value << by) | (value >> (32 - by))
+
+    quarter(change x: [u32; 16], a: Word, b: Word, c: Word, d: Word) = none {
+        x[a] = x[a] +% x[b]
+        x[d] = turned(x[d] ^ x[a], 16)
+        x[c] = x[c] +% x[d]
+        x[b] = turned(x[b] ^ x[c], 12)
+        x[a] = x[a] +% x[b]
+        x[d] = turned(x[d] ^ x[a], 8)
+        x[c] = x[c] +% x[d]
+        x[b] = turned(x[b] ^ x[c], 7)
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        state.given = first
+        for _ in 1..rounds {
+            state.x = state.given
+            for _ in 1..10 {
+                quarter(state.x, 0, 4, 8, 12)
+                quarter(state.x, 1, 5, 9, 13)
+                quarter(state.x, 2, 6, 10, 14)
+                quarter(state.x, 3, 7, 11, 15)
+                quarter(state.x, 0, 5, 10, 15)
+                quarter(state.x, 1, 6, 11, 12)
+                quarter(state.x, 2, 7, 8, 13)
+                quarter(state.x, 3, 4, 9, 14)
+            }
+
+            for index in 0..15 {
+                state.x[index] = state.x[index] +% state.given[index]
+            }
+
+            for index in 0..7 {
+                state.given[index + 4] = state.x[index]
+            }
+        }
+
+        state.x[0]
+    } $ {
+        public
+    }
+}

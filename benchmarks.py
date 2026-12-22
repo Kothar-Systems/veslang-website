@@ -105,13 +105,13 @@ def pick(job=None, platform=None, language=None, mode=None):
     ]
 
 
-def ratio(platform, language, mode):
-    """The mean over the twelve programs of the work against GCC -O2."""
+def ratio(platform, language, mode, what=work, base="GCC -O2"):
+    """The mean over the twelve programs of the work or the bytes against one build of the C."""
     logs = []
     for job in JOBS:
-        one = work(pick(job, platform, language, mode)[0])
-        base = work(pick(job, platform, "C", "GCC -O2")[0])
-        logs.append(math.log(one / base))
+        one = what(pick(job, platform, language, mode)[0])
+        first = what(pick(job, platform, "C", base)[0])
+        logs.append(math.log(one / first))
     return math.exp(sum(logs) / len(logs))
 
 
@@ -119,8 +119,8 @@ def times(n):
     return f"{n:.1f}" if n < 10 else f"{n:.0f}"
 
 
-def table_of(platforms, kinds):
-    """Rows of platforms with the work of each kind of build against GCC -O2."""
+def table_of(platforms, kinds, what=work, base="GCC -O2"):
+    """Rows of platforms with the work or the bytes of each build against one build of the C."""
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
@@ -128,7 +128,7 @@ def table_of(platforms, kinds):
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
         for _, language, mode in kinds:
             have = pick(platform=platform, language=language, mode=mode)
-            text = times(ratio(platform, language, mode)) if have else ""
+            text = times(ratio(platform, language, mode, what, base)) if have else ""
             out.append(f'<td class="num">{text}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
@@ -147,6 +147,15 @@ def speed_table():
         return table_of(six_platforms(), [("Ves", "Ves", "version 6"), *others])
     first = ("x86-64", "raspi4", "rv64", "sifive", "microbit", "stm32f405", "uno")
     return table_of(first, [("Ves", "Ves", "release"), *others])
+
+
+def size_table():
+    kinds = [
+        ("Ves", "Ves", "version 6"), ("GCC -Os", "C", "GCC -Os"), ("GCC -O2", "C", "GCC -O2"),
+        ("Clang -Oz", "C", "Clang -Oz"), ("C++ -Os", "C++", "GCC -Os"),
+        ("Rust", "Rust", "opt-level=z"), ("Ada", "Ada", "GNAT -Os"),
+    ]
+    return table_of(six_platforms(), kinds, lambda row: row["bytes"], "GCC -Os")
 
 
 def since_table():

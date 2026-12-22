@@ -1,0 +1,56 @@
+module Job {
+    type State: record {
+        a: [[i32; 6]; 6]
+        b: [[i32; 6]; 6]
+        c: [[i32; 6]; 6]
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    multiply(change state: State) = none {
+        for row in 0..5 {
+            for column in 0..5 {
+                whole = for index in 0..5, reduce sum: i64 = 0 {
+                    sum +% (state.a[row][index] * state.b[index][column])
+                }
+
+                state.c[row][column] = wrap(whole >> 16, i32)
+            }
+        }
+    }
+
+    one_on(row: u32, column: u32) = i32 {
+        when row == column {
+            true -> 65_536
+            false -> 0
+        }
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        for row in 0..5 {
+            for column in 0..5 {
+                rest: i32 = ((row * 5) + (column * 3)) % 11
+                state.a[row][column] = (rest - 5) * 1800
+                state.b[row][column] = one_on(row, column)
+            }
+        }
+
+        for _ in 1..rounds, reduce total: u32 = 0 {
+            multiply(state)
+            for row in 0..5, reduce outer: u32 = total {
+                for column in 0..5, reduce sum: u32 = outer {
+                    value = state.c[row][column]
+                    state.b[row][column] = value +% one_on(row, column)
+                    (sum *% 31) +% wrap(value, u32)
+                }
+            }
+        }
+    } $ {
+        public
+    }
+}

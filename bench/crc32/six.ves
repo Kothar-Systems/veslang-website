@@ -1,0 +1,42 @@
+module Job {
+    table: [u32; 16] = [
+        0x00000000, 0x1DB71064, 0x3B6E20C8, 0x26D930AC,
+        0x76DC4190, 0x6B6B51F4, 0x4DB26158, 0x5005713C,
+        0xEDB88320, 0xF00F9344, 0xD6D6A3E8, 0xCB61B38C,
+        0x9B64C2B0, 0x86D3D2D4, 0xA00AE278, 0xBDBDF21C,
+    ]
+
+    type State: record {
+        data: [u8; 256]
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    crc32(data: [u8; 256]) = u32 {
+        whole = for byte in data, reduce crc: u32 = 0xFFFF_FFFF {
+            first: u32 = crc ^ byte
+            second: u32 = (first >> 4) ^ table[first & 15]
+            (second >> 4) ^ table[second & 15]
+        }
+
+        whole ^ 0xFFFF_FFFF
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        for index in 0..255 {
+            state.data[index] = wrap((index * 7) + 3, u8)
+        }
+
+        for _ in 1..rounds, reduce crc: u32 = 0 {
+            state.data[0] = wrap(crc, u8)
+            crc32(state.data)
+        }
+    } $ {
+        public
+    }
+}

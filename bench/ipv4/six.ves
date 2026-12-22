@@ -1,0 +1,82 @@
+module Job {
+    type State: record {
+        packets: [[u8; 20]; 8]
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    checksum(packet: [u8; 20]) = u16 {
+        whole = for index in 0..9, reduce sum: u32 = 0 {
+            high: u32 = packet[index * 2]
+            sum +% (high << 8) +% packet[(index * 2) + 1]
+        }
+
+        once: u32 = (whole & 0xFFFF) + (whole >> 16)
+        twice: u32 = (once & 0xFFFF) + (once >> 16)
+        wrap(twice, u16) ^ 0xFFFF
+    }
+
+    seal(change packet: [u8; 20]) = none {
+        packet[10] = 0
+        packet[11] = 0
+        sum = checksum(packet)
+        packet[10] = wrap(sum >> 8, u8)
+        packet[11] = wrap(sum, u8)
+    }
+
+    forward(change packet: [u8; 20]) = u8 {
+        high: u16 = packet[2]
+        total: u16 = (high << 8) | packet[3]
+        when packet[0] != 0x45 or total < 20 {
+            true -> ret 0
+            false -> none
+        }
+
+        when checksum(packet) {
+            0 -> none
+            _ -> ret 0
+        }
+
+        when packet[8] {
+            0..1 -> 0
+            hops -> {
+                packet[8] = hops - 1
+                seal(packet)
+                1
+            }
+        }
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        for _ in 1..rounds, reduce total: u32 = 0 {
+            for number in 0..7 {
+                for index in 0..19 {
+                    state.packets[number][index] = wrap((index * 13) + number, u8)
+                }
+
+                state.packets[number][0] = 0x45
+                state.packets[number][4] = wrap(total >> 8, u8)
+                state.packets[number][5] = wrap(total, u8)
+                state.packets[number][8] = when number {
+                    5 -> 1
+                    _ -> 64
+                }
+
+                seal(state.packets[number])
+            }
+
+            for number in 0..7, reduce sum: u32 = total {
+                next: u32 = (sum *% 31) +% forward(state.packets[number])
+                high: u32 = state.packets[number][10]
+                next +% ((high << 8) | state.packets[number][11])
+            }
+        }
+    } $ {
+        public
+    }
+}

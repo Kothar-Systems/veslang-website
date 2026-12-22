@@ -1,0 +1,48 @@
+module Job {
+    taps: [i16; 16] = [
+        -120, -310, -280, 410, 1890, 3950, 5870, 6970,
+        6970, 5870, 3950, 1890, 410, -280, -310, -120,
+    ]
+
+    type State: record {
+        samples: [i16; 80]
+        filtered: [i16; 64]
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    filter(change state: State) = none {
+        for first in 0..63 {
+            whole = for index in 0..15, reduce sum: i32 = 16384 {
+                sum +% (taps[index] * state.samples[first + index])
+            }
+
+            state.filtered[first] = clamp(whole >> 15, i16)
+        }
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        _ = for index in 0..79, reduce seed: u32 = 1 {
+            next: u32 = (seed *% 1_103_515_245) +% 12_345
+            state.samples[index] = ((next >> 16) & 0x7FFF) - 16_384
+            next
+        }
+
+        for round in 0..(rounds - 1), reduce total: u32 = 0 {
+            filter(state)
+            sum = for value in state.filtered, reduce sum: u32 = total {
+                (sum *% 31) +% wrap(value, u16)
+            }
+
+            state.samples[round % 64] = state.filtered[(round +% 7) % 64]
+            sum
+        }
+    } $ {
+        public
+    }
+}

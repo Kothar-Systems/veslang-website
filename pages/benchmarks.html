@@ -1,37 +1,43 @@
 <canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
 <main id="main" class="wrap plain">
 <h1>Benchmarks</h1>
-<p class="about">We wrote twelve firmware jobs in Ves, C, C++, Rust and Ada and ran them on 19
-platforms. That's {{count}} results, and every one gave the right answer. The Ves numbers are from our
-first compiler. Version 6 comes next.</p>
+<p class="about">Twelve firmware jobs in Ves, C, C++, Rust and Ada. That's {{count}} results, and every
+one gave the right answer.</p>
 <p class="go"><a class="button" href="results.html">Search every result</a>
 <a href="#code">See the code</a></p>
 
+<h2 id="speed">Speed</h2>
+<p class="say">How much work each language takes for the same twelve jobs, with GCC at <code>-O2</code> as
+1. Each figure is the geometric mean of the twelve. Less is better. We're still behind C.</p>
+{{speed}}
+
+<h2 id="size">Size</h2>
+<p class="say">Every byte of the twelve programs that gets loaded, with GCC at <code>-Os</code> as 1. We lose
+this one. A Ves program with nothing in it is already 906 to 1,474 bytes, since each one carries the code
+that reports a fault. The start-up file of the others has none.</p>
+{{program-size}}
+
+<h2 id="since">Since our first compiler</h2>
+<p class="say">The same jobs and the same scale. Our first compiler did its sums in 64 bits on every chip.
+Version 6 uses the registers the chip has.</p>
+{{since}}
+
 <h2 id="build">Build time</h2>
-<p class="say">Processor time to build all twelve programs for x86-64. Ves also checks every function
-in that time. It has nothing else to wait for: the compiler writes the image itself, with no
-assembler and no linker.</p>
+<p class="say">Processor time to build all twelve programs for x86-64, on one busy computer. GCC and GNAT
+are faster. Ves checks every function in its time, and it writes the image itself, with no assembler and no
+linker.</p>
 {{build-time}}
 
 <h2 id="compiler">The size of the compiler</h2>
-<p class="say">Our first compiler is one file, and that file does all 32 targets. The GCC number is its C and C++
-compilers, driver, assembler and linker for Arm alone. The Rust number is <code>rustc</code> with the LLVM it ships with.</p>
+<p class="say">The Ves number is the compiler with its whole library, for every target it has. The GCC
+number is its C and C++ compilers, driver, assembler and linker for Arm alone. The Rust number is
+<code>rustc</code> with the LLVM it ships with.</p>
 {{compiler-size}}
 
 <h2 id="hello">A program that prints one line</h2>
-<p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You
-can make C this small too, if you throw out its library and write the start-up code yourself. Our first
-compiler wrote 288 bytes. Version 6 writes a file of 5,112 so far, and 1,154 of those get loaded.</p>
+<p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You can
+make C this small too, if you throw out its library and write the start-up code yourself.</p>
 {{hello-size}}
-
-<h2 id="speed">Speed</h2>
-<p class="say">How much work each language takes for the same twelve jobs, with GCC at <code>-O2</code> as 1.
-Each figure is the geometric mean of the twelve. Less is better. This Ves is our first compiler, which had no
-optimiser. Version 6 has one, and its numbers aren't up yet.</p>
-{{speed}}
-<p class="say after">Over all twelve jobs, Rust at level 3 did the least work on every platform, also next to C
-at <code>-O3</code>. On single jobs C often beat it. Ves was at its worst on the two 8 bit Arduinos, because
-our first compiler did its sums in 64 bits on every chip.</p>
 
 <h2 id="code">The programs</h2>
 <p class="say">We wrote each one the way people who use that language would write it, then tuned it. If
@@ -45,19 +51,21 @@ beside C.</p>
 
 <h2 id="how">How we measured</h2>
 <ul>
-<li>Measured on 22 December 2026 with GCC and GNAT 14.2, Clang 20.1, Rust 1.100 and our first Ves
-compiler. The Ves programs use that compiler's syntax, which is older than version 6.</li>
-<li>Every program prints an answer. A separate Python version works out what it should be, and a
-result only counts when they match after one round and again after several.</li>
-<li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's
-clock cycles. The start-up code and the printing are left out. We ran the board programs in
-simulators, so flash wait states and caches aren't counted.</li>
-<li>Size is every byte that goes on the chip, with the start-up code and the code that prints. C, C++,
-Rust and Ada share one small start-up file. Ves uses its own.</li>
-<li>Rust and Ada keep the run-time checks they have by default. Ves checks while it builds and
-leaves the checks out, and the index also has it with them left in.</li>
-<li>Build time is processor time, best of three, on a Ryzen 7 8845HS under Debian 13.</li>
-<li>The sources, the runner and the raw numbers of the twelve jobs are in <a
+<li>GCC and GNAT 14.2, Clang 20.1, Rust 1.100 and Ves version 6 at the Errors level, on 22 and 23
+December 2026.</li>
+<li>Every program prints an answer. A separate Python version works out what it should be, and a result
+only counts when they match after one round and again after several.</li>
+<li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's clock
+cycles. The start-up code and the printing are left out. Flash wait states and caches aren't
+counted.</li>
+<li>Version 6 runs these as Linux programs on all five instruction sets. C, C++, Rust and Ada run on a
+simulated board with the same instruction set, except on x86-64.</li>
+<li>Size is every byte that gets loaded, with the start-up code and the code that prints.</li>
+<li>Rust and Ada keep the run-time checks they have by default.</li>
+<li>Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of three. The six compilers took
+turns, since other programs were running.</li>
+<li>The index also holds every result of our first compiler, on 19 platforms.</li>
+<li>The sources, the runners and the raw numbers of the twelve jobs are in <a
 href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">one folder</a>.</li>
 </ul>
 </main>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measures the version 6 compiler: the time to build the twelve jobs, its size and a hello program.
+"""Measures the size of the version 6 compiler, of its library and of a hello program.
 
 usage: VES=/path/to/ves python3 bench/version6_sizes.py WORK
 """
@@ -7,11 +7,9 @@ usage: VES=/path/to/ves python3 bench/version6_sizes.py WORK
 import json
 import os
 import pathlib
-import resource
 import subprocess
 import sys
 
-import expect
 from version6 import BUILD, HERE, VES
 
 HELLO = """reactor Main {
@@ -34,28 +32,8 @@ def folder_for(work, name, files):
     return folder
 
 
-def spent():
-    use = resource.getrusage(resource.RUSAGE_CHILDREN)
-    return use.ru_utime + use.ru_stime
-
-
 def main():
     work = pathlib.Path(sys.argv[1])
-    main_text = (HERE / "start" / "six.ves").read_text()
-    jobs = [
-        folder_for(
-            work,
-            f"time-{job.__name__}",
-            {"main.ves": main_text, "job.ves": (HERE / job.__name__ / "six.ves").read_text()},
-        )
-        for job in expect.ALL
-    ]
-    times = []
-    for _ in range(3):
-        before = spent()
-        for folder in jobs:
-            subprocess.run([VES, "build", folder], check=True, capture_output=True)
-        times.append(spent() - before)
     hello = folder_for(work, "hello", {"main.ves": HELLO})
     subprocess.run([VES, "build", hello], check=True, capture_output=True)
     said = subprocess.run([hello / "build" / "program"], capture_output=True, text=True).stdout
@@ -67,13 +45,12 @@ def main():
         for f in (beside / name).rglob("*.ves")
     ]
     found = {
-        "build": round(min(times), 3),
         "compiler": pathlib.Path(VES).stat().st_size,
         "library": sum(files),
         "hello": (hello / "build" / "program").stat().st_size,
     }
     (HERE / os.environ.get("OUT", "version6_sizes.json")).write_text(json.dumps(found) + "\n")
-    print(found, [round(t, 3) for t in times])
+    print(found)
 
 
 if __name__ == "__main__":

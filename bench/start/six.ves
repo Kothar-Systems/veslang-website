@@ -1,0 +1,25 @@
+use Job
+
+reactor Main {
+    owns out: Stdout = stdout
+    owns given: Arguments = arguments
+    owns state: Job::State = Job::store
+
+    on start {
+        rounds: u32 = clamp(Linux::argument_count(given), u32)
+        answer = Job::bench(state, rounds)
+        for index in 0..7 {
+            digit: u8 = wrap(answer >> (28 - (index * 4)), u8) & 15
+            Linux::write(
+                out,
+                when digit {
+                    0..9 -> digit + 0x30
+                    _ -> digit + 0x37
+                },
+            )
+        }
+
+        Linux::write(out, 10)
+        Linux::exit(0)
+    }
+}
