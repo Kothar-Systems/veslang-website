@@ -334,72 +334,31 @@ watch</a> whose blood oxygen sensor came on after an app and ate the battery.</p
 </div>
 </section>
 
-<section class="room first">
+<section class="room first" id="languages">
 <div class="wrap">
 <div class="intro">
-<h2>C, C++ and assembly</h2>
-<p><code class="s">clamp</code> keeps a motor inside a limit. Give it <code class="s">-2147483648</code> and the minus
-overflows. We wrote this bug ourselves, by accident, in a <a href="results/pid.html">benchmark</a>.
-Three compilers said nothing.</p>
+<h2>Twelve bugs in five languages</h2>
+<p>We wrote each bug the normal way for each language, built it, ran it and wrote down what happened. The
+code and the script are <a
+href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
-<div class="pair proof">
-<div class="tabs">
-<input type="radio" name="bug" id="bug-1" checked>
-<label for="bug-1">C</label>
-<input type="radio" name="bug" id="bug-2">
-<label for="bug-2">C++</label>
-<input type="radio" name="bug" id="bug-3">
-<label for="bug-3">Assembly</label>
-<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
-</span><span class="ln">
-</span><span class="ln"><span class="type">int32_t</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">int32_t</span> v<span class="op">,</span> <span class="type">int32_t</span> limit<span class="op">)</span>
-</span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&gt;</span> limit<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> limit<span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&lt;</span> <span class="op">-</span>limit<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="op">-</span>limit<span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> v<span class="op">;</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds.</b> GCC 14.2 gives no warning, even with <code class="s">-Wall</code> <code class="s">-Wextra</code> <code class="s">-Wconversion</code> <code class="s">-Wstrict-overflow=5</code> and <code class="s">-fanalyzer</code>.</div></figure></div>
-<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;cstdint&gt;</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span>
-</span><span class="ln"><span class="kw">constexpr</span> T <span class="fn">clamp</span><span class="op">(</span>T v<span class="op">,</span> T limit<span class="op">)</span>
-</span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">return</span> v <span class="op">&gt;</span> limit <span class="op">?</span> limit <span class="op">:</span> v <span class="op">&lt;</span> <span class="op">-</span>limit <span class="op">?</span> <span class="op">-</span>limit <span class="op">:</span> v<span class="op">;</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">template</span> <span class="type">int32_t</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">int32_t</span><span class="op">,</span> <span class="type">int32_t</span><span class="op">)</span><span class="op">;</span>
-</span></code></pre><div class="said"><b>It builds.</b> G++ 14.2 gives no warning, even with <code class="s">-Wall</code> <code class="s">-Wextra</code> <code class="s">-Wconversion</code> and <code class="s">-Wstrict-overflow=5</code>.</div></figure></div>
-<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln">    <span class="doc">.syntax</span> unified
-</span><span class="ln">    <span class="doc">.thumb</span>
-</span><span class="ln">    <span class="doc">.globl</span> clamp
-</span><span class="ln">    <span class="doc">.thumb_func</span>
-</span><span class="ln"><span class="fn">clamp</span>:
-</span><span class="ln">    <span class="kw">cmp</span>   <span class="type">r0</span>, <span class="type">r1</span>
-</span><span class="ln">    <span class="kw">it</span>    gt
-</span><span class="ln">    <span class="kw">movgt</span> <span class="type">r0</span>, <span class="type">r1</span>
-</span><span class="ln">    <span class="kw">rsbs</span>  <span class="type">r1</span>, <span class="type">r1</span>, <span class="num">#0</span>
-</span><span class="ln">    <span class="kw">cmp</span>   <span class="type">r0</span>, <span class="type">r1</span>
-</span><span class="ln">    <span class="kw">it</span>    lt
-</span><span class="ln">    <span class="kw">movlt</span> <span class="type">r0</span>, <span class="type">r1</span>
-</span><span class="ln">    <span class="kw">bx</span>    <span class="type">lr</span>
-</span></code></pre><div class="said"><b>It builds.</b> An assembler never looks at values.</div></figure></div>
-</div>
-<div class="tabs">
-<span class="tab">Ves</span>
-<div class="pane open"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">clamp</span><span class="op">(</span>v<span class="op">:</span> <span class="type">i32</span><span class="op">,</span> limit<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> v <span class="op">{</span>
-</span><span class="ln">        high <span class="kw">if</span> high <span class="op">&gt;</span> limit <span class="op">-&gt;</span> limit
-</span><span class="ln hit">        low <span class="kw">if</span> low <span class="op">&lt;</span> <span class="op">-</span>limit <span class="op">-&gt;</span> <span class="op">-</span>limit
-</span><span class="ln">        _ <span class="op">-&gt;</span> v
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: -limit may not fit in i32</span><span class="tl">at src/main.ves:4</span><span class="tl">-limit is -2147483647..2147483648</span><span class="tl">i32 holds -2147483648..2147483647</span></code></pre></div></figure></div>
-</div>
-</div>
+<table class="rows verdicts"><tr><th>Bug</th><th>C</th><th>C++</th><th>Rust</th><th>Ada</th><th>Ves</th></tr>
+<tr><td><a href="#train">A counter that runs out</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="let" data-in="Rust">Builds</td><td class="got" data-in="Ada">Stops as it runs</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="#kettle">A wait with no end</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="let" data-in="Rust">Builds</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="#chip">A buffer read during DMA</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="got" data-in="Rust">Won't build</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="#orbiter">Two units mixed</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="let" data-in="Rust">Builds</td><td class="got" data-in="Ada">Won't build</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="#server">A length from outside</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="got" data-in="Rust">Stops as it runs</td><td class="got" data-in="Ada">Stops as it runs</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="#watch">A light left on</a></td><td class="let" data-in="C">Builds</td><td class="got" data-in="C++">Cleans up</td><td class="got" data-in="Rust">Cleans up</td><td class="got" data-in="Ada">Cleans up</td><td class="got" data-in="Ves">Cleans up</td></tr>
+<tr><td><a href="why.html#motor">Two drivers on one pin</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="got" data-in="Rust">Won't build</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="why.html#brake">A case you forgot</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Won't build</td><td class="got" data-in="Ada">Won't build</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="why.html#hits">A count shared with an interrupt</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="got" data-in="Rust">Won't build</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="why.html#brackets">Recursion with no limit</a></td><td class="got" data-in="C">Crashes</td><td class="got" data-in="C++">Crashes</td><td class="got" data-in="Rust">Crashes</td><td class="got" data-in="Ada">Crashes</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="why.html#key">A compare that leaks the key</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="let" data-in="Rust">Builds</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won't build</td></tr>
+<tr><td><a href="why.html#flags">Two operators in the wrong order</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Gets it right</td><td class="got" data-in="Ada">Won't build</td><td class="got" data-in="Ves">Won't build</td></tr></table>
+<p class="note">GCC and G++ 14.2 with <code class="s">-Wall</code>, <code class="s">-Wextra</code> and
+<code class="s">-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, and Ves version 6. These are release
+builds. Rust's debug build stops the counter as it runs. SPARK can prove more of the Ada, and we haven't
+run it.</p>
 </div>
 </section>
 

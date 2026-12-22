@@ -1,7 +1,7 @@
 # Introduction
 > What Ves is for, how a program is put together, and how to read this guide.
 
-Ves is a language for firmware, drivers, kernels and boot code. It is being built to write the firmware of sensors, drones and robots that explore other planets, where nobody can attach a debugger after launch.
+Ves is a language for firmware, drivers, kernels and boot code. It is for anything with a chip in it, from a kettle to a drone on Mars, where nobody can attach a debugger after launch.
 
 This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.
 

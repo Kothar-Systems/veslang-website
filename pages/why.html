@@ -4,8 +4,8 @@
 <section class="opening">
 <div class="wrap">
 <h1>Six more bugs Ves won't build</h1>
-<p>The <a href="index.html">front page</a> has the first six. Here's the C for each one, what it does
-when you run it, and what Ves says.</p>
+<p>The <a href="index.html">front page</a> has the first six, and <a href="index.html#languages">a
+table</a> of what C, C++, Rust and Ada do with all twelve.</p>
 </div>
 </section>
 
@@ -75,19 +75,31 @@ wrong bit.</p>
 </div>
 </section>
 
-<section class="room" id="languages">
+<section class="room" id="clamp">
 <div class="wrap">
 <div class="intro">
-<h2>Twelve bugs in five languages</h2>
-<p>We wrote each bug the normal way for each language, built it, ran it and wrote down what happened. The
-code and the script are <a
-href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
+<h2>What about assembly?</h2>
+<p><code>clamp</code> keeps a motor inside a limit. Give it <code>-2147483648</code> and the minus
+overflows. We wrote this bug ourselves, by accident, in a <a href="results/pid.html">benchmark</a>.
+GCC, G++ and the assembler said nothing.</p>
 </div>
-{{verdicts}}
-<p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
-<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, and Ves version 6. These are release
-builds. Rust's debug build stops the counter as it runs. SPARK can prove more of the Ada, and we haven't
-run it.</p>
+<div class="pair proof">
+<div class="tabs">
+<input type="radio" name="bug" id="bug-1" checked>
+<label for="bug-1">C</label>
+<input type="radio" name="bug" id="bug-2">
+<label for="bug-2">C++</label>
+<input type="radio" name="bug" id="bug-3">
+<label for="bug-3">Assembly</label>
+<div class="pane">{{c today/clamp.c said=c}}</div>
+<div class="pane">{{cpp today/clamp.cpp said=cpp}}</div>
+<div class="pane">{{asm today/clamp.s said=asm}}</div>
+</div>
+<div class="tabs">
+<span class="tab">Ves</span>
+<div class="pane open">{{ves today/clamp6.ves mark=4 said=ves}}</div>
+</div>
+</div>
 </div>
 </section>
 

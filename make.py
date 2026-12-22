@@ -229,7 +229,7 @@ BUGS = [
 ]
 
 
-def verdict_table():
+def verdict_table(here):
     """What five languages do with the same twelve bugs, as cases/run.py found it."""
     heads = ["C", "C++", "Rust", "Ada", "Ves"]
     out = ["<tr><th>Bug</th>" + "".join(f"<th>{one}</th>" for one in heads) + "</tr>"]
@@ -241,7 +241,7 @@ def verdict_table():
             f'<td class="{"let" if one == "Builds" else "got"}" data-in="{head}">{one}</td>'
             for head, one in zip(heads, found)
         )
-        link = f"#{name}" if page == "why" else f"index.html#{name}"
+        link = f"#{name}" if page == here else f"{page}.html#{name}"
         out.append(f'<tr><td><a href="{link}">{words}</a></td>{cells}</tr>')
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
@@ -493,7 +493,7 @@ def macro(match, groups):
     if words[0] in PARTS:
         return PARTS[words[0]]()
     if words[0] == "verdicts":
-        return verdict_table()
+        return verdict_table(words[1])
     if words[0] == "case":
         return case(words[1])
     if words[0] == "film":
@@ -514,6 +514,9 @@ def macro(match, groups):
 SCRIPTS = {
     "index": ("stars.js", "mars.js", "front.js"),
     "why": ("stars.js", "front.js"),
+    "targets": ("stars.js",),
+    "benchmarks": ("stars.js",),
+    "sponsor": ("stars.js",),
     "results": ("results-data.js", "results.js"),
 }
 

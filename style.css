@@ -303,7 +303,10 @@ figcaption,
 /* the stars */
 
 .page-index,
-.page-why {
+.page-why,
+.page-targets,
+.page-benchmarks,
+.page-sponsor {
     background: none;
 }
 
@@ -488,11 +491,11 @@ figcaption,
     table-layout: fixed;
 }
 
-.verdicts tr > :first-child {
+.rows.verdicts tr > :first-child {
     width: 28%;
 }
 
-.verdicts tr > :nth-child(n + 2) {
+.rows.verdicts tr > :nth-child(n + 2) {
     width: 14.4%;
     font: 14px/1.5 var(--mono);
 }
@@ -1571,6 +1574,11 @@ pre code {
         align-content: end;
         gap: 28px;
         padding-bottom: 44px;
+    }
+
+    .opening p {
+        max-width: 32em;
+        font-size: 18px;
     }
 
     .ask p {
