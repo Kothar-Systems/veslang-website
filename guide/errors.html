@@ -120,6 +120,8 @@ height="40"></a>
 <div id="V0211"><dt>V0211</dt><dd>A value outside a function built by a call that is not pure.</dd></div>
 <div id="V0212"><dt>V0212</dt><dd>A <code class="s">var</code> of a reactor whose first value uses what the reactor owns.</dd></div>
 <div id="V0213"><dt>V0213</dt><dd>An assignment to a fixed value or a parameter that is only read.</dd></div>
+<div id="V0214"><dt>V0214</dt><dd>A value that nothing reads.</dd></div>
+<div id="V0215"><dt>V0215</dt><dd>A result that nothing uses.</dd></div>
 </dl>
 <h2 id="branches-and-choices"><a href="#branches-and-choices">Branches and choices</a></h2>
 <dl class="codes">
@@ -160,6 +162,8 @@ height="40"></a>
 <div id="V0506"><dt>V0506</dt><dd>A bare literal with nothing to give it a type.</dd></div>
 <div id="V0508"><dt>V0508</dt><dd>An <code class="s">as</code> that may not fit.</dd></div>
 <div id="V0509"><dt>V0509</dt><dd>A wrapping or saturating operator on two different signs, or on a float.</dd></div>
+<div id="V0510"><dt>V0510</dt><dd>A value of the wrong kind, or none, where one must stand.</dd></div>
+<div id="V0511"><dt>V0511</dt><dd>A call with the wrong number of arguments.</dd></div>
 <div id="V0520"><dt>V0520</dt><dd>One value passed as <code class="s">change</code> twice in a call.</dd></div>
 <div id="V0521"><dt>V0521</dt><dd>A name used after <code class="s">take</code> moved it.</dd></div>
 <div id="V0522"><dt>V0522</dt><dd>A <code class="s">change</code> parameter that holds no value when the function ends.</dd></div>
@@ -224,6 +228,7 @@ height="40"></a>
 <div id="V1504"><dt>V1504</dt><dd>A <code class="s">connect</code> between ports of different types.</dd></div>
 <div id="V1505"><dt>V1505</dt><dd>A rule on a reactor's state not proven after a reaction.</dd></div>
 <div id="V1506"><dt>V1506</dt><dd>A reaction to an interrupt on a target with no interrupt lines.</dd></div>
+<div id="V1507"><dt>V1507</dt><dd>A value sent to a port that is already full.</dd></div>
 </dl>
 <h2 id="the-project-and-build-time"><a href="#the-project-and-build-time">The project and build time</a></h2>
 <dl class="codes">

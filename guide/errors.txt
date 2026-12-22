@@ -18,6 +18,8 @@ V0210 a record built with a field missing or repeated
 V0211 a value outside a function built by a call that is not pure
 V0212 a `var` of a reactor whose first value uses what the reactor owns
 V0213 an assignment to a fixed value or a parameter that is only read
+V0214 a value that nothing reads
+V0215 a result that nothing uses
 ## Branches and choices
 V0301 two rows that match one value
 V0302 a value that no row matches
@@ -52,6 +54,8 @@ V0505 operators that need parentheses between them
 V0506 a bare literal with nothing to give it a type
 V0508 an `as` that may not fit
 V0509 a wrapping or saturating operator on two different signs, or on a float
+V0510 a value of the wrong kind, or none, where one must stand
+V0511 a call with the wrong number of arguments
 V0520 one value passed as `change` twice in a call
 V0521 a name used after `take` moved it
 V0522 a `change` parameter that holds no value when the function ends
@@ -102,6 +106,7 @@ V1503 two reactors that own one device
 V1504 a `connect` between ports of different types
 V1505 a rule on a reactor's state not proven after a reaction
 V1506 a reaction to an interrupt on a target with no interrupt lines
+V1507 a value sent to a port that is already full
 ## The project and build time
 V1601 two regions that overlap
 V1602 an image that does not fit its region

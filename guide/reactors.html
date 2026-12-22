@@ -125,7 +125,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
@@ -167,7 +167,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
 </span><span class="ln">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
-</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span><span class="op">[</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
 </span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">        <span class="claim">priority</span> <span class="num">4</span>
 </span><span class="ln">        <span class="claim">cycles</span> <span class="num">4000</span>
@@ -280,7 +280,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
-<p><code class="s">connect</code> joins an output to an input of the same type. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
+<p><code class="s">connect</code> joins an output to an input of the same type. A port holds 16 values. Send one more before the other side has read any, and that's a <a href="#when-a-reaction-faults">fault</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> limits the time from the trigger to the end of the reaction, and the build proves it at the <code class="s">Timing</code> <a href="proofs.html">proof level</a>.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>

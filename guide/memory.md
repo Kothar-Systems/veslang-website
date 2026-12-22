@@ -116,23 +116,59 @@ An address has the type `addr`. It has no type of what it points at, and you do 
 
 Raw memory is read through a region that the function was handed, and what comes back is [untrusted](outside-data.html).
 
-```ves
+This loader checks an image in flash before it starts it. The header holds a magic number, the size and a checksum, and the image follows 512 bytes later.
+
+```ves title=src/main.ves
 type ImageHeader: layout {
     magic: u32 at byte 0
     size: u32 at byte 4
-    version: u16 at byte 8
+    version: u32 at byte 8
     checksum: u32 at byte 12
 }
 
-application: addr = 0x0800_8000
+type ImageSize: usize ? 64..0x3_0000
 
-start_application(change core: Core, flash: Region) = never {
-    when ImageHeader::view(Memory::read_bytes(flash, application, ImageHeader::size)) {
-        Ok(_) -> Boot::jump(core, application)
-        Bad(_) -> Boot::halt(core)
+magic_word: u32 = 0x5645_5331
+header_place: addr = 0x0800_8000
+image_place: addr = 0x0800_8200
+
+image_sum(bytes: untrusted [u8; ..0x3_0000]) = untrusted u32 {
+    rest = for byte in bytes, reduce total: untrusted u32 = 0xFFFF_FFFF {
+        for _ in 1..8, reduce part: untrusted u32 = total ^ byte {
+            (part >> 1) ^ ((0 -% (part & 1)) & 0xEDB8_8320)
+        }
+    }
+    rest ^ 0xFFFF_FFFF
+}
+
+is_whole(flash: Region, header: ImageHeader) = bool {
+    when (validate(header.magic), validate(header.size)) {
+        (^magic_word, 64..0x3_0000) -> {
+            size: ImageSize = validate(header.size) as ImageSize
+            sum = validate(Memory::view(flash, image_place, size, image_sum))
+            sum == validate(header.checksum)
+        }
+        _ -> false
+    }
+}
+
+reactor Loader {
+    owns core: Core = main_core
+    owns program: Region = flash
+
+    on start {
+        when ImageHeader::view(Memory::read_bytes(program, header_place, ImageHeader::size)) {
+            Ok(header) -> when is_whole(program, header) {
+                true -> Boot::jump(core, image_place)
+                false -> Boot::halt(core)
+            }
+            Bad(_) -> Boot::halt(core)
+        }
     }
 }
 ```
+
+`ImageHeader::view` checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.
 
 An address outside every region in `build.ves` and every device of the chip stops the build with [V0906](errors.html#V0906).
 

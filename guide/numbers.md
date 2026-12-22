@@ -98,6 +98,12 @@ held: u8 = tally +| 10
 
 `rolled` is 4 and `held` is 255. `+%` `-%` `*%` wrap around. `+|` `-|` `*|` stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.
 
+The difference of two counters that wrap can go either way, as it does for an encoder on a motor. `bits` reads it as a signed number:
+
+```ves
+moved(earlier: u16, later: u16) = i16 -> bits(later -% earlier, i16)
+```
+
 ## Division, shifts and bits
 
 `/` and `%` need a divisor that is not zero. At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build:

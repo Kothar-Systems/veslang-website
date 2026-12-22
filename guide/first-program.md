@@ -28,6 +28,26 @@ reactor Blinky {
 
 `when lit` is the only way to branch. It lists what happens for `true` and for `false`, and leaving one out stops the build.
 
+## The project file
+
+A project needs a `build.ves` beside the `src` folder. This one is enough for Blinky:
+
+```ves title=build.ves
+flash: Region = Region { start = 0x0800_0000, size = 1MiB }
+sram: Region = Region { start = 0x2000_0000, size = 112KiB }
+
+build: Project = Project {
+    entry = "src/main.ves",
+    board = FeatherF405,
+    silicon = RevisionY,
+    regions = [flash, sram],
+    proof = Errors,
+    faults = Restart { limit = 3, within = 1s, then = ResetBoard },
+}
+```
+
+`ves build` in that folder writes the image to `build/program`. Nobody has run it on a physical Feather yet. [Projects](projects.html) explains each line.
+
 ## Echo
 
 This reactor sends back every byte it receives, at 115,200 bits per second.

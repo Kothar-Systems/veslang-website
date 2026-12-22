@@ -30,7 +30,7 @@
 | `keep(list, f)` | The items where `f` holds, in a `Bounded`. |
 | `find(list, f)` | The first item where `f` holds, as a `Maybe`. |
 | `any` `all` `count` | Test the items. |
-| `sum` `min` `max` | Of a list, or of two values for `min` and `max`. |
+| `sum` `min` `max` | Of a list. For two values, write `min([a, b])`. |
 | `zip` `enumerate` | Pair items with another list, or with their index. |
 | `send(port, value)` | Puts a value on an output port. |
 | `validate(value)` | Accepts an untrusted value. |

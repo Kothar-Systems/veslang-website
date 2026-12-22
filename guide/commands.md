@@ -3,29 +3,38 @@
 
 ## The tool
 
+These work today. Leave the folder out to use the one you're in.
+
 | Command | What it does |
 |---|---|
-| `ves new blinky` | Makes a project folder. |
-| `ves check` | Finds types and proofs. Writes no code. |
-| `ves build` | Writes the image and the report. |
-| `ves run` | Flashes the board and attaches to its log. |
-| `ves test` | Runs tests on this machine in simulated time. |
-| `ves costs` | Writes measured cycles, stack, bytes and energy into `$` blocks. |
-| `ves debug` | Opens the debugger on the board. |
-| `ves trace` | Records timestamped inputs from a board. |
-| `ves replay crash.bin` | Runs a trace or a crash record again on this machine. |
-| `ves show ir --function severity` | Prints the tree, the IR, the machine code, a layout or a stack. |
-| `ves explain V0302` | Explains an error code. |
-| `ves fmt` | Writes each file in the one layout Ves has. |
-| `ves import STM32F405.svd` | Writes a chip module from an SVD file. |
-| `ves export Packet elixir` | Writes a decoder for a layout in Elixir, Python, C or Wireshark. |
-| `ves report --since last` | Prints what changed since the last build. |
+| `ves check blinky` | Finds types and proofs. Writes no code. |
+| `ves build blinky` | Writes the program to `blinky/build/program`. |
+| `ves run hello` | Builds a Linux program and starts it. |
+| `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
+| `ves show blinky severity` | Prints the intermediate code of a function. |
+| `ves value build.ves` | Prints the values of a file as JSON. |
+| `ves serve` | Answers an editor. |
 
-Every command prints plain text, and JSON with `--json`.
+Add `all` after a command to see every error. Without it you get the first ones.
+
+These are on the way:
+
+| Command | What it will do |
+|---|---|
+| `ves new blinky` | Make a project folder. |
+| `ves test` | Run tests on this machine in simulated time. |
+| `ves costs` | Write measured cycles, stack, bytes and energy into `$` blocks. |
+| `ves debug` | Open the debugger on the board. |
+| `ves trace` | Record timestamped inputs from a board. |
+| `ves replay crash.bin` | Run a trace or a crash record again on this machine. |
+| `ves explain V0302` | Explain an error code. |
+| `ves import STM32F405.svd` | Write a chip module from an SVD file. |
+| `ves export Packet elixir` | Write a decoder for a layout in Elixir, Python, C or Wireshark. |
+| `ves report --since last` | Print what changed since the last build. |
 
 ## The debugger
 
-`ves debug` shows the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a `when` or a write to a register field.
+The debugger is on the way too. `ves debug` will show the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a `when` or a write to a register field.
 
 `h` prints the documentation of a module, and the live state of a device:
 

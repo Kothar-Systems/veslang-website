@@ -13,6 +13,8 @@ type Even: u16 ? value % 2 == 0
 
 The rule holds for every value of the type. A bare range means the value lies in it, and any other rule calls the value `value`. `Speed::low` and `Speed::high` give the ends of the range.
 
+A field of a record can carry a rule in place, as `count: u8 ? 0..4`. A `var` and a parameter can't, so give their type a name first.
+
 A value known during the build is checked during the build:
 
 ```ves stop=V0412:3
@@ -80,6 +82,8 @@ split(word: u16) = (u8, u8) -> (word >> 8, wrap(word, u8))
 ```
 
 `(u8, u8)` is a tuple. A pattern takes it apart.
+
+An array of zeros is `map(0..63, (_) -> 0)`.
 
 ## Generic types
 

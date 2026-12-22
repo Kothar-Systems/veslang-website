@@ -72,9 +72,9 @@ You do not have to work the figures out. `ves costs` measures them and writes th
 
 ## Rules on state
 
-A reactor may hold a rule over its own state. It must hold after every reaction.
+A reactor may hold a rule over its own state. It must hold after every reaction. The build checks it at the `Contracts` [level](proofs.html) and above.
 
-```ves stop=V1505:12
+```ves stop=V1505:12 level=Contracts
 type Speed: u16 ? 0..4000
 
 reactor Governor {

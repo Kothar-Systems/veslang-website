@@ -245,7 +245,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
 </span><span class="ln">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
-</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span><span class="op">[</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
 </span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">        <span class="claim">priority</span> <span class="num">4</span>
 </span><span class="ln">        <span class="claim">cycles</span> <span class="num">4000</span>
@@ -414,7 +414,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
 </span><span class="ln">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
-</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span><span class="op">[</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
 </span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">        <span class="claim">priority</span> <span class="num">4</span>
 </span><span class="ln">        <span class="claim">cycles</span> <span class="num">4000</span>

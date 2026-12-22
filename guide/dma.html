@@ -130,7 +130,7 @@ height="40"></a>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">at src/main.ves:32</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5

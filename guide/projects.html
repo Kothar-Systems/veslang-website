@@ -188,13 +188,11 @@ height="40"></a>
 </table></div>
 <p>The names in <code class="s">build.ves</code> are visible in every file, so a function can say <code class="s">region iram</code> and a reactor can own <code class="s">flash</code>.</p>
 <h2 id="commands"><a href="#commands">Commands</a></h2>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">blinky</span>
-</span><span class="ln"><span class="fn">ves</span> <span class="kw">check</span>
-</span><span class="ln"><span class="fn">ves</span> <span class="kw">build</span>
-</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
-</span><span class="ln"><span class="fn">ves</span> <span class="kw">test</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">check</span> <span class="arg">blinky</span>
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">build</span> <span class="arg">blinky</span>
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">hello</span>
 </span></code></pre></figure>
-<p><code class="s">ves check</code> finds types and proofs and writes no code. <code class="s">ves build</code> writes the image. <code class="s">ves run</code> flashes the board and attaches to its log. <a href="commands.html">Commands</a> lists the rest.</p>
+<p><code class="s">ves check</code> finds types and proofs and writes no code. <code class="s">ves build</code> writes the program to <code class="s">blinky/build/program</code>. <code class="s">ves run</code> builds a Linux program and starts it. Leave the folder out to use the one you're in. <a href="commands.html">Commands</a> lists the rest.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="first-program.html"><span>Previous</span>A first program</a>
 <a class="next" href="values.html"><span>Next</span>Values</a>

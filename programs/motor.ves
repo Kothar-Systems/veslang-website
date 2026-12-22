@@ -146,7 +146,7 @@ reactor Motor {
 
     on every 1ms {
         measured = clamp(Atomic::swap(pulses, 0), Speed)
-        pwm.compare = min(target, settings.limit) / 4
+        pwm.compare = min([target, settings.limit]) / 4
     } $ {
         priority 4
         cycles 4000

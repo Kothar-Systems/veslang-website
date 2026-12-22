@@ -45,7 +45,7 @@ height="40"></a>
 <ul>
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html" aria-current="page">A first program</a>
-<ul><li><a href="#blinky">Blinky</a></li><li><a href="#echo">Echo</a></li><li><a href="#next">Next</a></li></ul></li>
+<ul><li><a href="#blinky">Blinky</a></li><li><a href="#the-project-file">The project file</a></li><li><a href="#echo">Echo</a></li><li><a href="#next">Next</a></li></ul></li>
 <li><a href="projects.html">Projects</a></li>
 </ul>
 <h2>Language</h2>
@@ -118,6 +118,21 @@ height="40"></a>
 <p><code class="s">var lit: bool = false</code> is state. A name without <code class="s">var</code> never changes.</p>
 <p><code class="s">on every 500ms</code> is a reaction. The build turns it into a timer and a schedule. The reactions of one reactor never overlap, so <code class="s">lit</code> needs no lock.</p>
 <p><code class="s">when lit</code> is the only way to branch. It lists what happens for <code class="s">true</code> and for <code class="s">false</code>, and leaving one out stops the build.</p>
+<h2 id="the-project-file"><a href="#the-project-file">The project file</a></h2>
+<p>A project needs a <code class="s">build.ves</code> beside the <code class="s">src</code> folder. This one is enough for Blinky:</p>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
+</span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
+</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
+</span><span class="ln">    silicon <span class="op">=</span> <span class="type">RevisionY</span><span class="op">,</span>
+</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">ves build</code> in that folder writes the image to <code class="s">build/program</code>. Nobody has run it on a physical Feather yet. <a href="projects.html">Projects</a> explains each line.</p>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
 <p>This reactor sends back every byte it receives, at 115,200 bits per second.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>

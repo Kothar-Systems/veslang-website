@@ -40,7 +40,7 @@ reactor Motor {
 
     on every 1ms {
         measured = clamp(Atomic::swap(pulses, 0), Speed)
-        pwm.compare = min(target, settings.limit) / 4
+        pwm.compare = min([target, settings.limit]) / 4
     } $ {
         priority 4
         cycles 4000
@@ -116,7 +116,7 @@ reactor Sink {
 connect Source.levels -> Sink.levels
 ```
 
-`connect` joins an output to an input of the same type. Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
+`connect` joins an output to an input of the same type. A port holds 16 values. Send one more before the other side has read any, and that's a [fault](#when-a-reaction-faults). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
 
 ## Priority and deadlines
 

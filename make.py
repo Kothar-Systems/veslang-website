@@ -127,7 +127,6 @@ SAID = {
     "asm": "<b>It builds.</b> An assembler never looks at values.",
     "ves": "<b>It won't build.</b><pre><code>"
     '<span class="tl bad">error[V0501]: -limit may not fit in i32</span>'
-    '<span class="tl">at src/main.ves:4</span>'
     '<span class="tl">-limit is -2147483647..2147483648</span>'
     '<span class="tl">i32 holds -2147483648..2147483647</span></code></pre>',
 }
@@ -173,6 +172,8 @@ def tool_lines(lines):
     """A tool's own words, one line each, with the error in red."""
     out = []
     for line in lines:
+        if line.startswith("at src/"):
+            continue
         kind = "tl bad" if line.startswith("error") else "tl"
         out.append(f'<span class="{kind}">{html.escape(line, quote=False)}</span>')
     return "<pre><code>" + "".join(out) + "</code></pre>"

@@ -62,11 +62,9 @@ The names in `build.ves` are visible in every file, so a function can say `regio
 ## Commands
 
 ```sh
-ves new blinky
-ves check
-ves build
-ves run
-ves test
+ves check blinky
+ves build blinky
+ves run hello
 ```
 
-`ves check` finds types and proofs and writes no code. `ves build` writes the image. `ves run` flashes the board and attaches to its log. [Commands](commands.html) lists the rest.
+`ves check` finds types and proofs and writes no code. `ves build` writes the program to `blinky/build/program`. `ves run` builds a Linux program and starts it. Leave the folder out to use the one you're in. [Commands](commands.html) lists the rest.

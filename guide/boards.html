@@ -141,7 +141,7 @@ height="40"></a>
 </span><span class="ln">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>.</p>
+<p><code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. There's no pull-up setting yet, so a button needs its own resistor.</p>
 <h2 id="a-chip-with-no-chip-module"><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></h2>
 <p>A project for a chip with no SVD file names a core in <code class="s">build.ves</code> in place of a board, as <code class="s">target = CortexM4</code>. It writes its own layouts and places them. This is Blinky written that way.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ahb1Clocks</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>

@@ -100,6 +100,7 @@ height="40"></a>
 <h1>Commands</h1>
 <p class="about">Every command of the tool, the debugger and how to read an error.</p>
 <h2 id="the-tool"><a href="#the-tool">The tool</a></h2>
+<p>These work today. Leave the folder out to use the one you're in.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -109,70 +110,89 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">ves new blinky</code></td>
-<td>Makes a project folder.</td>
-</tr>
-<tr>
-<td><code class="s">ves check</code></td>
+<td><code class="s">ves check blinky</code></td>
 <td>Finds types and proofs. Writes no code.</td>
 </tr>
 <tr>
-<td><code class="s">ves build</code></td>
-<td>Writes the image and the report.</td>
+<td><code class="s">ves build blinky</code></td>
+<td>Writes the program to <code class="s">blinky/build/program</code>.</td>
 </tr>
 <tr>
-<td><code class="s">ves run</code></td>
-<td>Flashes the board and attaches to its log.</td>
+<td><code class="s">ves run hello</code></td>
+<td>Builds a Linux program and starts it.</td>
 </tr>
 <tr>
-<td><code class="s">ves test</code></td>
-<td>Runs tests on this machine in simulated time.</td>
+<td><code class="s">ves fmt blinky</code></td>
+<td>Writes each file in the one layout Ves has. <code class="s">ves fmt -</code> does the same for its input.</td>
 </tr>
 <tr>
-<td><code class="s">ves costs</code></td>
-<td>Writes measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
+<td><code class="s">ves show blinky severity</code></td>
+<td>Prints the intermediate code of a function.</td>
 </tr>
 <tr>
-<td><code class="s">ves debug</code></td>
-<td>Opens the debugger on the board.</td>
+<td><code class="s">ves value build.ves</code></td>
+<td>Prints the values of a file as JSON.</td>
 </tr>
 <tr>
-<td><code class="s">ves trace</code></td>
-<td>Records timestamped inputs from a board.</td>
-</tr>
-<tr>
-<td><code class="s">ves replay crash.bin</code></td>
-<td>Runs a trace or a crash record again on this machine.</td>
-</tr>
-<tr>
-<td><code>ves show ir --function severity</code></td>
-<td>Prints the tree, the IR, the machine code, a layout or a stack.</td>
-</tr>
-<tr>
-<td><code class="s">ves explain V0302</code></td>
-<td>Explains an error code.</td>
-</tr>
-<tr>
-<td><code class="s">ves fmt</code></td>
-<td>Writes each file in the one layout Ves has.</td>
-</tr>
-<tr>
-<td><code class="s">ves import STM32F405.svd</code></td>
-<td>Writes a chip module from an SVD file.</td>
-</tr>
-<tr>
-<td><code class="s">ves export Packet elixir</code></td>
-<td>Writes a decoder for a layout in Elixir, Python, C or Wireshark.</td>
-</tr>
-<tr>
-<td><code class="s">ves report --since last</code></td>
-<td>Prints what changed since the last build.</td>
+<td><code class="s">ves serve</code></td>
+<td>Answers an editor.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Every command prints plain text, and JSON with <code class="s">--json</code>.</p>
+<p>Add <code class="s">all</code> after a command to see every error. Without it you get the first ones.</p>
+<p>These are on the way:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it will do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">ves new blinky</code></td>
+<td>Make a project folder.</td>
+</tr>
+<tr>
+<td><code class="s">ves test</code></td>
+<td>Run tests on this machine in simulated time.</td>
+</tr>
+<tr>
+<td><code class="s">ves costs</code></td>
+<td>Write measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
+</tr>
+<tr>
+<td><code class="s">ves debug</code></td>
+<td>Open the debugger on the board.</td>
+</tr>
+<tr>
+<td><code class="s">ves trace</code></td>
+<td>Record timestamped inputs from a board.</td>
+</tr>
+<tr>
+<td><code class="s">ves replay crash.bin</code></td>
+<td>Run a trace or a crash record again on this machine.</td>
+</tr>
+<tr>
+<td><code class="s">ves explain V0302</code></td>
+<td>Explain an error code.</td>
+</tr>
+<tr>
+<td><code class="s">ves import STM32F405.svd</code></td>
+<td>Write a chip module from an SVD file.</td>
+</tr>
+<tr>
+<td><code class="s">ves export Packet elixir</code></td>
+<td>Write a decoder for a layout in Elixir, Python, C or Wireshark.</td>
+</tr>
+<tr>
+<td><code class="s">ves report --since last</code></td>
+<td>Print what changed since the last build.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="the-debugger"><a href="#the-debugger">The debugger</a></h2>
-<p><code class="s">ves debug</code> shows the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a <code class="s">when</code> or a write to a register field.</p>
+<p>The debugger is on the way too. <code class="s">ves debug</code> will show the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a <code class="s">when</code> or a write to a register field.</p>
 <p><code class="s">h</code> prints the documentation of a module, and the live state of a device:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">ves-d&gt; h Sensors::Analog
 </span><span class="ln">

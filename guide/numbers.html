@@ -114,7 +114,7 @@ height="40"></a>
 </span><span class="ln hit">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">at src/main.ves:5</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -236,6 +236,9 @@ height="40"></a>
 </span><span class="ln">held<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> tally <span class="op">+|</span> <span class="num">10</span>
 </span></code></pre></figure>
 <p><code class="s">rolled</code> is 4 and <code class="s">held</code> is 255. <code class="s">+%</code> <code class="s">-%</code> <code class="s">*%</code> wrap around. <code class="s">+|</code> <code class="s">-|</code> <code class="s">*|</code> stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.</p>
+<p>The difference of two counters that wrap can go either way, as it does for an encoder on a motor. <code class="s">bits</code> reads it as a signed number:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">moved</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="fn">bits</span><span class="op">(</span>later <span class="op">-%</span> earlier<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
+</span></code></pre></figure>
 <h2 id="division-shifts-and-bits"><a href="#division-shifts-and-bits">Division, shifts and bits</a></h2>
 <p><code class="s">/</code> and <code class="s">%</code> need a divisor that is not zero. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, a divisor that may be zero stops the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Splitter</span> <span class="op">{</span>

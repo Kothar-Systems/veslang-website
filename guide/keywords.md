@@ -1,7 +1,7 @@
 # Keywords
 > Every reserved word, what it does and where the guide covers it.
 
-These words are reserved everywhere. Each is one word with no underscore.
+These words are reserved everywhere. Each is one word with no underscore. The ones people reach for as names are `check`, `collect`, `copy`, `input`, `on`, `output` and `take`. `text` is a type, so it can't name a value either.
 
 ## Declarations
 
