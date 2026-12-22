@@ -24,28 +24,7 @@
 | `later - earlier` with two counters that wrap | later - earlier may not fit in i16 | `bits(later -% earlier, i16)`. The help line offers `clamp`, and that gives the wrong answer here. |
 | `error = wanted - speed` with two ranged types | wanted - speed has no type of its own | `error: i32 = wanted - speed` |
 | `min(a, b)` | min takes 1 arguments, and is given 2 | `min([a, b])` |
-
-A condition with `and` doesn't narrow the second value. This sum can't be shown to fit:
-
-```ves stop=V0501:3
-longer(down: bool, held: u8) = u8 {
-    when down and held < 200 {
-        true -> held + 60
-        false -> 0
-    }
-}
-```
-
-Match both values at once, and it can:
-
-```ves
-longer(down: bool, held: u8) = u8 {
-    when (down, held) {
-        (true, 0..195) -> held + 60
-        _ -> 0
-    }
-}
-```
+| `held + 60` in a `u8`, after `held < 200` | held + 60 may not fit in u8 | `held < 196`. The message gives the range: 199 + 60 is 259, and a `u8` stops at 255. |
 
 ## Values and names
 
@@ -59,4 +38,3 @@ longer(down: bool, held: u8) = u8 {
 
 - `Log::info("{held}")` takes a name or a field between the braces. For a sum, give it a name first.
 - A `bool` comes out of the log as 1 or 0.
-- `on every 5ms` still wakes the chip every millisecond.

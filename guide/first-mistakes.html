@@ -193,24 +193,13 @@ height="40"></a>
 <td>min takes 1 arguments, and is given 2</td>
 <td><code class="s">min([a, b])</code></td>
 </tr>
+<tr>
+<td><code class="s">held + 60</code> in a <code class="s">u8</code>, after <code class="s">held &lt; 200</code></td>
+<td>held + 60 may not fit in u8</td>
+<td><code class="s">held &lt; 196</code>. The message gives the range: 199 + 60 is 259, and a <code class="s">u8</code> stops at 255.</td>
+</tr>
 </tbody>
 </table></div>
-<p>A condition with <code class="s">and</code> doesn't narrow the second value. This sum can't be shown to fit:</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">longer</span><span class="op">(</span>down<span class="op">:</span> <span class="type">bool</span><span class="op">,</span> held<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> down <span class="kw">and</span> held <span class="op">&lt;</span> <span class="num">200</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="kw">true</span> <span class="op">-&gt;</span> held <span class="op">+</span> <span class="num">60</span>
-</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes.</p></figure>
-<p>Match both values at once, and it can:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">longer</span><span class="op">(</span>down<span class="op">:</span> <span class="type">bool</span><span class="op">,</span> held<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>down<span class="op">,</span> held<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">195</span><span class="op">)</span> <span class="op">-&gt;</span> held <span class="op">+</span> <span class="num">60</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
 <h2 id="values-and-names"><a href="#values-and-names">Values and names</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -242,7 +231,6 @@ height="40"></a>
 <ul>
 <li><code class="s">Log::info("{held}")</code> takes a name or a field between the braces. For a sum, give it a name first.</li>
 <li>A <code class="s">bool</code> comes out of the log as 1 or 0.</li>
-<li><code class="s">on every 5ms</code> still wakes the chip every millisecond.</li>
 </ul>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="projects.html"><span>Previous</span>Projects</a>

@@ -109,6 +109,8 @@ height="40"></a>
 <div id="V0111"><dt>V0111</dt><dd>A keyword used as a name.</dd></div>
 <div id="V0112"><dt>V0112</dt><dd>A name that breaks the capital letter rule.</dd></div>
 <div id="V0113"><dt>V0113</dt><dd>A case of a choice written with a dot.</dd></div>
+<div id="V0114"><dt>V0114</dt><dd>A function called with a dot after a value.</dd></div>
+<div id="V0116"><dt>V0116</dt><dd>An expression, a type or a block nested too deeply to read.</dd></div>
 <div id="V0201"><dt>V0201</dt><dd>A name declared nowhere.</dd></div>
 <div id="V0202"><dt>V0202</dt><dd>A name declared twice in one module.</dd></div>
 <div id="V0203"><dt>V0203</dt><dd>A member used outside its module without <code class="s">public</code>.</dd></div>
@@ -124,6 +126,11 @@ height="40"></a>
 <div id="V0213"><dt>V0213</dt><dd>An assignment to a fixed value or a parameter that is only read.</dd></div>
 <div id="V0214"><dt>V0214</dt><dd>A value that nothing reads.</dd></div>
 <div id="V0215"><dt>V0215</dt><dd>A result that nothing uses.</dd></div>
+<div id="V0216"><dt>V0216</dt><dd>A function that names a <code class="s">var</code> of the module, which it must take as a parameter.</dd></div>
+<div id="V0217"><dt>V0217</dt><dd>A value or a type that depends on itself.</dd></div>
+<div id="V0218"><dt>V0218</dt><dd>A linear or sealed type built outside the module that declares it.</dd></div>
+<div id="V0219"><dt>V0219</dt><dd>A ghost value read by code that runs.</dd></div>
+<div id="V0220"><dt>V0220</dt><dd>A part of a value changed where the change would outlive a fault.</dd></div>
 </dl>
 <h2 id="branches-and-choices"><a href="#branches-and-choices">Branches and choices</a></h2>
 <dl class="codes">
@@ -144,6 +151,7 @@ height="40"></a>
 <div id="V0414"><dt>V0414</dt><dd>A public function or type that leaves a rule or promise unwritten.</dd></div>
 <div id="V0415"><dt>V0415</dt><dd>A <code class="s">?</code> on a function that names something other than a parameter.</dd></div>
 <div id="V0416"><dt>V0416</dt><dd>A <code class="s">!</code> that does not name <code class="s">result</code>.</dd></div>
+<div id="V0417"><dt>V0417</dt><dd>A rule of a type or a record that is not shown to hold, at <code class="s">Errors</code> and above.</dd></div>
 <div id="V0420"><dt>V0420</dt><dd>Cycles over the limit.</dd></div>
 <div id="V0421"><dt>V0421</dt><dd>A loop that does not vectorize under <code class="s">vectorized</code>.</dd></div>
 <div id="V0422"><dt>V0422</dt><dd>A <code class="s">$</code> entry with no effect.</dd></div>
@@ -153,6 +161,7 @@ height="40"></a>
 <div id="V0426"><dt>V0426</dt><dd>Energy over the limit.</dd></div>
 <div id="V0427"><dt>V0427</dt><dd>A deadline not met.</dd></div>
 <div id="V0428"><dt>V0428</dt><dd>The power limit of the project exceeded.</dd></div>
+<div id="V0429"><dt>V0429</dt><dd>A journal that would wear out its flash within its lifetime.</dd></div>
 </dl>
 <h2 id="numbers-and-parameters"><a href="#numbers-and-parameters">Numbers and parameters</a></h2>
 <dl class="codes">
@@ -190,6 +199,8 @@ height="40"></a>
 <div id="V0803"><dt>V0803</dt><dd>A function argument stored, returned or called through a variable.</dd></div>
 <div id="V0804"><dt>V0804</dt><dd>A recursive call that is not the last step.</dd></div>
 <div id="V0805"><dt>V0805</dt><dd>A C function on a chip with no MPU that <code class="s">build.ves</code> does not list.</dd></div>
+<div id="V0806"><dt>V0806</dt><dd>A view kept in a name or given back.</dd></div>
+<div id="V0807"><dt>V0807</dt><dd>A call to a C function whose library the build can't link.</dd></div>
 </dl>
 <h2 id="hardware"><a href="#hardware">Hardware</a></h2>
 <dl class="codes">
@@ -202,17 +213,24 @@ height="40"></a>
 <div id="V0908"><dt>V0908</dt><dd>A read of a <code class="s">write</code> field.</dd></div>
 <div id="V0909"><dt>V0909</dt><dd>A device written through a parameter that is only read.</dd></div>
 <div id="V0910"><dt>V0910</dt><dd>Two fields of a layout that overlap.</dd></div>
+<div id="V0914"><dt>V0914</dt><dd>A write to a field that shares its register with a flag that a read clears.</dd></div>
+<div id="V0915"><dt>V0915</dt><dd>A pin or a device with two uses that can't both hold.</dd></div>
 </dl>
 <h2 id="dma-and-outside-data"><a href="#dma-and-outside-data">DMA and outside data</a></h2>
 <dl class="codes">
 <div id="V1001"><dt>V1001</dt><dd>A buffer used while a DMA token holds it.</dd></div>
 <div id="V1002"><dt>V1002</dt><dd>A DMA controller register used outside <code class="s">DMA</code>.</dd></div>
 <div id="V1003"><dt>V1003</dt><dd>A DMA reaction with no circular transfer.</dd></div>
+<div id="V1004"><dt>V1004</dt><dd>A DMA channel with no wire to the device.</dd></div>
+<div id="V1005"><dt>V1005</dt><dd>A buffer in a region that no DMA channel reaches.</dd></div>
+<div id="V1006"><dt>V1006</dt><dd>A DMA channel started while it still runs, found at run time.</dd></div>
 <div id="V1007"><dt>V1007</dt><dd>A DMA transfer that the bus refused.</dd></div>
 <div id="V1101"><dt>V1101</dt><dd>An untrusted value used as an index.</dd></div>
 <div id="V1102"><dt>V1102</dt><dd>A branch, index, early exit or fault that depends on a secret.</dd></div>
 <div id="V1103"><dt>V1103</dt><dd>An untrusted value used as a size or count.</dd></div>
 <div id="V1104"><dt>V1104</dt><dd>A branch on an untrusted value.</dd></div>
+<div id="V1105"><dt>V1105</dt><dd>An untrusted value used as an address.</dd></div>
+<div id="V1106"><dt>V1106</dt><dd>A secret in the text of a <code class="s">Log</code> call.</dd></div>
 </dl>
 <h2 id="registers-documentation-and-the-gpu"><a href="#registers-documentation-and-the-gpu">Registers, documentation and the GPU</a></h2>
 <dl class="codes">
@@ -231,8 +249,15 @@ height="40"></a>
 <div id="V1504"><dt>V1504</dt><dd>A <code class="s">connect</code> between ports of different types.</dd></div>
 <div id="V1505"><dt>V1505</dt><dd>A rule on a reactor's state not proven after a reaction.</dd></div>
 <div id="V1506"><dt>V1506</dt><dd>A reaction to an interrupt on a target with no interrupt lines.</dd></div>
+<div id="V1507"><dt>V1507</dt><dd>Two outputs joined to one input.</dd></div>
 <div id="V1508"><dt>V1508</dt><dd>More values sent in one moment than a port can hold, which is 4,096.</dd></div>
+<div id="V1509"><dt>V1509</dt><dd>A value sent to an input that no reaction reads.</dd></div>
+<div id="V1510"><dt>V1510</dt><dd>A value that comes back to its sender in the same instant.</dd></div>
+<div id="V1511"><dt>V1511</dt><dd>A trigger that arrives while its reaction still runs, under <code class="s">overrun fault</code>, found at run time.</dd></div>
+<div id="V1512"><dt>V1512</dt><dd>Two reactions of one reactor on the same trigger.</dd></div>
 <div id="V1513"><dt>V1513</dt><dd>An atomic value read and then written in two steps.</dd></div>
+<div id="V1514"><dt>V1514</dt><dd>A timer or an input reaction more urgent than an interrupt of the program.</dd></div>
+<div id="V1515"><dt>V1515</dt><dd>A linear value that a fault in the reaction would lose or bring back.</dd></div>
 </dl>
 <h2 id="the-project-and-build-time"><a href="#the-project-and-build-time">The project and build time</a></h2>
 <dl class="codes">
@@ -241,6 +266,7 @@ height="40"></a>
 <div id="V1603"><dt>V1603</dt><dd>An allocator that does not fit its region.</dd></div>
 <div id="V1604"><dt>V1604</dt><dd>A build that does not reach its proof level.</dd></div>
 <div id="V1605"><dt>V1605</dt><dd>A field of <code class="s">build.ves</code> that the target does not take.</dd></div>
+<div id="V1606"><dt>V1606</dt><dd>A watchdog that would reset the board, because a reactor it needs may not run in time.</dd></div>
 <div id="V1701"><dt>V1701</dt><dd>A generator that declares a name its caller did not give.</dd></div>
 <div id="V1702"><dt>V1702</dt><dd>A build time call that runs out of steps.</dd></div>
 <div id="V1703"><dt>V1703</dt><dd>A <code class="s">check</code> that is false.</dd></div>
