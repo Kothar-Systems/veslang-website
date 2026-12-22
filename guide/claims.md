@@ -12,14 +12,15 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | `cycles 40` | It takes at most 40 cycles. |
 | `stack 8` | It uses at most 8 bytes of stack. |
 | `bytes 120` | Its machine code takes at most 120 bytes. |
-| `energy 2uJ` | It uses at most 2 microjoules. |
-| `vectorized` | Its loops use vector instructions. |
-| `unroll 4` `tile 8` | The shape of its loops. |
+| `energy 2uJ` | It uses at most 2 microjoules. It needs the energy file of your board. |
+| `vectorized` | Its loops use vector instructions. See [for](repetition.html#for) for the targets that have them. |
+| `unroll 4` `tile 8` | The shape of its loops. No target acts on them yet, so they stop the build. |
 | `decreases fields` | That parameter falls on every recursive call. |
+| `depth 8` | At most 8 calls of a recursive function are open at once. One more is a fault. |
 | `consteval` | It runs only during the build. |
 | `kernel` | It runs on the GPU. |
 | `naked` | It has no entry or exit code, and may hold assembly. |
-| `phase before_dram` | It runs before DRAM is ready, and can't touch it. |
+| `phase before_dram` | It runs before DRAM is ready, and can't touch it. No target has DRAM yet, so it stops the build. |
 
 ## On reactions and raw interrupts
 
@@ -40,6 +41,8 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | `region sram` | Its values live in that region. |
 | `linear` | Its values can't be copied and must be handed on. |
 | `release deselect` | That function runs when a path ends still holding one. |
+| `sealed` | Only the module that declares it builds a value of it. |
+| `kept` | A change to a value of it stays when the reaction faults. |
 
 ## On values and placements
 
@@ -49,8 +52,9 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | `zeroed` | It starts as zero bytes and takes no flash. |
 | `region noinit` | It lives in that region. |
 | `linear` | It can't be copied. |
-| `little` `big` | The order of its bytes in memory. |
-| `output` `input` `analog` | The mode of a pin. |
+| `little` | Its low byte comes first in memory, as on every target. |
+| `output` `input` `analog` | The mode of a pin. `output high` sets its level at boot. |
+| `fault high` `fault low` | The level of an output pin after its reactor faults. |
 | `interrupt tach rising` | Names an interrupt line for the edges of a pin. `falling` and `both` also work. |
 | `pins pb6, pb7` | Joins those pins to a device. |
 

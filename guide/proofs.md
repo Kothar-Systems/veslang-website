@@ -8,8 +8,8 @@
 | Level | The build proves |
 |---|---|
 | `Flow` | Nothing is read before it is written, and untrusted and secret data stay where they belong. |
-| `Errors` | No division by zero, no index out of range and no conversion that may fail. |
-| `Contracts` | Every `?` rule and every `!` promise. |
+| `Errors` | No division by zero, no index out of range, no conversion that may fail, and every `?` rule at a call. |
+| `Contracts` | Every `!` promise and every rule on the state of a reactor. |
 | `Timing` | Every limit on cycles, stack, bytes, energy and deadlines. |
 
 A build that can't reach its level stops. Start at `Flow` while the program takes shape, and raise it.

@@ -19,7 +19,7 @@ midpoint(low: u32, high: u32) = u32 ? low <= high ! low..high -> low + ((high - 
 middle: u32 = midpoint(40, 20)
 ```
 
-A call the build can't prove stops too. Splitting on the value supplies the proof:
+A call the build can't prove stops too. A function without `public` passes the rule on to its own callers, so the build stops where the value comes from. Splitting on the value supplies the proof:
 
 ```ves mark=9
 midpoint(low: u32, high: u32) = u32 ? low <= high ! low..high -> low + ((high - low) / 2)
