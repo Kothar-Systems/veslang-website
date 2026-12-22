@@ -118,7 +118,7 @@ def main():
             )
             key = hashlib.sha1(source.encode()).hexdigest()[:12]
             found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
-            if not stop:
+            if not stop and source not in above:
                 above.append(source)
     (ROOT / "guide" / "today.json").write_text(json.dumps(found, indent=1) + "\n")
     counts = {}

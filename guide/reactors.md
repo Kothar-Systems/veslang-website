@@ -15,17 +15,28 @@ An `atomic` value can still lose a count if you read it and then clear it in two
 ## The parts of a reactor
 
 ```ves
+type Speed: u16 ? 0..4000
+
+type Command: choice -> u8 {
+    Stop
+    Run: Speed
+}
+
+pulses: atomic u32 = 0
+
+motor_pwm: PWM = pwm1 $ {
+    pins pa8
+}
+
 reactor Motor {
     owns pwm: PWM = motor_pwm
-    owns storage: Region = flash
     var target: Speed = 0
     var measured: u16 = 0
-    var settings: Settings
     input commands: Command
     ? measured <= Speed::high
 
     on start {
-        settings = Settings::recover(storage)
+        pwm.compare = 0
     }
 
     on input commands(command) {
@@ -35,17 +46,14 @@ reactor Motor {
         }
     } $ {
         priority 2
-        deadline 500us
     }
 
     on every 1ms {
         measured = clamp(Atomic::swap(pulses, 0), Speed)
-        pwm.compare = min([target, settings.limit]) / 4
+        pwm.compare = target / 4
     } $ {
         priority 4
-        cycles 4000
         stack 256
-        energy 2uJ
     }
 }
 ```
@@ -120,7 +128,7 @@ connect Source.levels -> Sink.levels
 
 ## Priority and deadlines
 
-Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. `deadline 500us` limits the time from the trigger to the end of the reaction, and the build proves it at the `Timing` [proof level](proofs.html).
+Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. `deadline 500us` will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 
@@ -149,6 +157,11 @@ A raw interrupt runs outside the schedule, for timing too tight for a reactor. I
 
 ```ves
 pulses: atomic u32 = 0
+
+tach_pin: Pin = pa0 $ {
+    input
+    interrupt tach rising
+}
 
 interrupt tach {
     Atomic::add(pulses, 1)
