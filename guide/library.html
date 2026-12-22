@@ -91,7 +91,7 @@ height="40"></a>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
 <li><a href="library.html" aria-current="page">Library</a>
-<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#cryptography">Cryptography</a></li></ul></li>
+<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#math">Math</a></li><li><a href="#cryptography">Cryptography</a></li></ul></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -291,6 +291,15 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>Some functions belong to a type: <code class="s">Clock::hertz</code>, <code class="s">Pool::get</code>, <code class="s">Pool::give</code>, <code class="s">Allocator::get</code>, <code class="s">Allocator::give</code>, <code class="s">Stack::carve</code>, <code class="s">SPI::transfer</code>, and <code class="s">view</code>, <code class="s">size</code>, <code class="s">recover</code> and <code class="s">commit</code> on layouts and journals.</p>
+<h2 id="math"><a href="#math">Math</a></h2>
+<p><code class="s">Math::Float32</code> has 24 functions of one <code class="s">f32</code>, from <code class="s">sine</code> and <code class="s">logarithm</code> to <code class="s">square_root</code> and <code class="s">arc_tangent</code>. Each gives the <code class="s">f32</code> closest to the true answer, with the same bits on every processor. <a href="../math.html">The math library</a> has the test results and the speed beside C.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">square_root</span><span class="op">(</span><span class="num">16.0</span><span class="op">)</span> <span class="op">==</span> <span class="num">4.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">height</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">-&gt;</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">sine</span><span class="op">(</span>angle<span class="op">)</span>
+</span></code></pre></figure>
+<p>A function says which inputs it takes, as <code class="s">exponential(x)</code> does with <code class="s">x &lt;= 88.72283</code>, and the build proves it at each call. <code class="s">Math::Float64</code> has e to the power x, 2 to the power x and 10 to the power x so far. <code class="s">Math::Whole</code>, <code class="s">Math::Fixed32</code>, <code class="s">Math::Fraction16</code>, <code class="s">Math::Fraction32</code> and <code class="s">Math::Turn</code> work on whole numbers and fixed point.</p>
 <h2 id="cryptography"><a href="#cryptography">Cryptography</a></h2>
 <p><code class="s">library/crypto</code> is written in Ves alone and runs on every target from one source. A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>

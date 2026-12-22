@@ -293,20 +293,49 @@ MATH = rows_of("math.json")
 def math_kind(row):
     """The name of a library as a column says it."""
     library = row["mode"].removeprefix("GCC -O2, ")
+    library = library.replace("newlib, hardware float", "float unit")
+    library = library.replace("newlib, software float", "no float unit")
     return "Ves" if row["language"] == "Ves" else f'{row["language"]}, {library}'
+
+
+def math_judged():
+    return [r for r in MATH if r["platform"] == "x86-64" and "wrong" in r]
+
+
+def math_c(test):
+    """Counts the C functions on x86-64 that pass a test."""
+    return number(sum(test(r) for r in math_judged() if r["language"] == "C"))
+
+
+def math_c_full():
+    return math_c(lambda r: r["judged"].startswith("every"))
+
+
+def math_c_right():
+    return math_c(lambda r: r["wrong"] == 0)
+
+
+def math_c_faster():
+    """Counts the functions where newlib with a float unit takes fewer instructions than Ves."""
+    rows = [r for r in MATH if work(r) is not None]
+    ves = {r["title"]: work(r) for r in rows if r["language"] == "Ves"}
+    unit = {r["title"]: work(r) for r in rows if "hardware" in r["mode"]}
+    return f"{sum(unit[title] < ves[title] for title in unit)} of the {len(unit)}"
 
 
 def math_functions():
     """One row for each function on x86-64, with the wrong answers and inputs of each library."""
-    rows = [r for r in MATH if r["platform"] == "x86-64" and "wrong" in r]
+    rows = math_judged()
     kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
-    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
-    out += [f'<th class="num">{kind}, wrong</th><th class="num">Inputs</th>' for kind in kinds]
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
+    heads = [kind.split(",")[0] for kind in kinds]
+    out += [f'<th class="num">{head}, wrong</th><th class="num">Inputs</th>' for head in heads]
     out.append("</tr>")
     for title in dict.fromkeys(r["title"] for r in rows):
         here = {math_kind(r): r for r in rows if r["title"] == title}
         low = min(r["wrong"] / r["inputs"] for r in here.values())
-        out.append(f"<tr><td>{title}</td>")
+        call = next((r["call"] for r in here.values() if "call" in r), "")
+        out.append(f"<tr><td>{title}</td><td class='num call'>{call}</td>")
         for kind in kinds:
             r = here.get(kind)
             mark = "num low" if r and r["wrong"] / r["inputs"] == low else "num"
@@ -330,7 +359,7 @@ def math_work():
         for kind in kinds:
             r = here.get(kind)
             mark = "num low" if r and work(r) == low else "num"
-            out.append(f'<td class="{mark}">{round(work(r)) if r else ""}</td>')
+            out.append(f'<td class="{mark}">{round(work(r)) if r else "none"}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
 

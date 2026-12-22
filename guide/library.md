@@ -57,6 +57,20 @@
 
 Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `Allocator::get`, `Allocator::give`, `Stack::carve`, `SPI::transfer`, and `view`, `size`, `recover` and `commit` on layouts and journals.
 
+## Math
+
+`Math::Float32` has 24 functions of one `f32`, from `sine` and `logarithm` to `square_root` and `arc_tangent`. Each gives the `f32` closest to the true answer, with the same bits on every processor. [The math library](../math.html) has the test results and the speed beside C.
+
+```ves
+use Math::Float32
+
+check Float32::square_root(16.0) == 4.0
+
+height(angle: f32) = f32 -> Float32::sine(angle)
+```
+
+A function says which inputs it takes, as `exponential(x)` does with `x <= 88.72283`, and the build proves it at each call. `Math::Float64` has e to the power x, 2 to the power x and 10 to the power x so far. `Math::Whole`, `Math::Fixed32`, `Math::Fraction16`, `Math::Fraction32` and `Math::Turn` work on whole numbers and fixed point.
+
 ## Cryptography
 
 `library/crypto` is written in Ves alone and runs on every target from one source. A program names the module it uses, with `Crypto::` in front:

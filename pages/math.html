@@ -3,20 +3,25 @@
 <p class="back"><a href="benchmarks.html">Benchmarks</a></p>
 <h1>The math library</h1>
 <p class="about">Each function gives the number closest to the true answer. We tried 24 functions of one
-<code>f32</code> on every input they take, on x86-64, and none was wrong.</p>
+<code>f32</code> on every input they take, on x86-64, and no answer was wrong.</p>
 
 <h2 id="right">Wrong answers</h2>
 <p class="say">An answer is wrong when another <code>f32</code> is closer to the true one. The true answers come
-from MPFR, and all of this ran on x86-64.</p>
+from MPFR, and all of this ran on x86-64. C is glibc 2.41. It ran on every input for {{math-c-full}} of the functions, and on
+8,388,608 random ones for the rest. It has none wrong on {{math-c-right}} of the 24. Its misses are off by one or two
+places.</p>
 {{math-functions}}
+<p class="say after">C has no function for 1 over the square root, so that row is <code>1/sqrtf</code>, which
+rounds twice.</p>
 
 <h2 id="processors">Other processors</h2>
 <p class="say">On 64 bit Arm, both widths of RISC-V, and Thumb we ran the hardest known inputs, the edges and
 100,000 random inputs for each function in an emulator. None was wrong. No chip has run them yet.</p>
 
 <h2 id="work">Speed on a Cortex-M4</h2>
-<p class="say">Instructions for one call, counted in an emulator. Ves uses whole numbers only, so it needs no
-float unit. On a chip that has one, the C library takes fewer instructions for several functions.</p>
+<p class="say">Instructions for one call, counted in an emulator. C is newlib, built with GCC. Ves uses whole numbers only, so it needs no
+float unit. Without one, Ves takes the fewest instructions on every function both have. With one, C takes fewer on
+{{math-c-faster}}.</p>
 {{math-work}}
 
 <h2 id="desktop">Speed on x86-64</h2>

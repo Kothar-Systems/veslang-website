@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:title" content="The math library of Ves">
+<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>The math library of Ves</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-math">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
+<main id="main" class="wrap plain">
+<p class="back"><a href="benchmarks.html">Benchmarks</a></p>
+<h1>The math library</h1>
+<p class="about">Each function gives the number closest to the true answer. We tried 24 functions of one
+<code class="s">f32</code> on every input they take, on x86-64, and no answer was wrong.</p>
+
+<h2 id="right">Wrong answers</h2>
+<p class="say">An answer is wrong when another <code class="s">f32</code> is closer to the true one. The true answers come
+from MPFR, and all of this ran on x86-64. C is glibc 2.41. It ran on every input for 6 of the functions, and on
+8,388,608 random ones for the rest. It has none wrong on 14 of the 24. Its misses are off by one or two
+places.</p>
+<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th><th class="num">Ves, wrong</th><th class="num">Inputs</th><th class="num">C, wrong</th><th class="num">Inputs</th></tr><tr><td data-in="Function">Arc cosine</td><td data-in="In C" class='num call'>acosf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,130,706,434</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Arc sine</td><td data-in="In C" class='num call'>asinf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,130,706,434</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Arc tangent</td><td data-in="In C" class='num call'>atanf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Cosine</td><td data-in="In C" class='num call'>cosf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num">28,209,642</td><td data-in="Inputs" class="num">4,278,190,080</td></tr><tr><td data-in="Function">Cosine of an angle in half turns</td><td data-in="In C" class='num call'>cospif</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num">177,012</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Cube root</td><td data-in="In C" class='num call'>cbrtf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">e to the power x</td><td data-in="In C" class='num call'>expf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,258,020,376</td><td data-in="C, wrong" class="num">170,648</td><td data-in="Inputs" class="num">3,258,020,376</td></tr><tr><td data-in="Function">e to the power x, less 1</td><td data-in="In C" class='num call'>expm1f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,258,020,376</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">10 to the power x</td><td data-in="In C" class='num call'>exp10f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,248,103,579</td><td data-in="C, wrong" class="num">349</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">10 to the power x, less 1</td><td data-in="In C" class='num call'>exp10m1f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,248,103,579</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">2 to the power x</td><td data-in="In C" class='num call'>exp2f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,263,168,512</td><td data-in="C, wrong" class="num">276</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">2 to the power x, less 1</td><td data-in="In C" class='num call'>exp2m1f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,263,168,512</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Hyperbolic cosine</td><td data-in="In C" class='num call'>coshf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,238,032,378</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Hyperbolic sine</td><td data-in="In C" class='num call'>sinhf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,238,032,378</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Hyperbolic tangent</td><td data-in="In C" class='num call'>tanhf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">1 over the square root</td><td data-in="In C" class='num call'>1/sqrtf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,039</td><td data-in="C, wrong" class="num">1,086,634</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Natural logarithm</td><td data-in="In C" class='num call'>logf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,039</td><td data-in="C, wrong" class="num">416,908</td><td data-in="Inputs" class="num">2,139,095,039</td></tr><tr><td data-in="Function">Natural logarithm of 1 + x</td><td data-in="In C" class='num call'>log1pf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">3,204,448,256</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Logarithm to base 10</td><td data-in="In C" class='num call'>log10f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,039</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Logarithm to base 2</td><td data-in="In C" class='num call'>log2f</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,039</td><td data-in="C, wrong" class="num">632</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Sine</td><td data-in="In C" class='num call'>sinf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num">29,362,812</td><td data-in="Inputs" class="num">4,278,190,080</td></tr><tr><td data-in="Function">Sine of an angle in half turns</td><td data-in="In C" class='num call'>sinpif</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num">1,538,170</td><td data-in="Inputs" class="num">8,388,608</td></tr><tr><td data-in="Function">Square root</td><td data-in="In C" class='num call'>sqrtf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,041</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">2,139,095,041</td></tr><tr><td data-in="Function">Tangent</td><td data-in="In C" class='num call'>tanf</td><td data-in="Ves, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td><td data-in="C, wrong" class="num low">0</td><td data-in="Inputs" class="num">4,278,190,080</td></tr></table></div>
+<p class="say after">C has no function for 1 over the square root, so that row is <code class="s">1/sqrtf</code>, which
+rounds twice.</p>
+
+<h2 id="processors">Other processors</h2>
+<p class="say">On 64 bit Arm, both widths of RISC-V, and Thumb we ran the hardest known inputs, the edges and
+100,000 random inputs for each function in an emulator. None was wrong. No chip has run them yet.</p>
+
+<h2 id="work">Speed on a Cortex-M4</h2>
+<p class="say">Instructions for one call, counted in an emulator. C is newlib, built with GCC. Ves uses whole numbers only, so it needs no
+float unit. Without one, Ves takes the fewest instructions on every function both have. With one, C takes fewer on
+18 of the 19.</p>
+<div class="scroll"><table class="figures"><tr><th>Function</th><th class="num">Ves</th><th class="num">C, float unit</th><th class="num">C, no float unit</th></tr><tr><td data-in="Function">e to the power x</td><td data-in="Ves" class="num">73</td><td data-in="C, float unit" class="num low">72</td><td data-in="C, no float unit" class="num">1094</td></tr><tr><td data-in="Function">2 to the power x</td><td data-in="Ves" class="num low">67</td><td data-in="C, float unit" class="num">252</td><td data-in="C, no float unit" class="num">3147</td></tr><tr><td data-in="Function">10 to the power x</td><td data-in="Ves" class="num low">73</td><td data-in="C, float unit" class="num">none</td><td data-in="C, no float unit" class="num">none</td></tr><tr><td data-in="Function">e to the power x, less 1</td><td data-in="Ves" class="num">119</td><td data-in="C, float unit" class="num low">57</td><td data-in="C, no float unit" class="num">1373</td></tr><tr><td data-in="Function">Natural logarithm</td><td data-in="Ves" class="num">347</td><td data-in="C, float unit" class="num low">76</td><td data-in="C, no float unit" class="num">1299</td></tr><tr><td data-in="Function">Logarithm to base 2</td><td data-in="Ves" class="num">347</td><td data-in="C, float unit" class="num low">81</td><td data-in="C, no float unit" class="num">1454</td></tr><tr><td data-in="Function">Logarithm to base 10</td><td data-in="Ves" class="num">347</td><td data-in="C, float unit" class="num low">107</td><td data-in="C, no float unit" class="num">1452</td></tr><tr><td data-in="Function">Natural logarithm of 1 + x</td><td data-in="Ves" class="num">364</td><td data-in="C, float unit" class="num low">57</td><td data-in="C, no float unit" class="num">1314</td></tr><tr><td data-in="Function">Sine</td><td data-in="Ves" class="num">130</td><td data-in="C, float unit" class="num low">44</td><td data-in="C, no float unit" class="num">759</td></tr><tr><td data-in="Function">Cosine</td><td data-in="Ves" class="num">131</td><td data-in="C, float unit" class="num low">50</td><td data-in="C, no float unit" class="num">865</td></tr><tr><td data-in="Function">Tangent</td><td data-in="Ves" class="num">294</td><td data-in="C, float unit" class="num low">74</td><td data-in="C, no float unit" class="num">1471</td></tr><tr><td data-in="Function">Arc sine</td><td data-in="Ves" class="num">296</td><td data-in="C, float unit" class="num low">62</td><td data-in="C, no float unit" class="num">1271</td></tr><tr><td data-in="Function">Arc cosine</td><td data-in="Ves" class="num">315</td><td data-in="C, float unit" class="num low">63</td><td data-in="C, no float unit" class="num">1342</td></tr><tr><td data-in="Function">Arc tangent</td><td data-in="Ves" class="num">85</td><td data-in="C, float unit" class="num low">52</td><td data-in="C, no float unit" class="num">1131</td></tr><tr><td data-in="Function">Square root</td><td data-in="Ves" class="num">60</td><td data-in="C, float unit" class="num low">4</td><td data-in="C, no float unit" class="num">485</td></tr><tr><td data-in="Function">1 over the square root</td><td data-in="Ves" class="num">68</td><td data-in="C, float unit" class="num low">5</td><td data-in="C, no float unit" class="num">638</td></tr><tr><td data-in="Function">Sine of an angle in half turns</td><td data-in="Ves" class="num low">129</td><td data-in="C, float unit" class="num">none</td><td data-in="C, no float unit" class="num">none</td></tr><tr><td data-in="Function">Cosine of an angle in half turns</td><td data-in="Ves" class="num low">130</td><td data-in="C, float unit" class="num">none</td><td data-in="C, no float unit" class="num">none</td></tr><tr><td data-in="Function">Cube root</td><td data-in="Ves" class="num">84</td><td data-in="C, float unit" class="num low">35</td><td data-in="C, no float unit" class="num">787</td></tr><tr><td data-in="Function">Hyperbolic sine</td><td data-in="Ves" class="num">105</td><td data-in="C, float unit" class="num low">103</td><td data-in="C, no float unit" class="num">1618</td></tr><tr><td data-in="Function">Hyperbolic cosine</td><td data-in="Ves" class="num">98</td><td data-in="C, float unit" class="num low">94</td><td data-in="C, no float unit" class="num">1445</td></tr><tr><td data-in="Function">Hyperbolic tangent</td><td data-in="Ves" class="num">102</td><td data-in="C, float unit" class="num low">88</td><td data-in="C, no float unit" class="num">1597</td></tr></table></div>
+
+<h2 id="desktop">Speed on x86-64</h2>
+<p class="say">Ves is slower than glibc here on 22 of 24 functions when many calls run side by side, and on 7
+of 24 when each call waits for the last one. Other programs were running when we timed it, so we don't print the times.</p>
+
+<h2 id="how">The data</h2>
+<p class="say">All 108 results are in <a
+href="https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json">one file</a>, with what each
+was judged on.</p>
+</main>
+<script src="stars.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
