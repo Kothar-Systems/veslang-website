@@ -11,7 +11,7 @@ ordered(earlier: u32, later: u32) = bool -> later >= earlier
 elapsed(earlier: u32, later: u32) = u32 ? ordered(earlier, later) -> later - earlier
 ```
 
-A rule may be an expression or a pure function that gives a `bool`. The build proves it at each call. A call with known values that breaks it stops at once:
+A rule may be an expression or a pure function that gives a `bool`. The build checks it at each call. A call with known values that breaks it stops at once:
 
 ```ves stop=V0413:3
 midpoint(low: u32, high: u32) = u32 ? low <= high ! low..high -> low + ((high - low) / 2)
@@ -39,7 +39,7 @@ reactor Halfway {
 
 ## What the function promises
 
-`!` after the result type is a promise about the result. Callers may rely on it, and the build proves it against the body.
+`!` after the result type is a promise about the result. Callers may rely on it, and the build checks it against the body.
 
 ```ves
 type Percent: u8 ? 0..100
@@ -64,7 +64,7 @@ scale(level: Percent, full: u16) = u16 ! 0..full {
 }
 ```
 
-`region iram` runs `scale` from RAM. `cycles 40` and `stack 8` are limits, and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.
+`region iram` runs `scale` from RAM. `cycles 40` and `stack 8` are limits. The build will stop when the function goes over one, once version 6 [measures them](proofs.html#limits). An entry with no effect is an error. Deleting an entry never changes what the program computes.
 
 You do not have to work the figures out. `ves costs` measures them and writes them into the block. From then on a change that costs more fails until `ves costs --accept` takes the new figures.
 

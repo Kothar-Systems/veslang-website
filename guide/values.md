@@ -84,4 +84,4 @@ var samples: [i16; 64] $ {
 }
 ```
 
-A reactor's `var` may also leave off `=` when `on start` sets it. The build proves that nothing reads it first.
+A reactor's `var` may also leave off `=` when `on start` sets it. The build checks that nothing reads it first.

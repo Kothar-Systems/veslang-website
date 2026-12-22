@@ -8,7 +8,7 @@ This program receives from the console UART of the board. DMA writes each byte i
 ```ves file=console.ves lines=1-8 title=src/main.ves
 ```
 
-`start_usart` takes the UART in `Off` and gives it back in `On`. The rule `baud > 0` lets the build prove that the division is safe.
+`start_usart` takes the UART in `Off` and gives it back in `On`. The rule `baud > 0` tells the build that the division is safe.
 
 ## The ring
 

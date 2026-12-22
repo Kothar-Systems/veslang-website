@@ -103,7 +103,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">elapsed</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> <span class="fn">ordered</span><span class="op">(</span>earlier<span class="op">,</span> later<span class="op">)</span> <span class="op">-&gt;</span> later <span class="op">-</span> earlier
 </span></code></pre></figure>
-<p>A rule may be an expression or a pure function that gives a <code class="s">bool</code>. The build proves it at each call. A call with known values that breaks it stops at once:</p>
+<p>A rule may be an expression or a pure function that gives a <code class="s">bool</code>. The build checks it at each call. A call with known values that breaks it stops at once:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln hit">middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span><span class="num">40</span><span class="op">,</span> <span class="num">20</span><span class="op">)</span>
@@ -124,7 +124,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="what-the-function-promises"><a href="#what-the-function-promises">What the function promises</a></h2>
-<p><code class="s">!</code> after the result type is a promise about the result. Callers may rely on it, and the build proves it against the body.</p>
+<p><code class="s">!</code> after the result type is a promise about the result. Callers may rely on it, and the build checks it against the body.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">headroom</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">Percent</span> <span class="mark">!</span> result <span class="op">+</span> level <span class="op">==</span> <span class="num">100</span> <span class="op">-&gt;</span> <span class="num">100</span> <span class="op">-</span> level
@@ -141,7 +141,7 @@ height="40"></a>
 </span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">region iram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are limits, and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.</p>
+<p><code class="s">region iram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are limits. The build will stop when the function goes over one, once version 6 <a href="proofs.html#limits">measures them</a>. An entry with no effect is an error. Deleting an entry never changes what the program computes.</p>
 <p>You do not have to work the figures out. <code class="s">ves costs</code> measures them and writes them into the block. From then on a change that costs more fails until <code class="s">ves costs --accept</code> takes the new figures.</p>
 <p><a href="claims.html">Claims</a> lists every entry and where it may stand.</p>
 <h2 id="rules-on-state"><a href="#rules-on-state">Rules on state</a></h2>

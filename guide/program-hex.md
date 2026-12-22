@@ -22,7 +22,7 @@ build: Project = Project {
 0000000000001234
 ```
 
-`hex_digit` needs a value of 15 or less, and `nibble_at` ends with `& 0x0F`, so the build proves the rule at the call. Each row of the `when` has a result that fits a `u8`.
+`hex_digit` needs a value of 15 or less, and `nibble_at` ends with `& 0x0F`, so the rule holds at the call. Each row of the `when` has a result that fits a `u8`.
 
 `Linux::exit(0)` ends the process. A program without it waits for its next timer, as a board does.
 

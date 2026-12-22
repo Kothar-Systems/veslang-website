@@ -1,7 +1,7 @@
 # Claims
 > Every entry of a `$` block, what it claims and where it may stand.
 
-A `$` block follows a body, a type, a value or a placement. It holds one entry on each line. The build proves or checks every entry, and stops at one that fails, has no effect or stands in the wrong place.
+A `$` block follows a body, a type, a value or a placement. It holds one entry on each line. The build checks every entry, and stops at one that fails, has no effect or stands in the wrong place.
 
 ## On functions
 

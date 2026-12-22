@@ -108,7 +108,7 @@ height="40"></a>
 </span><span class="ln">    usart
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">start_usart</code> takes the UART in <code class="s">Off</code> and gives it back in <code class="s">On</code>. The rule <code class="s">baud &gt; 0</code> lets the build prove that the division is safe.</p>
+<p><code class="s">start_usart</code> takes the UART in <code class="s">Off</code> and gives it back in <code class="s">On</code>. The rule <code class="s">baud &gt; 0</code> tells the build that the division is safe.</p>
 <h2 id="the-ring"><a href="#the-ring">The ring</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram

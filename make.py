@@ -68,7 +68,10 @@ FOOT = """<footer class="foot">
 </html>
 """
 
-ABOUT = "Ves is a language for firmware, drivers, kernels and boot code."
+ABOUT = (
+    "Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, "
+    "and what Ves says about each one."
+)
 
 
 def errors():

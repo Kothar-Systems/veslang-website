@@ -191,7 +191,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>Running out is a <code class="s">Nothing</code> row. The region it gives is linear, so it must go back on every path.</p>
 <h2 id="stacks"><a href="#stacks">Stacks</a></h2>
-<p>A stack is carved from a region. The build proves that what runs on it fits.</p>
+<p>A stack is carved from a region. The build checks that what runs on it fits.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">worker_stack<span class="op">:</span> <span class="type">Stack</span> <span class="op">=</span> <span class="type">Stack</span><span class="op">::</span><span class="fn">carve</span><span class="op">(</span>sram<span class="op">,</span> <span class="num">2KiB</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">run_worker</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> stack<span class="op">:</span> <span class="type">Stack</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">CPU</span><span class="op">::</span><span class="fn">on_stack</span><span class="op">(</span>core<span class="op">,</span> stack<span class="op">,</span> worker<span class="op">)</span>

@@ -96,7 +96,7 @@ Running out is a `Nothing` row. The region it gives is linear, so it must go bac
 
 ## Stacks
 
-A stack is carved from a region. The build proves that what runs on it fits.
+A stack is carved from a region. The build checks that what runs on it fits.
 
 ```ves
 worker_stack: Stack = Stack::carve(sram, 2KiB)

@@ -111,4 +111,4 @@ Window { low, high } = limits
 [header, ..rest] = message
 ```
 
-`message` has three items, so the build proves that `header` exists. Where it can't, it asks for a `when`.
+`message` has three items, so the build knows that `header` exists. Where it can't, it asks for a `when`.

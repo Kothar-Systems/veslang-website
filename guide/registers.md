@@ -78,7 +78,7 @@ start_usart(take usart: USART in Off, clock: Clock) = USART in On {
 }
 ```
 
-The build follows the writes and proves that `start_usart` leaves the device in `On`. Starting it twice stops the build, because the second call needs a device in `Off`:
+The build follows the writes and checks that `start_usart` leaves the device in `On`. Starting it twice stops the build, because the second call needs a device in `Off`:
 
 ```ves stop=V0905:7
 reactor Serial {

@@ -181,7 +181,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The same works on the result. The guard proves the range for its row.</p>
+<p>The same works on the result. The guard sets the range for its row.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">add_reading</span><span class="op">(</span>total<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> more<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">when</span> total <span class="op">+</span> more <span class="op">{</span>
 </span><span class="ln">        sum <span class="kw">if</span> sum <span class="op">&lt;=</span> <span class="num">65535</span> <span class="op">-&gt;</span> <span class="type">Some</span><span class="op">(</span>sum<span class="op">)</span>

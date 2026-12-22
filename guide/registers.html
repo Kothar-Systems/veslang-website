@@ -178,7 +178,7 @@ height="40"></a>
 </span><span class="ln">    usart
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The build follows the writes and proves that <code class="s">start_usart</code> leaves the device in <code class="s">On</code>. Starting it twice stops the build, because the second call needs a device in <code class="s">Off</code>:</p>
+<p>The build follows the writes and checks that <code class="s">start_usart</code> leaves the device in <code class="s">On</code>. Starting it twice stops the build, because the second call needs a device in <code class="s">Off</code>:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock

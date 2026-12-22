@@ -130,7 +130,7 @@ height="40"></a>
 <p><code class="s">ves run</code> prints:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">0000000000001234
 </span></code></pre></figure>
-<p><code class="s">hex_digit</code> needs a value of 15 or less, and <code class="s">nibble_at</code> ends with <code class="s">&amp; 0x0F</code>, so the build proves the rule at the call. Each row of the <code class="s">when</code> has a result that fits a <code class="s">u8</code>.</p>
+<p><code class="s">hex_digit</code> needs a value of 15 or less, and <code class="s">nibble_at</code> ends with <code class="s">&amp; 0x0F</code>, so the rule holds at the call. Each row of the <code class="s">when</code> has a result that fits a <code class="s">u8</code>.</p>
 <p><code class="s">Linux::exit(0)</code> ends the process. A program without it waits for its next timer, as a board does.</p>
 <p>The kernel may stop a process at any time, so the highest level a Linux program can reach is <code class="s">Contracts</code>. An instruction that only a kernel may run, such as <code class="s">X86::outb</code>, stops the build with <a href="errors.html#V1203">V1203</a>.</p>
 <nav class="turn" aria-label="Chapters">

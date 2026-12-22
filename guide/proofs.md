@@ -44,7 +44,7 @@ set_speed(change pwm: PWM, request: u16) = none {
 
 ## Limits
 
-Limits stand in the `$` block of a function or a reaction.
+Limits stand in the `$` block of a function or a reaction. Version 6 reads them today and doesn't measure them yet, so none of them stops a build. This is how they will work.
 
 ```ves
 scale(level: Percent, full: u16) = u16 ! 0..full {

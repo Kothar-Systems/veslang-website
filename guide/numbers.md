@@ -54,7 +54,7 @@ rise(earlier: u8, later: u8) = u8 {
 }
 ```
 
-The same works on the result. The guard proves the range for its row.
+The same works on the result. The guard sets the range for its row.
 
 ```ves
 add_reading(total: u16, more: u16) = Maybe<u16> {
