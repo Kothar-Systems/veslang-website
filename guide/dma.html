@@ -79,7 +79,7 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
-<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
@@ -188,20 +188,20 @@ height="40"></a>
 </span><span class="ln">    usart
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">32</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">console_ring<span class="op">:</span> <span class="type">Ring</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">stream_ring<span class="op">:</span> <span class="type">Ring</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">zeroed</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">reactor</span> <span class="type">Console</span> <span class="op">{</span>
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
-</span><span class="ln">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> console_ring
-</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DMAToken</span>
+</span><span class="ln">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> stream_ring
+</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DMAToken</span><span class="op">&lt;</span><span class="type">Ring</span><span class="op">&gt;</span>
 </span><span class="ln">    <span class="kw">output</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
@@ -218,7 +218,8 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs.</p>
+<p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs. <code class="s">DMA::left(receive)</code> says how many items are still to come before the ring starts again.</p>
+<p>Each half is 16 bytes here because a <a href="reactors.html#ports">port</a> holds 16 values. This suits a steady stream, such as a GPS. Nothing runs until 16 bytes have come, so it doesn't suit a person typing.</p>
 <h2 id="buffers-from-a-pool"><a href="#buffers-from-a-pool">Buffers from a pool</a></h2>
 <p>A receiver often needs several buffers in flight. A <a href="memory.html#pools">pool</a> hands them out, and <code class="s">DMA::abort</code> makes sure one comes back when a transfer runs late.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>

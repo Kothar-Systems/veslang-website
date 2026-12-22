@@ -59,20 +59,20 @@ start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart
 }
 
-type Ring: dma [u8; 64] $ {
+type Ring: dma [u8; 32] $ {
     region sram
 }
 
-console_ring: Ring $ {
+stream_ring: Ring $ {
     zeroed
 }
 
-reactor Console {
+reactor Receiver {
     owns usart: USART = Board::console
     owns clock: Clock = apb1_clock
     owns channel: DMAChannel = dma1_stream1
-    owns ring: Ring = console_ring
-    var receive: DMAToken
+    owns ring: Ring = stream_ring
+    var receive: DMAToken<Ring>
     output bytes: untrusted u8
 
     on start {
@@ -90,7 +90,9 @@ reactor Console {
 }
 ```
 
-`lower` is a view of the first half, lent for that one reaction. `receive` holds the token as state, so the ring stays with DMA for as long as the reactor runs.
+`lower` is a view of the first half, lent for that one reaction. `receive` holds the token as state, so the ring stays with DMA for as long as the reactor runs. `DMA::left(receive)` says how many items are still to come before the ring starts again.
+
+Each half is 16 bytes here because a [port](reactors.html#ports) holds 16 values. This suits a steady stream, such as a GPS. Nothing runs until 16 bytes have come, so it doesn't suit a person typing.
 
 ## Buffers from a pool
 

@@ -78,7 +78,7 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
-<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html" aria-current="page">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
@@ -134,7 +134,7 @@ height="40"></a>
 </span><span class="ln">        <span class="claim">stack</span> <span class="num">16</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <p><code class="s">Channel</code> can't be more than 15, so <code class="s">convert</code> never asks the chip for a channel it lacks.</p>
 <p><code class="s">convert</code> gives <code class="s">Late</code> when the conversion takes more than 200 cycles. The caller has to answer that row, so a broken ADC becomes a value the program handles.</p>
 <p>The result is <code class="s">untrusted</code>, since it comes from outside the program. A caller can turn it into a type with a range:</p>

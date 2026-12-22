@@ -7,20 +7,20 @@ start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart
 }
 
-type Ring: dma [u8; 64] $ {
+type Ring: dma [u8; 32] $ {
     region sram
 }
 
-console_ring: Ring $ {
+stream_ring: Ring $ {
     zeroed
 }
 
-reactor Console {
+reactor Receiver {
     owns usart: USART = Board::console
     owns clock: Clock = apb1_clock
     owns channel: DMAChannel = dma1_stream1
-    owns ring: Ring = console_ring
-    var receive: DMAToken
+    owns ring: Ring = stream_ring
+    var receive: DMAToken<Ring>
     output bytes: untrusted u8
 
     on start {
