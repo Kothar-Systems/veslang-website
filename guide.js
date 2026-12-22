@@ -2,7 +2,8 @@
   var input = document.getElementById("find");
   var found = document.getElementById("found");
   var toc = document.querySelector(".toc");
-  var index = window.VES_INDEX || [];
+  var index = [];
+  var asked = false;
   var at = -1;
 
   if (window.matchMedia("(max-width: 800px)").matches) {
@@ -13,6 +14,21 @@
     var side = document.querySelector(".side");
     side.scrollTop = here.offsetTop - side.clientHeight / 3;
   }
+
+  function load() {
+    if (asked) return;
+    asked = true;
+    var script = document.createElement("script");
+    script.src = "../search.js";
+    script.onload = function () {
+      index = window.VES_INDEX;
+      show();
+    };
+    document.head.appendChild(script);
+  }
+
+  input.addEventListener("focus", load);
+  input.addEventListener("input", load);
 
   function score(row, words) {
     var total = 0;

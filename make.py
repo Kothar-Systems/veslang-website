@@ -438,7 +438,7 @@ def write_guide(groups):
 </div>
 """
         title = f'{one["title"]}, Ves guide'
-        page = frame(title, "guide", "guide", body, "../", one["about"], ("search.js", "guide.js"))
+        page = frame(title, "guide", "guide", body, "../", one["about"], ("guide.js",))
         (ROOT / "guide" / f'{one["name"]}.html').write_text(page)
 
 
