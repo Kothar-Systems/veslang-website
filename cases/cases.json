@@ -1,0 +1,110 @@
+{
+ "train": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "4-9",
+   "mark": "5",
+   "note": "It builds. After 256 axles:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "5",
+   "note": "It won't build."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "5",
+   "note": "It builds. The count stops at 255, so the line stays busy."
+  }
+ },
+ "kettle": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "6-14",
+   "mark": "4",
+   "note": "It builds. We gave up waiting after 5 seconds:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "lines": "5-11",
+   "mark": "6",
+   "note": "It won't build. A wait needs a limit."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "lines": "9-14",
+   "mark": "2",
+   "note": "It builds. If the sensor is late, you get told, and you switch the heater off."
+  }
+ },
+ "chip": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "3-13",
+   "mark": "6",
+   "note": "It builds. The last byte arrives 933,000 cycles after this reads it."
+  },
+  "stop": {
+   "file": "stop.ves",
+   "lines": "9-23",
+   "mark": "9",
+   "note": "It won't build. DMA still has the buffer."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "lines": "9-23",
+   "mark": "13",
+   "note": "It builds. The buffer is back, so you can read it."
+  }
+ },
+ "orbiter": {
+  "bug": {
+   "file": "bug.c",
+   "mark": "10",
+   "note": "It builds. One burn of 100 pound seconds:",
+   "lines": "3-13"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "12",
+   "note": "It won't build. The unit is part of the file format."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "14",
+   "note": "It builds. The number is converted before it's added."
+  }
+ },
+ "server": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "8-13",
+   "mark": "5",
+   "note": "It builds. Four letters came in and claimed to be 32:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "5",
+   "note": "It won't build. The length came from outside."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "6,7",
+   "note": "It builds. Claim more than you sent and you get nothing."
+  }
+ },
+ "watch": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "8-16",
+   "mark": "5",
+   "note": "It builds. When there's no pulse to read:"
+  },
+  "fix": {
+   "file": "fix.ves",
+   "lines": "7-12,24-30",
+   "mark": "5,11",
+   "note": "It builds. Same early exit, and the light goes off by itself:"
+  }
+ }
+}

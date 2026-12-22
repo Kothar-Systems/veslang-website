@@ -1,98 +1,145 @@
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
 <main id="main">
 
 <section class="hero">
-<div class="sky" aria-hidden="true">
-<div class="earth"><span>Earth</span><span>1.44 billion km</span></div>
-</div>
+<div class="sky" aria-hidden="true"></div>
 <div class="wrap">
 <h1>The language for embedded&nbsp;systems</h1>
-<p>We're building Ves for firmware, sensors, drones and robots, the kind that go to other planets.
-It does the job of C, C++ and assembly, and its compiler stops bugs that theirs let through.</p>
+<p>Trains, kettles, watches, the chip in your laptop. They all run firmware, and C lets the same bugs
+into all of it. Here are six of them, and what Ves does about each one.</p>
 <p class="go"><a class="button" href="guide/index.html">Read the guide</a>
 <a href="benchmarks.html">Benchmarks</a></p>
-<p class="credit">Saturn from its night side. Cassini, 19 July 2013. NASA/JPL-Caltech/SSI</p>
 </div>
 </section>
 
-<section class="room" id="dma">
-<div class="wrap">
-<div class="intro">
-<h2>DMA is where firmware breaks</h2>
+<section class="scene" id="train">
+{{film train A freight train passing a level crossing at night under red lights}}
+<div class="wrap ask">
 <div>
-<p>DMA fills your buffer while the CPU does something else. C has no idea it's happening, so it lets
-you read bytes that aren't there yet. ST gets this so often that it keeps an article called <a
-href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">DMA is
-not working on STM32H7 devices</a>.</p>
-<p>This C asks for 64 bytes from a serial port and reads the last one. GCC reads it in the very next
-instruction. At 115,200 baud, on an STM32F405 at 168 MHz, that byte is still 933,000 cycles away.</p>
+<h2>How do you make a train vanish?</h2>
+<p>Give it 256 axles. The counter by the track stops at 255 and goes back to 0, so the line reads
+empty. Swiss rail rules <a
+href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">banned
+that train</a>.</p>
 </div>
+<p class="reading"><b data-count="axles">255</b><span>axles on the line</span></p>
 </div>
-
-<div class="pair">
-<div class="tabs">
-<span class="tab">C</span>
-<div class="pane open">{{c today/dma.c mark=8 said=dma-c}}</div>
-</div>
-<div class="tabs">
-<span class="tab">Ves, version 6</span>
-<div class="pane open">{{ves dma_early.ves mark=7 said=dma-ves}}</div>
-</div>
-</div>
-
-<table class="rows">
-<tr><th>What else goes wrong</th><th>C and C++</th><th>Ves</th></tr>
-<tr><td>The cache has an old copy</td>
-<td>You clean and invalidate it by hand, in the right order.</td>
-<td>The transfer does both. A DMA buffer is aligned to the cache line, so it never shares one with
-your other data.</td></tr>
-<tr><td>The transfer never ends</td>
-<td>Your loop runs forever.</td>
-<td>Every wait has a limit, and you have to say what happens when it runs out.</td></tr>
-<tr><td>You read the wrong half of a ring</td>
-<td>You work it out from a counter that keeps moving.</td>
-<td><code>on dma half</code> and <code>on dma full</code> hand you the finished half and nothing
-else.</td></tr>
-<tr><td>Two drivers use one channel</td>
-<td>The second one wins. The first one stops getting data.</td>
-<td>A channel has one owner, so the second driver won't build.</td></tr>
+<div class="wrap after">
+{{case train}}
+<table class="rows same">
+<tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
+<tr><td>Boeing 787</td><td>After 248 days switched on, a counter overflows and the plane can lose all
+its power (<a
+href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
+its safety check (<a href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and
+Turner</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). A signed 16 bit number ends at
+32,767.</td>
+<td>Won't build</td></tr>
+<tr><td>Ariane 5</td><td>A speed too big for 16 bits. The first one blew up about 40 seconds in (<a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
+<td>Won't build</td></tr>
 </table>
-<p class="note">These are the rules of version 6. The compiler gets them with the first boards. <a href="guide/dma.html">Read the DMA chapter</a></p>
 </div>
 </section>
 
-<section class="room plate">
-<picture>
-<source media="(max-width: 800px)" srcset="img/rover-narrow.webp" width="900" height="996">
-<img src="img/rover-2048.webp" srcset="img/rover-1280.webp 1280w, img/rover-2048.webp 2048w"
-sizes="100vw" width="2048" height="1200" loading="lazy" alt="The Perseverance rover from above,
-hanging on three cables over blowing dust.">
-</picture>
-<div class="wrap">
-<div class="intro">
-<h2>The rover had to land itself</h2>
+<section class="scene" id="kettle">
+{{film kettle Water coming to the boil in a glass electric kettle}}
+<div class="wrap ask">
 <div>
-<p>A radio signal takes eleven minutes to get from Mars to Earth. The landing took seven. Nobody here
-could steer it or fix anything, so the firmware had to be right the first time.</p>
-<p>That's the kind of firmware we're building Ves for.</p>
+<h2>What if the sensor never answers?</h2>
+<p>The kettle stays on. This loop has no end, and GCC doesn't say a word.</p>
 </div>
+<p class="reading"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
 </div>
-<p class="note">Perseverance on its cables just before touchdown, 18 February 2021. Courtesy
-NASA/JPL-Caltech.</p>
+<div class="wrap after">
+{{case kettle}}
 </div>
 </section>
 
-<section class="room">
+<section class="scene" id="chip">
+{{film chip Light moving across the contacts of a small chip}}
+<div class="wrap ask">
+<div>
+<h2>Why did the CPU read garbage?</h2>
+<p>DMA was still filling the buffer, and C let you read it anyway. ST gets this so often that it keeps
+<a href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">an
+article</a> about it.</p>
+</div>
+<p class="reading"><b>933,000</b><span>cycles too early</span></p>
+</div>
+<div class="wrap after">
+{{case chip}}
+<p class="note"><a href="guide/dma.html">DMA in the guide</a></p>
+</div>
+</section>
+
+<section class="scene" id="orbiter">
+<div class="film globe"><canvas id="mars" data-big="img/mars-map-4096.webp"
+data-small="img/mars-map-2048.webp" role="img" aria-label="Mars, turning"></canvas></div>
+<div class="wrap ask">
+<div>
+<h2>How do you lose a spacecraft?</h2>
+<p>Send a file in pound seconds to a program that wants newton seconds. That's how <a
+href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
+Orbiter</a>.</p>
+</div>
+<p class="reading"><b>57 km</b><span>above Mars, planned 226</span></p>
+</div>
+<div class="wrap after">
+{{case orbiter}}
+</div>
+</section>
+
+<section class="scene" id="server">
+{{film server Lights on a rack of servers}}
+<div class="wrap ask">
+<div>
+<h2>How does a server leak a password?</h2>
+<p>You send 4 letters and say you sent 32. It believes you, and sends back whatever came next in
+memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
+</div>
+</div>
+<div class="wrap after">
+{{case server}}
+<table class="rows same">
+<tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
+<tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
+href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
+report</a>). 8.5 million Windows computers went down (<a
+href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
+<td>Won't build</td></tr>
+</table>
+</div>
+</section>
+
+<section class="scene" id="watch">
+{{film watch A smartwatch on a table as its screen goes dark}}
+<div class="wrap ask">
+<div>
+<h2>Why is your watch dead by lunch?</h2>
+<p>Someone returned early and left the light on. In Ves it goes off on every way out. Garmin had to <a href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">fix a
+watch</a> whose blood oxygen sensor came on after an app and ate the battery.</p>
+</div>
+</div>
+<div class="wrap after">
+{{case watch}}
+</div>
+</section>
+
+<section class="room first">
 <div class="wrap">
 <div class="intro">
-<h2>The same bug in four languages</h2>
-<div>
-<p><code>clamp</code> keeps a motor command inside a limit. Pass it a limit of
-<code>-2147483648</code> and the minus overflows, so you get the wrong number.</p>
-<p>We wrote this bug ourselves, by accident, in a <a href="results/pid.html">benchmark</a>. Three
-compilers said nothing. Ves works out how big the number can get and stops.</p>
+<h2>C, C++ and assembly</h2>
+<p><code>clamp</code> keeps a motor inside a limit. Give it <code>-2147483648</code> and the minus
+overflows. We wrote this bug ourselves, by accident, in a <a href="results/pid.html">benchmark</a>.
+Three compilers said nothing.</p>
 </div>
-</div>
-<div class="pair">
+<div class="pair proof">
 <div class="tabs">
 <input type="radio" name="bug" id="bug-1" checked>
 <label for="bug-1">C</label>
@@ -105,7 +152,7 @@ compilers said nothing. Ves works out how big the number can get and stops.</p>
 <div class="pane">{{asm today/clamp.s said=asm}}</div>
 </div>
 <div class="tabs">
-<span class="tab">Ves, version 6</span>
+<span class="tab">Ves</span>
 <div class="pane open">{{ves today/clamp6.ves mark=4 said=ves}}</div>
 </div>
 </div>
@@ -115,49 +162,8 @@ compilers said nothing. Ves works out how big the number can get and stops.</p>
 <section class="room">
 <div class="wrap">
 <div class="intro">
-<h2>More bugs it stops</h2>
-<p>Two of these have destroyed spacecraft. <a href="why.html">Why Ves</a> has the code and the
-stories.</p>
-</div>
-<table class="rows">
-<tr><th>Bug</th><th>C and C++</th><th>Ves</th></tr>
-<tr><td><a href="why.html#range">A number too big for its type</a><span class="status works">Works
-today</span></td>
-<td>250 + 10 in a byte is 4, and GCC says nothing. A bad conversion like this destroyed the first
-Ariane 5.</td>
-<td>It knows the range of every number. If one might not fit, it won't build.</td></tr>
-<tr><td><a href="why.html#units">Mixed units</a><span class="status works">Works today</span></td>
-<td>Both are <code>double</code>, so it builds. That's how Mars Climate Orbiter was lost.</td>
-<td>Numbers carry their unit. Newton seconds and pound seconds don't add up, so it won't
-build.</td></tr>
-<tr><td><a href="why.html#case">A case you forgot</a><span class="status works">Works
-today</span></td>
-<td>You get a warning, until you write a <code>default</code>.</td>
-<td><code>when</code> covers every case or it won't build. It tells you which one is
-missing.</td></tr>
-<tr><td><a href="why.html#held">Something you never gave back</a><span class="status works">Works
-today</span></td>
-<td>One early <code>return</code> and the file or the buffer is gone.</td>
-<td>It has one owner on every path. Forget it on one path and it won't build.</td></tr>
-<tr><td><a href="why.html#shared">A variable shared with an interrupt</a><span
-class="status builds">With the first boards</span></td>
-<td>The interrupt lands between the read and the write, and you lose an update.</td>
-<td>State has one owner. If an interrupt needs it too, you have to make it
-<code>atomic</code>.</td></tr>
-<tr><td><a href="why.html#wait">A device that never answers</a><span class="status builds">With the
-first boards</span></td>
-<td>A loose wire, and your loop runs until the watchdog bites.</td>
-<td>You can't wait without a limit.</td></tr>
-</table>
-</div>
-</section>
-
-<section class="room">
-<div class="wrap">
-<div class="intro">
 <h2>What it looks like</h2>
-<p>This is version 6. Its compiler is written in Ves and builds itself. It can't do boards or DMA yet,
-so these four are waiting for the next step.</p>
+<p>An LED, a serial port and a set of registers. These three are waiting for our first boards.</p>
 </div>
 <div class="tabs">
 <input type="radio" name="tab" id="tab-1" checked>
@@ -165,9 +171,7 @@ so these four are waiting for the next step.</p>
 <input type="radio" name="tab" id="tab-2">
 <label for="tab-2">Read a UART</label>
 <input type="radio" name="tab" id="tab-3">
-<label for="tab-3">Run a motor</label>
-<input type="radio" name="tab" id="tab-4">
-<label for="tab-4">Describe registers</label>
+<label for="tab-3">Describe registers</label>
 
 <div class="pane pair">
 {{ves blinky.ves}}
@@ -194,57 +198,15 @@ so these four are waiting for the next step.</p>
 </div>
 
 <div class="pane pair">
-{{ves motor.ves lines=122-156 mark=9,23,31-33}}
-<dl class="notes">
-<dt><code>? measured &lt;= Speed::high</code></dt>
-<dd>A rule on the state. It has to hold after every reaction.</dd>
-<dt><code>deadline 500us</code></dt>
-<dd>The longest this may take, from the command coming in to the end.</dd>
-<dt><code>cycles</code> <code>stack</code> <code>energy</code></dt>
-<dd>Hard limits. Go over one and it won't build.</dd>
-</dl>
-</div>
-
-<div class="pane pair">
 {{ves usart.ves mark=3,11}}
 <dl class="notes">
 <dt><code>read after status.received</code></dt>
 <dd>You have to wait on that flag before you read the register.</dd>
 <dt><code>USART in Off</code></dt>
-<dd>The type says the device is off. The build proves this function turns it on.</dd>
+<dd>The type says the device is off. Hand in one that's running and it won't build.</dd>
 <dt><code>take</code></dt>
 <dd>Moves the device in. You get it back running.</dd>
 </dl>
-</div>
-</div>
-</div>
-</section>
-
-<section class="room">
-<div class="wrap">
-<figure class="wide">
-<picture>
-<source media="(max-width: 800px)" srcset="img/mars-survey-narrow.webp" width="1000" height="701">
-<img src="img/mars-survey-1830.webp" srcset="img/mars-survey-1830.webp 1830w,
-img/mars-survey-3660.webp 3660w" sizes="(max-width: 1280px) 100vw, 1200px" width="1830" height="580"
-loading="lazy" alt="Orange ground on Mars from the air, with a broken white cone, scattered parts and
-a striped parachute.">
-</picture>
-<figcaption>Mars from a drone. The Ingenuity helicopter finds the gear that landed the rover, 19 April
-2022. Courtesy NASA/JPL-Caltech.</figcaption>
-</figure>
-<div class="intro">
-<h2>Why we're building it</h2>
-<div>
-<p>We want to write firmware for machines that explore other planets. Say a drone on Mars that takes
-samples and surveys the ground, like the one that took this picture.</p>
-<p>That drone got into trouble over a wrong timestamp. On its sixth flight it lost a single camera image,
-and every image after that had the wrong time on it. It tilted back and forth by more than 20 degrees,
-fixing errors that weren't there. It landed about 5 metres off (<a
-href="https://science.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/">NASA's
-account</a>).</p>
-<p>In version 6 a reading carries its age. If a function asks for a
-<a href="guide/units.html"><code>fresh</code></a> one, you can't hand it an old one.</p>
 </div>
 </div>
 </div>
@@ -271,15 +233,25 @@ and a language server.</td></tr>
 </div>
 </section>
 
-<section class="room">
+<section class="last">
+<picture>
+<source media="(max-width: 800px)" srcset="img/mars-survey-narrow.webp" width="1000" height="701">
+<img src="img/mars-survey-1830.webp" srcset="img/mars-survey-1830.webp 1830w,
+img/mars-survey-3660.webp 3660w" sizes="100vw" width="1830" height="580" loading="lazy" alt="Orange
+ground on Mars from the air, with a broken white cone, scattered parts and a striped parachute.">
+</picture>
 <div class="wrap">
-<div class="intro">
-<h2>The guide</h2>
-<p>The whole language, with every keyword and every error.</p>
+<h2>We want to write the firmware for the next drone on Mars</h2>
+<p class="go"><a class="button" href="guide/index.html">Read the guide</a></p>
 </div>
-<table class="rows two">
-{{guide}}
-</table>
+</section>
+
+<section class="credits">
+<div class="wrap">
+<p>Saturn from its night side, Cassini, 2013: NASA/JPL-Caltech/SSI. Mars from the Ingenuity helicopter,
+2022: NASA/JPL-Caltech. Map of Mars: NASA/JPL/USGS. Stars: Yale Bright Star Catalogue. Films: Pexels. The code for every case, and the script that recorded
+what each compiler said, are <a
+href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
 </section>
 

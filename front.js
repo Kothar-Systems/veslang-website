@@ -1,0 +1,83 @@
+/* Plays each film while it is on screen and runs the counters beside it. */
+
+(() => {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const narrow = matchMedia("(max-width: 800px)");
+    const scenes = [...document.querySelectorAll(".scene")];
+
+    const film = new IntersectionObserver((seen) => {
+        for (const { target, isIntersecting } of seen) {
+            const video = target.querySelector("video");
+            if (!video) {
+                continue;
+            }
+            if (isIntersecting && !video.src && !still) {
+                video.src = narrow.matches ? video.dataset.tall : video.dataset.wide;
+                video.addEventListener("playing", () => video.classList.add("on"), { once: true });
+            }
+            if (isIntersecting && !still) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        }
+    }, { rootMargin: "25%" });
+
+    const depth = new IntersectionObserver((seen) => {
+        for (const { target, isIntersecting } of seen) {
+            const above = target.getBoundingClientRect().top < 0;
+            target.closest(".scene").classList.toggle("deep", isIntersecting || above);
+        }
+    }, { rootMargin: "0px 0px -18% 0px" });
+
+    const proof = new IntersectionObserver((seen) => {
+        for (const { target, isIntersecting } of seen) {
+            if (isIntersecting) {
+                target.classList.add("seen");
+                proof.unobserve(target);
+            }
+        }
+    }, { rootMargin: "0px 0px -22% 0px" });
+
+    const counters = {
+        axles(place, seconds) {
+            const at = seconds % 9;
+            const count = Math.min(255, Math.floor((at / 5.4) ** 1.7 * 255));
+            const empty = at > 6.4;
+            place.textContent = empty ? "0" : String(count);
+            place.parentElement.classList.toggle("wrong", empty);
+        },
+        waiting(place, seconds) {
+            const whole = Math.floor(seconds);
+            const pair = (value) => String(value).padStart(2, "0");
+            place.textContent = `${pair(Math.floor(whole / 60))}:${pair(whole % 60)}`;
+        },
+    };
+
+    const count = new IntersectionObserver((seen) => {
+        for (const { target, isIntersecting } of seen) {
+            const run = counters[target.dataset.count];
+            clearInterval(target.timer);
+            if (isIntersecting && !still) {
+                target.from ??= performance.now();
+                const step = () => run(target, (performance.now() - target.from) / 1000);
+                target.timer = setInterval(step, 40);
+            }
+        }
+    });
+
+    const cover = new IntersectionObserver((seen) => {
+        for (const { target, intersectionRatio } of seen) {
+            target.covers = intersectionRatio > 0.99;
+        }
+        document.body.classList.toggle("covered", films.some((one) => one.covers));
+    }, { threshold: [0.9, 0.995, 1] });
+
+    const films = [...document.querySelectorAll(".film:not(.globe)")];
+    films.forEach((one) => cover.observe(one));
+    document.documentElement.classList.add("moves");
+    scenes.forEach((scene) => film.observe(scene));
+    document.querySelectorAll(".scene .proof").forEach((one) => depth.observe(one));
+    document.querySelectorAll(".proof").forEach((one) => proof.observe(one));
+    document.querySelectorAll("[data-count]").forEach((one) => count.observe(one));
+})();

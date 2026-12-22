@@ -1,0 +1,6 @@
+reply(
+    message: [u8; ..16384],
+    claimed: untrusted u16,
+) = [u8; ..16384] {
+    message[0..claimed]
+}

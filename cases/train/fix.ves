@@ -1,0 +1,7 @@
+reactor Track {
+    var axles: u8 = 0
+
+    on every 1ms {
+        axles = clamp(axles + 1, u8)
+    }
+}

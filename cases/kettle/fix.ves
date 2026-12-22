@@ -1,0 +1,14 @@
+type Status: layout {
+    done: bool at bit 0 read
+}
+
+type Sensor: layout {
+    status: Status at byte 0
+}
+
+wait_for(sensor: Sensor) = bool {
+    when wait sensor.status.done within 80_000 cycles {
+        Done(_) -> true
+        Late -> false
+    }
+}

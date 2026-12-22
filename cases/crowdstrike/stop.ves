@@ -1,0 +1,8 @@
+type Rule: record {
+    field: untrusted u8
+    first: u8
+}
+
+matches(inputs: [u8; 20], rule: Rule) = bool {
+    inputs[rule.field] == rule.first
+}

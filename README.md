@@ -21,6 +21,17 @@ This writes the pages from `pages/`, `guide/`, `programs/` and `bench/`. It need
 - `tools/logo.py` draws the marks in `logo/`.
 - `fonts/` holds Geist Serif and IBM Plex Mono with their licences.
 
+## Cases
+
+`cases/` holds each bug of the front page in C and in Ves. The script builds and runs them, stops if
+a fix fails to build or a bug gets through, and writes what each tool said to `cases/said.json`.
+
+```bash
+VES=/path/to/ves python3 cases/run.py
+```
+
+`cases/cases.json` says which lines the page shows. The chip case needs `arm-none-eabi-gcc`.
+
 ## Benchmarks
 
 `bench/` holds twelve programs in five languages and the shared start-up file.
@@ -38,7 +49,7 @@ VES=ves COUNTER=count.so CYCLES=cycles STEP=step python3 bench/run.py WORK --out
 
 ## Pictures
 
-All come from NASA's Jet Propulsion Laboratory, whose
+The pictures of Saturn and Mars come from NASA's Jet Propulsion Laboratory, whose
 [policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) lets anyone use them with a credit line and
 no claim that NASA endorses anything.
 
@@ -47,6 +58,14 @@ no claim that NASA endorses anything.
   dot at 5525, 2529 of the original.
 - `img/mars-survey-*.webp` are cut from
   [PIA25218](https://photojournal.jpl.nasa.gov/catalog/PIA25218), NASA/JPL-Caltech.
-- `img/rover-*.webp` are cut from
-  [PIA24428](https://photojournal.jpl.nasa.gov/catalog/PIA24428), NASA/JPL-Caltech, with the edges
-  faded to the page.
+- `img/mars-map-*.webp` is the
+  [Viking colour mosaic](https://trek.nasa.gov/mars/) of NASA, JPL and USGS, tinted from its
+  brightness.
+- `img/stars.bin` holds the 5,023 stars brighter than magnitude 6 in the
+  [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
+
+`film/` is cut from Pexels videos [3882891](https://www.pexels.com/video/3882891/),
+[10974794](https://www.pexels.com/video/10974794/), [6755158](https://www.pexels.com/video/6755158/),
+[7140928](https://www.pexels.com/video/7140928/) and
+[17213788](https://www.pexels.com/video/17213788/), under the
+[Pexels licence](https://www.pexels.com/license/).

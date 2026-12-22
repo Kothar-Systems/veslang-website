@@ -1,0 +1,10 @@
+reply(
+    message: [u8; ..16384],
+    claimed: untrusted u16,
+) = [u8; ..16384] {
+    size = validate(claimed)
+    when size <= length(message) {
+        true -> message[0..size]
+        false -> message[0..0]
+    }
+}

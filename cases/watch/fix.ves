@@ -1,0 +1,40 @@
+type Port: record {
+    number: u8
+} $ {
+    linear
+}
+
+type Light: record {
+    port: Port
+} $ {
+    linear
+    release turn_off
+}
+
+turn_on(take port: Port) = Light {
+    Log::info("light on")
+    Light { port = port }
+}
+
+turn_off(take light: Light) = Port {
+    Log::info("light off")
+    light.port
+}
+
+read_pulse(change port: Port, sample: u8) = u8 {
+    light = turn_on(port)
+    when sample {
+        0 -> 0
+        _ -> sample
+    }
+}
+
+reactor Wrist {
+    var port: Port = Port { number = 4 }
+
+    on start {
+        pulse = read_pulse(port, 0)
+        Log::info("pulse {pulse}")
+        Linux::exit(0)
+    }
+}

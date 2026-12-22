@@ -1,0 +1,182 @@
+{
+ "ariane5": {
+  "bug": {
+   "warnings": "",
+   "output": "second 1 20500\nsecond 2 21000\nsecond 3 21500\nsecond 4 22000\nsecond 5 22500\nsecond 6 23000\nsecond 7 23500\nsecond 8 24000\nsecond 9 24500\nsecond 10 25000\nsecond 11 25500\nsecond 12 26000\nsecond 13 26500\nsecond 14 27000\nsecond 15 27500\nsecond 16 28000\nsecond 17 28500\nsecond 18 29000\nsecond 19 29500\nsecond 20 30000\nsecond 21 30500\nsecond 22 31000\nsecond 23 31500\nsecond 24 32000\nsecond 25 32500\n\nraised CONSTRAINT_ERROR : bug.adb:10 overflow check failed",
+   "code": 1
+  },
+  "stop": {
+   "says": [
+    "error[V0501]: velocity may not fit in i16",
+    "at src/main.ves:2",
+    "velocity is -2147483648..2147483647, from its type i32 on line 1.",
+    "i16 holds -32768..32767."
+   ],
+   "code": 1
+  }
+ },
+ "boeing787": {
+  "bug": {
+   "warnings": "",
+   "output": "",
+   "code": null
+  },
+  "stop": {
+   "says": [
+    "error[V0501]: ticks + 1 may not fit in i32",
+    "at src/main.ves:5",
+    "ticks + 1 is -2147483647..2147483648, from a sum on line 5.",
+    "i32 holds -2147483648..2147483647."
+   ],
+   "code": 1
+  }
+ },
+ "chip": {
+  "bug": {
+   "warnings": ""
+  },
+  "fix": {
+   "says": [],
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V1001]: frame is held by a DMA transfer, and its token gives it back",
+    "at src/main.ves:17"
+   ],
+   "code": 1
+  }
+ },
+ "crowdstrike": {
+  "bug": {
+   "warnings": "",
+   "output": "",
+   "code": -11
+  },
+  "stop": {
+   "says": [
+    "error[V1101]: rule.field comes from outside and is used as an index",
+    "at src/main.ves:7"
+   ],
+   "code": 1
+  }
+ },
+ "hpe": {
+  "bug": {
+   "warnings": "",
+   "output": "hours: -32768",
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V0501]: hours + 1 may not fit in i16",
+    "at src/main.ves:5",
+    "hours + 1 is -32767..32768, from a sum on line 5.",
+    "i16 holds -32768..32767."
+   ],
+   "code": 1
+  }
+ },
+ "kettle": {
+  "bug": {
+   "warnings": "",
+   "output": "heater on",
+   "code": null
+  },
+  "fix": {
+   "says": [],
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V0110]: expected within and a number of cycles, found the end of the line",
+    "at src/main.ves:10"
+   ],
+   "code": 1
+  }
+ },
+ "orbiter": {
+  "bug": {
+   "warnings": "",
+   "output": "counted  100.0\nhappened 444.8",
+   "code": 0
+  },
+  "fix": {
+   "says": [],
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V0610]: the two sides have different units",
+    "at src/main.ves:12"
+   ],
+   "code": 1
+  }
+ },
+ "server": {
+  "bug": {
+   "warnings": "",
+   "output": "bird\npassword: tulip42",
+   "code": 0
+  },
+  "fix": {
+   "says": [],
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V1101]: claimed comes from outside and is used as an index",
+    "at src/main.ves:5"
+   ],
+   "code": 1
+  }
+ },
+ "therac25": {
+  "bug": {
+   "warnings": "",
+   "output": "pass 256: check skipped\npass 512: check skipped",
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V0501]: class3 + 1 may not fit in u8",
+    "at src/main.ves:5",
+    "class3 + 1 is 1..256, from a sum on line 5.",
+    "u8 holds 0..255."
+   ],
+   "code": 1
+  }
+ },
+ "train": {
+  "bug": {
+   "warnings": "",
+   "output": "axles: 0\nline clear",
+   "code": 0
+  },
+  "fix": {
+   "says": [],
+   "code": 0
+  },
+  "stop": {
+   "says": [
+    "error[V0501]: axles + 1 may not fit in u8",
+    "at src/main.ves:5",
+    "axles + 1 is 1..256, from a sum on line 5.",
+    "u8 holds 0..255."
+   ],
+   "code": 1
+  }
+ },
+ "watch": {
+  "bug": {
+   "warnings": "",
+   "output": "light on",
+   "code": 0
+  },
+  "fix": {
+   "says": [],
+   "code": 0,
+   "output": "light on\nlight off\npulse 0"
+  }
+ }
+}

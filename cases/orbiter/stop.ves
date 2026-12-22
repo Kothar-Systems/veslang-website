@@ -1,0 +1,13 @@
+unit newton_second
+unit pound_second
+
+type Firing: layout {
+    impulse: fixed32 of pound_second at byte 0
+}
+
+add_firing(
+    total: fixed32 of newton_second,
+    file: Firing,
+) = fixed32 of newton_second {
+    total + file.impulse
+}

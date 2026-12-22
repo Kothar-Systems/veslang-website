@@ -99,10 +99,11 @@ def numbers(text):
 
 
 def program(name, lines=None):
-    text = (ROOT / name if "/" in name else ROOT / "programs" / name).read_text().rstrip("\n").split("\n")
+    path = ROOT / name if "/" in name else ROOT / "programs" / name
+    text = path.read_text().rstrip("\n").split("\n")
     if lines:
-        a, b = map(int, lines.split("-"))
-        text = text[a - 1:b]
+        spans = [tuple(map(int, span.split("-"))) for span in lines.split(",")]
+        return "\n\n".join("\n".join(text[a - 1:b]) for a, b in spans)
     return "\n".join(text)
 
 
@@ -111,14 +112,18 @@ SAID = {
     "before.",
     "dma-ves": "<b>It won't build.</b><pre><code>error[V1001]: frame is inside a DMA token\n"
     "and may still be written</code></pre>",
-    "c": "<b>It builds.</b> GCC 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "c": "<b>It builds.</b> GCC 14.2 gives no warning, even with <code>-Wall</code> "
+    "<code>-Wextra</code> "
     "<code>-Wconversion</code> <code>-Wstrict-overflow=5</code> and <code>-fanalyzer</code>.",
-    "cpp": "<b>It builds.</b> G++ 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "cpp": "<b>It builds.</b> G++ 14.2 gives no warning, even with <code>-Wall</code> "
+    "<code>-Wextra</code> "
     "<code>-Wconversion</code> and <code>-Wstrict-overflow=5</code>.",
     "asm": "<b>It builds.</b> An assembler never looks at values.",
-    "ves": "<b>It won't build.</b><pre><code>error[V0501]: -limit may not fit in i32\n"
-    "at src/main.ves:4\n-limit is -2147483647..2147483648\ni32 holds "
-    "-2147483648..2147483647</code></pre>",
+    "ves": "<b>It won't build.</b><pre><code>"
+    '<span class="tl bad">error[V0501]: -limit may not fit in i32</span>'
+    '<span class="tl">at src/main.ves:4</span>'
+    '<span class="tl">-limit is -2147483647..2147483648</span>'
+    '<span class="tl">i32 holds -2147483648..2147483647</span></code></pre>',
 }
 
 
@@ -143,6 +148,77 @@ def listing(language, source, title="", mark="", stop="", up="", said=""):
     body = highlight(source, language, marked)
     return (
         f'<figure class="{kind}">{head}<pre tabindex="0"><code>{body}</code></pre>{foot}</figure>'
+    )
+
+
+CASES = json.loads((ROOT / "cases" / "cases.json").read_text())
+SPOKEN = json.loads((ROOT / "cases" / "said.json").read_text())
+
+
+def tool_lines(lines):
+    """A tool's own words, one line each, with the error in red."""
+    out = []
+    for line in lines:
+        kind = "tl bad" if line.startswith("error") else "tl"
+        out.append(f'<span class="{kind}">{html.escape(line, quote=False)}</span>')
+    return "<pre><code>" + "".join(out) + "</code></pre>"
+
+
+def case_listing(name, kind, part):
+    """One program of a case with what the tools said about it."""
+    spoken = SPOKEN[name].get(kind, {})
+    source = program(f"cases/{name}/{part['file']}", part.get("lines"))
+    if kind == "bug":
+        said = f"<b>{part['note']}</b>"
+        if "output" in spoken:
+            said += tool_lines(spoken["output"].split("\n"))
+    elif kind == "stop":
+        said = f"<b>{part['note']}</b>" + tool_lines(part.get("says") or spoken["says"])
+    else:
+        said = f"<b>{part['note']}</b>"
+        if "output" in spoken:
+            said += tool_lines(spoken["output"].split("\n"))
+    language = {".c": "c", ".adb": "ada", ".ves": "ves"}[pathlib.Path(part["file"]).suffix]
+    body = highlight(source, language, numbers(part.get("mark", "")))
+    look = {"bug": "code", "stop": "code stopped", "fix": "code fixed"}[kind]
+    return (
+        f'<figure class="{look}"><pre tabindex="0"><code>{body}</code></pre>'
+        f'<div class="said">{said}</div></figure>'
+    )
+
+
+def case(name):
+    """The C beside the Ves, with the corrected Ves on a second tab."""
+    parts = CASES[name]
+    left = (
+        f'<div class="tabs"><span class="tab">C</span>'
+        f'<div class="pane open">{case_listing(name, "bug", parts["bug"])}</div></div>'
+    )
+    if "stop" not in parts:
+        right = (
+            f'<div class="tabs"><span class="tab">Ves</span>'
+            f'<div class="pane open">{case_listing(name, "fix", parts["fix"])}</div></div>'
+        )
+        return f'<div class="pair proof">{left}{right}</div>'
+    tabs = (
+        f'<input type="radio" name="{name}" id="{name}-stop" checked>'
+        f'<label for="{name}-stop">Ves</label>'
+        f'<input type="radio" name="{name}" id="{name}-fix">'
+        f'<label for="{name}-fix">The fix</label>'
+    )
+    panes = "".join(
+        f'<div class="pane">{case_listing(name, kind, parts[kind])}</div>'
+        for kind in ("stop", "fix")
+    )
+    return f'<div class="pair proof">{left}<div class="tabs">{tabs}{panes}</div></div>'
+
+
+def film(name, about):
+    return (
+        f'<div class="film"><video muted loop playsinline preload="none" aria-label="{about}" '
+        f'data-wide="film/{name}.mp4" data-tall="film/{name}-tall.mp4"></video>'
+        f'<picture><source media="(max-width: 800px)" srcset="film/{name}-tall.webp">'
+        f'<img src="film/{name}.webp" alt="{about}" loading="lazy"></picture></div>'
     )
 
 
@@ -383,6 +459,10 @@ def macro(match, groups):
         return guide_list(groups)
     if words[0] in PARTS:
         return PARTS[words[0]]()
+    if words[0] == "case":
+        return case(words[1])
+    if words[0] == "film":
+        return film(words[1], words[2])
     if words[0] == "all-targets":
         return target_tables()
     if words[0] == "mark":
@@ -396,7 +476,10 @@ def macro(match, groups):
     )
 
 
-SCRIPTS = {"results": ("results-data.js", "results.js")}
+SCRIPTS = {
+    "index": ("stars.js", "mars.js", "front.js"),
+    "results": ("results-data.js", "results.js"),
+}
 
 
 def write_pages(groups):

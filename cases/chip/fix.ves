@@ -1,0 +1,23 @@
+type Frame: dma [u8; 64] $ {
+    region sram
+}
+
+frame_buffer: Frame $ {
+    zeroed
+}
+
+reactor Receiver {
+    owns usart: USART = usart1
+    owns channel: DMAChannel = dma2_stream5
+    owns frame: Frame = frame_buffer
+    var last: u8 = 0
+
+    on start {
+        token = DMA::start(channel, frame, ref usart.data, 64)
+        frame = when wait token within 1_000_000 cycles {
+            Done(bytes) -> bytes
+            Late -> DMA::abort(token)
+        }
+        last = validate(frame[63])
+    }
+}
