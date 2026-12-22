@@ -1,24 +1,8 @@
 """The targets of Ves and what each can do today."""
 
-STATUS = {
-    "six": ("Version 6", "The version 6 compiler builds for it, and the programs run."),
-    "works": ("First compiler", "The first compiler built programs for it, and they ran."),
-    "builds": ("Never run", "The first compiler wrote the image, and no board has run it."),
-    "planned": ("Planned", "It is on the list."),
-}
+import re
 
 CHIPS = [
-    (
-        "x86",
-        [
-            ("Linux, 64 bit", "x86-64", "ELF", "six"),
-            ("Linux, 32 bit", "i686", "ELF", "works"),
-            ("UEFI", "x86-64", "PE", "works"),
-            ("BIOS, long mode", "x86-64", "Disk", "works"),
-            ("BIOS, protected mode", "i686", "Disk", "works"),
-            ("BIOS, real mode", "8086, 16 bit", "Disk", "works"),
-        ],
-    ),
     (
         "Arm Cortex-M",
         [
@@ -29,6 +13,24 @@ CHIPS = [
             ("Arm MPS3 AN547", "Cortex-M55", "ELF", "works"),
             ("Raspberry Pi Pico", "RP2040, Cortex-M0+", "UF2", "builds"),
             ("Raspberry Pi Pico 2", "RP2350, Cortex-M33", "UF2", "six"),
+        ],
+    ),
+    (
+        "RISC-V, 32 bit",
+        [
+            ("Linux", "RV32", "ELF", "six"),
+            ("SiFive E", "FE310", "ELF", "works"),
+            ("QEMU virt", "RV32", "ELF", "six"),
+            ("ESP32-C3", "RV32IMC", "ESP image", "builds"),
+            ("ESP32-C6", "RV32IMAC", "ESP image", "builds"),
+            ("Raspberry Pi Pico 2", "RP2350, Hazard3", "UF2", "builds"),
+        ],
+    ),
+    (
+        "AVR",
+        [
+            ("Arduino Uno", "ATmega328P", "Flat, Intel HEX", "works"),
+            ("Arduino Mega", "ATmega2560", "Flat, Intel HEX", "works"),
         ],
     ),
     (
@@ -50,17 +52,6 @@ CHIPS = [
         ],
     ),
     (
-        "RISC-V, 32 bit",
-        [
-            ("Linux", "RV32", "ELF", "six"),
-            ("SiFive E", "FE310", "ELF", "works"),
-            ("QEMU virt", "RV32", "ELF", "six"),
-            ("ESP32-C3", "RV32IMC", "ESP image", "builds"),
-            ("ESP32-C6", "RV32IMAC", "ESP image", "builds"),
-            ("Raspberry Pi Pico 2", "RP2350, Hazard3", "UF2", "builds"),
-        ],
-    ),
-    (
         "RISC-V, 64 bit",
         [
             ("Linux", "RV64", "ELF", "six"),
@@ -69,10 +60,14 @@ CHIPS = [
         ],
     ),
     (
-        "AVR",
+        "x86",
         [
-            ("Arduino Uno", "ATmega328P", "Flat, Intel HEX", "works"),
-            ("Arduino Mega", "ATmega2560", "Flat, Intel HEX", "works"),
+            ("Linux, 64 bit", "x86-64", "ELF", "six"),
+            ("Linux, 32 bit", "i686", "ELF", "works"),
+            ("UEFI", "x86-64", "PE", "works"),
+            ("BIOS, long mode", "x86-64", "Disk", "works"),
+            ("BIOS, protected mode", "i686", "Disk", "works"),
+            ("BIOS, real mode", "8086, 16 bit", "Disk", "works"),
         ],
     ),
 ]
@@ -99,30 +94,72 @@ FEATURES = [
 ]
 
 
-def status(name):
-    return f'<td class="status {name}">{STATUS[name][0]}</td>'
+COLUMNS = {
+    "six": (
+        "Version 6",
+        "The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in "
+        "our own simulator for the Pico 2.",
+    ),
+    "works": (
+        "First compiler",
+        "Our first compiler built programs for it, and we ran them in an emulator and checked what "
+        "they print.",
+    ),
+    "builds": ("Never run", "Our first compiler wrote the image, and nobody has run it."),
+}
 
 
-def target_tables():
-    out = []
+def count(state=None):
+    """How many targets have a state, or all of them."""
+    return sum(state in (None, row[3]) for _, rows in CHIPS for row in rows)
+
+
+def count_word(state):
+    small = "none one two three four five six seven eight nine ten eleven twelve".split()
+    number = count(state)
+    return small[number] if number < len(small) else str(number)
+
+
+def joined(text):
+    """Keeps a name with a hyphen on one line."""
+    return re.sub(r"\b\w+-\w+\b\+?", r'<span class="s">\g<0></span>', text)
+
+
+def target(board, chip, image):
+    image = image.replace("Flat", "flat").replace("Disk", "disk")
+    return f"<li>{board}<span>{chip} ({image})</span></li>"
+
+
+def target_table():
+    """One row for each processor family and one column for each state."""
+    heads = "".join(
+        f'<th scope="col"><b class="{name}">{title}</b><span>{count(name)} targets</span>'
+        f"<p>{about}</p></th>"
+        for name, (title, about) in COLUMNS.items()
+    )
+    out = [
+        '<table class="matrix"><thead><tr><th scope="col"><span class="unseen">Processor family'
+        f"</span></th>{heads}</tr></thead><tbody>"
+    ]
     for family, rows in CHIPS:
         anchor = "".join(c if c.isalnum() else "-" for c in family.lower())
-        out.append(f'<h2 id="{anchor}">{family}</h2>')
-        out.append('<div class="scroll"><table class="targets full">')
-        heads = ("Board or system", "Processor", "Image", "Status")
-        out.append("<tr>" + "".join(f"<th>{h}</th>" for h in heads) + "</tr>")
-        for board, chip, image, state in rows:
-            out.append(
-                f"<tr><td>{board}</td><td>{chip}</td><td>{image}</td>{status(state)}</tr>"
-            )
-        out.append("</table></div>")
+        out.append(f'<tr id="{anchor}"><th scope="row">{joined(family)}</th>')
+        for name, (title, _) in COLUMNS.items():
+            items = "".join(target(*row[:3]) for row in rows if row[3] == name)
+            cell = f'<b class="{name}">{title}</b><ul>{items}</ul>' if items else ""
+            out.append(f'<td class="{name}">{cell}</td>')
+        out.append("</tr>")
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def planned_lists():
+    out = ['<div class="split planned-lists">']
     for title, anchor, rows in (
         ("Planned architectures", "planned", PLANNED),
         ("Planned processor features", "features", FEATURES),
     ):
-        out.append(f'<h2 id="{anchor}">{title}</h2>')
-        out.append('<div class="scroll"><table class="targets full">')
-        for name, what in rows:
-            out.append(f"<tr><td>{name}</td><td>{what}</td>{status('planned')}</tr>")
-        out.append("</table></div>")
+        items = "".join(f"<div><dt>{name}</dt><dd>{joined(what)}</dd></div>" for name, what in rows)
+        out.append(f'<section><h2 id="{anchor}">{title}</h2><dl>{items}</dl></section>')
+    out.append("</div>")
     return "\n".join(out)

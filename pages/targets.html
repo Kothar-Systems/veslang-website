@@ -1,25 +1,37 @@
-<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
-<main id="main" class="wrap plain">
-<h1>Targets</h1>
-<p class="about">Version 6 builds for Linux on x86-64, Arm and RISC-V today, for the Feather STM32F405
-and the Raspberry Pi Pico 2, and for the RISC-V machine of QEMU. Our first compiler did all 32 targets that
-aren't marked planned, and we're moving them over one at a time.</p>
+<main id="main">
+<section class="lead scene">
+{{film chip Light moving across the contacts of a small chip}}
+<div class="wrap">
+<h1>{{target-count}} targets, {{target-count-six}} on version&nbsp;6</h1>
+<p>Our first compiler built for all {{target-count}}, and we're moving them over one at a time. No
+version 6 program has run on a physical board yet.</p>
+<button class="halt" type="button" hidden>Stop the motion</button>
+</div>
+</section>
 
-<dl class="legend">
-<div><dt class="status six">Version 6</dt>
-<dd>The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator
-for the Pico 2. None has run on a board.</dd></div>
-<div><dt class="status works">First compiler</dt>
-<dd>Our first compiler built programs for it, and we ran them in an emulator and checked what they print.</dd></div>
-<div><dt class="status builds">Never run</dt>
-<dd>Our first compiler wrote the image, and nobody has run it.</dd></div>
-<div><dt class="status planned">Planned</dt>
-<dd>It's on the list.</dd></div>
-</dl>
-
+<div class="wrap plain">
 {{all-targets}}
+<p class="note">The brackets give the format of the image.</p>
 
+<section class="split" id="board">
+<div>
+<h2>Picking a board</h2>
+<p><code>build.ves</code> picks the board, and code reaches it as <code>Board</code>. A program
+that uses <code>Board::led</code> builds for every board that names a <code>led</code>.</p>
+<p>The library has <code>FeatherF405</code> for the Adafruit Feather STM32F405 Express,
+<code>Pico2</code> for the Raspberry Pi Pico 2, and <code>QemuVirt</code> and
+<code>QemuVirt64</code> for the RISC-V machine <code>virt</code> of QEMU. <a
+href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
+</div>
+{{ves build.ves title=build.ves mark=6}}
+</section>
+
+{{planned-targets}}
+
+<section class="split">
 <h2 id="hosts">Where the compiler runs</h2>
-<p>On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. We ran it on
-all three, Arm and RISC-V in an emulator, and it wrote the same bytes.</p>
+<p>On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. We ran
+it on all three, Arm and RISC-V in an emulator, and it wrote the same bytes.</p>
+</section>
+</div>
 </main>

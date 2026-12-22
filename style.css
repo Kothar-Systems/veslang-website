@@ -185,7 +185,6 @@ code {
 th,
 figcaption,
 .said,
-.status,
 .note,
 .filters,
 .earth,
@@ -340,7 +339,6 @@ figcaption,
 
 .page-index,
 .page-why,
-.page-targets,
 .page-benchmarks,
 .page-sponsor,
 .page-works,
@@ -824,28 +822,6 @@ td:last-child {
     margin-top: 64px;
 }
 
-.status {
-    display: block;
-    margin-top: 5px;
-    color: var(--dim);
-}
-
-.six {
-    color: var(--blue);
-}
-
-.works {
-    color: var(--ink);
-}
-
-.builds {
-    color: var(--sand);
-}
-
-.planned {
-    color: var(--dim);
-}
-
 .chapters a {
     display: inline-block;
     margin: 0 22px 5px 0;
@@ -1134,45 +1110,165 @@ pre code {
     margin: 0 0 14px;
 }
 
-.legend {
-    margin: 0 0 12px;
-}
+/* a film behind the title of a page */
 
-.legend div {
+.lead {
     display: grid;
-    grid-template-columns: var(--quarter) minmax(0, 1fr);
-    padding: 11px 0;
-    border-bottom: 1px solid var(--line);
+    align-items: end;
+    min-height: min(76vh, 680px);
+    min-height: min(76svh, 680px);
+    overflow: hidden;
 }
 
-.legend dt {
-    margin: 0;
+.lead .film {
+    position: absolute;
+    inset: 0;
+    height: auto;
 }
 
-.legend dd {
-    margin: 0;
+.lead .wrap {
+    position: relative;
+    z-index: 3;
+    padding: 220px 0 56px;
+}
+
+.lead h1 {
+    max-width: 6.6em;
+}
+
+.lead p {
+    max-width: calc(var(--half) - var(--gap));
+    margin: 22px 0 0;
+    font-size: 20px;
+}
+
+.lead .halt {
+    bottom: 58px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px var(--gap);
+    align-items: start;
+    margin-top: 112px;
+}
+
+.split h2 {
+    margin-bottom: 18px;
+}
+
+.split p {
     color: var(--soft);
 }
 
-.targets {
+.split .code {
+    margin: 0;
+}
+
+/* the targets: a row for each family, a column for each state */
+
+.matrix {
     table-layout: fixed;
 }
 
-.targets th {
+.matrix th,
+.matrix td {
     width: var(--quarter);
+    padding: 24px var(--gap) 22px 0;
 }
 
-.targets th:last-child {
+.matrix tr > :last-child {
     width: auto;
+    padding-right: 0;
 }
 
-.targets td + td {
+.matrix th {
+    color: var(--ink);
+    font: 19px/1.45 var(--serif);
+}
+
+.matrix thead th {
+    padding-top: 0;
+}
+
+.matrix thead b {
+    display: block;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.matrix thead span:not(.unseen) {
+    display: block;
+    margin: 6px 0 14px;
     color: var(--soft);
+    font: 14px/1.5 var(--mono);
 }
 
-.targets td.status {
-    display: table-cell;
+.matrix thead p {
     margin: 0;
+    color: var(--soft);
+    font-size: 17px;
+}
+
+.matrix tbody th {
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.matrix tbody tr:last-child > * {
+    border-bottom: 1px solid var(--line);
+}
+
+.matrix td > b {
+    display: none;
+}
+
+.matrix ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.matrix li {
+    margin: 0 0 14px;
+    line-height: 1.35;
+}
+
+.matrix li:last-child {
+    margin: 0;
+}
+
+.matrix li span {
+    display: block;
+    color: var(--dim);
+    font: 14px/1.6 var(--mono);
+}
+
+b.six {
+    color: var(--blue);
+}
+
+b.builds {
+    color: var(--sand);
+}
+
+.planned-lists dl {
+    margin: 0;
+}
+
+.planned-lists dl div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px var(--gap);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.planned-lists dd {
+    margin: 0;
+    color: var(--soft);
 }
 
 .fault {
@@ -2022,52 +2118,132 @@ pre code {
     color: var(--dim);
 }
 
-@media (max-width: 560px) {
-    .targets,
-    .targets tbody {
+@media (max-width: 1080px) {
+    .split {
+        margin-top: 88px;
+    }
+
+    .split:not(.planned-lists) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split p {
+        max-width: 40em;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 800px) {
+    .lead {
+        min-height: 78vh;
+        min-height: 78svh;
+    }
+
+    .lead .film {
+        bottom: auto;
+        height: 58%;
+    }
+
+    .lead .film::before {
+        background: linear-gradient(to top, var(--ground), rgb(7 8 10 / 0%) 60%);
+    }
+
+    .lead .wrap {
+        padding-bottom: 32px;
+    }
+
+    .lead h1 {
+        max-width: 8em;
+    }
+
+    .lead p {
+        max-width: 32em;
+        margin-top: 16px;
+        font-size: 18px;
+    }
+
+    .matrix th,
+    .matrix td {
+        padding-right: 20px;
+    }
+
+    .matrix tbody th {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 640px) {
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split {
+        row-gap: 0;
+    }
+
+    .planned-lists {
+        row-gap: 64px;
+    }
+
+    .matrix,
+    .matrix thead,
+    .matrix tbody,
+    .matrix tr,
+    .matrix th,
+    .matrix td {
         display: block;
+        width: auto;
     }
 
-    .targets tr {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) max-content;
-        gap: 2px 16px;
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .targets tr:has(th) {
-        display: none;
-    }
-
-    .targets tr:last-child {
-        border-bottom: 0;
-    }
-
-    .targets td,
-    .targets td.status {
-        display: block;
+    .matrix th,
+    .matrix td {
         padding: 0;
         border: 0;
     }
 
-    .targets td.status {
-        grid-column: 2;
-        grid-row: 1;
-        text-align: right;
+    .matrix thead th {
+        padding: 0 0 18px;
     }
 
-    .targets td:nth-child(2) {
-        grid-column: 1;
+    .matrix thead th:first-child,
+    .matrix td:empty {
+        display: none;
     }
 
-    .targets td:nth-child(3):not(.status) {
-        grid-column: 2;
-        text-align: right;
+    .matrix thead b {
+        font-size: 24px;
     }
 
-    .targets td:nth-child(2):nth-last-child(2) {
-        grid-column: 1 / -1;
+    .matrix thead span:not(.unseen) {
+        margin: 2px 0 6px;
+    }
+
+    .matrix tbody tr {
+        padding: 26px 0 8px;
+        border-top: 1px solid var(--line);
+    }
+
+    .matrix tbody tr:last-child > * {
+        border: 0;
+    }
+
+    .matrix tbody th {
+        margin-bottom: 14px;
+        font-size: 28px;
+    }
+
+    .matrix td {
+        margin-bottom: 20px;
+    }
+
+    .matrix td > b {
+        display: block;
+        margin-bottom: 6px;
+        font: 14px/1.5 var(--mono);
+    }
+
+    .matrix li {
+        margin-bottom: 10px;
     }
 }
 

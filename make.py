@@ -11,7 +11,7 @@ import markdown
 
 import benchmarks
 from highlight import highlight
-from targets import target_tables
+import targets
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
@@ -567,6 +567,10 @@ PARTS = {
     ),
     "since": benchmarks.since_table,
     "program-size": benchmarks.size_table,
+    "all-targets": targets.target_table,
+    "planned-targets": targets.planned_lists,
+    "target-count": lambda: str(targets.count()),
+    "target-count-six": lambda: targets.count_word("six"),
     "works-whole": lambda: works(True),
     "works-gap": lambda: works(False),
     "works-missing": works_missing,
@@ -613,8 +617,6 @@ def macro(match, groups):
         return case(words[1])
     if words[0] == "film":
         return film(words[1], words[2])
-    if words[0] == "all-targets":
-        return target_tables()
     if words[0] == "mark":
         return (ROOT / "logo" / words[1]).read_text().strip()
     opts = options(match.group(1))
@@ -629,7 +631,7 @@ def macro(match, groups):
 SCRIPTS = {
     "index": ("stars.js", "mars.js", "front.js"),
     "why": ("stars.js", "front.js"),
-    "targets": ("stars.js",),
+    "targets": ("front.js",),
     "benchmarks": ("stars.js",),
     "sponsor": ("stars.js",),
     "works": ("stars.js",),
