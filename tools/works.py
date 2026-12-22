@@ -41,7 +41,8 @@ def main():
     for row in found:
         if row["missing"].lower().rstrip(".") in NOTHING:
             row["missing"] = ""
-    (ROOT / "works.json").write_text(json.dumps({"when": sys.argv[2], "rows": found}, indent=1) + "\n")
+    held = {"when": sys.argv[2], "rows": found}
+    (ROOT / "works.json").write_text(json.dumps(held, indent=1) + "\n")
     whole = sum(not row["missing"] for row in found)
     print(f"{len(found)} parts, {whole} with nothing missing")
 

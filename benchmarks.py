@@ -10,7 +10,14 @@ from highlight import highlight
 ROOT = pathlib.Path(__file__).resolve().parent
 BENCH = ROOT / "bench"
 RESULTS = json.loads((BENCH / "results.json").read_text())
-SIX = json.loads((BENCH / "version6.json").read_text()) if (BENCH / "version6.json").exists() else []
+
+
+def rows_of(name):
+    path = BENCH / name
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+SIX = rows_of("version6.json")
 RESULTS += SIX
 
 JOBS = {
@@ -280,13 +287,14 @@ def count():
     return number(len(RESULTS))
 
 
-MATH = json.loads((BENCH / "math.json").read_text()) if (BENCH / "math.json").exists() else []
+MATH = rows_of("math.json")
 
 
 def math_functions():
     """Rows of a function and a library with its wrong answers and its largest miss."""
     out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>Library</th>']
-    out.append('<th class="num">Wrong</th><th class="num">Inputs</th><th class="num">Miss</th></tr>')
+    out += [f'<th class="num">{head}</th>' for head in ("Wrong", "Inputs", "Miss")]
+    out.append("</tr>")
     seen = set()
     for r in MATH:
         name = (r["job"], r["language"], r["mode"])
@@ -314,7 +322,8 @@ def math_work():
         same = [r for r in rows if (r["job"], r["platform"]) == (job, platform)]
         here = {(r["language"], r["mode"]): r for r in same}
         first = next(iter(here.values()))
-        out.append(f"<tr><td>{first.get('title', job)}</td><td>{PLATFORMS.get(platform, platform)}</td>")
+        where = PLATFORMS.get(platform, platform)
+        out.append(f"<tr><td>{first.get('title', job)}</td><td>{where}</td>")
         low = min(work(r) for r in here.values())
         for kind in kinds:
             r = here.get(kind)
