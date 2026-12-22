@@ -79,7 +79,7 @@ of them write to it, so the lamp turns the motor off.</p>
 </span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>pin<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The motor owns that pin.</b><pre><code><span class="tl bad">error[V1503]: pin takes what another reactor owns already</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">motor_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5 <span class="mark">$</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. The motor owns that pin.</b><pre><code><span class="tl bad">error[V1503]: pin takes what the reactor Motor owns already</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">motor_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">output</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -181,7 +181,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln hit">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  1842</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  11661</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
