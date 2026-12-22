@@ -127,7 +127,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit">    total <span class="op">+</span> file<span class="op">.</span>impulse
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: the two sides have different units</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>

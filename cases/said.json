@@ -60,10 +60,10 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0501]: ticks + 1 may not fit in i32",
+    "error[V0501]: ticks + 1 may not fit in ticks",
     "at src/main.ves:5",
     "ticks + 1 is -2147483647..2147483648, from a sum on line 5.",
-    "i32 holds -2147483648..2147483647."
+    "ticks holds -2147483648..2147483647, from its type i32 on line 2."
    ]
   }
  },
@@ -98,7 +98,7 @@
   },
   "rs": {
    "code": -6,
-   "output": "thread 'main' (1459890) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
+   "output": "thread 'main' (3606931) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
    "verdict": "Crashes",
    "warnings": ""
   },
@@ -200,7 +200,7 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V1101]: rule.field comes from outside and is used as an index",
+    "error[V1101]: inputs is indexed by rule.field, which is untrusted",
     "at src/main.ves:7"
    ]
   }
@@ -249,25 +249,25 @@
  "hits": {
   "adb": {
    "code": 0,
-   "output": "happened 20000\ncounted 21",
+   "output": "happened 20000\ncounted 18",
    "verdict": "Builds",
    "warnings": ""
   },
   "bug": {
    "code": 0,
-   "output": "happened 20000\ncounted  2719",
+   "output": "happened 20000\ncounted  1842",
    "verdict": "Builds",
    "warnings": ""
   },
   "c": {
    "code": 0,
-   "output": "happened 20000\ncounted  2719",
+   "output": "happened 20000\ncounted  1842",
    "verdict": "Builds",
    "warnings": ""
   },
   "cpp": {
    "code": 0,
-   "output": "happened 20000\ncounted  2021",
+   "output": "happened 20000\ncounted  1756",
    "verdict": "Builds",
    "warnings": ""
   },
@@ -303,10 +303,10 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0501]: hours + 1 may not fit in i16",
+    "error[V0501]: hours + 1 may not fit in hours",
     "at src/main.ves:5",
     "hours + 1 is -32767..32768, from a sum on line 5.",
-    "i16 holds -32768..32767."
+    "hours holds -32768..32767, from its type i16 on line 2."
    ]
   }
  },
@@ -469,7 +469,7 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0610]: the two sides have different units",
+    "error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second",
     "at src/main.ves:12"
    ]
   }
@@ -506,7 +506,7 @@
   },
   "rs": {
    "code": 101,
-   "output": "thread 'main' (1468953) panicked at cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+   "output": "thread 'main' (3616800) panicked at cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
    "verdict": "Stops as it runs",
    "warnings": ""
   },
@@ -534,10 +534,10 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0501]: class3 + 1 may not fit in u8",
+    "error[V0501]: class3 + 1 may not fit in class3",
     "at src/main.ves:5",
     "class3 + 1 is 1..256, from a sum on line 5.",
-    "u8 holds 0..255."
+    "class3 holds 0..255, from its type u8 on line 2."
    ]
   }
  },
@@ -557,10 +557,10 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0501]: axles + 1 may not fit in u8",
+    "error[V0501]: axles + 1 may not fit in axles",
     "at src/main.ves:5",
     "axles + 1 is 1..256, from a sum on line 5.",
-    "u8 holds 0..255."
+    "axles holds 0..255, from its type u8 on line 2."
    ]
   }
  },
