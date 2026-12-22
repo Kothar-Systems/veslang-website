@@ -84,6 +84,9 @@
     const halt = document.querySelector(".halt");
     if (halt && !still) {
         const show = () => {
+            if (halted()) {
+                document.querySelector(".sky").getAnimations().forEach((one) => one.finish());
+            }
             halt.textContent = halted() ? "Start the motion" : "Stop the motion";
             for (const video of document.querySelectorAll(".film video")) {
                 if (halted()) {

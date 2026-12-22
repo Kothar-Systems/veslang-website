@@ -27,6 +27,14 @@
     document.head.appendChild(script);
   }
 
+  var narrow = window.matchMedia("(max-width: 800px)");
+  toc.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && narrow.matches && toc.open) {
+      toc.open = false;
+      toc.querySelector("summary").focus();
+    }
+  });
+
   input.addEventListener("focus", load);
   input.addEventListener("input", load);
 

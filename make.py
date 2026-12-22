@@ -410,6 +410,25 @@ def site_nav(current, up):
     return "\n".join(out)
 
 
+def labelled(body):
+    """Gives each cell of a folding table the name of its column."""
+    def table(match):
+        heads = [
+            re.sub(r"<.*?>", "", head).replace('"', "&quot;")
+            for head in re.findall(r"<th\b[^>]*>(.*?)</th>", match.group(0), re.S)
+        ]
+
+        def row(line):
+            names = iter(heads)
+            return re.sub(
+                r"<td\b", lambda _: f'<td data-in="{next(names, "")}"', line.group(0)
+            )
+
+        return re.sub(r"<tr\b.*?</tr>", row, match.group(0), flags=re.S)
+
+    return re.sub(r'<table(?: class="figures")?>.*?</table>', table, body, flags=re.S)
+
+
 def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     head = HEAD.format(
         title=html.escape(title), kind=kind, nav=site_nav(current, up), up=up,
@@ -418,13 +437,14 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     foot = FOOT.format(up=up, nav="\n".join(site_nav("", up).split("\n")[1:]))
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     tags = "".join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
-    return head + body + tags + foot
+    return head + labelled(body) + tags + foot
 
 
 def side(groups, current):
     out = []
     for group, chapters in groups:
-        out.append(f"<h2>{group}</h2>\n<ul>")
+        label = f"in-{slug(group)}"
+        out.append(f'<p id="{label}">{group}</p>\n<ul aria-labelledby="{label}">')
         for one in chapters:
             here = one["name"] == current
             attr = ' aria-current="page"' if here else ""
