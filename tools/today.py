@@ -38,12 +38,13 @@ def check(source, build):
     return done.returncode, codes, said
 
 
-def judge(source, above, stop):
+def judge(source, above, stop, level):
     """Gives builds, stops, gap or not yet, with the first thing the compiler said."""
     first = ""
     for text in (source, "\n\n".join([*above, source])):
         shift = len(text.split("\n")) - len(source.split("\n"))
         for build in (BUILD, BOARD):
+            build = build.replace("proof = Errors", f"proof = {level}")
             code, codes, said = check(text, build)
             if stop:
                 want, line = stop.split(":")
@@ -72,7 +73,10 @@ def main():
             if "title=build.ves" in options or not source.strip():
                 continue
             stop = re.search(r"stop=(V\d+:\d+)", options)
-            verdict, first = judge(source, above, stop and stop.group(1))
+            level = re.search(r"level=(\w+)", options)
+            verdict, first = judge(
+                source, above, stop and stop.group(1), level.group(1) if level else "Errors"
+            )
             key = hashlib.sha1(source.encode()).hexdigest()[:12]
             found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
             if not stop:

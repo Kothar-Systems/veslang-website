@@ -15,6 +15,8 @@ This C waits for a sensor that never answers. It waits forever.
 A body of one short expression uses a library function.
 
 ```ves
+elapsed(earlier: u32, later: u32) = u32 -> later -% earlier
+
 stamps: [u32; 8] = [100, 180, 260, 400, 410, 900, 950, 990]
 gaps: [u32; 7] = map(1..7, (index) -> elapsed(stamps[index - 1], stamps[index]))
 total: u64 = sum(gaps)
@@ -27,6 +29,16 @@ total: u64 = sum(gaps)
 A longer body, or one with a `when` in it, uses `for`.
 
 ```ves
+type MemoryKind: choice -> u32 {
+    Usable = 1
+    Reserved = 2
+}
+
+type MemoryEntry: record {
+    length: u64
+    kind: MemoryKind
+}
+
 usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
     for entry in entries, reduce total: u64 = 0 {
         when entry.kind {

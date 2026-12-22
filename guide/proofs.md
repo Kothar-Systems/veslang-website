@@ -18,7 +18,7 @@ A build that can't reach its level stops. Start at `Flow` while the program take
 
 A rule the build does not have to prove is checked while the program runs. This program builds at `Flow`:
 
-```ves
+```ves level=Flow
 type Speed: u16 ? 0..4000
 
 reactor Governor {
@@ -47,6 +47,8 @@ set_speed(change pwm: PWM, request: u16) = none {
 Limits stand in the `$` block of a function or a reaction. Version 6 reads them today and doesn't measure them yet, so none of them stops a build. This is how they will work.
 
 ```ves
+type Percent: u8 ? 0..100
+
 scale(level: Percent, full: u16) = u16 ! 0..full {
     (full * level) / 100
 } $ {

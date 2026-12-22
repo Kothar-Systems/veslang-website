@@ -3,9 +3,9 @@
 
 ## What goes wrong in C
 
-A counter in C runs past the end of its type and starts again at 0. Nothing warns you.
+A counter in C runs past the end of its type and comes out negative. Nothing warns you.
 
-```case train
+```case boeing787
 ```
 
 ## Types

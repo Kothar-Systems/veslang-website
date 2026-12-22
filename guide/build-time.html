@@ -111,7 +111,9 @@ height="40"></a>
 </span><span class="ln">crc8_table<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">256</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">255</span><span class="op">,</span> crc8_entry<span class="op">)</span>
 </span></code></pre></figure>
 <p><code class="s">consteval</code> makes a function run only during the build. It leaves no code in the image, and a call with a value known only at run time stops the build.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">limit_for</span><span class="op">(</span>percent<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">limit_for</span><span class="op">(</span>percent<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln">    percent <span class="op">*</span> <span class="num">40</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">consteval</span>
@@ -122,16 +124,26 @@ height="40"></a>
 <p><code class="s">top_limit</code> is 3600 in the image.</p>
 <h2 id="checks"><a href="#checks">Checks</a></h2>
 <p>A <code class="s">check</code> line runs before every build. A false one stops it.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">check</span> <span class="fn">elapsed</span><span class="op">(</span><span class="num">1000</span><span class="op">,</span> <span class="num">2000</span><span class="op">)</span> <span class="op">==</span> <span class="num">1000</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">elapsed</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> later <span class="op">&gt;=</span> earlier <span class="op">-&gt;</span> later <span class="op">-</span> earlier
+</span><span class="ln">
+</span><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">elapsed</span><span class="op">(</span><span class="num">1000</span><span class="op">,</span> <span class="num">2000</span><span class="op">)</span> <span class="op">==</span> <span class="num">1000</span>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">scale</span><span class="op">(</span><span class="num">50</span><span class="op">,</span> <span class="num">4000</span><span class="op">)</span> <span class="op">==</span> <span class="num">2000</span>
-</span><span class="ln"><span class="kw">check</span> <span class="fn">crc8_entry</span><span class="op">(</span><span class="num">1</span><span class="op">)</span> <span class="op">==</span> <span class="num">0x07</span>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> level<span class="op">:</span> <span class="type">Percent</span> <span class="op">{</span> <span class="fn">scale</span><span class="op">(</span>level<span class="op">,</span> <span class="num">4000</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">4000</span> <span class="op">}</span>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> a<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> b<span class="op">:</span> <span class="type">u32</span> <span class="op">{</span> <span class="op">(</span>a <span class="op">+%</span> b<span class="op">)</span> <span class="op">-%</span> b <span class="op">==</span> a <span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">check for every</code> tries values of the types it names. A <code class="s">Percent</code> has 101 values, so the build tries them all and reports the line as proven. Two <code class="s">u32</code> values have too many, so it tries a sample and reports the line as tested, with the count and the seed.</p>
 <h2 id="generators"><a href="#generators">Generators</a></h2>
 <p>A generator writes declarations. It is a pure function that takes names, types and values and returns code.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">make_dump</span><span class="op">(</span>function_name<span class="op">:</span> <span class="type">name</span><span class="op">,</span> shape<span class="op">:</span> <span class="kw">type</span><span class="op">)</span> <span class="op">=</span> <span class="type">code</span> <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Packet</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln">    kind<span class="op">:</span> <span class="type">u8</span>
+</span><span class="ln">    length<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">make_dump</span><span class="op">(</span>function_name<span class="op">:</span> <span class="type">name</span><span class="op">,</span> shape<span class="op">:</span> <span class="kw">type</span><span class="op">)</span> <span class="op">=</span> <span class="type">code</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">quote</span> <span class="op">{</span>
 </span><span class="ln">        <span class="op">~</span><span class="fn">function_name</span><span class="op">(</span>value<span class="op">:</span> <span class="op">~</span>shape<span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln">            <span class="op">~</span><span class="op">(</span><span class="fn">map</span><span class="op">(</span><span class="fn">fields</span><span class="op">(</span>shape<span class="op">)</span><span class="op">,</span> <span class="op">(</span>field<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">quote</span> <span class="op">{</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"~field = </span><span class="hole">{value.~field}</span><span class="str">"</span><span class="op">)</span> <span class="op">}</span><span class="op">)</span><span class="op">)</span>

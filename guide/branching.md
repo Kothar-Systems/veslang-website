@@ -13,6 +13,12 @@ Somebody adds a command and misses one `switch`. The C still builds, and the mot
 `when` is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.
 
 ```ves
+type Celsius: choice ? -40..125 -> i16 {
+    Cold ? -40..-21
+    Normal ? -20..85
+    Hot ? 86..125
+}
+
 severity(reading: Celsius) = u8 {
     when reading {
         Cold -> 2
@@ -54,6 +60,12 @@ type Event: choice -> u8 {
     Timeout
     Lost
     Reset
+}
+
+type LinkState: choice -> u8 {
+    Idle
+    Syncing
+    Ready
 }
 
 next(state: LinkState, event: Event) = LinkState {
@@ -104,6 +116,11 @@ frame_kind(kind: u8, sequence: u8, last: u8, payload: [u8; ..64]) = u8 {
 The same patterns work in an assignment, in `for` and in the parameters of a function written in place.
 
 ```ves
+type Window: record {
+    low: i16
+    high: i16
+}
+
 limits: Window = Window { low = 20, high = 40 }
 message: [u8; 3] = [0x7E, 0x01, 0x02]
 

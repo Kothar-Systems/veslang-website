@@ -220,17 +220,17 @@ TODAY = [
     one["verdict"] for one in json.loads((ROOT / "guide" / "today.json").read_text()).values()
 ]
 BUGS = [
-    ("train", "index", "A counter that runs out"),
+    ("key", "why", "A compare that leaks the key"),
+    ("boeing787", "index", "A counter that runs out"),
     ("kettle", "index", "A wait with no end"),
     ("chip", "index", "A buffer read during DMA"),
     ("orbiter", "index", "Two units mixed"),
     ("server", "index", "A length from outside"),
-    ("watch", "index", "A light left on"),
     ("motor", "why", "Two drivers on one pin"),
-    ("brake", "why", "A case you forgot"),
+    ("brake", "why", "A command nobody handled"),
     ("hits", "why", "A plain variable shared with an interrupt"),
     ("brackets", "why", "Recursion with no limit"),
-    ("key", "why", "A compare that leaks the key"),
+    ("watch", "index", "A light left on"),
     ("flags", "why", "Two operators in the wrong order"),
 ]
 
@@ -479,14 +479,14 @@ PARTS = {
     "compiler-size": lambda: benchmarks.bars(
         [
             ("Ves", "all 32 targets", 507072),
-            ("GCC", "C and C++ for Arm", 113508736),
-            ("Rust", "rustc and LLVM", 164740235),
+            ("GCC", "C and C++ for Arm", 74693504),
+            ("Rust", "rustc and LLVM", 372982480),
         ],
         "bytes",
     ),
     "hello-size": lambda: benchmarks.bars(
         [
-            ("Ves", "", 288),
+            ("Ves", "first compiler", 288),
             ("C", "GCC, static", 676288),
             ("Ada", "GNAT, static", 1109272),
             ("Rust", "static", 1119664),

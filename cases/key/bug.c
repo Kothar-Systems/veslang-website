@@ -1,12 +1,11 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-static const char key[8] = "tulip42";
 static int steps;
 
-bool opens(const char *guess)
+bool opens(const char *guess, const char *key)
 {
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 7; i++) {
         steps++;
         if (guess[i] != key[i]) {
             return false;
@@ -15,13 +14,14 @@ bool opens(const char *guess)
     return true;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+    const char *key = argc > 1 ? argv[1] : "tulip42";
     const char *guesses[] = { "aaaaaaa", "taaaaaa", "tulaaaa" };
 
     for (int i = 0; i < 3; i++) {
         steps = 0;
-        opens(guesses[i]);
+        opens(guesses[i], key);
         printf("%s %d steps\n", guesses[i], steps);
     }
     return 0;

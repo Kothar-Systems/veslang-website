@@ -1,21 +1,20 @@
 #include <stdint.h>
 #include <stdio.h>
 
-static uint32_t ticks;
+static int32_t ticks;
 
-static void every_10ms(void)
+void every_10ms(void)
 {
     ticks++;
 }
 
 int main(void)
 {
-    uint64_t calls = 0;
+    const uint32_t calls = 2147483648u;
 
-    while ((int32_t)ticks >= 0) {
+    for (uint32_t call = 0; call < calls; call++) {
         every_10ms();
-        calls++;
     }
-    printf("day %d: ticks is %d\n", (int)(calls / 8640000), (int32_t)ticks);
+    printf("day %u: ticks is %d\n", calls / 8640000u, ticks);
     return 0;
 }

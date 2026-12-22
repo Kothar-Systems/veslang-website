@@ -43,9 +43,9 @@ table</a> of what C, C++, Rust and Ada do with all twelve.</p>
 <section class="room" id="motor">
 <div class="wrap">
 <div class="intro">
-<h2>Who turned the motor off?</h2>
-<p>The lamp did. Two drivers ended up on the same pin, and C
-lets both of them write to it.</p>
+<h2>Two drivers on one pin</h2>
+<p>The motor and the lamp ended up on the same pin. C lets both
+of them write to it, so the lamp turns the motor off.</p>
 </div>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">int</span> pin<span class="op">;</span>
 </span><span class="ln">
@@ -58,8 +58,12 @@ lets both of them write to it.</p>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit">    pin <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The motor starts, the lamp goes off:</b><pre><code><span class="tl">motor pin: 0</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="motor" id="motor-stop" checked><label for="motor-stop">Ves</label><input type="radio" name="motor" id="motor-fix"><label for="motor-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5
+</span></code></pre><div class="said"><b>It builds. The motor starts, the lamp goes off:</b><pre><code><span class="tl">motor pin: 0</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="motor" id="motor-stop" checked><label for="motor-stop">Ves</label><input type="radio" name="motor" id="motor-fix"><label for="motor-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln">motor_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">output</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> motor_pin
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>pin<span class="op">)</span>
@@ -67,14 +71,22 @@ lets both of them write to it.</p>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Lamp</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5
+</span><span class="ln hit">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> motor_pin
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>pin<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The motor owns that pin.</b><pre><code><span class="tl bad">error[V1503]: pin takes what another reactor owns already</span><span class="tl">at src/main.ves:10</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5
+</span></code></pre><div class="said"><b>It won't build. The motor owns that pin.</b><pre><code><span class="tl bad">error[V1503]: pin takes what another reactor owns already</span><span class="tl">at src/main.ves:14</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">motor_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa5 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">output</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit">lamp_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa6 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">output</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> motor_pin
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>pin<span class="op">)</span>
@@ -82,7 +94,7 @@ lets both of them write to it.</p>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Lamp</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa6
+</span><span class="ln hit">    <span class="kw">owns</span> pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> lamp_pin
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>pin<span class="op">)</span>
@@ -95,7 +107,7 @@ lets both of them write to it.</p>
 <section class="room" id="brake">
 <div class="wrap">
 <div class="intro">
-<h2>Why didn't it brake?</h2>
+<h2>A command nobody handled</h2>
 <p>Somebody added <code class="s">BRAKE</code> after the switch was written.
 The switch ignores it and the motor keeps its power.</p>
 </div>
@@ -140,13 +152,14 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Every command has a row.</b></div></figure></div></div></div>
+<p class="note">A <code class="s">_</code> row would hide it in Ves too, the way a <code class="s">default</code> does in C.</p>
 </div>
 </section>
 
 <section class="room" id="hits">
 <div class="wrap">
 <div class="intro">
-<h2>Where did the count go?</h2>
+<h2>A count that goes missing</h2>
 <p>The interrupt fired between reading the count and clearing it.
 <code class="s">volatile</code> doesn't help.</p>
 </div>
@@ -166,7 +179,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln hit">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  1443</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  1545</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
@@ -196,7 +209,7 @@ The switch ignores it and the motor keeps its power.</p>
 <section class="room" id="brackets">
 <div class="wrap">
 <div class="intro">
-<h2>What do ten million brackets do?</h2>
+<h2>Recursion with no limit</h2>
 <p>Every bracket calls the function again and takes more
 stack. Whoever sends the message decides how much.</p>
 </div>
@@ -219,39 +232,45 @@ stack. Whoever sends the message decides how much.</p>
 </span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> start
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">depth</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">for</span> byte <span class="kw">in</span> message<span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> byte <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span><span class="ln hit">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>at<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln">        now <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
 </span><span class="ln">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
 </span><span class="ln">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
 </span><span class="ln">            _ <span class="op">-&gt;</span> open
 </span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        <span class="kw">when</span> now <span class="op">{</span>
+</span><span class="ln">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> at <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln">            _ <span class="op">-&gt;</span> now
+</span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. A loop uses the same stack for one bracket or 65,535.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds, and gives the same answer. A loop uses the same stack for one bracket or 65,535.</b></div></figure></div></div></div>
 </div>
 </section>
 
 <section class="room" id="key">
 <div class="wrap">
 <div class="intro">
-<h2>How does a lock give away its key?</h2>
+<h2>A compare that leaks the key</h2>
 <p>It stops at the first wrong letter. Time it, and you can
 guess the key one letter at a time.</p>
 </div>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> key<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="str">"tulip42"</span><span class="op">;</span>
-</span><span class="ln"><span class="kw">static</span> <span class="kw">int</span> steps<span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">int</span> steps<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">bool <span class="fn">opens</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">)</span>
+</span><span class="ln">bool <span class="fn">opens</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">,</span> <span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>key<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">7</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        steps<span class="op">+</span><span class="op">+</span><span class="op">;</span>
-</span><span class="ln hit">        <span class="kw">if</span> <span class="op">(</span>guess<span class="op">[</span>i<span class="op">]</span> <span class="op">!</span><span class="op">=</span> key<span class="op">[</span>i<span class="op">]</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">return</span> false<span class="op">;</span>
+</span><span class="ln">        <span class="kw">if</span> <span class="op">(</span>guess<span class="op">[</span>i<span class="op">]</span> <span class="op">!</span><span class="op">=</span> key<span class="op">[</span>i<span class="op">]</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">            <span class="kw">return</span> false<span class="op">;</span>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">    <span class="kw">return</span> true<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">int</span> argc<span class="op">,</span> <span class="kw">char</span> <span class="op">*</span><span class="op">*</span>argv<span class="op">)</span>
 </span></code></pre><div class="said"><b>It builds. The key is tulip42:</b><pre><code><span class="tl">aaaaaaa 1 steps</span><span class="tl">taaaaaa 2 steps</span><span class="tl">tulaaaa 4 steps</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="key" id="key-stop" checked><label for="key-stop">Ves</label><input type="radio" name="key" id="key-fix"><label for="key-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit">        <span class="kw">when</span> one <span class="op">==</span> two <span class="op">{</span>
@@ -274,7 +293,7 @@ guess the key one letter at a time.</p>
 <section class="room" id="flags">
 <div class="wrap">
 <div class="intro">
-<h2>Is the bit set?</h2>
+<h2>Two operators in the wrong order</h2>
 <p>C does <code class="s">0x80 != 0</code> first and gets 1. Then it looks at the
 wrong bit.</p>
 </div>
@@ -295,9 +314,9 @@ wrong bit.</p>
 <section class="room" id="clamp">
 <div class="wrap">
 <div class="intro">
-<h2>What about assembly?</h2>
+<h2>C, C++ and assembly</h2>
 <p><code class="s">clamp</code> keeps a motor inside a limit. Give it <code class="s">-2147483648</code> and the minus
-overflows. We wrote this bug ourselves, by accident, in a <a href="results/pid.html">benchmark</a>.
+overflows. We left this hole in one of our own <a href="results/pid.html">benchmarks</a>.
 GCC, G++ and the assembler said nothing.</p>
 </div>
 <div class="pair proof">

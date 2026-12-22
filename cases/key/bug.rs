@@ -1,5 +1,15 @@
-const KEY: &str = "tulip42";
+fn opens(guess: &str, key: &str, steps: &mut u32) -> bool {
+    guess.bytes().zip(key.bytes()).all(|(one, two)| {
+        *steps += 1;
+        one == two
+    })
+}
 
 fn main() {
-    println!("{}", if "tulaaaa" == KEY { "open" } else { "shut" });
+    let key = std::env::args().nth(1).unwrap_or("tulip42".into());
+    for guess in ["aaaaaaa", "taaaaaa", "tulaaaa"] {
+        let mut steps = 0;
+        opens(guess, &key, &mut steps);
+        println!("{guess} {steps} steps");
+    }
 }

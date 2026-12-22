@@ -6,13 +6,28 @@ frame_buffer: Frame $ {
     zeroed
 }
 
+radio: USART = usart1 $ {
+    pins pb6, pb7
+}
+
+divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
+
+switch_on(take usart: USART in Off, clock: Clock) = USART in On {
+    usart.baud = divisor(clock, 115_200)
+    usart.control.receive = true
+    usart.control.enable = true
+    usart
+}
+
 reactor Receiver {
-    owns usart: USART = usart1
+    owns usart: USART = radio
+    owns clock: Clock = core_clock
     owns channel: DMAChannel = dma2_stream5
     owns frame: Frame = frame_buffer
     var last: u8 = 0
 
     on start {
+        usart = switch_on(usart, clock)
         token = DMA::start(channel, frame, ref usart.data, 64)
         last = validate(frame[63])
         frame = when wait token within 1_000_000 cycles {

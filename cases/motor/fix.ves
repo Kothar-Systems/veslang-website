@@ -1,5 +1,13 @@
+motor_pin: Pin = pa5 $ {
+    output
+}
+
+lamp_pin: Pin = pa6 $ {
+    output
+}
+
 reactor Motor {
-    owns pin: Pin = pa5
+    owns pin: Pin = motor_pin
 
     on start {
         GPIO::high(pin)
@@ -7,7 +15,7 @@ reactor Motor {
 }
 
 reactor Lamp {
-    owns pin: Pin = pa6
+    owns pin: Pin = lamp_pin
 
     on every 500ms {
         GPIO::low(pin)

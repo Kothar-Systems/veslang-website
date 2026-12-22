@@ -21,6 +21,8 @@ crc8_table: [u8; 256] = map(0..255, crc8_entry)
 `consteval` makes a function run only during the build. It leaves no code in the image, and a call with a value known only at run time stops the build.
 
 ```ves
+type Percent: u8 ? 0..100
+
 limit_for(percent: Percent) = u16 {
     percent * 40
 } $ {
@@ -37,9 +39,14 @@ top_limit: u16 = limit_for(90)
 A `check` line runs before every build. A false one stops it.
 
 ```ves
+type Percent: u8 ? 0..100
+
+elapsed(earlier: u32, later: u32) = u32 ? later >= earlier -> later - earlier
+
+scale(level: Percent, full: u16) = u32 -> (full * level) / 100
+
 check elapsed(1000, 2000) == 1000
 check scale(50, 4000) == 2000
-check crc8_entry(1) == 0x07
 check for every level: Percent { scale(level, 4000) <= 4000 }
 check for every a: u32, b: u32 { (a +% b) -% b == a }
 ```
@@ -51,6 +58,11 @@ check for every a: u32, b: u32 { (a +% b) -% b == a }
 A generator writes declarations. It is a pure function that takes names, types and values and returns code.
 
 ```ves
+type Packet: record {
+    kind: u8
+    length: u16
+}
+
 make_dump(function_name: name, shape: type) = code {
     quote {
         ~function_name(value: ~shape) = none {

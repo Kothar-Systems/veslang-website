@@ -5,41 +5,43 @@
 <div class="sky" aria-hidden="true"></div>
 <div class="wrap">
 <h1>The language for embedded&nbsp;systems</h1>
-<p>Trains, kettles, watches, the chip in your laptop. They all run firmware, and C lets the same bugs
-into all of it. Here are six of them, and what Ves does about each one.</p>
+<p>Planes, trains, watches, laptops and even kettles run firmware, and C lets the same bugs into all of
+it. Here are six of them, and what Ves does about each one.</p>
 <p class="go"><a class="button" href="guide/index.html">Read the guide</a>
 <a href="benchmarks.html">Benchmarks</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button>
 </div>
 </section>
 
-<section class="scene" id="train">
-{{film train A freight train passing a level crossing at night under red lights}}
+<section class="scene" id="boeing787">
+{{film plane The wing of an airliner against the last light of the day}}
 <div class="wrap ask">
 <div>
-<h2>How do you make a train vanish?</h2>
-<p>Give it 256 axles. A one byte counter goes back to 0, and the line reads empty. Swiss rail rules <a
-href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">banned
-that train</a> for that reason.</p>
+<h2>248 days</h2>
+<p>Leave a Boeing 787 switched on that long and a counter could overflow and take out all AC power, the
+<a
+href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
+warned</a>. By our sum, that's a signed 32 bit count of hundredths of a second.</p>
 </div>
-<p class="reading"><b data-count="axles">255</b><span>axles on the line</span></p>
+<p class="reading"><b data-count="ticks">2,147,483,647</b><span>hundredths of a second</span></p>
 </div>
 <div class="wrap after">
-{{case train}}
+{{case boeing787}}
 <table class="rows same">
 <tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
-<tr><td>Boeing 787</td><td>After 248 days switched on, a counter could overflow and take out all AC
-power (<a
-href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA</a>).</td>
-<td>Won't build</td></tr>
 <tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
-the check that its beam parts were in place (<a href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and
-Turner</a>).</td>
+the check that its beam parts were in place (<a
+href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and Turner</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>Swiss railways</td><td>Axle counters could go back to 0 and report an empty line, so a rule barred
+trains with 256 axles (<a
+href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
+community</a>).</td>
 <td>Won't build</td></tr>
 <tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
-href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A
-signed 16 bit number ends at 32,767.</td>
-<td>Won't build</td></tr>
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A signed 16
+bit number ends at 32,767.</td>
+<td>A 16 bit count won't build</td></tr>
 <tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
 <td>Won't build</td></tr>
@@ -52,8 +54,8 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 {{film kettle Water coming to the boil in a glass electric kettle}}
 <div class="wrap ask">
 <div>
-<h2>What if the sensor never answers?</h2>
-<p>The kettle stays on. This loop has no end, and GCC doesn't say a word.</p>
+<h2>A wait with no end</h2>
+<p>The sensor never answers, so the kettle stays on. GCC doesn't say a word.</p>
 </div>
 <p class="reading"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
 </div>
@@ -66,11 +68,10 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 {{film chip Light moving across the contacts of a small chip}}
 <div class="wrap ask">
 <div>
-<h2>Why did the CPU read garbage?</h2>
-<p>DMA was still filling the buffer, and C let you read it anyway. At 115,200 baud on a 168 MHz chip,
-the last byte is a long way off.</p>
+<h2>933,000 cycles too early</h2>
+<p>DMA was still filling the buffer, and C let you read it anyway. That's how far off the last byte is at
+115,200 baud on a 168 MHz chip.</p>
 </div>
-<p class="reading"><b>933,000</b><span>cycles too early</span></p>
 </div>
 <div class="wrap after">
 {{case chip}}
@@ -83,8 +84,8 @@ the last byte is a long way off.</p>
 data-small="img/mars-map-2048.webp" role="img" aria-label="Mars, turning"></canvas></div>
 <div class="wrap ask">
 <div>
-<h2>How do you lose a spacecraft?</h2>
-<p>Send a file in pound seconds to a program that wants newton seconds. That's how <a
+<h2>One file, two units</h2>
+<p>One program wrote pound seconds. The next one read newton seconds. That's how <a
 href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
 Orbiter</a>.</p>
 </div>
@@ -101,8 +102,8 @@ in the file itself.</p>
 {{film server Lights on a rack of servers}}
 <div class="wrap ask">
 <div>
-<h2>How does a server leak a password?</h2>
-<p>You send 4 letters and say you sent 32. It believes you, and sends back whatever came next in
+<h2>A length nobody checked</h2>
+<p>You send 4 letters and say you sent 32. The server believes you, and sends back whatever came next in
 memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </div>
 </div>
@@ -116,8 +117,8 @@ report</a>). About 8.5 million Windows computers went down (<a
 href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
 <td>Won't build</td></tr>
 </table>
-<p class="note">Our own first fix sent one byte too many. Ves refused that too: <code>V0504: message[0..size]
-may end past the list</code>.</p>
+<p class="note">Our own first fix sent one byte too many. Ves refused that too, at the Errors level:
+<code>V0504: message[0..size] may end past the list</code>.</p>
 </div>
 </section>
 
@@ -125,10 +126,10 @@ may end past the list</code>.</p>
 {{film watch A smartwatch on a table as its screen goes dark}}
 <div class="wrap ask">
 <div>
-<h2>Why is your watch dead by lunch?</h2>
-<p>Something stayed on. Garmin had <a
+<h2>A light left on</h2>
+<p>One early return, and the light on your wrist runs the battery down. Garmin had <a
 href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">a blood oxygen sensor</a> that came on
-after you used an app. Here it's a light, and one early return.</p>
+after you used an app.</p>
 </div>
 </div>
 <div class="wrap after">
@@ -140,15 +141,17 @@ after you used an app. Here it's a light, and one early return.</p>
 <div class="wrap">
 <div class="intro">
 <h2>Twelve bugs in five languages</h2>
-<p>We wrote each bug the normal way for each language, built it, ran it and wrote down what happened.
+<p>We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
 "Builds" means nothing stopped it and nothing warned us. The code and the script are <a
 href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
 {{verdicts index}}
 <p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
-<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, and Ves version 6. These are release
-builds. Rust's debug build stops the counter as it runs. SPARK can prove more of the Ada, and we haven't
-run it.</p>
+<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 at
+the Errors level. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
+checks stop the Rust counter as it runs, and <code>-fhardened</code> stops the C++ length. SPARK can check
+more of the Ada, and we haven't run it. C can have a type for each unit too, with a struct. The light needs a
+guard type in all four languages that clean it up. You have to mark the key <code>secret</code>.</p>
 </div>
 </section>
 
@@ -156,7 +159,7 @@ run it.</p>
 <div class="wrap">
 <div class="intro">
 <h2>What it looks like</h2>
-<p>An LED, a serial port and a set of registers. These three are waiting for our first boards.</p>
+<p>An LED, a serial port and a set of registers. Nobody has run these on a physical board yet.</p>
 </div>
 <div class="tabs">
 <input type="radio" name="tab" id="tab-1" checked>
@@ -216,8 +219,8 @@ both</a>.</p>
 <tr><td>Works now</td><td>Version 6 builds itself, byte for byte, in about half a second. The compiler
 needs no LLVM, assembler, linker or libc. It builds programs for Linux on x86-64, Arm,
 and RISC-V at 32 and 64 bits.</td></tr>
-<tr><td>Next</td><td>The first two boards. Then DMA, drivers, deadlines, and limits on cycles and
-stack.</td></tr>
+<tr><td>Next</td><td>Our first board, the Feather STM32F405. The compiler builds for it, and we haven't
+run it on one yet. Then drivers, deadlines, and limits on cycles and stack.</td></tr>
 <tr><td>Coming back</td><td>Our first compiler did <a href="targets.html">32 targets</a>, from a 16 bit
 PC to a Raspberry Pi 4. We're moving them to version 6 one at a time.</td></tr>
 <tr><td>Later</td><td>An optimiser for speed, vector instructions, more chips, debugging on the board

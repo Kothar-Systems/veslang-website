@@ -168,19 +168,20 @@ height="40"></a>
 </span></code></pre></figure>
 <h2 id="secrets"><a href="#secrets">Secrets</a></h2>
 <p>A compare that stops at the first wrong letter tells whoever is timing it how much they got right.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> key<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="str">"tulip42"</span><span class="op">;</span>
-</span><span class="ln"><span class="kw">static</span> <span class="kw">int</span> steps<span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">int</span> steps<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">bool <span class="fn">opens</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">)</span>
+</span><span class="ln">bool <span class="fn">opens</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">,</span> <span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>key<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">7</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        steps<span class="op">+</span><span class="op">+</span><span class="op">;</span>
-</span><span class="ln hit">        <span class="kw">if</span> <span class="op">(</span>guess<span class="op">[</span>i<span class="op">]</span> <span class="op">!</span><span class="op">=</span> key<span class="op">[</span>i<span class="op">]</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">return</span> false<span class="op">;</span>
+</span><span class="ln">        <span class="kw">if</span> <span class="op">(</span>guess<span class="op">[</span>i<span class="op">]</span> <span class="op">!</span><span class="op">=</span> key<span class="op">[</span>i<span class="op">]</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">            <span class="kw">return</span> false<span class="op">;</span>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">    <span class="kw">return</span> true<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">int</span> argc<span class="op">,</span> <span class="kw">char</span> <span class="op">*</span><span class="op">*</span>argv<span class="op">)</span>
 </span></code></pre><div class="said"><b>It builds. The key is tulip42:</b><pre><code><span class="tl">aaaaaaa 1 steps</span><span class="tl">taaaaaa 2 steps</span><span class="tl">tulaaaa 4 steps</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="key" id="key-stop" checked><label for="key-stop">Ves</label><input type="radio" name="key" id="key-fix"><label for="key-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit">        <span class="kw">when</span> one <span class="op">==</span> two <span class="op">{</span>

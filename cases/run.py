@@ -51,7 +51,7 @@ def compiler(source, program):
         ".c": ["arm-none-eabi-gcc", *ARM, "-O2", *WARN] if board else ["gcc", "-O2", *WARN],
         ".cpp": ["g++", "-std=c++20", "-O2", *WARN],
         ".rs": ["rustc", "--edition", "2024", "-C", "opt-level=2"],
-        ".adb": ["gnatmake", "-q", "-gnat2022", "-gnatwa", "-O2"],
+        ".adb": ["gnatmake", "-q", "-gnat2022", "-gnatwa", "-O2", f"-I{source.parent}"],
     }[source.suffix] + ["-o", program, source]
 
 
@@ -94,13 +94,12 @@ def ves(source, work):
     own = source.parent / "build.ves"
     (folder / "build.ves").write_text(own.read_text() if own.exists() else BUILD)
     shutil.copy(source, folder / "src" / "main.ves")
-    says, code = run([VES, "check", folder])
+    says, code = run([VES, "build" if source.stem == "fix" else "check", folder])
     echo = re.compile(r"\s|help:|\d+ functions of")
     lines = [line for line in says.split("\n") if line and not echo.match(line)]
     assert (code == 0) == (source.stem == "fix"), f"{source}: {says}"
     result = {"says": lines, "code": code}
     if source.stem == "fix" and "Linux::exit" in source.read_text():
-        run([VES, "build", folder])
         built = [f for f in folder.rglob("*") if f.is_file() and os.access(f, os.X_OK)]
         result["output"] = run([built[0]])[0]
     return result
@@ -116,7 +115,7 @@ def main():
             work = pathlib.Path(temporary)
             found = {}
             for source in sorted(case.iterdir()):
-                if source.suffix in (".c", ".cpp", ".rs", ".adb"):
+                if source.stem == "bug" and source.suffix in (".c", ".cpp", ".rs", ".adb"):
                     found[source.suffix[1:]] = other(source, work)
                 if source.suffix == ".ves" and source.name != "build.ves":
                     found[source.stem] = ves(source, work)

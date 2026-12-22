@@ -43,12 +43,13 @@
     }, { rootMargin: "0px 0px -22% 0px" });
 
     const counters = {
-        axles(place, seconds) {
+        ticks(place, seconds) {
             const at = seconds % 9;
-            const count = Math.min(255, Math.floor((at / 5.4) ** 1.7 * 255));
-            const empty = at > 6.4;
-            place.textContent = empty ? "0" : String(count);
-            place.parentElement.classList.toggle("wrong", empty);
+            const over = at > 6;
+            const top = 2147483647;
+            const count = over ? -top - 1 : Math.min(top, Math.floor((at / 5.6) ** 2.2 * top));
+            place.textContent = count.toLocaleString("en-US");
+            place.parentElement.classList.toggle("wrong", over);
         },
         waiting(place, seconds) {
             const whole = Math.floor(seconds);

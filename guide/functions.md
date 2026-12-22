@@ -31,6 +31,11 @@ The signature says what the function may do with each argument.
 | `take frame: Frame` | Moves the value in. The caller's name ends. |
 
 ```ves
+type MemoryEntry: record {
+    base: u64
+    length: u64
+}
+
 trimmed(copy entry: MemoryEntry) = MemoryEntry {
     entry.length = entry.length -| 4096
     entry

@@ -1,0 +1,9 @@
+reactor Generator {
+    var ticks: u32 = 0
+
+    on every 10ms {
+        ticks = ticks +% 1
+    }
+}
+
+elapsed(now: u32, then: u32) = u32 -> now -% then

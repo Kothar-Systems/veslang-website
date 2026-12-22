@@ -15,7 +15,7 @@ assembler and no linker.</p>
 
 <h2 id="compiler">The size of the compiler</h2>
 <p class="say">Our first compiler is one file, and that file does all 32 targets. The GCC number is its C and C++
-programs for Arm alone. The Rust number is <code>rustc</code> with the LLVM it ships with.</p>
+compilers, driver, assembler and linker for Arm alone. The Rust number is <code>rustc</code> with the LLVM it ships with.</p>
 {{compiler-size}}
 
 <h2 id="hello">A program that prints one line</h2>
@@ -30,8 +30,9 @@ started shrinking it.</p>
 wrote it. This is how much work each language takes for the same twelve jobs, with GCC at
 <code>-O2</code> as 1. Less is better.</p>
 {{speed}}
-<p class="say after">Rust is the fastest on every chip we tried. Ves is at its worst on the small
-ones, because today it does its sums in 64 bits even on a 32 bit chip. The optimiser comes after
+<p class="say after">Rust did the least work on every platform. It ran at level 3, and C and C++ at
+<code>-O2</code>. Ves was at its worst on the two 8 bit Arduinos, because our first compiler did its sums in 64
+bits on every chip. The optimiser comes after
 version 6 does everything the first compiler did.</p>
 
 <h2 id="code">The programs</h2>

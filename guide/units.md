@@ -36,6 +36,9 @@ mixed: fixed32 of rpm = target_speed + supply
 A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.
 
 ```ves
+unit m
+unit s
+
 frame body
 frame world
 

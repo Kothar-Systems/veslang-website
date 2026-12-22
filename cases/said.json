@@ -15,14 +15,20 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V0501]: velocity may not fit in i16",
+    "error[V0508]: velocity is not proven to fit in i16",
     "at src/main.ves:2",
-    "velocity is -2147483648..2147483647, from its type i32 on line 1.",
+    "velocity is -1.7976931348623157e308..1.7976931348623157e308, from its type f64 on line 1.",
     "i16 holds -32768..32767."
    ]
   }
  },
  "boeing787": {
+  "adb": {
+   "code": 1,
+   "output": "day 100\nday 200\n\nraised CONSTRAINT_ERROR : bug.adb:8 overflow check failed",
+   "verdict": "Stops as it runs",
+   "warnings": ""
+  },
   "bug": {
    "code": 0,
    "output": "day 248: ticks is -2147483648",
@@ -30,6 +36,22 @@
    "warnings": ""
   },
   "c": {
+   "code": 0,
+   "output": "day 248: ticks is -2147483648",
+   "verdict": "Builds",
+   "warnings": ""
+  },
+  "cpp": {
+   "code": 0,
+   "output": "day 248: ticks is -2147483648",
+   "verdict": "Builds",
+   "warnings": ""
+  },
+  "fix": {
+   "code": 0,
+   "says": []
+  },
+  "rs": {
    "code": 0,
    "output": "day 248: ticks is -2147483648",
    "verdict": "Builds",
@@ -76,7 +98,7 @@
   },
   "rs": {
    "code": -6,
-   "output": "thread 'main' (429160) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
+   "output": "thread 'main' (675785) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
    "verdict": "Crashes",
    "warnings": ""
   },
@@ -158,7 +180,7 @@
    "code": 1,
    "says": [
     "error[V1001]: frame is held by a DMA transfer, and its token gives it back",
-    "at src/main.ves:17"
+    "at src/main.ves:32"
    ]
   }
  },
@@ -227,25 +249,25 @@
  "hits": {
   "adb": {
    "code": 0,
-   "output": "happened 2000000\ncounted 2581974212",
+   "output": "happened 20000\ncounted 2890",
    "verdict": "Builds",
    "warnings": ""
   },
   "bug": {
    "code": 0,
-   "output": "happened 20000\ncounted  1443",
+   "output": "happened 20000\ncounted  1545",
    "verdict": "Builds",
    "warnings": ""
   },
   "c": {
    "code": 0,
-   "output": "happened 20000\ncounted  1443",
+   "output": "happened 20000\ncounted  1545",
    "verdict": "Builds",
    "warnings": ""
   },
   "cpp": {
    "code": 0,
-   "output": "happened 20000\ncounted  1814",
+   "output": "happened 20000\ncounted  1968",
    "verdict": "Builds",
    "warnings": ""
   },
@@ -334,7 +356,7 @@
  "key": {
   "adb": {
    "code": 0,
-   "output": "shut",
+   "output": "aaaaaaa 1 steps\ntaaaaaa 2 steps\ntulaaaa 4 steps",
    "verdict": "Builds",
    "warnings": ""
   },
@@ -352,7 +374,7 @@
   },
   "cpp": {
    "code": 0,
-   "output": "shut",
+   "output": "aaaaaaa 1 steps\ntaaaaaa 2 steps\ntulaaaa 4 steps",
    "verdict": "Builds",
    "warnings": ""
   },
@@ -362,7 +384,7 @@
   },
   "rs": {
    "code": 0,
-   "output": "shut",
+   "output": "aaaaaaa 1 steps\ntaaaaaa 2 steps\ntulaaaa 4 steps",
    "verdict": "Builds",
    "warnings": ""
   },
@@ -411,7 +433,7 @@
    "code": 1,
    "says": [
     "error[V1503]: pin takes what another reactor owns already",
-    "at src/main.ves:10"
+    "at src/main.ves:14"
    ]
   }
  },
@@ -520,12 +542,6 @@
   }
  },
  "train": {
-  "adb": {
-   "code": 1,
-   "output": "raised CONSTRAINT_ERROR : bug.adb:8 range check failed",
-   "verdict": "Stops as it runs",
-   "warnings": ""
-  },
   "bug": {
    "code": 0,
    "output": "axles: 0\nline clear",
@@ -535,22 +551,6 @@
   "c": {
    "code": 0,
    "output": "axles: 0\nline clear",
-   "verdict": "Builds",
-   "warnings": ""
-  },
-  "cpp": {
-   "code": 0,
-   "output": "axles: 0",
-   "verdict": "Builds",
-   "warnings": ""
-  },
-  "fix": {
-   "code": 0,
-   "says": []
-  },
-  "rs": {
-   "code": 0,
-   "output": "axles: 0",
    "verdict": "Builds",
    "warnings": ""
   },

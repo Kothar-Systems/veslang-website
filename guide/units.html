@@ -139,7 +139,7 @@ height="40"></a>
 </span><span class="ln hit">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The number is converted before it's added, and a sum that's too big stops at the end of the range.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there.</b></div></figure></div></div></div>
 <h2 id="units"><a href="#units">Units</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> rpm
 </span><span class="ln"><span class="kw">unit</span> m
@@ -158,7 +158,10 @@ height="40"></a>
 <p><code class="s">m per s</code> divides one unit by another. Units exist only during the build and take no bytes.</p>
 <h2 id="frames"><a href="#frames">Frames</a></h2>
 <p>A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> body
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m
+</span><span class="ln"><span class="kw">unit</span> s
+</span><span class="ln">
+</span><span class="ln"><span class="kw">frame</span> body
 </span><span class="ln"><span class="kw">frame</span> world
 </span><span class="ln">
 </span><span class="ln"><span class="fn">to_world</span><span class="op">(</span>
