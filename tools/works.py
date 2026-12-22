@@ -57,9 +57,11 @@ def main():
             row["missing"] = ""
     held = {"when": sys.argv[2], "rows": found}
     (ROOT / "works.json").write_text(json.dumps(held, indent=1) + "\n")
-    for edit in edits:
-        if "used" not in edit:
-            print("the report changed:", edit["part"][:60], "/", edit["field"])
+    stale = [edit for edit in edits if "used" not in edit]
+    for edit in stale:
+        print("the report changed:", edit["part"][:60], "/", edit["field"])
+    if stale:
+        sys.exit("works.json stays as it was, until works_edits.json fits the report")
     whole = sum(not row["missing"] for row in found)
     print(f"{len(found)} parts, {whole} with nothing missing")
 
