@@ -34,3 +34,5 @@ Another reactor takes the bytes, and `connect` joins its port to the first one:
 ```
 
 The build can't tell how long `Parser` may be held up, so `Parser` says what happens when it falls behind. `overrun fault` restarts it. `overrun latest` and `overrun drop` go on and lose bytes.
+
+Nobody has run this on a physical board yet, and QEMU has no DMA for this chip.

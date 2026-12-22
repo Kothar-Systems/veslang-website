@@ -70,8 +70,8 @@ at src/main.ves:8
                                         ^^^^^^^^^^^^^^^
 later - earlier is -255..255, from u8 minus u8 on line 8.
 The result of gap holds 0..255, from its type u8 on line 8.
-help: split it with when later >= earlier
 help: later -| earlier stops at 0
+help: split it with when later >= earlier, whose row true has no number below 0
 ```
 
 [Error codes](errors.html) lists all of them.

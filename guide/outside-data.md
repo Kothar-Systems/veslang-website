@@ -98,4 +98,4 @@ accept(key: secret [u8; 16], tag: [u8; 16]) = bool {
 }
 ```
 
-`declassify` is the one way out of `secret`, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data.
+`declassify` is the one way out of `secret`, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data. On x86-64 equal times also need a mode that only the kernel can turn on, and on RISC-V a core with Zkt. The build checks neither.

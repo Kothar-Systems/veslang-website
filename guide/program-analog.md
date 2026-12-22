@@ -21,3 +21,5 @@ level_of(raw: untrusted u16) = Level -> clamp(validate(raw), Level)
 ```
 
 `cycles 400` and `stack 16` are [limits](proofs.html#limits). A change to `convert` that takes longer stops the build.
+
+Nobody has run this on a physical board yet, and we haven't seen a conversion in the emulator.

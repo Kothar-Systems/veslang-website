@@ -42,7 +42,7 @@ build: Project = Project {
 | `entry` | The file that holds the reactors. |
 | `board` | The board module. The board names its chip, so the target follows. |
 | `target` | Takes the place of `board` for a bare core such as `CortexM4`, or for `LinuxX86_64`. |
-| `image` | The file format. ELF is the only one so far, and the default. |
+| `image` | The file format. ELF is the only one so far, and the default. A build for the Pico 2 also writes `build/program.uf2`, which goes on the board over USB. |
 | `regions` | The memory code may use. Two regions that overlap stop the build. |
 | `proof` | How far the build must check. See [Proof levels](proofs.html). |
 | `faults` | What happens when a reactor breaks a rule. |

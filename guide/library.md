@@ -83,16 +83,18 @@ check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
 
 | Part | Modules |
 |---|---|
-| Hashes | `SHA256` `SHA384` `SHA512` `SHA3` `SHAKE128` `SHAKE256` `AsconHash256` |
-| Codes and keys | `HMAC` `HKDF` `CMAC` `Poly1305` |
+| Hashes | `SHA256` `SHA384` `SHA512` `SHA3` `AsconHash256` |
+| Hashes of any length | `SHAKE128` `SHAKE256` `CSHAKE128` `AsconXOF128` `AsconCXOF128` |
+| Codes and keys | `HMAC` `HKDF` `CMAC` `HMACGenerator` |
 | Sealed messages | `ChaCha20Poly1305` `CCM` `GCM` `AsconAEAD128` |
 | Curves | `X25519` `Ed25519` `ECDH` `ECDSA` |
-| Signatures that outlast a quantum computer | `LMS` `HSS` `MLDSA`, for checking only |
+| Signatures that outlast a quantum computer | `LMS` `HSS` `MLDSA` `SLHDSA`, for checking only |
 | Key exchange that outlasts a quantum computer | `MLKEM` |
 | Links | `Noise` `OSCORE` `MAVLinkSigning` `SDLSCommands` `SDLSTelemetry` |
 | Firmware | `BootManifest` `SealedFile` |
+| Formats | `CBOR`, for writing only, and `DER` for ECDSA signatures |
 
-All 72,242 test cases give the right answer on x86-64, and on 32 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.
+All 82,648 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 71 kinds of misuse we tried.
 
 When a function that touches a secret returns to one that doesn't, the build clears the registers and the stack it used.
 

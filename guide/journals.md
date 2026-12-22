@@ -39,3 +39,9 @@ reactor Governor {
 ```
 
 `Settings::recover` gives the newest valid slot, or the defaults when neither is valid. `Settings::commit` writes at the line where you call it and nowhere else.
+
+## Tests
+
+We cut the power at each step of a write and an erase, in simulators of the STM32F405 and the Pico 2 and in a model of flash on Linux. Nobody has tried a journal in the flash of a physical chip.
+
+Flash wears out. When a region can't be erased any more and the power fails several times in a row, two starts can give different values. A `secret` field stays in the flash as it is until its sector is erased.

@@ -69,7 +69,7 @@ height="40"></a>
 <li><a href="outside-data.html">Outside data and secrets</a></li>
 <li><a href="units.html">Units, frames and age</a></li>
 <li><a href="journals.html" aria-current="page">Journals</a>
-<ul><li><a href="#reading-and-writing">Reading and writing</a></li></ul></li>
+<ul><li><a href="#reading-and-writing">Reading and writing</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
 <p id="in-build">Build</p>
@@ -131,6 +131,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><p class="yet">This goes on from the listing of <code class="s">Speed</code> above.</p></figure>
 <p><code class="s">Settings::recover</code> gives the newest valid slot, or the defaults when neither is valid. <code class="s">Settings::commit</code> writes at the line where you call it and nowhere else.</p>
+<h2 id="tests"><a href="#tests">Tests</a></h2>
+<p>We cut the power at each step of a write and an erase, in simulators of the STM32F405 and the Pico 2 and in a model of flash on Linux. Nobody has tried a journal in the flash of a physical chip.</p>
+<p>Flash wears out. When a region can't be erased any more and the power fails several times in a row, two starts can give different values. A <code class="s">secret</code> field stays in the flash as it is until its sector is erased.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="units.html"><span>Previous</span>Units, frames and age</a>
 <a class="next" href="cpu.html"><span>Next</span>The CPU, C and the GPU</a>

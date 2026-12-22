@@ -316,11 +316,15 @@ height="40"></a>
 <tbody>
 <tr>
 <td data-in="Part">Hashes</td>
-<td data-in="Modules"><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">AsconHash256</code></td>
+<td data-in="Modules"><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">AsconHash256</code></td>
+</tr>
+<tr>
+<td data-in="Part">Hashes of any length</td>
+<td data-in="Modules"><code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">CSHAKE128</code> <code class="s">AsconXOF128</code> <code class="s">AsconCXOF128</code></td>
 </tr>
 <tr>
 <td data-in="Part">Codes and keys</td>
-<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">Poly1305</code></td>
+<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">HMACGenerator</code></td>
 </tr>
 <tr>
 <td data-in="Part">Sealed messages</td>
@@ -332,7 +336,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Part">Signatures that outlast a quantum computer</td>
-<td data-in="Modules"><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code>, for checking only</td>
+<td data-in="Modules"><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code> <code class="s">SLHDSA</code>, for checking only</td>
 </tr>
 <tr>
 <td data-in="Part">Key exchange that outlasts a quantum computer</td>
@@ -346,9 +350,13 @@ height="40"></a>
 <td data-in="Part">Firmware</td>
 <td data-in="Modules"><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
 </tr>
+<tr>
+<td data-in="Part">Formats</td>
+<td data-in="Modules"><code class="s">CBOR</code>, for writing only, and <code class="s">DER</code> for ECDSA signatures</td>
+</tr>
 </tbody>
 </table></div>
-<p>All 72,242 test cases give the right answer on x86-64, and on 32 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.</p>
+<p>All 82,648 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 71 kinds of misuse we tried.</p>
 <p>When a function that touches a secret returns to one that doesn't, the build clears the registers and the stack it used.</p>
 <p>Know this before you use it:</p>
 <ul>

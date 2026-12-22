@@ -54,7 +54,7 @@ reactor Buffers {
 
 Frames, devices, pins and DMA channels are linear. They can't be copied. Each path through the code must hand them on or give them back.
 
-Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, whatever happens between.
+Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, on every path the code can take.
 
 ```ves mark=4,5,19
 type Selected: record {
@@ -81,6 +81,8 @@ read_sensor(change bus: SPI, change chip_select: Pin) = u16 {
 ```
 
 At the end of `read_sensor` the build calls `deselect(selected)` and puts the pin back in `chip_select`. The report lists every call it adds.
+
+A fault runs no release function. The build sets each output pin of the reactor to the level it had at boot, or to its `fault` level, as [When a reaction faults](reactors.html#when-a-reaction-faults) says.
 
 ## The allocator
 
