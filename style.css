@@ -156,6 +156,15 @@ code {
     margin: 0 auto;
 }
 
+.unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .skip {
     position: absolute;
     left: -999px;
@@ -429,6 +438,12 @@ figcaption,
 
 .deep .film::after {
     opacity: 1;
+}
+
+#kettle .film::before {
+    background:
+        linear-gradient(to top, rgb(7 8 10 / 88%), rgb(7 8 10 / 34%) 70%),
+        linear-gradient(to right, rgb(7 8 10 / 70%), rgb(7 8 10 / 0%) 62%);
 }
 
 .globe {
@@ -1790,6 +1805,13 @@ pre code {
         display: flex;
         flex-wrap: wrap;
         gap: 6px 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .top nav {
+        gap: 0 10px;
+        font-size: 11px;
     }
 }
 

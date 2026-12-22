@@ -12,6 +12,7 @@
 <title>Operators, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -99,14 +100,14 @@ height="40"></a>
 <p class="about">Every operator and mark, and the order they apply in.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>C compares before it masks, so this looks at the wrong bit.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span><span class="tl">at src/main.ves:2</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span><span class="tl">at src/main.ves:2</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Now you've said which goes first.</b></div></figure></div></div></div>

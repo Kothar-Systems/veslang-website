@@ -12,6 +12,7 @@
 <title>Numbers, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -99,20 +100,20 @@ height="40"></a>
 <p class="about">Exact ranges, why a sum can stop the build, and the ways to narrow a result.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>A counter in C runs past the end of its type and comes out negative. Nothing warns you.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. After 248 days:</b><pre><code><span class="tl">day 248: ticks is -2147483648</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="boeing787" id="boeing787-stop" checked><label for="boeing787-stop">Ves</label><input type="radio" name="boeing787" id="boeing787-fix"><label for="boeing787-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. After 248 days:</b><pre><code><span class="tl">day 248: ticks is -2147483648</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="boeing787" id="boeing787-stop" checked><label for="boeing787-stop">Ves</label><input type="radio" name="boeing787" id="boeing787-fix"><label for="boeing787-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
 </span><span class="ln hit">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">at src/main.ves:5</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">at src/main.ves:5</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>

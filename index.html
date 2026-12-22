@@ -12,6 +12,7 @@
 <title>Ves, the language for embedded systems</title>
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-index">
@@ -54,23 +55,24 @@ it. Here are six of them, and what Ves does about each one.</p>
 href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
 warned</a>. By our sum, that's a signed 32 bit count of hundredths of a second.</p>
 </div>
-<p class="reading"><b data-count="ticks">2,147,483,647</b><span>hundredths of a second</span></p>
+<p class="reading"><b data-count="ticks" aria-hidden="true">2,147,483,647</b><span><span
+class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. After 248 days:</b><pre><code><span class="tl">day 248: ticks is -2147483648</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="boeing787" id="boeing787-stop" checked><label for="boeing787-stop">Ves</label><input type="radio" name="boeing787" id="boeing787-fix"><label for="boeing787-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. After 248 days:</b><pre><code><span class="tl">day 248: ticks is -2147483648</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="boeing787" id="boeing787-stop" checked><label for="boeing787-stop">Ves</label><input type="radio" name="boeing787" id="boeing787-fix"><label for="boeing787-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
 </span><span class="ln hit">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">at src/main.ves:5</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in i32</span><span class="tl">at src/main.ves:5</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">i32 holds -2147483648..2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -110,10 +112,10 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 <h2>A wait with no end</h2>
 <p>The sensor never answers, so the kettle stays on. GCC doesn't say a word.</p>
 </div>
-<p class="reading"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
+<p class="reading" aria-hidden="true"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater on"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln hit">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
@@ -121,14 +123,14 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater off"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">heater on</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="kettle" id="kettle-stop" checked><label for="kettle-stop">Ves</label><input type="radio" name="kettle" id="kettle-fix"><label for="kettle-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">heater on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="kettle" id="kettle-stop" checked><label for="kettle-stop">Ves</label><input type="radio" name="kettle" id="kettle-fix"><label for="kettle-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span><span class="tl">at src/main.ves:10</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span><span class="tl">at src/main.ves:10</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
 </span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
@@ -148,7 +150,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </div>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
@@ -159,7 +161,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">    <span class="kw">return</span> last<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
@@ -176,7 +178,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">at src/main.ves:32</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">at src/main.ves:32</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
@@ -213,7 +215,7 @@ Orbiter</a>.</p>
 <p class="reading"><b>57 km</b><span>above Mars, NASA's estimate. The plan was 226</span></p>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
 </span><span class="ln">    double impulse<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
@@ -224,7 +226,7 @@ Orbiter</a>.</p>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit">    total <span class="op">+</span><span class="op">=</span> file<span class="op">-</span><span class="op">&gt;</span>impulse<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. One burn of 100 pound seconds:</b><pre><code><span class="tl">counted  100.0</span><span class="tl">happened 444.8</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="orbiter" id="orbiter-stop" checked><label for="orbiter-stop">Ves</label><input type="radio" name="orbiter" id="orbiter-fix"><label for="orbiter-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> newton_second
+</span></code></pre><div class="said"><b>It builds. One burn of 100 pound seconds:</b><pre><code><span class="tl">counted  100.0</span><span class="tl">happened 444.8</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="orbiter" id="orbiter-stop" checked><label for="orbiter-stop">Ves</label><input type="radio" name="orbiter" id="orbiter-fix"><label for="orbiter-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Firing</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -237,7 +239,7 @@ Orbiter</a>.</p>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit">    total <span class="op">+</span> file<span class="op">.</span>impulse
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: the two sides have different units</span><span class="tl">at src/main.ves:12</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> newton_second
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: the two sides have different units</span><span class="tl">at src/main.ves:12</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>
@@ -269,20 +271,20 @@ memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </div>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">void</span> <span class="fn">reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>out<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>out<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln">    <span class="type">uint16_t</span> claimed <span class="op">=</span> packet<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span> <span class="op">|</span> packet<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln hit">    <span class="fn">memcpy</span><span class="op">(</span>out<span class="op">,</span> packet <span class="op">+</span> <span class="num">2</span><span class="op">,</span> claimed<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Four letters came in and claimed to be 32:</b><pre><code><span class="tl">bird</span><span class="tl">password: tulip42</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="server" id="server-stop" checked><label for="server-stop">Ves</label><input type="radio" name="server" id="server-fix"><label for="server-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It builds. Four letters came in and claimed to be 32:</b><pre><code><span class="tl">bird</span><span class="tl">password: tulip42</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="server" id="server-stop" checked><label for="server-stop">Ves</label><input type="radio" name="server" id="server-fix"><label for="server-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
 </span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span><span class="tl">at src/main.ves:6</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span><span class="tl">at src/main.ves:6</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
 </span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
@@ -318,7 +320,7 @@ after you used an app.</p>
 </div>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
@@ -327,7 +329,7 @@ after you used an app.</p>
 </span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln">    port<span class="op">:</span> <span class="type">Port</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">linear</span>

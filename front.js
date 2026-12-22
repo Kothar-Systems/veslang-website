@@ -31,7 +31,7 @@
             const above = target.getBoundingClientRect().top < 0;
             target.closest(".scene").classList.toggle("deep", isIntersecting || above);
         }
-    }, { rootMargin: "0px 0px -18% 0px" });
+    }, { rootMargin: "0px 0px 4% 0px" });
 
     const proof = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {

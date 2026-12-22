@@ -12,6 +12,7 @@
 <title>DMA, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -100,7 +101,7 @@ height="40"></a>
 <p>DMA moves data between a peripheral and memory while the processor does something else. In C nothing stops the program from touching the buffer during the transfer. In Ves the transfer holds the buffer, and a program that touches it early doesn't build.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>This C reads the last byte before DMA has written it.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
@@ -111,7 +112,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">    <span class="kw">return</span> last<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
@@ -128,7 +129,7 @@ height="40"></a>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">at src/main.ves:32</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">at src/main.ves:32</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5

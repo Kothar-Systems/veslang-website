@@ -12,6 +12,7 @@
 <title>Branching and patterns, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -99,7 +100,7 @@ height="40"></a>
 <p class="about"><code class="s">when</code>, coverage, guards, and taking values apart.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>Somebody adds a command and misses one <code class="s">switch</code>. The C still builds, and the motor keeps its power.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">enum</span> command <span class="op">{</span> <span class="type">STOP</span><span class="op">,</span> <span class="type">FORWARD</span><span class="op">,</span> <span class="type">BRAKE</span> <span class="op">}</span><span class="op">;</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">enum</span> command <span class="op">{</span> <span class="type">STOP</span><span class="op">,</span> <span class="type">FORWARD</span><span class="op">,</span> <span class="type">BRAKE</span> <span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="kw">int</span> power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
 </span><span class="ln">
@@ -114,7 +115,7 @@ height="40"></a>
 </span><span class="ln">        <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. After BRAKE:</b><pre><code><span class="tl">power: 200</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="brake" id="brake-stop" checked><label for="brake-stop">Ves</label><input type="radio" name="brake" id="brake-fix"><label for="brake-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. After BRAKE:</b><pre><code><span class="tl">power: 200</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brake" id="brake-stop" checked><label for="brake-stop">Ves</label><input type="radio" name="brake" id="brake-fix"><label for="brake-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
 </span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
@@ -126,7 +127,7 @@ height="40"></a>
 </span><span class="ln">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. It names the row you're missing.</b><pre><code><span class="tl bad">error[V0302]: no row matches Brake</span><span class="tl">at src/main.ves:8</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. It names the row you're missing.</b><pre><code><span class="tl bad">error[V0302]: no row matches Brake</span><span class="tl">at src/main.ves:8</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
 </span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>

@@ -37,6 +37,7 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <link rel="icon" href="{up}logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body class="page-{kind}">
@@ -184,8 +185,10 @@ def case_listing(name, kind, part):
     language = {".c": "c", ".adb": "ada", ".ves": "ves"}[pathlib.Path(part["file"]).suffix]
     body = highlight(source, language, numbers(part.get("mark", "")))
     look = {"bug": "code", "stop": "code stopped", "fix": "code fixed"}[kind]
+    spoken_name = {"bug": "C code", "stop": "Ves code", "fix": "Ves code, corrected"}[kind]
     return (
-        f'<figure class="{look}"><pre tabindex="0"><code>{body}</code></pre>'
+        f'<figure class="{look}"><pre tabindex="0" role="region" aria-label="{spoken_name}">'
+        f'<code>{body}</code></pre>'
         f'<div class="said">{said}</div></figure>'
     )
 
@@ -213,7 +216,8 @@ def case(name):
         f'<div class="pane">{case_listing(name, kind, parts[kind])}</div>'
         for kind in ("stop", "fix")
     )
-    return f'<div class="pair proof">{left}<div class="tabs">{tabs}{panes}</div></div>'
+    right = f'<div class="tabs" role="group" aria-label="Ves">{tabs}{panes}</div>'
+    return f'<div class="pair proof">{left}{right}</div>'
 
 
 TODAY = [
