@@ -47,5 +47,6 @@ no claim that NASA endorses anything.
   dot at 5525, 2529 of the original.
 - `img/mars-survey-*.webp` are cut from
   [PIA25218](https://photojournal.jpl.nasa.gov/catalog/PIA25218), NASA/JPL-Caltech.
-- `img/landing-*` are cut from the film *Perseverance Rover's Descent and Touchdown on Mars*,
-  NASA/JPL-Caltech, from 35 to 157 seconds and at five times its speed.
+- `img/rover-*.webp` are cut from
+  [PIA24428](https://photojournal.jpl.nasa.gov/catalog/PIA24428), NASA/JPL-Caltech, with the edges
+  faded to the page.

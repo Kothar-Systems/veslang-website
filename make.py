@@ -57,8 +57,6 @@ FOOT = """<footer class="foot">
 <img src="{up}logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
 <p>Ves is closed source and there's no release yet.</p>
-<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
-NASA/JPL-Caltech/SSI.</p>
 </div>
 <nav aria-label="Footer">
 <a href="{up}guide/index.html">Guide</a>
@@ -398,7 +396,7 @@ def macro(match, groups):
     )
 
 
-SCRIPTS = {"results": ("results-data.js", "results.js"), "index": ("film.js",)}
+SCRIPTS = {"results": ("results-data.js", "results.js")}
 
 
 def write_pages(groups):

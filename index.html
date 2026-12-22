@@ -33,7 +33,7 @@ height="40"></a>
 
 <section class="hero">
 <div class="sky" aria-hidden="true">
-<div class="earth"><span>This dot is Earth, 1.44 billion km away.</span></div>
+<div class="earth"><span>Earth</span><span>1.44 billion km</span></div>
 </div>
 <div class="wrap">
 <h1>The language for embedded&nbsp;systems</h1>
@@ -41,6 +41,7 @@ height="40"></a>
 It does the job of C, C++ and assembly, and its compiler stops bugs that theirs let through.</p>
 <p class="go"><a class="button" href="guide/index.html">Read the guide</a>
 <a href="benchmarks.html">Benchmarks</a></p>
+<p class="credit">Saturn from its night side. Cassini, 19 July 2013. NASA/JPL-Caltech/SSI</p>
 </div>
 </section>
 
@@ -116,22 +117,24 @@ else.</td></tr>
 </div>
 </section>
 
-<section class="film">
-<video id="landing" muted loop playsinline preload="none" poster="img/landing.jpg"
-data-wide="img/landing-1600.mp4" data-narrow="img/landing-760.mp4"
-aria-label="The ground of Mars coming closer, filmed from under the Perseverance rover."></video>
+<section class="room plate">
+<picture>
+<source media="(max-width: 800px)" srcset="img/rover-narrow.webp" width="900" height="996">
+<img src="img/rover-2048.webp" srcset="img/rover-1280.webp 1280w, img/rover-2048.webp 2048w"
+sizes="100vw" width="2048" height="1200" loading="lazy" alt="The Perseverance rover from above,
+hanging on three cables over blowing dust.">
+</picture>
 <div class="wrap">
 <div class="intro">
-<h2>Nobody was flying&nbsp;this</h2>
+<h2>The rover had to land itself</h2>
 <div>
-<p>This is the Perseverance rover landing on Mars, filmed from underneath. The landing took seven
-minutes. The radio signal takes eleven to reach Earth. By the time we heard it had started, it was
-already over.</p>
-<p>Firmware flew it. If that has a bug, you can't walk over and reset it.</p>
+<p>A radio signal takes eleven minutes to get from Mars to Earth. The landing took seven. Nobody here
+could steer it or fix anything, so the firmware had to be right the first time.</p>
+<p>That's the kind of firmware we're building Ves for.</p>
 </div>
 </div>
-<p class="controls"><button type="button" class="plain-button" id="pause" hidden>Pause</button>
-<span>18 February 2021, shown five times faster. Courtesy NASA/JPL-Caltech.</span></p>
+<p class="note">Perseverance on its cables just before touchdown, 18 February 2021. Courtesy
+NASA/JPL-Caltech.</p>
 </div>
 </section>
 
@@ -479,14 +482,11 @@ and a language server.</td></tr>
 </section>
 
 </main>
-<script src="film.js" defer></script>
 <footer class="foot">
 <div class="wrap">
 <img src="logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
 <p>Ves is closed source and there's no release yet.</p>
-<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
-NASA/JPL-Caltech/SSI.</p>
 </div>
 <nav aria-label="Footer">
 <a href="guide/index.html">Guide</a>

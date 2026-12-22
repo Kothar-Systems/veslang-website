@@ -186,7 +186,6 @@ figcaption,
 .status,
 .note,
 .filters,
-.controls,
 .earth,
 .turn span,
 .line span,
@@ -288,7 +287,7 @@ figcaption,
     position: absolute;
     left: 76.74%;
     top: 57.53%;
-    color: var(--ink);
+    padding-left: 60px;
     animation: appear 1.2s 5s both;
 }
 
@@ -301,29 +300,32 @@ figcaption,
 .earth::before {
     content: "";
     position: absolute;
-    left: -2px;
-    top: -2px;
-    width: 4px;
-    height: 4px;
+    left: -1.5px;
+    top: -1.5px;
+    width: 3px;
+    height: 3px;
     border-radius: 50%;
-    background: #dfe8ff;
+    background: var(--ink);
 }
 
 .earth::after {
     content: "";
     position: absolute;
-    left: 0;
-    top: 8px;
-    width: 1px;
-    height: 46px;
-    background: var(--blue);
+    left: 9px;
+    top: 0;
+    width: 41px;
+    height: 1px;
+    background: rgb(255 255 255 / 55%);
 }
 
 .earth span {
-    position: absolute;
-    left: 0;
-    top: 62px;
-    width: 230px;
+    display: block;
+    white-space: nowrap;
+    transform: translateY(-11px);
+}
+
+.earth span + span {
+    color: var(--dim);
 }
 
 .hero .wrap {
@@ -334,6 +336,15 @@ figcaption,
     max-width: calc(var(--half) - var(--gap));
     margin: 22px 0 28px;
     font-size: 20px;
+}
+
+.hero .credit {
+    position: absolute;
+    left: var(--half);
+    bottom: 12px;
+    margin: 0;
+    font: 14px/1.55 var(--mono);
+    color: var(--dim);
 }
 
 .hero .go {
@@ -706,74 +717,18 @@ pre code {
     color: var(--soft);
 }
 
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 24px;
-    margin: 24px 0 0;
-    color: var(--dim);
-}
 
-.plain-button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--blue);
-    text-underline-offset: 0.25em;
-    cursor: pointer;
-}
 
-/* the landing film */
+/* a photo from edge to edge */
 
-.film {
-    position: relative;
-    margin: 0 0 clamp(96px, 11vw, 168px);
-    background: #1c110c;
-}
-
-.film video {
+.plate img {
     width: 100%;
-    height: min(86vh, 56vw);
-    object-fit: cover;
+    height: auto;
+    margin-bottom: 40px;
 }
 
-.film::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(rgb(7 8 10 / 55%), rgb(7 8 10 / 0%) 34%, rgb(7 8 10 / 88%) 92%);
-    pointer-events: none;
-}
-
-.film .wrap {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 48px;
-    z-index: 1;
-}
-
-.film .intro {
-    align-items: end;
-    margin: 0;
-}
-
-.film .intro p {
-    color: var(--ink);
-}
-
-.film h2 {
-    font-size: clamp(38px, 5vw, 72px);
-    line-height: 1;
-}
-
-.film .controls {
-    margin-top: 26px;
-    color: var(--soft);
+.plate .intro {
+    margin-bottom: 0;
 }
 
 /* plain pages */
@@ -1290,10 +1245,6 @@ pre code {
     .notes {
         padding-top: 0;
     }
-
-    .film video {
-        height: 88vh;
-    }
 }
 
 @media (max-width: 800px) {
@@ -1333,16 +1284,23 @@ pre code {
         top: 52.94%;
     }
 
-    .earth::after {
-        height: 22px;
+    .earth {
+        padding-left: 36px;
+        font-size: 12.5px;
     }
 
-    .earth span {
-        left: auto;
-        right: -70px;
-        top: 32px;
-        width: 200px;
-        text-align: right;
+    .earth::after {
+        left: 7px;
+        width: 22px;
+    }
+
+    .earth span + span {
+        display: none;
+    }
+
+    .hero .credit {
+        position: static;
+        margin-top: 36px;
         font-size: 12.5px;
     }
 
@@ -1372,9 +1330,6 @@ pre code {
         border: 0;
     }
 
-    .film::after {
-        background: linear-gradient(rgb(7 8 10 / 50%), rgb(7 8 10 / 82%) 46%, rgb(7 8 10 / 92%));
-    }
 
 
     .tabs {
