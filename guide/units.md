@@ -1,5 +1,5 @@
 # Units, frames and age
-> Quantities that can't be mixed up, directions that belong to a frame, and readings that expire.
+> Quantities with a unit, directions that belong to a frame, and readings that expire.
 
 ## What goes wrong in C
 
