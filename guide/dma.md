@@ -28,7 +28,7 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
 
 `dma [u8; 64]` is a buffer that DMA may write, aligned to the cache line.
 
-`DMA::start` moves `frame` into a token. From that line the name `frame` is gone. Two things give the buffer back: a `wait` that ends in `Done`, or `DMA::abort`. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.
+`ref usart.data` is the address of the register that DMA reads. `DMA::start` moves `frame` into a token. From that line the name `frame` is gone. Two things give the buffer back: a `wait` that ends in `Done`, or `DMA::abort`. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.
 
 Reading the buffer while the token holds it stops the build:
 

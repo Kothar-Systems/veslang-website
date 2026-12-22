@@ -33,6 +33,8 @@ check add(255, 255) == 510
 check difference(0, 255) == -255
 ```
 
+The build tries each `check` line, and a false one [stops it](build-time.html#checks).
+
 Put the sum into a `u8` and the build stops:
 
 ```ves stop=V0501:1
@@ -69,7 +71,7 @@ add_reading(total: u16, more: u16) = Maybe<u16> {
 
 | Form | What it does |
 |---|---|
-| `x as T` | Checks that `x` fits, and faults if it does not. |
+| `x as T` | Checks that `x` fits. At the `Errors` [proof level](proofs.html) and above, the build stops when it can't prove that. At `Flow` the program checks it as it runs, and faults if it doesn't fit. |
 | `wrap(x, T)` | Keeps the low bits that fit. In a type with a range it goes round the range, so with `200..1000` it turns 100 into 901. |
 | `clamp(x, T)` | Limits `x` to the range of `T`. Use it for a heater level or a duty. |
 | `bits(x, T)` | Reads the same bits as a type of the same width. |
@@ -106,7 +108,7 @@ moved(earlier: u16, later: u16) = i16 -> bits(later -% earlier, i16)
 
 ## Division, shifts and bits
 
-`/` and `%` need a divisor that is not zero. At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build:
+`/` and `%` need a divisor that is not zero. At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build. Here `input parts` is a [port](reactors.html#ports), and `on input` runs when a message arrives on it:
 
 ```ves stop=V0502:6
 reactor Splitter {

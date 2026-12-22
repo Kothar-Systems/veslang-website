@@ -31,6 +31,8 @@ type USART: layout {
 }
 ```
 
+The chip module of the Feather has a `USART` already, and a second type of that name stops the build with [V0202](errors.html#V0202). To try this listing and the two under Access, write `target = CortexM4` in place of `board = FeatherF405` in `build.ves`. The listings under States use the `USART` of the chip module, so they need the board.
+
 Fields may not overlap. A field to read and a field to write may share a position, as `data` and `outgoing` do for a register that gives the byte received and takes the byte to send.
 
 ## Access

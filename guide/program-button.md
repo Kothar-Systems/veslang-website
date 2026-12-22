@@ -12,6 +12,8 @@ A level counts once four readings in a row agree. The rules on `steady` and `hel
 
 ## The light
 
+This is the program for the board. Make its project with `ves new light FeatherF405`, and put `button.ves` beside `main.ves` in `src`.
+
 ```ves project=button file=programs/button/board.ves title=src/main.ves
 ```
 
@@ -19,12 +21,12 @@ The build turns on the clock of each port and sets the pins up before `on start`
 
 ## The test
 
-`button.ves` knows nothing about pins, so this program runs it on Linux. Each number in `runs` is a count of readings, and the level flips after each one. The short runs are the bounce.
+`button.ves` knows nothing about pins, so this program runs it on Linux. It needs a project of its own: type `ves new button_test`, copy `button.ves` into its `src`, and put this in its `src/main.ves`. Each number in `runs` is a count of readings, and the level flips after each one. The short runs are the bounce.
 
 ```ves project=button file=programs/button/test.ves title=src/main.ves
 ```
 
-It prints the reading at which each press counted:
+`ves run button_test` prints the reading at which each press counted:
 
 ```out run=button
 ```

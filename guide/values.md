@@ -56,6 +56,8 @@ span(window: Window) = u16 {
 }
 ```
 
+`-|` subtracts and stops at the ends of the type, and `clamp` limits a number to a type. [Numbers](numbers.html) covers both.
+
 A bare literal has no type of its own. It takes one from where it goes: a typed name, a parameter, a field or the other side of an operator. Where nothing gives it a type the build stops with [V0506](errors.html#V0506).
 
 ## Literals
@@ -77,7 +79,7 @@ A time is a whole count of nanoseconds. `60s` is 60,000,000,000 and no `u32` hol
 
 ## Values with no first value
 
-A value may leave off `=` when its `$` block says where its bytes come from. `zeroed` puts it in zero filled RAM at no cost in flash. `region noinit` keeps what was there before the reset.
+A value may leave off `=` when its `$` block says where its bytes come from. `zeroed` puts it in zero filled RAM at no cost in flash. `region noinit` keeps what was there before the reset, and it needs a region named `noinit` in [build.ves](projects.html#the-project-file). `linear` means that the value [can't be copied](memory.html#values-that-must-be-given-back).
 
 ```ves
 var samples: [i16; 64] $ {

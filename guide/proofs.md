@@ -8,11 +8,13 @@
 | Level | The build proves |
 |---|---|
 | `Flow` | Nothing is read before it is written, and untrusted and secret data stay where they belong. |
-| `Errors` | No division by zero, no index out of range and no conversion that may fail. |
-| `Contracts` | Every `?` rule and every `!` promise. |
+| `Errors` | No division by zero, no index out of range, no conversion that may fail, and every `?` rule at a call. |
+| `Contracts` | Every `!` promise and every rule on the state of a reactor. |
 | `Timing` | Every limit on cycles, stack, bytes, energy and deadlines. |
 
 A build that can't reach its level stops. Start at `Flow` while the program takes shape, and raise it.
+
+At `Timing`, a program for the STM32F405 with a `deadline` needs the line `costs = STM32F405` in `build.ves`. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.
 
 ## What happens below a level
 
@@ -79,27 +81,33 @@ The cycle count adds the longest time of each instruction on the longest path. `
 
 ```text
 Memory
-     3776 of 1048576 bytes of flash for code, constants and first values
-      160 of 114688 bytes of sram for values
+     3536 of 1048576 bytes of flash for code, constants and first values
+      288 of 114688 bytes of sram for values
 
 Stack at its worst
-      212 bytes for the schedule and all it runs
-      316 bytes for interrupt line 12, which runs Receiver on dma half receive
-       44 bytes for the interrupt nothing holds back, which runs Bare::take_exception
-       44 bytes for a hard fault, which runs Bare::take_exception
-       44 bytes for a fault of memory, bus or use, which runs Bare::take_exception
-      804 bytes in all, with 36 for the registers each interrupt saves
-   114528 bytes are left for it
+      256 bytes for the schedule and all it runs
+       52 bytes for interrupt line 12, which runs Receiver on dma half receive
+        0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
+        0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
+        8 bytes for the tick of the clock, which runs Bare::count_tick
+      460 bytes in all, with 36 for the registers each interrupt saves
+   114112 bytes are left for it
 
 Functions, largest first
-Cycles leave out the interrupts that arrive in between.
+Cycles leave out the time of interrupts that arrive in between.
+An atomic change counts one more round for each interrupt line, cut once each.
     bytes    stack              cycles
-      518      188  proven     unknown           Receiver on start
-      432  unknown             unknown           Receiver on dma half receive
-      408       68  proven        4315  untested DMA::begin
-      276  unknown             unknown           Bare::take_exception
-      136  unknown                 276  untested Bare::time_now
+      496      144  proven        4564  untested Receiver on start
+      462      256  proven     unknown           the schedule
+      296       44  proven     unknown           Bare::take_exception
+      232       52  proven        4335  untested Receiver on dma half receive
+      212        8  proven         372  untested Bare::count_tick
       124       32  proven         221  proven   Faults::may_restart
+      104       16  proven     unknown           Bare::prepare_core
+       96       16  proven     unknown           Bare::end_by_policy
+       92       28  proven     unknown           Bare::report_fault
+       68       16  proven         131  untested DMA::clear_flags
+       64       12  proven         106  untested DMA::let_ask
 ```
 
 It says `unknown` where it can't tell, and it lists each `validate` and `declassify` and each release the build added.

@@ -1,7 +1,7 @@
 # Keywords
 > Every reserved word, what it does and where the guide covers it.
 
-These words are reserved everywhere. Each is one word with no underscore. The ones people reach for as names are `check`, `collect`, `copy`, `input`, `on`, `output` and `take`. `text` is a type, so it can't name a value either.
+These words are reserved everywhere. Each is one word with no underscore. The ones people reach for as names are `check`, `collect`, `copy`, `input`, `on`, `output` and `take`.
 
 ## Declarations
 
@@ -50,7 +50,7 @@ These words are reserved everywhere. Each is one word with no underscore. The on
 |---|---|---|
 | `true` `false` | The two values of `bool`. | [Numbers](numbers.html) |
 | `and` `or` `not` | Join conditions. | [Operators](operators.html) |
-| `as` | Converts, and faults when the value does not fit. | [Numbers](numbers.html#narrowing-with-a-conversion) |
+| `as` | Converts a number that must fit. | [Numbers](numbers.html#narrowing-with-a-conversion) |
 | `ref` | Gives the address of a value or field. | [Memory](memory.html#raw-memory) |
 | `none` | A function that gives nothing. | [Functions](functions.html) |
 | `never` | A function that does not return. | [Functions](functions.html) |
@@ -82,6 +82,8 @@ These are ordinary names everywhere else.
 | Where | Words |
 |---|---|
 | At the start of a declaration, before a name | `unit` `frame` |
+| In the rule of a type | `value` |
+| In the promise of a function | `result` |
 | After the condition of a `wait` | `within` |
 | After the comma of a `for` | `reduce` |
 | After `on` | `start` `half` `full` |

@@ -3,6 +3,8 @@
 
 ## Blinky
 
+Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
+
 ```ves title=src/main.ves
 reactor Blinky {
     owns led: Pin = Board::led
@@ -30,7 +32,7 @@ reactor Blinky {
 
 ## The project file
 
-A project needs a `build.ves` beside the `src` folder. This one is enough for Blinky:
+A project needs a `build.ves` beside the `src` folder. `ves new` wrote one, and this one adds what to do after a fault:
 
 ```ves title=build.ves
 flash: Region = Region { start = 0x0800_0000, size = 1MiB }
@@ -45,17 +47,21 @@ build: Project = Project {
 }
 ```
 
-`ves build` in that folder writes the image to `build/program`. It's an ELF file. To load it, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:
+`ves build` in the folder `blinky` writes the image to `build/program`. When it works it prints one line, with a count of functions and operations. The image is an ELF file.
+
+With no board you can still start it: `ves run` runs it in the emulator QEMU. Blinky prints nothing there, and Ctrl+C ends it.
+
+To load it on a board, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:
 
 ```sh
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
 ```
 
-Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The vector table gets lost, and the chip won't start. [Projects](projects.html) explains each line.
+Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The vector table gets lost, and the chip won't start. [Projects](projects.html) explains each line of `build.ves`.
 
 ## Echo
 
-This reactor sends back every byte it receives, at 115,200 bits per second.
+This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with `ves new echo FeatherF405`. In `ves run`, what you type goes to the UART, and what comes back is on your screen.
 
 ```ves title=src/main.ves
 reactor Echo {
@@ -79,17 +85,21 @@ reactor Echo {
 }
 ```
 
+`Board::console` is the UART on the RX and TX pins, and `apb1_clock` is the clock that feeds it. Both names come with the board and its chip.
+
 `on start` runs once at boot, and again after the reactor restarts. Assigning a field of `uart` writes the register, at its own width, once and in order.
 
 `on interrupt usart3` runs on that interrupt line. The build makes the vector table from these lines.
 
 `wait uart.status.received within 100 cycles` polls the flag for at most 100 cycles. It gives `Done` when the flag was set and `Late` when the time ran out. A wait with no limit does not exist in Ves.
 
-The register layout says that `data` may be read only after `status.received`. Reading it with no wait stops the build:
+The register layout says that `data` may be read only after `status.received`. Reading it with no wait stops the build. Put this function below `Echo` to see it:
 
 ```ves stop=V0901:1
 read_now(change usart: USART in On) = untrusted u8 -> usart.data
 ```
+
+`change` lets the function use the device and `USART in On` is a UART that is switched on. `untrusted` marks a byte from outside. [Functions](functions.html#passing-a-parameter), [Registers](registers.html#states) and [Outside data](outside-data.html#untrusted-values) explain them.
 
 ## Next
 

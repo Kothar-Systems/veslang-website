@@ -44,10 +44,14 @@ Three marks carry every contract in Ves. You will meet them on types, functions 
 
 ## State of the compiler
 
-This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V, and for the Feather STM32F405. Nobody has run one on a physical board yet.
+This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V, and for two boards, the Feather STM32F405 and the Raspberry Pi Pico 2. It also builds for the RISC-V machine `virt` of the emulator QEMU. Nobody has run one on a physical board yet.
 
 It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.
 
 ## Reading order
 
 The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. The Reference lists every keyword, operator, claim and error code on one page each.
+
+To try a listing, type `ves new try FeatherF405` and put the listing in `try/src/main.ves`, in place of what is there. `ves build try` builds it. A listing that says it goes on from another one goes below that one in the same file. A listing that starts with `module` goes in the file named above it.
+
+The listings under "What goes wrong in C" are cut from longer programs, so some of them don't build alone. The whole programs are [on GitHub](https://github.com/kothar-systems/veslang-website/tree/main/cases).
