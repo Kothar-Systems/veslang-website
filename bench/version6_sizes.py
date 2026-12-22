@@ -12,7 +12,6 @@ import subprocess
 import sys
 
 import expect
-from run import size
 from version6 import BUILD, HERE, VES
 
 HELLO = """reactor Main {
@@ -71,7 +70,7 @@ def main():
         "build": round(min(times), 3),
         "compiler": pathlib.Path(VES).stat().st_size,
         "library": sum(files),
-        "hello": size(hello / "build" / "program"),
+        "hello": (hello / "build" / "program").stat().st_size,
     }
     (HERE / os.environ.get("OUT", "version6_sizes.json")).write_text(json.dumps(found) + "\n")
     print(found, [round(t, 3) for t in times])
