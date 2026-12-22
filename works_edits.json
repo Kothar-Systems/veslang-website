@@ -1,21 +1,9 @@
 [
  {
-  "part": "Types with rules, proofs, `when`, loops, promises",
-  "field": "missing",
-  "was": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 949 random programs in the run of 06:18 the build refused 38 for a divisor, a shift, an index or a number that does not fit, and 166 for a division on a secret, and 110 were skipped. A list that a row knows to be empty still asks for `ret` there",
-  "now": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 949 random programs it refused 38 for a divisor, a shift, an index or a number that does not fit, and 166 for a division on a secret, and 110 were skipped. A list that a row knows to be empty still asks for `ret` there"
- },
- {
   "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
   "field": "proven by",
   "was": "126 cases in the files `37_atomic_steps` and `56_locks_and_turned_bits` of tests/reference",
   "now": "126 cases"
- },
- {
-  "part": "Cryptography",
-  "field": "proven by",
-  "was": "82,643 of 82,643 known answers on x86-64 with the compiler of 05:21. With that of 04:59, 412,960 of 412,960 on the five processors together, and 304 of 304 checks of the machine code take one path whatever the key is",
-  "now": "82,713 of 82,713 known answers on each processor, 71 kinds of misuse refused, and 304 checks of the machine code, which take one path whatever the key is"
  },
  {
   "part": "`ves show` with five forms: ir, ast, rows, stack and layout",
@@ -54,24 +42,6 @@
   "now": "The reader ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
  },
  {
-  "part": "Types with rules, proofs, `when`, loops, promises",
-  "field": "proven by",
-  "was": "in the full test 203 of 203 programs on x86-64 and 198 of 198 on each of the other four processors, 3,539 of 3,539 cases of the reference, 592 of 592 programs that have to be refused, 326 of 326 documented cases and 21 of 21 examples. 9,600 random functions of shifts and masks gave the answers that Python worked out, and so did each of 635 random programs that ran",
-  "now": "203 programs on x86-64 and 198 on each of the other four processors, 3,539 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 9,600 random functions of shifts and masks and 635 random programs gave the answers that Python worked out"
- },
- {
-  "part": "Reactors, ports, timers, priorities, overrun, gap",
-  "field": "proven by",
-  "was": "226 of 226 board programs in the full test, random reactors with interrupts at up to 15 levels against a model in Python, and in the run of 06:18 714 programs with reactors, 989 with ports and 842 with reactions that come late, all like the model",
-  "now": "226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 714 with reactors, 989 with ports and 842 with reactions that come late"
- },
- {
-  "part": "Vector loops",
-  "field": "proven by",
-  "was": "`tests/programs/random/lanes.py`: 1,987 random programs, each built at 128, 256 and 512 bits, and 420 on the emulated STM32F405, 0 wrong. In the run of 06:18 257 programs, 0 wrong. The last run of `lanes.py` had 2,913 programs on x86-64, 554 on the emulated Feather and 3,313 on the other four processors, 0 wrong",
-  "now": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong"
- },
- {
   "part": "`ves check`, `ves build`, `ves fmt`, `ves report`, `ves value`",
   "field": "proven by",
   "was": "in the full test 18 of 18 command lines answer as they should, and 1,294 of 1,294 programs are the same after `ves fmt`",
@@ -94,12 +64,6 @@
   "field": "missing",
   "was": "Arithmetic on secret floats is refused. No report holds the count of 3,000 decimals. The report names no run of the 668,230 cases on Arm 64",
   "now": "Arithmetic on secret floats is refused. The 668,230 cases have no run on Arm 64"
- },
- {
-  "part": "Single owner values, release, lists of them",
-  "field": "proven by",
-  "was": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. In the run of 06:18, 355 of 1,044 were accepted and printed what they should",
-  "now": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. Of 1,044 more, 355 were accepted and printed what they should"
  },
  {
   "part": "Journals that survive a power cut",
@@ -150,18 +114,6 @@
   "now": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, a wait whose condition reads a field that a read clears, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
  },
  {
-  "part": "Values the compiler works out itself",
-  "field": "proven by",
-  "was": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. `tests/programs/random/values.py` makes such programs",
-  "now": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended"
- },
- {
-  "part": "Values the compiler works out itself",
-  "field": "missing",
-  "was": "The last of them, a value moved in front of a loop with the range of one row, was cured by 07:30, so few random programs have run since",
-  "now": "The last of the 11 was mended on 23 December, and few random programs have run since"
- },
- {
   "part": "`reserve`, a register the compiler leaves free",
   "field": "missing",
   "was": "No report gives the result of the last run",
@@ -192,12 +144,6 @@
   "now": "each register alone in a dense program, and all of them at once in every test program without an `asm` block"
  },
  {
-  "part": "Vector loops",
-  "field": "missing",
-  "was": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 257 programs of 06:18 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M",
-  "now": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
- },
- {
   "part": "Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule",
   "field": "proven by",
   "was": "105 cases in the file `13_outside_bits` of tests/reference",
@@ -220,5 +166,71 @@
   "field": "missing",
   "was": "No report holds this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction",
   "now": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
+ },
+ {
+  "part": "Types with rules, proofs, `when`, loops, promises",
+  "field": "proven by",
+  "was": "in the full test 203 of 203 programs on x86-64 and 198 of 198 on each of the other four processors, 3,542 of 3,542 cases of the reference, 592 of 592 programs that have to be refused, 326 of 326 documented cases and 21 of 21 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
+  "now": "203 programs on x86-64 and 198 on each of the other four processors, 3,542 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
+ },
+ {
+  "part": "Types with rules, proofs, `when`, loops, promises",
+  "field": "missing",
+  "was": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs in the run of 07:41 the build refused 48 that the test holds for right. It refused 176 more for a cause that the test expects, such as a fault that Python meets too or a division on a secret, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there",
+  "now": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
+ },
+ {
+  "part": "Cryptography",
+  "field": "proven by",
+  "was": "with the compiler of 07:40, 82,713 of 82,713 known answers on each of the five processors, and 71 of 71 wrong uses are refused. 304 of 304 checks of the machine code take one path whatever the key is, on Thumb, RISC-V and Arm 64. 348 searches of registers and stack find no secret at the end of a reaction",
+  "now": "82,713 of 82,713 known answers on each processor, and 71 of 71 wrong uses refused. 304 checks of the machine code on Thumb, RISC-V and Arm 64 take one path whatever the key is. 348 searches of registers and stack find no secret at the end of a reaction"
+ },
+ {
+  "part": "Cryptography",
+  "field": "missing",
+  "was": "Nothing has run on a chip, and nobody outside the project has audited it. 55 searches find something while a reaction still runs",
+  "now": "Nothing has run on a chip, and nobody outside the project has audited it. While a reaction still runs, 55 searches find something"
+ },
+ {
+  "part": "Reactors, ports, timers, priorities, overrun, gap",
+  "field": "proven by",
+  "was": "226 of 226 board programs in the full test, random reactors with interrupts at up to 15 levels against a model in Python, and in the run of 07:41 819 programs with reactors, 1,082 with ports, 910 with reactions that come late and 478 with interrupts at levels, all like the model",
+  "now": "226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 819 with reactors, 1,082 with ports, 910 with reactions that come late and 478 with interrupts at levels"
+ },
+ {
+  "part": "Faults and restarts, safe levels of output pins",
+  "field": "proven by",
+  "was": "restart and fault programs, 945 random programs with faults in the run of 07:41 like the model, register writes compared one by one in the emulator, and 137 cases of the reference that stop with V1515, because a fault would lose a value, bring it back or leave it changed",
+  "now": "restart and fault programs, 945 random programs with faults like the model, register writes compared one by one in the emulator, and 137 cases of the reference that stop with V1515, because a fault would lose a value, bring it back or leave it changed"
+ },
+ {
+  "part": "Vector loops",
+  "field": "proven by",
+  "was": "`tests/programs/random/lanes.py`: 1,987 random programs, each built at 128, 256 and 512 bits, and 420 on the emulated STM32F405, 0 wrong. In the run of 07:41 254 programs on x86-64, 0 wrong. An earlier large run had 2,913 programs on x86-64, 554 on the emulated Feather and 3,313 on the other four processors, 0 wrong",
+  "now": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong"
+ },
+ {
+  "part": "Vector loops",
+  "field": "missing",
+  "was": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 254 programs of 07:41 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M",
+  "now": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
+ },
+ {
+  "part": "Single owner values, release, lists of them",
+  "field": "proven by",
+  "was": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. In the run of 07:41 all 136 programs that follow the rules were accepted. Of 1,088 with a random change the build refused 813. The 275 others and the 136 ended every value once",
+  "now": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. All of 136 more that follow the rules were accepted. Of 1,088 with a random change the build refused 813, and the other 275 ended every value once"
+ },
+ {
+  "part": "Values the compiler works out itself",
+  "field": "proven by",
+  "was": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. `tests/programs/random/values.py` makes such programs, and in the run of 07:41 on x86-64 it found nothing wrong",
+  "now": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended, and random programs since then found nothing wrong"
+ },
+ {
+  "part": "Values the compiler works out itself",
+  "field": "missing",
+  "was": "The last of them, a value moved in front of a loop with the range of one row, was cured by 07:30. Short batches of the test on all five processors until 07:38 found nothing wrong. Neither these nor the log of 07:41 say how many programs ran",
+  "now": "The last of the 11 was mended on 23 December, and we kept no count of the random programs that have run since"
  }
 ]

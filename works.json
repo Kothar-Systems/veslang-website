@@ -4,8 +4,8 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "203 programs on x86-64 and 198 on each of the other four processors, 3,539 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 9,600 random functions of shifts and masks and 635 random programs gave the answers that Python worked out",
-   "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 949 random programs it refused 38 for a divisor, a shift, an index or a number that does not fit, and 166 for a division on a secret, and 110 were skipped. A list that a row knows to be empty still asks for `ret` there"
+   "proven by": "203 programs on x86-64 and 198 on each of the other four processors, 3,542 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
    "part": "Floats, `f32` and `f64`, the same bits on every processor",
@@ -17,19 +17,19 @@
    "part": "Units and frames of reference",
    "works on": "every target",
    "proven by": "the cases of the reference",
-   "missing": "`Transform` and frames as type arguments"
+   "missing": "`Transform` and frames as type arguments. A list literal or a `map` puts plain numbers into a vector that has a unit, and the build does not stop. One item of a vector has no frame"
   },
   {
    "part": "Single owner values, release, lists of them",
    "works on": "every target",
-   "proven by": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. Of 1,044 more, 355 were accepted and printed what they should",
+   "proven by": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. All of 136 more that follow the rules were accepted. Of 1,088 with a random change the build refused 813, and the other 275 ended every value once",
    "missing": "The build refuses a value held over a call that may fail for some other argument"
   },
   {
    "part": "Reactors, ports, timers, priorities, overrun, gap",
    "works on": "Linux and boards",
-   "proven by": "226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 714 with reactors, 989 with ports and 842 with reactions that come late",
-   "missing": "Of those random programs the build refused 4, and 6 were skipped"
+   "proven by": "226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 819 with reactors, 1,082 with ports, 910 with reactions that come late and 478 with interrupts at levels",
+   "missing": "Of the random programs with reactors and with late reactions the build refused 3, and 4 were skipped"
   },
   {
    "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
@@ -46,7 +46,7 @@
   {
    "part": "Faults and restarts, safe levels of output pins",
    "works on": "Linux and boards",
-   "proven by": "restart and fault programs, 1,077 random programs with faults like the model, register writes compared one by one in the emulator, and 137 cases of the reference that stop with V1515, because a fault would lose a value, bring it back or leave it changed",
+   "proven by": "restart and fault programs, 945 random programs with faults like the model, register writes compared one by one in the emulator, and 137 cases of the reference that stop with V1515, because a fault would lose a value, bring it back or leave it changed",
    "missing": "A reactor can have a limit of at most 1,024 faults. A fault of the core at a place without a check can still lose a value or bring one back"
   },
   {
@@ -124,8 +124,8 @@
   {
    "part": "Cryptography",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "82,713 of 82,713 known answers on each processor, 71 kinds of misuse refused, and 304 checks of the machine code, which take one path whatever the key is",
-   "missing": "No time was measured on a chip"
+   "proven by": "82,713 of 82,713 known answers on each processor, and 71 of 71 wrong uses refused. 304 checks of the machine code on Thumb, RISC-V and Arm 64 take one path whatever the key is. 348 searches of registers and stack find no secret at the end of a reaction",
+   "missing": "Nothing has run on a chip, and nobody outside the project has audited it. While a reaction still runs, 55 searches find something"
   },
   {
    "part": "Secrets never decide a branch, an address or a division",
@@ -316,8 +316,8 @@
   {
    "part": "Values the compiler works out itself",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended",
-   "missing": "The last of the 11 was mended on 23 December, and few random programs have run since"
+   "proven by": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended, and random programs since then found nothing wrong",
+   "missing": "The last of the 11 was mended on 23 December, and we kept no count of the random programs that have run since"
   },
   {
    "part": "Right machine code",

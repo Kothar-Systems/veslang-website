@@ -31,6 +31,8 @@ mixed: fixed32 of rpm = target_speed + supply
 
 `m per s` divides one unit by another. Units exist only during the build and take no bytes.
 
+The build doesn't catch every mix yet. A list literal or a `map` puts plain numbers into a vector that has a unit, and nothing stops it.
+
 ## Frames
 
 A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.
