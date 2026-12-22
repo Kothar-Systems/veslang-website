@@ -1986,38 +1986,36 @@ pre code {
     }
 }
 
-@media (max-width: 640px) {
-    .book .scroll table,
-    .book .scroll tbody,
-    .book .scroll tr,
-    .book .scroll td {
-        display: block;
-    }
+.book table.fold,
+.book table.fold tbody,
+.book table.fold tr,
+.book table.fold td {
+    display: block;
+}
 
-    .book .scroll thead {
-        display: none;
-    }
+.book table.fold thead {
+    display: none;
+}
 
-    .book .scroll tr {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--line);
-    }
+.book table.fold tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
 
-    .book .scroll tr:last-child {
-        border-bottom: 0;
-    }
+.book table.fold tr:last-child {
+    border-bottom: 0;
+}
 
-    .book .scroll td {
-        padding: 0 0 4px;
-        border: 0;
-    }
+.book table.fold td {
+    padding: 0 0 4px;
+    border: 0;
+}
 
-    .book .scroll tr:has(td:nth-child(3)) td + td::before {
-        content: attr(data-in);
-        display: block;
-        font: 13px/1.6 var(--mono);
-        color: var(--dim);
-    }
+.book table.fold tr:has(td:nth-child(3)) td + td::before {
+    content: attr(data-in);
+    display: block;
+    font: 13px/1.6 var(--mono);
+    color: var(--dim);
 }
 
 @media (max-width: 560px) {

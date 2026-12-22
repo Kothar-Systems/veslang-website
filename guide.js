@@ -35,6 +35,16 @@
     }
   });
 
+  var tables = [].slice.call(document.querySelectorAll(".scroll > table"));
+  function fit() {
+    tables.forEach(function (table) {
+      table.classList.remove("fold");
+      table.classList.toggle("fold", table.offsetWidth > table.parentNode.clientWidth);
+    });
+  }
+  window.addEventListener("resize", fit);
+  document.fonts.ready.then(fit);
+
   input.addEventListener("focus", load);
   input.addEventListener("input", load);
 
