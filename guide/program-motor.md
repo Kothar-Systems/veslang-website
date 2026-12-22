@@ -14,6 +14,8 @@ The loop runs every millisecond. It reads how far the wheel turned, moves the wa
 
 ## The board
 
+Make the project with `ves new motor FeatherF405`, and put `drive.ves` beside `main.ves` in `src`.
+
 ```ves project=motor file=programs/motor/board.ves title=src/main.ves
 ```
 
@@ -23,7 +25,7 @@ The direction pin switches at once, and a new duty waits for the next PWM period
 
 ## The test
 
-This runs the same `drive.ves` on Linux against a simulated motor. After three seconds the motor jams.
+This runs the same `drive.ves` on Linux against a simulated motor. Type `ves new motor_test`, copy `drive.ves` into its `src`, and put this in its `src/main.ves`. After three seconds the motor jams.
 
 ```ves project=motor file=programs/motor/test.ves title=src/main.ves
 ```
