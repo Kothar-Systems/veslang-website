@@ -12,7 +12,8 @@
 <title>A motor controller, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -129,7 +130,7 @@ height="40"></a>
 </span><span class="ln">        limit <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>old<span class="op">.</span>limit <span class="op">*</span> <span class="num">40</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p>A <code class="s">Speed</code> can't hold more than 4000, so no path through the program can set a higher one. <code class="s">Settings</code> is a <a href="journals.html">journal</a> that keeps the limit through a power loss.</p>
 <h2 id="wiring"><a href="#wiring">Wiring</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
@@ -146,7 +147,7 @@ height="40"></a>
 </span><span class="ln">    <span class="claim">input</span>
 </span><span class="ln">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p>The pins of the radio, the motor and the tachometer stand in one place. The build sets them up at boot.</p>
 <h2 id="receiving-a-packet"><a href="#receiving-a-packet">Receiving a packet</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">receive</span><span class="op">(</span>
@@ -186,7 +187,7 @@ height="40"></a>
 </span><span class="ln">    <span class="type">Pool</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>frames<span class="op">,</span> frame<span class="op">)</span>
 </span><span class="ln">    <span class="type">Nothing</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p>Every path gives the frame back to the pool. When the transfer is late, <code class="s">DMA::abort</code> returns the buffer and <code class="s">drop_frame</code> gives it back. When the checksum is wrong, <code class="s">keep_valid</code> has given it back already.</p>
 <h2 id="the-link"><a href="#the-link">The link</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Link</span> <span class="op">{</span>
@@ -214,7 +215,7 @@ height="40"></a>
 </span><span class="ln">        <span class="claim">cycles</span> <span class="num">3000</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p>On each start <code class="s">Link</code> sends the crash record of the last run, if there is one, so a report comes back from a board in the field. <code class="s">gap 1ms</code> states how often the interrupt can come, and <code class="s">cycles 3000</code> limits the work it does.</p>
 <h2 id="the-motor"><a href="#the-motor">The motor</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
@@ -252,7 +253,7 @@ height="40"></a>
 </span><span class="ln">        <span class="claim">energy</span> <span class="num">2uJ</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p>A command may interrupt the timer reaction, because priority 2 is more urgent than 4. <code class="s">deadline 500us</code> limits the time from the arrival of a command to the end of the reaction. The rule on <code class="s">measured</code> must hold after each one.</p>
 <h2 id="the-tachometer"><a href="#the-tachometer">The tachometer</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">interrupt</span> tach <span class="op">{</span>
@@ -262,7 +263,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Link</span><span class="op">.</span>commands <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>commands
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p><code class="s">pulses</code> is atomic, so the interrupt and <code class="s">Motor</code> may both touch it. <code class="s">Atomic::swap(pulses, 0)</code> reads the count and clears it in one step.</p>
 <h2 id="the-whole-file"><a href="#the-whole-file">The whole file</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -429,7 +430,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Link</span><span class="op">.</span>commands <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>commands
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="program-console.html"><span>Previous</span>A serial console by DMA</a>
 <a class="next" href="program-analog.html"><span>Next</span>An analog input module</a>

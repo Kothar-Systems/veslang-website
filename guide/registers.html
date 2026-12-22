@@ -12,7 +12,8 @@
 <title>Registers, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -180,7 +181,14 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>The build follows the writes and checks that <code class="s">start_usart</code> leaves the device in <code class="s">On</code>. Starting it twice stops the build, because the second call needs a device in <code class="s">Off</code>:</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln">
@@ -189,7 +197,7 @@ height="40"></a>
 </span><span class="ln hit">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 7 with <a href="../guide/errors.html#V0905">V0905</a>, a device passed in the wrong state.</p></figure>
+</span></code></pre><p class="stop">The build stops on line 14 with <a href="../guide/errors.html#V0905">V0905</a>, a device passed in the wrong state.</p></figure>
 <p>A function that takes <code class="s">USART in On</code> can't be called with a device nobody turned on.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="modules.html"><span>Previous</span>Modules</a>

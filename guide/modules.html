@@ -12,7 +12,8 @@
 <title>Modules, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -127,7 +128,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="fn">nibble_at</span><span class="op">(</span>value<span class="op">:</span> <span class="type">u64</span><span class="op">,</span> index<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> index <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">-&gt;</span> <span class="fn">wrap</span><span class="op">(</span>value <span class="op">&gt;&gt;</span> <span class="op">(</span>index <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0x0F</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p><code class="s">use</code> names a module and never a single item. A reader of <code class="s">Hex::digit</code> can always see where it came from.</p>
 <p>The library is modules too, such as <code class="s">DMA</code>, <code class="s">Memory</code>, <code class="s">Log</code> and <code class="s">GPIO</code>. The names in <code class="s">build.ves</code>, the chip module and <code class="s">Board</code> are visible in every file.</p>
 <h2 id="documentation"><a href="#documentation">Documentation</a></h2>

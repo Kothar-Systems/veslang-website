@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes the site from pages/, guide/ and programs/."""
 
+import hashlib
 import html
 import json
 import pathlib
@@ -37,7 +38,8 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title>
 <link rel="icon" href="{up}logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{up}fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="{up}style.css">
 </head>
 <body class="page-{kind}">
@@ -131,7 +133,13 @@ SAID = {
 }
 
 
-def listing(language, source, title="", mark="", stop="", up="", said=""):
+TODAY = {
+    key: one["verdict"]
+    for key, one in json.loads((ROOT / "guide" / "today.json").read_text()).items()
+}
+
+
+def listing(language, source, title="", mark="", stop="", up="", said="", yet=False):
     """One listing with its title, marked lines and the error that stops it."""
     marked = numbers(mark)
     foot = ""
@@ -148,6 +156,8 @@ def listing(language, source, title="", mark="", stop="", up="", said=""):
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
         kind += " stopped" if said.endswith("ves") else ""
+    if yet:
+        foot += '<p class="yet">Version 6 doesn\'t build this one yet.</p>'
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
     return (
@@ -220,9 +230,6 @@ def case(name):
     return f'<div class="pair proof">{left}{right}</div>'
 
 
-TODAY = [
-    one["verdict"] for one in json.loads((ROOT / "guide" / "today.json").read_text()).values()
-]
 BUGS = [
     ("key", "why", "A compare that leaks the key"),
     ("boeing787", "index", "A counter that runs out"),
@@ -279,13 +286,15 @@ def fences(text, up):
             held.append(case(words[1]))
             return f"\n\nHELD{len(held) - 1}HELD\n\n"
         opts = options(words[1]) if len(words) > 1 else {}
-        source = match.group(2)
+        source = whole = match.group(2)
         if "file" in opts:
             source = program(opts["file"], opts.get("lines"))
+            whole = program(opts["file"])
+        key = hashlib.sha1(whole.rstrip("\n").encode()).hexdigest()[:12]
         held.append(
             listing(
                 words[0], source, opts.get("title", ""), opts.get("mark", ""),
-                opts.get("stop", ""), up,
+                opts.get("stop", ""), up, yet=TODAY.get(key) == "not yet",
             )
         )
         return f"\n\nHELD{len(held) - 1}HELD\n\n"
@@ -319,7 +328,7 @@ def chapter(name):
     about = re.search(r"^> (.*)\n", text, re.M).group(1)
     text = re.sub(r"\A# .*\n> .*\n", "", text)
     for kind in ("builds", "stops"):
-        text = text.replace(f"TODAY_{kind.upper()}", str(TODAY.count(kind)))
+        text = text.replace(f"TODAY_{kind.upper()}", str(list(TODAY.values()).count(kind)))
     text, held = fences(text, "../")
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<table>", '<div class="scroll"><table>').replace(

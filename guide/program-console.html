@@ -12,7 +12,8 @@
 <title>A serial console by DMA, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -145,7 +146,7 @@ height="40"></a>
 <p><code class="s">DMA::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
 <p>Another reactor connects to the port:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">connect</span> <span class="type">Console</span><span class="op">.</span>bytes <span class="op">-&gt;</span> <span class="type">Parser</span><span class="op">.</span>bytes
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="commands.html"><span>Previous</span>Commands</a>
 <a class="next" href="program-motor.html"><span>Next</span>A motor controller</a>

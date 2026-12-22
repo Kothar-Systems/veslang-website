@@ -12,7 +12,8 @@
 <title>Reactors, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="page-guide">
@@ -174,7 +175,7 @@ height="40"></a>
 </span><span class="ln">        <span class="claim">energy</span> <span class="num">2uJ</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -295,7 +296,7 @@ height="40"></a>
 </span><span class="ln">        <span class="type">Crashlog</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>records<span class="op">,</span> uart<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <h2 id="raw-interrupts"><a href="#raw-interrupts">Raw interrupts</a></h2>
 <p>A raw interrupt runs outside the schedule, for timing too tight for a reactor. It may touch only atomic values, the devices it owns and <code class="s">send</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
@@ -305,7 +306,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
 <p><code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>

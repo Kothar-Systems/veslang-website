@@ -51,7 +51,14 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
 
 `DMA::circular` fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.
 
-```ves title=src/main.ves mark=19,22,26
+```ves title=src/main.ves mark=26,29,33
+start_usart(take usart: USART in Off, clock: Clock) = USART in On {
+    usart.baud = clamp(Clock::hertz(clock) / 115_200, u16)
+    usart.control.receive = true
+    usart.control.enable = true
+    usart
+}
+
 type Ring: dma [u8; 64] $ {
     region sram
 }
@@ -90,16 +97,27 @@ reactor Console {
 A receiver often needs several buffers in flight. A [pool](memory.html#pools) hands them out, and `DMA::abort` makes sure one comes back when a transfer runs late.
 
 ```ves
-collect_packet(
+type Frame: dma [u8; 64] $ {
+    region sram
+}
+
+first_byte(
     change channel: DMAChannel,
     change frames: Pool<Frame, 8>,
     usart: USART in On,
     take frame: Frame,
-) = Maybe<Packet> {
+) = Maybe<u8> {
     token = DMA::start(channel, frame, ref usart.data, 5)
     when wait token within 2000 cycles {
-        Done(bytes) -> keep_valid(frames, bytes)
-        Late -> drop_frame(frames, DMA::abort(token))
+        Done(bytes) -> {
+            first = validate(bytes[0])
+            Pool::give(frames, bytes)
+            Some(first)
+        }
+        Late -> {
+            Pool::give(frames, DMA::abort(token))
+            Nothing
+        }
     }
 }
 ```
