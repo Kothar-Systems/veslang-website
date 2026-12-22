@@ -71,7 +71,7 @@ error[V0420]: scale can take 18 cycles, and its limit is 12
 | `energy` | A model of the board. |
 | `deadline` | The time from the trigger of a reaction to its end. |
 
-The cycle count adds the longest time of each instruction on the longest path. `deadline` stops the build for now, with a message that nothing checks it yet. `energy` needs the energy file of your board.
+The cycle count adds the longest time of each instruction on the longest path. `deadline` uses the same table of cycles, and [Priority and deadlines](reactors.html#priority-and-deadlines) has an example. `energy` needs the energy file of your board.
 
 ## The report
 

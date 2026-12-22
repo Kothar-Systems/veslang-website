@@ -41,7 +41,7 @@
 
 | Module | Members |
 |---|---|
-| `Log` | `info` `warn` |
+| `Log` | `info` `warn` `error` |
 | `GPIO` | `high` `low` `toggle` `read` |
 | `ADC` | `start` `read` |
 | `Encoder` | `start` `moved` |
@@ -74,9 +74,10 @@ Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `All
 
 All 72,242 test cases give the right answer on x86-64, and on 32 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.
 
+When a function that touches a secret returns to one that doesn't, the build clears the registers and the stack it used.
+
 Know this before you use it:
 
 - The tests live with the compiler, so you can't run them yet.
 - Nobody outside the project has audited it.
 - It hasn't run on a physical chip.
-- On Cortex-M and RISC-V the compiler can still leave a copy of a key in memory.

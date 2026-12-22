@@ -83,14 +83,14 @@ def project(name):
     return "builds", ""
 
 
-def attempt(sources, stop, level):
+def attempt(sources, stop, settings):
     """Builds the last listing with those before it, and gives a verdict and the first message."""
     first = ""
     home = file_of(sources[-1])
     beside = [x for x in sources[:-1] if file_of(x) == home]
     shift = sum(len(x.split("\n")) + 1 for x in beside)
     for build in (BUILD, BOARD):
-        build = build.replace("proof = Errors", f"proof = {level}")
+        build = build.replace("proof = Errors", settings)
         code, codes, said = check(sources, build)
         if stop:
             want, line = stop.split(":")
@@ -116,19 +116,19 @@ def name_of(listing, users):
     return (used or names)[0]
 
 
-def judge(source, above, stop, level):
+def judge(source, above, stop, settings):
     """Gives builds, stops, gap or not yet, the first message, and the listings it goes on from."""
-    verdict, first = attempt([source], stop, level)
+    verdict, first = attempt([source], stop, settings)
     if verdict:
         return verdict, "", []
-    verdict, later = attempt([*above, source], stop, level)
+    verdict, later = attempt([*above, source], stop, settings)
     if not verdict:
         first = later or first
         return "gap" if first == "it builds" else "not yet", first, []
     needed = list(above)
     for one in above:
         fewer = [x for x in needed if x != one]
-        if attempt([*fewer, source], stop, level)[0]:
+        if attempt([*fewer, source], stop, settings)[0]:
             needed = fewer
     return verdict, "", [name_of(x, [source, *needed[at + 1 :]]) for at, x in enumerate(needed)]
 
@@ -164,9 +164,11 @@ def main():
                 continue
             stop = re.search(r"stop=(V\d+:\d+)", options)
             level = re.search(r"level=(\w+)", options)
-            verdict, first, needs = judge(
-                source, above, stop and stop.group(1), level.group(1) if level else "Errors"
-            )
+            settings = f"proof = {level.group(1) if level else 'Errors'}"
+            unprotected = re.search(r"unprotected=(\w+)", options)
+            if unprotected:
+                settings += f",\n    unprotected = [{unprotected.group(1)}]"
+            verdict, first, needs = judge(source, above, stop and stop.group(1), settings)
             key = hashlib.sha1(source.encode()).hexdigest()[:12]
             found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
             if needs:

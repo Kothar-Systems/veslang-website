@@ -164,7 +164,35 @@ connect Motor.reports -> Display.reports
 
 ## Priority and deadlines
 
-Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. `deadline 500us` will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.
+Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.
+
+`deadline` limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:
+
+```ves stop=V0427:7
+reactor Blinky {
+    owns led: Pin = Board::led
+
+    on every 10ms {
+        GPIO::toggle(led)
+    } $ {
+        deadline 1us
+    }
+}
+```
+
+With `deadline 500us` it builds, and `ves report` lists where the time goes:
+
+```text
+Deadlines, from the trigger to the end
+    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
+    the time of a device access is printed nowhere and was not measured
+    309  what is left of the start of the program
+    76  Blinky on every 10ms
+    168  a round of the schedule that moves the time on
+    73  the interrupt of the clock
+```
+
+Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 
@@ -172,7 +200,14 @@ Priority 0 is the most urgent. A reaction with a smaller number may interrupt on
 
 A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, `on start` runs again and its journal is read back. The other reactors keep running.
 
-A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. The output pins of a failed reactor go low before it starts again.
+A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. `output high` sets that level, and `fault high` or `fault low` names another one for after a fault:
+
+```ves
+power_latch: Pin = pb5 $ {
+    output
+    fault high
+}
+```
 
 `build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
 

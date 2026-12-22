@@ -238,7 +238,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td><code class="s">Log</code></td>
-<td><code class="s">info</code> <code class="s">warn</code></td>
+<td><code class="s">info</code> <code class="s">warn</code> <code class="s">error</code></td>
 </tr>
 <tr>
 <td><code class="s">GPIO</code></td>
@@ -336,12 +336,12 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>All 72,242 test cases give the right answer on x86-64, and on 32 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.</p>
+<p>When a function that touches a secret returns to one that doesn't, the build clears the registers and the stack it used.</p>
 <p>Know this before you use it:</p>
 <ul>
 <li>The tests live with the compiler, so you can't run them yet.</li>
 <li>Nobody outside the project has audited it.</li>
 <li>It hasn't run on a physical chip.</li>
-<li>On Cortex-M and RISC-V the compiler can still leave a copy of a key in memory.</li>
 </ul>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="claims.html"><span>Previous</span>Claims</a>

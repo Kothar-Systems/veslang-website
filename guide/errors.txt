@@ -30,11 +30,13 @@ V0219 a ghost value read by code that runs
 V0220 a part of a value changed where the change would outlive a fault
 V0221 a warning: a function for any type, or one that takes functions, that nothing calls and nothing checks
 V0222 a warning: a range `0..(n -| 1)`, which still holds 0 when `n` is 0
+V0223 a warning: a `var` of a reactor that nothing changes
 ## Branches and choices
 V0301 two rows that match one value
 V0302 a value that no row matches
 V0303 a value that the cases of a choice do not cover
 V0304 two cases of a choice that hold one value
+V0305 a guard that changes something, sends, waits or leaves
 V0306 a pattern outside a `when` that may not match
 V0308 a choice that uses the name of a library case
 V0309 two cases with one tag value
@@ -139,7 +141,7 @@ V1510 a value that comes back to its sender in the same instant
 V1511 a trigger that arrives while its reaction still runs, under `overrun fault`, found at run time
 V1512 two reactions of one reactor on the same trigger
 V1513 an atomic value read and then written in two steps
-V1514 a timer or an input reaction more urgent than an interrupt of the program
+V1514 a fifth level of timers and inputs above an interrupt, or a chip with no spare line for one
 V1515 a linear value that a fault in the reaction would lose or bring back
 ## The project and build time
 V1601 two regions that overlap
@@ -150,6 +152,7 @@ V1605 a field of `build.ves` that the target does not take
 V1606 a watchdog that would reset the board, because a reactor it needs may not run in time
 V1609 a folder with no `build.ves`, a `build.ves` with no `Project`, or an entry file that is not there
 V1610 a flash region that starts where the vector table can't stand
+V1611 a region that reaches past the memory of the chip
 V1701 a generator that declares a name its caller did not give
 V1702 a build time call that runs out of steps
 V1703 a `check` that is false
@@ -160,3 +163,5 @@ V1802 a journal that does not fit the sectors of its region
 V1803 a claim, a version or a `migrate` line of a journal in the wrong form
 V1804 a journal used with another region than its own, found at run time
 V1805 a commit that kept nothing and whose result nothing reads, found at run time
+## The compiler
+V9001 a fault of the compiler itself, as are V9002 and V9003

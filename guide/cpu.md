@@ -47,7 +47,7 @@ Names inside the block refer to Ves values and functions.
 
 ## C
 
-```ves
+```ves unprotected=vendor_crc
 extern c "libvendor.a" {
     vendor_crc(data: [u8; ..64], size: usize) = u32 $ {
         stack 312
@@ -61,7 +61,9 @@ checked_crc(data: [u8; ..64]) = u32 {
 }
 ```
 
-C calls don't work yet, and the build stops at the first one. A C function will need a stack figure, since the build can't see inside it, and what it returns will be untrusted.
+C calls don't work yet. The build can't link a C library, so it stops at the first call with [V0807](errors.html#V0807).
+
+The declaration is checked already. A C function needs a stack figure, since the build can't see inside it, and what it returns is untrusted. It can also write to any memory, so `build.ves` has to name it, as `unprotected = [vendor_crc]`. Without that line the build stops with [V0805](errors.html#V0805).
 
 ## The GPU
 

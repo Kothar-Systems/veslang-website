@@ -9,9 +9,12 @@ These work today. Leave the folder out to use the one you're in.
 |---|---|
 | `ves check blinky` | Finds types and proofs. Writes no code. |
 | `ves build blinky` | Writes the program to `blinky/build/program`. |
-| `ves run hello` | Builds a Linux program and starts it. |
+| `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU. |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
 | `ves show blinky severity` | Prints the intermediate code of a function. |
+| `ves show rows blinky --function severity` | Prints each `when` of a function and the values its last row takes. |
+| `ves show stack blinky --function severity` | Prints the deepest way down from a function, with the bytes each one holds. |
+| `ves show layout blinky --function severity` | Prints where each field lies in the types a function works with. |
 | `ves value build.ves` | Prints the values of a file as JSON. |
 | `ves report blinky` | Prints memory, stack, and the bytes and cycles of each function. |
 | `ves new blinky FeatherF405` | Makes a project that builds at once. |
@@ -19,6 +22,8 @@ These work today. Leave the folder out to use the one you're in.
 | `ves serve` | Answers an editor. |
 
 Add `all` after a command to see every error. Without it you get the first ones.
+
+`ves run` builds for the 168 MHz clock of the emulator. Run `ves build` again before you load a board.
 
 These are on the way:
 

@@ -134,6 +134,7 @@ height="40"></a>
 <div id="V0220"><dt>V0220</dt><dd>A part of a value changed where the change would outlive a fault.</dd></div>
 <div id="V0221"><dt>V0221</dt><dd>A warning: a function for any type, or one that takes functions, that nothing calls and nothing checks.</dd></div>
 <div id="V0222"><dt>V0222</dt><dd>A warning: a range <code class="s">0..(n -| 1)</code>, which still holds 0 when <code class="s">n</code> is 0.</dd></div>
+<div id="V0223"><dt>V0223</dt><dd>A warning: a <code class="s">var</code> of a reactor that nothing changes.</dd></div>
 </dl>
 <h2 id="branches-and-choices"><a href="#branches-and-choices">Branches and choices</a></h2>
 <dl class="codes">
@@ -141,6 +142,7 @@ height="40"></a>
 <div id="V0302"><dt>V0302</dt><dd>A value that no row matches.</dd></div>
 <div id="V0303"><dt>V0303</dt><dd>A value that the cases of a choice do not cover.</dd></div>
 <div id="V0304"><dt>V0304</dt><dd>Two cases of a choice that hold one value.</dd></div>
+<div id="V0305"><dt>V0305</dt><dd>A guard that changes something, sends, waits or leaves.</dd></div>
 <div id="V0306"><dt>V0306</dt><dd>A pattern outside a <code class="s">when</code> that may not match.</dd></div>
 <div id="V0308"><dt>V0308</dt><dd>A choice that uses the name of a library case.</dd></div>
 <div id="V0309"><dt>V0309</dt><dd>Two cases with one tag value.</dd></div>
@@ -263,7 +265,7 @@ height="40"></a>
 <div id="V1511"><dt>V1511</dt><dd>A trigger that arrives while its reaction still runs, under <code class="s">overrun fault</code>, found at run time.</dd></div>
 <div id="V1512"><dt>V1512</dt><dd>Two reactions of one reactor on the same trigger.</dd></div>
 <div id="V1513"><dt>V1513</dt><dd>An atomic value read and then written in two steps.</dd></div>
-<div id="V1514"><dt>V1514</dt><dd>A timer or an input reaction more urgent than an interrupt of the program.</dd></div>
+<div id="V1514"><dt>V1514</dt><dd>A fifth level of timers and inputs above an interrupt, or a chip with no spare line for one.</dd></div>
 <div id="V1515"><dt>V1515</dt><dd>A linear value that a fault in the reaction would lose or bring back.</dd></div>
 </dl>
 <h2 id="the-project-and-build-time"><a href="#the-project-and-build-time">The project and build time</a></h2>
@@ -276,6 +278,7 @@ height="40"></a>
 <div id="V1606"><dt>V1606</dt><dd>A watchdog that would reset the board, because a reactor it needs may not run in time.</dd></div>
 <div id="V1609"><dt>V1609</dt><dd>A folder with no <code class="s">build.ves</code>, a <code class="s">build.ves</code> with no <code class="s">Project</code>, or an entry file that is not there.</dd></div>
 <div id="V1610"><dt>V1610</dt><dd>A flash region that starts where the vector table can't stand.</dd></div>
+<div id="V1611"><dt>V1611</dt><dd>A region that reaches past the memory of the chip.</dd></div>
 <div id="V1701"><dt>V1701</dt><dd>A generator that declares a name its caller did not give.</dd></div>
 <div id="V1702"><dt>V1702</dt><dd>A build time call that runs out of steps.</dd></div>
 <div id="V1703"><dt>V1703</dt><dd>A <code class="s">check</code> that is false.</dd></div>
@@ -286,6 +289,10 @@ height="40"></a>
 <div id="V1803"><dt>V1803</dt><dd>A claim, a version or a <code class="s">migrate</code> line of a journal in the wrong form.</dd></div>
 <div id="V1804"><dt>V1804</dt><dd>A journal used with another region than its own, found at run time.</dd></div>
 <div id="V1805"><dt>V1805</dt><dd>A commit that kept nothing and whose result nothing reads, found at run time.</dd></div>
+</dl>
+<h2 id="the-compiler"><a href="#the-compiler">The compiler</a></h2>
+<dl class="codes">
+<div id="V9001"><dt>V9001</dt><dd>A fault of the compiler itself, as are V9002 and V9003.</dd></div>
 </dl>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="library.html"><span>Previous</span>Library</a>

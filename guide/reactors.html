@@ -325,11 +325,37 @@ height="40"></a>
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
 </span></code></pre></figure>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
-<p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.</p>
+<p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.</p>
+<p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit">        <span class="claim">deadline</span> <span class="num">1us</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 7 with <a href="../guide/errors.html#V0427">V0427</a>, a deadline not met.</p></figure>
+<p>With <code class="s">deadline 500us</code> it builds, and <code class="s">ves report</code> lists where the time goes:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">Deadlines, from the trigger to the end
+</span><span class="ln">    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
+</span><span class="ln">    the time of a device access is printed nowhere and was not measured
+</span><span class="ln">    309  what is left of the start of the program
+</span><span class="ln">    76  Blinky on every 10ms
+</span><span class="ln">    168  a round of the schedule that moves the time on
+</span><span class="ln">    73  the interrupt of the clock
+</span></code></pre></figure>
+<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
-<p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. The output pins of a failed reactor go low before it starts again.</p>
+<p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. <code class="s">output high</code> sets that level, and <code class="s">fault high</code> or <code class="s">fault low</code> names another one for after a fault:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">power_latch<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">output</span>
+</span><span class="ln">    <span class="claim">fault</span> high
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
 <p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>, 1 KiB at the end of the RAM for example:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>

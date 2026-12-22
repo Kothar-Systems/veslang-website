@@ -121,7 +121,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">ves run hello</code></td>
-<td>Builds a Linux program and starts it.</td>
+<td>Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU.</td>
 </tr>
 <tr>
 <td><code class="s">ves fmt blinky</code></td>
@@ -130,6 +130,18 @@ height="40"></a>
 <tr>
 <td><code class="s">ves show blinky severity</code></td>
 <td>Prints the intermediate code of a function.</td>
+</tr>
+<tr>
+<td><code>ves show rows blinky --function severity</code></td>
+<td>Prints each <code class="s">when</code> of a function and the values its last row takes.</td>
+</tr>
+<tr>
+<td><code>ves show stack blinky --function severity</code></td>
+<td>Prints the deepest way down from a function, with the bytes each one holds.</td>
+</tr>
+<tr>
+<td><code>ves show layout blinky --function severity</code></td>
+<td>Prints where each field lies in the types a function works with.</td>
 </tr>
 <tr>
 <td><code class="s">ves value build.ves</code></td>
@@ -154,6 +166,7 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>Add <code class="s">all</code> after a command to see every error. Without it you get the first ones.</p>
+<p><code class="s">ves run</code> builds for the 168 MHz clock of the emulator. Run <code class="s">ves build</code> again before you load a board.</p>
 <p>These are on the way:</p>
 <div class="scroll"><table>
 <thead>
