@@ -42,7 +42,10 @@
 | Module | Members |
 |---|---|
 | `Log` | `info` `warn` |
-| `GPIO` | `high` `low` |
+| `GPIO` | `high` `low` `toggle` `read` |
+| `ADC` | `start` `read` |
+| `Button` | `step` |
+| `SoftwareWatchdog` | `watch` `report` `end_period` |
 | `Atomic` | `add` `swap` |
 | `DMA` | `start` `abort` `circular` |
 | `Memory` | `read` `read_at` `read_bytes` `read_array` `view` `write` `fill_after` |

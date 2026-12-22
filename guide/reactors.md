@@ -174,6 +174,8 @@ Priority 0 is the most urgent. A reaction with a smaller number may interrupt on
 
 A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, `on start` runs again and its journal is read back. The other reactors keep running.
 
+A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. The output pins of a failed reactor go low before it starts again.
+
 `build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
 
 Crash records aren't built yet. One will hold the registers, the rule, the value and the reaction, and survive the reset, so that a reactor can send it on the next boot:

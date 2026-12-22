@@ -85,7 +85,7 @@ A function argument is always inlined. It can't be stored, returned or called th
 
 ## Pure functions
 
-A function with no hardware in its parameters and no `change` or `take` can have no effect. The build marks it pure and may run it during the build. A capability, such as a device, a pin or a region of memory, must appear in the signature of any function that uses it.
+A function with no hardware in its parameters and no `change` or `take` can have no effect. The build marks it pure and may run it during the build. Pass a device, a pin or a region of memory as a parameter, so the signature names what the function uses.
 
 ```ves
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)

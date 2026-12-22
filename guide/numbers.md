@@ -70,8 +70,8 @@ add_reading(total: u16, more: u16) = Maybe<u16> {
 | Form | What it does |
 |---|---|
 | `x as T` | Checks that `x` fits, and faults if it does not. |
-| `wrap(x, T)` | Keeps the low bits that fit. |
-| `clamp(x, T)` | Limits `x` to the range of `T`. |
+| `wrap(x, T)` | Keeps the low bits that fit. In a type with a range it goes round the range, so with `200..1000` it turns 100 into 901. |
+| `clamp(x, T)` | Limits `x` to the range of `T`. Use it for a heater level or a duty. |
 | `bits(x, T)` | Reads the same bits as a type of the same width. |
 
 ```ves

@@ -24,7 +24,7 @@ CHIPS = [
         [
             ("BBC micro:bit", "nRF51, Cortex-M0", "ELF", "works"),
             ("STM32F100", "Cortex-M3", "ELF", "works"),
-            ("STM32F405", "Cortex-M4F", "ELF", "works"),
+            ("STM32F405", "Cortex-M4F", "ELF", "six"),
             ("Arm MPS2 AN505", "Cortex-M33", "ELF", "works"),
             ("Arm MPS3 AN547", "Cortex-M55", "ELF", "works"),
             ("Raspberry Pi Pico", "RP2040, Cortex-M0+", "UF2", "builds"),

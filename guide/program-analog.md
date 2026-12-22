@@ -1,6 +1,8 @@
 # An analog input module
 > A documented module that reads the ADC, with limits on time, cycles and stack.
 
+The chip module has `ADC::start` and `ADC::read` for this job. This page writes its own version of the second.
+
 This module reads one channel of the ADC. It shows a public interface with its documentation, its rule and its limits in one file.
 
 ```ves file=analog.ves title=src/sensors/analog.ves

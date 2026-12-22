@@ -45,7 +45,13 @@ build: Project = Project {
 }
 ```
 
-`ves build` in that folder writes the image to `build/program`. Nobody has run it on a physical Feather yet. [Projects](projects.html) explains each line.
+`ves build` in that folder writes the image to `build/program`. It's an ELF file. To load it, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:
+
+```sh
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
+```
+
+Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The vector table gets lost, and the chip won't start. [Projects](projects.html) explains each line.
 
 ## Echo
 

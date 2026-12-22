@@ -63,7 +63,7 @@ height="40"></a>
 <ul>
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html" aria-current="page">Chips and boards</a>
-<ul><li><a href="#the-chip-module">The chip module</a></li><li><a href="#the-board-module">The board module</a></li><li><a href="#your-own-wiring">Your own wiring</a></li><li><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></li></ul></li>
+<ul><li><a href="#the-chip-module">The chip module</a></li><li><a href="#the-board-module">The board module</a></li><li><a href="#the-pins-of-the-feather">The pins of the Feather</a></li><li><a href="#your-own-wiring">Your own wiring</a></li><li><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></li></ul></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -128,6 +128,51 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
+<h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
+<p>The code uses the names of the chip, and the board has other names printed on it. This is <a href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit's list</a>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>On the board</th>
+<th>In Ves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RX, TX</td>
+<td><code class="s">pb11</code>, <code class="s">pb10</code></td>
+</tr>
+<tr>
+<td>SDA, SCL</td>
+<td><code class="s">pb7</code>, <code class="s">pb6</code></td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td><code class="s">pc7</code>, <code class="s">pc6</code></td>
+</tr>
+<tr>
+<td>9, 10</td>
+<td><code class="s">pb8</code>, <code class="s">pb9</code></td>
+</tr>
+<tr>
+<td>11, 12, 13</td>
+<td><code class="s">pc3</code>, <code class="s">pc2</code>, <code class="s">pc1</code></td>
+</tr>
+<tr>
+<td>SCK, MISO, MOSI</td>
+<td><code class="s">pb13</code>, <code class="s">pb14</code>, <code class="s">pb15</code></td>
+</tr>
+<tr>
+<td>A0 to A3</td>
+<td><code class="s">pa4</code>, <code class="s">pa5</code>, <code class="s">pa6</code>, <code class="s">pa7</code></td>
+</tr>
+<tr>
+<td>A4, A5</td>
+<td><code class="s">pc4</code>, <code class="s">pc5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Pin 13 is also the red LED.</p>
 <h2 id="your-own-wiring"><a href="#your-own-wiring">Your own wiring</a></h2>
 <p>A program names extra wiring the same way.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">radio<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>

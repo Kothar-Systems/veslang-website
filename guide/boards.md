@@ -39,6 +39,23 @@ module Boards::FeatherF405 {
 
 At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
 
+## The pins of the Feather
+
+The code uses the names of the chip, and the board has other names printed on it. This is [Adafruit's list](https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts):
+
+| On the board | In Ves |
+|---|---|
+| RX, TX | `pb11`, `pb10` |
+| SDA, SCL | `pb7`, `pb6` |
+| 5, 6 | `pc7`, `pc6` |
+| 9, 10 | `pb8`, `pb9` |
+| 11, 12, 13 | `pc3`, `pc2`, `pc1` |
+| SCK, MISO, MOSI | `pb13`, `pb14`, `pb15` |
+| A0 to A3 | `pa4`, `pa5`, `pa6`, `pa7` |
+| A4, A5 | `pc4`, `pc5` |
+
+Pin 13 is also the red LED.
+
 ## Your own wiring
 
 A program names extra wiring the same way.

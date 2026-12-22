@@ -133,7 +133,10 @@ height="40"></a>
 </span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">ves build</code> in that folder writes the image to <code class="s">build/program</code>. Nobody has run it on a physical Feather yet. <a href="projects.html">Projects</a> explains each line.</p>
+<p><code class="s">ves build</code> in that folder writes the image to <code class="s">build/program</code>. It's an ELF file. To load it, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
+</span></code></pre></figure>
+<p>Nobody has done this on a physical Feather yet. Don't turn the file into a <code class="s">.bin</code> with <code class="s">objcopy</code> for the USB loader. The vector table gets lost, and the chip won't start. <a href="projects.html">Projects</a> explains each line.</p>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
 <p>This reactor sends back every byte it receives, at 115,200 bits per second.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>

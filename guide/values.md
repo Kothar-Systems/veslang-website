@@ -68,10 +68,12 @@ A bare literal has no type of its own. It takes one from where it goes: a typed 
 | Time | `500ms`, `40us`, `1s` |
 | Size | `2KiB`, `1MiB` |
 | Energy | `40uJ` |
-| Cycles | `200 cycles` |
+| Cycles | `200 cycles`, after `within` in a `wait` |
 | Text | `"speed {speed}"` |
 | Array | `[0x7E, 0x01, 0x02]` |
 | Tuple | `(high, low)` |
+
+A time is a whole count of nanoseconds. `60s` is 60,000,000,000 and no `u32` holds that, so `ticks > 60s` is never true for a `u32`. Keep a time in a `u64`.
 
 ## Values with no first value
 
