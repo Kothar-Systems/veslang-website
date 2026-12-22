@@ -30,7 +30,7 @@
 | `keep(list, f)` | The items where `f` holds, in a `Bounded`. |
 | `find(list, f)` | The first item where `f` holds, as a `Maybe`. |
 | `any` `all` `count` | Test the items. |
-| `sum` `min` `max` | Of a list. For two values, write `min([a, b])`. |
+| `sum` `min` `max` | Of a list. `min(a, b)` and `max(a, b)` take two values. |
 | `zip` `enumerate` | Pair items with another list, or with their index. |
 | `send(port, value)` | Puts a value on an output port. |
 | `validate(value)` | Accepts an untrusted value. |
@@ -45,7 +45,7 @@
 | `GPIO` | `high` `low` `toggle` `read` |
 | `ADC` | `start` `read` |
 | `Encoder` | `start` `moved` |
-| `Button` | `step` |
+| `Button` | `open` `step` |
 | `SoftwareWatchdog` | `watch` `report` `end_period` |
 | `Atomic` | `add` `swap` |
 | `DMA` | `start` `abort` `circular` |
@@ -59,7 +59,13 @@ Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `All
 
 ## Cryptography
 
-`library/crypto` is written in Ves alone and runs on every target from one source.
+`library/crypto` is written in Ves alone and runs on every target from one source. A program names the module it uses, with `Crypto::` in front:
+
+```ves
+use Crypto::SHA256
+
+check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
+```
 
 | Part | Modules |
 |---|---|

@@ -357,7 +357,20 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
-<p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>, 1 KiB at the end of the RAM for example:</p>
+<p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>. Two regions can't overlap, so its 1 KiB comes from the end of <code class="s">sram</code>:</p>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
+</span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">111KiB</span> <span class="op">}</span>
+</span><span class="ln">noinit<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2001_BC00</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1KiB</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
+</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
+</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> noinit<span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>This reactor sends the record:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit

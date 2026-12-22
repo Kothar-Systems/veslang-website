@@ -102,6 +102,7 @@ height="40"></a>
 <h1>A first program</h1>
 <p class="about">Blinky line by line, then a program that echoes a serial port.</p>
 <h2 id="blinky"><a href="#blinky">Blinky</a></h2>
+<p>Type <code>ves new blinky FeatherF405</code>. It makes a folder <code class="s">blinky</code> with the two files of this page, a small <code class="s">src/main.ves</code> and a <code class="s">build.ves</code>. Put this in <code class="s">src/main.ves</code>:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
@@ -121,7 +122,7 @@ height="40"></a>
 <p><code class="s">on every 500ms</code> is a reaction. The build turns it into a timer and a schedule. The reactions of one reactor never overlap, so <code class="s">lit</code> needs no lock.</p>
 <p><code class="s">when lit</code> is the only way to branch. It lists what happens for <code class="s">true</code> and for <code class="s">false</code>, and leaving one out stops the build.</p>
 <h2 id="the-project-file"><a href="#the-project-file">The project file</a></h2>
-<p>A project needs a <code class="s">build.ves</code> beside the <code class="s">src</code> folder. This one is enough for Blinky:</p>
+<p>A project needs a <code class="s">build.ves</code> beside the <code class="s">src</code> folder. <code class="s">ves new</code> wrote one, and this one adds what to do after a fault:</p>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
 </span><span class="ln">
@@ -133,12 +134,14 @@ height="40"></a>
 </span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">ves build</code> in that folder writes the image to <code class="s">build/program</code>. It's an ELF file. To load it, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:</p>
+<p><code class="s">ves build</code> in the folder <code class="s">blinky</code> writes the image to <code class="s">build/program</code>. When it works it prints one line, with a count of functions and operations. The image is an ELF file.</p>
+<p>With no board you can still start it: <code class="s">ves run</code> runs it in the emulator QEMU. Blinky prints nothing there, and Ctrl+C ends it.</p>
+<p>To load it on a board, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
 </span></code></pre></figure>
-<p>Nobody has done this on a physical Feather yet. Don't turn the file into a <code class="s">.bin</code> with <code class="s">objcopy</code> for the USB loader. The vector table gets lost, and the chip won't start. <a href="projects.html">Projects</a> explains each line.</p>
+<p>Nobody has done this on a physical Feather yet. Don't turn the file into a <code class="s">.bin</code> with <code class="s">objcopy</code> for the USB loader. The vector table gets lost, and the chip won't start. <a href="projects.html">Projects</a> explains each line of <code class="s">build.ves</code>.</p>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
-<p>This reactor sends back every byte it receives, at 115,200 bits per second.</p>
+<p>This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with <code class="s">ves new echo FeatherF405</code>. In <code class="s">ves run</code>, what you type goes to the UART, and what comes back is on your screen.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
@@ -159,12 +162,14 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p><code class="s">Board::console</code> is the UART on the RX and TX pins, and <code class="s">apb1_clock</code> is the clock that feeds it. Both names come with the board and its chip.</p>
 <p><code class="s">on start</code> runs once at boot, and again after the reactor restarts. Assigning a field of <code class="s">uart</code> writes the register, at its own width, once and in order.</p>
 <p><code class="s">on interrupt usart3</code> runs on that interrupt line. The build makes the vector table from these lines.</p>
 <p><code>wait uart.status.received within 100 cycles</code> polls the flag for at most 100 cycles. It gives <code class="s">Done</code> when the flag was set and <code class="s">Late</code> when the time ran out. A wait with no limit does not exist in Ves.</p>
-<p>The register layout says that <code class="s">data</code> may be read only after <code class="s">status.received</code>. Reading it with no wait stops the build:</p>
+<p>The register layout says that <code class="s">data</code> may be read only after <code class="s">status.received</code>. Reading it with no wait stops the build. Put this function below <code class="s">Echo</code> to see it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">read_now</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="op">-&gt;</span> usart<span class="op">.</span>data
 </span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0901">V0901</a>, a field read before a wait on the flag it names with <code class="s">after</code>.</p></figure>
+<p><code class="s">change</code> lets the function use the device and <code class="s">USART in On</code> is a UART that is switched on. <code class="s">untrusted</code> marks a byte from outside. <a href="functions.html#passing-a-parameter">Functions</a>, <a href="registers.html#states">Registers</a> and <a href="outside-data.html#untrusted-values">Outside data</a> explain them.</p>
 <h2 id="next"><a href="#next">Next</a></h2>
 <p><a href="projects.html">Projects</a> covers the folder a program lives in and the file that replaces the linker script.</p>
 <nav class="turn" aria-label="Chapters">

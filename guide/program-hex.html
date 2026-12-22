@@ -100,7 +100,7 @@ height="40"></a>
 <main id="main">
 <h1>A Linux program</h1>
 <p class="about">The same language as a process on x86-64 Linux.</p>
-<p><code class="s">target = LinuxX86_64</code> builds a program that runs as a process. It has no board and no interrupt lines. The target gives <code class="s">stdout</code> and the <code class="s">Linux</code> module.</p>
+<p><code class="s">target = LinuxX86_64</code> builds a program that runs as a process. It has no board and no interrupt lines. <code class="s">ves new hex</code> makes a project for one, and these are its two files. The target gives <code class="s">stdout</code> and the <code class="s">Linux</code> module.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">hex_digit</span><span class="op">(</span>nibble<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> nibble <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">when</span> nibble <span class="op">{</span>
 </span><span class="ln">        <span class="num">0</span><span class="op">..</span><span class="num">9</span> <span class="op">-&gt;</span> <span class="num">0x30</span> <span class="op">+</span> nibble
@@ -134,6 +134,7 @@ height="40"></a>
 <p><code class="s">ves run</code> prints:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">0000000000001234
 </span></code></pre></figure>
+<p>It writes no line end, so your prompt stands on the same line.</p>
 <p><code class="s">hex_digit</code> needs a value of 15 or less, and <code class="s">nibble_at</code> ends with <code class="s">&amp; 0x0F</code>, so the rule holds at the call. Each row of the <code class="s">when</code> has a result that fits a <code class="s">u8</code>.</p>
 <p><code class="s">Linux::exit(0)</code> ends the process. A program without it waits for its next timer, as a board does.</p>
 <p>The kernel may stop a process at any time, so the highest level a Linux program can reach is <code class="s">Contracts</code>. An instruction that only a kernel may run, such as <code class="s">X86::outb</code>, stops the build with <a href="errors.html#V1203">V1203</a>.</p>

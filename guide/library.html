@@ -203,7 +203,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">sum</code> <code class="s">min</code> <code class="s">max</code></td>
-<td>Of a list. For two values, write <code class="s">min([a, b])</code>.</td>
+<td>Of a list. <code class="s">min(a, b)</code> and <code class="s">max(a, b)</code> take two values.</td>
 </tr>
 <tr>
 <td><code class="s">zip</code> <code class="s">enumerate</code></td>
@@ -254,7 +254,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">Button</code></td>
-<td><code class="s">step</code></td>
+<td><code class="s">open</code> <code class="s">step</code></td>
 </tr>
 <tr>
 <td><code class="s">SoftwareWatchdog</code></td>
@@ -292,7 +292,11 @@ height="40"></a>
 </table></div>
 <p>Some functions belong to a type: <code class="s">Clock::hertz</code>, <code class="s">Pool::get</code>, <code class="s">Pool::give</code>, <code class="s">Allocator::get</code>, <code class="s">Allocator::give</code>, <code class="s">Stack::carve</code>, <code class="s">SPI::transfer</code>, and <code class="s">view</code>, <code class="s">size</code>, <code class="s">recover</code> and <code class="s">commit</code> on layouts and journals.</p>
 <h2 id="cryptography"><a href="#cryptography">Cryptography</a></h2>
-<p><code class="s">library/crypto</code> is written in Ves alone and runs on every target from one source.</p>
+<p><code class="s">library/crypto</code> is written in Ves alone and runs on every target from one source. A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">SHA256</span><span class="op">::</span><span class="fn">hash</span><span class="op">(</span><span class="op">[</span><span class="num">0x61</span><span class="op">,</span> <span class="num">0x62</span><span class="op">,</span> <span class="num">0x63</span><span class="op">]</span><span class="op">)</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">==</span> <span class="num">0xBA</span>
+</span></code></pre></figure>
 <div class="scroll"><table>
 <thead>
 <tr>

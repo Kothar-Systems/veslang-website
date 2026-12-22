@@ -180,6 +180,7 @@ height="40"></a>
 </span><span class="ln">    <span class="fn">sum</span><span class="op">(</span>values<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p><code>Bounded&lt;Reading, 32&gt;</code> is a list of at most 32 readings that knows how many it holds.</p>
 <p>A function argument is always inlined. It can't be stored, returned or called through a variable, so the build knows the target of every call. Stack and cycle limits are worked out from those calls.</p>
 <h2 id="pure-functions"><a href="#pure-functions">Pure functions</a></h2>
 <p>A function with no hardware in its parameters and no <code class="s">change</code> or <code class="s">take</code> can have no effect. The build marks it pure and may run it during the build. Pass a device, a pin or a region of memory as a parameter, so the signature names what the function uses.</p>

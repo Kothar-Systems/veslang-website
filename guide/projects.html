@@ -170,14 +170,15 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p><code>watchdog = Watchdog { period = 50ms, requires = [Blinky] }</code> resets the board when a reactor stops running. <code class="s">energy</code> and <code class="s">power</code> set a power budget and need the energy file of your board. <code class="s">silicon</code> picks the errata of a chip revision, and it stops the build until a chip module has some.</p>
+<p><code>watchdog = Watchdog { period = 1s, requires = [Blinky] }</code> resets the board when a reactor stops running. The reactor needs an <code class="s">on every</code> with a shorter period, or the build stops with <a href="errors.html#V1606">V1606</a>. <code class="s">energy</code> and <code class="s">power</code> set a power budget and need the energy file of your board. <code class="s">silicon</code> picks the errata of a chip revision, and it stops the build until a chip module has some.</p>
 <p>The names in <code class="s">build.ves</code> are visible in every file, so a function can say <code class="s">region iram</code> and a reactor can own <code class="s">flash</code>.</p>
 <h2 id="commands"><a href="#commands">Commands</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">check</span> <span class="arg">blinky</span>
 </span><span class="ln"><span class="fn">ves</span> <span class="kw">build</span> <span class="arg">blinky</span>
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">hello</span>
 </span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">hello</span>
 </span></code></pre></figure>
-<p><code class="s">ves check</code> finds types and proofs and writes no code. <code class="s">ves build</code> writes the program to <code class="s">blinky/build/program</code>. <code class="s">ves run</code> builds a Linux program and starts it. Leave the folder out to use the one you're in. <a href="commands.html">Commands</a> lists the rest.</p>
+<p><code class="s">ves check</code> finds types and proofs and writes no code. <code class="s">ves build</code> writes the program to <code class="s">blinky/build/program</code>. <code class="s">ves new hello</code> makes a program for this computer, since it names no board. <code class="s">ves run</code> builds a program and starts it. A program for the Feather starts in the emulator QEMU. Leave the folder out to use the one you're in. <a href="commands.html">Commands</a> lists the rest.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="first-program.html"><span>Previous</span>A first program</a>
 <a class="next" href="first-mistakes.html"><span>Next</span>First mistakes</a>

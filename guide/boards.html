@@ -107,7 +107,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>The target library ships the chip module of each chip it supports. Its names, such as <code class="s">usart1</code>, <code class="s">pc1</code> and <code class="s">dma2_stream5</code>, are visible in every file.</p>
 <h2 id="the-board-module"><a href="#the-board-module">The board module</a></h2>
-<p>A board module names what is wired to what.</p>
+<p>A board module names what is wired to what. This is part of the one for the Feather, which comes with the library:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Boards</span><span class="op">::</span><span class="type">FeatherF405</span> <span class="op">{</span>
 </span><span class="ln">    <span class="doc">@doc</span> <span class="doc">"""</span>
 </span><span class="ln"><span class="doc">    The red LED beside the USB socket.</span>
@@ -127,6 +127,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
+<p>The library has the boards <code class="s">FeatherF405</code> and <code class="s">Pico2</code>, and the machine <code class="s">virt</code> of QEMU as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>. A project can't bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as <a href="#your-own-wiring">below</a>.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
 <p>The code uses the names of the chip, and the board has other names printed on it. This is <a href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit's list</a>:</p>
@@ -190,9 +191,9 @@ height="40"></a>
 </span></code></pre></figure>
 <p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. There's no pull-up setting yet, so a button needs its own resistor.</p>
 <h2 id="a-chip-with-no-chip-module"><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></h2>
-<p>A project for a chip with no SVD file names a core in <code class="s">build.ves</code> in place of a board, as <code class="s">target = CortexM4</code>. It writes its own layouts and places them. This is Blinky written that way.</p>
+<p>A project for a chip with no SVD file names a core in <code class="s">build.ves</code> in place of a board, as <code class="s">target = CortexM4</code>. It writes its own layouts, places them, and turns on its own clocks and pins. This is Blinky written that way, for the red LED of the Feather on pin 1 of port C.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ahb1Clocks</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    gpio_a<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
+</span><span class="ln">    gpio_c<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Clocks</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -207,24 +208,24 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Pins</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    pin5_mode<span class="op">:</span> <span class="type">PinMode</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">10</span> <span class="lay">width</span> <span class="num">2</span>
+</span><span class="ln">    pin1_mode<span class="op">:</span> <span class="type">PinMode</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span> <span class="lay">width</span> <span class="num">2</span>
 </span><span class="ln">    output_levels<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">20</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">clocks<span class="op">:</span> <span class="type">Clocks</span> <span class="kw">at</span> <span class="num">0x4002_3800</span>
-</span><span class="ln">port_a<span class="op">:</span> <span class="type">Pins</span> <span class="kw">at</span> <span class="num">0x4002_0000</span>
+</span><span class="ln">port_c<span class="op">:</span> <span class="type">Pins</span> <span class="kw">at</span> <span class="num">0x4002_0800</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> enables<span class="op">:</span> <span class="type">Clocks</span> <span class="op">=</span> clocks
-</span><span class="ln">    <span class="kw">owns</span> port<span class="op">:</span> <span class="type">Pins</span> <span class="op">=</span> port_a
+</span><span class="ln">    <span class="kw">owns</span> port<span class="op">:</span> <span class="type">Pins</span> <span class="op">=</span> port_c
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        enables<span class="op">.</span>ahb1<span class="op">.</span>gpio_a <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">        port<span class="op">.</span>pin5_mode <span class="op">=</span> <span class="type">Output</span>
+</span><span class="ln">        enables<span class="op">.</span>ahb1<span class="op">.</span>gpio_c <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">        port<span class="op">.</span>pin1_mode <span class="op">=</span> <span class="type">Output</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
-</span><span class="ln">        port<span class="op">.</span>output_levels <span class="op">=</span> port<span class="op">.</span>output_levels <span class="op">^</span> <span class="num">0x0020</span>
+</span><span class="ln">        port<span class="op">.</span>output_levels <span class="op">=</span> port<span class="op">.</span>output_levels <span class="op">^</span> <span class="num">0x0002</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>

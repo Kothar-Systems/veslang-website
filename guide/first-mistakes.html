@@ -128,7 +128,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">// a comment</code></td>
-<td>expected a declaration, found /</td>
+<td>Ves has no notes that start with // or /*</td>
 <td>There are no comments. Text for a reader goes in a <a href="modules.html">documentation block</a>.</td>
 </tr>
 <tr>
@@ -143,7 +143,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code>Some(byte) -&gt; _ = put(byte)</code></td>
-<td>expected a value, found _</td>
+<td>a row that drops a result needs braces</td>
 <td>Braces around it: <code>Some(byte) -&gt; { _ = put(byte) }</code>, on three lines.</td>
 </tr>
 <tr>
@@ -189,11 +189,6 @@ height="40"></a>
 <td><code>error: i32 = wanted - speed</code></td>
 </tr>
 <tr>
-<td><code class="s">min(a, b)</code></td>
-<td>min takes 1 arguments, and is given 2</td>
-<td><code class="s">min([a, b])</code></td>
-</tr>
-<tr>
 <td><code class="s">held + 60</code> in a <code class="s">u8</code>, after <code class="s">held &lt; 200</code></td>
 <td>held + 60 may not fit in u8</td>
 <td><code class="s">held &lt; 196</code>. The message gives the range: 199 + 60 is 259, and a <code class="s">u8</code> stops at 255.</td>
@@ -212,7 +207,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td><code>counted = counted +% hits</code>, then <code class="s">hits = 0</code>, with <code class="s">hits</code> atomic</td>
-<td>hits is read and written here, and a change by another reaction between is lost</td>
+<td>hits is read on line 13 and written here, and a change by another reaction between is lost</td>
 <td><code>counted = counted +% Atomic::swap(hits, 0)</code></td>
 </tr>
 <tr>
@@ -230,6 +225,7 @@ height="40"></a>
 <h2 id="while-it-runs"><a href="#while-it-runs">While it runs</a></h2>
 <ul>
 <li>A reactor that prints its first line over and over is restarting after a fault.</li>
+<li><code class="s">ves run</code> prints the lines of <code class="s">Log</code>, for a Linux program and for one in the emulator. On the Feather they go to a debugger.</li>
 <li><code class="s">Log::info("{held}")</code> takes a name or a field between the braces. For a sum, give it a name first.</li>
 <li>A <code class="s">bool</code> comes out of the log as 1 or 0.</li>
 </ul>

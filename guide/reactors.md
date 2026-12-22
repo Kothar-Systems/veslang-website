@@ -211,7 +211,23 @@ power_latch: Pin = pb5 $ {
 
 `build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
 
-A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named `noinit` in `build.ves`, 1 KiB at the end of the RAM for example:
+A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named `noinit` in `build.ves`. Two regions can't overlap, so its 1 KiB comes from the end of `sram`:
+
+```ves title=build.ves
+flash: Region = Region { start = 0x0800_0000, size = 1MiB }
+sram: Region = Region { start = 0x2000_0000, size = 111KiB }
+noinit: Region = Region { start = 0x2001_BC00, size = 1KiB }
+
+build: Project = Project {
+    entry = "src/main.ves",
+    board = FeatherF405,
+    regions = [flash, sram, noinit],
+    proof = Errors,
+    faults = Restart { limit = 3, within = 1s, then = ResetBoard },
+}
+```
+
+This reactor sends the record:
 
 ```ves
 reactor Reporter {

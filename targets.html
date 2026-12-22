@@ -34,16 +34,18 @@ height="40"></a>
 <canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
 <main id="main" class="wrap plain">
 <h1>Targets</h1>
-<p class="about">Version 6 builds for Linux on x86-64, Arm and RISC-V today. Our first compiler did
-all 32 targets that aren't marked planned, and we're moving them over one at a time.</p>
+<p class="about">Version 6 builds for Linux on x86-64, Arm and RISC-V today, for the Feather STM32F405
+and the Raspberry Pi Pico 2, and for the RISC-V machine of QEMU. Our first compiler did all 32 targets that
+aren't marked planned, and we're moving them over one at a time.</p>
 
 <dl class="legend">
 <div><dt class="status six">Version 6</dt>
-<dd>The version 6 compiler builds for it, and the programs run.</dd></div>
+<dd>The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator
+for the Pico 2. None has run on a board.</dd></div>
 <div><dt class="status works">First compiler</dt>
 <dd>Our first compiler built programs for it, and we ran them in an emulator and checked what they print.</dd></div>
 <div><dt class="status builds">Never run</dt>
-<dd>Our first compiler wrote the image, but we don't have the board.</dd></div>
+<dd>Our first compiler wrote the image, and nobody has run it.</dd></div>
 <div><dt class="status planned">Planned</dt>
 <dd>It's on the list.</dd></div>
 </dl>
@@ -67,7 +69,7 @@ all 32 targets that aren't marked planned, and we're moving them over one at a t
 <tr><td>Arm MPS2 AN505</td><td>Cortex-M33</td><td>ELF</td><td class="status works">First compiler</td></tr>
 <tr><td>Arm MPS3 AN547</td><td>Cortex-M55</td><td>ELF</td><td class="status works">First compiler</td></tr>
 <tr><td>Raspberry Pi Pico</td><td>RP2040, Cortex-M0+</td><td>UF2</td><td class="status builds">Never run</td></tr>
-<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Cortex-M33</td><td>UF2</td><td class="status builds">Never run</td></tr>
+<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Cortex-M33</td><td>UF2</td><td class="status six">Version 6</td></tr>
 </table></div>
 <h2 id="arm-cortex-a-and-cortex-r--32-bit">Arm Cortex-A and Cortex-R, 32 bit</h2>
 <div class="scroll"><table class="targets full">
@@ -90,7 +92,7 @@ all 32 targets that aren't marked planned, and we're moving them over one at a t
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
 <tr><td>Linux</td><td>RV32</td><td>ELF</td><td class="status six">Version 6</td></tr>
 <tr><td>SiFive E</td><td>FE310</td><td>ELF</td><td class="status works">First compiler</td></tr>
-<tr><td>Generic board</td><td>RV32</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>QEMU virt</td><td>RV32</td><td>ELF</td><td class="status six">Version 6</td></tr>
 <tr><td>ESP32-C3</td><td>RV32IMC</td><td>ESP image</td><td class="status builds">Never run</td></tr>
 <tr><td>ESP32-C6</td><td>RV32IMAC</td><td>ESP image</td><td class="status builds">Never run</td></tr>
 <tr><td>Raspberry Pi Pico 2</td><td>RP2350, Hazard3</td><td>UF2</td><td class="status builds">Never run</td></tr>
@@ -99,7 +101,7 @@ all 32 targets that aren't marked planned, and we're moving them over one at a t
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
 <tr><td>Linux</td><td>RV64</td><td>ELF</td><td class="status six">Version 6</td></tr>
-<tr><td>Generic board</td><td>RV64</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>QEMU virt</td><td>RV64</td><td>ELF</td><td class="status six">Version 6</td></tr>
 <tr><td>UEFI</td><td>RV64</td><td>PE</td><td class="status builds">Never run</td></tr>
 </table></div>
 <h2 id="avr">AVR</h2>
@@ -124,15 +126,15 @@ all 32 targets that aren't marked planned, and we're moving them over one at a t
 </table></div>
 <h2 id="features">Planned processor features</h2>
 <div class="scroll"><table class="targets full">
-<tr><td>Cortex-M DSP and Helium</td><td>Signal processing on Cortex-M4, M33 and M55</td><td class="status planned">Planned</td></tr>
+<tr><td>Helium</td><td>Vectors on Cortex-M55</td><td class="status planned">Planned</td></tr>
 <tr><td>RISC-V V, Zve32x, Zve32f and P</td><td>Vectors and packed arithmetic</td><td class="status planned">Planned</td></tr>
 <tr><td>SVE2</td><td>Vectors on AArch64</td><td class="status planned">Planned</td></tr>
 <tr><td>PIE</td><td>Vectors on the ESP32-S3 and ESP32-P4</td><td class="status planned">Planned</td></tr>
 </table></div>
 
 <h2 id="hosts">Where the compiler runs</h2>
-<p>On x86-64 and RISC-V Linux. It needs no LLVM, assembler, linker or libc. We ran it on both, RISC-V in an emulator, and it wrote
-the same bytes.</p>
+<p>On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. We ran it on
+all three, Arm and RISC-V in an emulator, and it wrote the same bytes.</p>
 </main>
 <script src="stars.js" defer></script>
 <footer class="foot">

@@ -127,6 +127,7 @@ height="40"></a>
 </span><span class="ln">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p>The chip module of the Feather has a <code class="s">USART</code> already, and a second type of that name stops the build with <a href="errors.html#V0202">V0202</a>. To try this listing and the two under Access, write <code class="s">target = CortexM4</code> in place of <code class="s">board = FeatherF405</code> in <code class="s">build.ves</code>. The listings under States use the <code class="s">USART</code> of the chip module, so they need the board.</p>
 <p>Fields may not overlap. A field to read and a field to write may share a position, as <code class="s">data</code> and <code class="s">outgoing</code> do for a register that gives the byte received and takes the byte to send.</p>
 <h2 id="access"><a href="#access">Access</a></h2>
 <p>A field is read and written unless it says otherwise.</p>

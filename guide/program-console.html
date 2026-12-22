@@ -145,12 +145,12 @@ height="40"></a>
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">full</span> <span class="fn">receive</span><span class="op">(</span>upper<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">DMA::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
 <p><code class="s">DMA::left(receive)</code> says how many bytes the ring still has to go before it starts again.</p>
-<p>Another reactor connects to the port:</p>
-<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">
-</span><span class="ln"><span class="kw">reactor</span> <span class="type">Parser</span> <span class="op">{</span>
+<p>Another reactor takes the bytes, and <code class="s">connect</code> joins its port to the first one:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Parser</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> seen<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="kw">input</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
 </span><span class="ln">
@@ -160,6 +160,8 @@ height="40"></a>
 </span><span class="ln">        <span class="claim">overrun</span> <span class="claim">fault</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">connect</span> <span class="type">Receiver</span><span class="op">.</span>bytes <span class="op">-&gt;</span> <span class="type">Parser</span><span class="op">.</span>bytes
 </span></code></pre></figure>
 <p>The build can't tell how long <code class="s">Parser</code> may be held up, so <code class="s">Parser</code> says what happens when it falls behind. <code class="s">overrun fault</code> restarts it. <code class="s">overrun latest</code> and <code class="s">overrun drop</code> go on and lose bytes.</p>
 <nav class="turn" aria-label="Chapters">

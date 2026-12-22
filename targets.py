@@ -28,7 +28,7 @@ CHIPS = [
             ("Arm MPS2 AN505", "Cortex-M33", "ELF", "works"),
             ("Arm MPS3 AN547", "Cortex-M55", "ELF", "works"),
             ("Raspberry Pi Pico", "RP2040, Cortex-M0+", "UF2", "builds"),
-            ("Raspberry Pi Pico 2", "RP2350, Cortex-M33", "UF2", "builds"),
+            ("Raspberry Pi Pico 2", "RP2350, Cortex-M33", "UF2", "six"),
         ],
     ),
     (
@@ -54,7 +54,7 @@ CHIPS = [
         [
             ("Linux", "RV32", "ELF", "six"),
             ("SiFive E", "FE310", "ELF", "works"),
-            ("Generic board", "RV32", "ELF", "works"),
+            ("QEMU virt", "RV32", "ELF", "six"),
             ("ESP32-C3", "RV32IMC", "ESP image", "builds"),
             ("ESP32-C6", "RV32IMAC", "ESP image", "builds"),
             ("Raspberry Pi Pico 2", "RP2350, Hazard3", "UF2", "builds"),
@@ -64,7 +64,7 @@ CHIPS = [
         "RISC-V, 64 bit",
         [
             ("Linux", "RV64", "ELF", "six"),
-            ("Generic board", "RV64", "ELF", "works"),
+            ("QEMU virt", "RV64", "ELF", "six"),
             ("UEFI", "RV64", "PE", "builds"),
         ],
     ),
@@ -92,7 +92,7 @@ PLANNED = [
 ]
 
 FEATURES = [
-    ("Cortex-M DSP and Helium", "Signal processing on Cortex-M4, M33 and M55"),
+    ("Helium", "Vectors on Cortex-M55"),
     ("RISC-V V, Zve32x, Zve32f and P", "Vectors and packed arithmetic"),
     ("SVE2", "Vectors on AArch64"),
     ("PIE", "Vectors on the ESP32-S3 and ESP32-P4"),

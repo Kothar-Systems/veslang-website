@@ -133,19 +133,23 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">energy 2uJ</code></td>
-<td>It uses at most 2 microjoules.</td>
+<td>It uses at most 2 microjoules. It needs the energy file of your board.</td>
 </tr>
 <tr>
 <td><code class="s">vectorized</code></td>
-<td>Its loops use vector instructions.</td>
+<td>Its loops use vector instructions. See <a href="repetition.html#for">for</a> for the targets that have them.</td>
 </tr>
 <tr>
 <td><code class="s">unroll 4</code> <code class="s">tile 8</code></td>
-<td>The shape of its loops.</td>
+<td>The shape of its loops. No target acts on them yet, so they stop the build.</td>
 </tr>
 <tr>
 <td><code class="s">decreases fields</code></td>
 <td>That parameter falls on every recursive call.</td>
+</tr>
+<tr>
+<td><code class="s">depth 8</code></td>
+<td>At most 8 calls of a recursive function are open at once. One more is a fault.</td>
 </tr>
 <tr>
 <td><code class="s">consteval</code></td>
@@ -161,7 +165,7 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">phase before_dram</code></td>
-<td>It runs before DRAM is ready, and can't touch it.</td>
+<td>It runs before DRAM is ready, and can't touch it. No target has DRAM yet, so it stops the build.</td>
 </tr>
 </tbody>
 </table></div>
@@ -225,6 +229,14 @@ height="40"></a>
 <td><code class="s">release deselect</code></td>
 <td>That function runs when a path ends still holding one.</td>
 </tr>
+<tr>
+<td><code class="s">sealed</code></td>
+<td>Only the module that declares it builds a value of it.</td>
+</tr>
+<tr>
+<td><code class="s">kept</code></td>
+<td>A change to a value of it stays when the reaction faults.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="on-values-and-placements"><a href="#on-values-and-placements">On values and placements</a></h2>
@@ -253,12 +265,16 @@ height="40"></a>
 <td>It can't be copied.</td>
 </tr>
 <tr>
-<td><code class="s">little</code> <code class="s">big</code></td>
-<td>The order of its bytes in memory.</td>
+<td><code class="s">little</code></td>
+<td>Its low byte comes first in memory, as on every target.</td>
 </tr>
 <tr>
 <td><code class="s">output</code> <code class="s">input</code> <code class="s">analog</code></td>
-<td>The mode of a pin.</td>
+<td>The mode of a pin. <code class="s">output high</code> sets its level at boot.</td>
+</tr>
+<tr>
+<td><code class="s">fault high</code> <code class="s">fault low</code></td>
+<td>The level of an output pin after its reactor faults.</td>
 </tr>
 <tr>
 <td><code class="s">interrupt tach rising</code></td>

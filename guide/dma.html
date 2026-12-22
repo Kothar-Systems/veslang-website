@@ -166,7 +166,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">dma [u8; 64]</code> is a buffer that DMA may write, aligned to the cache line.</p>
-<p><code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.</p>
+<p><code class="s">ref usart.data</code> is the address of the register that DMA reads. <code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.</p>
 <p>Reading the buffer while the token holds it stops the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram

@@ -11,11 +11,11 @@ These work today. Leave the folder out to use the one you're in.
 | `ves build blinky` | Writes the program to `blinky/build/program`. |
 | `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU. |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
-| `ves show blinky severity` | Prints the intermediate code of a function. |
-| `ves show rows blinky --function severity` | Prints each `when` of a function and the values its last row takes. |
-| `ves show stack blinky --function severity` | Prints the deepest way down from a function, with the bytes each one holds. |
-| `ves show layout blinky --function severity` | Prints where each field lies in the types a function works with. |
-| `ves value build.ves` | Prints the values of a file as JSON. |
+| `ves show hex hex_digit` | Prints the intermediate code of a function. |
+| `ves show rows hex --function hex_digit` | Prints each `when` of a function and the values its last row takes. |
+| `ves show stack hex --function hex_digit` | Prints the deepest way down from a function, with the bytes each one holds. |
+| `ves show layout console --function start_usart` | Prints where each field lies in the types a function works with. |
+| `ves value limits.ves` | Prints the values of a file as JSON. `limit: u16 = 1000` gives `{"limit":1000}`. |
 | `ves report blinky` | Prints memory, stack, and the bytes and cycles of each function. |
 | `ves new blinky FeatherF405` | Makes a project that builds at once. |
 | `ves explain V0302` | Says what an error code means. |

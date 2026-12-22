@@ -174,6 +174,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">add</span><span class="op">(</span><span class="num">255</span><span class="op">,</span> <span class="num">255</span><span class="op">)</span> <span class="op">==</span> <span class="num">510</span>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">difference</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">255</span><span class="op">)</span> <span class="op">==</span> <span class="op">-</span><span class="num">255</span>
 </span></code></pre></figure>
+<p>The build tries each <code class="s">check</code> line, and a false one <a href="build-time.html#checks">stops it</a>.</p>
 <p>Put the sum into a <code class="s">u8</code> and the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> first <span class="op">+</span> second
 </span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes, or a comparison that can never change.</p></figure>
@@ -206,7 +207,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td><code class="s">x as T</code></td>
-<td>Checks that <code class="s">x</code> fits, and faults if it does not.</td>
+<td>Checks that <code class="s">x</code> fits. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, the build stops when it can't prove that. At <code class="s">Flow</code> the program checks it as it runs, and faults if it doesn't fit.</td>
 </tr>
 <tr>
 <td><code class="s">wrap(x, T)</code></td>
@@ -242,7 +243,7 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">moved</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="fn">bits</span><span class="op">(</span>later <span class="op">-%</span> earlier<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
 </span></code></pre></figure>
 <h2 id="division-shifts-and-bits"><a href="#division-shifts-and-bits">Division, shifts and bits</a></h2>
-<p><code class="s">/</code> and <code class="s">%</code> need a divisor that is not zero. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, a divisor that may be zero stops the build:</p>
+<p><code class="s">/</code> and <code class="s">%</code> need a divisor that is not zero. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, a divisor that may be zero stops the build. Here <code class="s">input parts</code> is a <a href="reactors.html#ports">port</a>, and <code class="s">on input</code> runs when a message arrives on it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Splitter</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">var</span> share<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="kw">input</span> parts<span class="op">:</span> <span class="type">u16</span>

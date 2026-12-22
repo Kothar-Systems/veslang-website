@@ -117,11 +117,11 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">Errors</code></td>
-<td>No division by zero, no index out of range and no conversion that may fail.</td>
+<td>No division by zero, no index out of range, no conversion that may fail, and every <code class="s">?</code> rule at a call.</td>
 </tr>
 <tr>
 <td><code class="s">Contracts</code></td>
-<td>Every <code class="s">?</code> rule and every <code class="s">!</code> promise.</td>
+<td>Every <code class="s">!</code> promise and every rule on the state of a reactor.</td>
 </tr>
 <tr>
 <td><code class="s">Timing</code></td>
@@ -130,6 +130,7 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>A build that can't reach its level stops. Start at <code class="s">Flow</code> while the program takes shape, and raise it.</p>
+<p>At <code class="s">Timing</code>, a program for the STM32F405 with a <code class="s">deadline</code> needs the line <code class="s">costs = STM32F405</code> in <code class="s">build.ves</code>. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.</p>
 <h2 id="what-happens-below-a-level"><a href="#what-happens-below-a-level">What happens below a level</a></h2>
 <p>A rule the build does not have to prove is checked while the program runs. This program builds at <code class="s">Flow</code>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -199,27 +200,33 @@ height="40"></a>
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
-</span><span class="ln">     3776 of 1048576 bytes of flash for code, constants and first values
-</span><span class="ln">      160 of 114688 bytes of sram for values
+</span><span class="ln">     3536 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln">      288 of 114688 bytes of sram for values
 </span><span class="ln">
 </span><span class="ln">Stack at its worst
-</span><span class="ln">      212 bytes for the schedule and all it runs
-</span><span class="ln">      316 bytes for interrupt line 12, which runs Receiver on dma half receive
-</span><span class="ln">       44 bytes for the interrupt nothing holds back, which runs Bare::take_exception
-</span><span class="ln">       44 bytes for a hard fault, which runs Bare::take_exception
-</span><span class="ln">       44 bytes for a fault of memory, bus or use, which runs Bare::take_exception
-</span><span class="ln">      804 bytes in all, with 36 for the registers each interrupt saves
-</span><span class="ln">   114528 bytes are left for it
+</span><span class="ln">      256 bytes for the schedule and all it runs
+</span><span class="ln">       52 bytes for interrupt line 12, which runs Receiver on dma half receive
+</span><span class="ln">        0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
+</span><span class="ln">        0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
+</span><span class="ln">        8 bytes for the tick of the clock, which runs Bare::count_tick
+</span><span class="ln">      460 bytes in all, with 36 for the registers each interrupt saves
+</span><span class="ln">   114112 bytes are left for it
 </span><span class="ln">
 </span><span class="ln">Functions, largest first
-</span><span class="ln">Cycles leave out the interrupts that arrive in between.
+</span><span class="ln">Cycles leave out the time of interrupts that arrive in between.
+</span><span class="ln">An atomic change counts one more round for each interrupt line, cut once each.
 </span><span class="ln">    bytes    stack              cycles
-</span><span class="ln">      518      188  proven     unknown           Receiver on start
-</span><span class="ln">      432  unknown             unknown           Receiver on dma half receive
-</span><span class="ln">      408       68  proven        4315  untested DMA::begin
-</span><span class="ln">      276  unknown             unknown           Bare::take_exception
-</span><span class="ln">      136  unknown                 276  untested Bare::time_now
+</span><span class="ln">      496      144  proven        4564  untested Receiver on start
+</span><span class="ln">      462      256  proven     unknown           the schedule
+</span><span class="ln">      296       44  proven     unknown           Bare::take_exception
+</span><span class="ln">      232       52  proven        4335  untested Receiver on dma half receive
+</span><span class="ln">      212        8  proven         372  untested Bare::count_tick
 </span><span class="ln">      124       32  proven         221  proven   Faults::may_restart
+</span><span class="ln">      104       16  proven     unknown           Bare::prepare_core
+</span><span class="ln">       96       16  proven     unknown           Bare::end_by_policy
+</span><span class="ln">       92       28  proven     unknown           Bare::report_fault
+</span><span class="ln">       68       16  proven         131  untested DMA::clear_flags
+</span><span class="ln">       64       12  proven         106  untested DMA::let_ask
 </span></code></pre></figure>
 <p>It says <code class="s">unknown</code> where it can't tell, and it lists each <code class="s">validate</code> and <code class="s">declassify</code> and each release the build added.</p>
 <nav class="turn" aria-label="Chapters">

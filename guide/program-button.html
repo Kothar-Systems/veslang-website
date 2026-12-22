@@ -184,6 +184,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>A level counts once four readings in a row agree. The rules on <code class="s">steady</code> and <code class="s">held</code> say how far each may count, so the last step of both has to be written down. Take out the row for 199 and <code class="s">button.held + 1</code> no longer fits.</p>
 <h2 id="the-light"><a href="#the-light">The light</a></h2>
+<p>This is the program for the board. Make its project with <code>ves new light FeatherF405</code>, and put <code class="s">button.ves</code> beside <code class="s">main.ves</code> in <code class="s">src</code>.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Button</span>
 </span><span class="ln">
 </span><span class="ln">user_button<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pc7 <span class="mark">$</span> <span class="op">{</span>
@@ -238,7 +239,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>The build turns on the clock of each port and sets the pins up before <code class="s">on start</code>. There's no pull-up setting yet, so the button needs its own resistor. Nobody has run this on a physical board yet.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
-<p><code class="s">button.ves</code> knows nothing about pins, so this program runs it on Linux. Each number in <code class="s">runs</code> is a count of readings, and the level flips after each one. The short runs are the bounce.</p>
+<p><code class="s">button.ves</code> knows nothing about pins, so this program runs it on Linux. It needs a project of its own: type <code class="s">ves new button_test</code>, copy <code class="s">button.ves</code> into its <code class="s">src</code>, and put this in its <code class="s">src/main.ves</code>. Each number in <code class="s">runs</code> is a count of readings, and the level flips after each one. The short runs are the bounce.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Button</span>
 </span><span class="ln">
 </span><span class="ln">runs<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
@@ -269,7 +270,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>It prints the reading at which each press counted:</p>
+<p><code class="s">ves run button_test</code> prints the reading at which each press counted:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">145 short
 </span><span class="ln">349 long
 </span><span class="ln">456 short

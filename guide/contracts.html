@@ -112,7 +112,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln hit">middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span><span class="num">40</span><span class="op">,</span> <span class="num">20</span><span class="op">)</span>
 </span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0413">V0413</a>, a call whose known values break a <code class="s">?</code> rule.</p></figure>
-<p>A call the build can't prove stops too. Splitting on the value supplies the proof:</p>
+<p>A call the build can't prove stops too. A function without <code class="s">public</code> passes the rule on to its own callers, so the build stops where the value comes from. Splitting on the value supplies the proof:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Halfway</span> <span class="op">{</span>
