@@ -48,12 +48,6 @@
   "now": "40 tests"
  },
  {
-  "part": "The compiler builds itself to equal bytes",
-  "field": "proven by",
-  "was": "tests/run_hosts.sh, in every full test",
-  "now": "a check in every full test"
- },
- {
   "part": "Machine code that computes something wrong",
   "field": "missing",
   "was": "It ran no floats, no interrupts and no restarts on RISC-V, and none of its programs on a Cortex-M33",
@@ -178,5 +172,53 @@
   "field": "missing",
   "was": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run",
   "now": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run"
+ },
+ {
+  "part": "Tail recursion in constant stack",
+  "field": "proven by",
+  "was": "`tests/programs/tail_recursion` takes 3,000,000 steps, and it passed on all five in the full test",
+  "now": "a program that takes 3,000,000 steps, on each processor"
+ },
+ {
+  "part": "`asm` blocks and naked functions",
+  "field": "missing",
+  "was": "No report holds the log of these counts. The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt",
+  "now": "We kept no record of the runs behind these counts. The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt"
+ },
+ {
+  "part": "`reserve`, a register the compiler leaves free",
+  "field": "proven by",
+  "was": "`tests/assembly/reserved.py`: each register alone in a dense program, and all of them at once in every test program without an `asm` block",
+  "now": "each register alone in a dense program, and all of them at once in every test program without an `asm` block"
+ },
+ {
+  "part": "Vector loops",
+  "field": "missing",
+  "was": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 257 programs of 06:18 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M",
+  "now": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
+ },
+ {
+  "part": "Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule",
+  "field": "proven by",
+  "was": "105 cases in the file `13_outside_bits` of tests/reference",
+  "now": "105 cases"
+ },
+ {
+  "part": "Startup, clocks, pins, interrupts, log",
+  "field": "missing",
+  "was": "No physical chip was started. The second model has not run the files of 07:40 in `boards/Pico2`",
+  "now": "No physical chip was started. The second model has not run the newest files of the Pico 2"
+ },
+ {
+  "part": "The compiler builds itself to equal bytes",
+  "field": "proven by",
+  "was": "tests/run_hosts.sh, in every full test",
+  "now": "a check in every run of all tests"
+ },
+ {
+  "part": "The compiler starts on a computer with 3 GB of memory",
+  "field": "missing",
+  "was": "No report holds this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction",
+  "now": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
  }
 ]

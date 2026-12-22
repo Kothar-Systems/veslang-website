@@ -52,7 +52,7 @@
   {
    "part": "Tail recursion in constant stack",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "`tests/programs/tail_recursion` takes 3,000,000 steps, and it passed on all five in the full test",
+   "proven by": "a program that takes 3,000,000 steps, on each processor",
    "missing": ""
   },
   {
@@ -71,12 +71,12 @@
    "part": "`asm` blocks and naked functions",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
    "proven by": "instructions with the same bytes as GNU as: 12,002 for the Cortex-M4, 12,653 for the Cortex-M33, 16,889 for RISC-V 32, 21,127 for RISC-V 64, 15,644 for Arm 64 and 5,815 for x86-64, 0 wrong. Up to 900 on each processor were run, and what they change was compared",
-   "missing": "No report holds the log of these counts. The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt"
+   "missing": "We kept no record of the runs behind these counts. The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt"
   },
   {
    "part": "`reserve`, a register the compiler leaves free",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "`tests/assembly/reserved.py`: each register alone in a dense program, and all of them at once in every test program without an `asm` block",
+   "proven by": "each register alone in a dense program, and all of them at once in every test program without an `asm` block",
    "missing": "We have no record of the last run"
   },
   {
@@ -95,7 +95,7 @@
    "part": "Vector loops",
    "works on": "x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
    "proven by": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong",
-   "missing": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 257 programs of 06:18 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
+   "missing": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
   },
   {
    "part": "GPU kernels, page tables",
@@ -166,7 +166,7 @@
   {
    "part": "Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule",
    "works on": "every target",
-   "proven by": "105 cases in the file `13_outside_bits` of tests/reference",
+   "proven by": "105 cases",
    "missing": "A choice whose cases carry values can't be read from raw memory"
   },
   {
@@ -209,7 +209,7 @@
    "part": "Startup, clocks, pins, interrupts, log",
    "works on": "STM32F405, Pico 2",
    "proven by": "the emulator and the simulator. On 22 December a second model followed the finished bytes of `blink` and `hello` for the Pico 2",
-   "missing": "No physical chip was started. The second model has not run the files of 07:40 in `boards/Pico2`"
+   "missing": "No physical chip was started. The second model has not run the newest files of the Pico 2"
   },
   {
    "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
@@ -298,14 +298,14 @@
   {
    "part": "The compiler builds itself to equal bytes",
    "works on": "x86-64, Arm 64, RISC-V 64",
-   "proven by": "a check in every full test",
+   "proven by": "a check in every run of all tests",
    "missing": "Its tables no longer fit a 32 bit processor"
   },
   {
    "part": "The compiler starts on a computer with 3 GB of memory",
    "works on": "x86-64",
    "proven by": "a Linux kernel with 3 GB in QEMU",
-   "missing": "No report holds this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
+   "missing": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
   },
   {
    "part": "Refusing wrong programs",
