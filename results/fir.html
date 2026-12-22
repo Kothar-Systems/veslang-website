@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Runs 64 samples through 16 taps in 16 bit fixed point. It cleans up what a sensor reads.">
+<meta property="og:title" content="FIR filter, Ves benchmarks">
+<meta property="og:description" content="Runs 64 samples through 16 taps in 16 bit fixed point. It cleans up what a sensor reads.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>FIR filter, Ves benchmarks</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-job">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html" aria-current="page">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap plain">
+<p class="back"><a href="../benchmarks.html">Benchmarks</a></p>
+<h1>FIR filter</h1>
+<p class="about">Runs 64 samples through 16 taps in 16 bit fixed point. It cleans up what a sensor reads.</p>
+
+<h2>The code</h2>
+<div class="tabs five-tabs">
+<input type="radio" name="code" id="code-1" checked><label for="code-1">Ves</label><input type="radio" name="code" id="code-2"><label for="code-2">C</label><input type="radio" name="code" id="code-3"><label for="code-3">C++</label><input type="radio" name="code" id="code-4"><label for="code-4">Rust</label><input type="radio" name="code" id="code-5"><label for="code-5">Ada</label>
+<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> ground<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">taps <span class="op">=</span> <span class="op">[</span><span class="type">int16</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln">    <span class="op">-</span><span class="num">120</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">120</span>
+</span><span class="ln"><span class="op">}</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">samples <span class="op">[</span><span class="type">int16</span><span class="op">;</span> <span class="num">80</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">filtered <span class="op">[</span><span class="type">int16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">saturate</span><span class="op">(</span>v <span class="type">int32</span><span class="op">)</span> <span class="op">=</span> <span class="type">int16</span>
+</span><span class="ln">    v <span class="op">&gt;</span> <span class="num">32767</span> <span class="op">-</span><span class="op">&gt;</span> <span class="num">32767</span><span class="op">;</span>
+</span><span class="ln">    v <span class="op">&lt;</span> <span class="op">-</span><span class="num">32768</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">-</span><span class="num">32768</span><span class="op">;</span>
+</span><span class="ln">    <span class="type">int16</span><span class="op">(</span>v<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">filter</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span>
+</span><span class="ln">    n <span class="op">=</span> <span class="type">address</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">while</span> n <span class="op">&lt;</span> <span class="num">64</span>
+</span><span class="ln">        sum <span class="op">=</span> <span class="type">int32</span><span class="op">(</span><span class="num">16384</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        t <span class="op">=</span> <span class="type">address</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">while</span> t <span class="op">&lt;</span> <span class="num">16</span>
+</span><span class="ln">            sum <span class="op">=</span> sum <span class="op">+</span> <span class="type">int32</span><span class="op">(</span>taps<span class="op">[</span>t<span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="type">int32</span><span class="op">(</span>samples<span class="op">[</span>n <span class="op">+</span> t<span class="op">]</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">            t <span class="op">=</span> t <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">        filtered<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> <span class="fn">saturate</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">15</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        n <span class="op">=</span> n <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">bench</span><span class="op">(</span>rounds <span class="type">uint32</span><span class="op">)</span> <span class="op">=</span> <span class="type">uint32</span>
+</span><span class="ln">    seed <span class="op">=</span> <span class="type">uint32</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    i <span class="op">=</span> <span class="type">address</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">80</span>
+</span><span class="ln">        seed <span class="op">=</span> <span class="type">uint32</span><span class="op">.</span><span class="fn">wrap</span><span class="op">(</span>seed <span class="op">*</span> <span class="num">1103515245</span> <span class="op">+</span> <span class="num">12345</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        samples<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="type">int16</span><span class="op">(</span><span class="type">int32</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span> <span class="op">&amp;</span> <span class="num">0x7FFF</span><span class="op">)</span> <span class="op">-</span> <span class="num">16384</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">    sum <span class="op">=</span> <span class="type">uint32</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    r <span class="op">=</span> <span class="type">uint32</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">while</span> r <span class="op">&lt;</span> rounds
+</span><span class="ln">        <span class="fn">filter</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        i <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">64</span>
+</span><span class="ln">            sum <span class="op">=</span> <span class="type">uint32</span><span class="op">.</span><span class="fn">wrap</span><span class="op">(</span>sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="type">uint32</span><span class="op">(</span><span class="type">uint16</span><span class="op">.</span><span class="fn">wrap</span><span class="op">(</span>filtered<span class="op">[</span>i<span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">            i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">        samples<span class="op">[</span><span class="type">address</span><span class="op">(</span>r <span class="op">%</span> <span class="num">64</span><span class="op">)</span><span class="op">]</span> <span class="op">=</span> filtered<span class="op">[</span><span class="type">address</span><span class="op">(</span><span class="type">uint32</span><span class="op">.</span><span class="fn">wrap</span><span class="op">(</span>r <span class="op">+</span> <span class="num">7</span><span class="op">)</span> <span class="op">%</span> <span class="num">64</span><span class="op">)</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">        r <span class="op">=</span> r <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">    sum<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">reps <span class="type">uint32</span> <span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">show</span><span class="op">(</span>v <span class="type">uint32</span><span class="op">)</span> <span class="op">=</span>
+</span><span class="ln">    line <span class="op">=</span> <span class="op">[</span><span class="type">uint8</span><span class="op">;</span> <span class="num">9</span><span class="op">]</span><span class="op">.</span>zero<span class="op">;</span>
+</span><span class="ln">    i <span class="op">=</span> <span class="type">address</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">8</span>
+</span><span class="ln">        digit <span class="op">=</span> <span class="type">uint8</span><span class="op">(</span>v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="op">(</span><span class="num">28</span> <span class="op">-</span> <span class="type">uint32</span><span class="op">(</span>i<span class="op">)</span> <span class="op">*</span> <span class="num">4</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">15</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        letter <span class="op">=</span>
+</span><span class="ln">            digit <span class="op">&lt;</span> <span class="num">10</span> <span class="op">-</span><span class="op">&gt;</span> digit <span class="op">+</span> <span class="num">48</span><span class="op">;</span>
+</span><span class="ln">            digit <span class="op">+</span> <span class="num">55</span><span class="op">;</span>
+</span><span class="ln">        line<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> letter<span class="op">;</span>
+</span><span class="ln">        i <span class="op">=</span> i <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">    line<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="num">10</span><span class="op">;</span>
+</span><span class="ln">    ground<span class="op">.</span><span class="fn">put</span><span class="op">(</span><span class="fn">addr</span><span class="op">(</span>line<span class="op">)</span><span class="op">,</span> <span class="num">9</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">main</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span>
+</span><span class="ln">    <span class="fn">show</span><span class="op">(</span><span class="fn">bench</span><span class="op">(</span>reps<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">#define</span> <span class="type">TAPS</span> <span class="num">16</span>
+</span><span class="ln"><span class="kw">#define</span> <span class="type">SAMPLES</span> <span class="num">64</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="kw">const</span> <span class="type">int16_t</span> taps<span class="op">[</span><span class="type">TAPS</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span>
+</span><span class="ln">    <span class="op">-</span><span class="num">120</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">120</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> in<span class="op">[</span><span class="type">SAMPLES</span> <span class="op">+</span> <span class="type">TAPS</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> out<span class="op">[</span><span class="type">SAMPLES</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> <span class="fn">saturate</span><span class="op">(</span><span class="type">int32_t</span> v<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&gt;</span> <span class="num">32767</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">return</span> <span class="num">32767</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&lt;</span> <span class="op">-</span><span class="num">32768</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">return</span> <span class="op">-</span><span class="num">32768</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="op">(</span><span class="type">int16_t</span><span class="op">)</span>v<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="kw">void</span> <span class="fn">filter</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> n <span class="op">=</span> <span class="num">0</span><span class="op">;</span> n <span class="op">&lt;</span> <span class="type">SAMPLES</span><span class="op">;</span> n<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">int32_t</span> sum <span class="op">=</span> <span class="num">16384</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> t <span class="op">=</span> <span class="num">0</span><span class="op">;</span> t <span class="op">&lt;</span> <span class="type">TAPS</span><span class="op">;</span> t<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="type">int32_t</span><span class="op">)</span>taps<span class="op">[</span>t<span class="op">]</span> <span class="op">*</span> in<span class="op">[</span>n <span class="op">+</span> t<span class="op">]</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        out<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> <span class="fn">saturate</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">15</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="type">uint32_t</span> seed <span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">SAMPLES</span> <span class="op">+</span> <span class="type">TAPS</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        seed <span class="op">=</span> seed <span class="op">*</span> <span class="num">1103515245</span> <span class="op">+</span> <span class="num">12345</span><span class="op">;</span>
+</span><span class="ln">        in<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">int16_t</span><span class="op">)</span><span class="op">(</span><span class="op">(</span><span class="type">int32_t</span><span class="op">)</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span> <span class="op">&amp;</span> <span class="num">0x7FFF</span><span class="op">)</span> <span class="op">-</span> <span class="num">16384</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="fn">filter</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">SAMPLES</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span>out<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        in<span class="op">[</span>r <span class="op">%</span> <span class="type">SAMPLES</span><span class="op">]</span> <span class="op">=</span> out<span class="op">[</span><span class="op">(</span>r <span class="op">+</span> <span class="num">7</span><span class="op">)</span> <span class="op">%</span> <span class="type">SAMPLES</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="type">int16_t</span> taps<span class="op">[</span><span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span>
+</span><span class="ln">    <span class="op">-</span><span class="num">120</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">120</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> <span class="type">To</span><span class="op">,</span> <span class="type">int32_t</span> <span class="type">Low</span><span class="op">,</span> <span class="type">int32_t</span> <span class="type">High</span><span class="op">&gt;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">To</span> <span class="fn">saturate</span><span class="op">(</span><span class="type">int32_t</span> v<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">To</span><span class="op">&gt;</span><span class="op">(</span>v <span class="op">&lt;</span> <span class="type">Low</span> <span class="op">?</span> <span class="type">Low</span> <span class="op">:</span> v <span class="op">&gt;</span> <span class="type">High</span> <span class="op">?</span> <span class="type">High</span> <span class="op">:</span> v<span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="type">uint8_t</span> <span class="type">Taps</span><span class="op">,</span> <span class="type">uint8_t</span> <span class="type">Samples</span><span class="op">&gt;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="kw">void</span> <span class="fn">filter</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">const</span> <span class="type">int16_t</span> <span class="op">(</span><span class="op">&amp;</span>weights<span class="op">)</span><span class="op">[</span><span class="type">Taps</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">const</span> <span class="type">int16_t</span> <span class="op">(</span><span class="op">&amp;</span>in<span class="op">)</span><span class="op">[</span><span class="type">Samples</span> <span class="op">+</span> <span class="type">Taps</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">int16_t</span> <span class="op">(</span><span class="op">&amp;</span>out<span class="op">)</span><span class="op">[</span><span class="type">Samples</span><span class="op">]</span>
+</span><span class="ln"><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">const</span> <span class="type">int16_t</span> <span class="op">*</span>from <span class="op">=</span> in<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">int16_t</span> <span class="op">&amp;</span>to <span class="op">:</span> out<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">const</span> <span class="type">int16_t</span> <span class="op">*</span>sample <span class="op">=</span> from<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln">        <span class="type">int32_t</span> sum <span class="op">=</span> <span class="num">1</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">14</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">int16_t</span> weight <span class="op">:</span> weights<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            sum <span class="op">+</span><span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int32_t</span><span class="op">&gt;</span><span class="op">(</span>weight<span class="op">)</span> <span class="op">*</span> <span class="op">*</span>sample<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        to <span class="op">=</span> saturate<span class="op">&lt;</span><span class="type">int16_t</span><span class="op">,</span> <span class="op">-</span><span class="num">32768</span><span class="op">,</span> <span class="num">32767</span><span class="op">&gt;</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">15</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> in<span class="op">[</span><span class="num">80</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> out<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">extern</span> <span class="str">"C"</span> <span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="type">uint32_t</span> seed <span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">int16_t</span> <span class="op">&amp;</span>sample <span class="op">:</span> in<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        seed <span class="op">=</span> seed <span class="op">*</span> <span class="num">1103515245</span> <span class="op">+</span> <span class="num">12345</span><span class="op">;</span>
+</span><span class="ln">        sample <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int16_t</span><span class="op">&gt;</span><span class="op">(</span><span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int32_t</span><span class="op">&gt;</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span> <span class="op">&amp;</span> <span class="num">0x7FFF</span><span class="op">)</span> <span class="op">-</span> <span class="num">16384</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        filter<span class="op">&lt;</span><span class="num">16</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span><span class="op">(</span>taps<span class="op">,</span> in<span class="op">,</span> out<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">int16_t</span> v <span class="op">:</span> out<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>v<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        in<span class="op">[</span>r <span class="op">%</span> <span class="num">64</span><span class="op">]</span> <span class="op">=</span> out<span class="op">[</span><span class="op">(</span>r <span class="op">+</span> <span class="num">7</span><span class="op">)</span> <span class="op">%</span> <span class="num">64</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">use</span> core<span class="op">:</span><span class="op">:</span>panic<span class="op">:</span><span class="op">:</span><span class="type">PanicInfo</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">const</span> <span class="type">TAPS</span><span class="op">:</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln">    <span class="op">-</span><span class="num">120</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">120</span><span class="op">,</span>
+</span><span class="ln"><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">fn</span> <span class="fn">filter</span><span class="op">(</span>input<span class="op">:</span> <span class="op">&amp;</span><span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">80</span><span class="op">]</span><span class="op">,</span> output<span class="op">:</span> <span class="op">&amp;</span><span class="kw">mut</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span>out<span class="op">,</span> samples<span class="op">)</span> <span class="kw">in</span> output<span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">zip</span><span class="op">(</span>input<span class="op">.</span><span class="fn">windows</span><span class="op">(</span><span class="type">TAPS</span><span class="op">.</span><span class="fn">len</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">let</span> sum <span class="op">=</span> <span class="type">TAPS</span>
+</span><span class="ln">            <span class="op">.</span><span class="fn">iter</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">            <span class="op">.</span><span class="fn">zip</span><span class="op">(</span>samples<span class="op">)</span>
+</span><span class="ln">            <span class="op">.</span><span class="fn">fold</span><span class="op">(</span><span class="num">1</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">14</span><span class="op">,</span> <span class="op">|</span>sum<span class="op">,</span> <span class="op">(</span><span class="op">&amp;</span>tap<span class="op">,</span> <span class="op">&amp;</span>sample<span class="op">)</span><span class="op">|</span> sum <span class="op">+</span> <span class="type">i32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>tap<span class="op">)</span> <span class="op">*</span> <span class="type">i32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>sample<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">*</span>out <span class="op">=</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">15</span><span class="op">)</span><span class="op">.</span><span class="fn">clamp</span><span class="op">(</span><span class="op">-</span><span class="num">32768</span><span class="op">,</span> <span class="num">32767</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i16</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="mark">#[no_mangle]</span>
+</span><span class="ln"><span class="kw">pub</span> <span class="kw">extern</span> <span class="str">"C"</span> <span class="kw">fn</span> <span class="fn">bench</span><span class="op">(</span>reps<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> seed <span class="op">=</span> <span class="num">1u32</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> sum <span class="op">=</span> <span class="num">0u32</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> output <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> input <span class="op">=</span> <span class="op">[</span><span class="num">0i16</span><span class="op">;</span> <span class="num">80</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">for</span> sample <span class="kw">in</span> <span class="op">&amp;</span><span class="kw">mut</span> input <span class="op">{</span>
+</span><span class="ln">        seed <span class="op">=</span> seed<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">1103515245</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="num">12345</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">*</span>sample <span class="op">=</span> <span class="op">(</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span> <span class="op">&amp;</span> <span class="num">0x7FFF</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i32</span> <span class="op">-</span> <span class="num">16384</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i16</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">for</span> r <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
+</span><span class="ln">        <span class="fn">filter</span><span class="op">(</span><span class="op">&amp;</span>input<span class="op">,</span> <span class="op">&amp;</span><span class="kw">mut</span> output<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">for</span> <span class="op">&amp;</span>v <span class="kw">in</span> <span class="op">&amp;</span>output <span class="op">{</span>
+</span><span class="ln">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>v <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        input<span class="op">[</span><span class="op">(</span>r <span class="op">%</span> <span class="num">64</span><span class="op">)</span> <span class="kw">as</span> <span class="type">usize</span><span class="op">]</span> <span class="op">=</span> output<span class="op">[</span><span class="op">(</span>r<span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="num">7</span><span class="op">)</span> <span class="op">%</span> <span class="num">64</span><span class="op">)</span> <span class="kw">as</span> <span class="type">usize</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    sum
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="mark">#[panic_handler]</span>
+</span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Fir <span class="kw">is</span>
+</span><span class="ln">
+</span><span class="ln">   <span class="kw">type</span> Int32 <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">32</span><span class="op">;</span>
+</span><span class="ln">   <span class="kw">pragma</span> Provide_Shift_Operators <span class="op">(</span>Int32<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">   <span class="kw">type</span> Int16 <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">15</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">15</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">;</span>
+</span><span class="ln">   <span class="kw">type</span> Samples <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="op">&lt;</span><span class="op">&gt;</span><span class="op">)</span> <span class="kw">of</span> Int16<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">   Taps <span class="op">:</span> <span class="kw">constant</span> Samples <span class="op">(</span><span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">15</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span>
+</span><span class="ln">     <span class="op">[</span><span class="op">-</span><span class="num">120</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">6970</span><span class="op">,</span>
+</span><span class="ln">      <span class="num">6970</span><span class="op">,</span> <span class="num">5870</span><span class="op">,</span> <span class="num">3950</span><span class="op">,</span> <span class="num">1890</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="op">-</span><span class="num">280</span><span class="op">,</span> <span class="op">-</span><span class="num">310</span><span class="op">,</span> <span class="op">-</span><span class="num">120</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">   Input  <span class="op">:</span> Samples <span class="op">(</span><span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">79</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">   Output <span class="op">:</span> Samples <span class="op">(</span><span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">63</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">   <span class="kw">procedure</span> Filter <span class="kw">is</span>
+</span><span class="ln">      Sum <span class="op">:</span> Int32<span class="op">;</span>
+</span><span class="ln">   <span class="kw">begin</span>
+</span><span class="ln">      <span class="kw">for</span> N <span class="kw">in</span> Output<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
+</span><span class="ln">         Sum <span class="op">:</span><span class="op">=</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">14</span><span class="op">;</span>
+</span><span class="ln">         <span class="kw">for</span> T <span class="kw">in</span> Taps<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
+</span><span class="ln">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> Int32 <span class="op">(</span>Taps <span class="op">(</span>T<span class="op">)</span><span class="op">)</span> <span class="op">*</span> Int32 <span class="op">(</span>Input <span class="op">(</span>N <span class="op">+</span> T<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">         Sum <span class="op">:</span><span class="op">=</span> Shift_Right_Arithmetic <span class="op">(</span>Sum<span class="op">,</span> <span class="num">15</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">         Output <span class="op">(</span>N<span class="op">)</span> <span class="op">:</span><span class="op">=</span> Int16 <span class="op">(</span>Int32<span class="op">'</span>Max <span class="op">(</span><span class="op">-</span><span class="num">32768</span><span class="op">,</span> Int32<span class="op">'</span>Min <span class="op">(</span><span class="num">32767</span><span class="op">,</span> Sum<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">   <span class="kw">end</span> Filter<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
+</span><span class="ln">      Seed <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">      Sum  <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">   <span class="kw">begin</span>
+</span><span class="ln">      <span class="kw">for</span> S <span class="kw">of</span> Input <span class="kw">loop</span>
+</span><span class="ln">         Seed <span class="op">:</span><span class="op">=</span> Seed <span class="op">*</span> <span class="num">1_103_515_245</span> <span class="op">+</span> <span class="num">12_345</span><span class="op">;</span>
+</span><span class="ln">         S <span class="op">:</span><span class="op">=</span> Int16 <span class="op">(</span>Int32 <span class="op">(</span>Shift_Right <span class="op">(</span>Seed<span class="op">,</span> <span class="num">16</span><span class="op">)</span> <span class="kw">and</span> <span class="num">16</span><span class="op">#</span><span class="op">7</span>FFF<span class="op">#</span><span class="op">)</span> <span class="op">-</span> <span class="num">16_384</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
+</span><span class="ln">         Filter<span class="op">;</span>
+</span><span class="ln">         <span class="kw">for</span> V <span class="kw">of</span> Output <span class="kw">loop</span>
+</span><span class="ln">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span><span class="type">Unsigned_16</span><span class="op">'</span><span class="kw">Mod</span> <span class="op">(</span>V<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">         Input <span class="op">(</span><span class="type">Unsigned_8</span> <span class="op">(</span><span class="op">(</span>R <span class="op">-</span> <span class="num">1</span><span class="op">)</span> <span class="kw">mod</span> <span class="num">64</span><span class="op">)</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> Output <span class="op">(</span><span class="type">Unsigned_8</span> <span class="op">(</span><span class="op">(</span>R <span class="op">+</span> <span class="num">6</span><span class="op">)</span> <span class="kw">mod</span> <span class="num">64</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">      <span class="kw">return</span> Sum<span class="op">;</span>
+</span><span class="ln">   <span class="kw">end</span> Bench<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">end</span> Fir<span class="op">;</span>
+</span></code></pre></figure></div>
+</div>
+<p class="say after">Ves is in the syntax that builds today. A separate Python version gives the same answers.</p>
+
+<h2>Work for one round</h2>
+<p class="say">Instructions for the fastest build in each language. On the two Arduinos it's clock
+cycles, at 16 million a second. Less is better.</p>
+<div class="scroll"><table class="figures"><tr><th>Platform</th><th class="num">Ves</th><th class="num">C</th><th class="num">C++</th><th class="num">Rust</th><th class="num">Ada</th></tr><tr><td>x86-64 Linux</td><td class="num">26,283</td><td class="num low">2,126</td><td class="num">2,893</td><td class="num">2,196</td><td class="num">11,691</td></tr><tr><td>x86 32 bit Linux</td><td class="num">146,394</td><td class="num">5,678</td><td class="num">8,852</td><td class="num low">2,325</td><td class="num">12,875</td></tr><tr><td>Raspberry Pi 4, Cortex-A72</td><td class="num">37,301</td><td class="num">3,535</td><td class="num">7,247</td><td class="num low">3,019</td><td class="num">11,466</td></tr><tr><td>Raspberry Pi 2, Cortex-A7</td><td class="num">738,462</td><td class="num">4,967</td><td class="num">6,420</td><td class="num low">3,460</td><td class="num">11,923</td></tr><tr><td>Zynq-7000, Cortex-A9</td><td class="num">738,462</td><td class="num">5,222</td><td class="num">6,484</td><td class="num low">3,460</td><td class="num">11,923</td></tr><tr><td>MPS3 AN536, Cortex-R52</td><td class="num">738,462</td><td class="num">4,967</td><td class="num">6,484</td><td class="num low">3,329</td><td class="num">11,795</td></tr><tr><td>micro:bit, Cortex-M0</td><td class="num">738,462</td><td class="num">6,176</td><td class="num">8,664</td><td class="num low">5,363</td><td class="num">18,495</td></tr><tr><td>STM32F100, Cortex-M3</td><td class="num">738,462</td><td class="num">4,213</td><td class="num">6,479</td><td class="num low">3,504</td><td class="num">11,793</td></tr><tr><td>STM32F405, Cortex-M4F</td><td class="num">738,462</td><td class="num">3,735</td><td class="num">6,479</td><td class="num low">3,504</td><td class="num">11,922</td></tr><tr><td>MPS2 AN505, Cortex-M33</td><td class="num">738,462</td><td class="num">3,736</td><td class="num">6,479</td><td class="num low">3,504</td><td class="num">11,922</td></tr><tr><td>MPS3 AN547, Cortex-M55</td><td class="num">738,462</td><td class="num">3,671</td><td class="num">5,521</td><td class="num low">3,504</td><td class="num">12,054</td></tr><tr><td>RISC-V 64 bit board</td><td class="num">83,743</td><td class="num">6,433</td><td class="num">8,401</td><td class="num low">3,605</td><td class="num">14,672</td></tr><tr><td>SiFive E, RISC-V 32 bit</td><td class="num">180,987</td><td class="num">6,113</td><td class="num">8,273</td><td class="num low">3,605</td><td class="num">14,544</td></tr><tr><td>Arduino Uno, ATmega328P</td><td class="num">10,132,374</td><td class="num">81,881</td><td class="num">78,335</td><td class="num low">63,122</td><td class="num">103,174</td></tr><tr><td>Arduino Mega, ATmega2560</td><td class="num">10,384,103</td><td class="num">85,977</td><td class="num">82,431</td><td class="num low">66,578</td><td class="num">107,270</td></tr></table></div>
+
+<h2>Size of the image</h2>
+<p class="say">Bytes on the chip for the smallest build in each language, with the start-up code and
+the code that prints the answer.</p>
+<div class="scroll"><table class="figures"><tr><th>Platform</th><th class="num">Ves</th><th class="num">C</th><th class="num">C++</th><th class="num">Rust</th><th class="num">Ada</th></tr><tr><td>x86-64 Linux</td><td class="num">920</td><td class="num low">516</td><td class="num low">516</td><td class="num">580</td><td class="num">580</td></tr><tr><td>x86 32 bit Linux</td><td class="num">4,432</td><td class="num low">452</td><td class="num">484</td><td class="num">524</td><td class="num">548</td></tr><tr><td>AArch64 Linux</td><td class="num">1,280</td><td class="num">548</td><td class="num low">524</td><td class="num">644</td><td class="num">600</td></tr><tr><td>Raspberry Pi 4, Cortex-A72</td><td class="num">1,712</td><td class="num">620</td><td class="num low">596</td><td class="num">700</td><td class="num">664</td></tr><tr><td>Arm Linux, Thumb code</td><td class="num">1,808</td><td class="num low">396</td><td class="num">404</td><td class="num">436</td><td class="num">440</td></tr><tr><td>Raspberry Pi 2, Cortex-A7</td><td class="num">2,000</td><td class="num low">428</td><td class="num">436</td><td class="num">468</td><td class="num">472</td></tr><tr><td>Zynq-7000, Cortex-A9</td><td class="num">1,936</td><td class="num low">400</td><td class="num">412</td><td class="num">444</td><td class="num">448</td></tr><tr><td>MPS3 AN536, Cortex-R52</td><td class="num">1,912</td><td class="num low">408</td><td class="num">416</td><td class="num">448</td><td class="num">452</td></tr><tr><td>micro:bit, Cortex-M0</td><td class="num">1,888</td><td class="num low">416</td><td class="num">424</td><td class="num">456</td><td class="num">492</td></tr><tr><td>STM32F100, Cortex-M3</td><td class="num">1,960</td><td class="num low">428</td><td class="num">436</td><td class="num">468</td><td class="num">480</td></tr><tr><td>STM32F405, Cortex-M4F</td><td class="num">2,032</td><td class="num low">440</td><td class="num">448</td><td class="num">480</td><td class="num">492</td></tr><tr><td>MPS2 AN505, Cortex-M33</td><td class="num">1,880</td><td class="num low">380</td><td class="num">388</td><td class="num">420</td><td class="num">432</td></tr><tr><td>MPS3 AN547, Cortex-M55</td><td class="num">1,880</td><td class="num low">432</td><td class="num">460</td><td class="num">484</td><td class="num">500</td></tr><tr><td>RISC-V 64 bit Linux</td><td class="num">1,672</td><td class="num low">540</td><td class="num">556</td><td class="num">608</td><td class="num">620</td></tr><tr><td>RISC-V 64 bit board</td><td class="num">1,824</td><td class="num low">456</td><td class="num">484</td><td class="num">516</td><td class="num">540</td></tr><tr><td>RISC-V 32 bit Linux</td><td class="num">3,456</td><td class="num low">472</td><td class="num low">472</td><td class="num">552</td><td class="num">544</td></tr><tr><td>SiFive E, RISC-V 32 bit</td><td class="num">3,640</td><td class="num low">448</td><td class="num">468</td><td class="num">520</td><td class="num">528</td></tr><tr><td>Arduino Uno, ATmega328P</td><td class="num">3,080</td><td class="num">828</td><td class="num low">792</td><td class="num">960</td><td class="num">880</td></tr><tr><td>Arduino Mega, ATmega2560</td><td class="num">3,096</td><td class="num">816</td><td class="num low">784</td><td class="num">952</td><td class="num">872</td></tr></table></div>
+<p class="say after"><a href="../results.html?program=fir">Every build of this program</a></p>
+</main>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
+NASA/JPL-Caltech/SSI.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

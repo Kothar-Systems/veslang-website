@@ -1,0 +1,72 @@
+use ground;
+
+bits14 = bits(14) unsigned;
+
+head = {
+    version 3, command 1, secondary 1, apid 11,
+    grouping 2, sequence bits14,
+    length uint16
+} big;
+
+tail = { crc uint16 } big;
+
+sent [uint8; 56];
+
+crc16(n address) = uint16
+    crc = uint16(0xFFFF);
+    i = address(0);
+    while i < n
+        crc = crc ^ uint16(sent[i]) << 8;
+        k = uint8(0);
+        while k < 8
+            crc & 0x8000 != 0 -> crc = uint16.wrap(crc << 1) ^ 0x1021;
+            | crc = uint16.wrap(crc << 1);
+            k = k + 1;
+        i = i + 1;
+    crc;
+
+build(sequence uint32, seed uint32) =
+    p = addr(sent);
+    head.at(p) = head {
+        version = 0, command = 0, secondary = 1, apid = 0x123,
+        grouping = 3, sequence = bits14(sequence & 0x3FFF), length = 49
+    };
+    i = address(0);
+    while i < 48
+        sent[6 + i] = uint8.wrap(uint32(i) * 5 + seed);
+        i = i + 1;
+    tail.at(p + 54) = tail { crc = crc16(54) };
+
+accept(sequence uint32) = uint32
+    crc16(56) != 0 -> 0;
+    p = head.at(addr(sent));
+    p.version != 0 or p.apid != 0x123 -> 0;
+    uint32(p.sequence) != sequence & 0x3FFF or p.length != 49 -> 0;
+    uint32(tail.at(addr(sent) + 54).crc);
+
+bench(rounds uint32) = uint32
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        build(r, sum & 0xFF);
+        sum = uint32.wrap(sum * 31 + accept(r));
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

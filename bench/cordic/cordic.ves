@@ -1,0 +1,60 @@
+use ground;
+
+angles = [int32; 24] {
+    210828714, 124459457, 65760959, 33381290, 16755422, 8385879, 4193963, 2097109,
+    1048571, 524287, 262144, 131072, 65536, 32768, 16384, 8192,
+    4096, 2048, 1024, 512, 256, 128, 64, 32
+};
+
+small(angle int32) ? angle > -402653184 and angle < 402653184;
+
+sine(start int32) = int32
+    ? small(start);
+    angle = start;
+    x = int32(163008219);
+    y = int32(0);
+    i = address(0);
+    while i < 24
+        dx = y >> int32(i);
+        dy = x >> int32(i);
+        angle >= 0 ->
+            x = x - dx;
+            y = y + dy;
+            angle = angle - angles[i];
+        |
+            x = x + dx;
+            y = y - dy;
+            angle = angle + angles[i];
+        i = i + 1;
+    y;
+
+bench(rounds uint32) = uint32
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        angle = -400000000 + int32(sum & 0xFFFF);
+        i = uint8(0);
+        while i < 16
+            sum = uint32.wrap(sum * 31 + uint32.wrap(sine(angle)));
+            angle = angle + 50000000;
+            i = i + 1;
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

@@ -1,0 +1,78 @@
+use ground;
+
+input [uint32; 16] = [uint32; 16] {
+    0x61707865, 0x3320646E, 0x79622D32, 0x6B206574, 0x03020100, 0x07060504, 0x0B0A0908, 0x0F0E0D0C,
+    0x13121110, 0x17161514, 0x1B1A1918, 0x1F1E1D1C, 0x00000001, 0x09000000, 0x4A000000, 0x00000000
+};
+
+x [uint32; 16];
+
+rotl(v code, n code) = code
+    code
+        uint32.wrap($v << $n) | ($v >> (32 - $n));
+
+quarter(a address, b address, c address, d address) =
+    p = x[a];
+    q = x[b];
+    r = x[c];
+    s = x[d];
+    p = uint32.wrap(p + q);
+    s = s ^ p;
+    s = rotl(s, 16);
+    r = uint32.wrap(r + s);
+    q = q ^ r;
+    q = rotl(q, 12);
+    p = uint32.wrap(p + q);
+    s = s ^ p;
+    s = rotl(s, 8);
+    r = uint32.wrap(r + s);
+    q = q ^ r;
+    q = rotl(q, 7);
+    x[a] = p;
+    x[b] = q;
+    x[c] = r;
+    x[d] = s;
+
+bench(rounds uint32) = uint32
+    r = uint32(0);
+    while r < rounds
+        x = input;
+        i = address(0);
+        while i < 10
+            quarter(0, 4, 8, 12);
+            quarter(1, 5, 9, 13);
+            quarter(2, 6, 10, 14);
+            quarter(3, 7, 11, 15);
+            quarter(0, 5, 10, 15);
+            quarter(1, 6, 11, 12);
+            quarter(2, 7, 8, 13);
+            quarter(3, 4, 9, 14);
+            i = i + 1;
+        i = 0;
+        while i < 16
+            x[i] = uint32.wrap(x[i] + input[i]);
+            i = i + 1;
+        i = 0;
+        while i < 8
+            input[i + 4] = x[i];
+            i = i + 1;
+        r = r + 1;
+    x[0];
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

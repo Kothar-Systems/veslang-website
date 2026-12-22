@@ -1,0 +1,49 @@
+use ground;
+
+table = [uint32; 16] {
+    0x00000000, 0x1DB71064, 0x3B6E20C8, 0x26D930AC, 0x76DC4190, 0x6B6B51F4, 0x4DB26158, 0x5005713C,
+    0xEDB88320, 0xF00F9344, 0xD6D6A3E8, 0xCB61B38C, 0x9B64C2B0, 0x86D3D2D4, 0xA00AE278, 0xBDBDF21C
+};
+
+data [uint8; 256];
+
+crc32(n address) = uint32
+    crc = uint32(0xFFFFFFFF);
+    i = address(0);
+    while i < n
+        crc = crc ^ uint32(data[i]);
+        crc = (crc >> 4) ^ table[address(crc & 15)];
+        crc = (crc >> 4) ^ table[address(crc & 15)];
+        i = i + 1;
+    ~crc;
+
+bench(rounds uint32) = uint32
+    i = address(0);
+    while i < 256
+        data[i] = uint8.wrap(i * 7 + 3);
+        i = i + 1;
+    crc = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        data[0] = uint8.wrap(crc);
+        crc = crc32(256);
+        r = r + 1;
+    crc;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

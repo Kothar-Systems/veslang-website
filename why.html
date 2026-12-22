@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c2a2e">
+<meta name="theme-color" content="#07080a">
 <meta name="description" content="Ves is a language for firmware, drivers, kernels and boot code.">
 <meta property="og:title" content="Why Ves">
 <meta property="og:description" content="Ves is a language for firmware, drivers, kernels and boot code.">
@@ -18,8 +18,8 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="82"
-height="44"></a>
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
 <nav aria-label="Site">
 <a href="guide/index.html">Guide</a>
 <a href="why.html" aria-current="page">Why Ves</a>
@@ -29,14 +29,45 @@ height="44"></a>
 </nav>
 </div>
 </header>
-<main id="main" class="wrap plain wide">
+<main id="main" class="wrap plain">
 <h1>Why Ves</h1>
-<p class="about">Faults that have cost firmware before, and the rule in Ves that stops each one
-while the program builds.</p>
+<p class="about">These are bugs C lets you ship. Some of them have destroyed spacecraft. In Ves they
+don't build.</p>
 
-<p>The C on this page was built with GCC 14.2 and <code class="s">-Wall -Wextra</code>. The Ves is version 6
-of the language, whose compiler is being written, and each error is the one its reference
-gives.</p>
+<p class="say">We built the C here with GCC 14.2, <code class="s">-Wall</code> and <code class="s">-Wextra</code>. The Ves
+is version 6. We're still writing its compiler, so the errors are the ones its reference lists.</p>
+
+<section class="fault" id="dma">
+<div class="say">
+<h2>A buffer you read during DMA</h2>
+<p>The C reads <code class="s">frame[0]</code> while DMA is still writing it. You get the old byte, the new one,
+or whatever the cache had. The compiler can't tell. To it, starting the transfer is just a write to a
+register.</p>
+<p>In Ves <a href="guide/dma.html"><code class="s">Dma::start</code></a> takes the buffer from you. The name
+<code class="s">frame</code> ends on that line, and you only get the buffer back when the transfer is
+over.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">start_receive</span><span class="op">(</span><span class="type">DMA1_Stream1</span><span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">if</span> <span class="op">(</span>frame<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span><span class="op">=</span> <span class="num">0x7E</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="fn">handle</span><span class="op">(</span>frame<span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 7 with <a href="guide/errors.html#V1001">V1001</a>, a buffer used while a DMA token holds it.</p></figure>
+</div>
+</section>
 
 <section class="fault" id="range">
 <div class="say">
@@ -46,8 +77,9 @@ had stopped while it converted a 64 bit float to a 16 bit signed integer. The co
 Ariane 4, whose path gave smaller values (<a
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board report</a>).</p>
 <p>In C the same conversion of 64,000 gives -1536 and no warning.</p>
-<p>A Ves build knows the range of every number. At the <code class="s">Errors</code>
-<a href="guide/proofs.html">proof level</a> and above, a conversion that may not fit stops it.</p>
+<p>Ves knows the range of every number. At the <code class="s">Errors</code>
+<a href="guide/proofs.html">proof level</a> and above, a conversion that might not fit won't
+build.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> <span class="fn">to_bias</span><span class="op">(</span>double horizontal<span class="op">)</span>
@@ -64,8 +96,8 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board report
 <div class="say">
 <h3>The same fault in a sum</h3>
 <p>250 + 10 in a <code class="s">uint8_t</code> is 4, and GCC says nothing.</p>
-<p>In Ves the sum of a <code class="s">u8</code> and 10 is 10..265. A <code class="s">u8</code> holds 0..255. The author
-picks what a big value means, and <code class="s">+|</code> stops at 255.</p>
+<p>In Ves the sum of a <code class="s">u8</code> and 10 is 10..265, and a <code class="s">u8</code> only holds 0..255. You
+have to say what a big value means. <code class="s">+|</code> stops at 255.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> <span class="fn">raise</span><span class="op">(</span><span class="type">uint8_t</span> level<span class="op">)</span>
@@ -87,8 +119,8 @@ picks what a big value means, and <code class="s">+|</code> stops at 255.</p>
 data in pound-force seconds, and the next read it as newton seconds. Every correction was wrong by
 a factor of 4.45 (<a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA
 report</a>).</p>
-<p>In C both are a <code class="s">double</code>. In Ves a number carries its unit until the build ends, and
-the image pays nothing for it.</p>
+<p>In C both are a <code class="s">double</code>. In Ves a number carries its unit while it builds, and it costs
+nothing on the chip.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln">double <span class="fn">small_forces</span><span class="op">(</span>double impulse<span class="op">)</span>
@@ -109,15 +141,16 @@ the image pays nothing for it.</p>
 <section class="fault" id="shared">
 <div class="say">
 <h2>A variable shared with an interrupt</h2>
-<p>If the interrupt lands between <code class="s">report(hits)</code> and <code class="s">hits = 0</code>, that count is
-lost. <code class="s">volatile</code> does not help, and the fault shows only when the timing lines up.</p>
+<p>If the interrupt lands between <code class="s">report(hits)</code> and <code class="s">hits = 0</code>, you lose that
+count. <code class="s">volatile</code> doesn't help. You only see it when the timing lines up, so good luck
+finding it.</p>
 <p>In Ves an interrupt may touch only <code class="s">atomic</code> values and the devices it owns.
 <code class="s">Atomic::swap</code> reads the count and clears it in one step.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">volatile</span> <span class="type">uint32_t</span> hits<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">USART2_IRQHandler</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="type">USART2_IRQHandler</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -163,7 +196,7 @@ the data bus task needed, and tasks between them in priority kept the weather ta
 The bus task missed its deadline and the computer reset (<a
 href="https://web.archive.org/web/20081016204735/http://research.microsoft.com/~mbj/Mars_Pathfinder/Authoritative_Account.html">account
 by the flight software lead</a>).</p>
-<p>Ves has no locks to hold. A <a href="guide/reactors.html">reactor</a> owns its state and sends
+<p>Ves has no locks. A <a href="guide/reactors.html">reactor</a> owns its state and sends
 messages, and the build proves each <code class="s">deadline</code> with every reaction that can interrupt it
 counted in.</p>
 </div>
@@ -182,43 +215,12 @@ counted in.</p>
 </div>
 </section>
 
-<section class="fault" id="dma">
-<div class="say">
-<h2>A buffer read during DMA</h2>
-<p>The C reads <code class="s">frame[0]</code> while the transfer still runs. It may see the old byte, the new
-one, or a stale copy from the cache. The compiler can't know, because the start of the transfer is
-only a write to a register.</p>
-<p>In Ves <a href="guide/dma.html"><code class="s">Dma::start</code></a> moves the buffer into a token. The
-name <code class="s">frame</code> ends there, and only the end of the transfer gives the buffer back.</p>
-</div>
-<div class="both">
-<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">start_receive</span><span class="op">(</span>DMA1_Stream1<span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln"><span class="kw">if</span> <span class="op">(</span>frame<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span><span class="op">=</span> <span class="num">0x7E</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">    <span class="fn">handle</span><span class="op">(</span>frame<span class="op">)</span><span class="op">;</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">region</span> sram
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
-</span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 7 with <a href="guide/errors.html#V1001">V1001</a>, a buffer used while a DMA token holds it.</p></figure>
-</div>
-</section>
-
 <section class="fault" id="wait">
 <div class="say">
 <h2>A device that never answers</h2>
-<p>A loose wire leaves the C in this loop until the watchdog bites, if there is one.</p>
-<p><code class="s">wait</code> is the only way to poll in Ves, and it always has a limit. The caller gets
-<code class="s">Late</code> and has to say what happens then.</p>
+<p>One loose wire and the C sits in this loop until the watchdog bites, if you have one.</p>
+<p><code class="s">wait</code> is the only way to poll in Ves, and it always has a limit. You get
+<code class="s">Late</code>, and you have to say what happens then.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span><span class="type">USART1</span><span class="op">-</span><span class="op">&gt;</span><span class="type">SR</span> <span class="op">&amp;</span> <span class="type">USART_SR_RXNE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
@@ -239,8 +241,8 @@ name <code class="s">frame</code> ends there, and only the end of the transfer g
 <div class="say">
 <h2>A device used before it is on</h2>
 <p><code class="s">read_byte</code> above takes a <code class="s">Usart in On</code>. This reactor never started its
-UART, so the device is still <code class="s">Off</code> and the call does not build.</p>
-<p>In C the same call builds and waits for a byte that never comes.</p>
+UART, so it's still <code class="s">Off</code> and the call won't build.</p>
+<p>In C the same call builds, and waits for a byte that never comes.</p>
 </div>
 <div class="both">
 <figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
@@ -259,11 +261,11 @@ UART, so the device is still <code class="s">Off</code> and the call does not bu
 
 <section class="fault" id="case">
 <div class="say">
-<h2>A case left out</h2>
-<p><code class="s">BRAKE</code> joined the list after the switch was written. The switch ignores it, and the
-motor keeps turning. GCC warns with <code class="s">-Wall</code>, and a <code class="s">default</code> line turns the
-warning off for every case added later.</p>
-<p>A <code class="s">when</code> covers every value, or the build stops and names the one it lacks.</p>
+<h2>A case you forgot</h2>
+<p>Somebody added <code class="s">BRAKE</code> after the switch was written. The switch ignores it and the motor
+keeps turning. GCC warns you with <code class="s">-Wall</code>, until you write a <code class="s">default</code>. Then it
+never warns you again.</p>
+<p>A <code class="s">when</code> covers every value or it won't build, and it names the one you missed.</p>
 </div>
 <div class="both">
 <figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">enum</span> command <span class="op">{</span> <span class="type">STOP</span><span class="op">,</span> <span class="type">RUN</span><span class="op">,</span> <span class="type">BRAKE</span> <span class="op">}</span><span class="op">;</span>
@@ -295,13 +297,13 @@ warning off for every case added later.</p>
 
 <section class="fault" id="held">
 <div class="say">
-<h2>Something never given back</h2>
-<p>The second <code class="s">return</code> leaves the file open. GCC builds it with no warning.</p>
-<p>In Ves a buffer from a pool, a pin or a device must be handed on or given back on every path. The
-build points at the row that forgets.</p>
+<h2>Something you never gave back</h2>
+<p>The second <code class="s">return</code> leaves the file open. GCC says nothing.</p>
+<p>In Ves you have to hand on or give back every buffer, pin and device, on every path. The build
+points at the row that forgot.</p>
 </div>
 <div class="both">
-<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> fd <span class="op">=</span> <span class="fn">open</span><span class="op">(</span>path<span class="op">,</span> <span class="type">O_RDONLY</span><span class="op">)</span><span class="op">;</span>
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> fd <span class="op">=</span> <span class="fn">open</span><span class="op">(</span>path<span class="op">,</span> O_RDONLY<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="kw">if</span> <span class="op">(</span>fd <span class="op">&lt;</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">return</span> <span class="op">-</span><span class="num">1</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -332,11 +334,11 @@ build points at the row that forgets.</p>
 </main>
 <footer class="foot">
 <div class="wrap">
-<img src="logo/ves-mark.svg" alt="" width="200" height="177">
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
-<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
-two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
-<p>Ves is closed source and has no release yet.</p>
+<p>Ves is closed source and there's no release yet.</p>
+<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
+NASA/JPL-Caltech/SSI.</p>
 </div>
 <nav aria-label="Footer">
 <a href="guide/index.html">Guide</a>

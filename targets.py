@@ -119,12 +119,12 @@ SUMMARY = [
 
 def summary_table():
     out = [
-        '<div class="scroll"><table class="targets">',
+        '<table class="rows">',
         "<tr><th>Architecture</th><th>Works</th><th>Builds, not run yet</th></tr>",
     ]
     for family, works, builds in SUMMARY:
         out.append(f"<tr><td>{family}</td><td>{works}</td><td>{builds}</td></tr>")
-    out.append("</table></div>")
+    out.append("</table>")
     return "\n".join(out)
 
 

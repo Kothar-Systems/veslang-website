@@ -1,0 +1,86 @@
+use ground;
+use run;
+
+held(at address) ? run.mapped(at, 20);
+
+packet = {
+    version 4, ihl 4, service uint8, total uint16,
+    id uint16, fragment uint16,
+    ttl uint8, protocol uint8, sum uint16,
+    source uint32, target uint32
+} big;
+
+half = { v uint16 } big;
+
+packets [packet; 8];
+
+checksum(at address) = uint16
+    ? held(at);
+    sum = uint32(0);
+    i = address(0);
+    while i < 10
+        sum = sum + uint32(half.at(at + i * 2).v);
+        i = i + 1;
+    sum = (sum & 0xFFFF) + (sum >> 16);
+    sum = (sum & 0xFFFF) + (sum >> 16);
+    ~uint16(sum);
+
+seal(at address) =
+    ? held(at);
+    packet.at(at).sum = 0;
+    packet.at(at).sum = checksum(at);
+
+forward(at address) = uint32
+    ? held(at);
+    p = packet.at(at);
+    p.version != 4 or p.ihl != 5 or p.total < 20 -> 0;
+    checksum(at) != 0 or p.ttl < 2 -> 0;
+    packet.at(at).ttl = p.ttl - 1;
+    seal(at);
+    1;
+
+bench(rounds uint32) = uint32
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        i = address(0);
+        while i < 8
+            at = addr(packets) + i * packet.size;
+            j = address(0);
+            while j < 20
+                uint8.at(at + j) = uint8.wrap(j * 13 + i);
+                j = j + 1;
+            uint8.at(at) = 0x45;
+            packet.at(at).id = uint16.wrap(sum);
+            ttl =
+                i == 5 -> uint8(1);
+                64;
+            packet.at(at).ttl = ttl;
+            seal(at);
+            i = i + 1;
+        i = 0;
+        while i < 8
+            at = addr(packets) + i * packet.size;
+            sum = uint32.wrap(sum * 31 + forward(at));
+            sum = uint32.wrap(sum + uint32(packet.at(at).sum));
+            i = i + 1;
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

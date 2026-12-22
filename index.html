@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c2a2e">
+<meta name="theme-color" content="#07080a">
 <meta name="description" content="Ves is a language for firmware, drivers, kernels and boot code.">
-<meta property="og:title" content="Ves, a language for firmware you can&#x27;t go back and fix">
+<meta property="og:title" content="Ves, the language for embedded systems">
 <meta property="og:description" content="Ves is a language for firmware, drivers, kernels and boot code.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
-<title>Ves, a language for firmware you can&#x27;t go back and fix</title>
+<title>Ves, the language for embedded systems</title>
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -18,8 +18,8 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="82"
-height="44"></a>
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
 <nav aria-label="Site">
 <a href="guide/index.html">Guide</a>
 <a href="why.html">Why Ves</a>
@@ -29,32 +29,224 @@ height="44"></a>
 </nav>
 </div>
 </header>
-<div class="sky">
-<div class="wrap">
-<h1>A language for firmware you can't go back and fix</h1>
-<p class="lead">Ves works out the range of every number, the owner of every device and the time of
-every reaction while it builds, and stops when one is wrong. It is being built to write the
-firmware of sensors, drones and robots that explore other planets.</p>
-<p class="go"><a class="button" href="guide/index.html">Read the guide</a>
-<a href="targets.html">See what it runs on</a></p>
-</div>
-</div>
-
 <main id="main">
 
-<section class="show">
+<section class="hero">
 <div class="wrap">
-<div class="tabs">
-<input type="radio" name="tab" id="tab-1" checked>
-<label for="tab-1">Blinky</label>
-<input type="radio" name="tab" id="tab-2">
-<label for="tab-2">DMA</label>
-<input type="radio" name="tab" id="tab-3">
-<label for="tab-3">Registers</label>
-<input type="radio" name="tab" id="tab-4">
-<label for="tab-4">Motor control</label>
+<h1>The language for embedded systems</h1>
+<p>We're building Ves for firmware, sensors, drones and robots, the kind that go to other planets.
+It does the job of C, C++ and assembly, and its compiler stops bugs that theirs let through.</p>
+<p class="go"><a class="button" href="guide/index.html">Read the guide</a>
+<a href="benchmarks.html">Benchmarks</a></p>
+</div>
+</section>
 
-<div class="pane">
+<section class="part">
+<div class="wrap">
+<h2>DMA bugs</h2>
+<p class="say">DMA moves data between a device and memory while the CPU does something else. C knows
+nothing about it. To a C compiler, starting a transfer is just a write to a register, so it lets you
+read the buffer while the hardware is still writing it. Chip makers know how often this goes wrong.
+ST keeps an article called <a
+href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">DMA is
+not working on STM32H7 devices</a>.</p>
+
+<figure class="lanes">
+<div class="lane">
+<b>C</b>
+<div class="track">
+<i class="busy">DMA is writing <code class="s">frame</code></i>
+<i class="bad">You read <code class="s">frame[0]</code></i>
+</div>
+<p>It builds. You get the old byte, the new one, or whatever the cache had.</p>
+</div>
+<div class="lane">
+<b>Ves</b>
+<div class="track">
+<i class="busy">The transfer holds <code class="s">frame</code></i>
+<i class="no"><code class="s">frame[0]</code> won't build</i>
+<i class="good"><code class="s">frame</code> is yours</i>
+</div>
+<p>You can't touch the buffer until the hardware is done with it.</p>
+</div>
+<figcaption>Time runs from left to right.</figcaption>
+</figure>
+
+<div class="split">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln hit">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln hit">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln hit">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl class="notes">
+<dt><code class="s">Dma::start</code></dt>
+<dd>Takes the buffer from you. The name <code class="s">frame</code> ends on that line. It also cleans the
+cache first, so DMA never sees stale data.</dd>
+<dt><code class="s">Done(bytes)</code></dt>
+<dd>The transfer finished. The cache is invalidated and you have the buffer again.</dd>
+<dt><code class="s">Late</code></dt>
+<dd>It took more than 2000 cycles. You have to say what happens then. There is no loop that waits
+forever.</dd>
+</dl>
+</div>
+
+<table class="rows">
+<tr><th>What bites you</th><th>In C and C++</th><th>In Ves</th></tr>
+<tr><td>The cache has an old copy</td>
+<td>You clean and invalidate it yourself, in the right order, every time.</td>
+<td>The transfer does both. A DMA buffer is aligned to the cache line, so it never shares one with
+your other data.</td></tr>
+<tr><td>You read the wrong half of a ring</td>
+<td>You work out which half DMA is in from a counter that keeps moving.</td>
+<td><code class="s">on dma half</code> and <code class="s">on dma full</code> hand you the finished half and nothing
+else.</td></tr>
+<tr><td>Two drivers use one channel</td>
+<td>Both set it up. The second one wins, and the first one stops getting data.</td>
+<td>A channel has one owner. The second driver won't build.</td></tr>
+<tr><td>Something pokes the controller</td>
+<td>Any line in the program can write any DMA register.</td>
+<td>Only the <code class="s">Dma</code> module can. Anything else won't build.</td></tr>
+</table>
+<p class="say after">The <a href="guide/dma.html">DMA chapter</a> has rings, pools and what to do when
+a transfer runs late.</p>
+</div>
+</section>
+
+<section class="part">
+<div class="wrap">
+<h2>A bug that C, C++ and assembly let through</h2>
+<p class="say"><code class="s">clamp</code> keeps a motor command inside a limit. Pass it a limit of
+<code class="s">-2147483648</code> and the minus overflows, so you get the wrong number. We wrote this bug
+ourselves, by accident, in a <a href="results/pid.html">benchmark</a>. Ves was the only one that
+caught it, and it does that today.</p>
+<div class="split">
+<div class="tabs three-tabs">
+<input type="radio" name="bug" id="bug-1" checked>
+<label for="bug-1">C</label>
+<input type="radio" name="bug" id="bug-2">
+<label for="bug-2">C++</label>
+<input type="radio" name="bug" id="bug-3">
+<label for="bug-3">Assembly</label>
+<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">int32_t</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">int32_t</span> v<span class="op">,</span> <span class="type">int32_t</span> limit<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&gt;</span> limit<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">return</span> limit<span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>v <span class="op">&lt;</span> <span class="op">-</span>limit<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">return</span> <span class="op">-</span>limit<span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> v<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said">GCC 14.2 builds it with no warning, even with <code class="s">-Wall</code> <code class="s">-Wextra</code> <code class="s">-Wconversion</code> <code class="s">-Wstrict-overflow=5</code> and <code class="s">-fanalyzer</code>.</div></figure></div>
+<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;cstdint&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span>
+</span><span class="ln"><span class="kw">constexpr</span> T <span class="fn">clamp</span><span class="op">(</span>T v<span class="op">,</span> T limit<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> v <span class="op">&gt;</span> limit <span class="op">?</span> limit <span class="op">:</span> v <span class="op">&lt;</span> <span class="op">-</span>limit <span class="op">?</span> <span class="op">-</span>limit <span class="op">:</span> v<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">template</span> <span class="type">int32_t</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">int32_t</span><span class="op">,</span> <span class="type">int32_t</span><span class="op">)</span><span class="op">;</span>
+</span></code></pre><div class="said">G++ 14.2 builds it with no warning, even with <code class="s">-Wall</code> <code class="s">-Wextra</code> <code class="s">-Wconversion</code> and <code class="s">-Wstrict-overflow=5</code>.</div></figure></div>
+<div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln">    <span class="doc">.syntax</span> unified
+</span><span class="ln">    <span class="doc">.thumb</span>
+</span><span class="ln">    <span class="doc">.globl</span> clamp
+</span><span class="ln">    <span class="doc">.thumb_func</span>
+</span><span class="ln"><span class="fn">clamp</span>:
+</span><span class="ln">    <span class="kw">cmp</span>   <span class="type">r0</span>, <span class="type">r1</span>
+</span><span class="ln">    <span class="kw">it</span>    gt
+</span><span class="ln">    <span class="kw">movgt</span> <span class="type">r0</span>, <span class="type">r1</span>
+</span><span class="ln">    <span class="kw">rsbs</span>  <span class="type">r1</span>, <span class="type">r1</span>, <span class="num">#0</span>
+</span><span class="ln">    <span class="kw">cmp</span>   <span class="type">r0</span>, <span class="type">r1</span>
+</span><span class="ln">    <span class="kw">it</span>    lt
+</span><span class="ln">    <span class="kw">movlt</span> <span class="type">r0</span>, <span class="type">r1</span>
+</span><span class="ln">    <span class="kw">bx</span>    <span class="type">lr</span>
+</span></code></pre><div class="said">The GNU assembler builds it. It never looks at values.</div></figure></div>
+</div>
+<div class="tabs">
+<span class="tab">Ves, today's syntax</span>
+<div class="pane open"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">clamp</span><span class="op">(</span>v <span class="type">int32</span><span class="op">,</span> limit <span class="type">int32</span><span class="op">)</span> <span class="op">=</span> <span class="type">int32</span>
+</span><span class="ln">    v <span class="op">&gt;</span> limit <span class="op">-</span><span class="op">&gt;</span> limit<span class="op">;</span>
+</span><span class="ln hit">    v <span class="op">&lt;</span> <span class="op">-</span>limit <span class="op">-</span><span class="op">&gt;</span> <span class="op">-</span>limit<span class="op">;</span>
+</span><span class="ln">    v<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">main</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span>
+</span><span class="ln">    _ <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="num">5</span><span class="op">,</span> <span class="num">3</span><span class="op">)</span><span class="op">;</span>
+</span></code></pre><div class="said">It won't build:<pre><code>clamp.ves:3:9: fault: the result does not fit in int32, when the checks call clamp with v = -2147483648, limit = -2147483648</code></pre></div></figure></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="part">
+<div class="wrap">
+<h2>More bugs it stops</h2>
+<p class="say">Two of these have destroyed spacecraft. <a href="why.html">Why Ves</a> has the code and
+the stories.</p>
+<table class="rows">
+<tr><th>Bug</th><th>In C and C++</th><th>In Ves</th></tr>
+<tr><td><a href="why.html#range">A number too big for its type</a><span class="works">Works
+today</span></td>
+<td>250 + 10 in a <code class="s">uint8_t</code> is 4, and GCC says nothing. A bad conversion like this
+destroyed the first Ariane 5.</td>
+<td>The build runs your functions on the edge values of every type and stops when one
+overflows.</td></tr>
+<tr><td><a href="why.html#case">A case you forgot</a><span class="works">Works today</span></td>
+<td>You get a warning if you turned it on. Write a <code class="s">default</code> and you never hear about it
+again.</td>
+<td><code class="s">when</code> covers every case or it won't build. It tells you which one is
+missing.</td></tr>
+<tr><td><a href="why.html#held">Something you never gave back</a><span class="works">Works
+today</span></td>
+<td>One early <code class="s">return</code> and the file, the lock or the buffer is gone.</td>
+<td>It has one owner on every path. Forget it on one path and it won't build.</td></tr>
+<tr><td><a href="why.html#units">Mixed units</a><span class="builds">Version 6</span></td>
+<td>Both are <code class="s">double</code>, so it builds. That's how Mars Climate Orbiter was lost.</td>
+<td>Numbers carry their unit. Newton seconds and pound seconds don't add up, so it won't
+build.</td></tr>
+<tr><td><a href="why.html#shared">A variable shared with an interrupt</a><span
+class="builds">Version 6</span></td>
+<td>The interrupt lands between the read and the write, and you lose an update
+now and then.</td>
+<td>State has one owner. If an interrupt needs it too, you have to make it
+<code class="s">atomic</code>.</td></tr>
+<tr><td><a href="why.html#wait">A device that never answers</a><span class="builds">Version
+6</span></td>
+<td>A loose wire, and your loop runs until the watchdog bites.</td>
+<td>You can't wait without a limit.</td></tr>
+</table>
+</div>
+</section>
+
+<section class="part">
+<div class="wrap">
+<h2>What it looks like</h2>
+<p class="say">This is version 6. We're still writing its compiler, so you can't build these yet.
+Today's compiler takes an older syntax.</p>
+<div class="tabs four-tabs">
+<input type="radio" name="tab" id="tab-1" checked>
+<label for="tab-1">Blink an LED</label>
+<input type="radio" name="tab" id="tab-2">
+<label for="tab-2">Read a UART</label>
+<input type="radio" name="tab" id="tab-3">
+<label for="tab-3">Run a motor</label>
+<input type="radio" name="tab" id="tab-4">
+<label for="tab-4">Describe registers</label>
+
+<div class="pane split">
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
@@ -68,17 +260,17 @@ firmware of sensors, drones and robots that explore other planets.</p>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<dl>
+<dl class="notes">
 <dt><code class="s">owns</code></dt>
-<dd>The reactor takes the pin. Nothing else in the program can reach it.</dd>
+<dd>The reactor takes the pin. Nothing else in the program can touch it.</dd>
 <dt><code class="s">on every 500ms</code></dt>
-<dd>The schedule. The build sets up the timer, the clock and the pin.</dd>
+<dd>That's the whole schedule. The build sets up the timer, the clock and the pin.</dd>
 <dt><code class="s">when</code></dt>
-<dd>The only branch. Leaving a case out stops the build.</dd>
+<dd>The only branch in Ves. Miss a case and it won't build.</dd>
 </dl>
 </div>
 
-<div class="pane">
+<div class="pane split">
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
@@ -108,46 +300,17 @@ firmware of sensors, drones and robots that explore other planets.</p>
 </span><span class="ln">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span></code></pre></figure>
-<dl>
+<dl class="notes">
 <dt><code class="s">Dma::circular</code></dt>
 <dd>Starts a transfer that never stops, and holds the ring while it runs.</dd>
 <dt><code class="s">on dma half</code></dt>
-<dd>Runs when DMA has filled the first 32 bytes, with those bytes lent as a view.</dd>
+<dd>Runs when DMA has filled the first 32 bytes, and lends you those bytes.</dd>
 <dt><code class="s">untrusted u8</code></dt>
-<dd>A received byte can't be an index or a size until something checks it.</dd>
+<dd>A received byte can't be an index or a size until you check it.</dd>
 </dl>
 </div>
 
-<div class="pane">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Usart</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    status<span class="op">:</span> <span class="type">UsartStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln hit">    data<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>received
-</span><span class="ln">    outgoing<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">write</span>
-</span><span class="ln">    baud<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">write</span>
-</span><span class="ln">    control<span class="op">:</span> <span class="type">UsartControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
-</span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
-</span><span class="ln">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln hit">
-</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
-</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl>
-<dt><code>read after status.received</code></dt>
-<dd>Reading the register before a wait on that flag stops the build.</dd>
-<dt><code class="s">Usart in Off</code></dt>
-<dd>A state of the device as a type. The build proves that the function turns it on.</dd>
-<dt><code class="s">take</code></dt>
-<dd>Moves the device in. The caller gets it back running.</dd>
-</dl>
-</div>
-
-<div class="pane">
+<div class="pane split">
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> motor_pwm
 </span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
@@ -184,62 +347,55 @@ firmware of sensors, drones and robots that explore other planets.</p>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<dl>
+<dl class="notes">
 <dt><code>? measured &lt;= Speed::high</code></dt>
-<dd>A rule on the state of the reactor. It holds after every reaction.</dd>
+<dd>A rule on the state. It has to hold after every reaction.</dd>
 <dt><code class="s">deadline 500us</code></dt>
-<dd>The longest time from the arrival of a command to the end of the reaction.</dd>
+<dd>The longest this may take, from the command coming in to the end.</dd>
 <dt><code class="s">cycles</code> <code class="s">stack</code> <code class="s">energy</code></dt>
-<dd>Limits. A change that goes over one stops the build.</dd>
+<dd>Hard limits. Go over one and it won't build.</dd>
+</dl>
+</div>
+
+<div class="pane split">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Usart</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    status<span class="op">:</span> <span class="type">UsartStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln hit">    data<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>received
+</span><span class="ln">    outgoing<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">write</span>
+</span><span class="ln">    baud<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">write</span>
+</span><span class="ln">    control<span class="op">:</span> <span class="type">UsartControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
+</span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
+</span><span class="ln">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln hit">
+</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl class="notes">
+<dt><code>read after status.received</code></dt>
+<dd>You have to wait on that flag before you read the register.</dd>
+<dt><code class="s">Usart in Off</code></dt>
+<dd>The type says the device is off. The build proves this function turns it on.</dd>
+<dt><code class="s">take</code></dt>
+<dd>Moves the device in. You get it back running.</dd>
 </dl>
 </div>
 </div>
 </div>
 </section>
 
-<section class="band paper">
+<section class="part">
 <div class="wrap">
-<div class="head">
-<h2>What goes wrong in C, and what Ves does</h2>
-<p>Each row has its code and its error on the page <a href="why.html">Why Ves</a>.</p>
-</div>
-<div class="scroll">
-<table class="versus">
-<tr><th>Fault</th><th>In C</th><th>In Ves</th></tr>
-<tr><td><a href="why.html#range">A number too big for its type</a></td>
-<td>250 + 10 in a <code class="s">uint8_t</code> is 4, with no warning.</td>
-<td>The build stops and gives both ranges.</td></tr>
-<tr><td><a href="why.html#units">Two units mixed</a></td>
-<td>Both are <code class="s">double</code>, so the sum compiles.</td>
-<td>A number carries its unit, and the build stops.</td></tr>
-<tr><td><a href="why.html#dma">A buffer read during DMA</a></td>
-<td>It compiles, and gives old bytes or new ones.</td>
-<td>The transfer holds the buffer until it ends.</td></tr>
-<tr><td><a href="why.html#shared">A variable shared with an interrupt</a></td>
-<td>An update is lost now and then.</td>
-<td>State has one owner. Sharing takes an <code class="s">atomic</code>.</td></tr>
-<tr><td><a href="why.html#wait">A device that never answers</a></td>
-<td>The loop runs forever.</td>
-<td>Every wait has a limit in cycles.</td></tr>
-<tr><td><a href="why.html#case">A case left out</a></td>
-<td>A warning, if it is turned on.</td>
-<td>The build stops and names the case.</td></tr>
-<tr><td><a href="why.html#held">Something never given back</a></td>
-<td>It leaks on one path.</td>
-<td>The build stops where that path ends.</td></tr>
-</table>
-</div>
-</div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<div class="head">
-<h2>Targets</h2>
-<p>The compiler writes images for 32 targets today. It works on 26 of them. The
-<a href="targets.html">targets</a> page lists each one, and the architectures that come next.</p>
-</div>
-<div class="scroll"><table class="targets">
+<h2>One compiler, 32 targets</h2>
+<p class="say">The compiler is one file of 507,072 bytes. It needs no LLVM, assembler, linker or
+libc, and it builds itself in 1.7 seconds. GCC's programs for Arm alone take 113 MB. The
+<a href="targets.html">targets</a> page has every board.</p>
+<table class="rows">
 <tr><th>Architecture</th><th>Works</th><th>Builds, not run yet</th></tr>
 <tr><td>x86</td><td>Linux at 64 and 32 bits, UEFI, and BIOS at 64, 32 and 16 bits</td><td></td></tr>
 <tr><td>Arm Cortex-M</td><td>micro:bit, STM32F100, STM32F405, Cortex-M33, Cortex-M55</td><td>Pico, Pico 2</td></tr>
@@ -248,142 +404,84 @@ firmware of sensors, drones and robots that explore other planets.</p>
 <tr><td>RISC-V, 32 bit</td><td>Linux, SiFive E, generic RV32</td><td>ESP32-C3, ESP32-C6, Pico 2</td></tr>
 <tr><td>RISC-V, 64 bit</td><td>Linux, generic RV64</td><td>UEFI</td></tr>
 <tr><td>AVR</td><td>Arduino Uno, Arduino Mega</td><td></td></tr>
-</table></div>
+</table>
 </div>
 </section>
 
-<section class="band deep">
+<section class="part">
 <div class="wrap">
-<div class="head">
+<figure class="wide">
+<picture>
+<source media="(max-width: 800px)" srcset="img/mars-survey-narrow.webp" width="1000" height="701">
+<img src="img/mars-survey-1830.webp" srcset="img/mars-survey-1830.webp 1830w,
+img/mars-survey-3660.webp 3660w" sizes="(max-width: 1280px) 100vw, 1200px" width="1830" height="580"
+loading="lazy" alt="Orange ground on Mars from the air, with a broken white cone, scattered parts and
+a striped parachute.">
+</picture>
+<figcaption>Mars from the air. The Ingenuity helicopter surveys the gear that landed the Perseverance
+rover, 19 April 2022. Courtesy NASA/JPL-Caltech.</figcaption>
+</figure>
+<h2>Why we're building it</h2>
+<div class="split text">
+<div>
+<p>We want to write firmware for machines that explore other planets. Say a drone on Mars that takes
+samples and surveys the ground, like the one that took this picture. If its firmware goes wrong, you
+can't walk over and reset it.</p>
+<p>It nearly happened to this one. On its sixth flight it lost a single camera image, and every image
+after that had the wrong time on it. The helicopter tilted back and forth by more than 20 degrees,
+fixing errors that weren't there. It still landed, about 5 metres off (<a
+href="https://science.nasa.gov/missions/mars-2020-perseverance/ingenuity-helicopter/surviving-an-in-flight-anomaly-what-happened-on-ingenuitys-sixth-flight/">NASA's
+account</a>).</p>
+</div>
+<div>
+<p>In version 6 a reading carries its age. If a function asks for a
+<a href="guide/units.html"><code class="s">fresh</code></a> one, you can't hand it an old one.</p>
+<p>A drone is a computer, some sensors, some motors and a lot of DMA. We want one language for all of
+it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="part">
+<div class="wrap">
+<h2>Where it's at</h2>
+<p class="say">There's no release yet. We need boards and time, and you can <a
+href="sponsor.html">help with both</a>.</p>
+<table class="rows two">
+<tr><td>Works now</td><td>Code for x86, Arm, AArch64, RISC-V and AVR. Images for ELF, PE, UF2, ESP,
+Intel HEX and disk. A compiler written in Ves that rebuilds itself byte for byte. A debugger that runs
+your program forward and back. Checks that try every value of a small type.</td></tr>
+<tr><td>Working on it</td><td>The version 6 syntax and parser, proven ranges, reactors and ports,
+limits on cycles, stack and energy, and chip files made from SVD.</td></tr>
+<tr><td>Later</td><td>An optimiser for speed, vector instructions, Xtensa, TriCore, MSP430 and 8051,
+debugging on the board, and a language server.</td></tr>
+</table>
+</div>
+</section>
+
+<section class="part">
+<div class="wrap">
 <h2>The guide</h2>
-<p>The whole language in order, with example programs, every keyword and every error code.</p>
-</div>
-<div class="chapters">
-<div>
-<h3>Start</h3>
-<ul>
-<li><a href="guide/index.html">Introduction</a></li>
-<li><a href="guide/first-program.html">A first program</a></li>
-<li><a href="guide/projects.html">Projects</a></li>
-</ul>
-</div>
-<div>
-<h3>Language</h3>
-<ul>
-<li><a href="guide/values.html">Values</a></li>
-<li><a href="guide/numbers.html">Numbers</a></li>
-<li><a href="guide/types.html">Types</a></li>
-<li><a href="guide/functions.html">Functions</a></li>
-<li><a href="guide/contracts.html">Contracts</a></li>
-<li><a href="guide/branching.html">Branching and patterns</a></li>
-<li><a href="guide/repetition.html">Repetition</a></li>
-<li><a href="guide/modules.html">Modules</a></li>
-</ul>
-</div>
-<div>
-<h3>Hardware</h3>
-<ul>
-<li><a href="guide/registers.html">Registers</a></li>
-<li><a href="guide/boards.html">Chips and boards</a></li>
-<li><a href="guide/reactors.html">Reactors</a></li>
-<li><a href="guide/dma.html">DMA</a></li>
-<li><a href="guide/memory.html">Memory</a></li>
-<li><a href="guide/outside-data.html">Outside data and secrets</a></li>
-<li><a href="guide/units.html">Units, frames and age</a></li>
-<li><a href="guide/journals.html">Journals</a></li>
-<li><a href="guide/cpu.html">The CPU, C and the GPU</a></li>
-</ul>
-</div>
-<div>
-<h3>Build</h3>
-<ul>
-<li><a href="guide/build-time.html">Build time</a></li>
-<li><a href="guide/proofs.html">Proof levels</a></li>
-<li><a href="guide/commands.html">Commands</a></li>
-</ul>
-</div>
-<div>
-<h3>Programs</h3>
-<ul>
-<li><a href="guide/program-console.html">A serial console by DMA</a></li>
-<li><a href="guide/program-motor.html">A motor controller</a></li>
-<li><a href="guide/program-analog.html">An analog input module</a></li>
-<li><a href="guide/program-hex.html">A Linux program</a></li>
-</ul>
-</div>
-<div>
-<h3>Reference</h3>
-<ul>
-<li><a href="guide/keywords.html">Keywords</a></li>
-<li><a href="guide/operators.html">Operators</a></li>
-<li><a href="guide/claims.html">Claims</a></li>
-<li><a href="guide/library.html">Library</a></li>
-<li><a href="guide/errors.html">Error codes</a></li>
-<li><a href="guide/grammar.html">Grammar</a></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<div class="head">
-<h2>State of the work</h2>
-<p>Ves has no release yet. This site shows version 6 of the language. The compiler builds an
-earlier syntax today and is being moved to version 6.</p>
-</div>
-<div class="three">
-<div>
-<h3>Ready</h3>
-<ul>
-<li>Back ends for x86, Arm, AArch64, RISC-V and AVR</li>
-<li>Images as ELF, PE, UF2, ESP, Intel HEX and disk</li>
-<li>A compiler that builds itself in 1.7 seconds, with no LLVM, assembler, linker or libc</li>
-<li>An interpreter that runs a program forward and back</li>
-<li>Checks that try every value of a small type</li>
-</ul>
-</div>
-<div>
-<h3>In work</h3>
-<ul>
-<li>The version 6 syntax and parser</li>
-<li>Exact ranges and proof levels</li>
-<li>Reactors, ports and restarts</li>
-<li>Limits on cycles, stack and energy</li>
-<li>Chip modules from SVD files, and board modules</li>
-</ul>
-</div>
-<div>
-<h3>Planned</h3>
-<ul>
-<li>Floats, fractions and vector instructions</li>
-<li>Xtensa, TriCore, MSP430, 8051 and more</li>
-<li>Kernels on a GPU</li>
-<li>Debugging on the board</li>
-<li>A language server</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band gold">
-<div class="wrap">
-<h2>Sponsor the work</h2>
-<p>Ves needs boards to test on and time on the compiler. The <a href="sponsor.html">sponsor</a> page
-lists what comes next.</p>
+<table class="rows two">
+<tr><td>Start</td><td class="chapters"><a href="guide/index.html">Introduction</a> <a href="guide/first-program.html">A first program</a> <a href="guide/projects.html">Projects</a></td></tr>
+<tr><td>Language</td><td class="chapters"><a href="guide/values.html">Values</a> <a href="guide/numbers.html">Numbers</a> <a href="guide/types.html">Types</a> <a href="guide/functions.html">Functions</a> <a href="guide/contracts.html">Contracts</a> <a href="guide/branching.html">Branching and patterns</a> <a href="guide/repetition.html">Repetition</a> <a href="guide/modules.html">Modules</a></td></tr>
+<tr><td>Hardware</td><td class="chapters"><a href="guide/registers.html">Registers</a> <a href="guide/boards.html">Chips and boards</a> <a href="guide/reactors.html">Reactors</a> <a href="guide/dma.html">DMA</a> <a href="guide/memory.html">Memory</a> <a href="guide/outside-data.html">Outside data and secrets</a> <a href="guide/units.html">Units, frames and age</a> <a href="guide/journals.html">Journals</a> <a href="guide/cpu.html">The CPU, C and the GPU</a></td></tr>
+<tr><td>Build</td><td class="chapters"><a href="guide/build-time.html">Build time</a> <a href="guide/proofs.html">Proof levels</a> <a href="guide/commands.html">Commands</a></td></tr>
+<tr><td>Programs</td><td class="chapters"><a href="guide/program-console.html">A serial console by DMA</a> <a href="guide/program-motor.html">A motor controller</a> <a href="guide/program-analog.html">An analog input module</a> <a href="guide/program-hex.html">A Linux program</a></td></tr>
+<tr><td>Reference</td><td class="chapters"><a href="guide/keywords.html">Keywords</a> <a href="guide/operators.html">Operators</a> <a href="guide/claims.html">Claims</a> <a href="guide/library.html">Library</a> <a href="guide/errors.html">Error codes</a> <a href="guide/grammar.html">Grammar</a></td></tr>
+</table>
 </div>
 </section>
 
 </main>
 <footer class="foot">
 <div class="wrap">
-<img src="logo/ves-mark.svg" alt="" width="200" height="177">
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
-<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
-two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
-<p>Ves is closed source and has no release yet.</p>
+<p>Ves is closed source and there's no release yet.</p>
+<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
+NASA/JPL-Caltech/SSI.</p>
 </div>
 <nav aria-label="Footer">
 <a href="guide/index.html">Guide</a>

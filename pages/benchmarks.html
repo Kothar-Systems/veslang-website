@@ -1,79 +1,57 @@
 <main id="main" class="wrap plain">
 <h1>Benchmarks</h1>
-<p class="about">Speed, size and build time of the compiler as it stands, measured on 22 December
-2026.</p>
-
-<p>Ves has no optimiser for speed yet. Its programs run between 1.2 and 4.8 times as long as the
-same programs from GCC at <code>-O2</code>, and the whole image of each is under 900 bytes.</p>
-
-<h2 id="speed">Run time</h2>
-<p>Five small programs on x86-64 Linux. Shorter is faster.</p>
-{{chart}}
-
-<h2 id="size">Size of an image</h2>
-<div class="scroll">
-<table>
-<tr><th>Program</th><th class="num">Ves, whole image</th>
-<th class="num">GCC <code>-Os</code>, code alone</th>
-<th class="num">GCC <code>-Os</code>, static with glibc</th></tr>
-<tr><td>fib</td><td class="num">544</td><td class="num">180</td>
-<td class="num">676,272</td></tr>
-<tr><td>sieve</td><td class="num">576</td><td class="num">126</td>
-<td class="num">676,272</td></tr>
-<tr><td>collatz</td><td class="num">648</td><td class="num">144</td>
-<td class="num">676,272</td></tr>
-<tr><td>crc</td><td class="num">760</td><td class="num">202</td>
-<td class="num">676,272</td></tr>
-<tr><td>sort</td><td class="num">816</td><td class="num">209</td>
-<td class="num">676,272</td></tr>
-</table>
-</div>
-<p>Sizes are in bytes. The Ves image is the whole file that runs, with its headers and the code
-that prints a number. The middle column is the machine code of the program alone.</p>
-
-<h2 id="hello">One line of text on each architecture</h2>
-<div class="scroll">
-<table>
-<tr><th>Target</th><th class="num">Prints one line</th>
-<th class="num">Reads a packet header</th></tr>
-<tr><td>x86-64 Linux</td><td class="num">288</td><td class="num">872</td></tr>
-<tr><td>RISC-V 64 bit, Linux</td><td class="num">384</td><td class="num">1,272</td></tr>
-<tr><td>AArch64 Linux</td><td class="num">432</td><td class="num">1,184</td></tr>
-<tr><td>micro:bit, Cortex-M0</td><td class="num">564</td><td class="num">1,372</td></tr>
-<tr><td>STM32F405, Cortex-M4F</td><td class="num">708</td><td class="num">1,516</td></tr>
-<tr><td>SiFive E, RISC-V 32 bit</td><td class="num">724</td><td class="num">2,332</td></tr>
-<tr><td>Raspberry Pi 4, AArch64</td><td class="num">752</td><td class="num">1,504</td></tr>
-<tr><td>ESP32-C3, RISC-V 32 bit</td><td class="num">960</td><td class="num">2,576</td></tr>
-<tr><td>UEFI on x86-64</td><td class="num">1,024</td><td class="num">2,048</td></tr>
-<tr><td>Arduino Uno, AVR</td><td class="num">1,080</td><td class="num">2,664</td></tr>
-</table>
-</div>
-<p>Sizes are in bytes, for the file that goes on the board.</p>
+<p class="about">We wrote twelve firmware jobs in Ves, C, C++, Rust and Ada and ran them on 19
+platforms. That's {{count}} results, and every one gave the right answer.</p>
+<p class="go"><a class="button" href="results.html">Search every result</a>
+<a href="#code">See the code</a></p>
 
 <h2 id="build">Build time</h2>
-<div class="scroll">
-<table>
-<tr><th>Program</th><th class="num">Ves</th><th class="num">GCC <code>-O2</code></th></tr>
-<tr><td>fib</td><td class="num">26 ms</td><td class="num">59 ms</td></tr>
-<tr><td>sieve</td><td class="num">82 ms</td><td class="num">48 ms</td></tr>
-<tr><td>collatz</td><td class="num">23 ms</td><td class="num">49 ms</td></tr>
-<tr><td>crc</td><td class="num">24 ms</td><td class="num">50 ms</td></tr>
-<tr><td>sort</td><td class="num">21 ms</td><td class="num">49 ms</td></tr>
-<tr><td>The Ves compiler, 20,417 lines</td><td class="num">1.72 s</td><td class="num"></td></tr>
-</table>
-</div>
-<p>The time of Ves includes the checks it runs on every function. <code>sieve</code> holds an array
-of 20,000,000 bytes, and its checks take the most time. The compiler is written in Ves, and the
-image it writes of itself equals the one that wrote it, byte for byte.</p>
+<p class="say">Processor time to build all twelve programs for x86-64. Ves also checks every function
+in that time. It has nothing else to wait for: the compiler writes the image itself, with no
+assembler and no linker.</p>
+{{build-time}}
 
-<h2 id="how">How these were measured</h2>
+<h2 id="compiler">The size of the compiler</h2>
+<p class="say">Ves is one file, and that file does all 32 targets. The GCC number is its C and C++
+programs for Arm alone. The Rust number is <code>rustc</code> with the LLVM it ships with.</p>
+{{compiler-size}}
+
+<h2 id="hello">A program that prints one line</h2>
+<p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You
+can make C this small too, if you throw out its library and write the start-up code yourself. In Ves
+this is just what you get.</p>
+{{hello-size}}
+
+<h2 id="speed">Speed</h2>
+<p class="say">Ves is slow right now. It has no optimiser yet, so the chip does every step the way you
+wrote it. This is how much work each language takes for the same twelve jobs, with GCC at
+<code>-O2</code> as 1. Less is better.</p>
+{{speed}}
+<p class="say after">Rust is the fastest on every chip we tried. Ves is at its worst on the small
+ones, because today it does its sums in 64 bits even on a 32 bit chip. The optimiser comes after
+version 6.</p>
+
+<h2 id="code">The programs</h2>
+<p class="say">We wrote each one the way people who use that language would write it, then tuned it. If
+you can make one faster, <a
+href="https://github.com/Kothar-Systems/veslang-website/issues">tell us</a>.</p>
+{{jobs}}
+
+<h2 id="how">How we measured</h2>
 <ul>
-<li>A Ryzen 7 8845HS under Debian 13, with GCC 14.2.</li>
-<li>Each time is the median of 15 runs of the whole program, from start to exit.</li>
-<li>Both compilers' programs print the same result.</li>
-<li>The Ves programs are written in the syntax the compiler takes today. All sources are in the
-<a href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">repository of this
-site</a>.</li>
-<li>Speed on a microcontroller has not been measured.</li>
+<li>Measured on 22 December 2026 with GCC and GNAT 14.2, Clang 20.1, Rust 1.100 and the Ves compiler
+of that day. The Ves programs use the syntax that builds today.</li>
+<li>Every program prints an answer. A separate Python version works out what it should be, and a
+result only counts when they match after one round and again after several.</li>
+<li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's
+clock cycles. The start-up code and the printing are left out. We ran the board programs in
+simulators, so this says nothing about flash wait states or caches.</li>
+<li>Size is every byte that goes on the chip, with the start-up code and the code that prints. C, C++,
+Rust and Ada share one small start-up file. Ves uses its own.</li>
+<li>Rust and Ada keep the run-time checks they have by default. Ves checks while it builds and
+leaves the checks out, and the index also has it with them left in.</li>
+<li>Build time is processor time, best of three, on a Ryzen 7 8845HS under Debian 13.</li>
+<li>The sources, the runner and the raw numbers are in <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">one folder</a>.</li>
 </ul>
 </main>

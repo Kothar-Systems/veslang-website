@@ -1,0 +1,67 @@
+use ground;
+
+row = [int32; 6];
+
+a [row; 6];
+b [row; 6];
+c [row; 6];
+
+multiply() =
+    i = address(0);
+    while i < 6
+        j = address(0);
+        while j < 6
+            sum = int64(0);
+            k = address(0);
+            while k < 6
+                sum = sum + int64(a[i][k]) * int64(b[k][j]);
+                k = k + 1;
+            c[i][j] = int32(sum >> 16);
+            j = j + 1;
+        i = i + 1;
+
+one(i address, j address) = int32
+    i == j -> 65536;
+    0;
+
+bench(rounds uint32) = uint32
+    i = address(0);
+    while i < 6
+        j = address(0);
+        while j < 6
+            a[i][j] = (int32((i * 5 + j * 3) % 11) - 5) * 1800;
+            b[i][j] = one(i, j);
+            j = j + 1;
+        i = i + 1;
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        multiply();
+        i = 0;
+        while i < 6
+            j = address(0);
+            while j < 6
+                b[i][j] = c[i][j] + one(i, j);
+                sum = uint32.wrap(sum * 31 + uint32.wrap(c[i][j]));
+                j = j + 1;
+            i = i + 1;
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

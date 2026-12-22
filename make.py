@@ -8,17 +8,19 @@ import re
 
 import markdown
 
+import benchmarks
 from highlight import highlight
 from targets import summary_table, target_tables
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
 PAGES = [
-    ("index", "", "Ves, a language for firmware you can't go back and fix"),
+    ("index", "", "Ves, the language for embedded systems"),
     ("why", "Why Ves", "Why Ves"),
     ("targets", "Targets", "Targets of Ves"),
     ("benchmarks", "Benchmarks", "Benchmarks of Ves"),
     ("sponsor", "Sponsor", "Sponsor Ves"),
+    ("results", "", "Every benchmark result of Ves"),
 ]
 
 HEAD = """<!DOCTYPE html>
@@ -27,7 +29,7 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0c2a2e">
+<meta name="theme-color" content="#07080a">
 <meta name="description" content="{about}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{about}">
@@ -41,8 +43,8 @@ HEAD = """<!DOCTYPE html>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="{up}index.html"><img src="{up}logo/ves-word.svg" alt="Ves" width="82"
-height="44"></a>
+<a class="brand" href="{up}index.html"><img src="{up}logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
 <nav aria-label="Site">
 {nav}
 </nav>
@@ -52,11 +54,11 @@ height="44"></a>
 
 FOOT = """<footer class="foot">
 <div class="wrap">
-<img src="{up}logo/ves-mark.svg" alt="" width="200" height="177">
+<img src="{up}logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
-<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
-two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
-<p>Ves is closed source and has no release yet.</p>
+<p>Ves is closed source and there's no release yet.</p>
+<p>The Cassini spacecraft took the photo of Saturn on 19 July 2013. Courtesy
+NASA/JPL-Caltech/SSI.</p>
 </div>
 <nav aria-label="Footer">
 <a href="{up}guide/index.html">Guide</a>
@@ -67,15 +69,6 @@ two arms of the V are the ends of a range on its scale, and the disc is a value 
 </body>
 </html>
 """
-
-# Milliseconds for Ves, GCC -O0 and GCC -O2, from bench/ on 22 December 2026.
-TIMES = [
-    ("sieve", "Primes below 20,000,000", 100.7, 153.7, 85.1),
-    ("fib", "The 35th Fibonacci number, by recursion", 36.8, 38.5, 9.7),
-    ("crc", "CRC-32 of 8 MiB, one bit at a time", 194.1, 217.6, 61.4),
-    ("sort", "Insertion sort of 30,000 numbers", 286.6, 250.5, 60.2),
-    ("collatz", "The longest chain that starts below 1,000,000", 448.0, 170.8, 106.4),
-]
 
 ABOUT = "Ves is a language for firmware, drivers, kernels and boot code."
 
@@ -108,14 +101,25 @@ def numbers(text):
 
 
 def program(name, lines=None):
-    text = (ROOT / "programs" / name).read_text().rstrip("\n").split("\n")
+    text = (ROOT / name if "/" in name else ROOT / "programs" / name).read_text().rstrip("\n").split("\n")
     if lines:
         a, b = map(int, lines.split("-"))
         text = text[a - 1:b]
     return "\n".join(text)
 
 
-def listing(language, source, title="", mark="", stop="", up=""):
+SAID = {
+    "c": "GCC 14.2 builds it with no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "<code>-Wconversion</code> <code>-Wstrict-overflow=5</code> and <code>-fanalyzer</code>.",
+    "cpp": "G++ 14.2 builds it with no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "<code>-Wconversion</code> and <code>-Wstrict-overflow=5</code>.",
+    "asm": "The GNU assembler builds it. It never looks at values.",
+    "ves": "It won't build:<pre><code>clamp.ves:3:9: fault: the result does not fit in int32, "
+    "when the checks call clamp with v = -2147483648, limit = -2147483648</code></pre>",
+}
+
+
+def listing(language, source, title="", mark="", stop="", up="", said=""):
     """One listing with its title, marked lines and the error that stops it."""
     marked = numbers(mark)
     foot = ""
@@ -129,6 +133,9 @@ def listing(language, source, title="", mark="", stop="", up=""):
             f'<p class="stop">The build stops on line {line} with {link}, '
             f"{inline(ERRORS[code])}.</p>"
         )
+    if said:
+        foot = f'<div class="said">{SAID[said]}</div>'
+        kind += " stopped" if said == "ves" else ""
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
     return (
@@ -216,6 +223,8 @@ def site_nav(current, up):
     here = ' aria-current="page"' if current == "guide" else ""
     out = [f'<a href="{up}guide/index.html"{here}>Guide</a>']
     for name, label, _ in PAGES[1:]:
+        if not label:
+            continue
         here = ' aria-current="page"' if current == name else ""
         out.append(f'<a href="{up}{name}.html"{here}>{label}</a>')
     return "\n".join(out)
@@ -317,29 +326,52 @@ def write_search(groups):
     (ROOT / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
 
 
-def chart():
-    longest = max(max(row[2:]) for row in TIMES)
-    out = ['<div class="chart">']
-    for name, what, *times in TIMES:
-        bars = ""
-        for kind, label, ms in zip(("ves", "o0", "o2"), ("Ves", "GCC -O0", "GCC -O2"), times):
-            size = f"--n: {100 * ms / longest:.1f}"
-            bars += (
-                f'<div class="bar {kind}" style="{size}"><span>{label}</span>'
-                f"<i></i><b>{ms:g} ms</b></div>"
-            )
-        out.append(f'<div class="group"><p><b>{name}</b> {what}</p><div>{bars}</div></div>')
-    return "\n".join(out + ["</div>"])
-
-
 def guide_list(groups):
     out = []
     for group, chapters in groups:
-        items = "\n".join(
-            f'<li><a href="guide/{one["name"]}.html">{one["title"]}</a></li>' for one in chapters
+        items = " ".join(
+            f'<a href="guide/{one["name"]}.html">{one["title"]}</a>' for one in chapters
         )
-        out.append(f"<div>\n<h3>{group}</h3>\n<ul>\n{items}\n</ul>\n</div>")
+        out.append(f'<tr><td>{group}</td><td class="chapters">{items}</td></tr>')
     return "\n".join(out)
+
+
+BUILD_TIMES = json.loads((ROOT / "bench" / "buildtime.json").read_text())
+
+PARTS = {
+    "count": benchmarks.count,
+    "speed": benchmarks.speed_table,
+    "jobs": benchmarks.job_list,
+    "build-time": lambda: benchmarks.bars(
+        [
+            ("Ves", "with its checks", BUILD_TIMES["Ves release"]),
+            ("C", "GCC -O2", BUILD_TIMES["C GCC -O2"]),
+            ("C++", "GCC -O2", BUILD_TIMES["C++ GCC -O2"]),
+            ("Ada", "GNAT -O2", BUILD_TIMES["Ada GNAT -O2"]),
+            ("C", "Clang -O2", BUILD_TIMES["C Clang -O2"]),
+            ("Rust", "opt-level=3", BUILD_TIMES["Rust opt-level=3"]),
+        ],
+        "s",
+    ),
+    "compiler-size": lambda: benchmarks.bars(
+        [
+            ("Ves", "all 32 targets", 507072),
+            ("GCC", "C and C++ for Arm", 113508736),
+            ("Rust", "rustc and LLVM", 164740235),
+        ],
+        "bytes",
+    ),
+    "hello-size": lambda: benchmarks.bars(
+        [
+            ("Ves", "", 288),
+            ("C", "GCC, static", 676288),
+            ("Ada", "GNAT, static", 1109272),
+            ("Rust", "static", 1119664),
+            ("C++", "GCC, static", 1799368),
+        ],
+        "bytes",
+    ),
+}
 
 
 def macro(match, groups):
@@ -348,8 +380,8 @@ def macro(match, groups):
         return guide_list(groups)
     if words[0] == "targets":
         return summary_table()
-    if words[0] == "chart":
-        return chart()
+    if words[0] in PARTS:
+        return PARTS[words[0]]()
     if words[0] == "all-targets":
         return target_tables()
     if words[0] == "mark":
@@ -357,14 +389,30 @@ def macro(match, groups):
     opts = options(match.group(1))
     source = program(words[1], opts.get("lines"))
     title = opts.get("title", "").replace("_", " ")
-    return listing(words[0], source, title, opts.get("mark", ""), opts.get("stop", ""))
+    return listing(
+        words[0], source, title, opts.get("mark", ""), opts.get("stop", ""),
+        said=opts.get("said", ""),
+    )
 
 
 def write_pages(groups):
     for name, _, title in PAGES:
         text = (ROOT / "pages" / f"{name}.html").read_text()
         body = re.sub(r"\{\{([^}]+)\}\}", lambda m: macro(m, groups), text)
-        (ROOT / f"{name}.html").write_text(frame(title, name, name, body))
+        scripts = ("results-data.js", "results.js") if name == "results" else ()
+        here = "benchmarks" if name == "results" else name
+        page = frame(title, name, here, body, scripts=scripts)
+        (ROOT / f"{name}.html").write_text(page)
+
+
+def write_benchmarks():
+    benchmarks.write_index()
+    (ROOT / "results").mkdir(exist_ok=True)
+    for job, (title, about) in benchmarks.JOBS.items():
+        page = frame(
+            f"{title}, Ves benchmarks", "job", "benchmarks", benchmarks.job_page(job), "../", about
+        )
+        (ROOT / "results" / f"{job}.html").write_text(page)
 
 
 def main():
@@ -372,6 +420,7 @@ def main():
     write_guide(groups)
     write_search(groups)
     write_pages(groups)
+    write_benchmarks()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+use ground;
+
+counts(limit int32) ? limit >= 0;
+
+clamp(v int32, limit int32) = int32
+    ? counts(limit);
+    v > limit -> limit;
+    v < 0 - limit -> 0 - limit;
+    v;
+
+bench(rounds uint32) = uint32
+    position = int32(0);
+    velocity = int32(0);
+    integral = int32(0);
+    last = int32(0);
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        target_position =
+            r & 1 == 0 -> int32(8000);
+            -8000;
+        step = uint8(0);
+        while step < 100
+            error = target_position - position;
+            integral = clamp(integral + error, 200000);
+            drive = clamp((error * 600 + integral * 10 + (error - last) * 900) >> 10, 4000);
+            last = error;
+            velocity = velocity + ((drive - velocity) >> 3);
+            position = clamp(position + (velocity >> 4), 20000);
+            sum = uint32.wrap(sum * 31 + uint32.wrap(position));
+            step = step + 1;
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

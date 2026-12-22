@@ -1,0 +1,46 @@
+<main id="main" class="wrap plain">
+<p class="back"><a href="benchmarks.html">Benchmarks</a></p>
+<h1>Every result</h1>
+<p class="about">Twelve programs, five languages, 19 platforms. Type what you're looking for, such as
+<b>rust sha-256 cortex-m4</b>, or pick from the lists.</p>
+<div class="filters">
+<div class="wide-field">
+<label for="search">Search</label>
+<input id="search" type="search" autocomplete="off" spellcheck="false">
+</div>
+<div>
+<label for="program">Program</label>
+<select id="program"><option value="">All programs</option></select>
+</div>
+<div>
+<label for="platform">Platform</label>
+<select id="platform"><option value="">All platforms</option></select>
+</div>
+<div>
+<label for="language">Language</label>
+<select id="language"><option value="">All languages</option></select>
+</div>
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="scroll">
+<table id="index">
+<thead>
+<tr>
+<th><button type="button" data-key="program">Program</button></th>
+<th><button type="button" data-key="platform">Platform</button></th>
+<th><button type="button" data-key="language">Language</button></th>
+<th>Build</th>
+<th class="num"><button type="button" data-key="bytes">Bytes</button></th>
+<th class="num"><button type="button" data-key="work">Work</button></th>
+<th class="num"><button type="button" data-key="times">Against the best</button></th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<p><button type="button" id="more" class="button">Show more</button></p>
+<p class="say">Bytes is the whole image. Work is the instructions in one round, or clock cycles on the
+Arduinos. Against the best is how many times the work of the fastest build of the same program on the
+same platform. The four Linux platforms for Arm and RISC-V have sizes only. Their work was counted on
+the boards.</p>
+</main>

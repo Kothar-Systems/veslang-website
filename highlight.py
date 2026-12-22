@@ -131,38 +131,98 @@ def ves_line(line, state):
     return "".join(out)
 
 
-C_WORDS = set(
-    "static const volatile unsigned int char void return if else while for struct switch case "
-    "break default enum typedef long extern sizeof".split()
-)
-C_TOKEN = re.compile(
-    r"(?P<note>//.*|/\*.*?\*/)|(?P<pre>^\s*#\w+)|(?P<text>\"[^\"\n]*\"|<[a-z0-9_/]+\.h>)"
-    r"|(?P<num>\b0x[0-9A-Fa-f]+u?\b|\b\d+u?\b)|(?P<name>[A-Za-z_]\w*)|(?P<space>\s+)|(?P<op>.)"
-)
+WORDS = {
+    "today": "use when while break continue give once agent on every check all any and or not true "
+    "false code asm task thread wait big little unsigned signed as",
+    "c": "static const volatile unsigned int char void return if else while for struct switch case "
+    "break default enum typedef long extern sizeof do",
+    "cpp": "static const constexpr volatile unsigned int char bool void return if else while for "
+    "struct class switch case break default enum typedef long extern sizeof template typename "
+    "auto public private explicit operator static_cast reinterpret_cast static_assert true false "
+    "this using namespace",
+    "rust": "fn let mut const pub extern for in if else while loop match return break impl struct "
+    "enum use self Self as true false unsafe static type where move ref",
+    "ada": "package body is begin end procedure function return type array range of constant for "
+    "loop in reverse while if then elsif else exit when and or xor not mod with use pragma others "
+    "out new subtype",
+}
+WORDS = {name: set(text.split()) for name, text in WORDS.items()}
+NOTES = {
+    "today": r"(?!)",
+    "c": r"//.*|/\*.*?\*/",
+    "cpp": r"//.*|/\*.*?\*/",
+    "rust": r"//.*",
+    "ada": r"--.*",
+}
+RUST_TYPES = re.compile(r"(?:[iu](?:8|16|32|64|size)|bool|str)$")
 
 
-def c_line(line, _state):
-    out = []
-    parts = [(m.lastgroup, m.group()) for m in C_TOKEN.finditer(line)]
-    for i, (kind, token) in enumerate(parts):
-        after = parts[i + 1][1] if i + 1 < len(parts) else ""
-        if kind == "note":
-            out.append(span("doc", token))
-        elif kind == "pre" or (kind == "name" and token in C_WORDS):
-            out.append(span("kw", token))
-        elif kind == "text":
-            out.append(span("str", token))
-        elif kind == "num":
-            out.append(span("num", token))
-        elif kind == "name" and (token.endswith("_t") or re.match(r"[A-Z][A-Z0-9_]+$", token)):
-            out.append(span("type", token))
-        elif kind == "name" and after == "(":
-            out.append(span("fn", token))
-        elif kind == "op":
-            out.append(span("op", token))
-        else:
-            out.append(html.escape(token, quote=False))
-    return "".join(out)
+def token_pattern(language):
+    number = (
+        r"\b\d[\d_]*(?:#[0-9A-Fa-f_]+#)?\b"
+        if language == "ada"
+        else r"\b0x[0-9A-Fa-f_]+u?\b|\b\d[\d_]*(?:[iu]\d+)?\b"
+    )
+    before = r"#!?\[[^\]]*\]" if language == "rust" else r"^\s*#\w+"
+    return re.compile(
+        rf"(?P<note>{NOTES[language]})|(?P<pre>{before})"
+        r"|(?P<text>\"[^\"\n]*\"|<[a-z0-9_/]+(?:\.h)?>(?=\s*$)|'[^'\\]'(?!\w))"
+        rf"|(?P<num>{number})|(?P<name>[A-Za-z_]\w*!?)|(?P<space>\s+)|(?P<op>.)"
+    )
+
+
+PATTERNS = {name: token_pattern(name) for name in WORDS}
+
+
+def is_type(language, token):
+    if language == "today":
+        return bool(re.match(r"(u?int\d+|float\d+|address|bool|none|bits|reg)$", token))
+    if language == "rust":
+        return bool(RUST_TYPES.match(token)) or token[0].isupper()
+    if language == "ada":
+        return token.startswith("Unsigned_") or token in ("Integer", "String", "Boolean")
+    return token.endswith("_t") or bool(re.match(r"[A-Z][A-Za-z0-9]*[a-z0-9]$|[A-Z]{2,}\w*$", token))
+
+
+def code_line(language):
+    def render(line, _state):
+        out = []
+        parts = [(m.lastgroup, m.group()) for m in PATTERNS[language].finditer(line)]
+        for i, (kind, token) in enumerate(parts):
+            after = parts[i + 1][1] if i + 1 < len(parts) else ""
+            word = token.lower() if language == "ada" else token
+            if kind == "note":
+                out.append(span("doc", token))
+            elif kind == "pre":
+                out.append(span("mark" if language == "rust" else "kw", token))
+            elif kind == "name" and word in WORDS[language]:
+                out.append(span("kw", token))
+            elif kind == "text":
+                out.append(span("str", token))
+            elif kind == "num":
+                out.append(span("num", token))
+            elif kind == "name" and is_type(language, token):
+                out.append(span("type", token))
+            elif kind == "name" and after == "(":
+                out.append(span("fn", token))
+            elif kind == "op":
+                out.append(span("op", token))
+            else:
+                out.append(html.escape(token, quote=False))
+        return "".join(out)
+
+    return render
+
+
+def asm_line(line, _state):
+    match = re.match(r"(\s*)(\.?\w+)(:?)(.*)$", line)
+    if not match:
+        return html.escape(line, quote=False)
+    space, word, colon, rest = match.groups()
+    kind = "fn" if colon else "doc" if word.startswith(".") else "kw"
+    rest = re.sub(r"\b(r\d+|lr|sp|pc)\b|(#\d+)", lambda m: span(
+        "type" if m.group(1) else "num", m.group()), html.escape(rest, quote=False))
+    return space + span(kind, word) + colon + rest
 
 
 def shell_line(line, _state):
@@ -202,7 +262,12 @@ def grammar_line(line, _state):
 
 LINES = {
     "ves": ves_line,
-    "c": c_line,
+    "today": code_line("today"),
+    "c": code_line("c"),
+    "cpp": code_line("cpp"),
+    "rust": code_line("rust"),
+    "ada": code_line("ada"),
+    "asm": asm_line,
     "sh": shell_line,
     "out": output_line,
     "grammar": grammar_line,
