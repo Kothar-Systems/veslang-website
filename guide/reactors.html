@@ -290,7 +290,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
-<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>.</p>
+<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>

@@ -124,7 +124,7 @@ reactor Sink {
 connect Source.levels -> Sink.levels
 ```
 
-`connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508).
+`connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
 
 ## Priority and deadlines
 
