@@ -48,7 +48,7 @@ build: Project = Project {
 | `faults` | What happens when a reactor breaks a rule. |
 | `cores` | Which core runs each reactor. With no line here every reactor runs on core 0. |
 
-`watchdog = Watchdog { period = 50ms, requires = [Blinky] }` resets the board when a reactor stops running. `energy` and `power` set a power budget and need the energy file of your board. `silicon` picks the errata of a chip revision, and it stops the build until a chip module has some.
+`watchdog = Watchdog { period = 1s, requires = [Blinky] }` resets the board when a reactor stops running. The reactor needs an `on every` with a shorter period, or the build stops with [V1606](errors.html#V1606). `energy` and `power` set a power budget and need the energy file of your board. `silicon` picks the errata of a chip revision, and it stops the build until a chip module has some.
 
 The names in `build.ves` are visible in every file, so a function can say `region iram` and a reactor can own `flash`.
 
@@ -57,7 +57,8 @@ The names in `build.ves` are visible in every file, so a function can say `regio
 ```sh
 ves check blinky
 ves build blinky
+ves new hello
 ves run hello
 ```
 
-`ves check` finds types and proofs and writes no code. `ves build` writes the program to `blinky/build/program`. `ves run` builds a Linux program and starts it. Leave the folder out to use the one you're in. [Commands](commands.html) lists the rest.
+`ves check` finds types and proofs and writes no code. `ves build` writes the program to `blinky/build/program`. `ves new hello` makes a program for this computer, since it names no board. `ves run` builds a program and starts it. A program for the Feather starts in the emulator QEMU. Leave the folder out to use the one you're in. [Commands](commands.html) lists the rest.
