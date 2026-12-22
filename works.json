@@ -1,10 +1,10 @@
 {
- "when": "23 December 2026, 06:33",
+ "when": "23 December 2026, 07:46",
  "rows": [
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "194 programs on x86-64 and 189 on each of the other four processors, 2,943 of 2,946 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 9,600 random functions of shifts and masks and 635 random programs gave the answers that Python worked out",
+   "proven by": "203 programs on x86-64 and 198 on each of the other four processors, 3,539 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 9,600 random functions of shifts and masks and 635 random programs gave the answers that Python worked out",
    "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 949 random programs it refused 38 for a divisor, a shift, an index or a number that does not fit, and 166 for a division on a secret, and 110 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -22,20 +22,20 @@
   {
    "part": "Single owner values, release, lists of them",
    "works on": "every target",
-   "proven by": "3,230 random programs in functions and in the state of reactors: 1,110 were accepted, and each of them ended every value exactly once. Of 1,044 more, 355 were accepted and printed what they should",
+   "proven by": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. In the run of 06:18, 355 of 1,044 were accepted and printed what they should",
    "missing": "The build refuses a value held over a call that may fail for some other argument"
   },
   {
    "part": "Reactors, ports, timers, priorities, overrun, gap",
    "works on": "Linux and boards",
-   "proven by": "223 of 226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 714 with reactors, 989 with ports and 842 with reactions that come late",
+   "proven by": "226 board programs, random reactors with interrupts at up to 15 levels against a model in Python, and random programs like the model: 714 with reactors, 989 with ports and 842 with reactions that come late",
    "missing": "Of those random programs the build refused 4, and 6 were skipped"
   },
   {
    "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
    "works on": "every target",
    "proven by": "126 cases",
-   "missing": "Three wrong forms still build. One reaction reads the value, keeps it and adds to it, and another reaction of the same reactor writes the kept number back. A mask clears half of the bits. A mask is worked out while the program runs. A lock that is kept in a `var`, tried in a loop or taken in a helper is not looked at"
+   "missing": "Five wrong forms still build. One reaction reads the value, keeps it and adds to it, and another reaction of the same reactor writes the kept number back. A mask clears half of the bits. A mask is worked out while the program runs. One test holds a kept number and a fresh read, as in `last > 5 and Atomic::read(hits) > 5`. The number that `Atomic::read_and_add` gives decides whether a write runs, which the reference allows. A lock that is kept in a var, tried in a loop or taken in a helper is not looked at"
   },
   {
    "part": "Deadlines: the build proves that a reaction ends in time after its trigger",
@@ -46,7 +46,7 @@
   {
    "part": "Faults and restarts, safe levels of output pins",
    "works on": "Linux and boards",
-   "proven by": "restart and fault programs, 1,077 random programs with faults like the model, register writes compared one by one in the emulator, and 118 cases that stop with V1515, because a fault would lose a value, bring it back or leave it changed",
+   "proven by": "restart and fault programs, 1,077 random programs with faults like the model, register writes compared one by one in the emulator, and 137 cases of the reference that stop with V1515, because a fault would lose a value, bring it back or leave it changed",
    "missing": "A reactor can have a limit of at most 1,024 faults. A fault of the core at a place without a check can still lose a value or bring one back"
   },
   {
@@ -64,25 +64,25 @@
   {
    "part": "Journals that survive a power cut",
    "works on": "STM32F405 and Pico 2, both in simulators, and a model of flash on Linux",
-   "proven by": "cuts at each step of a write and an erase, with one cut and with two, on the shapes of seven chips with two to five sectors, also with two versions of a program in turn: 330,898 cuts and 21,680 histories, 0 wrong. 30 planted mistakes are all found",
-   "missing": "No physical flash was written. When a region can't be erased any more and several cuts in a row have used up its last places, two starts can give different values, each the last kept one or one begun after it: 1 of 2,412 histories. A journal keeps a secret field as it is, until its sector is erased"
+   "proven by": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn. The search found that in a region of three or more sectors, with two versions in turn, an older value could come back after a cut. Since that is mended, 721,242 cuts in rollbacks, in failing supplies and at the last erases of a region, 330,898 cuts on regions of four and five sectors, and 25,032 histories with one version gave 0 wrong. 30 planted mistakes are all found",
+   "missing": "No physical flash was written. Two starts can give different values, each the last kept one or one begun after it. It takes many cuts in a row, and either a region that can't be erased any more (1 of 2,412 histories) or two versions of a program in turn (1 of 69,710). A journal keeps a secret field as it is, until its sector is erased"
   },
   {
    "part": "`asm` blocks and naked functions",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
    "proven by": "instructions with the same bytes as GNU as: 12,002 for the Cortex-M4, 12,653 for the Cortex-M33, 16,889 for RISC-V 32, 21,127 for RISC-V 64, 15,644 for Arm 64 and 5,815 for x86-64, 0 wrong. Up to 900 on each processor were run, and what they change was compared",
-   "missing": "The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt"
+   "missing": "No report holds the log of these counts. The privileged instructions of Arm 64 and x86-64 never ran. A naked function can't be the handler of an interrupt"
   },
   {
    "part": "`reserve`, a register the compiler leaves free",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "each register alone in a dense program, and all of them at once in every test program",
-   "missing": ""
+   "proven by": "`tests/assembly/reserved.py`: each register alone in a dense program, and all of them at once in every test program without an `asm` block",
+   "missing": "No report gives the result of the last run"
   },
   {
    "part": "Regions for values, types and functions, memory that survives a reset",
-   "works on": "STM32F405, Pico 2",
-   "proven by": "board programs in the emulator and the simulator",
+   "works on": "STM32F405, Pico 2, bare RISC-V of 32 bits",
+   "proven by": "board programs in the emulator, the simulator and QEMU's `virt`",
    "missing": ""
   },
   {
@@ -94,32 +94,32 @@
   {
    "part": "Vector loops",
    "works on": "x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
-   "proven by": "1,987 random programs, each built at 128, 256 and 512 bits, and 420 on the emulated STM32F405, 0 wrong",
-   "missing": "Arm 64 and RISC-V stop with V0421. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
+   "proven by": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong",
+   "missing": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 257 programs of 06:18 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
   },
   {
    "part": "GPU kernels, page tables",
    "works on": "",
    "proven by": "",
-   "missing": "The build stops and says that no target has them"
+   "missing": "No target has them. `kernel` stops the build with V1401, and there is no module MMU"
   },
   {
    "part": "Math functions for `f32` and `f64`",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 100,000 random inputs for each function, 0 wrong",
+   "proven by": "39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 200,000 random inputs for each function, 0 wrong",
    "missing": "`f64` functions and functions of two numbers can't be tried on every input"
   },
   {
    "part": "Whole number and fixed point math",
-   "works on": "x86-64, RISC-V 64, RISC-V 32, Thumb",
-   "proven by": "1,176 runs, 0 wrong",
-   "missing": "Arm 64 was not run"
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "1,470 runs with every input up to 16 bits, edges and 100,000 random inputs for each function, 0 wrong",
+   "missing": "The 1,176 runs with 2 million random inputs left out Arm 64"
   },
   {
    "part": "Random numbers",
    "works on": "x86-64, RISC-V 64, RISC-V 32, Thumb",
-   "proven by": "16 of 16 groups of tests on each",
-   "missing": ""
+   "proven by": "16 of 16 groups of tests over the four",
+   "missing": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run"
   },
   {
    "part": "Cryptography",
@@ -143,7 +143,7 @@
    "part": "`Boot::jump` clears every secret and stops every DMA channel before another program starts",
    "works on": "STM32F405, and bare RISC-V of 32 and 64 bits",
    "proven by": "after the jump the whole RAM is equal for two keys, in the emulators",
-   "missing": "Journals, constants and values in the region noinit stay. No test has seen a channel that does not stop"
+   "missing": "Journals, constants and values in the region noinit stay. That it stops DMA was tried on the simulated Pico 2 only. No test has seen a channel that does not stop"
   },
   {
    "part": "A secret becomes a plain value only through `declassify`",
@@ -166,7 +166,7 @@
   {
    "part": "Bits from raw memory, a device or DMA are tested before they become a value of a type with a rule",
    "works on": "every target",
-   "proven by": "78 cases",
+   "proven by": "105 cases in the file `13_outside_bits` of tests/reference",
    "missing": "A choice whose cases carry values can't be read from raw memory"
   },
   {
@@ -208,14 +208,14 @@
   {
    "part": "Startup, clocks, pins, interrupts, log",
    "works on": "STM32F405, Pico 2",
-   "proven by": "the emulator, the simulator, and a second model that followed the finished bytes",
-   "missing": "No physical chip was started"
+   "proven by": "the emulator and the simulator. On 22 December a second model followed the finished bytes of `blink` and `hello` for the Pico 2",
+   "missing": "No physical chip was started. The second model has not run the files that lie in `boards/Pico2` since 07:33"
   },
   {
    "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
    "works on": "the machine `virt` of QEMU",
    "proven by": "46 board programs at 32 bits, and 1,639 random programs with interrupts, like the model",
-   "missing": "The 46 programs have no run at 64 bits. No RISC-V chip yet, and no DMA, flash journal or watchdog there"
+   "missing": "No report holds the count of 1,639. The full test has no run at 64 bits. No RISC-V chip yet, and no DMA, flash journal or watchdog there"
   },
   {
    "part": "UART, GPIO, timers, PWM, SPI, I2C, ADC",
@@ -250,8 +250,8 @@
   {
    "part": "`ves check`, `ves build`, `ves fmt`, `ves report`, `ves value`",
    "works on": "x86-64 Linux",
-   "proven by": "18 of 18 command lines answer as they should, and 1,192 of 1,198 programs are the same after `ves fmt`",
-   "missing": "Six of the 1,198 programs, and one of those did not compile"
+   "proven by": "18 command lines answer as they should, and 1,294 programs are the same after `ves fmt`",
+   "missing": ""
   },
   {
    "part": "`ves run` and `ves live`: build, run, stop, explain a fault",
@@ -263,7 +263,7 @@
    "part": "`ves show` with five forms: ir, ast, rows, stack and layout",
    "works on": "x86-64 Linux",
    "proven by": "62 of 62 tests",
-   "missing": "`ves show asm`"
+   "missing": "`ves show asm` and `ves show ir --passes`"
   },
   {
    "part": "`ves explain`: a text for each error code, with a program that has the error and the same one put right",
@@ -286,8 +286,8 @@
   {
    "part": "Grammar for tree-sitter, Emacs and VS Code",
    "works on": "Emacs, VS Code",
-   "proven by": "3,145 files and blocks compared with the compiler, 17 differ",
-   "missing": "A newer parser is not in yet. At its last check it differed in 3 of 2,819"
+   "proven by": "a parser made at 04:00 differs from the compiler of 06:16 in 8 of 3,145 files and blocks, all of them files that have to be refused",
+   "missing": "That parser is not in the tree yet. The one in the tree differs in 17"
   },
   {
    "part": "`ves test`, `ves debug`, `ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`",
@@ -305,18 +305,24 @@
    "part": "The compiler starts on a computer with 3 GB of memory",
    "works on": "x86-64",
    "proven by": "a Linux kernel with 3 GB in QEMU",
-   "missing": "It names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
+   "missing": "No report holds this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
   },
   {
    "part": "Refusing wrong programs",
    "works on": "every target",
-   "proven by": "a reader wrote programs against each rule, and 867 of them are tests",
-   "missing": "Some wrong programs still build: the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
+   "proven by": "two readers wrote programs against each rule. The first numbered its findings up to 84, and number 38 was no fault. The second found 32 between 06:01 and 07:40, and 31 of them are cured. Both wrote a case for each",
+   "missing": "These wrong programs still build: a loop over the counted list of a layout that changes the count, a wait whose condition reads a field that a read clears (B32), and the lost updates above. A number that does not fit its type is not refused in a loop that never runs (64). A row may name a number outside the rule of its type (44), and the report calls a stack proven that rests on `depth N`, where the reference says checked (60)"
+  },
+  {
+   "part": "Values the compiler works out itself",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. `tests/programs/random/values.py` makes such programs",
+   "missing": "The last of them, a value moved in front of a loop with the range of one row, was cured by 07:30, so few random programs have run since"
   },
   {
    "part": "Right machine code",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a second reader read the code for each processor and ran random programs against Python. All of the 18 faults it found are mended",
+   "proven by": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended",
    "missing": "The reader ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
   }
  ]

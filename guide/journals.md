@@ -44,4 +44,4 @@ reactor Governor {
 
 We cut the power at each step of a write and an erase, in simulators of the STM32F405 and the Pico 2 and in a model of flash on Linux. Nobody has tried a journal in the flash of a physical chip.
 
-Flash wears out. When a region can't be erased any more and the power fails several times in a row, two starts can give different values. A `secret` field stays in the flash as it is until its sector is erased.
+After many power cuts in a row, two starts can give different values, each the last one kept or a newer one. We saw it in 1 of 2,412 histories with a region that can't be erased any more, and in 1 of 69,710 with two versions of a program in turn. A `secret` field stays in the flash as it is until its sector is erased.
