@@ -10,7 +10,7 @@ The interrupt lands between reading the count and clearing it, and the C loses t
 ```case hits
 ```
 
-An `atomic` value can still lose a count if you read it and then clear it in two steps. `Atomic::swap` does both in one.
+Reading an `atomic` value and then clearing it in a second step loses counts the same way, so that stops the build too, with [V1513](errors.html#V1513). `Atomic::swap` does both in one.
 
 ## The parts of a reactor
 
@@ -124,7 +124,7 @@ reactor Sink {
 connect Source.levels -> Sink.levels
 ```
 
-`connect` joins an output to an input of the same type. A port holds 16 values. Send one more before the other side has read any, and that's a [fault](#when-a-reaction-faults). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
+`connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508).
 
 ## Priority and deadlines
 

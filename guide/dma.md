@@ -92,7 +92,7 @@ reactor Receiver {
 
 `lower` is a view of the first half, lent for that one reaction. `receive` holds the token as state, so the ring stays with DMA for as long as the reactor runs. `DMA::left(receive)` says how many items are still to come before the ring starts again.
 
-Each half is 16 bytes here because a [port](reactors.html#ports) holds 16 values. This suits a steady stream, such as a GPS. Nothing runs until 16 bytes have come, so it doesn't suit a person typing.
+This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing.
 
 ## Buffers from a pool
 

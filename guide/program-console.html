@@ -147,7 +147,6 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">DMA::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
-<p>A half is 16 bytes because a port holds 16 values. A ring of 64 would send 32 at once, and the 17th is a <a href="reactors.html#ports">fault</a>.</p>
 <p><code class="s">DMA::left(receive)</code> says how many bytes the ring still has to go before it starts again.</p>
 <p>Another reactor connects to the port:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Parser</span> <span class="op">{</span>

@@ -221,7 +221,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs. <code class="s">DMA::left(receive)</code> says how many items are still to come before the ring starts again.</p>
-<p>Each half is 16 bytes here because a <a href="reactors.html#ports">port</a> holds 16 values. This suits a steady stream, such as a GPS. Nothing runs until 16 bytes have come, so it doesn't suit a person typing.</p>
+<p>This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing.</p>
 <h2 id="buffers-from-a-pool"><a href="#buffers-from-a-pool">Buffers from a pool</a></h2>
 <p>A receiver often needs several buffers in flight. A <a href="memory.html#pools">pool</a> hands them out, and <code class="s">DMA::abort</code> makes sure one comes back when a transfer runs late.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>

@@ -222,6 +222,11 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
+<td><code>counted = counted +% hits</code>, then <code class="s">hits = 0</code>, with <code class="s">hits</code> atomic</td>
+<td>hits is read and written here, and a change by another reaction between is lost</td>
+<td><code>counted = counted +% Atomic::swap(hits, 0)</code></td>
+</tr>
+<tr>
 <td><code class="s">x = a</code>, then <code class="s">x = x +% 1</code></td>
 <td>x is fixed, so it can't be assigned</td>
 <td><code class="s">var x = a</code></td>
@@ -235,7 +240,6 @@ height="40"></a>
 </table></div>
 <h2 id="while-it-runs"><a href="#while-it-runs">While it runs</a></h2>
 <ul>
-<li>A <a href="reactors.html#ports">port</a> holds 16 values. The 17th <code class="s">send</code> before the other side reads is a fault, <code class="s">V1507</code>.</li>
 <li><code class="s">Log::info("{held}")</code> takes a name or a field between the braces. For a sum, give it a name first.</li>
 <li>A <code class="s">bool</code> comes out of the log as 1 or 0.</li>
 <li><code class="s">on every 5ms</code> still wakes the chip every millisecond.</li>

@@ -26,8 +26,6 @@ It waits for those 16. Someone who types two letters gets no answer, so a prompt
 
 `DMA::circular` gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the `bytes` port. They stay `untrusted`, so whatever receives them must check them before using one as an index or a size.
 
-A half is 16 bytes because a port holds 16 values. A ring of 64 would send 32 at once, and the 17th is a [fault](reactors.html#ports).
-
 `DMA::left(receive)` says how many bytes the ring still has to go before it starts again.
 
 Another reactor connects to the port:

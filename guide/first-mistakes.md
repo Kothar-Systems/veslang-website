@@ -51,12 +51,12 @@ longer(down: bool, held: u8) = u8 {
 
 | You wrote | It says | Write |
 |---|---|---|
+| `counted = counted +% hits`, then `hits = 0`, with `hits` atomic | hits is read and written here, and a change by another reaction between is lost | `counted = counted +% Atomic::swap(hits, 0)` |
 | `x = a`, then `x = x +% 1` | x is fixed, so it can't be assigned | `var x = a` |
 | `Led(a: u8)` | Led starts with a capital letter, and this name takes a small one | `led`. Types, cases, reactors and modules take the capital. |
 
 ## While it runs
 
-- A [port](reactors.html#ports) holds 16 values. The 17th `send` before the other side reads is a fault, `V1507`.
 - `Log::info("{held}")` takes a name or a field between the braces. For a sum, give it a name first.
 - A `bool` comes out of the log as 1 or 0.
 - `on every 5ms` still wakes the chip every millisecond.

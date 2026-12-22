@@ -142,7 +142,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
-<p>An <code class="s">atomic</code> value can still lose a count if you read it and then clear it in two steps. <code class="s">Atomic::swap</code> does both in one.</p>
+<p>Reading an <code class="s">atomic</code> value and then clearing it in a second step loses counts the same way, so that stops the build too, with <a href="errors.html#V1513">V1513</a>. <code class="s">Atomic::swap</code> does both in one.</p>
 <h2 id="the-parts-of-a-reactor"><a href="#the-parts-of-a-reactor">The parts of a reactor</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
@@ -290,7 +290,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
-<p><code class="s">connect</code> joins an output to an input of the same type. A port holds 16 values. Send one more before the other side has read any, and that's a <a href="#when-a-reaction-faults">fault</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
+<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>.</p>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>

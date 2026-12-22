@@ -203,8 +203,8 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
-<p class="note">Read an <code class="s">atomic</code> and then clear it, and you can lose counts in Ves too. Use
-<code class="s">swap</code>.</p>
+<p class="note">Make it <code class="s">atomic</code>, read it and then set it to 0, and Ves refuses that too:
+<code>V1513: a change by another reaction between is lost</code>.</p>
 </div>
 </section>
 
