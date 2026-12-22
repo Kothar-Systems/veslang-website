@@ -133,11 +133,11 @@ height="40"></a>
 <h2 id="wiring"><a href="#wiring">Wiring</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">radio<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">radio<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pb6<span class="op">,</span> pb7
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pa8
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -149,9 +149,9 @@ height="40"></a>
 <p>The pins of the radio, the motor and the tachometer stand in one place. The build sets them up at boot.</p>
 <h2 id="receiving-a-packet"><a href="#receiving-a-packet">Receiving a packet</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">receive</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">change</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
@@ -160,15 +160,15 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">collect_packet</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">change</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">keep_valid</span><span class="op">(</span>frames<span class="op">,</span> bytes<span class="op">)</span>
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -186,12 +186,12 @@ height="40"></a>
 </span><span class="ln">    <span class="type">Nothing</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>Every path gives the frame back to the pool. When the transfer is late, <code class="s">Dma::abort</code> returns the buffer and <code class="s">drop_frame</code> gives it back. When the checksum is wrong, <code class="s">keep_valid</code> has given it back already.</p>
+<p>Every path gives the frame back to the pool. When the transfer is late, <code class="s">DMA::abort</code> returns the buffer and <code class="s">drop_frame</code> gives it back. When the checksum is wrong, <code class="s">keep_valid</code> has given it back already.</p>
 <h2 id="the-link"><a href="#the-link">The link</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Link</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> radio
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
-</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DmaChannel</span> <span class="op">=</span> dma2_stream5
+</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
 </span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">output</span> commands<span class="op">:</span> <span class="type">Command</span>
@@ -217,7 +217,7 @@ height="40"></a>
 <p>On each start <code class="s">Link</code> sends the crash record of the last run, if there is one, so a report comes back from a board in the field. <code class="s">gap 1ms</code> states how often the interrupt can come, and <code class="s">cycles 3000</code> limits the work it does.</p>
 <h2 id="the-motor"><a href="#the-motor">The motor</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> motor_pwm
+</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm
 </span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
 </span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
@@ -292,11 +292,11 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">radio<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">radio<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pb6<span class="op">,</span> pb7
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pa8
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -307,7 +307,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
 </span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
 </span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
@@ -322,9 +322,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">receive</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">change</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
@@ -333,15 +333,15 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">collect_packet</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">change</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">keep_valid</span><span class="op">(</span>frames<span class="op">,</span> bytes<span class="op">)</span>
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -360,9 +360,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Link</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> radio
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
-</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DmaChannel</span> <span class="op">=</span> dma2_stream5
+</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
 </span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">output</span> commands<span class="op">:</span> <span class="type">Command</span>
@@ -386,7 +386,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> motor_pwm
+</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm
 </span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
 </span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>

@@ -10,7 +10,7 @@
 build: Project = Project {
     entry = "src/main.ves",
     target = LinuxX86_64,
-    image = Image { format = Elf },
+    image = Image { format = ELF },
     proof = Contracts,
     faults = Restart { limit = 3, within = 1s, then = Exit },
 }

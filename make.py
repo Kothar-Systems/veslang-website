@@ -10,7 +10,7 @@ import markdown
 
 import benchmarks
 from highlight import highlight
-from targets import summary_table, target_tables
+from targets import target_tables
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
@@ -109,13 +109,14 @@ def program(name, lines=None):
 
 
 SAID = {
-    "c": "GCC 14.2 builds it with no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "c": "<b>It builds.</b> GCC 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
     "<code>-Wconversion</code> <code>-Wstrict-overflow=5</code> and <code>-fanalyzer</code>.",
-    "cpp": "G++ 14.2 builds it with no warning, even with <code>-Wall</code> <code>-Wextra</code> "
+    "cpp": "<b>It builds.</b> G++ 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
     "<code>-Wconversion</code> and <code>-Wstrict-overflow=5</code>.",
-    "asm": "The GNU assembler builds it. It never looks at values.",
-    "ves": "It won't build:<pre><code>clamp.ves:3:9: fault: the result does not fit in int32, "
-    "when the checks call clamp with v = -2147483648, limit = -2147483648</code></pre>",
+    "asm": "<b>It builds.</b> An assembler never looks at values.",
+    "ves": "<b>It won't build.</b><pre><code>error[V0501]: -limit may not fit in i32\n"
+    "at src/main.ves:4\n-limit is -2147483647..2147483648\ni32 holds "
+    "-2147483648..2147483647</code></pre>",
 }
 
 
@@ -338,7 +339,29 @@ def guide_list(groups):
 
 BUILD_TIMES = json.loads((ROOT / "bench" / "buildtime.json").read_text())
 
+BYTES = [(i * 73 + 41) % 256 for i in range(64)]
+WRITTEN = 26
+
+EXHIBIT = {
+    "c": ("c", "start_receive(DMA1_Stream1, frame, 64);\nuint8_t last = frame[63];"),
+    "ves": (
+        "ves", "token = DMA::start(channel, frame, ref usart.data, 5)\nlast: u8 = frame[63]"
+    ),
+}
+
+
+def byte_cells():
+    out = []
+    for i, byte in enumerate(BYTES):
+        kind = ' class="new"' if i < WRITTEN else ""
+        out.append(f"<i{kind}>{byte:02X}</i>")
+    return "".join(out)
+
+
 PARTS = {
+    "bytes": byte_cells,
+    "exhibit-c": lambda: highlight(EXHIBIT["c"][1], "c", {2}),
+    "exhibit-ves": lambda: highlight(EXHIBIT["ves"][1], "ves", {2}),
     "count": benchmarks.count,
     "speed": benchmarks.speed_table,
     "jobs": benchmarks.job_list,
@@ -378,8 +401,6 @@ def macro(match, groups):
     words = match.group(1).split(" ", 2)
     if words[0] == "guide":
         return guide_list(groups)
-    if words[0] == "targets":
-        return summary_table()
     if words[0] in PARTS:
         return PARTS[words[0]]()
     if words[0] == "all-targets":
@@ -395,11 +416,14 @@ def macro(match, groups):
     )
 
 
+SCRIPTS = {"results": ("results-data.js", "results.js"), "index": ("exhibit.js",)}
+
+
 def write_pages(groups):
     for name, _, title in PAGES:
         text = (ROOT / "pages" / f"{name}.html").read_text()
         body = re.sub(r"\{\{([^}]+)\}\}", lambda m: macro(m, groups), text)
-        scripts = ("results-data.js", "results.js") if name == "results" else ()
+        scripts = SCRIPTS.get(name, ())
         here = "benchmarks" if name == "results" else name
         page = frame(title, name, here, body, scripts=scripts)
         (ROOT / f"{name}.html").write_text(page)

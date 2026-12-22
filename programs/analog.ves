@@ -20,7 +20,7 @@ module Sensors::Analog {
     Converts one channel and gives the 12-bit result, or Late if the
     conversion takes too long.
     """
-    convert(change adc: Adc in On, channel: Channel) = Waited<untrusted u16> {
+    convert(change adc: ADC in On, channel: Channel) = Waited<untrusted u16> {
         adc.sequence = channel
         adc.control.start = true
         when wait adc.status.done within 200 cycles {

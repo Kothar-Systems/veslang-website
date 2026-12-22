@@ -1,6 +1,6 @@
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
 
-start_usart(take usart: Usart in Off, clock: Clock) = Usart in On {
+start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = baud_divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
@@ -16,16 +16,16 @@ console_ring: Ring $ {
 }
 
 reactor Console {
-    owns usart: Usart = Board::console
+    owns usart: USART = Board::console
     owns clock: Clock = apb1_clock
-    owns channel: DmaChannel = dma1_stream1
+    owns channel: DMAChannel = dma1_stream1
     owns ring: Ring = console_ring
-    var receive: DmaToken
+    var receive: DMAToken
     output bytes: untrusted u8
 
     on start {
         usart = start_usart(usart, clock)
-        receive = Dma::circular(channel, ring, ref usart.data)
+        receive = DMA::circular(channel, ring, ref usart.data)
     }
 
     on dma half receive(lower) {

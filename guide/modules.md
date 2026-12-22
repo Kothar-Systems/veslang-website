@@ -28,9 +28,9 @@ Only members with `public` in their `$` block can be reached from outside. A pub
 module Debug::Port {
     use Format::Hex
 
-    send_byte(change ports: IoPorts, byte: u8) = none -> X86::outb(ports, 0x3F8, byte)
+    send_byte(change ports: IOPorts, byte: u8) = none -> X86::outb(ports, 0x3F8, byte)
 
-    send_hex(change ports: IoPorts, value: u64) = none {
+    send_hex(change ports: IOPorts, value: u64) = none {
         each(0..15, (index) -> send_byte(ports, Hex::digit(nibble_at(value, 15 - index))))
     } $ {
         public
@@ -42,7 +42,7 @@ module Debug::Port {
 
 `use` names a module and never a single item. A reader of `Hex::digit` can always see where it came from.
 
-The library is modules too, such as `Dma`, `Memory`, `Log` and `Gpio`. The names in `build.ves`, the chip module and `Board` are visible in every file.
+The library is modules too, such as `DMA`, `Memory`, `Log` and `GPIO`. The names in `build.ves`, the chip module and `Board` are visible in every file.
 
 ## Documentation
 

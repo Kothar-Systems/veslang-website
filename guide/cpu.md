@@ -68,18 +68,18 @@ A C function needs a stack figure, since the build can't see inside it. What it 
 `kernel` will build a function for a GPU that Ves drives with no operating system. Each item of the `map` runs as one GPU thread.
 
 ```ves stop=V1401:15
-type Rgb: record {
+type RGB: record {
     red: u8
     green: u8
     blue: u8
 }
 
-grey(pixel: Rgb) = u8 {
+grey(pixel: RGB) = u8 {
     total: u16 = (pixel.red * 77) + (pixel.green * 150) + (pixel.blue * 29)
     total >> 8
 }
 
-to_grey(image: [Rgb; 307200]) = [u8; 307200] {
+to_grey(image: [RGB; 307200]) = [u8; 307200] {
     map(image, grey)
 } $ {
     kernel

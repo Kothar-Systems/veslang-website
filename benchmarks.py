@@ -189,7 +189,7 @@ def job_page(job):
 {"".join(labels)}
 {"".join(panes)}
 </div>
-<p class="say after">Ves is in the syntax that builds today. {CHECKED.get(job, "A separate Python "
+<p class="say after">This Ves is our first compiler's syntax, which is older than version 6. {CHECKED.get(job, "A separate Python "
 "version gives the same answers.")}</p>
 
 <h2>Work for one round</h2>

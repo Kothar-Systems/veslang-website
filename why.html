@@ -35,7 +35,10 @@ height="40"></a>
 don't build.</p>
 
 <p class="say">We built the C here with GCC 14.2, <code class="s">-Wall</code> and <code class="s">-Wextra</code>. The Ves
-is version 6. We're still writing its compiler, so the errors are the ones its reference lists.</p>
+is version 6. Its compiler already stops the <a href="#level">sum that's too big</a>, the
+<a href="#units">mixed units</a> and the <a href="#case">case you forgot</a>, with these exact errors.
+The others need boards or devices, which it doesn't have yet, so their errors come from its
+reference.</p>
 
 <section class="fault" id="dma">
 <div class="say">
@@ -43,7 +46,7 @@ is version 6. We're still writing its compiler, so the errors are the ones its r
 <p>The C reads <code class="s">frame[0]</code> while DMA is still writing it. You get the old byte, the new one,
 or whatever the cache had. The compiler can't tell. To it, starting the transfer is just a write to a
 register.</p>
-<p>In Ves <a href="guide/dma.html"><code class="s">Dma::start</code></a> takes the buffer from you. The name
+<p>In Ves <a href="guide/dma.html"><code class="s">DMA::start</code></a> takes the buffer from you. The name
 <code class="s">frame</code> ends on that line, and you only get the buffer back when the transfer is
 over.</p>
 </div>
@@ -57,12 +60,12 @@ over.</p>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><p class="stop">The build stops on line 7 with <a href="guide/errors.html#V1001">V1001</a>, a buffer used while a DMA token holds it.</p></figure>
@@ -92,7 +95,7 @@ build.</p>
 </div>
 </section>
 
-<section class="fault">
+<section class="fault" id="level">
 <div class="say">
 <h3>The same fault in a sum</h3>
 <p>250 + 10 in a <code class="s">uint8_t</code> is 4, and GCC says nothing.</p>
@@ -227,7 +230,7 @@ counted in.</p>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">byte <span class="op">=</span> <span class="type">USART1</span><span class="op">-</span><span class="op">&gt;</span><span class="type">DR</span><span class="op">;</span>
 </span></code></pre></figure>
-<figure class="code"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
+<figure class="code"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
 </span><span class="ln hit">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
@@ -240,13 +243,13 @@ counted in.</p>
 <section class="fault" id="off">
 <div class="say">
 <h2>A device used before it is on</h2>
-<p><code class="s">read_byte</code> above takes a <code class="s">Usart in On</code>. This reactor never started its
+<p><code class="s">read_byte</code> above takes a <code class="s">USART in On</code>. This reactor never started its
 UART, so it's still <code class="s">Off</code> and the call won't build.</p>
 <p>In C the same call builds, and waits for a byte that never comes.</p>
 </div>
 <div class="both">
 <figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart2
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
 </span><span class="ln hit">        <span class="kw">when</span> <span class="fn">read_byte</span><span class="op">(</span>usart<span class="op">)</span> <span class="op">{</span>

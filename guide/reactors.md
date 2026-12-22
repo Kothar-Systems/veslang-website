@@ -7,7 +7,7 @@ Reactors and raw interrupts are the only concurrency in Ves. There are no thread
 
 ```ves
 reactor Motor {
-    owns pwm: Pwm = motor_pwm
+    owns pwm: PWM = motor_pwm
     owns storage: Region = flash
     var target: Speed = 0
     var measured: u16 = 0
@@ -53,7 +53,7 @@ Two reactors that take one device stop the build:
 
 ```ves stop=V1503:10
 reactor Reader {
-    owns uart: Usart = usart1
+    owns uart: USART = usart1
 
     on every 10ms {
         Log::info("reading")
@@ -61,7 +61,7 @@ reactor Reader {
 }
 
 reactor Writer {
-    owns uart: Usart = usart1
+    owns uart: USART = usart1
 
     on every 10ms {
         Log::info("writing")
@@ -125,7 +125,7 @@ The registers, the rule, the value and the reaction go into a crash record that 
 
 ```ves
 reactor Reporter {
-    owns uart: Usart = usart2
+    owns uart: USART = usart2
     owns records: Region = noinit
 
     on start {

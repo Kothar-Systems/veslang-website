@@ -26,11 +26,11 @@ type Settings: journal in flash version 2 {
 
 pulses: atomic u32 = 0
 
-radio: Usart = usart1 $ {
+radio: USART = usart1 $ {
     pins pb6, pb7
 }
 
-motor_pwm: Pwm = pwm1 $ {
+motor_pwm: PWM = pwm1 $ {
     pins pa8
 }
 
@@ -41,7 +41,7 @@ tach_pin: Pin = pa0 $ {
 
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
 
-start_usart(take usart: Usart in Off, clock: Clock) = Usart in On {
+start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = baud_divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
@@ -56,9 +56,9 @@ to_command(packet: Packet) = Command {
 }
 
 receive(
-    change channel: DmaChannel,
+    change channel: DMAChannel,
     change frames: Pool<Frame, 8>,
-    usart: Usart in On,
+    usart: USART in On,
 ) = Maybe<Packet> {
     when Pool::get(frames) {
         Nothing -> Nothing
@@ -67,15 +67,15 @@ receive(
 }
 
 collect_packet(
-    change channel: DmaChannel,
+    change channel: DMAChannel,
     change frames: Pool<Frame, 8>,
-    usart: Usart in On,
+    usart: USART in On,
     take frame: Frame,
 ) = Maybe<Packet> {
-    token = Dma::start(channel, frame, ref usart.data, 5)
+    token = DMA::start(channel, frame, ref usart.data, 5)
     when wait token within 2000 cycles {
         Done(bytes) -> keep_valid(frames, bytes)
-        Late -> drop_frame(frames, Dma::abort(token))
+        Late -> drop_frame(frames, DMA::abort(token))
     }
 }
 
@@ -94,9 +94,9 @@ drop_frame(change frames: Pool<Frame, 8>, take frame: Frame) = Maybe<Packet> {
 }
 
 reactor Link {
-    owns usart: Usart = radio
+    owns usart: USART = radio
     owns clock: Clock = core_clock
-    owns channel: DmaChannel = dma2_stream5
+    owns channel: DMAChannel = dma2_stream5
     owns records: Region = noinit
     var frames: Pool<Frame, 8> = Pool()
     output commands: Command
@@ -120,7 +120,7 @@ reactor Link {
 }
 
 reactor Motor {
-    owns pwm: Pwm = motor_pwm
+    owns pwm: PWM = motor_pwm
     owns storage: Region = flash
     var target: Speed = 0
     var measured: u16 = 0

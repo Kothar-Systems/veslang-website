@@ -103,32 +103,32 @@ height="40"></a>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
-</span><span class="ln hit">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln hit">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln hit">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
-</span><span class="ln hit">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln hit">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">dma [u8; 64]</code> is a buffer that DMA may write, aligned to the cache line.</p>
-<p><code class="s">Dma::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">Dma::abort</code>. The cache is cleaned at the start and invalidated at the end.</p>
+<p><code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The cache is cleaned at the start and invalidated at the end.</p>
 <p>Reading the buffer while the token holds it stops the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><p class="stop">The build stops on line 7 with <a href="../guide/errors.html#V1001">V1001</a>, a buffer used while a DMA token holds it.</p></figure>
 <h2 id="a-ring-that-never-stops"><a href="#a-ring-that-never-stops">A ring that never stops</a></h2>
-<p><code class="s">Dma::circular</code> fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.</p>
+<p><code class="s">DMA::circular</code> fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
@@ -138,16 +138,16 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Console</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
-</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DmaChannel</span> <span class="op">=</span> dma1_stream1
+</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
 </span><span class="ln">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> console_ring
-</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DmaToken</span>
+</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DMAToken</span>
 </span><span class="ln">    <span class="kw">output</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
-</span><span class="ln hit">        receive <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln hit">        receive <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln hit">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">half</span> <span class="fn">receive</span><span class="op">(</span>lower<span class="op">)</span> <span class="op">{</span>
@@ -161,21 +161,21 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs.</p>
 <h2 id="buffers-from-a-pool"><a href="#buffers-from-a-pool">Buffers from a pool</a></h2>
-<p>A receiver often needs several buffers in flight. A <a href="memory.html#pools">pool</a> hands them out, and <code class="s">Dma::abort</code> makes sure one comes back when a transfer runs late.</p>
+<p>A receiver often needs several buffers in flight. A <a href="memory.html#pools">pool</a> hands them out, and <code class="s">DMA::abort</code> makes sure one comes back when a transfer runs late.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">collect_packet</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">change</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
 </span><span class="ln">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">keep_valid</span><span class="op">(</span>frames<span class="op">,</span> bytes<span class="op">)</span>
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="fn">drop_frame</span><span class="op">(</span>frames<span class="op">,</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The registers of the DMA controller belong to the <code class="s">Dma</code> module. A program that writes one stops the build with <a href="errors.html#V1002">V1002</a>.</p>
+<p>The registers of the DMA controller belong to the <code class="s">DMA</code> module. A program that writes one stops the build with <a href="errors.html#V1002">V1002</a>.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="reactors.html"><span>Previous</span>Reactors</a>
 <a class="next" href="memory.html"><span>Next</span>Memory</a>

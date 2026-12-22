@@ -67,7 +67,7 @@ It runs in constant stack. Without `decreases` the build stops with [V0801](erro
 `wait` polls a condition for at most a given number of cycles. It is the only way to poll.
 
 ```ves
-read_byte(change usart: Usart in On) = Waited<untrusted u8> {
+read_byte(change usart: USART in On) = Waited<untrusted u8> {
     when wait usart.status.received within 1000 cycles {
         Done(_) -> Done(usart.data)
         Late -> Late

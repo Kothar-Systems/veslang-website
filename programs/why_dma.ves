@@ -2,11 +2,11 @@ type Frame: dma [u8; 64] $ {
     region sram
 }
 
-fill(change channel: DmaChannel, usart: Usart in On, take frame: Frame) = Frame {
-    token = Dma::start(channel, frame, ref usart.data, 5)
+fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
+    token = DMA::start(channel, frame, ref usart.data, 5)
     head: u8 = frame[0]
     when wait token within 2000 cycles {
         Done(bytes) -> bytes
-        Late -> Dma::abort(token)
+        Late -> DMA::abort(token)
     }
 }

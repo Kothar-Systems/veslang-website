@@ -1,16 +1,17 @@
 """The targets of Ves and what each can do today."""
 
 STATUS = {
-    "works": ("Works", "The test suite builds programs for it, runs them and compares the output."),
-    "builds": ("Builds", "The compiler writes the image. Its code has not been run yet."),
-    "planned": ("Planned", "The build plan holds it."),
+    "six": ("Version 6", "The version 6 compiler builds for it, and the programs run."),
+    "works": ("First compiler", "The first compiler built programs for it, and they ran."),
+    "builds": ("Never run", "The first compiler wrote the image, and no board has run it."),
+    "planned": ("Planned", "It is on the list."),
 }
 
 CHIPS = [
     (
         "x86",
         [
-            ("Linux, 64 bit", "x86-64", "ELF", "works"),
+            ("Linux, 64 bit", "x86-64", "ELF", "six"),
             ("Linux, 32 bit", "i686", "ELF", "works"),
             ("UEFI", "x86-64", "PE", "works"),
             ("BIOS, long mode", "x86-64", "Disk", "works"),
@@ -33,7 +34,7 @@ CHIPS = [
     (
         "Arm Cortex-A and Cortex-R, 32 bit",
         [
-            ("Linux", "Arm, Thumb code", "ELF", "works"),
+            ("Linux", "Arm, Thumb code", "ELF", "six"),
             ("Raspberry Pi 2", "BCM2836, Cortex-A7", "Flat", "works"),
             ("Zynq-7000", "Cortex-A9", "ELF", "works"),
             ("Arm MPS3 AN536", "Cortex-R52", "ELF", "works"),
@@ -51,7 +52,7 @@ CHIPS = [
     (
         "RISC-V, 32 bit",
         [
-            ("Linux", "RV32", "ELF", "works"),
+            ("Linux", "RV32", "ELF", "six"),
             ("SiFive E", "FE310", "ELF", "works"),
             ("Generic board", "RV32", "ELF", "works"),
             ("ESP32-C3", "RV32IMC", "ESP image", "builds"),
@@ -62,7 +63,7 @@ CHIPS = [
     (
         "RISC-V, 64 bit",
         [
-            ("Linux", "RV64", "ELF", "works"),
+            ("Linux", "RV64", "ELF", "six"),
             ("Generic board", "RV64", "ELF", "works"),
             ("UEFI", "RV64", "PE", "builds"),
         ],
@@ -100,32 +101,6 @@ FEATURES = [
 
 def status(name):
     return f'<td class="status {name}">{STATUS[name][0]}</td>'
-
-
-def count(name):
-    return sum(row[3] == name for _, rows in CHIPS for row in rows)
-
-
-SUMMARY = [
-    ("x86", "Linux at 64 and 32 bits, UEFI, and BIOS at 64, 32 and 16 bits", ""),
-    ("Arm Cortex-M", "micro:bit, STM32F100, STM32F405, Cortex-M33, Cortex-M55", "Pico, Pico 2"),
-    ("Arm Cortex-A and R, 32 bit", "Linux, Raspberry Pi 2, Zynq-7000, Cortex-R52", ""),
-    ("AArch64", "Linux, UEFI, Raspberry Pi 4, Cortex-A53", ""),
-    ("RISC-V, 32 bit", "Linux, SiFive E, generic RV32", "ESP32-C3, ESP32-C6, Pico 2"),
-    ("RISC-V, 64 bit", "Linux, generic RV64", "UEFI"),
-    ("AVR", "Arduino Uno, Arduino Mega", ""),
-]
-
-
-def summary_table():
-    out = [
-        '<table class="rows">',
-        "<tr><th>Architecture</th><th>Works</th><th>Builds, not run yet</th></tr>",
-    ]
-    for family, works, builds in SUMMARY:
-        out.append(f"<tr><td>{family}</td><td>{works}</td><td>{builds}</td></tr>")
-    out.append("</table>")
-    return "\n".join(out)
 
 
 def target_tables():

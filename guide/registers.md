@@ -6,25 +6,25 @@
 A layout places every field by byte or bit. It describes a register block, a packet, a DMA descriptor or a page table entry.
 
 ```ves
-type UsartStatus: layout {
+type USARTStatus: layout {
     ready: bool at bit 7 read
     overrun: bool at bit 3 acknowledge
     received: bool at bit 5 consume
 }
 
-type UsartControl: layout {
+type USARTControl: layout {
     receive: bool at bit 2
     transmit: bool at bit 3
     receive_interrupt: bool at bit 5
     enable: bool at bit 13
 }
 
-type Usart: layout {
-    status: UsartStatus at byte 0
+type USART: layout {
+    status: USARTStatus at byte 0
     data: untrusted u8 at byte 4 read after status.received
     outgoing: untrusted u8 at byte 4 write
     baud: u16 at byte 8 write
-    control: UsartControl at byte 12
+    control: USARTControl at byte 12
 } states {
     Off ? control.enable == false
     On ? control.enable == true
@@ -50,7 +50,7 @@ Every access happens once, in the order written, at the width of the register. R
 `uart.control.enable = true` is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:
 
 ```ves stop=V0902:2
-flip_overrun(change usart: Usart) = none {
+flip_overrun(change usart: USART) = none {
     usart.status.overrun = not usart.status.overrun
 }
 ```
@@ -58,19 +58,19 @@ flip_overrun(change usart: Usart) = none {
 Writing a device needs the right to change it. A plain parameter only reads:
 
 ```ves stop=V0909:2
-turn_on(usart: Usart) = none {
+turn_on(usart: USART) = none {
     usart.control.enable = true
 }
 ```
 
 ## States
 
-A layout may name the states a device can be in, each with a rule over its fields. `Usart in On` is then a type.
+A layout may name the states a device can be in, each with a rule over its fields. `USART in On` is then a type.
 
 ```ves
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
 
-start_usart(take usart: Usart in Off, clock: Clock) = Usart in On {
+start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = baud_divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
@@ -82,7 +82,7 @@ The build follows the writes and proves that `start_usart` leaves the device in 
 
 ```ves stop=V0905:7
 reactor Serial {
-    owns usart: Usart = usart2
+    owns usart: USART = usart2
     owns clock: Clock = apb1_clock
 
     on start {
@@ -92,4 +92,4 @@ reactor Serial {
 }
 ```
 
-A function that takes `Usart in On` can't be called with a device nobody turned on.
+A function that takes `USART in On` can't be called with a device nobody turned on.

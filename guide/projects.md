@@ -32,7 +32,7 @@ build: Project = Project {
     entry = "src/main.ves",
     board = FeatherF405,
     silicon = RevisionY,
-    image = Image { format = Mcuboot, signed = true, region = flash },
+    image = Image { format = MCUboot, signed = true, region = flash },
     regions = [flash, sram, iram, noinit, ccm],
     energy = "boards/stm32f405.energy",
     power = Power { energy = 40uJ, period = 1ms },

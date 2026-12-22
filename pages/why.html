@@ -4,7 +4,10 @@
 don't build.</p>
 
 <p class="say">We built the C here with GCC 14.2, <code>-Wall</code> and <code>-Wextra</code>. The Ves
-is version 6. We're still writing its compiler, so the errors are the ones its reference lists.</p>
+is version 6. Its compiler already stops the <a href="#level">sum that's too big</a>, the
+<a href="#units">mixed units</a> and the <a href="#case">case you forgot</a>, with these exact errors.
+The others need boards or devices, which it doesn't have yet, so their errors come from its
+reference.</p>
 
 <section class="fault" id="dma">
 <div class="say">
@@ -12,7 +15,7 @@ is version 6. We're still writing its compiler, so the errors are the ones its r
 <p>The C reads <code>frame[0]</code> while DMA is still writing it. You get the old byte, the new one,
 or whatever the cache had. The compiler can't tell. To it, starting the transfer is just a write to a
 register.</p>
-<p>In Ves <a href="guide/dma.html"><code>Dma::start</code></a> takes the buffer from you. The name
+<p>In Ves <a href="guide/dma.html"><code>DMA::start</code></a> takes the buffer from you. The name
 <code>frame</code> ends on that line, and you only get the buffer back when the transfer is
 over.</p>
 </div>
@@ -40,7 +43,7 @@ build.</p>
 </div>
 </section>
 
-<section class="fault">
+<section class="fault" id="level">
 <div class="say">
 <h3>The same fault in a sum</h3>
 <p>250 + 10 in a <code>uint8_t</code> is 4, and GCC says nothing.</p>
@@ -119,7 +122,7 @@ counted in.</p>
 <section class="fault" id="off">
 <div class="say">
 <h2>A device used before it is on</h2>
-<p><code>read_byte</code> above takes a <code>Usart in On</code>. This reactor never started its
+<p><code>read_byte</code> above takes a <code>USART in On</code>. This reactor never started its
 UART, so it's still <code>Off</code> and the call won't build.</p>
 <p>In C the same call builds, and waits for a byte that never comes.</p>
 </div>

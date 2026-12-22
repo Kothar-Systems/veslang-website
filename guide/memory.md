@@ -58,18 +58,18 @@ type Selected: record {
 }
 
 select(take chip_select: Pin) = Selected {
-    Gpio::low(chip_select)
+    GPIO::low(chip_select)
     Selected { chip_select = chip_select }
 }
 
 deselect(take selected: Selected) = Pin {
-    Gpio::high(selected.chip_select)
+    GPIO::high(selected.chip_select)
     selected.chip_select
 }
 
-read_sensor(change bus: Spi, change chip_select: Pin) = u16 {
+read_sensor(change bus: SPI, change chip_select: Pin) = u16 {
     selected = select(chip_select)
-    Spi::transfer(bus, 0x8F)
+    SPI::transfer(bus, 0x8F)
 }
 ```
 
@@ -94,7 +94,7 @@ A stack is carved from a region. The build proves that what runs on it fits.
 ```ves
 worker_stack: Stack = Stack::carve(sram, 2KiB)
 
-run_worker(change core: Core, stack: Stack) = none -> Cpu::on_stack(core, stack, worker)
+run_worker(change core: Core, stack: Stack) = none -> CPU::on_stack(core, stack, worker)
 
 worker() = none {
     Log::info("worker running")

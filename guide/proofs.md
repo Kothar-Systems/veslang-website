@@ -34,7 +34,7 @@ reactor Governor {
 A request of 5000 breaks the rule of `Speed`. That is a fault: `target` keeps its old value and the reactor restarts. At `Errors` the build refuses the `as`, and the code has to say what a bad request means:
 
 ```ves
-set_speed(change pwm: Pwm, request: u16) = none {
+set_speed(change pwm: PWM, request: u16) = none {
     when request {
         0..4000 -> pwm.compare = request / 4
         _ -> Log::warn("speed {request} refused")

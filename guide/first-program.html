@@ -104,8 +104,8 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
 </span><span class="ln">        <span class="kw">when</span> lit <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">        lit <span class="op">=</span> <span class="kw">not</span> lit
 </span><span class="ln">    <span class="op">}</span>
@@ -119,7 +119,7 @@ height="40"></a>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
 <p>This reactor sends back every byte it receives, at 115,200 bits per second.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
@@ -142,7 +142,7 @@ height="40"></a>
 <p><code class="s">on interrupt usart3</code> runs on that interrupt line. The build makes the vector table from these lines.</p>
 <p><code>wait uart.status.received within 100 cycles</code> polls the flag for at most 100 cycles. It gives <code class="s">Done</code> when the flag was set and <code class="s">Late</code> when the time ran out. A wait with no limit does not exist in Ves.</p>
 <p>The register layout says that <code class="s">data</code> may be read only after <code class="s">status.received</code>. Reading it with no wait stops the build:</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">read_now</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="op">-&gt;</span> usart<span class="op">.</span>data
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">read_now</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="op">-&gt;</span> usart<span class="op">.</span>data
 </span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0901">V0901</a>, a field read before a wait on the flag it names with <code class="s">after</code>.</p></figure>
 <h2 id="next"><a href="#next">Next</a></h2>
 <p><a href="projects.html">Projects</a> covers the folder a program lives in and the file that replaces the linker script.</p>

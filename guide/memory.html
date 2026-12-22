@@ -142,18 +142,18 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">select</span><span class="op">(</span><span class="kw">take</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">Selected</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Gpio</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
 </span><span class="ln">    <span class="type">Selected</span> <span class="op">{</span> chip_select <span class="op">=</span> chip_select <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">deselect</span><span class="op">(</span><span class="kw">take</span> selected<span class="op">:</span> <span class="type">Selected</span><span class="op">)</span> <span class="op">=</span> <span class="type">Pin</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Gpio</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
+</span><span class="ln">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
 </span><span class="ln">    selected<span class="op">.</span>chip_select
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">read_sensor</span><span class="op">(</span><span class="kw">change</span> bus<span class="op">:</span> <span class="type">Spi</span><span class="op">,</span> <span class="kw">change</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">read_sensor</span><span class="op">(</span><span class="kw">change</span> bus<span class="op">:</span> <span class="type">SPI</span><span class="op">,</span> <span class="kw">change</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit">    selected <span class="op">=</span> <span class="fn">select</span><span class="op">(</span>chip_select<span class="op">)</span>
-</span><span class="ln">    <span class="type">Spi</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
+</span><span class="ln">    <span class="type">SPI</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>At the end of <code class="s">read_sensor</code> the build calls <code class="s">deselect(selected)</code> and puts the pin back in <code class="s">chip_select</code>. The report lists every call it adds.</p>
@@ -168,7 +168,7 @@ height="40"></a>
 <p>A stack is carved from a region. The build proves that what runs on it fits.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">worker_stack<span class="op">:</span> <span class="type">Stack</span> <span class="op">=</span> <span class="type">Stack</span><span class="op">::</span><span class="fn">carve</span><span class="op">(</span>sram<span class="op">,</span> <span class="num">2KiB</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">run_worker</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> stack<span class="op">:</span> <span class="type">Stack</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">Cpu</span><span class="op">::</span><span class="fn">on_stack</span><span class="op">(</span>core<span class="op">,</span> stack<span class="op">,</span> worker<span class="op">)</span>
+</span><span class="ln"><span class="fn">run_worker</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> stack<span class="op">:</span> <span class="type">Stack</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">CPU</span><span class="op">::</span><span class="fn">on_stack</span><span class="op">(</span>core<span class="op">,</span> stack<span class="op">,</span> worker<span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">worker</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"worker running"</span><span class="op">)</span>

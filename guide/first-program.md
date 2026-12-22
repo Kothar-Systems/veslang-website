@@ -10,8 +10,8 @@ reactor Blinky {
 
     on every 500ms {
         when lit {
-            true -> Gpio::low(led)
-            false -> Gpio::high(led)
+            true -> GPIO::low(led)
+            false -> GPIO::high(led)
         }
         lit = not lit
     }
@@ -34,7 +34,7 @@ This reactor sends back every byte it receives, at 115,200 bits per second.
 
 ```ves title=src/main.ves
 reactor Echo {
-    owns uart: Usart = Board::console
+    owns uart: USART = Board::console
     owns clock: Clock = apb1_clock
 
     on start {
@@ -63,7 +63,7 @@ reactor Echo {
 The register layout says that `data` may be read only after `status.received`. Reading it with no wait stops the build:
 
 ```ves stop=V0901:1
-read_now(change usart: Usart in On) = untrusted u8 -> usart.data
+read_now(change usart: USART in On) = untrusted u8 -> usart.data
 ```
 
 ## Next

@@ -38,11 +38,14 @@ VES=ves COUNTER=count.so CYCLES=cycles STEP=step python3 bench/run.py WORK --out
 
 ## Pictures
 
-Both come from NASA's Jet Propulsion Laboratory, whose
+All come from NASA's Jet Propulsion Laboratory, whose
 [policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) lets anyone use them with a credit line and
 no claim that NASA endorses anything.
 
 - `img/saturn-*.webp` and `img/card.jpg` are cut from
-  [PIA17172](https://photojournal.jpl.nasa.gov/catalog/PIA17172), NASA/JPL-Caltech/SSI.
+  [PIA17172](https://photojournal.jpl.nasa.gov/catalog/PIA17172), NASA/JPL-Caltech/SSI. Earth is the
+  dot at 5525, 2529 of the original.
 - `img/mars-survey-*.webp` are cut from
   [PIA25218](https://photojournal.jpl.nasa.gov/catalog/PIA25218), NASA/JPL-Caltech.
+- `img/landing-*` are cut from the film *Perseverance Rover's Descent and Touchdown on Mars*,
+  NASA/JPL-Caltech, from 35 to 157 seconds and at five times its speed.

@@ -4,8 +4,8 @@ reactor Blinky {
 
     on every 500ms {
         when lit {
-            true -> Gpio::low(led)
-            false -> Gpio::high(led)
+            true -> GPIO::low(led)
+            false -> GPIO::high(led)
         }
         lit = not lit
     }

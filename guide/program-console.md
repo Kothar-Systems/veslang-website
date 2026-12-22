@@ -22,7 +22,7 @@ This program receives from the console UART of the board. DMA writes each byte i
 ```ves file=console.ves lines=18-37 title=src/main.ves
 ```
 
-`Dma::circular` gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the `bytes` port. They stay `untrusted`, so whatever receives them must check them before using one as an index or a size.
+`DMA::circular` gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the `bytes` port. They stay `untrusted`, so whatever receives them must check them before using one as an index or a size.
 
 Another reactor connects to the port:
 

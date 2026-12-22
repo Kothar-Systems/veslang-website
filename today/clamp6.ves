@@ -1,0 +1,7 @@
+clamp(v: i32, limit: i32) = i32 {
+    when v {
+        high if high > limit -> limit
+        low if low < -limit -> -limit
+        _ -> v
+    }
+}

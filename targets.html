@@ -31,13 +31,16 @@ height="40"></a>
 </header>
 <main id="main" class="wrap plain">
 <h1>Targets</h1>
-<p class="about">What Ves builds for today, and what comes next.</p>
+<p class="about">Version 6 builds for Linux on x86-64, Arm and RISC-V today. Our first compiler did
+all 32 targets that aren't marked planned, and we're moving them over one at a time.</p>
 
 <dl class="legend">
-<div><dt class="status works">Works</dt>
-<dd>We build programs for it, run them and check what they print. 26 targets.</dd></div>
-<div><dt class="status builds">Builds</dt>
-<dd>It writes the image, but we don't have the board, so it's never been run. 6 targets.</dd></div>
+<div><dt class="status six">Version 6</dt>
+<dd>The version 6 compiler builds for it, and the programs run.</dd></div>
+<div><dt class="status works">First compiler</dt>
+<dd>Our first compiler built programs for it, and we ran them and checked what they print.</dd></div>
+<div><dt class="status builds">Never run</dt>
+<dd>Our first compiler wrote the image, but we don't have the board.</dd></div>
 <div><dt class="status planned">Planned</dt>
 <dd>It's on the list.</dd></div>
 </dl>
@@ -45,62 +48,62 @@ height="40"></a>
 <h2 id="x86">x86</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Linux, 64 bit</td><td>x86-64</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Linux, 32 bit</td><td>i686</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>UEFI</td><td>x86-64</td><td>PE</td><td class="status works">Works</td></tr>
-<tr><td>BIOS, long mode</td><td>x86-64</td><td>Disk</td><td class="status works">Works</td></tr>
-<tr><td>BIOS, protected mode</td><td>i686</td><td>Disk</td><td class="status works">Works</td></tr>
-<tr><td>BIOS, real mode</td><td>8086, 16 bit</td><td>Disk</td><td class="status works">Works</td></tr>
+<tr><td>Linux, 64 bit</td><td>x86-64</td><td>ELF</td><td class="status six">Version 6</td></tr>
+<tr><td>Linux, 32 bit</td><td>i686</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>UEFI</td><td>x86-64</td><td>PE</td><td class="status works">First compiler</td></tr>
+<tr><td>BIOS, long mode</td><td>x86-64</td><td>Disk</td><td class="status works">First compiler</td></tr>
+<tr><td>BIOS, protected mode</td><td>i686</td><td>Disk</td><td class="status works">First compiler</td></tr>
+<tr><td>BIOS, real mode</td><td>8086, 16 bit</td><td>Disk</td><td class="status works">First compiler</td></tr>
 </table></div>
 <h2 id="arm-cortex-m">Arm Cortex-M</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>BBC micro:bit</td><td>nRF51, Cortex-M0</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>STM32F100</td><td>Cortex-M3</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>STM32F405</td><td>Cortex-M4F</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Arm MPS2 AN505</td><td>Cortex-M33</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Arm MPS3 AN547</td><td>Cortex-M55</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Raspberry Pi Pico</td><td>RP2040, Cortex-M0+</td><td>UF2</td><td class="status builds">Builds</td></tr>
-<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Cortex-M33</td><td>UF2</td><td class="status builds">Builds</td></tr>
+<tr><td>BBC micro:bit</td><td>nRF51, Cortex-M0</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>STM32F100</td><td>Cortex-M3</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>STM32F405</td><td>Cortex-M4F</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>Arm MPS2 AN505</td><td>Cortex-M33</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>Arm MPS3 AN547</td><td>Cortex-M55</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>Raspberry Pi Pico</td><td>RP2040, Cortex-M0+</td><td>UF2</td><td class="status builds">Never run</td></tr>
+<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Cortex-M33</td><td>UF2</td><td class="status builds">Never run</td></tr>
 </table></div>
 <h2 id="arm-cortex-a-and-cortex-r--32-bit">Arm Cortex-A and Cortex-R, 32 bit</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Linux</td><td>Arm, Thumb code</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Raspberry Pi 2</td><td>BCM2836, Cortex-A7</td><td>Flat</td><td class="status works">Works</td></tr>
-<tr><td>Zynq-7000</td><td>Cortex-A9</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Arm MPS3 AN536</td><td>Cortex-R52</td><td>ELF</td><td class="status works">Works</td></tr>
+<tr><td>Linux</td><td>Arm, Thumb code</td><td>ELF</td><td class="status six">Version 6</td></tr>
+<tr><td>Raspberry Pi 2</td><td>BCM2836, Cortex-A7</td><td>Flat</td><td class="status works">First compiler</td></tr>
+<tr><td>Zynq-7000</td><td>Cortex-A9</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>Arm MPS3 AN536</td><td>Cortex-R52</td><td>ELF</td><td class="status works">First compiler</td></tr>
 </table></div>
 <h2 id="aarch64">AArch64</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Linux</td><td>ARMv8-A</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>UEFI</td><td>ARMv8-A</td><td>PE</td><td class="status works">Works</td></tr>
-<tr><td>Raspberry Pi 4</td><td>BCM2711, Cortex-A72</td><td>Flat</td><td class="status works">Works</td></tr>
-<tr><td>Generic board</td><td>Cortex-A53</td><td>ELF</td><td class="status works">Works</td></tr>
+<tr><td>Linux</td><td>ARMv8-A</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>UEFI</td><td>ARMv8-A</td><td>PE</td><td class="status works">First compiler</td></tr>
+<tr><td>Raspberry Pi 4</td><td>BCM2711, Cortex-A72</td><td>Flat</td><td class="status works">First compiler</td></tr>
+<tr><td>Generic board</td><td>Cortex-A53</td><td>ELF</td><td class="status works">First compiler</td></tr>
 </table></div>
 <h2 id="risc-v--32-bit">RISC-V, 32 bit</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Linux</td><td>RV32</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>SiFive E</td><td>FE310</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Generic board</td><td>RV32</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>ESP32-C3</td><td>RV32IMC</td><td>ESP image</td><td class="status builds">Builds</td></tr>
-<tr><td>ESP32-C6</td><td>RV32IMAC</td><td>ESP image</td><td class="status builds">Builds</td></tr>
-<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Hazard3</td><td>UF2</td><td class="status builds">Builds</td></tr>
+<tr><td>Linux</td><td>RV32</td><td>ELF</td><td class="status six">Version 6</td></tr>
+<tr><td>SiFive E</td><td>FE310</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>Generic board</td><td>RV32</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>ESP32-C3</td><td>RV32IMC</td><td>ESP image</td><td class="status builds">Never run</td></tr>
+<tr><td>ESP32-C6</td><td>RV32IMAC</td><td>ESP image</td><td class="status builds">Never run</td></tr>
+<tr><td>Raspberry Pi Pico 2</td><td>RP2350, Hazard3</td><td>UF2</td><td class="status builds">Never run</td></tr>
 </table></div>
 <h2 id="risc-v--64-bit">RISC-V, 64 bit</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Linux</td><td>RV64</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>Generic board</td><td>RV64</td><td>ELF</td><td class="status works">Works</td></tr>
-<tr><td>UEFI</td><td>RV64</td><td>PE</td><td class="status builds">Builds</td></tr>
+<tr><td>Linux</td><td>RV64</td><td>ELF</td><td class="status six">Version 6</td></tr>
+<tr><td>Generic board</td><td>RV64</td><td>ELF</td><td class="status works">First compiler</td></tr>
+<tr><td>UEFI</td><td>RV64</td><td>PE</td><td class="status builds">Never run</td></tr>
 </table></div>
 <h2 id="avr">AVR</h2>
 <div class="scroll"><table class="targets full">
 <tr><th>Board or system</th><th>Processor</th><th>Image</th><th>Status</th></tr>
-<tr><td>Arduino Uno</td><td>ATmega328P</td><td>Flat, Intel HEX</td><td class="status works">Works</td></tr>
-<tr><td>Arduino Mega</td><td>ATmega2560</td><td>Flat, Intel HEX</td><td class="status works">Works</td></tr>
+<tr><td>Arduino Uno</td><td>ATmega328P</td><td>Flat, Intel HEX</td><td class="status works">First compiler</td></tr>
+<tr><td>Arduino Mega</td><td>ATmega2560</td><td>Flat, Intel HEX</td><td class="status works">First compiler</td></tr>
 </table></div>
 <h2 id="planned">Planned architectures</h2>
 <div class="scroll"><table class="targets full">
@@ -125,8 +128,8 @@ height="40"></a>
 </table></div>
 
 <h2 id="hosts">Where the compiler runs</h2>
-<p>The compiler is one file, and there's nothing else to install. It runs on Linux on x86-64, AArch64,
-32 and 64 bit RISC-V and 32 bit Arm, and it writes the same images on all of them.</p>
+<p>On x86-64 and RISC-V Linux. It's one file, and there's nothing else to install. We ran it on both,
+and it wrote the same bytes.</p>
 </main>
 <footer class="foot">
 <div class="wrap">

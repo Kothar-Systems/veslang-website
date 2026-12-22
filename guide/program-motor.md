@@ -28,7 +28,7 @@ The pins of the radio, the motor and the tachometer stand in one place. The buil
 ```ves file=motor.ves lines=58-94 title=src/main.ves
 ```
 
-Every path gives the frame back to the pool. When the transfer is late, `Dma::abort` returns the buffer and `drop_frame` gives it back. When the checksum is wrong, `keep_valid` has given it back already.
+Every path gives the frame back to the pool. When the transfer is late, `DMA::abort` returns the buffer and `drop_frame` gives it back. When the checksum is wrong, `keep_valid` has given it back already.
 
 ## The link
 

@@ -13,9 +13,9 @@
 | `Region` | A stretch of memory a function may read or write. |
 | `Allocator` | The one source of memory sized at run time. |
 | `Stack` | A stack carved from a region. |
-| `Core`, `Clock`, `IoPorts` | Parts of the processor. |
-| `Pin`, `Spi`, `Pwm`, `DramController` | Devices. |
-| `DmaChannel`, `DmaToken` | A DMA channel, and a transfer in flight. |
+| `Core`, `Clock`, `IOPorts` | Parts of the processor. |
+| `Pin`, `SPI`, `PWM`, `DRAMController` | Devices. |
+| `DMAChannel`, `DMAToken` | A DMA channel, and a transfer in flight. |
 | `Transform<a, b>`, `vector3` | A change of frame, and a vector in one. |
 
 ## Functions with no module
@@ -43,16 +43,16 @@
 | Module | Members |
 |---|---|
 | `Log` | `info` `warn` |
-| `Gpio` | `high` `low` |
+| `GPIO` | `high` `low` |
 | `Atomic` | `add` `swap` |
-| `Dma` | `start` `abort` `circular` |
+| `DMA` | `start` `abort` `circular` |
 | `Memory` | `read` `read_at` `read_bytes` `read_array` `view` `write` `fill_after` |
 | `Boot` | `entry` `jump` `halt` `startup` |
 | `Crashlog` | `send` |
-| `Cpu` | `on_stack` |
-| `Mmu` | `map` |
-| `Dram` | `calibrate` |
+| `CPU` | `on_stack` |
+| `MMU` | `map` |
+| `DRAM` | `calibrate` |
 | `Linux` | `write` `exit` |
 | `Arm`, `X86` | One function for each instruction. |
 
-Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `Allocator::get`, `Allocator::give`, `Stack::carve`, `Spi::transfer`, and `view`, `size`, `recover` and `commit` on layouts and journals.
+Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `Allocator::get`, `Allocator::give`, `Stack::carve`, `SPI::transfer`, and `view`, `size`, `recover` and `commit` on layouts and journals.

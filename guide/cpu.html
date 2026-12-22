@@ -143,18 +143,18 @@ height="40"></a>
 <p>A C function needs a stack figure, since the build can't see inside it. What it returns is untrusted. It never holds a device, and on a chip with an MPU it runs in its own compartment. A bad access inside <code class="s">vendor_crc</code> restarts the reactor that called it and leaves the rest running.</p>
 <h2 id="the-gpu"><a href="#the-gpu">The GPU</a></h2>
 <p><code class="s">kernel</code> will build a function for a GPU that Ves drives with no operating system. Each item of the <code class="s">map</code> runs as one GPU thread.</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Rgb</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">RGB</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln">    red<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln">    green<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln">    blue<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">grey</span><span class="op">(</span>pixel<span class="op">:</span> <span class="type">Rgb</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">grey</span><span class="op">(</span>pixel<span class="op">:</span> <span class="type">RGB</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln">    total<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span>pixel<span class="op">.</span>red <span class="op">*</span> <span class="num">77</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>pixel<span class="op">.</span>green <span class="op">*</span> <span class="num">150</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>pixel<span class="op">.</span>blue <span class="op">*</span> <span class="num">29</span><span class="op">)</span>
 </span><span class="ln">    total <span class="op">&gt;&gt;</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">to_grey</span><span class="op">(</span>image<span class="op">:</span> <span class="op">[</span><span class="type">Rgb</span><span class="op">;</span> <span class="num">307200</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">307200</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">to_grey</span><span class="op">(</span>image<span class="op">:</span> <span class="op">[</span><span class="type">RGB</span><span class="op">;</span> <span class="num">307200</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">307200</span><span class="op">]</span> <span class="op">{</span>
 </span><span class="ln">    <span class="fn">map</span><span class="op">(</span>image<span class="op">,</span> grey<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="claim">kernel</span>

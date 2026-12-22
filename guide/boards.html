@@ -116,7 +116,7 @@ height="40"></a>
 </span><span class="ln">    <span class="doc">@doc</span> <span class="doc">"""</span>
 </span><span class="ln"><span class="doc">    The TX and RX pins, wired to USART3.</span>
 </span><span class="ln"><span class="doc">    """</span>
-</span><span class="ln">    console<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart3 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    console<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart3 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">        <span class="claim">public</span>
 </span><span class="ln">        <span class="claim">pins</span> pb10<span class="op">,</span> pb11
 </span><span class="ln">    <span class="op">}</span>
@@ -126,11 +126,11 @@ height="40"></a>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="your-own-wiring"><a href="#your-own-wiring">Your own wiring</a></h2>
 <p>A program names extra wiring the same way.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">radio<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln">radio<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pb6<span class="op">,</span> pb7
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pa8
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">

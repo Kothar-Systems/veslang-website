@@ -28,7 +28,7 @@ module Boards::FeatherF405 {
     @doc """
     The TX and RX pins, wired to USART3.
     """
-    console: Usart = usart3 $ {
+    console: USART = usart3 $ {
         public
         pins pb10, pb11
     }
@@ -44,11 +44,11 @@ At boot, before any `on start` runs, the build turns on the clock of each device
 A program names extra wiring the same way.
 
 ```ves
-radio: Usart = usart1 $ {
+radio: USART = usart1 $ {
     pins pb6, pb7
 }
 
-motor_pwm: Pwm = pwm1 $ {
+motor_pwm: PWM = pwm1 $ {
     pins pa8
 }
 

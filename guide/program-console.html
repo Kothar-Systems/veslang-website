@@ -101,7 +101,7 @@ height="40"></a>
 <h2 id="the-device"><a href="#the-device">The device</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
 </span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
 </span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
@@ -121,16 +121,16 @@ height="40"></a>
 <p><code class="s">dma</code> aligns the ring to the cache line, and <code class="s">region sram</code> puts it in memory that DMA can reach. <code class="s">zeroed</code> keeps 64 zero bytes out of flash.</p>
 <h2 id="the-reactor"><a href="#the-reactor">The reactor</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Console</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
-</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DmaChannel</span> <span class="op">=</span> dma1_stream1
+</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
 </span><span class="ln">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> console_ring
-</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DmaToken</span>
+</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DMAToken</span>
 </span><span class="ln">    <span class="kw">output</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
-</span><span class="ln">        receive <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln">        receive <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">half</span> <span class="fn">receive</span><span class="op">(</span>lower<span class="op">)</span> <span class="op">{</span>
@@ -141,7 +141,7 @@ height="40"></a>
 </span><span class="ln">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">Dma::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
+<p><code class="s">DMA::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
 <p>Another reactor connects to the port:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">connect</span> <span class="type">Console</span><span class="op">.</span>bytes <span class="op">-&gt;</span> <span class="type">Parser</span><span class="op">.</span>bytes
 </span></code></pre></figure>

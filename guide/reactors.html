@@ -100,7 +100,7 @@ height="40"></a>
 <p>Reactors and raw interrupts are the only concurrency in Ves. There are no threads and no locks.</p>
 <h2 id="the-parts-of-a-reactor"><a href="#the-parts-of-a-reactor">The parts of a reactor</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> motor_pwm
+</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm
 </span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
 </span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
@@ -165,7 +165,7 @@ height="40"></a>
 </table></div>
 <p>Two reactors that take one device stop the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reader</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart1
+</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"reading"</span><span class="op">)</span>
@@ -173,7 +173,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Writer</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart1
+</span><span class="ln hit">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
 </span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"writing"</span><span class="op">)</span>
@@ -246,7 +246,7 @@ height="40"></a>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
 <p>The registers, the rule, the value and the reaction go into a crash record that survives the reset. A reactor can send it on the next boot:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart2
+</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
