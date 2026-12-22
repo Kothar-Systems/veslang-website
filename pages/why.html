@@ -1,160 +1,93 @@
-<main id="main" class="wrap plain">
-<h1>Why Ves</h1>
-<p class="about">These are bugs C lets you ship. Some of them have destroyed spacecraft. In Ves they
-don't build.</p>
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
+<main id="main">
 
-<p class="say">We built the C here with GCC 14.2, <code>-Wall</code> and <code>-Wextra</code>. The Ves
-is version 6. Its compiler already stops the <a href="#level">sum that's too big</a>, the
-<a href="#units">mixed units</a> and the <a href="#case">case you forgot</a>, with these exact errors.
-The others need boards or devices, which it doesn't have yet, so their errors come from its
-reference.</p>
-
-<section class="fault" id="dma">
-<div class="say">
-<h2>A buffer you read during DMA</h2>
-<p>The C reads <code>frame[0]</code> while DMA is still writing it. You get the old byte, the new one,
-or whatever the cache had. The compiler can't tell. To it, starting the transfer is just a write to a
-register.</p>
-<p>In Ves <a href="guide/dma.html"><code>DMA::start</code></a> takes the buffer from you. The name
-<code>frame</code> ends on that line, and you only get the buffer back when the transfer is
-over.</p>
-</div>
-<div class="both">
-{{c why_dma.c title=C}}
-{{ves why_dma.ves title=Ves stop=V1001:7}}
+<section class="opening">
+<div class="wrap">
+<h1>Six more bugs Ves won't build</h1>
+<p>The <a href="index.html">front page</a> has the first six. Here's the C for each one, what it does
+when you run it, and what Ves says.</p>
 </div>
 </section>
 
-<section class="fault" id="range">
-<div class="say">
-<h2>A number too big for its type</h2>
-<p>On 4 June 1996 the first Ariane 5 broke up about 40 seconds after launch. Its guidance computer
-had stopped while it converted a 64 bit float to a 16 bit signed integer. The code came from
-Ariane 4, whose path gave smaller values (<a
-href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board report</a>).</p>
-<p>In C the same conversion of 64,000 gives -1536 and no warning.</p>
-<p>Ves knows the range of every number. At the <code>Errors</code>
-<a href="guide/proofs.html">proof level</a> and above, a conversion that might not fit won't
-build.</p>
+<section class="room" id="motor">
+<div class="wrap">
+<div class="intro">
+<h2>Who turned the motor off?</h2>
+<p>The lamp did. Two drivers ended up on the same pin, and C
+lets both of them write to it.</p>
 </div>
-<div class="both">
-{{c why_bias.c title=C}}
-{{ves why_bias.ves title=Ves stop=V0508:1}}
+{{case motor}}
 </div>
 </section>
 
-<section class="fault" id="level">
-<div class="say">
-<h3>The same fault in a sum</h3>
-<p>250 + 10 in a <code>uint8_t</code> is 4, and GCC says nothing.</p>
-<p>In Ves the sum of a <code>u8</code> and 10 is 10..265, and a <code>u8</code> only holds 0..255. You
-have to say what a big value means. <code>+|</code> stops at 255.</p>
+<section class="room" id="brake">
+<div class="wrap">
+<div class="intro">
+<h2>Why didn't it brake?</h2>
+<p>Somebody added <code>BRAKE</code> after the switch was written.
+The switch ignores it and the motor keeps its power.</p>
 </div>
-<div class="both">
-{{c why_level.c title=C}}
-{{ves why_level.ves title=Ves stop=V0501:1}}
-{{ves why_level_fixed.ves title=Fixed}}
+{{case brake}}
 </div>
 </section>
 
-<section class="fault" id="units">
-<div class="say">
-<h2>Two units mixed</h2>
-<p>Mars Climate Orbiter was lost on 23 September 1999. One program on the ground wrote thruster
-data in pound-force seconds, and the next read it as newton seconds. Every correction was wrong by
-a factor of 4.45 (<a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA
-report</a>).</p>
-<p>In C both are a <code>double</code>. In Ves a number carries its unit while it builds, and it costs
-nothing on the chip.</p>
+<section class="room" id="hits">
+<div class="wrap">
+<div class="intro">
+<h2>Where did the count go?</h2>
+<p>The interrupt fired between reading the count and clearing it.
+<code>volatile</code> doesn't help.</p>
 </div>
-<div class="both">
-{{c why_units.c title=C}}
-{{ves why_units.ves title=Ves stop=V0610:6}}
+{{case hits}}
 </div>
 </section>
 
-<section class="fault" id="shared">
-<div class="say">
-<h2>A variable shared with an interrupt</h2>
-<p>If the interrupt lands between <code>report(hits)</code> and <code>hits = 0</code>, you lose that
-count. <code>volatile</code> doesn't help. You only see it when the timing lines up, so good luck
-finding it.</p>
-<p>In Ves an interrupt may touch only <code>atomic</code> values and the devices it owns.
-<code>Atomic::swap</code> reads the count and clears it in one step.</p>
+<section class="room" id="brackets">
+<div class="wrap">
+<div class="intro">
+<h2>What does a million brackets do?</h2>
+<p>Every bracket calls the function again and takes more
+stack. Whoever sends the message decides how much.</p>
 </div>
-<div class="both">
-{{c why_shared.c title=C}}
-{{ves why_shared.ves title=Ves stop=V1502:4}}
-{{ves why_shared_fixed.ves title=Fixed}}
+{{case brackets}}
 </div>
 </section>
 
-<section class="fault" id="priority">
-<div class="say">
-<h2>A small task that holds up a big one</h2>
-<p>In July 1997 Mars Pathfinder kept resetting on the surface. The weather task held a lock that
-the data bus task needed, and tasks between them in priority kept the weather task from finishing.
-The bus task missed its deadline and the computer reset (<a
-href="https://web.archive.org/web/20081016204735/http://research.microsoft.com/~mbj/Mars_Pathfinder/Authoritative_Account.html">account
-by the flight software lead</a>).</p>
-<p>Ves has no locks. A <a href="guide/reactors.html">reactor</a> owns its state and sends
-messages, and the build proves each <code>deadline</code> with every reaction that can interrupt it
-counted in.</p>
+<section class="room" id="key">
+<div class="wrap">
+<div class="intro">
+<h2>How does a lock give away its key?</h2>
+<p>It stops at the first wrong letter. Time it, and you can
+guess the key one letter at a time.</p>
 </div>
-<div class="both">
-{{ves motor.ves lines=136-146 title=Ves mark=9}}
+{{case key}}
 </div>
 </section>
 
-<section class="fault" id="wait">
-<div class="say">
-<h2>A device that never answers</h2>
-<p>One loose wire and the C sits in this loop until the watchdog bites, if you have one.</p>
-<p><code>wait</code> is the only way to poll in Ves, and it always has a limit. You get
-<code>Late</code>, and you have to say what happens then.</p>
+<section class="room" id="flags">
+<div class="wrap">
+<div class="intro">
+<h2>Is the bit set?</h2>
+<p>C does <code>0x80 != 0</code> first and gets 1. Then it looks at the
+wrong bit.</p>
 </div>
-<div class="both">
-{{c why_wait.c title=C}}
-{{ves why_wait.ves title=Ves mark=2,4}}
+{{case flags}}
 </div>
 </section>
 
-<section class="fault" id="off">
-<div class="say">
-<h2>A device used before it is on</h2>
-<p><code>read_byte</code> above takes a <code>USART in On</code>. This reactor never started its
-UART, so it's still <code>Off</code> and the call won't build.</p>
-<p>In C the same call builds, and waits for a byte that never comes.</p>
+<section class="room" id="languages">
+<div class="wrap">
+<div class="intro">
+<h2>Twelve bugs in five languages</h2>
+<p>We wrote each bug the normal way for each language, built it, ran it and wrote down what happened. The
+code and the script are <a
+href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
-<div class="both">
-{{ves why_off.ves title=Ves stop=V0905:5}}
-</div>
-</section>
-
-<section class="fault" id="case">
-<div class="say">
-<h2>A case you forgot</h2>
-<p>Somebody added <code>BRAKE</code> after the switch was written. The switch ignores it and the motor
-keeps turning. GCC warns you with <code>-Wall</code>, until you write a <code>default</code>. Then it
-never warns you again.</p>
-<p>A <code>when</code> covers every value or it won't build, and it names the one you missed.</p>
-</div>
-<div class="both">
-{{c why_case.c title=C}}
-{{ves why_case.ves title=Ves stop=V0302:8}}
-</div>
-</section>
-
-<section class="fault" id="held">
-<div class="say">
-<h2>Something you never gave back</h2>
-<p>The second <code>return</code> leaves the file open. GCC says nothing.</p>
-<p>In Ves you have to hand on or give back every buffer, pin and device, on every path. The build
-points at the row that forgot.</p>
-</div>
-<div class="both">
-{{c why_held.c title=C}}
-{{ves why_held.ves title=Ves stop=V0701:10}}
+{{verdicts}}
+<p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
+<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, and Ves version 6. These are release
+builds. Rust's debug build stops the counter as it runs. SPARK can prove more of the Ada, and we haven't
+run it.</p>
 </div>
 </section>
 

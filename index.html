@@ -76,7 +76,7 @@ that train</a>.</p>
 </span><span class="ln hit">        axles <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>axles <span class="op">+</span> <span class="num">1</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The count stops at 255, so the line stays busy.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. The count stops at 255 and never jumps to 0.</b></div></figure></div></div></div>
 <table class="rows same">
 <tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
 <tr><td>Boeing 787</td><td>After 248 days switched on, a counter overflowed and the plane could lose
@@ -95,6 +95,7 @@ href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). A sign
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
 <td>Won't build</td></tr>
 </table>
+<p class="note">Write <code class="s">+%</code> and it builds, because then you've said the number may wrap.</p>
 </div>
 </section>
 
@@ -265,22 +266,24 @@ memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </span><span class="ln hit">    <span class="fn">memcpy</span><span class="op">(</span>out<span class="op">,</span> packet <span class="op">+</span> <span class="num">2</span><span class="op">,</span> claimed<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Four letters came in and claimed to be 32:</b><pre><code><span class="tl">bird</span><span class="tl">password: tulip42</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="server" id="server-stop" checked><label for="server-stop">Ves</label><input type="radio" name="server" id="server-fix"><label for="server-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
-</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span> <span class="op">{</span>
-</span><span class="ln hit">    message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span><span class="tl">at src/main.ves:5</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span><span class="tl">at src/main.ves:6</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
-</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln">    size <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>claimed<span class="op">)</span>
 </span><span class="ln hit">    <span class="kw">when</span> size <span class="op">&lt;=</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="kw">true</span> <span class="op">-&gt;</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>size<span class="op">]</span>
-</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln hit">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span><span class="op">(</span>size <span class="op">-</span> <span class="num">1</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Claim more than you sent and you get nothing.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div>
 <table class="rows same">
 <tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
 <tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
@@ -289,6 +292,8 @@ report</a>). 8.5 million Windows computers went down (<a
 href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
 <td>Won't build</td></tr>
 </table>
+<p class="note">Our own first fix sent one byte too many. Ves refused that too: <code>V0504: message[0..size]
+may end past the list</code>.</p>
 </div>
 </section>
 
@@ -430,7 +435,7 @@ Three compilers said nothing.</p>
 <dt><code class="s">owns</code></dt>
 <dd>The reactor takes the pin. Nothing else in the program can touch it.</dd>
 <dt><code class="s">on every 500ms</code></dt>
-<dd>That's the whole schedule. The build sets up the timer, the clock and the pin.</dd>
+<dd>That's the whole schedule. The build sets up the timer.</dd>
 <dt><code class="s">when</code></dt>
 <dd>The only branch in Ves. Miss a case and it won't build.</dd>
 </dl>

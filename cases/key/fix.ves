@@ -1,0 +1,6 @@
+opens(guess: [u8; 8], key: secret [u8; 8]) = bool {
+    wrong = for (one, two) in zip(guess, key), reduce found: secret u8 = 0 {
+        found | (one ^ two)
+    }
+    declassify(wrong == 0)
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds and runs every case and writes what the tools said to cases/said.json.
 
-VES names the compiler: VES=/path/to/ves python3 cases/run.py
+VES names the compiler: VES=/path/to/ves python3 cases/run.py [case ...]
 """
 
 import json
@@ -9,23 +9,27 @@ import os
 import pathlib
 import re
 import shutil
+import signal
 import subprocess
+import sys
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 VES = os.environ.get("VES", "ves")
 WARN = ["-Wall", "-Wextra", "-Wconversion"]
+ARM = ["-mcpu=cortex-m4", "-mthumb", "-c"]
+CRASHES = (-signal.SIGSEGV, -signal.SIGABRT)
 BUILD = """build: Project = Project {
     entry = "src/main.ves",
     target = LinuxX86_64,
-    image = Image { format = %s },
-    proof = Flow,
+    image = Image { format = ELF },
+    proof = Errors,
     faults = Restart { limit = 0, within = 1s, then = Exit },
 }
 """
 
 
-def run(command, seconds=60, where=None):
+def run(command, seconds=30, where=None):
     """Gives the output and the exit code, or None as the code when time ran out."""
     try:
         done = subprocess.run(
@@ -41,32 +45,55 @@ def run(command, seconds=60, where=None):
         return (late.stdout or b"").decode().strip(), None
 
 
-def c_case(source, work):
-    if "usart.h" in source.read_text():
-        board = ["arm-none-eabi-gcc", "-mcpu=cortex-m4", "-mthumb", "-O2", *WARN]
-        warnings, code = run([*board, "-c", "-o", work / "bug.o", source])
-        assert code == 0, warnings
-        return {"warnings": warnings}
-    program = work / "bug"
+def compiler(source, program):
     level = "-O0" if source.parent.name == "boeing787" else "-O2"
-    warnings, code = run(["gcc", level, *WARN, "-o", program, source])
-    assert code == 0, warnings
-    output, code = run(["stdbuf", "-oL", program], 5 if source.parent.name == "kettle" else 60)
-    return {"warnings": warnings, "output": output, "code": code}
+    board = "usart.h" in source.read_text()
+    return {
+        ".c": ["arm-none-eabi-gcc", *ARM, level, *WARN] if board else ["gcc", level, *WARN],
+        ".cpp": ["g++", "-std=c++20", level, *WARN],
+        ".rs": ["rustc", "--edition", "2024", "-C", "opt-level=2"],
+        ".adb": ["gnatmake", "-q", "-gnat2022", "-gnatwa", level],
+    }[source.suffix] + ["-o", program, source]
 
 
-def ada_case(source, work):
-    warnings, code = run(["gnatmake", "-q", "-gnatwa", source, "-o", work / "bug"], where=work)
-    assert code == 0, warnings
-    output, code = run([work / "bug"])
-    return {"warnings": warnings, "output": output, "code": code}
+def verdict(built, warnings, code, output):
+    if not built:
+        return "Won't build"
+    if "light off" in output:
+        return "Cleans up"
+    if "ready: yes" in output:
+        return "Gets it right"
+    if code in CRASHES or "Storage_Error" in output or "stack overflow" in output:
+        return "Crashes"
+    if code not in (0, None):
+        return "Stops as it runs"
+    return "Warns" if warnings else "Builds"
 
 
-def ves_case(source, work, form):
+def other(source, work):
+    """One program in C, C++, Rust or Ada: what its compiler said and what it did."""
+    program = work / f"bug{source.suffix[1:]}"
+    command = compiler(source, program)
+    chip = source.parent.name == "chip" and source.suffix == ".cpp"
+    says, code = run([*command[:-3], "-c", *command[-3:]] if chip else command, where=work)
+    if code != 0:
+        return {"warnings": says, "verdict": "Won't build"}
+    if chip or "-c" in command:
+        return {"warnings": says, "verdict": verdict(True, says, 0, "")}
+    late = 5 if source.parent.name == "kettle" else 30
+    output, code = run(["stdbuf", "-oL", program], late)
+    result = {"warnings": says, "output": output, "code": code}
+    result["verdict"] = verdict(True, says, code, output)
+    if code == -signal.SIGSEGV:
+        result["output"] = "Segmentation fault"
+    return result
+
+
+def ves(source, work):
     folder = work / source.stem
     (folder / "src").mkdir(parents=True)
     own = source.parent / "build.ves"
-    (folder / "build.ves").write_text(own.read_text() if own.exists() else BUILD % form)
+    (folder / "build.ves").write_text(own.read_text() if own.exists() else BUILD)
     shutil.copy(source, folder / "src" / "main.ves")
     says, code = run([VES, "check", folder])
     echo = re.compile(r"\s|help:|\d+ functions of")
@@ -81,22 +108,25 @@ def ves_case(source, work, form):
 
 
 def main():
-    said = {}
-    form = os.environ.get("VES_FORMAT", "ELF")
-    for case in sorted(p for p in HERE.iterdir() if p.is_dir()):
-        said[case.name] = {}
+    store = HERE / "said.json"
+    said = json.loads(store.read_text()) if store.exists() else {}
+    chosen = sys.argv[1:] or sorted(p.name for p in HERE.iterdir() if p.is_dir())
+    for name in chosen:
+        case = HERE / name
         with tempfile.TemporaryDirectory() as temporary:
             work = pathlib.Path(temporary)
+            found = {}
             for source in sorted(case.iterdir()):
-                if source.suffix == ".c":
-                    said[case.name]["bug"] = c_case(source, work)
-                if source.suffix == ".adb":
-                    said[case.name]["bug"] = ada_case(source, work)
+                if source.suffix in (".c", ".cpp", ".rs", ".adb"):
+                    found[source.suffix[1:]] = other(source, work)
                 if source.suffix == ".ves" and source.name != "build.ves":
-                    said[case.name][source.stem] = ves_case(source, work, form)
-    (HERE / "said.json").write_text(json.dumps(said, indent=1) + "\n")
-    for name, parts in said.items():
-        print(name, json.dumps(parts)[:300])
+                    found[source.stem] = ves(source, work)
+        found["bug"] = found["c"] if "c" in found else found["adb"]
+        said[name] = found
+    store.write_text(json.dumps(said, indent=1, sort_keys=True) + "\n")
+    for name in chosen:
+        row = [said[name].get(kind, {}).get("verdict", "") for kind in ("c", "cpp", "rs", "adb")]
+        print(f"{name:12}", " | ".join(f"{one:16}" for one in row))
 
 
 if __name__ == "__main__":

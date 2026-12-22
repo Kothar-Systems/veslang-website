@@ -213,6 +213,39 @@ def case(name):
     return f'<div class="pair proof">{left}<div class="tabs">{tabs}{panes}</div></div>'
 
 
+BUGS = [
+    ("train", "index", "A counter that runs out"),
+    ("kettle", "index", "A wait with no end"),
+    ("chip", "index", "A buffer read during DMA"),
+    ("orbiter", "index", "Two units mixed"),
+    ("server", "index", "A length from outside"),
+    ("watch", "index", "A light left on"),
+    ("motor", "why", "Two drivers on one pin"),
+    ("brake", "why", "A case you forgot"),
+    ("hits", "why", "A count shared with an interrupt"),
+    ("brackets", "why", "Recursion with no limit"),
+    ("key", "why", "A compare that leaks the key"),
+    ("flags", "why", "Two operators in the wrong order"),
+]
+
+
+def verdict_table():
+    """What five languages do with the same twelve bugs, as cases/run.py found it."""
+    heads = ["C", "C++", "Rust", "Ada", "Ves"]
+    out = ["<tr><th>Bug</th>" + "".join(f"<th>{one}</th>" for one in heads) + "</tr>"]
+    for name, page, words in BUGS:
+        spoken = SPOKEN[name]
+        found = [spoken[kind]["verdict"] for kind in ("c", "cpp", "rs", "adb")]
+        found.append("Won't build" if "stop" in spoken else "Cleans up")
+        cells = "".join(
+            f'<td class="{"let" if one == "Builds" else "got"}" data-in="{head}">{one}</td>'
+            for head, one in zip(heads, found)
+        )
+        link = f"#{name}" if page == "why" else f"index.html#{name}"
+        out.append(f'<tr><td><a href="{link}">{words}</a></td>{cells}</tr>')
+    return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
+
+
 def film(name, about):
     return (
         f'<div class="film"><video muted loop playsinline preload="none" aria-label="{about}" '
@@ -459,6 +492,8 @@ def macro(match, groups):
         return guide_list(groups)
     if words[0] in PARTS:
         return PARTS[words[0]]()
+    if words[0] == "verdicts":
+        return verdict_table()
     if words[0] == "case":
         return case(words[1])
     if words[0] == "film":
@@ -478,6 +513,7 @@ def macro(match, groups):
 
 SCRIPTS = {
     "index": ("stars.js", "mars.js", "front.js"),
+    "why": ("stars.js", "front.js"),
     "results": ("results-data.js", "results.js"),
 }
 

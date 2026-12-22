@@ -1,0 +1,14 @@
+hits: atomic u32 = 0
+
+interrupt usart2 {
+    Atomic::add(hits, 1)
+} $ {
+    priority 0
+}
+
+reactor Report {
+    on every 1s {
+        count = Atomic::swap(hits, 0)
+        Log::info("hits {count}")
+    }
+}

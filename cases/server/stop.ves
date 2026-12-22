@@ -1,6 +1,7 @@
 reply(
+    change out: Stdout,
     message: [u8; ..16384],
     claimed: untrusted u16,
-) = [u8; ..16384] {
-    message[0..claimed]
+) = none {
+    Linux::write_bytes(out, message[0..claimed])
 }

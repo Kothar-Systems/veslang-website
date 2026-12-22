@@ -14,7 +14,7 @@
   "fix": {
    "file": "fix.ves",
    "mark": "5",
-   "note": "It builds. The count stops at 255, so the line stays busy."
+   "note": "It builds. The count stops at 255 and never jumps to 0."
   }
  },
  "kettle": {
@@ -84,13 +84,14 @@
   },
   "stop": {
    "file": "stop.ves",
-   "mark": "5",
+   "mark": "6",
    "note": "It won't build. The length came from outside."
   },
   "fix": {
    "file": "fix.ves",
-   "mark": "6,7",
-   "note": "It builds. Claim more than you sent and you get nothing."
+   "lines": "1-11",
+   "mark": "7,8",
+   "note": "It builds. A claim of 32 sends nothing. A claim of 4 sends:"
   }
  },
  "watch": {
@@ -105,6 +106,114 @@
    "lines": "7-12,24-30",
    "mark": "5,11",
    "note": "It builds. Same early exit, and the light goes off by itself:"
+  }
+ },
+ "motor": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "3-13",
+   "mark": "10",
+   "note": "It builds. The motor starts, the lamp goes off:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "10",
+   "note": "It won't build. The motor owns that pin."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "10",
+   "note": "It builds. The lamp gets its own pin."
+  }
+ },
+ "brake": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "3-17",
+   "mark": "7",
+   "note": "GCC warns you and builds it anyway. After BRAKE:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "8",
+   "note": "It won't build. It names the row you're missing."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "11",
+   "note": "It builds. Every command has a row."
+  }
+ },
+ "hits": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "6-21",
+   "mark": "14,15",
+   "note": "It builds. 20,000 interrupts, with the report running flat out:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "4",
+   "note": "It won't build."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "4,11",
+   "note": "It builds. The swap reads the count and clears it in one step."
+  }
+ },
+ "brackets": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "10-19",
+   "mark": "9",
+   "note": "It builds. A million brackets:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "3",
+   "note": "It won't build. This call needs a new piece of stack every time."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "2",
+   "note": "It builds. A loop uses the same stack for one bracket or 65,535."
+  }
+ },
+ "key": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "4-17",
+   "mark": "8",
+   "note": "It builds. The key is tulip42:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "3",
+   "note": "It won't build. The time would give the key away."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "3",
+   "note": "It builds. It always looks at all eight letters."
+  }
+ },
+ "flags": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "5-8",
+   "mark": "3",
+   "note": "GCC warns you and builds it anyway. Bit 7 is set:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "2",
+   "note": "It won't build."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "2",
+   "note": "It builds. Now you've said which goes first."
   }
  }
 }

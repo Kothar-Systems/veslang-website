@@ -1,0 +1,15 @@
+reactor Motor {
+    owns pin: Pin = pa5
+
+    on start {
+        GPIO::high(pin)
+    }
+}
+
+reactor Lamp {
+    owns pin: Pin = pa6
+
+    on every 500ms {
+        GPIO::low(pin)
+    }
+}

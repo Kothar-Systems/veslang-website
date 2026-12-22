@@ -1,0 +1,9 @@
+opens(guess: [u8; 8], key: secret [u8; 8]) = bool {
+    for (one, two) in zip(guess, key) {
+        when one == two {
+            true -> none
+            false -> ret false
+        }
+    }
+    true
+}

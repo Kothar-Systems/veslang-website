@@ -44,6 +44,7 @@ href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). A sign
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
 <td>Won't build</td></tr>
 </table>
+<p class="note">Write <code>+%</code> and it builds, because then you've said the number may wrap.</p>
 </div>
 </section>
 
@@ -114,6 +115,8 @@ report</a>). 8.5 million Windows computers went down (<a
 href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
 <td>Won't build</td></tr>
 </table>
+<p class="note">Our own first fix sent one byte too many. Ves refused that too: <code>V0504: message[0..size]
+may end past the list</code>.</p>
 </div>
 </section>
 
@@ -179,7 +182,7 @@ Three compilers said nothing.</p>
 <dt><code>owns</code></dt>
 <dd>The reactor takes the pin. Nothing else in the program can touch it.</dd>
 <dt><code>on every 500ms</code></dt>
-<dd>That's the whole schedule. The build sets up the timer, the clock and the pin.</dd>
+<dd>That's the whole schedule. The build sets up the timer.</dd>
 <dt><code>when</code></dt>
 <dd>The only branch in Ves. Miss a case and it won't build.</dd>
 </dl>

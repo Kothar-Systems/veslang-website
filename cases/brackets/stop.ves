@@ -1,0 +1,6 @@
+depth(message: [u8; ..65535]) = u32 {
+    when message {
+        [0x5B, ..rest] -> depth(rest) + 1
+        _ -> 0
+    }
+}

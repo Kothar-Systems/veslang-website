@@ -1,10 +1,23 @@
 reply(
+    change out: Stdout,
     message: [u8; ..16384],
     claimed: untrusted u16,
-) = [u8; ..16384] {
+) = none {
     size = validate(claimed)
     when size <= length(message) {
-        true -> message[0..size]
-        false -> message[0..0]
+        true -> Linux::write_bytes(out, message[0..(size - 1)])
+        false -> none
+    }
+}
+
+reactor Server {
+    owns out: Stdout = stdout
+
+    on start {
+        reply(out, "bird", 32)
+        reply(out, "bird", 4)
+        Linux::write(out, 0x0A)
+        reply(out, "bird", 0)
+        Linux::exit(0)
     }
 }

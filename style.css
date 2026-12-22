@@ -302,7 +302,8 @@ figcaption,
 
 /* the stars */
 
-.page-index {
+.page-index,
+.page-why {
     background: none;
 }
 
@@ -318,6 +319,20 @@ figcaption,
 
 #stars.ready {
     opacity: 1;
+}
+
+.opening {
+    padding: clamp(72px, 12vh, 150px) 0 clamp(96px, 14vh, 170px);
+}
+
+.opening h1 {
+    max-width: 10em;
+}
+
+.opening p {
+    max-width: calc(var(--half) - var(--gap));
+    margin: 26px 0 0;
+    font-size: 20px;
 }
 
 /* scenes: a film holds still while its code scrolls over it */
@@ -467,6 +482,31 @@ figcaption,
 
 .rows.same td:last-child {
     color: var(--red);
+}
+
+.verdicts {
+    table-layout: fixed;
+}
+
+.verdicts tr > :first-child {
+    width: 28%;
+}
+
+.verdicts tr > :nth-child(n + 2) {
+    width: 14.4%;
+    font: 14px/1.5 var(--mono);
+}
+
+.verdicts .let {
+    color: var(--dim);
+}
+
+.verdicts .got {
+    color: var(--ink);
+}
+
+.verdicts td:last-child {
+    color: var(--sand);
 }
 
 .after .note {
@@ -1514,6 +1554,17 @@ pre code {
 
 
 
+
+    .verdicts td:nth-child(n + 2) {
+        display: grid;
+        grid-template-columns: 5em 1fr;
+        padding: 0 0 4px;
+    }
+
+    .verdicts td:nth-child(n + 2)::before {
+        content: attr(data-in);
+        color: var(--dim);
+    }
 
     .ask {
         grid-template-columns: minmax(0, 1fr);
