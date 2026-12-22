@@ -1,0 +1,106 @@
+# Chips and boards
+> Where device names come from, naming your own wiring, and a chip with no chip module.
+
+## The chip module
+
+`ves import` reads the SVD file that a chip maker publishes and writes a chip module. It holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.
+
+```sh
+ves import STM32F405.svd
+```
+
+The target library ships the chip module of each chip it supports. Its names, such as `usart1`, `pc1` and `dma2_stream5`, are visible in every file.
+
+## The board module
+
+A board module names what is wired to what.
+
+```ves
+module Boards::FeatherF405 {
+    @doc """
+    The red LED beside the USB socket.
+    """
+    led: Pin = pc1 $ {
+        public
+        output
+    }
+
+    @doc """
+    The TX and RX pins, wired to USART3.
+    """
+    console: Usart = usart3 $ {
+        public
+        pins pb10, pb11
+    }
+}
+```
+
+`build.ves` picks the board with `board = FeatherF405`, and code reaches it as `Board`. A program that uses `Board::led` builds for every board that names a `led`.
+
+At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
+
+## Your own wiring
+
+A program names extra wiring the same way.
+
+```ves
+radio: Usart = usart1 $ {
+    pins pb6, pb7
+}
+
+motor_pwm: Pwm = pwm1 $ {
+    pins pa8
+}
+
+tach_pin: Pin = pa0 $ {
+    input
+    interrupt tach rising
+}
+```
+
+`interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`.
+
+## A chip with no chip module
+
+A project for a chip with no SVD file names a core in `build.ves` in place of a board, as `target = CortexM4`. It writes its own layouts and places them. This is Blinky written that way.
+
+```ves title=src/main.ves
+type Ahb1Clocks: layout {
+    gpio_a: bool at bit 0
+}
+
+type Clocks: layout {
+    ahb1: Ahb1Clocks at byte 48
+}
+
+type PinMode: choice -> u8 {
+    Input = 0
+    Output = 1
+    Alternate = 2
+    Analog = 3
+}
+
+type Pins: layout {
+    pin5_mode: PinMode at bit 10 width 2
+    output_levels: u16 at byte 20
+}
+
+clocks: Clocks at 0x4002_3800
+port_a: Pins at 0x4002_0000
+
+reactor Blinky {
+    owns enables: Clocks = clocks
+    owns port: Pins = port_a
+
+    on start {
+        enables.ahb1.gpio_a = true
+        port.pin5_mode = Output
+    }
+
+    on every 500ms {
+        port.output_levels = port.output_levels ^ 0x0020
+    }
+}
+```
+
+`clocks: Clocks at 0x4002_3800` is a placement. It puts a layout at an address and makes the one name that can reach it.

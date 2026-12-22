@@ -1,0 +1,78 @@
+# Repetition
+> Library functions, `for`, recursion that must end, and waiting on hardware.
+
+Ves has no `while`. Every loop has a bound the build can see.
+
+## Library functions
+
+A body of one short expression uses a library function.
+
+```ves
+stamps: [u32; 8] = [100, 180, 260, 400, 410, 900, 950, 990]
+gaps: [u32; 7] = map(1..7, (index) -> elapsed(stamps[index - 1], stamps[index]))
+total: u64 = sum(gaps)
+```
+
+`1..7` is the list of numbers from 1 to 7, both ends included. The library has `map`, `each`, `reduce`, `keep`, `find`, `any`, `all`, `count`, `sum`, `min`, `max`, `zip` and `enumerate`. All of them compile to a plain loop.
+
+## for
+
+A longer body, or one with a `when` in it, uses `for`.
+
+```ves
+usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
+    for entry in entries, reduce total: u64 = 0 {
+        when entry.kind {
+            Usable -> total +| entry.length
+            _ -> total
+        }
+    }
+} $ {
+    vectorized
+    cycles 400
+    stack 64
+}
+```
+
+| Form | Gives |
+|---|---|
+| `for item in list { }` | Nothing. The body runs for its effect. |
+| `for item in list, reduce total: T = 0 { }` | The last total. The value of the body is the next total. |
+| `for item in list, collect { }` | An array of the values of the body. |
+
+`vectorized` is a claim. The build vectorizes the loop, or stops and gives the reason.
+
+## Recursion
+
+Recursion suits work where each step consumes a different amount, such as fields that carry their own length. The call must be the last thing the function does, and `decreases` names the parameter that falls on every call.
+
+```ves
+fields_end(bytes: [u8; ..64], fields: usize, start: usize) = usize {
+    when fields {
+        0 -> start
+        left -> when start < length(bytes) {
+            true -> fields_end(bytes, left - 1, start + 1 + bytes[start])
+            false -> start
+        }
+    }
+} $ {
+    decreases fields
+}
+```
+
+It runs in constant stack. Without `decreases` the build stops with [V0801](errors.html#V0801).
+
+## Waiting on hardware
+
+`wait` polls a condition for at most a given number of cycles. It is the only way to poll.
+
+```ves
+read_byte(change usart: Usart in On) = Waited<untrusted u8> {
+    when wait usart.status.received within 1000 cycles {
+        Done(_) -> Done(usart.data)
+        Late -> Late
+    }
+}
+```
+
+A device that never answers costs 1000 cycles here, and the caller has to say what happens then.

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Every code the build can stop with.">
+<meta property="og:title" content="Error codes, Ves guide">
+<meta property="og:description" content="Every code the build can stop with.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Error codes, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html" aria-current="page">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Error codes</h1>
+<p class="about">Every code the build can stop with.</p>
+<p><code class="s">ves explain V0302</code> prints more about one code. <a href="commands.html#reading-an-error">Reading an error</a> covers the layout of a message.</p>
+<h2 id="syntax-and-names"><a href="#syntax-and-names">Syntax and names</a></h2>
+<dl class="codes">
+<div id="V0101"><dt>V0101</dt><dd>A character Ves does not use, or text not closed on its line.</dd></div>
+<div id="V0102"><dt>V0102</dt><dd>A number in the wrong form.</dd></div>
+<div id="V0110"><dt>V0110</dt><dd>A line that matches no rule of the grammar.</dd></div>
+<div id="V0111"><dt>V0111</dt><dd>A keyword used as a name.</dd></div>
+<div id="V0112"><dt>V0112</dt><dd>A name that breaks the capital letter rule.</dd></div>
+<div id="V0113"><dt>V0113</dt><dd>A case of a choice written with a dot.</dd></div>
+<div id="V0201"><dt>V0201</dt><dd>A name declared nowhere.</dd></div>
+<div id="V0202"><dt>V0202</dt><dd>A name declared twice in one module.</dd></div>
+<div id="V0203"><dt>V0203</dt><dd>A member used outside its module without <code class="s">public</code>.</dd></div>
+<div id="V0204"><dt>V0204</dt><dd>A <code class="s">use</code> that names a single item.</dd></div>
+<div id="V0205"><dt>V0205</dt><dd>A module whose name does not match the path of its file.</dd></div>
+<div id="V0206"><dt>V0206</dt><dd>A second module in one file.</dd></div>
+<div id="V0207"><dt>V0207</dt><dd>A value outside a function, or an <code class="s">owns</code> line, with no type.</dd></div>
+<div id="V0208"><dt>V0208</dt><dd>A value with no <code class="s">=</code> and nothing that says where its bytes come from.</dd></div>
+<div id="V0209"><dt>V0209</dt><dd>A <code class="s">var</code> of a reactor read before <code class="s">on start</code> sets it.</dd></div>
+<div id="V0210"><dt>V0210</dt><dd>A record built with a field missing or repeated.</dd></div>
+<div id="V0211"><dt>V0211</dt><dd>A value outside a function built by a call that is not pure.</dd></div>
+<div id="V0212"><dt>V0212</dt><dd>A <code class="s">var</code> of a reactor whose first value uses what the reactor owns.</dd></div>
+<div id="V0213"><dt>V0213</dt><dd>An assignment to a fixed value or a parameter that is only read.</dd></div>
+</dl>
+<h2 id="branches-and-choices"><a href="#branches-and-choices">Branches and choices</a></h2>
+<dl class="codes">
+<div id="V0301"><dt>V0301</dt><dd>Two rows that match one value.</dd></div>
+<div id="V0302"><dt>V0302</dt><dd>A value that no row matches.</dd></div>
+<div id="V0303"><dt>V0303</dt><dd>A value that the cases of a choice do not cover.</dd></div>
+<div id="V0304"><dt>V0304</dt><dd>Two cases of a choice that hold one value.</dd></div>
+<div id="V0306"><dt>V0306</dt><dd>A pattern outside a <code class="s">when</code> that may not match.</dd></div>
+<div id="V0308"><dt>V0308</dt><dd>A choice that uses the name of a library case.</dd></div>
+<div id="V0309"><dt>V0309</dt><dd>Two cases with one tag value.</dd></div>
+</dl>
+<h2 id="rules-promises-and-claims"><a href="#rules-promises-and-claims">Rules, promises and claims</a></h2>
+<dl class="codes">
+<div id="V0410"><dt>V0410</dt><dd>A <code class="s">?</code> rule not proven at a call.</dd></div>
+<div id="V0411"><dt>V0411</dt><dd>A <code class="s">!</code> promise not proven.</dd></div>
+<div id="V0412"><dt>V0412</dt><dd>A value known during the build that breaks the rule of its type.</dd></div>
+<div id="V0413"><dt>V0413</dt><dd>A call whose known values break a <code class="s">?</code> rule.</dd></div>
+<div id="V0414"><dt>V0414</dt><dd>A public function or type that leaves a rule or promise unwritten.</dd></div>
+<div id="V0415"><dt>V0415</dt><dd>A <code class="s">?</code> on a function that names something other than a parameter.</dd></div>
+<div id="V0416"><dt>V0416</dt><dd>A <code class="s">!</code> that does not name <code class="s">result</code>.</dd></div>
+<div id="V0420"><dt>V0420</dt><dd>Cycles over the limit.</dd></div>
+<div id="V0421"><dt>V0421</dt><dd>A loop that does not vectorize under <code class="s">vectorized</code>.</dd></div>
+<div id="V0422"><dt>V0422</dt><dd>A <code class="s">$</code> entry with no effect.</dd></div>
+<div id="V0423"><dt>V0423</dt><dd>A <code class="s">$</code> entry in the wrong place.</dd></div>
+<div id="V0424"><dt>V0424</dt><dd>Stack over the limit.</dd></div>
+<div id="V0425"><dt>V0425</dt><dd>Bytes over the limit.</dd></div>
+<div id="V0426"><dt>V0426</dt><dd>Energy over the limit.</dd></div>
+<div id="V0427"><dt>V0427</dt><dd>A deadline not met.</dd></div>
+<div id="V0428"><dt>V0428</dt><dd>The power limit of the project exceeded.</dd></div>
+</dl>
+<h2 id="numbers-and-parameters"><a href="#numbers-and-parameters">Numbers and parameters</a></h2>
+<dl class="codes">
+<div id="V0501"><dt>V0501</dt><dd>A value whose range may not fit where it goes.</dd></div>
+<div id="V0502"><dt>V0502</dt><dd>A divisor that may be zero.</dd></div>
+<div id="V0503"><dt>V0503</dt><dd>A shift by the width of the type or more.</dd></div>
+<div id="V0504"><dt>V0504</dt><dd>An index that may be out of range.</dd></div>
+<div id="V0505"><dt>V0505</dt><dd>Operators that need parentheses between them.</dd></div>
+<div id="V0506"><dt>V0506</dt><dd>A bare literal with nothing to give it a type.</dd></div>
+<div id="V0508"><dt>V0508</dt><dd>An <code class="s">as</code> that may not fit.</dd></div>
+<div id="V0509"><dt>V0509</dt><dd>A wrapping or saturating operator on two different signs, or on a float.</dd></div>
+<div id="V0520"><dt>V0520</dt><dd>One value passed as <code class="s">change</code> twice in a call.</dd></div>
+<div id="V0521"><dt>V0521</dt><dd>A name used after <code class="s">take</code> moved it.</dd></div>
+<div id="V0522"><dt>V0522</dt><dd>A <code class="s">change</code> parameter that holds no value when the function ends.</dd></div>
+<div id="V0523"><dt>V0523</dt><dd>A value passed as <code class="s">change</code> and used again in the same call.</dd></div>
+</dl>
+<h2 id="units-frames-and-age"><a href="#units-frames-and-age">Units, frames and age</a></h2>
+<dl class="codes">
+<div id="V0610"><dt>V0610</dt><dd>Values of different units added or compared.</dd></div>
+<div id="V0611"><dt>V0611</dt><dd>Values of different frames mixed without a transform.</dd></div>
+<div id="V0620"><dt>V0620</dt><dd>A <code class="s">fresh</code> value that may be too old.</dd></div>
+</dl>
+<h2 id="things-that-must-be-given-back"><a href="#things-that-must-be-given-back">Things that must be given back</a></h2>
+<dl class="codes">
+<div id="V0701"><dt>V0701</dt><dd>A linear value still held when its path ends.</dd></div>
+<div id="V0702"><dt>V0702</dt><dd>A <code class="s">release</code> that can't give its parts back.</dd></div>
+<div id="V0703"><dt>V0703</dt><dd>A linear value copied.</dd></div>
+</dl>
+<h2 id="recursion-function-arguments-and-c"><a href="#recursion-function-arguments-and-c">Recursion, function arguments and C</a></h2>
+<dl class="codes">
+<div id="V0801"><dt>V0801</dt><dd>Recursion with no <code class="s">decreases</code>.</dd></div>
+<div id="V0802"><dt>V0802</dt><dd>A C function with no stack figure.</dd></div>
+<div id="V0803"><dt>V0803</dt><dd>A function argument stored, returned or called through a variable.</dd></div>
+<div id="V0804"><dt>V0804</dt><dd>A recursive call that is not the last step.</dd></div>
+<div id="V0805"><dt>V0805</dt><dd>A C function on a chip with no MPU that <code class="s">build.ves</code> does not list.</dd></div>
+</dl>
+<h2 id="hardware"><a href="#hardware">Hardware</a></h2>
+<dl class="codes">
+<div id="V0901"><dt>V0901</dt><dd>A field read before a wait on the flag it names with <code class="s">after</code>.</dd></div>
+<div id="V0902"><dt>V0902</dt><dd>An <code class="s">acknowledge</code> field read, changed and written.</dd></div>
+<div id="V0903"><dt>V0903</dt><dd>A read that clears a <code class="s">consume</code> field and never uses it, which is a warning.</dd></div>
+<div id="V0905"><dt>V0905</dt><dd>A device passed in the wrong state.</dd></div>
+<div id="V0906"><dt>V0906</dt><dd>An address outside every region and device.</dd></div>
+<div id="V0907"><dt>V0907</dt><dd>A write to a <code class="s">read</code> field.</dd></div>
+<div id="V0908"><dt>V0908</dt><dd>A read of a <code class="s">write</code> field.</dd></div>
+<div id="V0909"><dt>V0909</dt><dd>A device written through a parameter that is only read.</dd></div>
+<div id="V0910"><dt>V0910</dt><dd>Two fields of a layout that overlap.</dd></div>
+</dl>
+<h2 id="dma-and-outside-data"><a href="#dma-and-outside-data">DMA and outside data</a></h2>
+<dl class="codes">
+<div id="V1001"><dt>V1001</dt><dd>A buffer used while a DMA token holds it.</dd></div>
+<div id="V1002"><dt>V1002</dt><dd>A DMA controller register used outside <code class="s">Dma</code>.</dd></div>
+<div id="V1003"><dt>V1003</dt><dd>A DMA reaction with no circular transfer.</dd></div>
+<div id="V1101"><dt>V1101</dt><dd>An untrusted value used as an index.</dd></div>
+<div id="V1102"><dt>V1102</dt><dd>A branch, index, early exit or fault that depends on a secret.</dd></div>
+<div id="V1103"><dt>V1103</dt><dd>An untrusted value used as a size or count.</dd></div>
+<div id="V1104"><dt>V1104</dt><dd>A branch on an untrusted value.</dd></div>
+</dl>
+<h2 id="registers-documentation-and-the-gpu"><a href="#registers-documentation-and-the-gpu">Registers, documentation and the GPU</a></h2>
+<dl class="codes">
+<div id="V1201"><dt>V1201</dt><dd>A library that uses a reserved register.</dd></div>
+<div id="V1202"><dt>V1202</dt><dd>Assembly outside a naked function.</dd></div>
+<div id="V1203"><dt>V1203</dt><dd>An instruction the target does not allow.</dd></div>
+<div id="V1301"><dt>V1301</dt><dd>A documentation tag above the wrong kind of thing.</dd></div>
+<div id="V1401"><dt>V1401</dt><dd>A <code class="s">kernel</code> on a target with no GPU.</dd></div>
+<div id="V1402"><dt>V1402</dt><dd>A <code class="s">kernel</code> that is not pure, holds a device, recurses or does not fit.</dd></div>
+</dl>
+<h2 id="reactors"><a href="#reactors">Reactors</a></h2>
+<dl class="codes">
+<div id="V1501"><dt>V1501</dt><dd>A reaction that touches the state of another reactor.</dd></div>
+<div id="V1502"><dt>V1502</dt><dd>A raw interrupt that touches a plain value.</dd></div>
+<div id="V1503"><dt>V1503</dt><dd>Two reactors that own one device.</dd></div>
+<div id="V1504"><dt>V1504</dt><dd>A <code class="s">connect</code> between ports of different types.</dd></div>
+<div id="V1505"><dt>V1505</dt><dd>A rule on a reactor's state not proven after a reaction.</dd></div>
+<div id="V1506"><dt>V1506</dt><dd>A reaction to an interrupt on a target with no interrupt lines.</dd></div>
+</dl>
+<h2 id="the-project-and-build-time"><a href="#the-project-and-build-time">The project and build time</a></h2>
+<dl class="codes">
+<div id="V1601"><dt>V1601</dt><dd>Two regions that overlap.</dd></div>
+<div id="V1602"><dt>V1602</dt><dd>An image that does not fit its region.</dd></div>
+<div id="V1603"><dt>V1603</dt><dd>An allocator that does not fit its region.</dd></div>
+<div id="V1604"><dt>V1604</dt><dd>A build that does not reach its proof level.</dd></div>
+<div id="V1605"><dt>V1605</dt><dd>A field of <code class="s">build.ves</code> that the target does not take.</dd></div>
+<div id="V1701"><dt>V1701</dt><dd>A generator that declares a name its caller did not give.</dd></div>
+<div id="V1702"><dt>V1702</dt><dd>A build time call that runs out of steps.</dd></div>
+<div id="V1703"><dt>V1703</dt><dd>A <code class="s">check</code> that is false.</dd></div>
+<div id="V1704"><dt>V1704</dt><dd>A call to a <code class="s">consteval</code> function with a value known only at run time.</dd></div>
+<div id="V1705"><dt>V1705</dt><dd>A <code class="s">consteval</code> function that is not pure.</dd></div>
+</dl>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="library.html"><span>Previous</span>Library</a>
+<a class="next" href="grammar.html"><span>Next</span>Grammar</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

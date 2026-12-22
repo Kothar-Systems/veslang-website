@@ -1,0 +1,95 @@
+(function () {
+  var input = document.getElementById("find");
+  var found = document.getElementById("found");
+  var toc = document.querySelector(".toc");
+  var index = window.VES_INDEX || [];
+  var at = -1;
+
+  if (window.matchMedia("(max-width: 800px)").matches) {
+    toc.open = false;
+  }
+  var here = document.querySelector('.toc a[aria-current="page"]');
+  if (here) {
+    var side = document.querySelector(".side");
+    side.scrollTop = here.offsetTop - side.clientHeight / 3;
+  }
+
+  function score(row, words) {
+    var total = 0;
+    var fields = [row[1].toLowerCase(), row[0].toLowerCase(), row[3].toLowerCase()];
+    for (var i = 0; i < words.length; i++) {
+      var best = 0;
+      if (!fields[0] && fields[1].indexOf(words[i]) === 0) best = 14;
+      else if (fields[0].indexOf(words[i]) === 0) best = 12;
+      else if (fields[0].indexOf(words[i]) > 0) best = 8;
+      else if (fields[1].indexOf(words[i]) >= 0) best = 6;
+      else if (fields[2].indexOf(words[i]) >= 0) best = 1;
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+
+  function show() {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    found.textContent = "";
+    at = -1;
+    found.hidden = !words.length;
+    toc.hidden = !!words.length;
+    if (!words.length) return;
+    var hits = index
+      .map(function (row) { return [score(row, words), row]; })
+      .filter(function (hit) { return hit[0]; })
+      .sort(function (a, b) { return b[0] - a[0]; })
+      .slice(0, 14);
+    hits.forEach(function (hit) {
+      var row = hit[1];
+      var item = document.createElement("li");
+      var link = document.createElement("a");
+      var under = document.createElement("span");
+      link.href = row[2];
+      link.textContent = row[1] || row[0];
+      under.textContent = row[1] ? row[0] : row[3].split(". ")[0].replace(/\.$/, "");
+      link.appendChild(under);
+      item.appendChild(link);
+      found.appendChild(item);
+    });
+    if (!hits.length) {
+      var none = document.createElement("li");
+      none.textContent = "Nothing in the guide matches.";
+      found.appendChild(none);
+    }
+  }
+
+  function move(step) {
+    var links = found.querySelectorAll("a");
+    if (!links.length) return;
+    if (at >= 0) links[at].classList.remove("on");
+    at = (at + step + links.length) % links.length;
+    links[at].classList.add("on");
+    links[at].scrollIntoView({ block: "nearest" });
+  }
+
+  input.addEventListener("input", show);
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowDown") { move(1); event.preventDefault(); }
+    if (event.key === "ArrowUp") { move(-1); event.preventDefault(); }
+    if (event.key === "Escape") { input.value = ""; show(); input.blur(); }
+    if (event.key === "Enter") {
+      var links = found.querySelectorAll("a");
+      if (links.length) window.location.href = links[Math.max(at, 0)].href;
+    }
+  });
+  found.addEventListener("click", function (event) {
+    if (event.target.closest("a")) {
+      input.value = "";
+      show();
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "/" && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+})();

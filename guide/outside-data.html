@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Packets, bytes that can&#x27;t be trusted yet, and keys that must not leak through timing.">
+<meta property="og:title" content="Outside data and secrets, Ves guide">
+<meta property="og:description" content="Packets, bytes that can&#x27;t be trusted yet, and keys that must not leak through timing.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Outside data and secrets, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html" aria-current="page">Outside data and secrets</a>
+<ul><li><a href="#packets">Packets</a></li><li><a href="#untrusted-values">Untrusted values</a></li><li><a href="#secrets">Secrets</a></li></ul></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Outside data and secrets</h1>
+<p class="about">Packets, bytes that can't be trusted yet, and keys that must not leak through timing.</p>
+<h2 id="packets"><a href="#packets">Packets</a></h2>
+<p>A layout describes bytes on a wire as well as registers. A field names its byte order.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Packet</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    kind<span class="op">:</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln">    speed<span class="op">:</span> <span class="type">u16</span> <span class="lay">big</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">1</span>
+</span><span class="ln">    sequence<span class="op">:</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">3</span>
+</span><span class="ln">    crc<span class="op">:</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">checksum</span> crc8
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">parse</span><span class="op">(</span>bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Packet</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">Packet</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Ok</span><span class="op">(</span>packet<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Some</span><span class="op">(</span>packet<span class="op">)</span>
+</span><span class="ln">        <span class="type">Bad</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Packet</span><span class="op">::</span>size <span class="op">==</span> <span class="num">5</span>
+</span></code></pre></figure>
+<p><code class="s">Packet::view</code> checks the length, every field and the checksum, copies the bytes and gives <code class="s">Ok</code> or <code class="s">Bad</code>. After <code class="s">Ok</code>, the packet is an ordinary value.</p>
+<p>A field may hold the count of an array that follows it:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Message</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    kind<span class="op">:</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln">    count<span class="op">:</span> <span class="type">u8</span> <span class="lay">length</span> entries
+</span><span class="ln">    entries<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16</span><span class="op">]</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="untrusted-values"><a href="#untrusted-values">Untrusted values</a></h2>
+<p>Bytes from a register, a wire, raw memory or C are <code class="s">untrusted</code>. Until something checks them they can't be an index, a size or the subject of a branch.</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Slot</span><span class="op">:</span> <span class="type">usize</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">3</span>
+</span><span class="ln">
+</span><span class="ln">table<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">4</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln hit"><span class="fn">lookup</span><span class="op">(</span>slot<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">Slot</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> table<span class="op">[</span>slot<span class="op">]</span>
+</span></code></pre><p class="stop">The build stops on line 5 with <a href="../guide/errors.html#V1101">V1101</a>, an untrusted value used as an index.</p></figure>
+<p>Two things turn an untrusted value into a plain one. A layout's <code class="s">view</code> checks a whole message. <code class="s">validate</code> accepts a single value as it is, and the report lists every place that calls it.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">classify</span><span class="op">(</span>byte<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="fn">validate</span><span class="op">(</span>byte<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="secrets"><a href="#secrets">Secrets</a></h2>
+<p>A <code class="s">secret</code> value never decides a branch, an index or an early exit, because each of those can be measured from outside.</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">check_key</span><span class="op">(</span>key<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">when</span> key <span class="op">{</span>
+</span><span class="ln">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 2 with <a href="../guide/errors.html#V1102">V1102</a>, a branch, index, early exit or fault that depends on a secret.</p></figure>
+<p>Comparing two tags byte by byte and stopping at the first difference tells an attacker where the difference is. This version always reads all 16 bytes:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">tags_match</span><span class="op">(</span>expected<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> given<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">secret</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln">    difference <span class="op">=</span> <span class="fn">reduce</span><span class="op">(</span><span class="fn">zip</span><span class="op">(</span>expected<span class="op">,</span> given<span class="op">)</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="op">(</span>total<span class="op">,</span> <span class="op">(</span>wanted<span class="op">,</span> got<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> total <span class="op">|</span> <span class="op">(</span>wanted <span class="op">^</span> got<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">    difference <span class="op">==</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">accept</span><span class="op">(</span>key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> tag<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln">    <span class="fn">declassify</span><span class="op">(</span><span class="fn">tags_match</span><span class="op">(</span>key<span class="op">,</span> tag<span class="op">)</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">public</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">declassify</code> is the one way out of <code class="s">secret</code>, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="memory.html"><span>Previous</span>Memory</a>
+<a class="next" href="units.html"><span>Next</span>Units, frames and age</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

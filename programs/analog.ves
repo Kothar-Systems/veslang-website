@@ -1,0 +1,35 @@
+@module """
+Reads analog inputs through ADC1, one channel at a time.
+"""
+module Sensors::Analog {
+    @type """
+    An ADC1 input pin. The F405 has 16 external channels.
+    """
+    type Channel: u8 ? 0..15 $ {
+        public
+    }
+
+    @doc """
+    The channel wired to the battery divider.
+    """
+    battery: Channel = 4 $ {
+        public
+    }
+
+    @function """
+    Converts one channel and gives the 12-bit result, or Late if the
+    conversion takes too long.
+    """
+    convert(change adc: Adc in On, channel: Channel) = Waited<untrusted u16> {
+        adc.sequence = channel
+        adc.control.start = true
+        when wait adc.status.done within 200 cycles {
+            Done(_) -> Done(adc.data)
+            Late -> Late
+        }
+    } $ {
+        public
+        cycles 260
+        stack 16
+    }
+}

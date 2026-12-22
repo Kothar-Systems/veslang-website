@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Quantities that can&#x27;t be mixed up, directions that belong to a frame, and readings that expire.">
+<meta property="og:title" content="Units, frames and age, Ves guide">
+<meta property="og:description" content="Quantities that can&#x27;t be mixed up, directions that belong to a frame, and readings that expire.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Units, frames and age, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html" aria-current="page">Units, frames and age</a>
+<ul><li><a href="#units">Units</a></li><li><a href="#frames">Frames</a></li><li><a href="#age">Age</a></li><li><a href="#fractions">Fractions</a></li><li><a href="#floats">Floats</a></li></ul></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Units, frames and age</h1>
+<p class="about">Quantities that can't be mixed up, directions that belong to a frame, and readings that expire.</p>
+<h2 id="units"><a href="#units">Units</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> rpm
+</span><span class="ln"><span class="kw">unit</span> m
+</span><span class="ln"><span class="kw">unit</span> s
+</span><span class="ln">
+</span><span class="ln">target_speed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> <span class="num">1200</span>
+</span></code></pre></figure>
+<p><code class="s">fixed32 of rpm</code> is a number that carries its unit. Adding two units stops the build:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> rpm
+</span><span class="ln"><span class="kw">unit</span> volt
+</span><span class="ln">
+</span><span class="ln">target_speed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> <span class="num">1200</span>
+</span><span class="ln">supply<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> volt <span class="op">=</span> <span class="num">12</span>
+</span><span class="ln hit">mixed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> target_speed <span class="op">+</span> supply
+</span></code></pre><p class="stop">The build stops on line 6 with <a href="../guide/errors.html#V0610">V0610</a>, values of different units added or compared.</p></figure>
+<p><code class="s">m per s</code> divides one unit by another. Units exist only during the build and take no bytes.</p>
+<h2 id="frames"><a href="#frames">Frames</a></h2>
+<p>A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> body
+</span><span class="ln"><span class="kw">frame</span> world
+</span><span class="ln">
+</span><span class="ln"><span class="fn">to_world</span><span class="op">(</span>
+</span><span class="ln">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln">    velocity<span class="op">:</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="kw">in</span> body<span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="kw">in</span> world <span class="op">{</span>
+</span><span class="ln">    <span class="fn">transform</span><span class="op">(</span>attitude<span class="op">,</span> velocity<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A velocity in <code class="s">body</code> can't be added to one in <code class="s">world</code>. <code class="s">transform</code> is the way from one to the other, and it needs the attitude that relates them.</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> body
+</span><span class="ln"><span class="kw">frame</span> world
+</span><span class="ln">
+</span><span class="ln">pitch<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> <span class="num">10</span>
+</span><span class="ln">heading<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> world <span class="op">=</span> <span class="num">5</span>
+</span><span class="ln hit">combined<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> pitch <span class="op">+</span> heading
+</span></code></pre><p class="stop">The build stops on line 6 with <a href="../guide/errors.html#V0611">V0611</a>, values of different frames mixed without a transform.</p></figure>
+<h2 id="age"><a href="#age">Age</a></h2>
+<p><code class="s">fresh&lt;T, 5ms&gt;</code> is a value read within the last 5 ms.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">throttle</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Speed</span><span class="op">,</span> <span class="num">5ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> speed <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Governor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> level<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">input</span> speeds<span class="op">:</span> <span class="type">Speed</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">speeds</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        level <span class="op">=</span> <span class="fn">throttle</span><span class="op">(</span>speed<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">speed</code> arrived with this reaction, so it is fresh. Passing a reading kept from an earlier reaction stops the build with <a href="errors.html#V0620">V0620</a> when it may be older than 5 ms.</p>
+<h2 id="fractions"><a href="#fractions">Fractions</a></h2>
+<p><code class="s">fraction16</code> and <code class="s">fraction32</code> hold values from -1 up to 1, for filters on chips with no FPU. A sum of fractions gives a <code class="s">fixed32</code>, and <code class="s">clamp</code> brings it back.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">levels<span class="op">:</span> <span class="op">[</span><span class="type">fraction16</span><span class="op">;</span> <span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">0.5</span><span class="op">,</span> <span class="num">0.25</span><span class="op">,</span> <span class="op">-</span><span class="num">0.25</span><span class="op">,</span> <span class="num">0.75</span><span class="op">]</span>
+</span><span class="ln">average_level<span class="op">:</span> <span class="type">fraction16</span> <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="fn">sum</span><span class="op">(</span>levels<span class="op">)</span> <span class="op">/</span> <span class="num">4</span><span class="op">,</span> <span class="type">fraction16</span><span class="op">)</span>
+</span></code></pre></figure>
+<h2 id="floats"><a href="#floats">Floats</a></h2>
+<p>A float type can carry a range too. NaN and infinity lie outside every range, so an <code class="s">Angle</code> is always a number.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Angle</span><span class="op">:</span> <span class="type">f32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">180.0</span><span class="op">..</span><span class="num">180.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">turn</span><span class="op">(</span>heading<span class="op">:</span> <span class="type">Angle</span><span class="op">,</span> by<span class="op">:</span> <span class="type">Angle</span><span class="op">)</span> <span class="op">=</span> <span class="type">Angle</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span>heading <span class="op">+</span> by<span class="op">,</span> <span class="type">Angle</span><span class="op">)</span>
+</span></code></pre></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="outside-data.html"><span>Previous</span>Outside data and secrets</a>
+<a class="next" href="journals.html"><span>Next</span>Journals</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

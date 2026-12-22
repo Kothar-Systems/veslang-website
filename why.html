@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Ves is a language for firmware, drivers, kernels and boot code.">
+<meta property="og:title" content="Why Ves">
+<meta property="og:description" content="Ves is a language for firmware, drivers, kernels and boot code.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Why Ves</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-why">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="guide/index.html">Guide</a>
+<a href="why.html" aria-current="page">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap plain wide">
+<h1>Why Ves</h1>
+<p class="about">Faults that have cost firmware before, and the rule in Ves that stops each one
+while the program builds.</p>
+
+<p>The C on this page was built with GCC 14.2 and <code class="s">-Wall -Wextra</code>. The Ves is version 6
+of the language, whose compiler is being written, and each error is the one its reference
+gives.</p>
+
+<section class="fault" id="range">
+<div class="say">
+<h2>A number too big for its type</h2>
+<p>On 4 June 1996 the first Ariane 5 broke up about 40 seconds after launch. Its guidance computer
+had stopped while it converted a 64 bit float to a 16 bit signed integer. The code came from
+Ariane 4, whose path gave smaller values (<a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board report</a>).</p>
+<p>In C the same conversion of 64,000 gives -1536 and no warning.</p>
+<p>A Ves build knows the range of every number. At the <code class="s">Errors</code>
+<a href="guide/proofs.html">proof level</a> and above, a conversion that may not fit stops it.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">int16_t</span> <span class="fn">to_bias</span><span class="op">(</span>double horizontal<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="op">(</span><span class="type">int16_t</span><span class="op">)</span>horizontal<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln hit"><span class="fn">to_bias</span><span class="op">(</span>horizontal<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> horizontal <span class="kw">as</span> <span class="type">i16</span>
+</span></code></pre><p class="stop">The build stops on line 1 with <a href="guide/errors.html#V0508">V0508</a>, an <code class="s">as</code> that may not fit.</p></figure>
+</div>
+</section>
+
+<section class="fault">
+<div class="say">
+<h3>The same fault in a sum</h3>
+<p>250 + 10 in a <code class="s">uint8_t</code> is 4, and GCC says nothing.</p>
+<p>In Ves the sum of a <code class="s">u8</code> and 10 is 10..265. A <code class="s">u8</code> holds 0..255. The author
+picks what a big value means, and <code class="s">+|</code> stops at 255.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> <span class="fn">raise</span><span class="op">(</span><span class="type">uint8_t</span> level<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> level <span class="op">+</span> <span class="num">10</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln hit"><span class="fn">raise</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> level <span class="op">+</span> <span class="num">10</span>
+</span></code></pre><p class="stop">The build stops on line 1 with <a href="guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes.</p></figure>
+<figure class="code"><figcaption>Fixed</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">raise</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> level <span class="op">+|</span> <span class="num">10</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section class="fault" id="units">
+<div class="say">
+<h2>Two units mixed</h2>
+<p>Mars Climate Orbiter was lost on 23 September 1999. One program on the ground wrote thruster
+data in pound-force seconds, and the next read it as newton seconds. Every correction was wrong by
+a factor of 4.45 (<a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA
+report</a>).</p>
+<p>In C both are a <code class="s">double</code>. In Ves a number carries its unit until the build ends, and
+the image pays nothing for it.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln">double <span class="fn">small_forces</span><span class="op">(</span>double impulse<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> total <span class="op">+</span> impulse<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> newton_second
+</span><span class="ln"><span class="kw">unit</span> pound_second
+</span><span class="ln">
+</span><span class="ln">total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">=</span> <span class="num">12</span>
+</span><span class="ln">impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="op">=</span> <span class="num">3</span>
+</span><span class="ln hit">sum_of_both<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">=</span> total <span class="op">+</span> impulse
+</span></code></pre><p class="stop">The build stops on line 6 with <a href="guide/errors.html#V0610">V0610</a>, values of different units added or compared.</p></figure>
+</div>
+</section>
+
+<section class="fault" id="shared">
+<div class="say">
+<h2>A variable shared with an interrupt</h2>
+<p>If the interrupt lands between <code class="s">report(hits)</code> and <code class="s">hits = 0</code>, that count is
+lost. <code class="s">volatile</code> does not help, and the fault shows only when the timing lines up.</p>
+<p>In Ves an interrupt may touch only <code class="s">atomic</code> values and the devices it owns.
+<code class="s">Atomic::swap</code> reads the count and clears it in one step.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">volatile</span> <span class="type">uint32_t</span> hits<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">USART2_IRQHandler</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="fn">report</span><span class="op">(</span>hits<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
+</span><span class="ln hit">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 4 with <a href="guide/errors.html#V1502">V1502</a>, a raw interrupt that touches a plain value.</p></figure>
+<figure class="code"><figcaption>Fixed</figcaption><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
+</span><span class="ln">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln">        last <span class="op">=</span> <span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section class="fault" id="priority">
+<div class="say">
+<h2>A small task that holds up a big one</h2>
+<p>In July 1997 Mars Pathfinder kept resetting on the surface. The weather task held a lock that
+the data bus task needed, and tasks between them in priority kept the weather task from finishing.
+The bus task missed its deadline and the computer reset (<a
+href="https://web.archive.org/web/20081016204735/http://research.microsoft.com/~mbj/Mars_Pathfinder/Authoritative_Account.html">account
+by the flight software lead</a>).</p>
+<p>Ves has no locks to hold. A <a href="guide/reactors.html">reactor</a> owns its state and sends
+messages, and the build proves each <code class="s">deadline</code> with every reaction that can interrupt it
+counted in.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">commands</span><span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        received <span class="op">=</span> received <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln">            <span class="type">Stop</span> <span class="op">-&gt;</span> target <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">            <span class="type">Run</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">-&gt;</span> target <span class="op">=</span> speed
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">priority</span> <span class="num">2</span>
+</span><span class="ln hit">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln">    <span class="op">}</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section class="fault" id="dma">
+<div class="say">
+<h2>A buffer read during DMA</h2>
+<p>The C reads <code class="s">frame[0]</code> while the transfer still runs. It may see the old byte, the new
+one, or a stale copy from the cache. The compiler can't know, because the start of the transfer is
+only a write to a register.</p>
+<p>In Ves <a href="guide/dma.html"><code class="s">Dma::start</code></a> moves the buffer into a token. The
+name <code class="s">frame</code> ends there, and only the end of the transfer gives the buffer back.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">start_receive</span><span class="op">(</span>DMA1_Stream1<span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">if</span> <span class="op">(</span>frame<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span><span class="op">=</span> <span class="num">0x7E</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="fn">handle</span><span class="op">(</span>frame<span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DmaChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 7 with <a href="guide/errors.html#V1001">V1001</a>, a buffer used while a DMA token holds it.</p></figure>
+</div>
+</section>
+
+<section class="fault" id="wait">
+<div class="say">
+<h2>A device that never answers</h2>
+<p>A loose wire leaves the C in this loop until the watchdog bites, if there is one.</p>
+<p><code class="s">wait</code> is the only way to poll in Ves, and it always has a limit. The caller gets
+<code class="s">Late</code> and has to say what happens then.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span><span class="type">USART1</span><span class="op">-</span><span class="op">&gt;</span><span class="type">SR</span> <span class="op">&amp;</span> <span class="type">USART_SR_RXNE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">byte <span class="op">=</span> <span class="type">USART1</span><span class="op">-</span><span class="op">&gt;</span><span class="type">DR</span><span class="op">;</span>
+</span></code></pre></figure>
+<figure class="code"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln hit">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section class="fault" id="off">
+<div class="say">
+<h2>A device used before it is on</h2>
+<p><code class="s">read_byte</code> above takes a <code class="s">Usart in On</code>. This reactor never started its
+UART, so the device is still <code class="s">Off</code> and the call does not build.</p>
+<p>In C the same call builds and waits for a byte that never comes.</p>
+</div>
+<div class="both">
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> usart2
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln hit">        <span class="kw">when</span> <span class="fn">read_byte</span><span class="op">(</span>usart<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"byte"</span><span class="op">)</span>
+</span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no byte"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 5 with <a href="guide/errors.html#V0905">V0905</a>, a device passed in the wrong state.</p></figure>
+</div>
+</section>
+
+<section class="fault" id="case">
+<div class="say">
+<h2>A case left out</h2>
+<p><code class="s">BRAKE</code> joined the list after the switch was written. The switch ignores it, and the
+motor keeps turning. GCC warns with <code class="s">-Wall</code>, and a <code class="s">default</code> line turns the
+warning off for every case added later.</p>
+<p>A <code class="s">when</code> covers every value, or the build stops and names the one it lacks.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">enum</span> command <span class="op">{</span> <span class="type">STOP</span><span class="op">,</span> <span class="type">RUN</span><span class="op">,</span> <span class="type">BRAKE</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">switch</span> <span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln"><span class="kw">case</span> <span class="type">STOP</span><span class="op">:</span>
+</span><span class="ln">    <span class="fn">set_duty</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">case</span> <span class="type">RUN</span><span class="op">:</span>
+</span><span class="ln">    <span class="fn">set_duty</span><span class="op">(</span><span class="num">500</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Stop</span>
+</span><span class="ln">    <span class="type">Run</span>
+</span><span class="ln">    <span class="type">Brake</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">duty</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="type">Run</span> <span class="op">-&gt;</span> <span class="num">500</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 8 with <a href="guide/errors.html#V0302">V0302</a>, a value that no row matches.</p></figure>
+</div>
+</section>
+
+<section class="fault" id="held">
+<div class="say">
+<h2>Something never given back</h2>
+<p>The second <code class="s">return</code> leaves the file open. GCC builds it with no warning.</p>
+<p>In Ves a buffer from a pool, a pin or a device must be handed on or given back on every path. The
+build points at the row that forgets.</p>
+</div>
+<div class="both">
+<figure class="code"><figcaption>C</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> fd <span class="op">=</span> <span class="fn">open</span><span class="op">(</span>path<span class="op">,</span> <span class="type">O_RDONLY</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">if</span> <span class="op">(</span>fd <span class="op">&lt;</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="op">-</span><span class="num">1</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln"><span class="kw">if</span> <span class="op">(</span><span class="fn">read</span><span class="op">(</span>fd<span class="op">,</span> c<span class="op">,</span> <span class="kw">sizeof</span> <span class="op">*</span>c<span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="kw">sizeof</span> <span class="op">*</span>c<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="op">-</span><span class="num">1</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln"><span class="fn">close</span><span class="op">(</span>fd<span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span></code></pre></figure>
+<figure class="code stopped"><figcaption>Ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Buffers</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"got a frame"</span><span class="op">)</span>
+</span><span class="ln">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 10 with <a href="guide/errors.html#V0701">V0701</a>, a linear value still held when its path ends.</p></figure>
+</div>
+</section>
+
+</main>
+<footer class="foot">
+<div class="wrap">
+<img src="logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

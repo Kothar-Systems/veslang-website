@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Static values, pools, one bounded allocator, things that must be given back, and raw addresses.">
+<meta property="og:title" content="Memory, Ves guide">
+<meta property="og:description" content="Static values, pools, one bounded allocator, things that must be given back, and raw addresses.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Memory, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html" aria-current="page">Memory</a>
+<ul><li><a href="#pools">Pools</a></li><li><a href="#values-that-must-be-given-back">Values that must be given back</a></li><li><a href="#the-allocator">The allocator</a></li><li><a href="#stacks">Stacks</a></li><li><a href="#raw-memory">Raw memory</a></li><li><a href="#virtual-memory">Virtual memory</a></li></ul></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Memory</h1>
+<p class="about">Static values, pools, one bounded allocator, things that must be given back, and raw addresses.</p>
+<p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. The build adds them up, so it knows the most memory the program can use.</p>
+<h2 id="pools"><a href="#pools">Pools</a></h2>
+<p>A pool holds a fixed number of items.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Buffers</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>frames<span class="op">,</span> frame<span class="op">)</span>
+</span><span class="ln">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">Pool::get</code> gives a <code class="s">Maybe&lt;Frame&gt;</code>, so an empty pool is a row the program must answer. Keep a frame and forget to give it back, and the build stops where the path ends:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Buffers</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"got a frame"</span><span class="op">)</span>
+</span><span class="ln">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 10 with <a href="../guide/errors.html#V0701">V0701</a>, a linear value still held when its path ends.</p></figure>
+<h2 id="values-that-must-be-given-back"><a href="#values-that-must-be-given-back">Values that must be given back</a></h2>
+<p>Frames, devices, pins and DMA channels are linear. They can't be copied. Each path through the code must hand them on or give them back.</p>
+<p>Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, whatever happens between.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Selected</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln">    chip_select<span class="op">:</span> <span class="type">Pin</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="claim">linear</span>
+</span><span class="ln hit">    <span class="claim">release</span> deselect
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">select</span><span class="op">(</span><span class="kw">take</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">Selected</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Gpio</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln">    <span class="type">Selected</span> <span class="op">{</span> chip_select <span class="op">=</span> chip_select <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">deselect</span><span class="op">(</span><span class="kw">take</span> selected<span class="op">:</span> <span class="type">Selected</span><span class="op">)</span> <span class="op">=</span> <span class="type">Pin</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Gpio</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
+</span><span class="ln">    selected<span class="op">.</span>chip_select
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">read_sensor</span><span class="op">(</span><span class="kw">change</span> bus<span class="op">:</span> <span class="type">Spi</span><span class="op">,</span> <span class="kw">change</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln hit">    selected <span class="op">=</span> <span class="fn">select</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln">    <span class="type">Spi</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>At the end of <code class="s">read_sensor</code> the build calls <code class="s">deselect(selected)</code> and puts the pin back in <code class="s">chip_select</code>. The report lists every call it adds.</p>
+<h2 id="the-allocator"><a href="#the-allocator">The allocator</a></h2>
+<p>Some sizes are known only at run time, such as the buffers of a TLS session. They come from the one allocator that <code class="s">build.ves</code> declares.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">open_session</span><span class="op">(</span><span class="kw">change</span> store<span class="op">:</span> <span class="type">Allocator</span><span class="op">,</span> size<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Region</span><span class="op">&gt;</span> <span class="op">-&gt;</span> <span class="type">Allocator</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>store<span class="op">,</span> size<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">close_session</span><span class="op">(</span><span class="kw">change</span> store<span class="op">:</span> <span class="type">Allocator</span><span class="op">,</span> <span class="kw">take</span> space<span class="op">:</span> <span class="type">Region</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">Allocator</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>store<span class="op">,</span> space<span class="op">)</span>
+</span></code></pre></figure>
+<p>Running out is a <code class="s">Nothing</code> row. The region it gives is linear, so it must go back on every path.</p>
+<h2 id="stacks"><a href="#stacks">Stacks</a></h2>
+<p>A stack is carved from a region. The build proves that what runs on it fits.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">worker_stack<span class="op">:</span> <span class="type">Stack</span> <span class="op">=</span> <span class="type">Stack</span><span class="op">::</span><span class="fn">carve</span><span class="op">(</span>sram<span class="op">,</span> <span class="num">2KiB</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">run_worker</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> stack<span class="op">:</span> <span class="type">Stack</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">Cpu</span><span class="op">::</span><span class="fn">on_stack</span><span class="op">(</span>core<span class="op">,</span> stack<span class="op">,</span> worker<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">worker</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"worker running"</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">stack</span> <span class="num">1536</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="raw-memory"><a href="#raw-memory">Raw memory</a></h2>
+<p>An address has the type <code class="s">addr</code>. It has no type of what it points at, and you do no arithmetic on it. <code class="s">ref x</code> gives the address of a value or a field.</p>
+<p>Raw memory is read through a region that the function was handed, and what comes back is <a href="outside-data.html">untrusted</a>.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">ImageHeader</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    magic<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln">    size<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
+</span><span class="ln">    version<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span>
+</span><span class="ln">    checksum<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">application<span class="op">:</span> <span class="type">addr</span> <span class="op">=</span> <span class="num">0x0800_8000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">start_application</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> flash<span class="op">:</span> <span class="type">Region</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">ImageHeader</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">read_bytes</span><span class="op">(</span>flash<span class="op">,</span> application<span class="op">,</span> <span class="type">ImageHeader</span><span class="op">::</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Ok</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> application<span class="op">)</span>
+</span><span class="ln">        <span class="type">Bad</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>An address outside every region in <code class="s">build.ves</code> and every device of the chip stops the build with <a href="errors.html#V0906">V0906</a>.</p>
+<h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
+<p>Page table entries are layouts. Mapping gives a region for the new window, so code can't use a virtual address that was never mapped.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">PageEntry</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    present<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
+</span><span class="ln">    writable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">1</span>
+</span><span class="ln">    user<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
+</span><span class="ln">    frame<span class="op">:</span> <span class="type">u64</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">12</span> <span class="lay">width</span> <span class="num">40</span>
+</span><span class="ln">    no_execute<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">63</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">PageTable</span><span class="op">:</span> <span class="op">[</span><span class="type">PageEntry</span><span class="op">;</span> <span class="num">512</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">align</span> <span class="num">4096</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="dma.html"><span>Previous</span>DMA</a>
+<a class="next" href="outside-data.html"><span>Next</span>Outside data and secrets</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

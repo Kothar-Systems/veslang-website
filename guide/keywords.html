@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Every reserved word, what it does and where the guide covers it.">
+<meta property="og:title" content="Keywords, Ves guide">
+<meta property="og:description" content="Every reserved word, what it does and where the guide covers it.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Keywords, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html" aria-current="page">Keywords</a>
+<ul><li><a href="#declarations">Declarations</a></li><li><a href="#inside-a-reactor">Inside a reactor</a></li><li><a href="#control">Control</a></li><li><a href="#values-and-operators">Values and operators</a></li><li><a href="#parameters-and-types">Parameters and types</a></li><li><a href="#low-level-and-generated-code">Low level and generated code</a></li><li><a href="#words-with-a-meaning-in-one-place">Words with a meaning in one place</a></li></ul></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Keywords</h1>
+<p class="about">Every reserved word, what it does and where the guide covers it.</p>
+<p>These words are reserved everywhere. Each is one word with no underscore.</p>
+<h2 id="declarations"><a href="#declarations">Declarations</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">type</code></td>
+<td>Declares a type.</td>
+<td><a href="types.html">Types</a></td>
+</tr>
+<tr>
+<td><code class="s">choice</code></td>
+<td>A type that is one of several cases.</td>
+<td><a href="types.html#choices">Types</a></td>
+</tr>
+<tr>
+<td><code class="s">record</code></td>
+<td>A type with named fields.</td>
+<td><a href="types.html#records">Types</a></td>
+</tr>
+<tr>
+<td><code class="s">layout</code></td>
+<td>A type with each field placed by byte or bit.</td>
+<td><a href="registers.html">Registers</a></td>
+</tr>
+<tr>
+<td><code class="s">states</code></td>
+<td>The states a device can be in.</td>
+<td><a href="registers.html#states">Registers</a></td>
+</tr>
+<tr>
+<td><code class="s">journal</code></td>
+<td>A record in flash that survives power loss.</td>
+<td><a href="journals.html">Journals</a></td>
+</tr>
+<tr>
+<td><code class="s">reactor</code></td>
+<td>A unit of work with its own state.</td>
+<td><a href="reactors.html">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">interrupt</code></td>
+<td>A raw interrupt, or an interrupt line after <code class="s">on</code>.</td>
+<td><a href="reactors.html#raw-interrupts">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">connect</code></td>
+<td>Joins an output port to an input port.</td>
+<td><a href="reactors.html#ports">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">module</code></td>
+<td>Holds the members of one file.</td>
+<td><a href="modules.html">Modules</a></td>
+</tr>
+<tr>
+<td><code class="s">use</code></td>
+<td>Lets a file drop the front of a module's path.</td>
+<td><a href="modules.html#using-a-module">Modules</a></td>
+</tr>
+<tr>
+<td><code class="s">extern</code></td>
+<td>Imports C functions.</td>
+<td><a href="cpu.html#c">The CPU</a></td>
+</tr>
+<tr>
+<td><code class="s">reserve</code></td>
+<td>Keeps the compiler off a register.</td>
+<td><a href="cpu.html#reserved-registers">The CPU</a></td>
+</tr>
+<tr>
+<td><code class="s">unit</code></td>
+<td>Declares a unit.</td>
+<td><a href="units.html">Units</a></td>
+</tr>
+<tr>
+<td><code class="s">frame</code></td>
+<td>Declares a frame of reference.</td>
+<td><a href="units.html#frames">Units</a></td>
+</tr>
+<tr>
+<td><code class="s">check</code></td>
+<td>A test that runs before every build.</td>
+<td><a href="build-time.html#checks">Build time</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inside-a-reactor"><a href="#inside-a-reactor">Inside a reactor</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">owns</code></td>
+<td>Takes a device, pin or region for the reactor.</td>
+<td><a href="reactors.html">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">var</code></td>
+<td>A value that changes.</td>
+<td><a href="values.html#state">Values</a></td>
+</tr>
+<tr>
+<td><code class="s">ghost</code></td>
+<td>State that exists only for proofs.</td>
+<td><a href="contracts.html#rules-on-state">Contracts</a></td>
+</tr>
+<tr>
+<td><code class="s">input</code> <code class="s">output</code></td>
+<td>Ports.</td>
+<td><a href="reactors.html#ports">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">on</code></td>
+<td>Starts a reaction.</td>
+<td><a href="reactors.html#reactions">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">every</code></td>
+<td>A timer after <code class="s">on</code>, or a test over all values after <code class="s">check for</code>.</td>
+<td><a href="reactors.html#reactions">Reactors</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="control"><a href="#control">Control</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">when</code></td>
+<td>The only branch.</td>
+<td><a href="branching.html">Branching</a></td>
+</tr>
+<tr>
+<td><code class="s">if</code></td>
+<td>A guard on a row of a <code class="s">when</code>.</td>
+<td><a href="branching.html#patterns">Branching</a></td>
+</tr>
+<tr>
+<td><code class="s">for</code> <code class="s">in</code></td>
+<td>Goes through a list. <code class="s">in</code> also names a state or a frame.</td>
+<td><a href="repetition.html#for">Repetition</a></td>
+</tr>
+<tr>
+<td><code class="s">reduce</code></td>
+<td>Carries a total through a <code class="s">for</code>.</td>
+<td><a href="repetition.html#for">Repetition</a></td>
+</tr>
+<tr>
+<td><code class="s">collect</code></td>
+<td>Gathers the values of a <code class="s">for</code> into an array.</td>
+<td><a href="repetition.html#for">Repetition</a></td>
+</tr>
+<tr>
+<td><code class="s">wait</code> <code class="s">within</code></td>
+<td>Polls hardware up to a limit.</td>
+<td><a href="repetition.html#waiting-on-hardware">Repetition</a></td>
+</tr>
+<tr>
+<td><code class="s">ret</code></td>
+<td>Leaves a function early with a value.</td>
+<td><a href="functions.html">Functions</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="values-and-operators"><a href="#values-and-operators">Values and operators</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">true</code> <code class="s">false</code></td>
+<td>The two values of <code class="s">bool</code>.</td>
+<td><a href="numbers.html">Numbers</a></td>
+</tr>
+<tr>
+<td><code class="s">and</code> <code class="s">or</code> <code class="s">not</code></td>
+<td>Join conditions.</td>
+<td><a href="operators.html">Operators</a></td>
+</tr>
+<tr>
+<td><code class="s">as</code></td>
+<td>Converts, and faults when the value does not fit.</td>
+<td><a href="numbers.html#narrowing-with-a-conversion">Numbers</a></td>
+</tr>
+<tr>
+<td><code class="s">ref</code></td>
+<td>Gives the address of a value or field.</td>
+<td><a href="memory.html#raw-memory">Memory</a></td>
+</tr>
+<tr>
+<td><code class="s">none</code></td>
+<td>A function that gives nothing.</td>
+<td><a href="functions.html">Functions</a></td>
+</tr>
+<tr>
+<td><code class="s">never</code></td>
+<td>A function that does not return.</td>
+<td><a href="functions.html">Functions</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="parameters-and-types"><a href="#parameters-and-types">Parameters and types</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">change</code></td>
+<td>The function updates the caller's value.</td>
+<td><a href="functions.html#passing-a-parameter">Functions</a></td>
+</tr>
+<tr>
+<td><code class="s">take</code></td>
+<td>The function takes the value over.</td>
+<td><a href="functions.html#passing-a-parameter">Functions</a></td>
+</tr>
+<tr>
+<td><code class="s">copy</code></td>
+<td>The function gets its own copy.</td>
+<td><a href="functions.html#passing-a-parameter">Functions</a></td>
+</tr>
+<tr>
+<td><code class="s">untrusted</code></td>
+<td>Data from outside the program.</td>
+<td><a href="outside-data.html#untrusted-values">Outside data</a></td>
+</tr>
+<tr>
+<td><code class="s">secret</code></td>
+<td>Data that must not steer a branch.</td>
+<td><a href="outside-data.html#secrets">Outside data</a></td>
+</tr>
+<tr>
+<td><code class="s">atomic</code></td>
+<td>A value two pieces of code may share.</td>
+<td><a href="reactors.html#raw-interrupts">Reactors</a></td>
+</tr>
+<tr>
+<td><code class="s">dma</code></td>
+<td>A buffer DMA may write.</td>
+<td><a href="dma.html">DMA</a></td>
+</tr>
+<tr>
+<td><code class="s">of</code> <code class="s">per</code></td>
+<td>Give a number a unit.</td>
+<td><a href="units.html">Units</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="low-level-and-generated-code"><a href="#low-level-and-generated-code">Low level and generated code</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">asm</code></td>
+<td>A block of assembly in a naked function.</td>
+<td><a href="cpu.html#assembly">The CPU</a></td>
+</tr>
+<tr>
+<td><code class="s">quote</code></td>
+<td>Holds code as a value.</td>
+<td><a href="build-time.html#generators">Build time</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="words-with-a-meaning-in-one-place"><a href="#words-with-a-meaning-in-one-place">Words with a meaning in one place</a></h2>
+<p>These are ordinary names everywhere else.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After <code class="s">on</code></td>
+<td><code class="s">start</code> <code class="s">half</code> <code class="s">full</code></td>
+</tr>
+<tr>
+<td>Inside a layout</td>
+<td><code class="s">at</code> <code class="s">byte</code> <code class="s">bit</code> <code class="s">width</code> <code class="s">read</code> <code class="s">write</code> <code class="s">acknowledge</code> <code class="s">consume</code> <code class="s">after</code> <code class="s">big</code> <code class="s">little</code> <code class="s">length</code> <code class="s">checksum</code></td>
+</tr>
+<tr>
+<td>Inside a journal</td>
+<td><code class="s">version</code> <code class="s">migrate</code> <code class="s">from</code> <code class="s">old</code></td>
+</tr>
+<tr>
+<td>After <code class="s">asm</code></td>
+<td><code class="s">touches</code></td>
+</tr>
+<tr>
+<td>After <code class="s">extern</code></td>
+<td><code class="s">c</code></td>
+</tr>
+<tr>
+<td>After a count</td>
+<td><code class="s">cycles</code></td>
+</tr>
+<tr>
+<td>Inside a <code class="s">$</code> block</td>
+<td>Every name on the <a href="claims.html">claims</a> page</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="program-hex.html"><span>Previous</span>A Linux program</a>
+<a class="next" href="operators.html"><span>Next</span>Operators</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

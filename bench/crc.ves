@@ -1,0 +1,32 @@
+use out;
+
+data [uint8; 1048576];
+
+crc32(n address) = uint32
+    crc = uint32(0xFFFFFFFF);
+    i = address(0);
+    while i < n
+        crc = crc ^ uint32(data[i]);
+        k = uint32(0);
+        while k < 8
+            crc & 1 == 1 -> crc = (crc >> 1) ^ 0xEDB88320;
+            | crc = crc >> 1;
+            k = k + 1;
+        i = i + 1;
+    crc ^ 0xFFFFFFFF;
+
+main() =
+    seed = uint64(1);
+    i = address(0);
+    while i < 1048576
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        data[i] = uint8(seed / 65536 % 256);
+        i = i + 1;
+    sum = uint64(0);
+    round = uint32(0);
+    while round < 8
+        data[0] = uint8(round);
+        sum = sum + uint64(crc32(1048576));
+        round = round + 1;
+    out.nat(sum);
+    out.text("\n");

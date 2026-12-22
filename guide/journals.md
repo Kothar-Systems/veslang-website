@@ -1,0 +1,39 @@
+# Journals
+> A record in flash that survives power loss and knows its older versions.
+
+Settings kept in flash fail in two ways: the power goes during a write, or new firmware reads what old firmware wrote. A journal covers both.
+
+```ves
+type Settings: journal in flash version 2 {
+    gain: fraction16 = 0.5
+    limit: Speed = 2000
+    migrate from 1 {
+        limit = clamp(old.limit * 40, Speed)
+    }
+}
+```
+
+The record lives in two slots, each with a sequence number and a CRC. A write cut short by a power loss leaves the other slot valid.
+
+`migrate from 1` runs at boot when the stored record was written by version 1. `old` is that record. Here version 1 kept the limit in units of 40.
+
+## Reading and writing
+
+```ves
+reactor Governor {
+    owns storage: Region = flash
+    var settings: Settings
+    input limits: Speed
+
+    on start {
+        settings = Settings::recover(storage)
+    }
+
+    on input limits(limit) {
+        settings.limit = limit
+        Settings::commit(settings, storage)
+    }
+}
+```
+
+`Settings::recover` gives the newest valid slot, or the defaults when neither is valid. `Settings::commit` writes at the line where you call it and nowhere else.

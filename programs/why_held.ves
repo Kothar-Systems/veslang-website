@@ -1,0 +1,14 @@
+type Frame: dma [u8; 64] $ {
+    region sram
+}
+
+reactor Buffers {
+    var frames: Pool<Frame, 8> = Pool()
+
+    on every 10ms {
+        when Pool::get(frames) {
+            Some(frame) -> Log::info("got a frame")
+            Nothing -> Log::warn("no frame")
+        }
+    }
+}

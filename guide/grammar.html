@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="The whole syntax as rules, for people who write tools.">
+<meta property="og:title" content="Grammar, Ves guide">
+<meta property="og:description" content="The whole syntax as rules, for people who write tools.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Grammar, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html" aria-current="page">Grammar</a>
+<ul><li><a href="#files-and-modules">Files and modules</a></li><li><a href="#names">Names</a></li><li><a href="#literals">Literals</a></li><li><a href="#values">Values</a></li><li><a href="#types">Types</a></li><li><a href="#choices">Choices</a></li><li><a href="#records">Records</a></li><li><a href="#units-and-frames">Units and frames</a></li><li><a href="#functions">Functions</a></li><li><a href="#claims">Claims</a></li><li><a href="#expressions">Expressions</a></li><li><a href="#branches-and-patterns">Branches and patterns</a></li><li><a href="#for">For</a></li><li><a href="#wait">Wait</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#reactors-and-interrupts">Reactors and interrupts</a></li><li><a href="#journals">Journals</a></li><li><a href="#registers-and-assembly">Registers and assembly</a></li><li><a href="#generators">Generators</a></li><li><a href="#checks">Checks</a></li><li><a href="#c">C</a></li><li><a href="#documentation">Documentation</a></li></ul></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Grammar</h1>
+<p class="about">The whole syntax as rules, for people who write tools.</p>
+<p>A rule is written <code class="s">name = parts</code>. Text in double quotes stands as shown. <code class="s">a | b</code> means either, <code class="s">[ a ]</code> means <code class="s">a</code> or nothing, and <code class="s">{ a }</code> means <code class="s">a</code> any number of times. <code class="s">NL</code> is the end of a line.</p>
+<h2 id="files-and-modules"><a href="#files-and-modules">Files and modules</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">file</span> <span class="op">=</span> <span class="op">{</span> NL <span class="op">}</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> <span class="op">(</span> module_decl <span class="op">|</span> <span class="op">{</span> item <span class="op">}</span> <span class="op">)</span>
+</span><span class="ln"><span class="fn">module_decl</span> <span class="op">=</span> <span class="str">"module"</span> module_path <span class="str">"{"</span> NL <span class="op">{</span> use_decl NL <span class="op">}</span> <span class="op">{</span> item <span class="op">}</span> <span class="str">"}"</span> NL
+</span><span class="ln"><span class="fn">module_path</span> <span class="op">=</span> TypeName <span class="op">{</span> <span class="str">"::"</span> TypeName <span class="op">}</span>
+</span><span class="ln"><span class="fn">use_decl</span> <span class="op">=</span> <span class="str">"use"</span> module_path
+</span><span class="ln"><span class="fn">item</span> <span class="op">=</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> <span class="op">(</span> value_decl <span class="op">|</span> placement <span class="op">|</span> type_decl <span class="op">|</span> function <span class="op">|</span> reactor <span class="op">|</span> raw_interrupt
+</span><span class="ln">       <span class="op">|</span> connect <span class="op">|</span> extern_c <span class="op">|</span> reserve <span class="op">|</span> unit_decl <span class="op">|</span> frame_decl <span class="op">|</span> check <span class="op">|</span> generator_call
+</span><span class="ln">       <span class="op">|</span> use_decl <span class="op">|</span> pattern_bind <span class="op">)</span> NL
+</span></code></pre></figure>
+<h2 id="names"><a href="#names">Names</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">name</span> <span class="op">=</span> lower <span class="op">{</span> lower <span class="op">|</span> digit <span class="op">|</span> <span class="str">"_"</span> <span class="op">}</span>
+</span><span class="ln"><span class="fn">TypeName</span> <span class="op">=</span> upper <span class="op">{</span> letter <span class="op">|</span> digit <span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="literals"><a href="#literals">Literals</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">integer</span> <span class="op">=</span> digits <span class="op">|</span> <span class="str">"0x"</span> hexdigits
+</span><span class="ln"><span class="fn">digits</span> <span class="op">=</span> digit <span class="op">{</span> digit <span class="op">|</span> <span class="str">"_"</span> digit <span class="op">}</span>
+</span><span class="ln"><span class="fn">decimal</span> <span class="op">=</span> digits <span class="str">"."</span> digits
+</span><span class="ln"><span class="fn">quantity</span> <span class="op">=</span> <span class="op">(</span> integer <span class="op">|</span> decimal <span class="op">)</span> suffix
+</span><span class="ln"><span class="fn">suffix</span> <span class="op">=</span> <span class="str">"s"</span> <span class="op">|</span> <span class="str">"ms"</span> <span class="op">|</span> <span class="str">"us"</span> <span class="op">|</span> <span class="str">"KiB"</span> <span class="op">|</span> <span class="str">"MiB"</span> <span class="op">|</span> <span class="str">"uJ"</span>
+</span><span class="ln"><span class="fn">text</span> <span class="op">=</span> <span class="str">'"'</span> <span class="op">{</span> character <span class="op">|</span> <span class="str">"{"</span> field_path <span class="str">"}"</span> <span class="op">}</span> <span class="str">'"'</span>
+</span></code></pre></figure>
+<h2 id="values"><a href="#values">Values</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">value_decl</span> <span class="op">=</span> <span class="op">[</span> <span class="str">"var"</span> <span class="op">]</span> name <span class="str">":"</span> Type <span class="op">[</span> <span class="str">"="</span> expr <span class="op">]</span> <span class="op">[</span> claims <span class="op">]</span>
+</span><span class="ln"><span class="fn">local</span> <span class="op">=</span> <span class="op">[</span> <span class="str">"var"</span> <span class="op">]</span> name <span class="op">[</span> <span class="str">":"</span> Type <span class="op">]</span> <span class="str">"="</span> expr
+</span><span class="ln"><span class="fn">pattern_bind</span> <span class="op">=</span> pattern <span class="str">"="</span> expr
+</span><span class="ln"><span class="fn">placement</span> <span class="op">=</span> name <span class="str">":"</span> Type <span class="str">"at"</span> integer <span class="op">[</span> claims <span class="op">]</span>
+</span></code></pre></figure>
+<h2 id="types"><a href="#types">Types</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">type_decl</span> <span class="op">=</span> <span class="str">"type"</span> TypeName <span class="op">[</span> type_params <span class="op">]</span> <span class="str">":"</span> type_base <span class="op">[</span> <span class="str">"?"</span> expr <span class="op">]</span> <span class="op">[</span> claims <span class="op">]</span>
+</span><span class="ln"><span class="fn">type_params</span> <span class="op">=</span> <span class="str">"&lt;"</span> TypeName <span class="op">{</span> <span class="str">","</span> <span class="op">(</span> TypeName <span class="op">|</span> name <span class="str">":"</span> Type <span class="op">)</span> <span class="op">}</span> <span class="str">"&gt;"</span>
+</span><span class="ln"><span class="fn">type_base</span> <span class="op">=</span> Type <span class="op">|</span> choice <span class="op">|</span> record <span class="op">|</span> layout <span class="op">|</span> journal
+</span><span class="ln"><span class="fn">Type</span> <span class="op">=</span> <span class="op">[</span> <span class="str">"untrusted"</span> <span class="op">|</span> <span class="str">"secret"</span> <span class="op">|</span> <span class="str">"atomic"</span> <span class="op">]</span> core_type
+</span><span class="ln"><span class="fn">core_type</span> <span class="op">=</span> <span class="op">[</span> module_path <span class="str">"::"</span> <span class="op">]</span> TypeName <span class="op">[</span> <span class="str">"&lt;"</span> type_arg <span class="op">{</span> <span class="str">","</span> type_arg <span class="op">}</span> <span class="str">"&gt;"</span> <span class="op">]</span> <span class="op">[</span> <span class="str">"in"</span> TypeName <span class="op">]</span>
+</span><span class="ln">          <span class="op">|</span> number_type <span class="op">[</span> <span class="str">"of"</span> unit_expr <span class="op">]</span> <span class="op">[</span> <span class="str">"in"</span> name <span class="op">]</span>
+</span><span class="ln">          <span class="op">|</span> <span class="str">"["</span> Type <span class="str">";"</span> integer <span class="str">"]"</span> <span class="op">|</span> <span class="str">"["</span> Type <span class="str">";"</span> <span class="str">".."</span> integer <span class="str">"]"</span>
+</span><span class="ln">          <span class="op">|</span> <span class="str">"dma"</span> <span class="str">"["</span> Type <span class="str">";"</span> integer <span class="str">"]"</span>
+</span><span class="ln">          <span class="op">|</span> <span class="str">"("</span> Type <span class="str">","</span> Type <span class="op">{</span> <span class="str">","</span> Type <span class="op">}</span> <span class="str">")"</span>
+</span><span class="ln">          <span class="op">|</span> <span class="str">"("</span> <span class="op">[</span> Type <span class="op">{</span> <span class="str">","</span> Type <span class="op">}</span> <span class="op">]</span> <span class="str">")"</span> <span class="str">"-&gt;"</span> Type
+</span><span class="ln">          <span class="op">|</span> <span class="str">"bool"</span> <span class="op">|</span> <span class="str">"text"</span> <span class="op">|</span> <span class="str">"addr"</span> <span class="op">|</span> <span class="str">"none"</span> <span class="op">|</span> <span class="str">"never"</span>
+</span><span class="ln"><span class="fn">unit_expr</span> <span class="op">=</span> name <span class="op">{</span> <span class="str">"per"</span> name <span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="choices"><a href="#choices">Choices</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">choice</span> <span class="op">=</span> <span class="str">"choice"</span> <span class="op">[</span> <span class="str">"?"</span> expr <span class="op">]</span> <span class="str">"-&gt;"</span> Type <span class="str">"{"</span> NL <span class="op">{</span> case NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">case</span> <span class="op">=</span> TypeName <span class="op">[</span> <span class="str">"="</span> integer <span class="op">]</span> <span class="op">|</span> TypeName <span class="str">":"</span> Type <span class="op">|</span> TypeName <span class="str">"?"</span> range
+</span></code></pre></figure>
+<h2 id="records"><a href="#records">Records</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">record</span> <span class="op">=</span> <span class="str">"record"</span> <span class="str">"{"</span> NL <span class="op">{</span> name <span class="str">":"</span> Type NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">record_value</span> <span class="op">=</span> TypeName <span class="str">"{"</span> field_init <span class="op">{</span> <span class="str">","</span> field_init <span class="op">}</span> <span class="op">[</span> <span class="str">","</span> <span class="op">]</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">field_init</span> <span class="op">=</span> name <span class="str">"="</span> expr
+</span></code></pre></figure>
+<h2 id="units-and-frames"><a href="#units-and-frames">Units and frames</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">unit_decl</span> <span class="op">=</span> <span class="str">"unit"</span> name
+</span><span class="ln"><span class="fn">frame_decl</span> <span class="op">=</span> <span class="str">"frame"</span> name
+</span></code></pre></figure>
+<h2 id="functions"><a href="#functions">Functions</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">function</span> <span class="op">=</span> fname <span class="str">"("</span> <span class="op">[</span> params <span class="op">]</span> <span class="str">")"</span> <span class="str">"="</span> Type <span class="op">[</span> <span class="str">"?"</span> expr <span class="op">]</span> <span class="op">[</span> <span class="str">"!"</span> expr <span class="op">]</span> body
+</span><span class="ln"><span class="fn">fname</span> <span class="op">=</span> name <span class="op">|</span> TypeName <span class="str">"::"</span> name
+</span><span class="ln"><span class="fn">params</span> <span class="op">=</span> param <span class="op">{</span> <span class="str">","</span> param <span class="op">}</span> <span class="op">[</span> <span class="str">","</span> <span class="op">]</span>
+</span><span class="ln"><span class="fn">param</span> <span class="op">=</span> <span class="op">[</span> <span class="str">"change"</span> <span class="op">|</span> <span class="str">"take"</span> <span class="op">|</span> <span class="str">"copy"</span> <span class="op">]</span> name <span class="str">":"</span> Type
+</span><span class="ln"><span class="fn">body</span> <span class="op">=</span> <span class="str">"-&gt;"</span> expr <span class="op">|</span> block <span class="op">[</span> claims <span class="op">]</span>
+</span><span class="ln"><span class="fn">block</span> <span class="op">=</span> <span class="str">"{"</span> NL <span class="op">{</span> statement NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">statement</span> <span class="op">=</span> local <span class="op">|</span> pattern_bind <span class="op">|</span> assignment <span class="op">|</span> expr <span class="op">|</span> when <span class="op">|</span> for <span class="op">|</span> <span class="str">"ret"</span> expr
+</span></code></pre></figure>
+<h2 id="claims"><a href="#claims">Claims</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">claims</span> <span class="op">=</span> <span class="str">"$"</span> <span class="str">"{"</span> NL <span class="op">{</span> entry NL <span class="op">}</span> <span class="str">"}"</span>
+</span></code></pre></figure>
+<h2 id="expressions"><a href="#expressions">Expressions</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">expr</span> <span class="op">=</span> literal <span class="op">|</span> name <span class="op">|</span> path <span class="op">|</span> call <span class="op">|</span> expr <span class="str">"."</span> name <span class="op">|</span> expr <span class="str">"["</span> expr <span class="str">"]"</span>
+</span><span class="ln">     <span class="op">|</span> <span class="str">"("</span> expr <span class="str">","</span> expr <span class="op">{</span> <span class="str">","</span> expr <span class="op">}</span> <span class="str">")"</span> <span class="op">|</span> <span class="str">"["</span> <span class="op">[</span> expr <span class="op">{</span> <span class="str">","</span> expr <span class="op">}</span> <span class="op">]</span> <span class="str">"]"</span> <span class="op">|</span> record_value
+</span><span class="ln">     <span class="op">|</span> <span class="str">"-"</span> expr <span class="op">|</span> <span class="str">"not"</span> expr <span class="op">|</span> expr binop expr <span class="op">|</span> expr <span class="str">"as"</span> Type <span class="op">|</span> expr <span class="str">".."</span> expr
+</span><span class="ln">     <span class="op">|</span> <span class="str">"ref"</span> place <span class="op">|</span> when <span class="op">|</span> wait <span class="op">|</span> <span class="str">"("</span> expr <span class="str">")"</span>
+</span><span class="ln"><span class="fn">path</span> <span class="op">=</span> module_path <span class="str">"::"</span> name <span class="op">|</span> TypeName <span class="str">"::"</span> name
+</span><span class="ln"><span class="fn">call</span> <span class="op">=</span> <span class="op">(</span> name <span class="op">|</span> path <span class="op">)</span> <span class="str">"("</span> <span class="op">[</span> arg <span class="op">{</span> <span class="str">","</span> arg <span class="op">}</span> <span class="op">]</span> <span class="str">")"</span>
+</span><span class="ln"><span class="fn">arg</span> <span class="op">=</span> expr <span class="op">|</span> Type <span class="op">|</span> lambda
+</span><span class="ln"><span class="fn">lambda</span> <span class="op">=</span> <span class="str">"("</span> <span class="op">[</span> pattern <span class="op">{</span> <span class="str">","</span> pattern <span class="op">}</span> <span class="op">]</span> <span class="str">")"</span> <span class="str">"-&gt;"</span> expr
+</span></code></pre></figure>
+<h2 id="branches-and-patterns"><a href="#branches-and-patterns">Branches and patterns</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">when</span> <span class="op">=</span> <span class="str">"when"</span> expr <span class="str">"{"</span> NL <span class="op">{</span> row NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">row</span> <span class="op">=</span> pattern <span class="op">[</span> <span class="str">"if"</span> expr <span class="op">]</span> <span class="str">"-&gt;"</span> <span class="op">(</span> expr <span class="op">|</span> assignment <span class="op">|</span> block <span class="op">)</span>
+</span><span class="ln"><span class="fn">pattern</span> <span class="op">=</span> literal <span class="op">|</span> literal <span class="str">".."</span> literal <span class="op">|</span> TypeName <span class="op">|</span> TypeName <span class="str">"("</span> pattern <span class="str">")"</span>
+</span><span class="ln">        <span class="op">|</span> name <span class="op">|</span> <span class="str">"^"</span> name <span class="op">|</span> <span class="str">"_"</span> <span class="op">|</span> <span class="str">"("</span> pattern <span class="str">","</span> pattern <span class="op">{</span> <span class="str">","</span> pattern <span class="op">}</span> <span class="str">")"</span>
+</span><span class="ln">        <span class="op">|</span> TypeName <span class="str">"{"</span> name <span class="op">{</span> <span class="str">","</span> name <span class="op">}</span> <span class="str">"}"</span> <span class="op">|</span> <span class="str">"["</span> <span class="op">[</span> array_items <span class="op">]</span> <span class="str">"]"</span>
+</span><span class="ln"><span class="fn">array_items</span> <span class="op">=</span> pattern <span class="op">{</span> <span class="str">","</span> pattern <span class="op">}</span> <span class="op">[</span> <span class="str">","</span> <span class="str">".."</span> <span class="op">[</span> name <span class="op">]</span> <span class="op">]</span> <span class="op">|</span> <span class="str">".."</span> <span class="op">[</span> name <span class="op">]</span> <span class="op">{</span> <span class="str">","</span> pattern <span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="for"><a href="#for">For</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">for</span> <span class="op">=</span> <span class="str">"for"</span> pattern <span class="str">"in"</span> expr <span class="op">[</span> <span class="str">","</span> <span class="op">(</span> <span class="str">"reduce"</span> name <span class="str">":"</span> Type <span class="str">"="</span> expr <span class="op">|</span> <span class="str">"collect"</span> <span class="op">)</span> <span class="op">]</span> block
+</span></code></pre></figure>
+<h2 id="wait"><a href="#wait">Wait</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">wait</span> <span class="op">=</span> <span class="str">"wait"</span> expr <span class="str">"within"</span> integer <span class="str">"cycles"</span>
+</span></code></pre></figure>
+<h2 id="layouts"><a href="#layouts">Layouts</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">layout</span> <span class="op">=</span> <span class="str">"layout"</span> <span class="str">"{"</span> NL <span class="op">{</span> lfield NL <span class="op">}</span> <span class="str">"}"</span> <span class="op">[</span> <span class="str">"states"</span> <span class="str">"{"</span> NL <span class="op">{</span> TypeName <span class="str">"?"</span> expr NL <span class="op">}</span> <span class="str">"}"</span> <span class="op">]</span>
+</span><span class="ln"><span class="fn">lfield</span> <span class="op">=</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> name <span class="str">":"</span> Type <span class="op">[</span> <span class="str">"big"</span> <span class="op">|</span> <span class="str">"little"</span> <span class="op">]</span> <span class="op">[</span> position <span class="op">]</span> <span class="op">{</span> access <span class="op">}</span>
+</span><span class="ln">         <span class="op">[</span> <span class="str">"after"</span> field_path <span class="op">]</span> <span class="op">[</span> <span class="str">"checksum"</span> name <span class="op">]</span> <span class="op">[</span> <span class="str">"length"</span> name <span class="op">]</span>
+</span><span class="ln"><span class="fn">position</span> <span class="op">=</span> <span class="str">"at"</span> <span class="op">(</span> <span class="str">"byte"</span> <span class="op">|</span> <span class="str">"bit"</span> <span class="op">)</span> integer <span class="op">[</span> <span class="str">"width"</span> integer <span class="op">]</span>
+</span><span class="ln"><span class="fn">access</span> <span class="op">=</span> <span class="str">"read"</span> <span class="op">|</span> <span class="str">"write"</span> <span class="op">|</span> <span class="str">"acknowledge"</span> <span class="op">|</span> <span class="str">"consume"</span>
+</span></code></pre></figure>
+<h2 id="reactors-and-interrupts"><a href="#reactors-and-interrupts">Reactors and interrupts</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">reactor</span> <span class="op">=</span> <span class="str">"reactor"</span> TypeName <span class="str">"{"</span> NL <span class="op">{</span> member NL <span class="op">}</span> <span class="op">{</span> reaction NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">member</span> <span class="op">=</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> <span class="op">(</span> <span class="str">"owns"</span> name <span class="str">":"</span> Type <span class="str">"="</span> expr
+</span><span class="ln">       <span class="op">|</span> <span class="op">[</span> <span class="str">"ghost"</span> <span class="op">]</span> <span class="str">"var"</span> name <span class="str">":"</span> Type <span class="op">[</span> <span class="str">"="</span> expr <span class="op">]</span>
+</span><span class="ln">       <span class="op">|</span> <span class="op">(</span> <span class="str">"input"</span> <span class="op">|</span> <span class="str">"output"</span> <span class="op">)</span> name <span class="str">":"</span> Type
+</span><span class="ln">       <span class="op">|</span> <span class="str">"?"</span> expr <span class="op">)</span>
+</span><span class="ln"><span class="fn">reaction</span> <span class="op">=</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> <span class="str">"on"</span> trigger block <span class="op">[</span> claims <span class="op">]</span>
+</span><span class="ln"><span class="fn">trigger</span> <span class="op">=</span> <span class="str">"start"</span> <span class="op">|</span> <span class="str">"every"</span> quantity <span class="op">|</span> <span class="str">"interrupt"</span> name <span class="op">|</span> <span class="str">"input"</span> name <span class="str">"("</span> pattern <span class="str">")"</span>
+</span><span class="ln">        <span class="op">|</span> <span class="str">"dma"</span> <span class="op">(</span> <span class="str">"half"</span> <span class="op">|</span> <span class="str">"full"</span> <span class="op">)</span> name <span class="str">"("</span> name <span class="str">")"</span>
+</span><span class="ln"><span class="fn">raw_interrupt</span> <span class="op">=</span> <span class="str">"interrupt"</span> name block <span class="op">[</span> claims <span class="op">]</span>
+</span><span class="ln"><span class="fn">connect</span> <span class="op">=</span> <span class="str">"connect"</span> TypeName <span class="str">"."</span> name <span class="str">"-&gt;"</span> TypeName <span class="str">"."</span> name
+</span></code></pre></figure>
+<h2 id="journals"><a href="#journals">Journals</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">journal</span> <span class="op">=</span> <span class="str">"journal"</span> <span class="str">"in"</span> name <span class="str">"version"</span> integer <span class="str">"{"</span> NL <span class="op">{</span> jfield NL <span class="op">}</span> <span class="op">{</span> migration NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">jfield</span> <span class="op">=</span> name <span class="str">":"</span> Type <span class="str">"="</span> expr
+</span><span class="ln"><span class="fn">migration</span> <span class="op">=</span> <span class="str">"migrate"</span> <span class="str">"from"</span> integer <span class="str">"{"</span> NL <span class="op">{</span> assignment NL <span class="op">}</span> <span class="str">"}"</span>
+</span></code></pre></figure>
+<h2 id="registers-and-assembly"><a href="#registers-and-assembly">Registers and assembly</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">reserve</span> <span class="op">=</span> <span class="str">"reserve"</span> register <span class="op">[</span> <span class="str">"as"</span> name <span class="str">":"</span> Type <span class="op">]</span>
+</span><span class="ln"><span class="fn">asm</span> <span class="op">=</span> <span class="str">"asm"</span> <span class="str">"touches"</span> register <span class="op">{</span> <span class="str">","</span> register <span class="op">}</span> <span class="str">"{"</span> NL <span class="op">{</span> asm_line NL <span class="op">}</span> <span class="str">"}"</span>
+</span></code></pre></figure>
+<h2 id="generators"><a href="#generators">Generators</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">generator</span> <span class="op">=</span> name <span class="str">"("</span> gparam <span class="op">{</span> <span class="str">","</span> gparam <span class="op">}</span> <span class="str">")"</span> <span class="str">"="</span> <span class="str">"code"</span> block
+</span><span class="ln"><span class="fn">gparam</span> <span class="op">=</span> name <span class="str">":"</span> <span class="op">(</span> <span class="str">"name"</span> <span class="op">|</span> <span class="str">"type"</span> <span class="op">|</span> Type <span class="op">)</span>
+</span><span class="ln"><span class="fn">generator_call</span> <span class="op">=</span> <span class="str">"~"</span> name <span class="str">"("</span> arg <span class="op">{</span> <span class="str">","</span> arg <span class="op">}</span> <span class="str">")"</span>
+</span></code></pre></figure>
+<h2 id="checks"><a href="#checks">Checks</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">check</span> <span class="op">=</span> <span class="str">"check"</span> expr <span class="op">|</span> <span class="str">"check"</span> <span class="str">"for"</span> <span class="str">"every"</span> name <span class="str">":"</span> Type <span class="op">{</span> <span class="str">","</span> name <span class="str">":"</span> Type <span class="op">}</span> <span class="str">"{"</span> expr <span class="str">"}"</span>
+</span></code></pre></figure>
+<h2 id="c"><a href="#c">C</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">extern_c</span> <span class="op">=</span> <span class="str">"extern"</span> <span class="str">"c"</span> text <span class="str">"{"</span> NL <span class="op">{</span> c_function NL <span class="op">}</span> <span class="str">"}"</span>
+</span><span class="ln"><span class="fn">c_function</span> <span class="op">=</span> name <span class="str">"("</span> <span class="op">[</span> params <span class="op">]</span> <span class="str">")"</span> <span class="str">"="</span> Type claims
+</span></code></pre></figure>
+<h2 id="documentation"><a href="#documentation">Documentation</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">doc_tag</span> <span class="op">=</span> <span class="op">(</span> <span class="str">"@module"</span> <span class="op">|</span> <span class="str">"@type"</span> <span class="op">|</span> <span class="str">"@function"</span> <span class="op">|</span> <span class="str">"@doc"</span> <span class="op">)</span> NL <span class="str">'"""'</span> NL <span class="op">{</span> line NL <span class="op">}</span> <span class="str">'"""'</span>
+</span></code></pre></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="errors.html"><span>Previous</span>Error codes</a>
+<span></span>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+hex_digit(nibble: u8) = u8 ? nibble <= 15 {
+    when nibble {
+        0..9 -> 0x30 + nibble
+        10..15 -> 0x57 + nibble
+    }
+}
+
+nibble_at(value: u64, index: u8) = u8 ? index <= 15 -> wrap(value >> (index * 4), u8) & 0x0F
+
+send_hex(change out: Stdout, value: u64) = none {
+    each(0..15, (index) -> Linux::write(out, hex_digit(nibble_at(value, 15 - index))))
+}
+
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        send_hex(out, 0x1234)
+        Linux::exit(0)
+    }
+}

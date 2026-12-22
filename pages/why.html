@@ -1,0 +1,156 @@
+<main id="main" class="wrap plain wide">
+<h1>Why Ves</h1>
+<p class="about">Faults that have cost firmware before, and the rule in Ves that stops each one
+while the program builds.</p>
+
+<p>The C on this page was built with GCC 14.2 and <code>-Wall -Wextra</code>. The Ves is version 6
+of the language, whose compiler is being written, and each error is the one its reference
+gives.</p>
+
+<section class="fault" id="range">
+<div class="say">
+<h2>A number too big for its type</h2>
+<p>On 4 June 1996 the first Ariane 5 broke up about 40 seconds after launch. Its guidance computer
+had stopped while it converted a 64 bit float to a 16 bit signed integer. The code came from
+Ariane 4, whose path gave smaller values (<a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board report</a>).</p>
+<p>In C the same conversion of 64,000 gives -1536 and no warning.</p>
+<p>A Ves build knows the range of every number. At the <code>Errors</code>
+<a href="guide/proofs.html">proof level</a> and above, a conversion that may not fit stops it.</p>
+</div>
+<div class="both">
+{{c why_bias.c title=C}}
+{{ves why_bias.ves title=Ves stop=V0508:1}}
+</div>
+</section>
+
+<section class="fault">
+<div class="say">
+<h3>The same fault in a sum</h3>
+<p>250 + 10 in a <code>uint8_t</code> is 4, and GCC says nothing.</p>
+<p>In Ves the sum of a <code>u8</code> and 10 is 10..265. A <code>u8</code> holds 0..255. The author
+picks what a big value means, and <code>+|</code> stops at 255.</p>
+</div>
+<div class="both">
+{{c why_level.c title=C}}
+{{ves why_level.ves title=Ves stop=V0501:1}}
+{{ves why_level_fixed.ves title=Fixed}}
+</div>
+</section>
+
+<section class="fault" id="units">
+<div class="say">
+<h2>Two units mixed</h2>
+<p>Mars Climate Orbiter was lost on 23 September 1999. One program on the ground wrote thruster
+data in pound-force seconds, and the next read it as newton seconds. Every correction was wrong by
+a factor of 4.45 (<a href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA
+report</a>).</p>
+<p>In C both are a <code>double</code>. In Ves a number carries its unit until the build ends, and
+the image pays nothing for it.</p>
+</div>
+<div class="both">
+{{c why_units.c title=C}}
+{{ves why_units.ves title=Ves stop=V0610:6}}
+</div>
+</section>
+
+<section class="fault" id="shared">
+<div class="say">
+<h2>A variable shared with an interrupt</h2>
+<p>If the interrupt lands between <code>report(hits)</code> and <code>hits = 0</code>, that count is
+lost. <code>volatile</code> does not help, and the fault shows only when the timing lines up.</p>
+<p>In Ves an interrupt may touch only <code>atomic</code> values and the devices it owns.
+<code>Atomic::swap</code> reads the count and clears it in one step.</p>
+</div>
+<div class="both">
+{{c why_shared.c title=C}}
+{{ves why_shared.ves title=Ves stop=V1502:4}}
+{{ves why_shared_fixed.ves title=Fixed}}
+</div>
+</section>
+
+<section class="fault" id="priority">
+<div class="say">
+<h2>A small task that holds up a big one</h2>
+<p>In July 1997 Mars Pathfinder kept resetting on the surface. The weather task held a lock that
+the data bus task needed, and tasks between them in priority kept the weather task from finishing.
+The bus task missed its deadline and the computer reset (<a
+href="https://web.archive.org/web/20081016204735/http://research.microsoft.com/~mbj/Mars_Pathfinder/Authoritative_Account.html">account
+by the flight software lead</a>).</p>
+<p>Ves has no locks to hold. A <a href="guide/reactors.html">reactor</a> owns its state and sends
+messages, and the build proves each <code>deadline</code> with every reaction that can interrupt it
+counted in.</p>
+</div>
+<div class="both">
+{{ves motor.ves lines=136-146 title=Ves mark=9}}
+</div>
+</section>
+
+<section class="fault" id="dma">
+<div class="say">
+<h2>A buffer read during DMA</h2>
+<p>The C reads <code>frame[0]</code> while the transfer still runs. It may see the old byte, the new
+one, or a stale copy from the cache. The compiler can't know, because the start of the transfer is
+only a write to a register.</p>
+<p>In Ves <a href="guide/dma.html"><code>Dma::start</code></a> moves the buffer into a token. The
+name <code>frame</code> ends there, and only the end of the transfer gives the buffer back.</p>
+</div>
+<div class="both">
+{{c why_dma.c title=C}}
+{{ves why_dma.ves title=Ves stop=V1001:7}}
+</div>
+</section>
+
+<section class="fault" id="wait">
+<div class="say">
+<h2>A device that never answers</h2>
+<p>A loose wire leaves the C in this loop until the watchdog bites, if there is one.</p>
+<p><code>wait</code> is the only way to poll in Ves, and it always has a limit. The caller gets
+<code>Late</code> and has to say what happens then.</p>
+</div>
+<div class="both">
+{{c why_wait.c title=C}}
+{{ves why_wait.ves title=Ves mark=2,4}}
+</div>
+</section>
+
+<section class="fault" id="off">
+<div class="say">
+<h2>A device used before it is on</h2>
+<p><code>read_byte</code> above takes a <code>Usart in On</code>. This reactor never started its
+UART, so the device is still <code>Off</code> and the call does not build.</p>
+<p>In C the same call builds and waits for a byte that never comes.</p>
+</div>
+<div class="both">
+{{ves why_off.ves title=Ves stop=V0905:5}}
+</div>
+</section>
+
+<section class="fault" id="case">
+<div class="say">
+<h2>A case left out</h2>
+<p><code>BRAKE</code> joined the list after the switch was written. The switch ignores it, and the
+motor keeps turning. GCC warns with <code>-Wall</code>, and a <code>default</code> line turns the
+warning off for every case added later.</p>
+<p>A <code>when</code> covers every value, or the build stops and names the one it lacks.</p>
+</div>
+<div class="both">
+{{c why_case.c title=C}}
+{{ves why_case.ves title=Ves stop=V0302:8}}
+</div>
+</section>
+
+<section class="fault" id="held">
+<div class="say">
+<h2>Something never given back</h2>
+<p>The second <code>return</code> leaves the file open. GCC builds it with no warning.</p>
+<p>In Ves a buffer from a pool, a pin or a device must be handed on or given back on every path. The
+build points at the row that forgets.</p>
+</div>
+<div class="both">
+{{c why_held.c title=C}}
+{{ves why_held.ves title=Ves stop=V0701:10}}
+</div>
+</section>
+
+</main>

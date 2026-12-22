@@ -1,0 +1,95 @@
+# Registers
+> Layouts, field access, device states, and what the build refuses.
+
+## Layouts
+
+A layout places every field by byte or bit. It describes a register block, a packet, a DMA descriptor or a page table entry.
+
+```ves
+type UsartStatus: layout {
+    ready: bool at bit 7 read
+    overrun: bool at bit 3 acknowledge
+    received: bool at bit 5 consume
+}
+
+type UsartControl: layout {
+    receive: bool at bit 2
+    transmit: bool at bit 3
+    receive_interrupt: bool at bit 5
+    enable: bool at bit 13
+}
+
+type Usart: layout {
+    status: UsartStatus at byte 0
+    data: untrusted u8 at byte 4 read after status.received
+    outgoing: untrusted u8 at byte 4 write
+    baud: u16 at byte 8 write
+    control: UsartControl at byte 12
+} states {
+    Off ? control.enable == false
+    On ? control.enable == true
+}
+```
+
+Fields may not overlap. A field to read and a field to write may share a position, as `data` and `outgoing` do for a register that gives the byte received and takes the byte to send.
+
+## Access
+
+A field is read and written unless it says otherwise.
+
+| Word | Meaning |
+|---|---|
+| `read` | Read only. |
+| `write` | Write only. |
+| `acknowledge` | Writing 1 clears it, as status flags often work. |
+| `consume` | Reading clears it. |
+| `after flag` | May be read only after a wait on that flag. |
+
+Every access happens once, in the order written, at the width of the register. Reserved bits keep their value.
+
+`uart.control.enable = true` is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:
+
+```ves stop=V0902:2
+flip_overrun(change usart: Usart) = none {
+    usart.status.overrun = not usart.status.overrun
+}
+```
+
+Writing a device needs the right to change it. A plain parameter only reads:
+
+```ves stop=V0909:2
+turn_on(usart: Usart) = none {
+    usart.control.enable = true
+}
+```
+
+## States
+
+A layout may name the states a device can be in, each with a rule over its fields. `Usart in On` is then a type.
+
+```ves
+baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
+
+start_usart(take usart: Usart in Off, clock: Clock) = Usart in On {
+    usart.baud = baud_divisor(clock, 115_200)
+    usart.control.receive = true
+    usart.control.enable = true
+    usart
+}
+```
+
+The build follows the writes and proves that `start_usart` leaves the device in `On`. Starting it twice stops the build, because the second call needs a device in `Off`:
+
+```ves stop=V0905:7
+reactor Serial {
+    owns usart: Usart = usart2
+    owns clock: Clock = apb1_clock
+
+    on start {
+        usart = start_usart(usart, clock)
+        usart = start_usart(usart, clock)
+    }
+}
+```
+
+A function that takes `Usart in On` can't be called with a device nobody turned on.

@@ -1,0 +1,6 @@
+read_byte(change usart: Usart in On) = Waited<untrusted u8> {
+    when wait usart.status.received within 1000 cycles {
+        Done(_) -> Done(usart.data)
+        Late -> Late
+    }
+}

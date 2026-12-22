@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Checks every Ves listing of the site, and compares each with the language documents.
+
+usage: check.py [DOCS...]
+"""
+
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from highlight import KEYWORDS, tokens  # noqa: E402
+
+PAIRS = {")": "(", "]": "[", "}": "{"}
+CODES = set(re.findall(r"^(V\d+)", (ROOT / "guide" / "errors.txt").read_text(), re.M))
+
+
+def listings():
+    for path in sorted((ROOT / "guide").glob("*.md")):
+        for match in re.finditer(r"^```ves([^\n]*)\n(.*?)^```$", path.read_text(), re.S | re.M):
+            if match.group(2).strip():
+                yield path.name, match.group(1), match.group(2).rstrip("\n")
+    pages = "".join(p.read_text() for p in (ROOT / "pages").glob("*.html"))
+    for path in sorted((ROOT / "programs").glob("*.ves")):
+        stop = re.search(rf"\{{\{{ves {path.name}[^}}]*(stop=\S+?)\}}", pages)
+        yield path.name, " " + stop.group(1) if stop else "", path.read_text().rstrip("\n")
+
+
+def faults(source, options):
+    out = []
+    lines = source.split("\n")
+    depth = []
+    doc = False
+    for number, line in enumerate(lines, 1):
+        if len(line) > 100:
+            out.append(f"line {number} has {len(line)} columns")
+        if line.strip() == '"""' and doc:
+            doc = False
+            continue
+        if doc:
+            continue
+        if line.rstrip().endswith('"""'):
+            doc = True
+            continue
+        for kind, token in tokens(line):
+            if kind == "bad":
+                out.append(f"line {number} holds {token!r}")
+            if token in "([{" and kind == "op":
+                depth.append(token)
+            if token in PAIRS and kind == "op":
+                if not depth or depth.pop() != PAIRS[token]:
+                    out.append(f"line {number} closes {token} out of order")
+        for word in re.findall(r"\b(?:let|fn|while|else|struct|enum|null|return)\b", line):
+            if '"' not in line:
+                out.append(f"line {number} uses {word}")
+        if re.match(r"\s*if\b", line):
+            out.append(f"line {number} starts with if")
+        if re.search(r";\s*$", line):
+            out.append(f"line {number} ends with a semicolon")
+        if (len(line) - len(line.lstrip())) % 4:
+            out.append(f"line {number} is indented by {len(line) - len(line.lstrip())}")
+        name = re.match(r"\s*(?:type|reactor|module) (\w)", line)
+        if name and not name.group(1).isupper():
+            out.append(f"line {number} names a type in small letters")
+        field = re.match(r"\s*(\w+): ", line)
+        if field and field.group(1) in KEYWORDS - {"frame", "input", "output"}:
+            out.append(f"line {number} uses the keyword {field.group(1)} as a name")
+    if depth:
+        out.append(f"leaves {''.join(depth)} open")
+    stop = re.search(r"stop=(V\d+):(\d+)", options)
+    if stop:
+        if stop.group(1) not in CODES:
+            out.append(f"{stop.group(1)} is not in errors.txt")
+        if int(stop.group(2)) > len(lines):
+            out.append(f"stops on line {stop.group(2)} of {len(lines)}")
+    return out
+
+
+def main():
+    docs = "\n".join(pathlib.Path(p).read_text() for p in sys.argv[1:])
+    known = {line.strip() for line in docs.split("\n")}
+    tests = {}
+    for match in re.finditer(r"```\n(.*?)\n```\n\n([^\n]*)", docs, re.S):
+        tests[match.group(1)] = tests.get(match.group(1), "") + match.group(2)
+    bad = count = 0
+    for name, options, source in listings():
+        count += 1
+        for fault in faults(source, options):
+            bad += 1
+            print(f"{name}: {fault}")
+        if not docs:
+            continue
+        said = tests.get(source, "")
+        stop = re.search(r"stop=(V\d+):(\d+)", options)
+        if stop and said:
+            want = f"stops with {stop.group(1)} at line {stop.group(2)}"
+            print(f"{name}: {stop.group(1)} " + ("agrees" if want in said else f"BUT {said}"))
+        elif stop:
+            print(f"{name}: {stop.group(1)} is not a test of its own")
+        elif "stops with" in said and "It builds" not in said:
+            bad += 1
+            print(f"{name}: the documents refuse this listing: {said}")
+        fresh = [x for x in source.split("\n") if x.strip() and x.strip() not in known]
+        if fresh:
+            print(f"{name}: {len(fresh)} lines of its own, first {fresh[0].strip()[:70]!r}")
+    print(f"{count} listings, {bad} faults")
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

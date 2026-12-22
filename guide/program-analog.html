@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="A documented module that reads the ADC, with a time limit and measured costs.">
+<meta property="og:title" content="An analog input module, Ves guide">
+<meta property="og:description" content="A documented module that reads the ADC, with a time limit and measured costs.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>An analog input module, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html" aria-current="page">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>An analog input module</h1>
+<p class="about">A documented module that reads the ADC, with a time limit and measured costs.</p>
+<p>This module reads one channel of the ADC. It shows a public interface with its documentation, its rule and its limits in one file.</p>
+<figure class="code"><figcaption>src/sensors/analog.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">Reads analog inputs through ADC1, one channel at a time.</span>
+</span><span class="ln"><span class="doc">"""</span>
+</span><span class="ln"><span class="kw">module</span> <span class="type">Sensors</span><span class="op">::</span><span class="type">Analog</span> <span class="op">{</span>
+</span><span class="ln">    <span class="doc">@type</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    An ADC1 input pin. The F405 has 16 external channels.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="kw">type</span> <span class="type">Channel</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">15</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@doc</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    The channel wired to the battery divider.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    battery<span class="op">:</span> <span class="type">Channel</span> <span class="op">=</span> <span class="num">4</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    Converts one channel and gives the 12-bit result, or Late if the</span>
+</span><span class="ln"><span class="doc">    conversion takes too long.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="fn">convert</span><span class="op">(</span><span class="kw">change</span> adc<span class="op">:</span> <span class="type">Adc</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> channel<span class="op">:</span> <span class="type">Channel</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u16</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln">        adc<span class="op">.</span>sequence <span class="op">=</span> channel
+</span><span class="ln">        adc<span class="op">.</span>control<span class="op">.</span>start <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="kw">wait</span> adc<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">200</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>adc<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">        <span class="claim">cycles</span> <span class="num">260</span>
+</span><span class="ln">        <span class="claim">stack</span> <span class="num">16</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">Channel</code> can't be more than 15, so <code class="s">convert</code> never asks the chip for a channel it lacks.</p>
+<p><code class="s">convert</code> gives <code class="s">Late</code> when the conversion takes more than 200 cycles. The caller has to answer that row, so a broken ADC becomes a value the program handles.</p>
+<p>The result is <code class="s">untrusted</code>, since it comes from outside the program. A caller can turn it into a type with a range:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Level</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4095</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">level_of</span><span class="op">(</span>raw<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Level</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="fn">validate</span><span class="op">(</span>raw<span class="op">)</span><span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">cycles 260</code> and <code class="s">stack 16</code> are limits. A change to <code class="s">convert</code> that takes longer stops the build.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="program-motor.html"><span>Previous</span>A motor controller</a>
+<a class="next" href="program-hex.html"><span>Next</span>A Linux program</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

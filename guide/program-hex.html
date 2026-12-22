@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="The same language as a process on x86-64 Linux.">
+<meta property="og:title" content="A Linux program, Ves guide">
+<meta property="og:description" content="The same language as a process on x86-64 Linux.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>A Linux program, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html" aria-current="page">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>A Linux program</h1>
+<p class="about">The same language as a process on x86-64 Linux.</p>
+<p><code class="s">target = LinuxX86_64</code> builds a program that runs as a process. It has no board and no interrupt lines. The target gives <code class="s">stdout</code> and the <code class="s">Linux</code> module.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">hex_digit</span><span class="op">(</span>nibble<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> nibble <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> nibble <span class="op">{</span>
+</span><span class="ln">        <span class="num">0</span><span class="op">..</span><span class="num">9</span> <span class="op">-&gt;</span> <span class="num">0x30</span> <span class="op">+</span> nibble
+</span><span class="ln">        <span class="num">10</span><span class="op">..</span><span class="num">15</span> <span class="op">-&gt;</span> <span class="num">0x57</span> <span class="op">+</span> nibble
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">nibble_at</span><span class="op">(</span>value<span class="op">:</span> <span class="type">u64</span><span class="op">,</span> index<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> index <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">-&gt;</span> <span class="fn">wrap</span><span class="op">(</span>value <span class="op">&gt;&gt;</span> <span class="op">(</span>index <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0x0F</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">send_hex</span><span class="op">(</span><span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span> value<span class="op">:</span> <span class="type">u64</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    <span class="fn">each</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">15</span><span class="op">,</span> <span class="op">(</span>index<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="fn">hex_digit</span><span class="op">(</span><span class="fn">nibble_at</span><span class="op">(</span>value<span class="op">,</span> <span class="num">15</span> <span class="op">-</span> index<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        <span class="fn">send_hex</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x1234</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
+</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln">    target <span class="op">=</span> <span class="type">LinuxX86_64</span><span class="op">,</span>
+</span><span class="ln">    image <span class="op">=</span> <span class="type">Image</span> <span class="op">{</span> format <span class="op">=</span> <span class="type">Elf</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    proof <span class="op">=</span> <span class="type">Contracts</span><span class="op">,</span>
+</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> <span class="kw">within</span> <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">Exit</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">ves run</code> prints:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">0000000000001234
+</span></code></pre></figure>
+<p><code class="s">hex_digit</code> needs a value of 15 or less, and <code class="s">nibble_at</code> ends with <code class="s">&amp; 0x0F</code>, so the build proves the rule at the call. Each row of the <code class="s">when</code> has a result that fits a <code class="s">u8</code>.</p>
+<p><code class="s">Linux::exit(0)</code> ends the process. A program without it waits for its next timer, as a board does.</p>
+<p>The kernel may stop a process at any time, so the highest level a Linux program can reach is <code class="s">Contracts</code>. An instruction that only a kernel may run, such as <code class="s">X86::outb</code>, stops the build with <a href="errors.html#V1203">V1203</a>.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="program-analog.html"><span>Previous</span>An analog input module</a>
+<a class="next" href="keywords.html"><span>Next</span>Keywords</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

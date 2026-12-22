@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="One module for each file, `public`, `use`, and documentation the tools can read.">
+<meta property="og:title" content="Modules, Ves guide">
+<meta property="og:description" content="One module for each file, `public`, `use`, and documentation the tools can read.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Modules, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html" aria-current="page">Modules</a>
+<ul><li><a href="#one-file-one-module">One file, one module</a></li><li><a href="#using-a-module">Using a module</a></li><li><a href="#documentation">Documentation</a></li></ul></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Modules</h1>
+<p class="about">One module for each file, <code class="s">public</code>, <code class="s">use</code>, and documentation the tools can read.</p>
+<h2 id="one-file-one-module"><a href="#one-file-one-module">One file, one module</a></h2>
+<p>Every file under <code class="s">src</code> except the entry file holds one module named for its path.</p>
+<figure class="code"><figcaption>src/format/hex.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Format</span><span class="op">::</span><span class="type">Hex</span> <span class="op">{</span>
+</span><span class="ln">    <span class="fn">digit</span><span class="op">(</span>nibble<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> nibble <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> nibble <span class="op">{</span>
+</span><span class="ln">            <span class="num">0</span><span class="op">..</span><span class="num">9</span> <span class="op">-&gt;</span> <span class="num">0x30</span> <span class="op">+</span> nibble
+</span><span class="ln">            <span class="num">10</span><span class="op">..</span><span class="num">15</span> <span class="op">-&gt;</span> <span class="num">0x57</span> <span class="op">+</span> nibble
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Only members with <code class="s">public</code> in their <code class="s">$</code> block can be reached from outside. A public function writes every rule its callers must meet, so its signature is the whole contract.</p>
+<h2 id="using-a-module"><a href="#using-a-module">Using a module</a></h2>
+<p><code class="s">::</code> reaches a member. <code class="s">use</code> names a module and lets you drop the front of its path.</p>
+<figure class="code"><figcaption>src/debug/port.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Debug</span><span class="op">::</span><span class="type">Port</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">use</span> <span class="type">Format</span><span class="op">::</span><span class="type">Hex</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fn">send_byte</span><span class="op">(</span><span class="kw">change</span> ports<span class="op">:</span> <span class="type">IoPorts</span><span class="op">,</span> byte<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">X86</span><span class="op">::</span><span class="fn">outb</span><span class="op">(</span>ports<span class="op">,</span> <span class="num">0x3F8</span><span class="op">,</span> byte<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fn">send_hex</span><span class="op">(</span><span class="kw">change</span> ports<span class="op">:</span> <span class="type">IoPorts</span><span class="op">,</span> value<span class="op">:</span> <span class="type">u64</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">        <span class="fn">each</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">15</span><span class="op">,</span> <span class="op">(</span>index<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send_byte</span><span class="op">(</span>ports<span class="op">,</span> <span class="type">Hex</span><span class="op">::</span><span class="fn">digit</span><span class="op">(</span><span class="fn">nibble_at</span><span class="op">(</span>value<span class="op">,</span> <span class="num">15</span> <span class="op">-</span> index<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fn">nibble_at</span><span class="op">(</span>value<span class="op">:</span> <span class="type">u64</span><span class="op">,</span> index<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> index <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">-&gt;</span> <span class="fn">wrap</span><span class="op">(</span>value <span class="op">&gt;&gt;</span> <span class="op">(</span>index <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0x0F</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">use</code> names a module and never a single item. A reader of <code class="s">Hex::digit</code> can always see where it came from.</p>
+<p>The library is modules too, such as <code class="s">Dma</code>, <code class="s">Memory</code>, <code class="s">Log</code> and <code class="s">Gpio</code>. The names in <code class="s">build.ves</code>, the chip module and <code class="s">Board</code> are visible in every file.</p>
+<h2 id="documentation"><a href="#documentation">Documentation</a></h2>
+<p>Ves has no comments. Four tags hold documentation, each above the thing it describes.</p>
+<figure class="code"><figcaption>src/sensors/analog.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">Reads analog inputs through ADC1, one channel at a time.</span>
+</span><span class="ln"><span class="doc">"""</span>
+</span><span class="ln"><span class="kw">module</span> <span class="type">Sensors</span><span class="op">::</span><span class="type">Analog</span> <span class="op">{</span>
+</span><span class="ln">    <span class="doc">@type</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    An ADC1 input pin. The F405 has 16 external channels.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="kw">type</span> <span class="type">Channel</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">15</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@doc</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    The channel wired to the battery divider.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    battery<span class="op">:</span> <span class="type">Channel</span> <span class="op">=</span> <span class="num">4</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">@module</code> stands above a module, <code class="s">@type</code> above a type, <code class="s">@function</code> above a function and <code class="s">@doc</code> above anything else. A tag above the wrong kind of thing stops the build.</p>
+<p><code class="s">h Sensors::Analog</code> in <code class="s">ves debug</code> prints the module with each signature, rule and proven figure beside its text, and an editor shows the same on hover.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="repetition.html"><span>Previous</span>Repetition</a>
+<a class="next" href="registers.html"><span>Next</span>Registers</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

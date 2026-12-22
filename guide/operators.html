@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Every operator and mark, and the order they apply in.">
+<meta property="og:title" content="Operators, Ves guide">
+<meta property="og:description" content="Every operator and mark, and the order they apply in.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Operators, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html" aria-current="page">Operators</a>
+<ul><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#bits">Bits</a></li><li><a href="#comparison-and-logic">Comparison and logic</a></li><li><a href="#marks">Marks</a></li><li><a href="#order">Order</a></li></ul></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Operators</h1>
+<p class="about">Every operator and mark, and the order they apply in.</p>
+<h2 id="arithmetic"><a href="#arithmetic">Arithmetic</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">+</code> <code class="s">-</code> <code class="s">*</code></td>
+<td>The exact range, worked out from both sides.</td>
+</tr>
+<tr>
+<td><code class="s">/</code> <code class="s">%</code></td>
+<td>Quotient and remainder. The divisor must not be zero.</td>
+</tr>
+<tr>
+<td><code class="s">+%</code> <code class="s">-%</code> <code class="s">*%</code></td>
+<td>Wraps around the type of the left side.</td>
+</tr>
+<tr>
+<td><code class="s">+\|</code> <code class="s">-\|</code> <code class="s">*\|</code></td>
+<td>Stops at the ends of the type of the left side.</td>
+</tr>
+<tr>
+<td><code class="s">-x</code></td>
+<td>Negation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bits"><a href="#bits">Bits</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">&amp;</code> <code class="s">\|</code> <code class="s">^</code></td>
+<td>And, or, exclusive or.</td>
+</tr>
+<tr>
+<td><code class="s">&lt;&lt;</code></td>
+<td>Shifts left and drops the bits shifted out.</td>
+</tr>
+<tr>
+<td><code class="s">&gt;&gt;</code></td>
+<td>Shifts right. A signed value keeps its sign.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="comparison-and-logic"><a href="#comparison-and-logic">Comparison and logic</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">==</code> <code class="s">!=</code> <code class="s">&lt;</code> <code class="s">&lt;=</code> <code class="s">&gt;</code> <code class="s">&gt;=</code></td>
+<td>A <code class="s">bool</code>. A comparison never chains.</td>
+</tr>
+<tr>
+<td><code class="s">and</code> <code class="s">or</code> <code class="s">not</code></td>
+<td>Join conditions. <code class="s">and</code> and <code class="s">or</code> need parentheses when they meet.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="marks"><a href="#marks">Marks</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">?</code></td>
+<td>Before a rule.</td>
+</tr>
+<tr>
+<td><code class="s">!</code></td>
+<td>Before a promise about a result.</td>
+</tr>
+<tr>
+<td><code class="s">$</code></td>
+<td>Before a block of claims.</td>
+</tr>
+<tr>
+<td><code class="s">-&gt;</code></td>
+<td>Before the body of a short function, the result of a row, or the type of a choice.</td>
+</tr>
+<tr>
+<td><code class="s">::</code></td>
+<td>Between a module or type and its member.</td>
+</tr>
+<tr>
+<td><code class="s">.</code></td>
+<td>Between a value and its field.</td>
+</tr>
+<tr>
+<td><code class="s">..</code></td>
+<td>Between the ends of a range, both included. In an array pattern, the rest.</td>
+</tr>
+<tr>
+<td><code class="s">^name</code></td>
+<td>In a pattern, the value that <code class="s">name</code> already holds.</td>
+</tr>
+<tr>
+<td><code class="s">_</code></td>
+<td>In a pattern, anything.</td>
+</tr>
+<tr>
+<td><code class="s">~</code></td>
+<td>In a generator, puts a value into quoted code.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ves has no <code class="s">++</code>, <code class="s">--</code> or <code class="s">+=</code>.</p>
+<h2 id="order"><a href="#order">Order</a></h2>
+<p>From the tightest to the loosest:</p>
+<ol>
+<li>A call <code class="s">f(x)</code>, a path <code class="s">A::b</code>, a field <code class="s">a.b</code>, an index <code class="s">a[i]</code></li>
+<li>Negation <code class="s">-x</code></li>
+<li><code class="s">x as T</code></li>
+<li><code class="s">*</code> <code class="s">/</code> <code class="s">%</code> <code class="s">*%</code> <code class="s">*|</code></li>
+<li><code class="s">+</code> <code class="s">-</code> <code class="s">+%</code> <code class="s">-%</code> <code class="s">+|</code> <code class="s">-|</code></li>
+<li>The range <code class="s">a..b</code></li>
+<li>Comparisons</li>
+<li><code class="s">not</code></li>
+<li><code class="s">and</code></li>
+<li><code class="s">or</code></li>
+</ol>
+<p>The bit operators stand outside this order. Beside a comparison, an arithmetic operator or a different bit operator they need parentheses:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln">flags<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0x81</span>
+</span><span class="ln hit">top_set<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
+</span></code></pre><p class="stop">The build stops on line 2 with <a href="../guide/errors.html#V0505">V0505</a>, operators that need parentheses between them.</p></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="keywords.html"><span>Previous</span>Keywords</a>
+<a class="next" href="claims.html"><span>Next</span>Claims</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="What a caller must make true, what a function promises, and the claims that become limits.">
+<meta property="og:title" content="Contracts, Ves guide">
+<meta property="og:description" content="What a caller must make true, what a function promises, and the claims that become limits.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Contracts, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html" aria-current="page">Contracts</a>
+<ul><li><a href="#what-the-caller-must-make-true">What the caller must make true</a></li><li><a href="#what-the-function-promises">What the function promises</a></li><li><a href="#claims">Claims</a></li><li><a href="#rules-on-state">Rules on state</a></li></ul></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Contracts</h1>
+<p class="about">What a caller must make true, what a function promises, and the claims that become limits.</p>
+<h2 id="what-the-caller-must-make-true"><a href="#what-the-caller-must-make-true">What the caller must make true</a></h2>
+<p><code class="s">?</code> on a function is a rule on its parameters. It holds at every call.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ordered</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">-&gt;</span> later <span class="op">&gt;=</span> earlier
+</span><span class="ln">
+</span><span class="ln"><span class="fn">elapsed</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> <span class="fn">ordered</span><span class="op">(</span>earlier<span class="op">,</span> later<span class="op">)</span> <span class="op">-&gt;</span> later <span class="op">-</span> earlier
+</span></code></pre></figure>
+<p>A rule may be an expression or a pure function that gives a <code class="s">bool</code>. The build proves it at each call. A call with known values that breaks it stops at once:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln hit">middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span><span class="num">40</span><span class="op">,</span> <span class="num">20</span><span class="op">)</span>
+</span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0413">V0413</a>, a call whose known values break a <code class="s">?</code> rule.</p></figure>
+<p>A call the build can't prove stops too. Splitting on the value supplies the proof:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Halfway</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">input</span> lows<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">lows</span><span class="op">(</span>low<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> low <span class="op">{</span>
+</span><span class="ln hit">            <span class="num">0</span><span class="op">..</span><span class="num">1000</span> <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span>low<span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
+</span><span class="ln">            _ <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="num">1000</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="what-the-function-promises"><a href="#what-the-function-promises">What the function promises</a></h2>
+<p><code class="s">!</code> after the result type is a promise about the result. Callers may rely on it, and the build proves it against the body.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">headroom</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">Percent</span> <span class="mark">!</span> result <span class="op">+</span> level <span class="op">==</span> <span class="num">100</span> <span class="op">-&gt;</span> <span class="num">100</span> <span class="op">-</span> level
+</span></code></pre></figure>
+<p>A bare range after <code class="s">!</code> means the result lies in it, as <code class="s">! low..high</code> does above. A range with fixed ends goes in the result type.</p>
+<h2 id="claims"><a href="#claims">Claims</a></h2>
+<p>A <code class="s">$</code> block after a declaration holds every claim about how it is built, placed and checked, one on each line.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
+</span><span class="ln">    <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">public</span>
+</span><span class="ln">    <span class="claim">region</span> iram
+</span><span class="ln">    <span class="claim">cycles</span> <span class="num">40</span>
+</span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">region iram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are limits, and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.</p>
+<p>You do not have to work the figures out. <code class="s">ves costs</code> measures them and writes them into the block. From then on a change that costs more fails until <code class="s">ves costs --accept</code> takes the new figures.</p>
+<p><a href="claims.html">Claims</a> lists every entry and where it may stand.</p>
+<h2 id="rules-on-state"><a href="#rules-on-state">Rules on state</a></h2>
+<p>A reactor may hold a rule over its own state. It must hold after every reaction.</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Governor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">ghost</span> <span class="kw">var</span> received<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">input</span> requests<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln">    <span class="mark">?</span> target <span class="op">&lt;=</span> <span class="num">3000</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">requests</span><span class="op">(</span>request<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        received <span class="op">=</span> received <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        target <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>request<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln hit">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 12 with <a href="../guide/errors.html#V1505">V1505</a>, a rule on a reactor's state not proven after a reaction.</p></figure>
+<p><code class="s">clamp</code> limits <code class="s">target</code> to 4000, and the rule asks for 3000. A <code class="s">ghost var</code> exists only for proofs and takes no bytes in the image.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="functions.html"><span>Previous</span>Functions</a>
+<a class="next" href="branching.html"><span>Next</span>Branching and patterns</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

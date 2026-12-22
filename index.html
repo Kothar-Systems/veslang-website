@@ -4,1141 +4,394 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Ves, a language for firmware and drivers</title>
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Ves is a language for firmware, drivers, kernels and boot code.">
+<meta property="og:title" content="Ves, a language for firmware you can&#x27;t go back and fix">
+<meta property="og:description" content="Ves is a language for firmware, drivers, kernels and boot code.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Ves, a language for firmware you can&#x27;t go back and fix</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="kind-front">
+<body class="page-index">
+<a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
-<span class="mark" aria-hidden="true">
-<i></i>
-<i class="on"></i>
-<i></i>
-<i class="on"></i>
-<i></i>
-<i class="on"></i>
-<i class="on"></i>
-<i></i>
-<i></i>
-<i class="on"></i>
-<i class="on"></i>
-<i></i>
-<i></i>
-<i class="on"></i>
-<i></i>
-<i class="on"></i>
-<i></i>
-<i class="on"></i>
-<i class="on"></i>
-<i class="on"></i>
-<i></i>
-<i></i>
-<i class="on"></i>
-<i class="on"></i>
-</span>
-<span class="name">Ves</span>
-</a>
-<nav>
-<a href="docs.html">Docs</a>
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
 <a href="targets.html">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
-<a href="streams.html">DMA streams</a>
-<a href="philosophy.html">Philosophy</a>
 <a href="sponsor.html">Sponsor</a>
 </nav>
 </div>
 </header>
-<section class="sky">
+<div class="sky">
 <div class="wrap">
-<h1>Firmware for machines nobody can reach.</h1>
-</div>
-</section>
-
-<main class="wrap">
-
-<div class="lede">
-<p class="big">A register, a machine instruction and a DMA transfer each have a form in Ves, and
-the build checks every one before it writes an image.</p>
-<p>Ves is a language for drivers, kernels, boot code and board firmware. It is being built to
-write the firmware of sensors, drones and robots that explore other planets, where nobody
-attaches a debugger.</p>
-<p>The compiler is written in Ves and uses no LLVM, assembler, linker or libc.</p>
-<div class="figures">
-<div><b>32</b><span>targets, from the ATmega328P to UEFI on AArch64</span></div>
-<div><b>304 bytes</b><span>hello for x86-64 Linux, the whole file</span></div>
-<div><b>708 bytes</b><span>a UART driver for the SiFive E</span></div>
-<div><b>2.0 s</b><span>for the compiler to build its 19,291 lines</span></div>
+<h1>A language for firmware you can't go back and fix</h1>
+<p class="lead">Ves works out the range of every number, the owner of every device and the time of
+every reaction while it builds, and stops when one is wrong. It is being built to write the
+firmware of sensors, drones and robots that explore other planets.</p>
+<p class="go"><a class="button" href="guide/index.html">Read the guide</a>
+<a href="targets.html">See what it runs on</a></p>
 </div>
 </div>
 
-<section class="sec" id="hardware">
-<div class="head">
-<h2>The chip's operations as plain code</h2>
-<p>C has no form of its own for what a chip does. A register field is a mask and a shift, an
-instruction is a string with a list of clobbered registers, and a DMA transfer is a run of
-register writes.</p>
+<main id="main">
+
+<section class="show">
+<div class="wrap">
+<div class="tabs">
+<input type="radio" name="tab" id="tab-1" checked>
+<label for="tab-1">Blinky</label>
+<input type="radio" name="tab" id="tab-2">
+<label for="tab-2">DMA</label>
+<input type="radio" name="tab" id="tab-3">
+<label for="tab-3">Registers</label>
+<input type="radio" name="tab" id="tab-4">
+<label for="tab-4">Motor control</label>
+
+<div class="pane">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> lit <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        lit <span class="op">=</span> <span class="kw">not</span> lit
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl>
+<dt><code class="s">owns</code></dt>
+<dd>The reactor takes the pin. Nothing else in the program can reach it.</dd>
+<dt><code class="s">on every 500ms</code></dt>
+<dd>The schedule. The build sets up the timer, the clock and the pin.</dd>
+<dt><code class="s">when</code></dt>
+<dd>The only branch. Leaving a case out stops the build.</dd>
+</dl>
 </div>
 
-<div class="row" id="dma">
-<div class="say">
-<h3>A DMA transfer is an assignment</h3>
-<p>On each update event of TIM5 the DMA engine of the chip copies the counter of TIM2 into the
-next item of <code>stamps</code>, beside the processor, with no interrupt.</p>
-<p>The compiler builds this form for the STM32F405. <code>ves debug</code> runs it against a
-model of the chip's DMA engine, and <code>ves release</code> writes an image of 4,148 bytes. No
-stream has run on a chip yet.</p>
-<p>The page on <a href="streams.html">DMA streams</a> maps the two lines onto the registers.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">In Ves</div>
-<pre><code>s = on tim5_update
-    stamps = uint32.at(tim2 + 0x24)</code></pre>
-</div>
-<div class="panel">
-<div class="bar">In C, for the STM32F405</div>
-<pre><code>DMA1_Stream0-&gt;PAR = (uint32_t)&amp;TIM2-&gt;CNT;
-DMA1_Stream0-&gt;M0AR = (uint32_t)stamps;
-DMA1_Stream0-&gt;NDTR = 8;
-DMA1_Stream0-&gt;CR = (6u &lt;&lt; DMA_SxCR_CHSEL_Pos)
-                 | DMA_SxCR_MSIZE_1
-                 | DMA_SxCR_PSIZE_1
-                 | DMA_SxCR_MINC;
-DMA1_Stream0-&gt;CR |= DMA_SxCR_EN;</code></pre>
-</div>
-</div>
-<div class="panel">
-<div class="bar">ves debug --target thumb-bare-stm32f405 sample.ves</div>
-<pre class="out"><code>1000
-1000
-1000
-1000
-1000
-1000
-1000</code></pre>
-</div>
-</div>
+<div class="pane">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">console_ring<span class="op">:</span> <span class="type">Ring</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Console</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
+</span><span class="ln">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DmaChannel</span> <span class="op">=</span> dma1_stream1
+</span><span class="ln">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> console_ring
+</span><span class="ln">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DmaToken</span>
+</span><span class="ln">    <span class="kw">output</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
+</span><span class="ln hit">        receive <span class="op">=</span> <span class="type">Dma</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">half</span> <span class="fn">receive</span><span class="op">(</span>lower<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="fn">each</span><span class="op">(</span>lower<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">full</span> <span class="fn">receive</span><span class="op">(</span>upper<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span></code></pre></figure>
+<dl>
+<dt><code class="s">Dma::circular</code></dt>
+<dd>Starts a transfer that never stops, and holds the ring while it runs.</dd>
+<dt><code class="s">on dma half</code></dt>
+<dd>Runs when DMA has filled the first 32 bytes, with those bytes lent as a view.</dd>
+<dt><code class="s">untrusted u8</code></dt>
+<dd>A received byte can't be an index or a size until something checks it.</dd>
+</dl>
 </div>
 
-<div class="row" id="driver">
-<div class="say">
-<h3>A device register is a record</h3>
-<p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
-the manual of the chip draws them. The marked lines read <code>full</code>, write
-<code>data</code> and set <code>txen</code>, and the program holds no shift and no mask.</p>
-<p>The image is 708 bytes and prints on QEMU's SiFive E machine.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">uart.ves</div>
-<pre><code>use board
-
-txdata = { data uint8, unused bits(23) unsigned, full bool } little
-txctrl = {
-    txen bool
-    nstop bool
-    unused bits(14) unsigned
-    txcnt bits(3) unsigned
-    rest bits(13) unsigned
-} little
-
-uart0 = address(0x10013000)
-
-send(b uint8) =
-    <b>while txdata.at(uart0).full</b>
-    <b>txdata.at(uart0).data = b</b>
-
-say(n address, s [uint8; n]) =
-    i = address(0)
-    while i &lt; n
-        send(s[i])
-        i = i + 1
-
-main() =
-    <b>txctrl.at(uart0 + 0x08).txen = true</b>
-    say("hello from the uart\n")</code></pre>
-</div>
-<div class="bits" style="--n: 16">
-<p class="title">txdata at 0x10013000</p>
-<div class="row">
-<div class="f set" style="--w: 1"><b>full</b><i>31</i></div>
-<div class="f res" style="--w: 15"><b>unused</b><i>30:16</i></div>
-</div>
-<div class="row">
-<div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
-</div>
-<p class="title">txctrl at 0x10013008</p>
-<div class="row">
-<div class="f res" style="--w: 13"><b>rest</b><i>31:19</i></div>
-<div class="f" style="--w: 3"><b>txcnt</b><i>18:16</i></div>
-</div>
-<div class="row">
-<div class="f res" style="--w: 14"><b>unused</b><i>15:2</i></div>
-<div class="f" style="--w: 1"><b>nstop</b><i>1</i></div>
-<div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
-</div>
-</div>
-<div class="panel">
-<div class="bar">qemu-system-riscv32 -M sifive_e</div>
-<pre class="out"><code>hello from the uart</code></pre>
-</div>
-</div>
+<div class="pane">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Usart</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln">    status<span class="op">:</span> <span class="type">UsartStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln hit">    data<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>received
+</span><span class="ln">    outgoing<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">write</span>
+</span><span class="ln">    baud<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">write</span>
+</span><span class="ln">    control<span class="op">:</span> <span class="type">UsartControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
+</span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
+</span><span class="ln">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln hit">
+</span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    usart
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl>
+<dt><code>read after status.received</code></dt>
+<dd>Reading the register before a wait on that flag stops the build.</dd>
+<dt><code class="s">Usart in Off</code></dt>
+<dd>A state of the device as a type. The build proves that the function turns it on.</dd>
+<dt><code class="s">take</code></dt>
+<dd>Moves the device in. The caller gets it back running.</dd>
+</dl>
 </div>
 
-<div class="row" id="instruction">
-<div class="say">
-<h3>A machine instruction is a line of code</h3>
-<p>A register is a value of the type <code>reg(target.word)</code>, as wide as an address of the
-target. The build gives each operand a free
-register, and each line of the block is one instruction from the table of the target.</p>
-<p>The <code>check</code> under the function runs before each build. The program prints 42.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">add3.ves</div>
-<pre><code>use out
-
-add3(a address, b address, c address) = address
-    <b>asm(x reg(target.word) = a, y reg(target.word) = b, z reg(target.word) = c)</b>
-        <b>add x, y</b>
-        <b>add x, z</b>
-        <b>x</b>
-
-check add3(1, 2, 3) == 6
-
-main() =
-    out.nat(uint64(add3(40, 1, 1)))
-    out.text("\n")</code></pre>
-</div>
-</div>
-</div>
-</section>
-
-<section class="sec" id="checks">
-<div class="head">
-<h2>Checked before it leaves</h2>
-<p>Before <code>ves release</code> writes an image, it calls each function on small values of
-its parameter types. A type of 8 bits has 256 values, and the build tries each one.</p>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>A sum that does not fit stops the build</h3>
-<p>In C, 250 + 10 in a <code>uint8_t</code> is 4, and GCC builds it with no warning under
-<code>-Wall -Wextra</code>.</p>
-<p>Ves calls <code>raise</code> on all 256 values, stops at 246 and writes no image.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">level.ves</div>
-<pre><code>use out
-
-raise(level uint8) = uint8
-    <b>level + 10</b>
-
-main() =
-    out.nat(uint64(raise(250)))
-    out.text("\n")</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves release level.ves</div>
-<pre class="out err"><code>level.ves:4:11: fault: the result does not fit in uint8, when the checks call raise with level = 246
-        level + 10
-              ^</code></pre>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>The report says proven or tested</h3>
-<p>A <code>uint8</code> has 256 values, so <code>half_up</code> is proven. A <code>uint32</code>
-has 4,294,967,296, so the build tries six and reports <code>triple</code> as tested.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">proven.ves</div>
-<pre><code>use out
-
-half_up(x uint8) = uint8
-    x / 2 + 1
-
-triple(x uint32) = uint64
-    uint64(x) * 3
-
-main() =
-    out.nat(uint64(half_up(255)))
-    out.text("\n")
-    out.nat(triple(4))
-    out.text("\n")</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug --test proven.ves</div>
-<pre class="out"><code>proven.ves:3:1: half_up proven over 256 cases
-proven.ves:6:1: triple tested on 6 cases
-proven.ves:9:1: set aside, main reaches the ground
-1 proven, 3 tested, 16 functions tried on small values, 13 set aside</code></pre>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>A fault names the rule, the value and the call</h3>
-<p>A rule is a test with a name. <code>ves debug</code> tests every rule on every step, and
-<code>ves release</code> writes an image with no rule tests.</p>
-<p>The <a href="philosophy.html">philosophy</a> page sets six faults of embedded C beside what
-Ves does with the same program.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">half.ves</div>
-<pre><code>use out
-
-even(x uint32) ? x % 2 == 0
-
-half(x uint32) = uint32
-    <b>? even(x)</b>
-    x / 2
-
-main() =
-    out.nat(uint64(half(10)))
-    out.text("\n")
-    <b>_ = half(7)</b></code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug half.ves</div>
-<pre class="out err"><code>5
-half.ves:6:11: fault: a call to half breaks its rules with x = 7
-        ? even(x)
-              ^
-half.ves:12:13: the call is here
-        _ = half(7)
-                ^</code></pre>
-</div>
+<div class="pane">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">Pwm</span> <span class="op">=</span> motor_pwm
+</span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
+</span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">var</span> settings<span class="op">:</span> <span class="type">Settings</span>
+</span><span class="ln">    <span class="kw">ghost</span> <span class="kw">var</span> received<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="kw">input</span> commands<span class="op">:</span> <span class="type">Command</span>
+</span><span class="ln hit">    <span class="mark">?</span> measured <span class="op">&lt;=</span> <span class="type">Speed</span><span class="op">::</span>high
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        settings <span class="op">=</span> <span class="type">Settings</span><span class="op">::</span><span class="fn">recover</span><span class="op">(</span>storage<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">commands</span><span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        received <span class="op">=</span> received <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln">            <span class="type">Stop</span> <span class="op">-&gt;</span> target <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">            <span class="type">Run</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">-&gt;</span> target <span class="op">=</span> speed
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">priority</span> <span class="num">2</span>
+</span><span class="ln hit">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="fn">min</span><span class="op">(</span>target<span class="op">,</span> settings<span class="op">.</span>limit<span class="op">)</span> <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">priority</span> <span class="num">4</span>
+</span><span class="ln hit">        <span class="claim">cycles</span> <span class="num">4000</span>
+</span><span class="ln hit">        <span class="claim">stack</span> <span class="num">256</span>
+</span><span class="ln hit">        <span class="claim">energy</span> <span class="num">2uJ</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl>
+<dt><code>? measured &lt;= Speed::high</code></dt>
+<dd>A rule on the state of the reactor. It holds after every reaction.</dd>
+<dt><code class="s">deadline 500us</code></dt>
+<dd>The longest time from the arrival of a command to the end of the reaction.</dd>
+<dt><code class="s">cycles</code> <code class="s">stack</code> <code class="s">energy</code></dt>
+<dd>Limits. A change that goes over one stops the build.</dd>
+</dl>
 </div>
 </div>
 </div>
 </section>
 
-<section class="sec" id="debugger">
+<section class="band paper">
+<div class="wrap">
 <div class="head">
-<h2>A debugger that steps back</h2>
-<p><code>ves debug</code> runs the program in the runner, which records the bytes each statement
-overwrites.</p>
+<h2>What goes wrong in C, and what Ves does</h2>
+<p>Each row has its code and its error on the page <a href="why.html">Why Ves</a>.</p>
 </div>
-
-<div class="row">
-<div class="say">
-<h3>Change a function at a stop and run again</h3>
-<p>The session stops at <code>run.stop()</code> with <code>sum</code> at 14, takes a new
-<code>square</code>, goes back 15 statements and runs again. The first run adds 1, 4 and 9, and
-the second adds 2, 3 and 4.</p>
-<p>The runner works on the build machine. Debug on the board over a wire is stage 24 of the
-plan.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">count.ves</div>
-<pre><code>use out
-use run
-
-square(x uint32) = uint32
-    y = x * x
-    y
-
-main() =
-    sum = uint32(0)
-    k = uint32(1)
-    while k &lt;= 3
-        sum = sum + square(k)
-        k = k + 1
-    <b>run.stop()</b>
-    out.nat(uint64(sum))
-    out.text("\n")</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug count.ves</div>
-<table class="session">
-<tr><th>Typed</th><th>Printed</th></tr>
-<tr><td></td><td>stop at count.ves:14</td></tr>
-<tr><td>sum</td><td>14</td></tr>
-<tr><td>square(x uint32) = uint32
-    x + 1</td><td></td></tr>
-<tr><td>back 40</td><td>the record ends 15 steps back from here
-stop at count.ves:9</td></tr>
-<tr><td>go</td><td>stop at count.ves:14</td></tr>
-<tr><td>sum</td><td>9</td></tr>
-</table>
-</div>
-</div>
-</div>
-</section>
-
-<section class="sec" id="image">
-<div class="head">
-<h2>The compiler writes the whole image</h2>
-<p>It writes the machine code and the ELF, UF2, ESP, Intel HEX and PE files itself, so an image
-needs nothing beside itself.</p>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>Hello, all 304 bytes</h3>
-<p>An ELF header of 64 bytes, one program header of 56 bytes, 171 bytes of code and the six
-bytes of the text.</p>
-<p>GCC 14.2 with no libc writes 600 bytes for the same program, and with static glibc 676,288.
-The <a href="benchmarks.html">benchmarks</a> hold the commands, run times against GCC and the
-size of four examples on every target.</p>
-</div>
-<div class="show">
-<div class="image">
-<div class="hex">
-<s>0000</s>
-<i class="eh">7f</i>
-<i class="eh">45</i>
-<i class="eh">4c</i>
-<i class="eh">46</i>
-<i class="eh">02</i>
-<i class="eh">01</i>
-<i class="eh">01</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<s></s>
-<i class="eh">.</i>
-<i class="eh">E</i>
-<i class="eh">L</i>
-<i class="eh">F</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<s>0010</s>
-<i class="eh">02</i>
-<i class="eh">00</i>
-<i class="eh">3e</i>
-<i class="eh">00</i>
-<i class="eh">01</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">78</i>
-<i class="eh">00</i>
-<i class="eh">40</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<s></s>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">&gt;</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">x</i>
-<i class="eh">.</i>
-<i class="eh">@</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<s>0020</s>
-<i class="eh">40</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<s></s>
-<i class="eh">@</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<s>0030</s>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">40</i>
-<i class="eh">00</i>
-<i class="eh">38</i>
-<i class="eh">00</i>
-<i class="eh">01</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<i class="eh">00</i>
-<s></s>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">@</i>
-<i class="eh">.</i>
-<i class="eh">8</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<i class="eh">.</i>
-<s>0040</s>
-<i class="ph">01</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">07</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<s></s>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<s>0050</s>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">40</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">40</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<s></s>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">@</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">@</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<s>0060</s>
-<i class="ph">30</i>
-<i class="ph">01</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">38</i>
-<i class="ph">01</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<s></s>
-<i class="ph">0</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">8</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<s>0070</s>
-<i class="ph">00</i>
-<i class="ph">10</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="ph">00</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">e7</i>
-<i class="co">e8</i>
-<i class="co">98</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<s></s>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="ph">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>0080</s>
-<i class="co">e8</i>
-<i class="co">09</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">31</i>
-<i class="co">ff</i>
-<i class="co">b8</i>
-<i class="co">e7</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">0f</i>
-<i class="co">05</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">1</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<s>0090</s>
-<i class="co">3d</i>
-<i class="co">93</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">e8</i>
-<i class="co">01</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">c3</i>
-<i class="co">55</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">e5</i>
-<i class="co">48</i>
-<s></s>
-<i class="co">=</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">U</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<s>00a0</s>
-<i class="co">83</i>
-<i class="co">ec</i>
-<i class="co">08</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<i class="co">45</i>
-<i class="co">f8</i>
-<i class="co">50</i>
-<i class="co">57</i>
-<i class="co">5e</i>
-<i class="co">5f</i>
-<i class="co">b9</i>
-<i class="co">06</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">E</i>
-<i class="co">.</i>
-<i class="co">P</i>
-<i class="co">W</i>
-<i class="co">^</i>
-<i class="co">_</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>00b0</s>
-<i class="co">f3</i>
-<i class="co">a4</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<i class="co">7d</i>
-<i class="co">f8</i>
-<i class="co">be</i>
-<i class="co">06</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">e8</i>
-<i class="co">02</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">}</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>00c0</s>
-<i class="co">c9</i>
-<i class="co">c3</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">f8</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">f1</i>
-<i class="co">bf</i>
-<i class="co">01</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">be</i>
-<i class="co">01</i>
-<i class="co">00</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>00d0</s>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">45</i>
-<i class="co">31</i>
-<i class="co">c0</i>
-<i class="co">45</i>
-<i class="co">31</i>
-<i class="co">c9</i>
-<i class="co">31</i>
-<i class="co">d2</i>
-<i class="co">52</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">c2</i>
-<i class="co">e8</i>
-<i class="co">05</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">E</i>
-<i class="co">1</i>
-<i class="co">.</i>
-<i class="co">E</i>
-<i class="co">1</i>
-<i class="co">.</i>
-<i class="co">1</i>
-<i class="co">.</i>
-<i class="co">R</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>00e0</s>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">48</i>
-<i class="co">83</i>
-<i class="co">c4</i>
-<i class="co">08</i>
-<i class="co">c3</i>
-<i class="co">55</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">e5</i>
-<i class="co">53</i>
-<i class="co">48</i>
-<i class="co">8b</i>
-<i class="co">5d</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">U</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">S</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">]</i>
-<s>00f0</s>
-<i class="co">10</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">f8</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">f7</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">d6</i>
-<i class="co">48</i>
-<i class="co">89</i>
-<i class="co">ca</i>
-<i class="co">4d</i>
-<i class="co">89</i>
-<i class="co">c2</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">M</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<s>0100</s>
-<i class="co">4d</i>
-<i class="co">89</i>
-<i class="co">c8</i>
-<i class="co">49</i>
-<i class="co">89</i>
-<i class="co">d9</i>
-<i class="co">0f</i>
-<i class="co">05</i>
-<i class="co">eb</i>
-<i class="co">07</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<i class="co">65</i>
-<i class="co">f8</i>
-<i class="co">5b</i>
-<i class="co">5d</i>
-<s></s>
-<i class="co">M</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">I</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">e</i>
-<i class="co">.</i>
-<i class="co">[</i>
-<i class="co">]</i>
-<s>0110</s>
-<i class="co">c3</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<i class="co">65</i>
-<i class="co">f8</i>
-<i class="co">5b</i>
-<i class="co">5d</i>
-<i class="co">c3</i>
-<i class="co">48</i>
-<i class="co">8d</i>
-<i class="co">05</i>
-<i class="co">11</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">00</i>
-<i class="co">48</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">e</i>
-<i class="co">.</i>
-<i class="co">[</i>
-<i class="co">]</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">.</i>
-<i class="co">H</i>
-<s>0120</s>
-<i class="co">89</i>
-<i class="co">38</i>
-<i class="co">c3</i>
-<i class="pa">00</i>
-<i class="pa">00</i>
-<i class="pa">00</i>
-<i class="pa">00</i>
-<i class="pa">00</i>
-<i class="tx">68</i>
-<i class="tx">65</i>
-<i class="tx">6c</i>
-<i class="tx">6c</i>
-<i class="tx">6f</i>
-<i class="tx">0a</i>
-<i class="pa">00</i>
-<i class="pa">00</i>
-<s></s>
-<i class="co">.</i>
-<i class="co">8</i>
-<i class="co">.</i>
-<i class="pa">.</i>
-<i class="pa">.</i>
-<i class="pa">.</i>
-<i class="pa">.</i>
-<i class="pa">.</i>
-<i class="tx">h</i>
-<i class="tx">e</i>
-<i class="tx">l</i>
-<i class="tx">l</i>
-<i class="tx">o</i>
-<i class="tx">.</i>
-<i class="pa">.</i>
-<i class="pa">.</i>
-</div>
-<div class="key">
-<table>
-<tr><td class="eh">ELF header</td><td class="num">64</td></tr>
-<tr><td class="ph">Program header</td><td class="num">56</td></tr>
-<tr><td class="co">Code</td><td class="num">171</td></tr>
-<tr><td class="tx">hello and a line break</td><td class="num">6</td></tr>
-<tr><td class="pa">Padding</td><td class="num">7</td></tr>
-<tr><td>Bytes</td><td class="num">304</td></tr>
-</table>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row" id="targets">
-<div class="say">
-<h3>32 targets from one compiler</h3>
-<p>Hello printed on 26 of them, on this machine or under QEMU 10. The other six equal stored
-images byte for byte, and no test has run their code.</p>
-<p>The <a href="targets.html">targets</a> page lists each one with its image format and how it
-was run.</p>
-</div>
-<div class="show">
-<table>
-<tr><th>Family</th><th>Boards and machines</th><th class="num">Hello, bytes</th></tr>
-<tr><td>Linux</td><td>x86-64, x86 32 bit, RV64, RV32, AArch64, Arm</td>
-<td class="num">304 to 696</td></tr>
-<tr><td>RISC-V</td><td>SiFive E, ESP32-C3, ESP32-C6, Pico 2, QEMU virt</td>
-<td class="num">672 to 2,560</td></tr>
-<tr><td>Cortex-M</td><td>micro:bit, STM32F100, STM32F405, Pico, Pico 2, two Arm boards</td>
-<td class="num">604 to 2,048</td></tr>
-<tr><td>Cortex-A and R</td><td>Raspberry Pi 2 and 4, Zynq-7000, Cortex-R52, QEMU virt</td>
-<td class="num">636 to 776</td></tr>
-<tr><td>AVR</td><td>ATmega328P, ATmega2560</td><td class="num">1,152 to 1,160</td></tr>
-<tr><td>PC boot</td><td>BIOS at 16, 32 and 64 bits, UEFI on three processors</td>
-<td class="num">1,024 to 2,560</td></tr>
+<div class="scroll">
+<table class="versus">
+<tr><th>Fault</th><th>In C</th><th>In Ves</th></tr>
+<tr><td><a href="why.html#range">A number too big for its type</a></td>
+<td>250 + 10 in a <code class="s">uint8_t</code> is 4, with no warning.</td>
+<td>The build stops and gives both ranges.</td></tr>
+<tr><td><a href="why.html#units">Two units mixed</a></td>
+<td>Both are <code class="s">double</code>, so the sum compiles.</td>
+<td>A number carries its unit, and the build stops.</td></tr>
+<tr><td><a href="why.html#dma">A buffer read during DMA</a></td>
+<td>It compiles, and gives old bytes or new ones.</td>
+<td>The transfer holds the buffer until it ends.</td></tr>
+<tr><td><a href="why.html#shared">A variable shared with an interrupt</a></td>
+<td>An update is lost now and then.</td>
+<td>State has one owner. Sharing takes an <code class="s">atomic</code>.</td></tr>
+<tr><td><a href="why.html#wait">A device that never answers</a></td>
+<td>The loop runs forever.</td>
+<td>Every wait has a limit in cycles.</td></tr>
+<tr><td><a href="why.html#case">A case left out</a></td>
+<td>A warning, if it is turned on.</td>
+<td>The build stops and names the case.</td></tr>
+<tr><td><a href="why.html#held">Something never given back</a></td>
+<td>It leaks on one path.</td>
+<td>The build stops where that path ends.</td></tr>
 </table>
 </div>
 </div>
 </section>
 
-<section class="sec" id="state">
+<section class="band">
+<div class="wrap">
 <div class="head">
-<h2>State of the work</h2>
-<p>Ves is closed source and has no release. Every figure on this site was measured on 18
-December 2026 on a Ryzen 7 8845HS under Debian 13, with QEMU 10.0 and GCC 14.2.</p>
+<h2>Targets</h2>
+<p>The compiler writes images for 32 targets today. It works on 26 of them. The
+<a href="targets.html">targets</a> page lists each one, and the architectures that come next.</p>
 </div>
+<div class="scroll"><table class="targets">
+<tr><th>Architecture</th><th>Works</th><th>Builds, not run yet</th></tr>
+<tr><td>x86</td><td>Linux at 64 and 32 bits, UEFI, and BIOS at 64, 32 and 16 bits</td><td></td></tr>
+<tr><td>Arm Cortex-M</td><td>micro:bit, STM32F100, STM32F405, Cortex-M33, Cortex-M55</td><td>Pico, Pico 2</td></tr>
+<tr><td>Arm Cortex-A and R, 32 bit</td><td>Linux, Raspberry Pi 2, Zynq-7000, Cortex-R52</td><td></td></tr>
+<tr><td>AArch64</td><td>Linux, UEFI, Raspberry Pi 4, Cortex-A53</td><td></td></tr>
+<tr><td>RISC-V, 32 bit</td><td>Linux, SiFive E, generic RV32</td><td>ESP32-C3, ESP32-C6, Pico 2</td></tr>
+<tr><td>RISC-V, 64 bit</td><td>Linux, generic RV64</td><td>UEFI</td></tr>
+<tr><td>AVR</td><td>Arduino Uno, Arduino Mega</td><td></td></tr>
+</table></div>
+</div>
+</section>
 
-<div class="row">
-<div class="say">
-<h3>Built</h3>
+<section class="band deep">
+<div class="wrap">
+<div class="head">
+<h2>The guide</h2>
+<p>The whole language in order, with example programs, every keyword and every error code.</p>
 </div>
-<div class="show">
+<div class="chapters">
+<div>
+<h3>Start</h3>
 <ul>
-<li>The compiler, 19,291 lines of Ves, which builds itself to the same bytes.</li>
-<li>The runner and its debugger.</li>
-<li>Checks that call each function on small values before a build.</li>
-<li>Tasks, agents and threads.</li>
-<li>Streams on the DMA engine of the STM32F405, in the runner's model.</li>
-<li>Images for 32 targets.</li>
+<li><a href="guide/index.html">Introduction</a></li>
+<li><a href="guide/first-program.html">A first program</a></li>
+<li><a href="guide/projects.html">Projects</a></li>
+</ul>
+</div>
+<div>
+<h3>Language</h3>
+<ul>
+<li><a href="guide/values.html">Values</a></li>
+<li><a href="guide/numbers.html">Numbers</a></li>
+<li><a href="guide/types.html">Types</a></li>
+<li><a href="guide/functions.html">Functions</a></li>
+<li><a href="guide/contracts.html">Contracts</a></li>
+<li><a href="guide/branching.html">Branching and patterns</a></li>
+<li><a href="guide/repetition.html">Repetition</a></li>
+<li><a href="guide/modules.html">Modules</a></li>
+</ul>
+</div>
+<div>
+<h3>Hardware</h3>
+<ul>
+<li><a href="guide/registers.html">Registers</a></li>
+<li><a href="guide/boards.html">Chips and boards</a></li>
+<li><a href="guide/reactors.html">Reactors</a></li>
+<li><a href="guide/dma.html">DMA</a></li>
+<li><a href="guide/memory.html">Memory</a></li>
+<li><a href="guide/outside-data.html">Outside data and secrets</a></li>
+<li><a href="guide/units.html">Units, frames and age</a></li>
+<li><a href="guide/journals.html">Journals</a></li>
+<li><a href="guide/cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+</div>
+<div>
+<h3>Build</h3>
+<ul>
+<li><a href="guide/build-time.html">Build time</a></li>
+<li><a href="guide/proofs.html">Proof levels</a></li>
+<li><a href="guide/commands.html">Commands</a></li>
+</ul>
+</div>
+<div>
+<h3>Programs</h3>
+<ul>
+<li><a href="guide/program-console.html">A serial console by DMA</a></li>
+<li><a href="guide/program-motor.html">A motor controller</a></li>
+<li><a href="guide/program-analog.html">An analog input module</a></li>
+<li><a href="guide/program-hex.html">A Linux program</a></li>
+</ul>
+</div>
+<div>
+<h3>Reference</h3>
+<ul>
+<li><a href="guide/keywords.html">Keywords</a></li>
+<li><a href="guide/operators.html">Operators</a></li>
+<li><a href="guide/claims.html">Claims</a></li>
+<li><a href="guide/library.html">Library</a></li>
+<li><a href="guide/errors.html">Error codes</a></li>
+<li><a href="guide/grammar.html">Grammar</a></li>
 </ul>
 </div>
 </div>
+</div>
+</section>
 
-<div class="row">
-<div class="say">
+<section class="band">
+<div class="wrap">
+<div class="head">
+<h2>State of the work</h2>
+<p>Ves has no release yet. This site shows version 6 of the language. The compiler builds an
+earlier syntax today and is being moved to version 6.</p>
+</div>
+<div class="three">
+<div>
+<h3>Ready</h3>
+<ul>
+<li>Back ends for x86, Arm, AArch64, RISC-V and AVR</li>
+<li>Images as ELF, PE, UF2, ESP, Intel HEX and disk</li>
+<li>A compiler that builds itself in 1.7 seconds, with no LLVM, assembler, linker or libc</li>
+<li>An interpreter that runs a program forward and back</li>
+<li>Checks that try every value of a small type</li>
+</ul>
+</div>
+<div>
+<h3>In work</h3>
+<ul>
+<li>The version 6 syntax and parser</li>
+<li>Exact ranges and proof levels</li>
+<li>Reactors, ports and restarts</li>
+<li>Limits on cycles, stack and energy</li>
+<li>Chip modules from SVD files, and board modules</li>
+</ul>
+</div>
+<div>
 <h3>Planned</h3>
-<p>A number is the stage of the plan that builds the part.</p>
+<ul>
+<li>Floats, fractions and vector instructions</li>
+<li>Xtensa, TriCore, MSP430, 8051 and more</li>
+<li>Kernels on a GPU</li>
+<li>Debugging on the board</li>
+<li>A language server</li>
+</ul>
 </div>
-<div class="show">
-<table>
-<tr><td class="num">17</td><td>Code as data</td></tr>
-<tr><td class="num">18</td><td>Floats, 128 bit integers and vector registers</td></tr>
-<tr><td class="num">19</td><td>Xtensa for the ESP32, and RV32E</td></tr>
-<tr><td class="num">20</td><td>TriCore, RX, RH850 and RL78</td></tr>
-<tr><td class="num">21</td><td>MSP430, dsPIC, C2000, ARC and Hexagon</td></tr>
-<tr><td class="num">22</td><td>The 8051, the 8 bit PIC and the STM8</td></tr>
-<tr><td class="num">23</td><td>PTX and SPIR-V for GPUs</td></tr>
-<tr><td class="num">24</td><td>Debug on the board over a wire</td></tr>
-</table>
 </div>
+</div>
+</section>
+
+<section class="band gold">
+<div class="wrap">
+<h2>Sponsor the work</h2>
+<p>Ves needs boards to test on and time on the compiler. The <a href="sponsor.html">sponsor</a> page
+lists what comes next.</p>
 </div>
 </section>
 
 </main>
-<script src="hero.js"></script>
-<footer>
+<footer class="foot">
 <div class="wrap">
-Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
-56 65 73, one row for each byte.
+<img src="logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="guide/index.html">Guide</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
 </div>
 </footer>
 </body>

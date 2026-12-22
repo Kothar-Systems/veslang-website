@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Range rules, choices, records, arrays, tuples and generic types.">
+<meta property="og:title" content="Types, Ves guide">
+<meta property="og:description" content="Range rules, choices, records, arrays, tuples and generic types.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Types, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html" aria-current="page">Types</a>
+<ul><li><a href="#range-rules">Range rules</a></li><li><a href="#choices">Choices</a></li><li><a href="#records">Records</a></li><li><a href="#arrays-and-tuples">Arrays and tuples</a></li><li><a href="#generic-types">Generic types</a></li></ul></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Types</h1>
+<p class="about">Range rules, choices, records, arrays, tuples and generic types.</p>
+<p>A new type is <code class="s">type Name: base</code>, with an optional <code class="s">?</code> rule and an optional <code class="s">$</code> block. Types start with a capital letter. Built in types such as <code class="s">u8</code> keep small letters.</p>
+<h2 id="range-rules"><a href="#range-rules">Range rules</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Even</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> value <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>
+</span></code></pre></figure>
+<p>The rule holds for every value of the type. A bare range means the value lies in it, and any other rule calls the value <code class="s">value</code>. <code class="s">Speed::low</code> and <code class="s">Speed::high</code> give the ends of the range.</p>
+<p>A value known during the build is checked during the build:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln">
+</span><span class="ln hit">too_fast<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">5000</span>
+</span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0412">V0412</a>, a value known during the build that breaks the rule of its type.</p></figure>
+<h2 id="choices"><a href="#choices">Choices</a></h2>
+<p>A choice is one of several cases. <code class="s">-&gt; u8</code> names the type of the tag.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Stop</span>
+</span><span class="ln">    <span class="type">Run</span><span class="op">:</span> <span class="type">Speed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">MemoryKind</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Usable</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln">    <span class="type">Reserved</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln">    <span class="type">Firmware</span> <span class="op">=</span> <span class="num">4</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">Run</code> carries a <code class="s">Speed</code>, and <code class="s">Run(2000)</code> makes one. A case carries at most one value, and a case that needs several carries a record. A case may fix its tag, as <code class="s">Usable = 1</code> does for a number that hardware or firmware defines.</p>
+<p>A choice may also cut a number into ranges. The value stays a plain number, and a <code class="s">when</code> on it names the cases.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Celsius</span><span class="op">:</span> <span class="kw">choice</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="num">125</span> <span class="op">-&gt;</span> <span class="type">i16</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Cold</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="op">-</span><span class="num">21</span>
+</span><span class="ln">    <span class="type">Normal</span> <span class="mark">?</span> <span class="op">-</span><span class="num">20</span><span class="op">..</span><span class="num">85</span>
+</span><span class="ln">    <span class="type">Hot</span> <span class="mark">?</span> <span class="num">86</span><span class="op">..</span><span class="num">125</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">peak<span class="op">:</span> <span class="type">Celsius</span> <span class="op">=</span> <span class="num">90</span>
+</span></code></pre></figure>
+<p>The build checks that the ranges do not overlap and that together they cover the rule. Change <code class="s">-21</code> to <code class="s">-22</code> and it reports that no case covers -21.</p>
+<h2 id="records"><a href="#records">Records</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Gains</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln">    proportional<span class="op">:</span> <span class="type">fraction16</span>
+</span><span class="ln">    integral<span class="op">:</span> <span class="type">fraction16</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">?</span> integral <span class="op">&lt;=</span> proportional
+</span><span class="ln">
+</span><span class="ln">gains<span class="op">:</span> <span class="type">Gains</span> <span class="op">=</span> <span class="type">Gains</span> <span class="op">{</span> proportional <span class="op">=</span> <span class="num">0.5</span><span class="op">,</span> integral <span class="op">=</span> <span class="num">0.25</span> <span class="op">}</span>
+</span></code></pre></figure>
+<p>A record is built with its name and every field. Its rule may tie the fields together.</p>
+<h2 id="arrays-and-tuples"><a href="#arrays-and-tuples">Arrays and tuples</a></h2>
+<p><code class="s">[T; n]</code> holds <code class="s">n</code> items. <code class="s">[T; ..n]</code> is a view of at most <code class="s">n</code> items, which a function can take and <code class="s">length</code> can count. A view is lent for one call and never stored.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">stamps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">100</span><span class="op">,</span> <span class="num">180</span><span class="op">,</span> <span class="num">260</span><span class="op">,</span> <span class="num">400</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">900</span><span class="op">,</span> <span class="num">950</span><span class="op">,</span> <span class="num">990</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">split</span><span class="op">(</span>word<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">(</span>word <span class="op">&gt;&gt;</span> <span class="num">8</span><span class="op">,</span> <span class="fn">wrap</span><span class="op">(</span>word<span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="op">(</span>high_byte<span class="op">,</span> low_byte<span class="op">)</span> <span class="op">=</span> <span class="fn">split</span><span class="op">(</span><span class="num">0x1234</span><span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">(u8, u8)</code> is a tuple. A pattern takes it apart.</p>
+<h2 id="generic-types"><a href="#generic-types">Generic types</a></h2>
+<p>A type may take types and numbers in angle brackets, as <code class="s">Maybe&lt;Packet&gt;</code> and <code class="s">Pool&lt;Frame, 8&gt;</code> do. Each set of parameters is built into its own copy of the code, so nothing is looked up at run time.</p>
+<p>Three choices in the library appear everywhere.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">Maybe&lt;T&gt;</code></td>
+<td><code class="s">Some: T</code> and <code class="s">Nothing</code></td>
+</tr>
+<tr>
+<td><code class="s">Checked&lt;T&gt;</code></td>
+<td><code class="s">Ok: T</code> and <code class="s">Bad: Fault</code></td>
+</tr>
+<tr>
+<td><code class="s">Waited&lt;T&gt;</code></td>
+<td><code class="s">Done: T</code> and <code class="s">Late</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ves has no null. A function that may have no answer gives a <code class="s">Maybe</code>, and the caller's <code class="s">when</code> must answer <code class="s">Nothing</code>.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="numbers.html"><span>Previous</span>Numbers</a>
+<a class="next" href="functions.html"><span>Next</span>Functions</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="`when`, coverage, guards, and taking values apart.">
+<meta property="og:title" content="Branching and patterns, Ves guide">
+<meta property="og:description" content="`when`, coverage, guards, and taking values apart.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Branching and patterns, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html" aria-current="page">Branching and patterns</a>
+<ul><li><a href="#when">when</a></li><li><a href="#several-values-at-once">Several values at once</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#patterns-outside-a-branch">Patterns outside a branch</a></li></ul></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Branching and patterns</h1>
+<p class="about"><code class="s">when</code>, coverage, guards, and taking values apart.</p>
+<h2 id="when"><a href="#when">when</a></h2>
+<p><code class="s">when</code> is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">severity</span><span class="op">(</span>reading<span class="op">:</span> <span class="type">Celsius</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> reading <span class="op">{</span>
+</span><span class="ln">        <span class="type">Cold</span> <span class="op">-&gt;</span> <span class="num">2</span>
+</span><span class="ln">        <span class="type">Normal</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="type">Hot</span> <span class="op">-&gt;</span> <span class="num">3</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">when</code> gives the value of the row that matched. A row may hold an expression, an assignment or a block.</p>
+<p>Leave a case out and the build names it:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">LinkState</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Idle</span>
+</span><span class="ln">    <span class="type">Syncing</span>
+</span><span class="ln">    <span class="type">Ready</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">rank</span><span class="op">(</span>state<span class="op">:</span> <span class="type">LinkState</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">when</span> state <span class="op">{</span>
+</span><span class="ln">        <span class="type">Idle</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="type">Syncing</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 8 with <a href="../guide/errors.html#V0302">V0302</a>, a value that no row matches.</p></figure>
+<p><code class="s">_</code> covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then points at every <code class="s">when</code> that must answer it.</p>
+<h2 id="several-values-at-once"><a href="#several-values-at-once">Several values at once</a></h2>
+<p>A tuple turns a state machine into a table.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Event</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Start</span>
+</span><span class="ln">    <span class="type">Locked</span>
+</span><span class="ln">    <span class="type">Timeout</span>
+</span><span class="ln">    <span class="type">Lost</span>
+</span><span class="ln">    <span class="type">Reset</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">next</span><span class="op">(</span>state<span class="op">:</span> <span class="type">LinkState</span><span class="op">,</span> event<span class="op">:</span> <span class="type">Event</span><span class="op">)</span> <span class="op">=</span> <span class="type">LinkState</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>state<span class="op">,</span> event<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="op">(</span><span class="type">Idle</span><span class="op">,</span> <span class="type">Start</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
+</span><span class="ln">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Locked</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Ready</span>
+</span><span class="ln">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Timeout</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
+</span><span class="ln">        <span class="op">(</span><span class="type">Ready</span><span class="op">,</span> <span class="type">Lost</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
+</span><span class="ln">        <span class="op">(</span>_<span class="op">,</span> <span class="type">Reset</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
+</span><span class="ln">        <span class="op">(</span>same<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> same
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A small letter name binds what it matches, so <code class="s">same</code> is the old state. The last row takes every pair the others leave.</p>
+<h2 id="patterns"><a href="#patterns">Patterns</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">0</code>, <code class="s">true</code></td>
+<td>That value.</td>
+</tr>
+<tr>
+<td><code class="s">1..9</code></td>
+<td>A range, both ends included.</td>
+</tr>
+<tr>
+<td><code class="s">Hot</code>, <code class="s">Run(speed)</code></td>
+<td>A case, and the value it carries.</td>
+</tr>
+<tr>
+<td><code class="s">name</code></td>
+<td>Anything, and binds it.</td>
+</tr>
+<tr>
+<td><code class="s">^last</code></td>
+<td>The value that <code class="s">last</code> already holds.</td>
+</tr>
+<tr>
+<td><code class="s">_</code></td>
+<td>Anything.</td>
+</tr>
+<tr>
+<td><code class="s">(a, b)</code></td>
+<td>A tuple.</td>
+</tr>
+<tr>
+<td><code class="s">Window { low, high }</code></td>
+<td>A record or layout, by field name.</td>
+</tr>
+<tr>
+<td><code class="s">[first, ..rest]</code></td>
+<td>An array, and what follows.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">frame_kind</span><span class="op">(</span>kind<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> sequence<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> last<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> payload<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>kind<span class="op">,</span> sequence<span class="op">,</span> payload<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">0</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> ^last<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="num">0x7E</span><span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">2</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">3</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span>first<span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="kw">and</span> first <span class="op">!=</span> <span class="num">0x7E</span> <span class="op">-&gt;</span> <span class="num">4</span>
+</span><span class="ln">        <span class="op">(</span><span class="num">10</span><span class="op">..</span><span class="num">255</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">5</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">if</code> after a pattern is a guard. It is the only place <code class="s">if</code> appears in Ves. A guard counts toward coverage when the build can prove its range.</p>
+<h2 id="patterns-outside-a-branch"><a href="#patterns-outside-a-branch">Patterns outside a branch</a></h2>
+<p>The same patterns work in an assignment, in <code class="s">for</code> and in the parameters of a function written in place.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">limits<span class="op">:</span> <span class="type">Window</span> <span class="op">=</span> <span class="type">Window</span> <span class="op">{</span> low <span class="op">=</span> <span class="num">20</span><span class="op">,</span> high <span class="op">=</span> <span class="num">40</span> <span class="op">}</span>
+</span><span class="ln">message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">0x7E</span><span class="op">,</span> <span class="num">0x01</span><span class="op">,</span> <span class="num">0x02</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">Window</span> <span class="op">{</span> low<span class="op">,</span> high <span class="op">}</span> <span class="op">=</span> limits
+</span><span class="ln"><span class="op">[</span>header<span class="op">,</span> <span class="op">..</span>rest<span class="op">]</span> <span class="op">=</span> message
+</span></code></pre></figure>
+<p><code class="s">message</code> has three items, so the build proves that <code class="s">header</code> exists. Where it can't, it asks for a <code class="s">when</code>.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="contracts.html"><span>Previous</span>Contracts</a>
+<a class="next" href="repetition.html"><span>Next</span>Repetition</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+# Outside data and secrets
+> Packets, bytes that can't be trusted yet, and keys that must not leak through timing.
+
+## Packets
+
+A layout describes bytes on a wire as well as registers. A field names its byte order.
+
+```ves
+type Packet: layout {
+    kind: u8 at byte 0
+    speed: u16 big at byte 1
+    sequence: u8 at byte 3
+    crc: u8 at byte 4 checksum crc8
+}
+
+parse(bytes: [u8; ..8]) = Maybe<Packet> {
+    when Packet::view(bytes) {
+        Ok(packet) -> Some(packet)
+        Bad(_) -> Nothing
+    }
+}
+
+check Packet::size == 5
+```
+
+`Packet::view` checks the length, every field and the checksum, copies the bytes and gives `Ok` or `Bad`. After `Ok`, the packet is an ordinary value.
+
+A field may hold the count of an array that follows it:
+
+```ves
+type Message: layout {
+    kind: u8 at byte 0
+    count: u8 length entries
+    entries: [u8; ..16]
+}
+```
+
+## Untrusted values
+
+Bytes from a register, a wire, raw memory or C are `untrusted`. Until something checks them they can't be an index, a size or the subject of a branch.
+
+```ves stop=V1101:5
+type Slot: usize ? 0..3
+
+table: [u8; 4] = [1, 2, 3, 4]
+
+lookup(slot: untrusted Slot) = u8 -> table[slot]
+```
+
+Two things turn an untrusted value into a plain one. A layout's `view` checks a whole message. `validate` accepts a single value as it is, and the report lists every place that calls it.
+
+```ves
+classify(byte: untrusted u8) = u8 {
+    when validate(byte) {
+        0 -> 0
+        _ -> 1
+    }
+}
+```
+
+## Secrets
+
+A `secret` value never decides a branch, an index or an early exit, because each of those can be measured from outside.
+
+```ves stop=V1102:2
+check_key(key: secret u8) = u8 {
+    when key {
+        0 -> 0
+        _ -> 1
+    }
+}
+```
+
+Comparing two tags byte by byte and stopping at the first difference tells an attacker where the difference is. This version always reads all 16 bytes:
+
+```ves
+tags_match(expected: secret [u8; 16], given: [u8; 16]) = secret bool {
+    difference = reduce(zip(expected, given), 0, (total, (wanted, got)) -> total | (wanted ^ got))
+    difference == 0
+}
+
+accept(key: secret [u8; 16], tag: [u8; 16]) = bool {
+    declassify(tags_match(key, tag))
+} $ {
+    public
+}
+```
+
+`declassify` is the one way out of `secret`, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data.

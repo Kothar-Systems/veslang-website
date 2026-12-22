@@ -1,451 +1,79 @@
-<h1>Speed, size and build time</h1>
+<main id="main" class="wrap plain">
+<h1>Benchmarks</h1>
+<p class="about">Speed, size and build time of the compiler as it stands, measured on 22 December
+2026.</p>
 
-<p>Ves has no optimiser for speed. On five small programs its images run between 1.2 and 5.4
-times as long as GCC's at <code>-O2</code>, and each image is under 900 bytes. Every figure on
-this page was measured on 18 December 2026.</p>
+<p>Ves has no optimiser for speed yet. Its programs run between 1.2 and 4.8 times as long as the
+same programs from GCC at <code>-O2</code>, and the whole image of each is under 900 bytes.</p>
 
-<h2 id="speed">Run time of five programs on x86-64 Linux</h2>
+<h2 id="speed">Run time</h2>
+<p>Five small programs on x86-64 Linux. Shorter is faster.</p>
+{{chart}}
 
+<h2 id="size">Size of an image</h2>
 <div class="scroll">
 <table>
-<tr><th>Program</th><th>What it computes</th><th class="num">Ves, ms</th>
-<th class="num">GCC -O0, ms</th><th class="num">GCC -Os, ms</th><th class="num">GCC -O2, ms</th>
-<th class="num">Ves over GCC -O2</th></tr>
-<tr><td><code>fib</code></td>
-<td>The 35th Fibonacci number by two calls a step</td>
-<td class="num">52.8</td>
-<td class="num">38.1</td>
-<td class="num">20.8</td>
-<td class="num">9.7</td>
-<td class="num">5.4</td></tr>
-<tr><td><code>sieve</code></td>
-<td>The primes below 20,000,000 by a sieve of bytes</td>
-<td class="num">102.1</td>
-<td class="num">153.8</td>
-<td class="num">93.0</td>
-<td class="num">85.5</td>
-<td class="num">1.2</td></tr>
-<tr><td><code>collatz</code></td>
-<td>The longest Collatz chain that starts below 1,000,000</td>
-<td class="num">470.1</td>
-<td class="num">176.1</td>
-<td class="num">133.9</td>
-<td class="num">107.1</td>
-<td class="num">4.4</td></tr>
-<tr><td><code>crc</code></td>
-<td>CRC-32 of 1 MiB, one bit a step, eight times</td>
-<td class="num">248.3</td>
-<td class="num">216.5</td>
-<td class="num">62.6</td>
-<td class="num">62.1</td>
-<td class="num">4.0</td></tr>
-<tr><td><code>sort</code></td>
-<td>An insertion sort of 30,000 numbers</td>
-<td class="num">286.1</td>
-<td class="num">255.8</td>
-<td class="num">100.9</td>
-<td class="num">61.6</td>
-<td class="num">4.6</td></tr>
-</table>
-</div>
-
-<div class="note">
-<ul>
-<li>Each time is the median of nine runs of the whole program, from start to exit.</li>
-<li>The Ves image and the three C builds print the same result for each program.</li>
-<li>The Ves images are release images, which test no rule and no array bound.</li>
-<li><code>collatz</code> divides 64 bit numbers in its inner loop. The Ves image runs it 2.7
-times as long as GCC at <code>-O0</code>, the widest gap in the table.</li>
-<li><code>sieve</code> spends most of its time on reads and writes of memory. The Ves image
-runs it faster than GCC at <code>-O0</code>.</li>
-</ul>
-</div>
-
-<details class="more">
-<summary class="bar">Sources of the five programs, in Ves and in C</summary>
-<div class="pair">
-<div class="panel">
-<div class="bar">fib.ves</div>
-<pre><code>@@code bench_fib.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">fib.c</div>
-<pre><code>@@code bench_fib.c@@</code></pre>
-</div>
-</div>
-<div class="pair">
-<div class="panel">
-<div class="bar">sieve.ves</div>
-<pre><code>@@code bench_sieve.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">sieve.c</div>
-<pre><code>@@code bench_sieve.c@@</code></pre>
-</div>
-</div>
-<div class="pair">
-<div class="panel">
-<div class="bar">collatz.ves</div>
-<pre><code>@@code bench_collatz.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">collatz.c</div>
-<pre><code>@@code bench_collatz.c@@</code></pre>
-</div>
-</div>
-<div class="pair">
-<div class="panel">
-<div class="bar">crc.ves</div>
-<pre><code>@@code bench_crc.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">crc.c</div>
-<pre><code>@@code bench_crc.c@@</code></pre>
-</div>
-</div>
-<div class="pair">
-<div class="panel">
-<div class="bar">sort.ves</div>
-<pre><code>@@code bench_sort.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">sort.c</div>
-<pre><code>@@code bench_sort.c@@</code></pre>
-</div>
-</div>
-</details>
-
-<h2 id="bench-size">Size of the five programs</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Program</th><th class="num">Ves image, bytes</th>
-<th class="num">GCC -Os, bytes of code in the object file</th>
-<th class="num">GCC -Os, static with glibc, bytes</th></tr>
-<tr><td><code>fib</code></td>
-<td class="num">608</td>
-<td class="num">180</td>
+<tr><th>Program</th><th class="num">Ves, whole image</th>
+<th class="num">GCC <code>-Os</code>, code alone</th>
+<th class="num">GCC <code>-Os</code>, static with glibc</th></tr>
+<tr><td>fib</td><td class="num">544</td><td class="num">180</td>
 <td class="num">676,272</td></tr>
-<tr><td><code>sieve</code></td>
-<td class="num">648</td>
-<td class="num">126</td>
+<tr><td>sieve</td><td class="num">576</td><td class="num">126</td>
 <td class="num">676,272</td></tr>
-<tr><td><code>collatz</code></td>
-<td class="num">760</td>
-<td class="num">144</td>
+<tr><td>collatz</td><td class="num">648</td><td class="num">144</td>
 <td class="num">676,272</td></tr>
-<tr><td><code>crc</code></td>
-<td class="num">888</td>
-<td class="num">202</td>
+<tr><td>crc</td><td class="num">760</td><td class="num">202</td>
 <td class="num">676,272</td></tr>
-<tr><td><code>sort</code></td>
-<td class="num">896</td>
-<td class="num">209</td>
+<tr><td>sort</td><td class="num">816</td><td class="num">209</td>
 <td class="num">676,272</td></tr>
 </table>
 </div>
+<p>Sizes are in bytes. The Ves image is the whole file that runs, with its headers and the code
+that prints a number. The middle column is the machine code of the program alone.</p>
 
-<p>The Ves image is the whole file that runs: 120 bytes of ELF headers, the program, and the
-functions that print a number. The object file of GCC holds the code of the program alone,
-and the static file adds glibc for <code>printf</code>.</p>
+<h2 id="hello">One line of text on each architecture</h2>
+<div class="scroll">
+<table>
+<tr><th>Target</th><th class="num">Prints one line</th>
+<th class="num">Reads a packet header</th></tr>
+<tr><td>x86-64 Linux</td><td class="num">288</td><td class="num">872</td></tr>
+<tr><td>RISC-V 64 bit, Linux</td><td class="num">384</td><td class="num">1,272</td></tr>
+<tr><td>AArch64 Linux</td><td class="num">432</td><td class="num">1,184</td></tr>
+<tr><td>micro:bit, Cortex-M0</td><td class="num">564</td><td class="num">1,372</td></tr>
+<tr><td>STM32F405, Cortex-M4F</td><td class="num">708</td><td class="num">1,516</td></tr>
+<tr><td>SiFive E, RISC-V 32 bit</td><td class="num">724</td><td class="num">2,332</td></tr>
+<tr><td>Raspberry Pi 4, AArch64</td><td class="num">752</td><td class="num">1,504</td></tr>
+<tr><td>ESP32-C3, RISC-V 32 bit</td><td class="num">960</td><td class="num">2,576</td></tr>
+<tr><td>UEFI on x86-64</td><td class="num">1,024</td><td class="num">2,048</td></tr>
+<tr><td>Arduino Uno, AVR</td><td class="num">1,080</td><td class="num">2,664</td></tr>
+</table>
+</div>
+<p>Sizes are in bytes, for the file that goes on the board.</p>
 
 <h2 id="build">Build time</h2>
-
 <div class="scroll">
 <table>
-<tr><th>Program</th><th class="num">ves release, ms</th>
-<th class="num">gcc -O0 -static, ms</th><th class="num">gcc -O2 -static, ms</th></tr>
-<tr><td><code>fib</code></td>
-<td class="num">31.8</td>
-<td class="num">44.3</td>
-<td class="num">57.7</td></tr>
-<tr><td><code>sieve</code></td>
-<td class="num">85.3</td>
-<td class="num">43.7</td>
-<td class="num">47.3</td></tr>
-<tr><td><code>collatz</code></td>
-<td class="num">26.4</td>
-<td class="num">41.4</td>
-<td class="num">52.8</td></tr>
-<tr><td><code>crc</code></td>
-<td class="num">27.0</td>
-<td class="num">41.9</td>
-<td class="num">47.5</td></tr>
-<tr><td><code>sort</code></td>
-<td class="num">23.2</td>
-<td class="num">43.4</td>
-<td class="num">46.3</td></tr>
+<tr><th>Program</th><th class="num">Ves</th><th class="num">GCC <code>-O2</code></th></tr>
+<tr><td>fib</td><td class="num">26 ms</td><td class="num">59 ms</td></tr>
+<tr><td>sieve</td><td class="num">82 ms</td><td class="num">48 ms</td></tr>
+<tr><td>collatz</td><td class="num">23 ms</td><td class="num">49 ms</td></tr>
+<tr><td>crc</td><td class="num">24 ms</td><td class="num">50 ms</td></tr>
+<tr><td>sort</td><td class="num">21 ms</td><td class="num">49 ms</td></tr>
+<tr><td>The Ves compiler, 20,417 lines</td><td class="num">1.72 s</td><td class="num"></td></tr>
 </table>
 </div>
+<p>The time of Ves includes the checks it runs on every function. <code>sieve</code> holds an array
+of 20,000,000 bytes, and its checks take the most time. The compiler is written in Ves, and the
+image it writes of itself equals the one that wrote it, byte for byte.</p>
 
-<p>Each time is the median of nine builds. The time of Ves includes the calls of each function
-on small values. <code>sieve</code> holds an array of 20,000,000 bytes, and its checks take the
-most time of the five.</p>
-
-<h2 id="self">The compiler building itself</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Measure</th><th class="num">Value</th></tr>
-<tr><td>Source, lines of Ves with blank lines left out</td><td class="num">19,291</td></tr>
-<tr><td>Source files</td><td class="num">57</td></tr>
-<tr><td>Time of one build, three runs</td><td class="num">2.00 to 2.08 s</td></tr>
-<tr><td>Lines built each second</td><td class="num">9,500</td></tr>
-<tr><td>Most memory held during the build</td><td class="num">115 MiB</td></tr>
-<tr><td>Image of the compiler, x86-64 Linux</td><td class="num">769,072 bytes</td></tr>
-</table>
-</div>
-
-<p>The image that the compiler writes of itself equals the compiler that wrote it, byte for
-byte.</p>
-
-<h2 id="runner">The runner against an image</h2>
-
-<p><code>ves debug</code> interprets the program and tests every rule on every step. The 25th
-Fibonacci number by two calls a step takes 0.9 ms as an image and 352 ms in the runner.</p>
-
-<h2 id="sizes">Size of four examples on each of the 32 targets</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Target</th><th class="num">hello</th><th class="num">slice</th>
-<th class="num">packet</th><th class="num">region</th></tr>
-<tr><td><code>x86_64-linux-pc</code></td>
-<td class="num">304</td>
-<td class="num">672</td>
-<td class="num">960</td>
-<td class="num">992</td></tr>
-<tr><td><code>x86_32-linux-pc</code></td>
-<td class="num">696</td>
-<td class="num">2,600</td>
-<td class="num">3,656</td>
-<td class="num">3,296</td></tr>
-<tr><td><code>riscv64-linux-qemu_virt</code></td>
-<td class="num">392</td>
-<td class="num">1,152</td>
-<td class="num">1,360</td>
-<td class="num">1,936</td></tr>
-<tr><td><code>riscv32-linux-qemu_virt</code></td>
-<td class="num">472</td>
-<td class="num">1,792</td>
-<td class="num">2,232</td>
-<td class="num">2,568</td></tr>
-<tr><td><code>aarch64-linux-qemu_virt</code></td>
-<td class="num">440</td>
-<td class="num">840</td>
-<td class="num">1,208</td>
-<td class="num">1,296</td></tr>
-<tr><td><code>thumb-linux-qemu_virt</code></td>
-<td class="num">408</td>
-<td class="num">1,240</td>
-<td class="num">1,272</td>
-<td class="num">1,792</td></tr>
-<tr><td><code>riscv64-bare-qemu_virt</code></td>
-<td class="num">672</td>
-<td class="num">1,432</td>
-<td class="num">1,640</td>
-<td class="num">2,248</td></tr>
-<tr><td><code>riscv32-bare-qemu_virt</code></td>
-<td class="num">868</td>
-<td class="num">2,188</td>
-<td class="num">2,636</td>
-<td class="num">3,148</td></tr>
-<tr><td><code>riscv32-bare-sifive_e</code></td>
-<td class="num">764</td>
-<td class="num">2,084</td>
-<td class="num">2,532</td>
-<td class="num">3,052</td></tr>
-<tr><td><code>riscv32-bare-esp32c3</code></td>
-<td class="num">1,040</td>
-<td class="num">2,368</td>
-<td class="num">2,800</td>
-<td class="num">3,328</td></tr>
-<tr><td><code>riscv32-bare-esp32c6</code></td>
-<td class="num">1,040</td>
-<td class="num">2,368</td>
-<td class="num">2,800</td>
-<td class="num">3,328</td></tr>
-<tr><td><code>riscv32-bare-pico2</code></td>
-<td class="num">2,560</td>
-<td class="num">5,120</td>
-<td class="num">6,144</td>
-<td class="num">7,168</td></tr>
-<tr><td><code>thumb-bare-microbit</code></td>
-<td class="num">612</td>
-<td class="num">1,444</td>
-<td class="num">1,468</td>
-<td class="num">2,004</td></tr>
-<tr><td><code>thumb-bare-stm32f100</code></td>
-<td class="num">684</td>
-<td class="num">1,516</td>
-<td class="num">1,548</td>
-<td class="num">2,068</td></tr>
-<tr><td><code>thumb-bare-stm32f405</code></td>
-<td class="num">756</td>
-<td class="num">1,588</td>
-<td class="num">1,612</td>
-<td class="num">2,140</td></tr>
-<tr><td><code>thumb-bare-mps2_an505</code></td>
-<td class="num">604</td>
-<td class="num">1,436</td>
-<td class="num">1,468</td>
-<td class="num">1,988</td></tr>
-<tr><td><code>thumb-bare-mps3_an547</code></td>
-<td class="num">604</td>
-<td class="num">1,436</td>
-<td class="num">1,468</td>
-<td class="num">1,988</td></tr>
-<tr><td><code>thumb-bare-pico</code></td>
-<td class="num">2,048</td>
-<td class="num">3,584</td>
-<td class="num">4,096</td>
-<td class="num">5,120</td></tr>
-<tr><td><code>thumb-bare-pico2</code></td>
-<td class="num">1,536</td>
-<td class="num">3,584</td>
-<td class="num">3,584</td>
-<td class="num">4,608</td></tr>
-<tr><td><code>thumb-bare-mps3_an536</code></td>
-<td class="num">636</td>
-<td class="num">1,468</td>
-<td class="num">1,500</td>
-<td class="num">2,020</td></tr>
-<tr><td><code>thumb-bare-raspi2</code></td>
-<td class="num">648</td>
-<td class="num">1,480</td>
-<td class="num">1,512</td>
-<td class="num">2,032</td></tr>
-<tr><td><code>thumb-bare-zynq</code></td>
-<td class="num">676</td>
-<td class="num">1,508</td>
-<td class="num">1,532</td>
-<td class="num">2,060</td></tr>
-<tr><td><code>aarch64-bare-qemu_virt</code></td>
-<td class="num">728</td>
-<td class="num">1,328</td>
-<td class="num">1,496</td>
-<td class="num">2,160</td></tr>
-<tr><td><code>aarch64-bare-raspi4</code></td>
-<td class="num">776</td>
-<td class="num">1,376</td>
-<td class="num">1,544</td>
-<td class="num">2,208</td></tr>
-<tr><td><code>avr-bare-atmega328p</code></td>
-<td class="num">1,152</td>
-<td class="num">2,328</td>
-<td class="num">2,904</td>
-<td class="num">2,904</td></tr>
-<tr><td><code>avr-bare-atmega2560</code></td>
-<td class="num">1,160</td>
-<td class="num">2,336</td>
-<td class="num">2,912</td>
-<td class="num">2,920</td></tr>
-<tr><td><code>x86_16-bios-pc</code></td>
-<td class="num">2,560</td>
-<td class="num">5,120</td>
-<td class="num">6,656</td>
-<td class="num">6,656</td></tr>
-<tr><td><code>x86_32-bios-pc</code></td>
-<td class="num">2,048</td>
-<td class="num">4,096</td>
-<td class="num">5,120</td>
-<td class="num">5,120</td></tr>
-<tr><td><code>x86_64-bios-pc</code></td>
-<td class="num">1,024</td>
-<td class="num">1,536</td>
-<td class="num">2,048</td>
-<td class="num">1,536</td></tr>
-<tr><td><code>x86_64-uefi-pc</code></td>
-<td class="num">1,536</td>
-<td class="num">1,536</td>
-<td class="num">2,048</td>
-<td class="num">2,048</td></tr>
-<tr><td><code>aarch64-uefi-pc</code></td>
-<td class="num">1,536</td>
-<td class="num">2,048</td>
-<td class="num">2,048</td>
-<td class="num">2,560</td></tr>
-<tr><td><code>riscv64-uefi-pc</code></td>
-<td class="num">2,048</td>
-<td class="num">2,560</td>
-<td class="num">2,560</td>
-<td class="num">3,584</td></tr>
-</table>
-</div>
-
-<div class="note">
+<h2 id="how">How these were measured</h2>
 <ul>
-<li><code>hello</code> prints one line. <code>slice</code> defines a checked slice and reads two
-items. <code>packet</code> reads an IPv4 header and tests its rules. <code>region</code> is an
-allocator that gives its memory back when its scope ends.</li>
-<li>A UF2 file carries 256 bytes of the program in each block of 512 bytes, so a Pico or Pico 2
-image is twice the bytes that reach the flash, rounded up to a whole block.</li>
-<li>A BIOS image is whole disk sectors of 512 bytes, and a UEFI image is a PE file with
-sections of 512 bytes.</li>
-<li>The UART driver of the <a href="index.html#driver">overview</a> is 708 bytes for the
-SiFive E.</li>
+<li>A Ryzen 7 8845HS under Debian 13, with GCC 14.2.</li>
+<li>Each time is the median of 15 runs of the whole program, from start to exit.</li>
+<li>Both compilers' programs print the same result.</li>
+<li>The Ves programs are written in the syntax the compiler takes today. All sources are in the
+<a href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">repository of this
+site</a>.</li>
+<li>Speed on a microcontroller has not been measured.</li>
 </ul>
-</div>
-
-<h2 id="hello">Hello on x86-64 Linux, in Ves and in C</h2>
-
-<div class="scroll">
-<table>
-<tr><th>Build</th><th>Command</th><th class="num">Bytes</th><th>Needs when it runs</th></tr>
-<tr>
-<td>Ves</td>
-<td><code>ves release hello.ves</code></td>
-<td class="num">304</td>
-<td>Nothing</td>
-</tr>
-<tr>
-<td>GCC 14.2 with no libc</td>
-<td><code>gcc -Os -static -nostdlib -s -fno-asynchronous-unwind-tables -Wl,--build-id=none
--Wl,-n hello_bare.c</code></td>
-<td class="num">600</td>
-<td>Nothing</td>
-</tr>
-<tr>
-<td>GCC 14.2 with glibc, dynamic</td>
-<td><code>gcc -Os -s hello_libc.c</code></td>
-<td class="num">14,472</td>
-<td>The loader and <code>libc.so.6</code></td>
-</tr>
-<tr>
-<td>GCC 14.2 with glibc, static</td>
-<td><code>gcc -Os -static -s hello_libc.c</code></td>
-<td class="num">676,288</td>
-<td>Nothing</td>
-</tr>
-</table>
-</div>
-
-<p>The Ves image is an ELF header of 64 bytes, one program header of 56 bytes and 184 bytes of
-code and data. It has no section table, and the <a href="index.html#image">overview</a> prints
-each of its bytes.</p>
-
-<div class="pair split">
-<div class="panel">
-<div class="bar">hello.ves</div>
-<pre><code>@@code hello.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">hello_libc.c</div>
-<pre><code>@@code hello_libc.c@@</code></pre>
-</div>
-</div>
-
-<div class="panel">
-<div class="bar">hello_bare.c</div>
-<pre><code>@@code hello_bare.c@@</code></pre>
-</div>
-
-<h2 id="unmeasured">What this page does not measure</h2>
-
-<ul>
-<li>Speed on a board. QEMU does not count the cycles of a chip, so a time under QEMU says
-nothing about the board.</li>
-<li>Speed against Clang, Rust or Zig.</li>
-<li>The RAM an image uses while it runs.</li>
-<li>Size against <code>arm-none-eabi-gcc</code> or <code>avr-gcc</code> on the boards.</li>
-</ul>
+</main>

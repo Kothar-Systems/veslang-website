@@ -1,0 +1,107 @@
+# Branching and patterns
+> `when`, coverage, guards, and taking values apart.
+
+## when
+
+`when` is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.
+
+```ves
+severity(reading: Celsius) = u8 {
+    when reading {
+        Cold -> 2
+        Normal -> 0
+        Hot -> 3
+    }
+}
+```
+
+`when` gives the value of the row that matched. A row may hold an expression, an assignment or a block.
+
+Leave a case out and the build names it:
+
+```ves stop=V0302:8
+type LinkState: choice -> u8 {
+    Idle
+    Syncing
+    Ready
+}
+
+rank(state: LinkState) = u8 {
+    when state {
+        Idle -> 0
+        Syncing -> 1
+    }
+}
+```
+
+`_` covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then points at every `when` that must answer it.
+
+## Several values at once
+
+A tuple turns a state machine into a table.
+
+```ves
+type Event: choice -> u8 {
+    Start
+    Locked
+    Timeout
+    Lost
+    Reset
+}
+
+next(state: LinkState, event: Event) = LinkState {
+    when (state, event) {
+        (Idle, Start) -> Syncing
+        (Syncing, Locked) -> Ready
+        (Syncing, Timeout) -> Idle
+        (Ready, Lost) -> Syncing
+        (_, Reset) -> Idle
+        (same, _) -> same
+    }
+}
+```
+
+A small letter name binds what it matches, so `same` is the old state. The last row takes every pair the others leave.
+
+## Patterns
+
+| Pattern | Matches |
+|---|---|
+| `0`, `true` | That value. |
+| `1..9` | A range, both ends included. |
+| `Hot`, `Run(speed)` | A case, and the value it carries. |
+| `name` | Anything, and binds it. |
+| `^last` | The value that `last` already holds. |
+| `_` | Anything. |
+| `(a, b)` | A tuple. |
+| `Window { low, high }` | A record or layout, by field name. |
+| `[first, ..rest]` | An array, and what follows. |
+
+```ves
+frame_kind(kind: u8, sequence: u8, last: u8, payload: [u8; ..64]) = u8 {
+    when (kind, sequence, payload) {
+        (0, _, _) -> 0
+        (1..9, ^last, _) -> 1
+        (1..9, other, [0x7E, ..]) if other != last -> 2
+        (1..9, other, []) if other != last -> 3
+        (1..9, other, [first, ..]) if other != last and first != 0x7E -> 4
+        (10..255, _, _) -> 5
+    }
+}
+```
+
+`if` after a pattern is a guard. It is the only place `if` appears in Ves. A guard counts toward coverage when the build can prove its range.
+
+## Patterns outside a branch
+
+The same patterns work in an assignment, in `for` and in the parameters of a function written in place.
+
+```ves
+limits: Window = Window { low = 20, high = 40 }
+message: [u8; 3] = [0x7E, 0x01, 0x02]
+
+Window { low, high } = limits
+[header, ..rest] = message
+```
+
+`message` has three items, so the build proves that `header` exists. Where it can't, it asks for a `when`.

@@ -1,0 +1,151 @@
+# Reactors
+> State, reactions, ports, priorities, restarts and raw interrupts.
+
+Reactors and raw interrupts are the only concurrency in Ves. There are no threads and no locks.
+
+## The parts of a reactor
+
+```ves
+reactor Motor {
+    owns pwm: Pwm = motor_pwm
+    owns storage: Region = flash
+    var target: Speed = 0
+    var measured: u16 = 0
+    var settings: Settings
+    input commands: Command
+    ? measured <= Speed::high
+
+    on start {
+        settings = Settings::recover(storage)
+    }
+
+    on input commands(command) {
+        when command {
+            Stop -> target = 0
+            Run(speed) -> target = speed
+        }
+    } $ {
+        priority 2
+        deadline 500us
+    }
+
+    on every 1ms {
+        measured = clamp(Atomic::swap(pulses, 0), Speed)
+        pwm.compare = min(target, settings.limit) / 4
+    } $ {
+        priority 4
+        cycles 4000
+        stack 256
+        energy 2uJ
+    }
+}
+```
+
+| Line | What it does |
+|---|---|
+| `owns` | Takes a device, pin, region or DMA channel. One reactor owns each. |
+| `var` | State that lasts between reactions. |
+| `input`, `output` | Ports for messages. |
+| `?` | A rule that must hold after every reaction. |
+| `on` | A reaction. |
+
+Two reactors that take one device stop the build:
+
+```ves stop=V1503:10
+reactor Reader {
+    owns uart: Usart = usart1
+
+    on every 10ms {
+        Log::info("reading")
+    }
+}
+
+reactor Writer {
+    owns uart: Usart = usart1
+
+    on every 10ms {
+        Log::info("writing")
+    }
+}
+```
+
+## Reactions
+
+| Trigger | Runs |
+|---|---|
+| `on start` | At boot, and after each restart. |
+| `on every 1ms` | On a timer. |
+| `on interrupt usart1_idle` | On an interrupt line. |
+| `on input commands(command)` | When a message arrives. |
+| `on dma half ring(lower)` | When DMA has filled the first half of a buffer. |
+| `on dma full ring(upper)` | When DMA has filled the second half. |
+
+The reactions of one reactor never overlap, so state needs no protection.
+
+## Ports
+
+Reactors talk by sending values.
+
+```ves
+reactor Source {
+    output levels: u8
+
+    on every 10ms {
+        send(levels, 5)
+    }
+}
+
+reactor Sink {
+    var latest: u8 = 0
+    input levels: u8
+
+    on input levels(level) {
+        latest = level
+    }
+}
+
+connect Source.levels -> Sink.levels
+```
+
+`connect` joins an output to an input of the same type. Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
+
+## Priority and deadlines
+
+Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. `deadline 500us` limits the time from the trigger to the end of the reaction, and the build proves it at the `Timing` [proof level](proofs.html).
+
+`gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
+
+## When a reaction faults
+
+A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, `on start` runs again and its journal is read back. The other reactors keep running.
+
+`build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
+
+The registers, the rule, the value and the reaction go into a crash record that survives the reset. A reactor can send it on the next boot:
+
+```ves
+reactor Reporter {
+    owns uart: Usart = usart2
+    owns records: Region = noinit
+
+    on start {
+        Crashlog::send(records, uart)
+    }
+}
+```
+
+## Raw interrupts
+
+A raw interrupt runs outside the schedule, for timing too tight for a reactor. It may touch only atomic values, the devices it owns and `send`.
+
+```ves
+pulses: atomic u32 = 0
+
+interrupt tach {
+    Atomic::add(pulses, 1)
+} $ {
+    priority 0
+}
+```
+
+`atomic` is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).

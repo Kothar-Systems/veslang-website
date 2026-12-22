@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Blinky line by line, then a program that echoes a serial port.">
+<meta property="og:title" content="A first program, Ves guide">
+<meta property="og:description" content="Blinky line by line, then a program that echoes a serial port.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>A first program, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html" aria-current="page">A first program</a>
+<ul><li><a href="#blinky">Blinky</a></li><li><a href="#echo">Echo</a></li><li><a href="#next">Next</a></li></ul></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>A first program</h1>
+<p class="about">Blinky line by line, then a program that echoes a serial port.</p>
+<h2 id="blinky"><a href="#blinky">Blinky</a></h2>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> lit <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Gpio</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        lit <span class="op">=</span> <span class="kw">not</span> lit
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">reactor Blinky</code> declares a unit of work with its own state. A program is a set of reactors, and each reacts to time, to an interrupt or to a message.</p>
+<p><code>owns led: Pin = Board::led</code> takes the LED pin. While <code class="s">Blinky</code> owns the pin, nothing else in the program can reach it. <code class="s">Board</code> is the board module that the project file picks, so the same program builds for any board that names a <code class="s">led</code>.</p>
+<p><code class="s">var lit: bool = false</code> is state. A name without <code class="s">var</code> never changes.</p>
+<p><code class="s">on every 500ms</code> is a reaction. The build turns it into a timer and a schedule. The reactions of one reactor never overlap, so <code class="s">lit</code> needs no lock.</p>
+<p><code class="s">when lit</code> is the only way to branch. It lists what happens for <code class="s">true</code> and for <code class="s">false</code>, and leaving one out stops the build.</p>
+<h2 id="echo"><a href="#echo">Echo</a></h2>
+<p>This reactor sends back every byte it receives, at 115,200 bits per second.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">Usart</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        uart<span class="op">.</span>baud <span class="op">=</span> <span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span>
+</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>transmit <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>receive_interrupt <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">interrupt</span> usart3 <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="kw">wait</span> uart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">100</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> uart<span class="op">.</span>outgoing <span class="op">=</span> uart<span class="op">.</span>data
+</span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no byte"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">on start</code> runs once at boot, and again after the reactor restarts. Assigning a field of <code class="s">uart</code> writes the register, at its own width, once and in order.</p>
+<p><code class="s">on interrupt usart3</code> runs on that interrupt line. The build makes the vector table from these lines.</p>
+<p><code>wait uart.status.received within 100 cycles</code> polls the flag for at most 100 cycles. It gives <code class="s">Done</code> when the flag was set and <code class="s">Late</code> when the time ran out. A wait with no limit does not exist in Ves.</p>
+<p>The register layout says that <code class="s">data</code> may be read only after <code class="s">status.received</code>. Reading it with no wait stops the build:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">read_now</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="op">-&gt;</span> usart<span class="op">.</span>data
+</span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0901">V0901</a>, a field read before a wait on the flag it names with <code class="s">after</code>.</p></figure>
+<h2 id="next"><a href="#next">Next</a></h2>
+<p><a href="projects.html">Projects</a> covers the folder a program lives in and the file that replaces the linker script.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="index.html"><span>Previous</span>Introduction</a>
+<a class="next" href="projects.html"><span>Next</span>Projects</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

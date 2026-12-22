@@ -1,30 +1,24 @@
 #!/usr/bin/env python3
-"""Writes the HTML files of the site from pages/ and code/."""
+"""Writes the site from pages/, guide/ and programs/."""
 
 import html
+import json
 import pathlib
 import re
 
-ROOT = pathlib.Path(__file__).parent
+import markdown
+
+from highlight import highlight
+from targets import summary_table, target_tables
+
+ROOT = pathlib.Path(__file__).resolve().parent
 
 PAGES = [
-    ("index", "Overview", "Ves, a language for firmware and drivers", "front"),
-    ("docs", "Docs", "The Ves language", "drawer"),
-    ("targets", "Targets", "Targets of the Ves compiler", "toc"),
-    ("benchmarks", "Benchmarks", "Speed, size and build time of Ves", "toc"),
-    ("streams", "DMA streams", "DMA written as an assignment", "toc"),
-    ("philosophy", "Philosophy", "The problems Ves is built around", "toc"),
-    ("sponsor", "Sponsor", "Sponsor Ves", "side"),
-]
-
-# Byte ranges of code/hello.bin: ELF header, program header, code, padding, text.
-REGIONS = [
-    (0, 64, "eh"),
-    (64, 120, "ph"),
-    (120, 291, "co"),
-    (291, 296, "pa"),
-    (296, 302, "tx"),
-    (302, 304, "pa"),
+    ("index", "", "Ves, a language for firmware you can't go back and fix"),
+    ("why", "Why Ves", "Why Ves"),
+    ("targets", "Targets", "Targets of Ves"),
+    ("benchmarks", "Benchmarks", "Benchmarks of Ves"),
+    ("sponsor", "Sponsor", "Sponsor Ves"),
 ]
 
 HEAD = """<!DOCTYPE html>
@@ -33,134 +27,352 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="{about}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
 <title>{title}</title>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="{up}logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}style.css">
 </head>
-<body class="kind-{kind}">
+<body class="page-{kind}">
+<a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="index.html" title="The bytes 56 65 73 are Ves in ASCII">
-<span class="mark" aria-hidden="true">
-{mark}
-</span>
-<span class="name">Ves</span>
-</a>
-<nav>
+<a class="brand" href="{up}index.html"><img src="{up}logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
 {nav}
 </nav>
 </div>
 </header>
 """
 
-FOOT = """<footer>
+FOOT = """<footer class="foot">
 <div class="wrap">
-Ves is closed source and has no release. The mark beside the name is its three bytes in ASCII,
-56 65 73, one row for each byte.
+<img src="{up}logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="{up}guide/index.html">Guide</a>
+{nav}
+</nav>
 </div>
 </footer>
 </body>
 </html>
 """
 
-TOC = re.compile(r'<!--g (.*?)-->|<(?:h2|section) id="([\w-]+)">(?:\s*<h2>)?(.*?)</h2>', re.S)
+# Milliseconds for Ves, GCC -O0 and GCC -O2, from bench/ on 22 December 2026.
+TIMES = [
+    ("sieve", "Primes below 20,000,000", 100.7, 153.7, 85.1),
+    ("fib", "The 35th Fibonacci number, by recursion", 36.8, 38.5, 9.7),
+    ("crc", "CRC-32 of 8 MiB, one bit at a time", 194.1, 217.6, 61.4),
+    ("sort", "Insertion sort of 30,000 numbers", 286.6, 250.5, 60.2),
+    ("collatz", "The longest chain that starts below 1,000,000", 448.0, 170.8, 106.4),
+]
+
+ABOUT = "Ves is a language for firmware, drivers, kernels and boot code."
 
 
-def mark():
-    cells = []
-    for byte in b"Ves":
-        for bit in range(7, -1, -1):
-            cells.append('<i class="on"></i>' if byte >> bit & 1 else "<i></i>")
-    return "\n".join(cells)
+def errors():
+    out = {}
+    for line in (ROOT / "guide" / "errors.txt").read_text().splitlines():
+        if line.startswith("V"):
+            code, text = line.split(" ", 1)
+            out[code] = text
+    return out
 
 
-def code(match):
-    lines = (ROOT / "code" / match.group(1)).read_text().rstrip("\n").split("\n")
-    marked = {int(n) for n in match.group(2).split()}
+ERRORS = errors()
+
+
+def inline(text):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text, quote=False))
+
+
+def numbers(text):
+    out = set()
+    for part in (text or "").split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out.update(range(int(a), int(b) + 1))
+        elif part:
+            out.add(int(part))
+    return out
+
+
+def program(name, lines=None):
+    text = (ROOT / "programs" / name).read_text().rstrip("\n").split("\n")
+    if lines:
+        a, b = map(int, lines.split("-"))
+        text = text[a - 1:b]
+    return "\n".join(text)
+
+
+def listing(language, source, title="", mark="", stop="", up=""):
+    """One listing with its title, marked lines and the error that stops it."""
+    marked = numbers(mark)
+    foot = ""
+    kind = "code"
+    if stop:
+        code, line = stop.split(":")
+        marked.add(int(line))
+        kind += " stopped"
+        link = f'<a href="{up}guide/errors.html#{code}">{code}</a>'
+        foot = (
+            f'<p class="stop">The build stops on line {line} with {link}, '
+            f"{inline(ERRORS[code])}.</p>"
+        )
+    head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
+    body = highlight(source, language, marked)
+    return (
+        f'<figure class="{kind}">{head}<pre tabindex="0"><code>{body}</code></pre>{foot}</figure>'
+    )
+
+
+def options(text):
+    return dict(part.split("=", 1) for part in text.split() if "=" in part)
+
+
+def fences(text, up):
+    """Replaces each fence with a mark and gives the listings that take their place."""
+    held = []
+
+    def hold(match):
+        words = match.group(1).split(" ", 1)
+        opts = options(words[1]) if len(words) > 1 else {}
+        source = match.group(2)
+        if "file" in opts:
+            source = program(opts["file"], opts.get("lines"))
+        held.append(
+            listing(
+                words[0], source, opts.get("title", ""), opts.get("mark", ""),
+                opts.get("stop", ""), up,
+            )
+        )
+        return f"\n\nHELD{len(held) - 1}HELD\n\n"
+
+    text = re.sub(r"^```(\S+[^\n]*)\n(.*?)^```$", hold, text, flags=re.S | re.M)
+    return text, held
+
+
+def slug(text):
+    text = re.sub(r"<.*?>", "", text)
+    return re.sub(r"[^a-z0-9]+", "-", html.unescape(text).lower()).strip("-")
+
+
+def error_tables():
     out = []
-    for number, line in enumerate(lines, 1):
-        line = html.escape(line, quote=False)
-        line = line.replace("[[b]]", "<b>").replace("[[/b]]", "</b>")
-        if number in marked:
-            body = line.lstrip(" ")
-            line = " " * (len(line) - len(body)) + "<b>" + body + "</b>"
-        out.append(line)
+    for line in (ROOT / "guide" / "errors.txt").read_text().splitlines():
+        if line.startswith("## "):
+            if out:
+                out.append("</dl>")
+            out.append(f"<h2>{html.escape(line[3:])}</h2>\n<dl class=\"codes\">")
+        else:
+            code, text = line.split(" ", 1)
+            text = inline(text[0].upper() + text[1:])
+            out.append(f'<div id="{code}"><dt>{code}</dt><dd>{text}.</dd></div>')
+    return "\n".join(out + ["</dl>"])
+
+
+def chapter(name):
+    text = (ROOT / "guide" / f"{name}.md").read_text()
+    title = re.match(r"# (.*)\n", text).group(1)
+    about = re.search(r"^> (.*)\n", text, re.M).group(1)
+    text = re.sub(r"\A# .*\n> .*\n", "", text)
+    text, held = fences(text, "../")
+    body = markdown.markdown(text, extensions=["tables", "sane_lists"])
+    body = body.replace("<table>", '<div class="scroll"><table>').replace(
+        "</table>", "</table></div>"
+    )
+    body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)
+    body = body.replace("<p>@@errors@@</p>", error_tables())
+    parts = []
+
+    def head(match):
+        anchor = slug(match.group(1))
+        parts.append((anchor, re.sub(r"<.*?>", "", match.group(1))))
+        return f'<h2 id="{anchor}"><a href="#{anchor}">{match.group(1)}</a></h2>'
+
+    body = re.sub(r"<h2>(.*?)</h2>", head, body)
+    return {"name": name, "title": title, "about": about, "body": body, "parts": parts}
+
+
+def contents():
+    groups = []
+    lines = (ROOT / "guide" / "contents.txt").read_text().splitlines()
+    for group, names in zip(lines[::2], lines[1::2]):
+        groups.append((group, [chapter(name) for name in names.split()]))
+    return groups
+
+
+def site_nav(current, up):
+    here = ' aria-current="page"' if current == "guide" else ""
+    out = [f'<a href="{up}guide/index.html"{here}>Guide</a>']
+    for name, label, _ in PAGES[1:]:
+        here = ' aria-current="page"' if current == name else ""
+        out.append(f'<a href="{up}{name}.html"{here}>{label}</a>')
     return "\n".join(out)
 
 
-def region(offset):
-    for start, end, name in REGIONS:
-        if start <= offset < end:
-            return name
-    return "pa"
+def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
+    head = HEAD.format(
+        title=html.escape(title), kind=kind, nav=site_nav(current, up), up=up,
+        about=html.escape(about),
+    )
+    foot = FOOT.format(up=up, nav="\n".join(site_nav("", up).split("\n")[1:]))
+    body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
+    tags = "".join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
+    return head + body + tags + foot
 
 
-def hexdump(match):
-    data = (ROOT / "code" / match.group(1)).read_bytes()
-    out = ['<div class="hex">']
-    for row in range(0, len(data), 16):
-        chunk = data[row:row + 16]
-        out.append(f"<s>{row:04x}</s>")
-        for i, byte in enumerate(chunk):
-            out.append(f'<i class="{region(row + i)}">{byte:02x}</i>')
-        out.append("<s></s>")
-        for i, byte in enumerate(chunk):
-            shown = html.escape(chr(byte)) if 33 <= byte < 127 else "."
-            out.append(f'<i class="{region(row + i)}">{shown}</i>')
-    out.append("</div>")
-    return "\n".join(out)
-
-
-def links(body):
+def side(groups, current):
     out = []
-    for group, anchor, text in TOC.findall(body):
-        if group:
-            out.append(f'<p class="group">{group}</p>')
-            continue
-        text = re.sub(r"<.*?>", "", text)
-        text = " ".join(text.split())
-        out.append(f'<a href="#{anchor}">{text}</a>')
+    for group, chapters in groups:
+        out.append(f"<h2>{group}</h2>\n<ul>")
+        for one in chapters:
+            here = one["name"] == current
+            attr = ' aria-current="page"' if here else ""
+            item = f'<li><a href="{one["name"]}.html"{attr}>{one["title"]}</a>'
+            if here and one["parts"] and one["name"] != "errors":
+                subs = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in one["parts"])
+                item += f"\n<ul>{subs}</ul>"
+            out.append(item + "</li>")
+        out.append("</ul>")
     return "\n".join(out)
 
 
-def contents(body):
-    box = '<div class="box toc">\n<p class="bar">On this page</p>\n<nav>\n{}\n</nav>\n</div>\n'
-    return box.format(links(body))
+def turn(kind, one):
+    label = "Previous" if kind == "prev" else "Next"
+    if not one:
+        return "<span></span>"
+    return (
+        f'<a class="{kind}" href="{one["name"]}.html"><span>{label}</span>'
+        f'{one["title"]}</a>'
+    )
 
 
-def drawer(body):
-    nav = f"<nav>\n{links(body)}\n</nav>\n"
-    summary = '<summary class="bar">Contents</summary>'
-    small = f'<details class="drawer small">\n{summary}\n{nav}</details>\n'
-    wide = f'<aside class="drawer wide">\n<p class="bar">Contents</p>\n{nav}</aside>\n'
-    return small, wide
+def write_guide(groups):
+    flat = [one for _, chapters in groups for one in chapters]
+    for i, one in enumerate(flat):
+        before = flat[i - 1] if i else None
+        after = flat[i + 1] if i + 1 < len(flat) else None
+        nav = side(groups, one["name"])
+        body = f"""<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+{nav}
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>{one["title"]}</h1>
+<p class="about">{inline(one["about"])}</p>
+{one["body"]}
+<nav class="turn" aria-label="Chapters">
+{turn("prev", before)}
+{turn("next", after)}
+</nav>
+</main>
+</div>
+"""
+        title = f'{one["title"]}, Ves guide'
+        page = frame(title, "guide", "guide", body, "../", one["about"], ("search.js", "guide.js"))
+        (ROOT / "guide" / f'{one["name"]}.html').write_text(page)
 
 
-def fill(text):
-    text = re.sub(r"@@code ([\w.]+)((?: \d+)*)@@", code, text)
-    return re.sub(r"@@hex ([\w.]+)@@", hexdump, text)
+def write_search(groups):
+    index = []
+    for group, chapters in groups:
+        for one in chapters:
+            parts = re.split(r'<h2 id="([^"]+)">.*?</h2>', one["body"])
+            sections = [("", one["about"] + " " + parts[0])]
+            sections += list(zip(parts[1::2], parts[2::2]))
+            names = dict(one["parts"])
+            for anchor, text in sections:
+                plain = html.unescape(re.sub(r"<[^>]+>", " ", text))
+                index.append(
+                    [
+                        one["title"], html.unescape(names.get(anchor, "")),
+                        one["name"] + ".html" + ("#" + anchor if anchor else ""),
+                        " ".join(plain.split())[:1500],
+                    ]
+                )
+    for code, text in ERRORS.items():
+        index.append(["Error codes", code, f"errors.html#{code}", text.replace("`", "")])
+    rows = ",\n".join(json.dumps(row, ensure_ascii=False) for row in index)
+    (ROOT / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
 
 
-def page(slug, title, layout):
-    tabs = []
-    for other, label, _, _ in PAGES[1:]:
-        current = ' aria-current="page"' if other == slug else ""
-        tabs.append(f'<a href="{other}.html"{current}>{label}</a>')
-    head = HEAD.format(title=title, kind=layout, mark=mark(), nav="\n".join(tabs))
-    body = fill((ROOT / "pages" / f"{slug}.html").read_text())
-    if layout == "front":
-        text = f"{body}<script src=\"hero.js\"></script>\n"
-    elif layout == "drawer":
-        small, wide = drawer(body)
-        text = f'<div class="wrap cols left page">\n{wide}<main>\n{small}{body}</main>\n</div>\n'
-    else:
-        boxes = contents(body) if layout == "toc" else ""
-        side = ROOT / "pages" / f"{slug}.side.html"
-        if side.exists():
-            boxes += fill(side.read_text())
-        aside = f'<aside class="side">\n{boxes}</aside>\n'
-        text = f'<div class="wrap cols page">\n<main>\n{body}</main>\n{aside}</div>\n'
-    (ROOT / f"{slug}.html").write_text(head + text + FOOT)
+def chart():
+    longest = max(max(row[2:]) for row in TIMES)
+    out = ['<div class="chart">']
+    for name, what, *times in TIMES:
+        bars = ""
+        for kind, label, ms in zip(("ves", "o0", "o2"), ("Ves", "GCC -O0", "GCC -O2"), times):
+            size = f"--n: {100 * ms / longest:.1f}"
+            bars += (
+                f'<div class="bar {kind}" style="{size}"><span>{label}</span>'
+                f"<i></i><b>{ms:g} ms</b></div>"
+            )
+        out.append(f'<div class="group"><p><b>{name}</b> {what}</p><div>{bars}</div></div>')
+    return "\n".join(out + ["</div>"])
 
 
-for slug, _, title, layout in PAGES:
-    page(slug, title, layout)
+def guide_list(groups):
+    out = []
+    for group, chapters in groups:
+        items = "\n".join(
+            f'<li><a href="guide/{one["name"]}.html">{one["title"]}</a></li>' for one in chapters
+        )
+        out.append(f"<div>\n<h3>{group}</h3>\n<ul>\n{items}\n</ul>\n</div>")
+    return "\n".join(out)
+
+
+def macro(match, groups):
+    words = match.group(1).split(" ", 2)
+    if words[0] == "guide":
+        return guide_list(groups)
+    if words[0] == "targets":
+        return summary_table()
+    if words[0] == "chart":
+        return chart()
+    if words[0] == "all-targets":
+        return target_tables()
+    if words[0] == "mark":
+        return (ROOT / "logo" / words[1]).read_text().strip()
+    opts = options(match.group(1))
+    source = program(words[1], opts.get("lines"))
+    title = opts.get("title", "").replace("_", " ")
+    return listing(words[0], source, title, opts.get("mark", ""), opts.get("stop", ""))
+
+
+def write_pages(groups):
+    for name, _, title in PAGES:
+        text = (ROOT / "pages" / f"{name}.html").read_text()
+        body = re.sub(r"\{\{([^}]+)\}\}", lambda m: macro(m, groups), text)
+        (ROOT / f"{name}.html").write_text(frame(title, name, name, body))
+
+
+def main():
+    groups = contents()
+    write_guide(groups)
+    write_search(groups)
+    write_pages(groups)
+
+
+if __name__ == "__main__":
+    main()

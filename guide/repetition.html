@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Library functions, `for`, recursion that must end, and waiting on hardware.">
+<meta property="og:title" content="Repetition, Ves guide">
+<meta property="og:description" content="Library functions, `for`, recursion that must end, and waiting on hardware.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Repetition, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html" aria-current="page">Repetition</a>
+<ul><li><a href="#library-functions">Library functions</a></li><li><a href="#for">for</a></li><li><a href="#recursion">Recursion</a></li><li><a href="#waiting-on-hardware">Waiting on hardware</a></li></ul></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Repetition</h1>
+<p class="about">Library functions, <code class="s">for</code>, recursion that must end, and waiting on hardware.</p>
+<p>Ves has no <code class="s">while</code>. Every loop has a bound the build can see.</p>
+<h2 id="library-functions"><a href="#library-functions">Library functions</a></h2>
+<p>A body of one short expression uses a library function.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">stamps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">100</span><span class="op">,</span> <span class="num">180</span><span class="op">,</span> <span class="num">260</span><span class="op">,</span> <span class="num">400</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">900</span><span class="op">,</span> <span class="num">950</span><span class="op">,</span> <span class="num">990</span><span class="op">]</span>
+</span><span class="ln">gaps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">7</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">7</span><span class="op">,</span> <span class="op">(</span>index<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">elapsed</span><span class="op">(</span>stamps<span class="op">[</span>index <span class="op">-</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> stamps<span class="op">[</span>index<span class="op">]</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="fn">sum</span><span class="op">(</span>gaps<span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">1..7</code> is the list of numbers from 1 to 7, both ends included. The library has <code class="s">map</code>, <code class="s">each</code>, <code class="s">reduce</code>, <code class="s">keep</code>, <code class="s">find</code>, <code class="s">any</code>, <code class="s">all</code>, <code class="s">count</code>, <code class="s">sum</code>, <code class="s">min</code>, <code class="s">max</code>, <code class="s">zip</code> and <code class="s">enumerate</code>. All of them compile to a plain loop.</p>
+<h2 id="for"><a href="#for">for</a></h2>
+<p>A longer body, or one with a <code class="s">when</code> in it, uses <code class="s">for</code>.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">usable_bytes</span><span class="op">(</span>entries<span class="op">:</span> <span class="op">[</span><span class="type">MemoryEntry</span><span class="op">;</span> <span class="op">..</span><span class="num">128</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u64</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> entry <span class="kw">in</span> entries<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> entry<span class="op">.</span>kind <span class="op">{</span>
+</span><span class="ln">            <span class="type">Usable</span> <span class="op">-&gt;</span> total <span class="op">+|</span> entry<span class="op">.</span>length
+</span><span class="ln">            _ <span class="op">-&gt;</span> total
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">vectorized</span>
+</span><span class="ln">    <span class="claim">cycles</span> <span class="num">400</span>
+</span><span class="ln">    <span class="claim">stack</span> <span class="num">64</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">for item in list { }</code></td>
+<td>Nothing. The body runs for its effect.</td>
+</tr>
+<tr>
+<td><code>for item in list, reduce total: T = 0 { }</code></td>
+<td>The last total. The value of the body is the next total.</td>
+</tr>
+<tr>
+<td><code>for item in list, collect { }</code></td>
+<td>An array of the values of the body.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">vectorized</code> is a claim. The build vectorizes the loop, or stops and gives the reason.</p>
+<h2 id="recursion"><a href="#recursion">Recursion</a></h2>
+<p>Recursion suits work where each step consumes a different amount, such as fields that carry their own length. The call must be the last thing the function does, and <code class="s">decreases</code> names the parameter that falls on every call.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">fields_end</span><span class="op">(</span>bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span> fields<span class="op">:</span> <span class="type">usize</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> fields <span class="op">{</span>
+</span><span class="ln">        <span class="num">0</span> <span class="op">-&gt;</span> start
+</span><span class="ln">        left <span class="op">-&gt;</span> <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">fields_end</span><span class="op">(</span>bytes<span class="op">,</span> left <span class="op">-</span> <span class="num">1</span><span class="op">,</span> start <span class="op">+</span> <span class="num">1</span> <span class="op">+</span> bytes<span class="op">[</span>start<span class="op">]</span><span class="op">)</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> start
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">decreases</span> fields
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>It runs in constant stack. Without <code class="s">decreases</code> the build stops with <a href="errors.html#V0801">V0801</a>.</p>
+<h2 id="waiting-on-hardware"><a href="#waiting-on-hardware">Waiting on hardware</a></h2>
+<p><code class="s">wait</code> polls a condition for at most a given number of cycles. It is the only way to poll.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">Usart</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A device that never answers costs 1000 cycles here, and the caller has to say what happens then.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="branching.html"><span>Previous</span>Branching and patterns</a>
+<a class="next" href="modules.html"><span>Next</span>Modules</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

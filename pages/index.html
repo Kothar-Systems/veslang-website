@@ -1,344 +1,184 @@
-<section class="sky">
+<div class="sky">
 <div class="wrap">
-<h1>Firmware for machines nobody can reach.</h1>
-</div>
-</section>
-
-<main class="wrap">
-
-<div class="lede">
-<p class="big">A register, a machine instruction and a DMA transfer each have a form in Ves, and
-the build checks every one before it writes an image.</p>
-<p>Ves is a language for drivers, kernels, boot code and board firmware. It is being built to
-write the firmware of sensors, drones and robots that explore other planets, where nobody
-attaches a debugger.</p>
-<p>The compiler is written in Ves and uses no LLVM, assembler, linker or libc.</p>
-<div class="figures">
-<div><b>32</b><span>targets, from the ATmega328P to UEFI on AArch64</span></div>
-<div><b>304 bytes</b><span>hello for x86-64 Linux, the whole file</span></div>
-<div><b>708 bytes</b><span>a UART driver for the SiFive E</span></div>
-<div><b>2.0 s</b><span>for the compiler to build its 19,291 lines</span></div>
+<h1>A language for firmware you can't go back and fix</h1>
+<p class="lead">Ves works out the range of every number, the owner of every device and the time of
+every reaction while it builds, and stops when one is wrong. It is being built to write the
+firmware of sensors, drones and robots that explore other planets.</p>
+<p class="go"><a class="button" href="guide/index.html">Read the guide</a>
+<a href="targets.html">See what it runs on</a></p>
 </div>
 </div>
 
-<section class="sec" id="hardware">
-<div class="head">
-<h2>The chip's operations as plain code</h2>
-<p>C has no form of its own for what a chip does. A register field is a mask and a shift, an
-instruction is a string with a list of clobbered registers, and a DMA transfer is a run of
-register writes.</p>
+<main id="main">
+
+<section class="show">
+<div class="wrap">
+<div class="tabs">
+<input type="radio" name="tab" id="tab-1" checked>
+<label for="tab-1">Blinky</label>
+<input type="radio" name="tab" id="tab-2">
+<label for="tab-2">DMA</label>
+<input type="radio" name="tab" id="tab-3">
+<label for="tab-3">Registers</label>
+<input type="radio" name="tab" id="tab-4">
+<label for="tab-4">Motor control</label>
+
+<div class="pane">
+{{ves blinky.ves}}
+<dl>
+<dt><code>owns</code></dt>
+<dd>The reactor takes the pin. Nothing else in the program can reach it.</dd>
+<dt><code>on every 500ms</code></dt>
+<dd>The schedule. The build sets up the timer, the clock and the pin.</dd>
+<dt><code>when</code></dt>
+<dd>The only branch. Leaving a case out stops the build.</dd>
+</dl>
 </div>
 
-<div class="row" id="dma">
-<div class="say">
-<h3>A DMA transfer is an assignment</h3>
-<p>On each update event of TIM5 the DMA engine of the chip copies the counter of TIM2 into the
-next item of <code>stamps</code>, beside the processor, with no interrupt.</p>
-<p>The compiler builds this form for the STM32F405. <code>ves debug</code> runs it against a
-model of the chip's DMA engine, and <code>ves release</code> writes an image of 4,148 bytes. No
-stream has run on a chip yet.</p>
-<p>The page on <a href="streams.html">DMA streams</a> maps the two lines onto the registers.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">In Ves</div>
-<pre><code>s = on tim5_update
-    stamps = uint32.at(tim2 + 0x24)</code></pre>
-</div>
-<div class="panel">
-<div class="bar">In C, for the STM32F405</div>
-<pre><code>DMA1_Stream0-&gt;PAR = (uint32_t)&amp;TIM2-&gt;CNT;
-DMA1_Stream0-&gt;M0AR = (uint32_t)stamps;
-DMA1_Stream0-&gt;NDTR = 8;
-DMA1_Stream0-&gt;CR = (6u &lt;&lt; DMA_SxCR_CHSEL_Pos)
-                 | DMA_SxCR_MSIZE_1
-                 | DMA_SxCR_PSIZE_1
-                 | DMA_SxCR_MINC;
-DMA1_Stream0-&gt;CR |= DMA_SxCR_EN;</code></pre>
-</div>
-</div>
-<div class="panel">
-<div class="bar">ves debug --target thumb-bare-stm32f405 sample.ves</div>
-<pre class="out"><code>1000
-1000
-1000
-1000
-1000
-1000
-1000</code></pre>
-</div>
-</div>
+<div class="pane">
+{{ves console.ves lines=10-37 mark=19,22,26}}
+<dl>
+<dt><code>Dma::circular</code></dt>
+<dd>Starts a transfer that never stops, and holds the ring while it runs.</dd>
+<dt><code>on dma half</code></dt>
+<dd>Runs when DMA has filled the first 32 bytes, with those bytes lent as a view.</dd>
+<dt><code>untrusted u8</code></dt>
+<dd>A received byte can't be an index or a size until something checks it.</dd>
+</dl>
 </div>
 
-<div class="row" id="driver">
-<div class="say">
-<h3>A device register is a record</h3>
-<p>The two records are the transmit registers of the UART on the SiFive FE310, field by field as
-the manual of the chip draws them. The marked lines read <code>full</code>, write
-<code>data</code> and set <code>txen</code>, and the program holds no shift and no mask.</p>
-<p>The image is 708 bytes and prints on QEMU's SiFive E machine.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">uart.ves</div>
-<pre><code>@@code uart.ves 15 16 25@@</code></pre>
-</div>
-<div class="bits" style="--n: 16">
-<p class="title">txdata at 0x10013000</p>
-<div class="row">
-<div class="f set" style="--w: 1"><b>full</b><i>31</i></div>
-<div class="f res" style="--w: 15"><b>unused</b><i>30:16</i></div>
-</div>
-<div class="row">
-<div class="f res" style="--w: 8"><b>unused</b><i>15:8</i></div>
-<div class="f set" style="--w: 8"><b>data</b><i>7:0</i></div>
-</div>
-<p class="title">txctrl at 0x10013008</p>
-<div class="row">
-<div class="f res" style="--w: 13"><b>rest</b><i>31:19</i></div>
-<div class="f" style="--w: 3"><b>txcnt</b><i>18:16</i></div>
-</div>
-<div class="row">
-<div class="f res" style="--w: 14"><b>unused</b><i>15:2</i></div>
-<div class="f" style="--w: 1"><b>nstop</b><i>1</i></div>
-<div class="f set" style="--w: 1"><b>txen</b><i>0</i></div>
-</div>
-</div>
-<div class="panel">
-<div class="bar">qemu-system-riscv32 -M sifive_e</div>
-<pre class="out"><code>hello from the uart</code></pre>
-</div>
-</div>
+<div class="pane">
+{{ves usart.ves mark=3,11}}
+<dl>
+<dt><code>read after status.received</code></dt>
+<dd>Reading the register before a wait on that flag stops the build.</dd>
+<dt><code>Usart in Off</code></dt>
+<dd>A state of the device as a type. The build proves that the function turns it on.</dd>
+<dt><code>take</code></dt>
+<dd>Moves the device in. The caller gets it back running.</dd>
+</dl>
 </div>
 
-<div class="row" id="instruction">
-<div class="say">
-<h3>A machine instruction is a line of code</h3>
-<p>A register is a value of the type <code>reg(target.word)</code>, as wide as an address of the
-target. The build gives each operand a free
-register, and each line of the block is one instruction from the table of the target.</p>
-<p>The <code>check</code> under the function runs before each build. The program prints 42.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">add3.ves</div>
-<pre><code>@@code add3.ves 4 5 6 7@@</code></pre>
+<div class="pane">
+{{ves motor.ves lines=122-156 mark=9,23,31-33}}
+<dl>
+<dt><code>? measured &lt;= Speed::high</code></dt>
+<dd>A rule on the state of the reactor. It holds after every reaction.</dd>
+<dt><code>deadline 500us</code></dt>
+<dd>The longest time from the arrival of a command to the end of the reaction.</dd>
+<dt><code>cycles</code> <code>stack</code> <code>energy</code></dt>
+<dd>Limits. A change that goes over one stops the build.</dd>
+</dl>
 </div>
 </div>
 </div>
 </section>
 
-<section class="sec" id="checks">
+<section class="band paper">
+<div class="wrap">
 <div class="head">
-<h2>Checked before it leaves</h2>
-<p>Before <code>ves release</code> writes an image, it calls each function on small values of
-its parameter types. A type of 8 bits has 256 values, and the build tries each one.</p>
+<h2>What goes wrong in C, and what Ves does</h2>
+<p>Each row has its code and its error on the page <a href="why.html">Why Ves</a>.</p>
 </div>
-
-<div class="row">
-<div class="say">
-<h3>A sum that does not fit stops the build</h3>
-<p>In C, 250 + 10 in a <code>uint8_t</code> is 4, and GCC builds it with no warning under
-<code>-Wall -Wextra</code>.</p>
-<p>Ves calls <code>raise</code> on all 256 values, stops at 246 and writes no image.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">level.ves</div>
-<pre><code>@@code level.ves 4@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves release level.ves</div>
-<pre class="out err"><code>@@code level_release.out@@</code></pre>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>The report says proven or tested</h3>
-<p>A <code>uint8</code> has 256 values, so <code>half_up</code> is proven. A <code>uint32</code>
-has 4,294,967,296, so the build tries six and reports <code>triple</code> as tested.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">proven.ves</div>
-<pre><code>@@code proven.ves@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug --test proven.ves</div>
-<pre class="out"><code>@@code proven.out@@</code></pre>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>A fault names the rule, the value and the call</h3>
-<p>A rule is a test with a name. <code>ves debug</code> tests every rule on every step, and
-<code>ves release</code> writes an image with no rule tests.</p>
-<p>The <a href="philosophy.html">philosophy</a> page sets six faults of embedded C beside what
-Ves does with the same program.</p>
-</div>
-<div class="show">
-<div class="pair">
-<div class="panel">
-<div class="bar">half.ves</div>
-<pre><code>@@code half.ves 6 12@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug half.ves</div>
-<pre class="out err"><code>@@code half.out@@</code></pre>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="sec" id="debugger">
-<div class="head">
-<h2>A debugger that steps back</h2>
-<p><code>ves debug</code> runs the program in the runner, which records the bytes each statement
-overwrites.</p>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>Change a function at a stop and run again</h3>
-<p>The session stops at <code>run.stop()</code> with <code>sum</code> at 14, takes a new
-<code>square</code>, goes back 15 statements and runs again. The first run adds 1, 4 and 9, and
-the second adds 2, 3 and 4.</p>
-<p>The runner works on the build machine. Debug on the board over a wire is stage 24 of the
-plan.</p>
-</div>
-<div class="show">
-<div class="panel">
-<div class="bar">count.ves</div>
-<pre><code>@@code count.ves 14@@</code></pre>
-</div>
-<div class="panel">
-<div class="bar">ves debug count.ves</div>
-<table class="session">
-<tr><th>Typed</th><th>Printed</th></tr>
-<tr><td></td><td>stop at count.ves:14</td></tr>
-<tr><td>sum</td><td>14</td></tr>
-<tr><td>square(x uint32) = uint32
-    x + 1</td><td></td></tr>
-<tr><td>back 40</td><td>the record ends 15 steps back from here
-stop at count.ves:9</td></tr>
-<tr><td>go</td><td>stop at count.ves:14</td></tr>
-<tr><td>sum</td><td>9</td></tr>
-</table>
-</div>
-</div>
-</div>
-</section>
-
-<section class="sec" id="image">
-<div class="head">
-<h2>The compiler writes the whole image</h2>
-<p>It writes the machine code and the ELF, UF2, ESP, Intel HEX and PE files itself, so an image
-needs nothing beside itself.</p>
-</div>
-
-<div class="row">
-<div class="say">
-<h3>Hello, all 304 bytes</h3>
-<p>An ELF header of 64 bytes, one program header of 56 bytes, 171 bytes of code and the six
-bytes of the text.</p>
-<p>GCC 14.2 with no libc writes 600 bytes for the same program, and with static glibc 676,288.
-The <a href="benchmarks.html">benchmarks</a> hold the commands, run times against GCC and the
-size of four examples on every target.</p>
-</div>
-<div class="show">
-<div class="image">
-@@hex hello.bin@@
-<div class="key">
-<table>
-<tr><td class="eh">ELF header</td><td class="num">64</td></tr>
-<tr><td class="ph">Program header</td><td class="num">56</td></tr>
-<tr><td class="co">Code</td><td class="num">171</td></tr>
-<tr><td class="tx">hello and a line break</td><td class="num">6</td></tr>
-<tr><td class="pa">Padding</td><td class="num">7</td></tr>
-<tr><td>Bytes</td><td class="num">304</td></tr>
-</table>
-</div>
-</div>
-</div>
-</div>
-
-<div class="row" id="targets">
-<div class="say">
-<h3>32 targets from one compiler</h3>
-<p>Hello printed on 26 of them, on this machine or under QEMU 10. The other six equal stored
-images byte for byte, and no test has run their code.</p>
-<p>The <a href="targets.html">targets</a> page lists each one with its image format and how it
-was run.</p>
-</div>
-<div class="show">
-<table>
-<tr><th>Family</th><th>Boards and machines</th><th class="num">Hello, bytes</th></tr>
-<tr><td>Linux</td><td>x86-64, x86 32 bit, RV64, RV32, AArch64, Arm</td>
-<td class="num">304 to 696</td></tr>
-<tr><td>RISC-V</td><td>SiFive E, ESP32-C3, ESP32-C6, Pico 2, QEMU virt</td>
-<td class="num">672 to 2,560</td></tr>
-<tr><td>Cortex-M</td><td>micro:bit, STM32F100, STM32F405, Pico, Pico 2, two Arm boards</td>
-<td class="num">604 to 2,048</td></tr>
-<tr><td>Cortex-A and R</td><td>Raspberry Pi 2 and 4, Zynq-7000, Cortex-R52, QEMU virt</td>
-<td class="num">636 to 776</td></tr>
-<tr><td>AVR</td><td>ATmega328P, ATmega2560</td><td class="num">1,152 to 1,160</td></tr>
-<tr><td>PC boot</td><td>BIOS at 16, 32 and 64 bits, UEFI on three processors</td>
-<td class="num">1,024 to 2,560</td></tr>
+<div class="scroll">
+<table class="versus">
+<tr><th>Fault</th><th>In C</th><th>In Ves</th></tr>
+<tr><td><a href="why.html#range">A number too big for its type</a></td>
+<td>250 + 10 in a <code>uint8_t</code> is 4, with no warning.</td>
+<td>The build stops and gives both ranges.</td></tr>
+<tr><td><a href="why.html#units">Two units mixed</a></td>
+<td>Both are <code>double</code>, so the sum compiles.</td>
+<td>A number carries its unit, and the build stops.</td></tr>
+<tr><td><a href="why.html#dma">A buffer read during DMA</a></td>
+<td>It compiles, and gives old bytes or new ones.</td>
+<td>The transfer holds the buffer until it ends.</td></tr>
+<tr><td><a href="why.html#shared">A variable shared with an interrupt</a></td>
+<td>An update is lost now and then.</td>
+<td>State has one owner. Sharing takes an <code>atomic</code>.</td></tr>
+<tr><td><a href="why.html#wait">A device that never answers</a></td>
+<td>The loop runs forever.</td>
+<td>Every wait has a limit in cycles.</td></tr>
+<tr><td><a href="why.html#case">A case left out</a></td>
+<td>A warning, if it is turned on.</td>
+<td>The build stops and names the case.</td></tr>
+<tr><td><a href="why.html#held">Something never given back</a></td>
+<td>It leaks on one path.</td>
+<td>The build stops where that path ends.</td></tr>
 </table>
 </div>
 </div>
 </section>
 
-<section class="sec" id="state">
+<section class="band">
+<div class="wrap">
+<div class="head">
+<h2>Targets</h2>
+<p>The compiler writes images for 32 targets today. It works on 26 of them. The
+<a href="targets.html">targets</a> page lists each one, and the architectures that come next.</p>
+</div>
+{{targets}}
+</div>
+</section>
+
+<section class="band deep">
+<div class="wrap">
+<div class="head">
+<h2>The guide</h2>
+<p>The whole language in order, with example programs, every keyword and every error code.</p>
+</div>
+<div class="chapters">
+{{guide}}
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
 <div class="head">
 <h2>State of the work</h2>
-<p>Ves is closed source and has no release. Every figure on this site was measured on 18
-December 2026 on a Ryzen 7 8845HS under Debian 13, with QEMU 10.0 and GCC 14.2.</p>
+<p>Ves has no release yet. This site shows version 6 of the language. The compiler builds an
+earlier syntax today and is being moved to version 6.</p>
 </div>
-
-<div class="row">
-<div class="say">
-<h3>Built</h3>
-</div>
-<div class="show">
+<div class="three">
+<div>
+<h3>Ready</h3>
 <ul>
-<li>The compiler, 19,291 lines of Ves, which builds itself to the same bytes.</li>
-<li>The runner and its debugger.</li>
-<li>Checks that call each function on small values before a build.</li>
-<li>Tasks, agents and threads.</li>
-<li>Streams on the DMA engine of the STM32F405, in the runner's model.</li>
-<li>Images for 32 targets.</li>
+<li>Back ends for x86, Arm, AArch64, RISC-V and AVR</li>
+<li>Images as ELF, PE, UF2, ESP, Intel HEX and disk</li>
+<li>A compiler that builds itself in 1.7 seconds, with no LLVM, assembler, linker or libc</li>
+<li>An interpreter that runs a program forward and back</li>
+<li>Checks that try every value of a small type</li>
+</ul>
+</div>
+<div>
+<h3>In work</h3>
+<ul>
+<li>The version 6 syntax and parser</li>
+<li>Exact ranges and proof levels</li>
+<li>Reactors, ports and restarts</li>
+<li>Limits on cycles, stack and energy</li>
+<li>Chip modules from SVD files, and board modules</li>
+</ul>
+</div>
+<div>
+<h3>Planned</h3>
+<ul>
+<li>Floats, fractions and vector instructions</li>
+<li>Xtensa, TriCore, MSP430, 8051 and more</li>
+<li>Kernels on a GPU</li>
+<li>Debugging on the board</li>
+<li>A language server</li>
 </ul>
 </div>
 </div>
+</div>
+</section>
 
-<div class="row">
-<div class="say">
-<h3>Planned</h3>
-<p>A number is the stage of the plan that builds the part.</p>
-</div>
-<div class="show">
-<table>
-<tr><td class="num">17</td><td>Code as data</td></tr>
-<tr><td class="num">18</td><td>Floats, 128 bit integers and vector registers</td></tr>
-<tr><td class="num">19</td><td>Xtensa for the ESP32, and RV32E</td></tr>
-<tr><td class="num">20</td><td>TriCore, RX, RH850 and RL78</td></tr>
-<tr><td class="num">21</td><td>MSP430, dsPIC, C2000, ARC and Hexagon</td></tr>
-<tr><td class="num">22</td><td>The 8051, the 8 bit PIC and the STM8</td></tr>
-<tr><td class="num">23</td><td>PTX and SPIR-V for GPUs</td></tr>
-<tr><td class="num">24</td><td>Debug on the board over a wire</td></tr>
-</table>
-</div>
+<section class="band gold">
+<div class="wrap">
+<h2>Sponsor the work</h2>
+<p>Ves needs boards to test on and time on the compiler. The <a href="sponsor.html">sponsor</a> page
+lists what comes next.</p>
 </div>
 </section>
 

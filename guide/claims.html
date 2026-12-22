@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Every entry of a `$` block, what it claims and where it may stand.">
+<meta property="og:title" content="Claims, Ves guide">
+<meta property="og:description" content="Every entry of a `$` block, what it claims and where it may stand.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Claims, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html" aria-current="page">Claims</a>
+<ul><li><a href="#on-functions">On functions</a></li><li><a href="#on-reactions-and-raw-interrupts">On reactions and raw interrupts</a></li><li><a href="#on-types">On types</a></li><li><a href="#on-values-and-placements">On values and placements</a></li><li><a href="#on-a-c-import">On a C import</a></li></ul></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Claims</h1>
+<p class="about">Every entry of a <code class="s">$</code> block, what it claims and where it may stand.</p>
+<p>A <code class="s">$</code> block follows a body, a type, a value or a placement. It holds one entry on each line. The build proves or checks every entry, and stops at one that fails, has no effect or stands in the wrong place.</p>
+<h2 id="on-functions"><a href="#on-functions">On functions</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">public</code></td>
+<td>Other modules may call it.</td>
+</tr>
+<tr>
+<td><code class="s">region iram</code></td>
+<td>Its code runs from that region.</td>
+</tr>
+<tr>
+<td><code class="s">cycles 40</code></td>
+<td>It takes at most 40 cycles.</td>
+</tr>
+<tr>
+<td><code class="s">stack 8</code></td>
+<td>It uses at most 8 bytes of stack.</td>
+</tr>
+<tr>
+<td><code class="s">bytes 120</code></td>
+<td>Its machine code takes at most 120 bytes.</td>
+</tr>
+<tr>
+<td><code class="s">energy 2uJ</code></td>
+<td>It uses at most 2 microjoules.</td>
+</tr>
+<tr>
+<td><code class="s">vectorized</code></td>
+<td>Its loops use vector instructions.</td>
+</tr>
+<tr>
+<td><code class="s">unroll 4</code> <code class="s">tile 8</code></td>
+<td>The shape of its loops.</td>
+</tr>
+<tr>
+<td><code class="s">decreases fields</code></td>
+<td>That parameter falls on every recursive call.</td>
+</tr>
+<tr>
+<td><code class="s">consteval</code></td>
+<td>It runs only during the build.</td>
+</tr>
+<tr>
+<td><code class="s">kernel</code></td>
+<td>It runs on the GPU.</td>
+</tr>
+<tr>
+<td><code class="s">naked</code></td>
+<td>It has no entry or exit code, and may hold assembly.</td>
+</tr>
+<tr>
+<td><code class="s">phase before_dram</code></td>
+<td>It runs before DRAM is ready, and can't touch it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-reactions-and-raw-interrupts"><a href="#on-reactions-and-raw-interrupts">On reactions and raw interrupts</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">priority 2</code></td>
+<td>How urgent it is. 0 is the most urgent.</td>
+</tr>
+<tr>
+<td><code class="s">deadline 500us</code></td>
+<td>The longest time from the trigger to the end.</td>
+</tr>
+<tr>
+<td><code class="s">gap 1ms</code></td>
+<td>The least time between two triggers.</td>
+</tr>
+<tr>
+<td><code class="s">overrun drop</code></td>
+<td>A trigger that comes while it runs is dropped. <code class="s">latest</code> keeps the newest, and <code class="s">fault</code> faults.</td>
+</tr>
+<tr>
+<td><code class="s">cycles</code> <code class="s">stack</code> <code class="s">energy</code></td>
+<td>Limits, as on functions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-types"><a href="#on-types">On types</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">public</code></td>
+<td>Other modules may use it.</td>
+</tr>
+<tr>
+<td><code class="s">align 4096</code></td>
+<td>Its address is a multiple of 4096.</td>
+</tr>
+<tr>
+<td><code class="s">region sram</code></td>
+<td>Its values live in that region.</td>
+</tr>
+<tr>
+<td><code class="s">linear</code></td>
+<td>Its values can't be copied and must be handed on.</td>
+</tr>
+<tr>
+<td><code class="s">release deselect</code></td>
+<td>That function runs when a path ends still holding one.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-values-and-placements"><a href="#on-values-and-placements">On values and placements</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">public</code></td>
+<td>Other modules may use it.</td>
+</tr>
+<tr>
+<td><code class="s">zeroed</code></td>
+<td>It starts as zero bytes and takes no flash.</td>
+</tr>
+<tr>
+<td><code class="s">region noinit</code></td>
+<td>It lives in that region.</td>
+</tr>
+<tr>
+<td><code class="s">linear</code></td>
+<td>It can't be copied.</td>
+</tr>
+<tr>
+<td><code class="s">little</code> <code class="s">big</code></td>
+<td>The order of its bytes in memory.</td>
+</tr>
+<tr>
+<td><code class="s">output</code> <code class="s">input</code> <code class="s">analog</code></td>
+<td>The mode of a pin.</td>
+</tr>
+<tr>
+<td><code class="s">interrupt tach rising</code></td>
+<td>Names an interrupt line for the edges of a pin. <code class="s">falling</code> and <code class="s">both</code> also work.</td>
+</tr>
+<tr>
+<td><code class="s">pins pb6, pb7</code></td>
+<td>Joins those pins to a device.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-a-c-import"><a href="#on-a-c-import">On a C import</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it claims</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">stack 312</code></td>
+<td>The stack the C function uses. Every import needs one.</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="operators.html"><span>Previous</span>Operators</a>
+<a class="next" href="library.html"><span>Next</span>Library</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

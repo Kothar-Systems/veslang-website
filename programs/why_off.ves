@@ -1,0 +1,10 @@
+reactor Serial {
+    owns usart: Usart = usart2
+
+    on every 10ms {
+        when read_byte(usart) {
+            Done(_) -> Log::info("byte")
+            Late -> Log::warn("no byte")
+        }
+    }
+}

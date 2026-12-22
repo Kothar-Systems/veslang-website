@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="The types, functions and modules every program can reach.">
+<meta property="og:title" content="Library, Ves guide">
+<meta property="og:description" content="The types, functions and modules every program can reach.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Library, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html" aria-current="page">Library</a>
+<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li></ul></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Library</h1>
+<p class="about">The types, functions and modules every program can reach.</p>
+<h2 id="types-with-no-module"><a href="#types-with-no-module">Types with no module</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">Maybe&lt;T&gt;</code></td>
+<td><code class="s">Some(value)</code> or <code class="s">Nothing</code>.</td>
+</tr>
+<tr>
+<td><code class="s">Checked&lt;T&gt;</code></td>
+<td><code class="s">Ok(value)</code> or <code class="s">Bad(fault)</code>.</td>
+</tr>
+<tr>
+<td><code class="s">Waited&lt;T&gt;</code></td>
+<td><code class="s">Done(value)</code> or <code class="s">Late</code>.</td>
+</tr>
+<tr>
+<td><code class="s">Pool&lt;T, n&gt;</code></td>
+<td>A fixed store of <code class="s">n</code> items.</td>
+</tr>
+<tr>
+<td><code class="s">Bounded&lt;T, n&gt;</code></td>
+<td>An array of at most <code class="s">n</code> items, with a count.</td>
+</tr>
+<tr>
+<td><code class="s">Region</code></td>
+<td>A stretch of memory a function may read or write.</td>
+</tr>
+<tr>
+<td><code class="s">Allocator</code></td>
+<td>The one source of memory sized at run time.</td>
+</tr>
+<tr>
+<td><code class="s">Stack</code></td>
+<td>A stack carved from a region.</td>
+</tr>
+<tr>
+<td><code class="s">Core</code>, <code class="s">Clock</code>, <code class="s">IoPorts</code></td>
+<td>Parts of the processor.</td>
+</tr>
+<tr>
+<td><code class="s">Pin</code>, <code class="s">Spi</code>, <code class="s">Pwm</code>, <code class="s">DramController</code></td>
+<td>Devices.</td>
+</tr>
+<tr>
+<td><code class="s">DmaChannel</code>, <code class="s">DmaToken</code></td>
+<td>A DMA channel, and a transfer in flight.</td>
+</tr>
+<tr>
+<td><code class="s">Transform&lt;a, b&gt;</code>, <code class="s">vector3</code></td>
+<td>A change of frame, and a vector in one.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="functions-with-no-module"><a href="#functions-with-no-module">Functions with no module</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">wrap(x, T)</code> <code class="s">clamp(x, T)</code> <code class="s">bits(x, T)</code></td>
+<td>Convert a number.</td>
+</tr>
+<tr>
+<td><code class="s">length(view)</code></td>
+<td>The count of a view.</td>
+</tr>
+<tr>
+<td><code class="s">map(list, f)</code></td>
+<td>An array of the results.</td>
+</tr>
+<tr>
+<td><code class="s">each(list, f)</code></td>
+<td>Runs <code class="s">f</code> for its effect.</td>
+</tr>
+<tr>
+<td><code class="s">reduce(list, first, f)</code></td>
+<td>Carries a total through the list.</td>
+</tr>
+<tr>
+<td><code class="s">keep(list, f)</code></td>
+<td>The items where <code class="s">f</code> holds, in a <code class="s">Bounded</code>.</td>
+</tr>
+<tr>
+<td><code class="s">find(list, f)</code></td>
+<td>The first item where <code class="s">f</code> holds, as a <code class="s">Maybe</code>.</td>
+</tr>
+<tr>
+<td><code class="s">any</code> <code class="s">all</code> <code class="s">count</code></td>
+<td>Test the items.</td>
+</tr>
+<tr>
+<td><code class="s">sum</code> <code class="s">min</code> <code class="s">max</code></td>
+<td>Of a list, or of two values for <code class="s">min</code> and <code class="s">max</code>.</td>
+</tr>
+<tr>
+<td><code class="s">zip</code> <code class="s">enumerate</code></td>
+<td>Pair items with another list, or with their index.</td>
+</tr>
+<tr>
+<td><code class="s">send(port, value)</code></td>
+<td>Puts a value on an output port.</td>
+</tr>
+<tr>
+<td><code class="s">validate(value)</code></td>
+<td>Accepts an untrusted value.</td>
+</tr>
+<tr>
+<td><code class="s">declassify(value)</code></td>
+<td>Lets a secret out.</td>
+</tr>
+<tr>
+<td><code>transform(attitude, vector)</code></td>
+<td>Moves a vector to another frame.</td>
+</tr>
+<tr>
+<td><code class="s">fields(shape)</code></td>
+<td>The fields of a record or layout, during the build.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modules"><a href="#modules">Modules</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">Log</code></td>
+<td><code class="s">info</code> <code class="s">warn</code></td>
+</tr>
+<tr>
+<td><code class="s">Gpio</code></td>
+<td><code class="s">high</code> <code class="s">low</code></td>
+</tr>
+<tr>
+<td><code class="s">Atomic</code></td>
+<td><code class="s">add</code> <code class="s">swap</code></td>
+</tr>
+<tr>
+<td><code class="s">Dma</code></td>
+<td><code class="s">start</code> <code class="s">abort</code> <code class="s">circular</code></td>
+</tr>
+<tr>
+<td><code class="s">Memory</code></td>
+<td><code class="s">read</code> <code class="s">read_at</code> <code class="s">read_bytes</code> <code class="s">read_array</code> <code class="s">view</code> <code class="s">write</code> <code class="s">fill_after</code></td>
+</tr>
+<tr>
+<td><code class="s">Boot</code></td>
+<td><code class="s">entry</code> <code class="s">jump</code> <code class="s">halt</code> <code class="s">startup</code></td>
+</tr>
+<tr>
+<td><code class="s">Crashlog</code></td>
+<td><code class="s">send</code></td>
+</tr>
+<tr>
+<td><code class="s">Cpu</code></td>
+<td><code class="s">on_stack</code></td>
+</tr>
+<tr>
+<td><code class="s">Mmu</code></td>
+<td><code class="s">map</code></td>
+</tr>
+<tr>
+<td><code class="s">Dram</code></td>
+<td><code class="s">calibrate</code></td>
+</tr>
+<tr>
+<td><code class="s">Linux</code></td>
+<td><code class="s">write</code> <code class="s">exit</code></td>
+</tr>
+<tr>
+<td><code class="s">Arm</code>, <code class="s">X86</code></td>
+<td>One function for each instruction.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some functions belong to a type: <code class="s">Clock::hertz</code>, <code class="s">Pool::get</code>, <code class="s">Pool::give</code>, <code class="s">Allocator::get</code>, <code class="s">Allocator::give</code>, <code class="s">Stack::carve</code>, <code class="s">Spi::transfer</code>, and <code class="s">view</code>, <code class="s">size</code>, <code class="s">recover</code> and <code class="s">commit</code> on layouts and journals.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="claims.html"><span>Previous</span>Claims</a>
+<a class="next" href="errors.html"><span>Next</span>Error codes</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

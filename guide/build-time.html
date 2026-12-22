@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Code that runs during the build, checks, and generated declarations.">
+<meta property="og:title" content="Build time, Ves guide">
+<meta property="og:description" content="Code that runs during the build, checks, and generated declarations.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Build time, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html" aria-current="page">Build time</a>
+<ul><li><a href="#pure-calls">Pure calls</a></li><li><a href="#checks">Checks</a></li><li><a href="#generators">Generators</a></li></ul></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Build time</h1>
+<p class="about">Code that runs during the build, checks, and generated declarations.</p>
+<h2 id="pure-calls"><a href="#pure-calls">Pure calls</a></h2>
+<p>A pure function called with known values runs during the build. This table is finished before the image exists.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">crc8_entry</span><span class="op">(</span>seed<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span><span class="op">,</span> <span class="kw">reduce</span> value<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> seed <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="op">(</span>value <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">(</span>value <span class="op">&lt;&lt;</span> <span class="num">1</span><span class="op">)</span> <span class="op">^</span> <span class="num">0x07</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> value <span class="op">&lt;&lt;</span> <span class="num">1</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">crc8_table<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">256</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">255</span><span class="op">,</span> crc8_entry<span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">consteval</code> makes a function run only during the build. It leaves no code in the image, and a call with a value known only at run time stops the build.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">limit_for</span><span class="op">(</span>percent<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln">    percent <span class="op">*</span> <span class="num">40</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">consteval</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">top_limit<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="fn">limit_for</span><span class="op">(</span><span class="num">90</span><span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">top_limit</code> is 3600 in the image.</p>
+<h2 id="checks"><a href="#checks">Checks</a></h2>
+<p>A <code class="s">check</code> line runs before every build. A false one stops it.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">check</span> <span class="fn">elapsed</span><span class="op">(</span><span class="num">1000</span><span class="op">,</span> <span class="num">2000</span><span class="op">)</span> <span class="op">==</span> <span class="num">1000</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">scale</span><span class="op">(</span><span class="num">50</span><span class="op">,</span> <span class="num">4000</span><span class="op">)</span> <span class="op">==</span> <span class="num">2000</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">crc8_entry</span><span class="op">(</span><span class="num">1</span><span class="op">)</span> <span class="op">==</span> <span class="num">0x07</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> level<span class="op">:</span> <span class="type">Percent</span> <span class="op">{</span> <span class="fn">scale</span><span class="op">(</span>level<span class="op">,</span> <span class="num">4000</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">4000</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> a<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> b<span class="op">:</span> <span class="type">u32</span> <span class="op">{</span> <span class="op">(</span>a <span class="op">+%</span> b<span class="op">)</span> <span class="op">-%</span> b <span class="op">==</span> a <span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">check for every</code> tries values of the types it names. A <code class="s">Percent</code> has 101 values, so the build tries them all and reports the line as proven. Two <code class="s">u32</code> values have too many, so it tries a sample and reports the line as tested, with the count and the seed.</p>
+<h2 id="generators"><a href="#generators">Generators</a></h2>
+<p>A generator writes declarations. It is a pure function that takes names, types and values and returns code.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">make_dump</span><span class="op">(</span>function_name<span class="op">:</span> <span class="type">name</span><span class="op">,</span> shape<span class="op">:</span> <span class="kw">type</span><span class="op">)</span> <span class="op">=</span> <span class="type">code</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">quote</span> <span class="op">{</span>
+</span><span class="ln">        <span class="op">~</span><span class="fn">function_name</span><span class="op">(</span>value<span class="op">:</span> <span class="op">~</span>shape<span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">            <span class="op">~</span><span class="op">(</span><span class="fn">map</span><span class="op">(</span><span class="fn">fields</span><span class="op">(</span>shape<span class="op">)</span><span class="op">,</span> <span class="op">(</span>field<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">quote</span> <span class="op">{</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"~field = </span><span class="hole">{value.~field}</span><span class="str">"</span><span class="op">)</span> <span class="op">}</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="op">~</span><span class="fn">make_dump</span><span class="op">(</span>dump_packet<span class="op">,</span> <span class="type">Packet</span><span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">quote</code> holds code and <code class="s">~</code> puts a value into it. <code class="s">fields(shape)</code> lists the fields of a record or layout. The last line declares a function named <code class="s">dump_packet</code> that logs each field of a <code class="s">Packet</code>.</p>
+<p>Every name a generator declares comes from its caller, so a search for <code class="s">dump_packet</code> finds the line that made it. Each expansion is written to <code class="s">build/gen</code> as a source file you can read and step through.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="cpu.html"><span>Previous</span>The CPU, C and the GPU</a>
+<a class="next" href="proofs.html"><span>Next</span>Proof levels</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+reactor Blinky {
+    owns led: Pin = Board::led
+    var lit: bool = false
+
+    on every 500ms {
+        when lit {
+            true -> Gpio::low(led)
+            false -> Gpio::high(led)
+        }
+        lit = not lit
+    }
+}

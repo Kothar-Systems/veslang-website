@@ -1,0 +1,12 @@
+type Command: choice -> u8 {
+    Stop
+    Run
+    Brake
+}
+
+duty(command: Command) = u16 {
+    when command {
+        Stop -> 0
+        Run -> 500
+    }
+}

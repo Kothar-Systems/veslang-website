@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c2a2e">
+<meta name="description" content="Every command of the tool, the debugger and how to read an error.">
+<meta property="og:title" content="Commands, Ves guide">
+<meta property="og:description" content="Every command of the tool, the debugger and how to read an error.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Commands, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="82"
+height="44"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html" aria-current="page">Commands</a>
+<ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-console.html">A serial console by DMA</a></li>
+<li><a href="program-motor.html">A motor controller</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Commands</h1>
+<p class="about">Every command of the tool, the debugger and how to read an error.</p>
+<h2 id="the-tool"><a href="#the-tool">The tool</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">ves new blinky</code></td>
+<td>Makes a project folder.</td>
+</tr>
+<tr>
+<td><code class="s">ves check</code></td>
+<td>Finds types and proofs. Writes no code.</td>
+</tr>
+<tr>
+<td><code class="s">ves build</code></td>
+<td>Writes the image and the report.</td>
+</tr>
+<tr>
+<td><code class="s">ves run</code></td>
+<td>Flashes the board and attaches to its log.</td>
+</tr>
+<tr>
+<td><code class="s">ves test</code></td>
+<td>Runs tests on this machine in simulated time.</td>
+</tr>
+<tr>
+<td><code class="s">ves costs</code></td>
+<td>Writes measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
+</tr>
+<tr>
+<td><code class="s">ves debug</code></td>
+<td>Opens the debugger on the board.</td>
+</tr>
+<tr>
+<td><code class="s">ves trace</code></td>
+<td>Records timestamped inputs from a board.</td>
+</tr>
+<tr>
+<td><code class="s">ves replay crash.bin</code></td>
+<td>Runs a trace or a crash record again on this machine.</td>
+</tr>
+<tr>
+<td><code>ves show ir --function severity</code></td>
+<td>Prints the tree, the IR, the machine code, a layout or a stack.</td>
+</tr>
+<tr>
+<td><code class="s">ves explain V0302</code></td>
+<td>Explains an error code.</td>
+</tr>
+<tr>
+<td><code class="s">ves fmt</code></td>
+<td>Writes each file in the one layout Ves has.</td>
+</tr>
+<tr>
+<td><code class="s">ves import STM32F405.svd</code></td>
+<td>Writes a chip module from an SVD file.</td>
+</tr>
+<tr>
+<td><code class="s">ves export Packet elixir</code></td>
+<td>Writes a decoder for a layout in Elixir, Python, C or Wireshark.</td>
+</tr>
+<tr>
+<td><code class="s">ves report --since last</code></td>
+<td>Prints what changed since the last build.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every command prints plain text, and JSON with <code class="s">--json</code>.</p>
+<h2 id="the-debugger"><a href="#the-debugger">The debugger</a></h2>
+<p><code class="s">ves debug</code> shows the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a <code class="s">when</code> or a write to a register field.</p>
+<p><code class="s">h</code> prints the documentation of a module, and the live state of a device:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">ves-d&gt; h Sensors::Analog
+</span><span class="ln">
+</span><span class="ln">Sensors::Analog
+</span><span class="ln">Reads analog inputs through ADC1, one channel at a time.
+</span><span class="ln">
+</span><span class="ln">Types
+</span><span class="ln">  Channel      u8 ? 0..15
+</span><span class="ln">               An ADC1 input pin. The F405 has 16 external channels.
+</span></code></pre></figure>
+<h2 id="logs"><a href="#logs">Logs</a></h2>
+<p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. The text stays out of flash. Only a number for the line and the raw bytes of <code class="s">speed</code> leave the chip, and the tool on your machine puts them back together.</p>
+<h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
+<p>An error gives its code, the place, the cause, the range of each value it names and where that range came from, and at least one fix.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0501]</span>: later - earlier may not fit in u8
+</span><span class="ln">at src/main.ves:8
+</span><span class="ln">    gap(earlier: u8, later: u8) = u8 -&gt; later - earlier
+</span><span class="ln"><span class="err">                                        ^^^^^^^^^^^^^^^</span>
+</span><span class="ln">later - earlier is -255..255, from u8 minus u8 on line 8.
+</span><span class="ln">The result of gap holds 0..255, from its type u8 on line 8.
+</span><span class="ln"><span class="help">help:</span> split it with when later &gt;= earlier
+</span><span class="ln"><span class="help">help:</span> later -| earlier stops at 0
+</span></code></pre></figure>
+<p><a href="errors.html">Error codes</a> lists all of them.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="proofs.html"><span>Previous</span>Proof levels</a>
+<a class="next" href="program-console.html"><span>Next</span>A serial console by DMA</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-mark.svg" alt="" width="200" height="177">
+<div>
+<p>The mark is a sextant, which sailors and the crews of Apollo used to find where they were. The
+two arms of the V are the ends of a range on its scale, and the disc is a value inside it.</p>
+<p>Ves is closed source and has no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
