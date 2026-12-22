@@ -465,13 +465,15 @@ def guide_list(groups):
 
 BUILD_TIMES = json.loads((ROOT / "bench" / "buildtime.json").read_text())
 
+SIZED = ROOT / "bench" / "version6_sizes.json"
+SIZES = json.loads(SIZED.read_text()) if SIZED.exists() else {}
 PARTS = {
     "count": benchmarks.count,
     "speed": benchmarks.speed_table,
     "jobs": benchmarks.job_list,
     "build-time": lambda: benchmarks.bars(
         [
-            ("Ves", "with its checks", BUILD_TIMES["Ves release"]),
+            ("Ves", "with its checks", SIZES.get("build", BUILD_TIMES["Ves release"])),
             ("C", "GCC -O2", BUILD_TIMES["C GCC -O2"]),
             ("C++", "GCC -O2", BUILD_TIMES["C++ GCC -O2"]),
             ("Ada", "GNAT -O2", BUILD_TIMES["Ada GNAT -O2"]),
@@ -480,9 +482,13 @@ PARTS = {
         ],
         "s",
     ),
+    "since": benchmarks.since_table,
     "compiler-size": lambda: benchmarks.bars(
         [
-            ("Ves", "all 32 targets", 507072),
+            (
+                ("Ves", "with its library", SIZES["compiler"] + SIZES["library"])
+                if SIZES else ("Ves", "all 32 targets", 507072)
+            ),
             ("GCC", "C and C++ for Arm", 74693504),
             ("Rust", "rustc and LLVM", 372982480),
         ],
@@ -490,7 +496,7 @@ PARTS = {
     ),
     "hello-size": lambda: benchmarks.bars(
         [
-            ("Ves", "first compiler", 288),
+            ("Ves", "", SIZES["hello"]) if SIZES else ("Ves", "first compiler", 288),
             ("C", "GCC, static", 676288),
             ("Ada", "GNAT, static", 1109272),
             ("Rust", "static", 1119664),

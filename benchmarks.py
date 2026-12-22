@@ -10,6 +10,8 @@ from highlight import highlight
 ROOT = pathlib.Path(__file__).resolve().parent
 BENCH = ROOT / "bench"
 RESULTS = json.loads((BENCH / "results.json").read_text())
+SIX = json.loads((BENCH / "version6.json").read_text()) if (BENCH / "version6.json").exists() else []
+RESULTS += SIX
 
 JOBS = {
     "crc32": ("CRC-32", "Checks 256 bytes, four bits at a time. Zip files and Ethernet frames "
@@ -72,8 +74,9 @@ LANGUAGES = [
 ]
 
 MODES = {
-    "release": "ves release",
-    "release --keep-rules": "ves release --keep-rules",
+    "version 6": "version 6",
+    "release": "first compiler",
+    "release --keep-rules": "first compiler, run-time checks kept",
     "opt-level=3": "rustc opt-level=3",
     "opt-level=z": "rustc opt-level=z",
 }
@@ -109,15 +112,12 @@ def times(n):
     return f"{n:.1f}" if n < 10 else f"{n:.0f}"
 
 
-def speed_table():
-    kinds = [
-        ("Ves", "Ves", "release"), ("C, GCC", "C", "GCC -O2"), ("C, Clang", "C", "Clang -O2"),
-        ("C++", "C++", "GCC -O2"), ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
-    ]
+def table_of(platforms, kinds):
+    """Rows of platforms with the work of each kind of build against GCC -O2."""
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
-    for platform in ("x86-64", "raspi4", "rv64", "sifive", "microbit", "stm32f405", "uno"):
+    for platform in platforms:
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
         for _, language, mode in kinds:
             have = pick(platform=platform, language=language, mode=mode)
@@ -125,6 +125,28 @@ def speed_table():
             out.append(f'<td class="num">{text}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
+
+
+def six_platforms():
+    return [p for p in PLATFORMS if any(r["platform"] == p for r in SIX)]
+
+
+def speed_table():
+    others = [
+        ("C, GCC", "C", "GCC -O2"), ("C, Clang", "C", "Clang -O2"), ("C++", "C++", "GCC -O2"),
+        ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
+    ]
+    if SIX:
+        return table_of(six_platforms(), [("Ves", "Ves", "version 6"), *others])
+    first = ("x86-64", "raspi4", "rv64", "sifive", "microbit", "stm32f405", "uno")
+    return table_of(first, [("Ves", "Ves", "release"), *others])
+
+
+def since_table():
+    return table_of(
+        six_platforms(),
+        [("Our first compiler", "Ves", "release"), ("Version 6", "Ves", "version 6")],
+    )
 
 
 def bars(rows, unit):
@@ -141,17 +163,26 @@ def bars(rows, unit):
     return "".join(out) + "</div>"
 
 
-def best(job, platform, language, what):
-    values = [what(r) for r in pick(job, platform, language) if what(r) is not None]
+def best(job, platform, language, what, six=False):
+    values = [
+        what(r)
+        for r in pick(job, platform, language)
+        if what(r) is not None and (r["mode"] == "version 6") == six
+    ]
     return min(values) if values else None
 
 
 def job_table(job, what):
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
-    out += [f'<th class="num">{name}</th>' for name, _, _ in LANGUAGES]
+    heads = [name for name, _, _ in LANGUAGES]
+    if SIX:
+        heads = ["Ves 6", "Ves, first", *heads[1:]]
+    out += [f'<th class="num">{name}</th>' for name in heads]
     out.append("</tr>")
     for platform, label in PLATFORMS.items():
         values = [best(job, platform, name, what) for name, _, _ in LANGUAGES]
+        if SIX:
+            values.insert(0, best(job, platform, "Ves", what, six=True))
         if not any(values):
             continue
         low = min(v for v in values if v is not None)
@@ -164,7 +195,10 @@ def job_table(job, what):
 
 
 def source(job, ending, language):
-    text = (BENCH / job / f"{job}.{ending}").read_text()
+    path = BENCH / job / f"{job}.{ending}"
+    if SIX and ending == "ves":
+        path, language = BENCH / job / "six.ves", "ves"
+    text = path.read_text()
     body = highlight(text, language)
     return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
 
@@ -179,6 +213,8 @@ def job_page(job):
             f'<label for="code-{i}">{name}</label>'
         )
         panes.append(f'<div class="pane">{source(job, ending, language)}</div>')
+    checked = CHECKED.get(job, "A separate Python version gives the same answers.")
+    age = "" if SIX else "This Ves is our first compiler's syntax, which is older than version 6. "
     return f"""<main id="main" class="wrap plain">
 <p class="back"><a href="../benchmarks.html">Benchmarks</a></p>
 <h1>{title}</h1>
@@ -189,8 +225,7 @@ def job_page(job):
 {"".join(labels)}
 {"".join(panes)}
 </div>
-<p class="say after">This Ves is our first compiler's syntax, which is older than version 6. {CHECKED.get(job, "A separate Python "
-"version gives the same answers.")}</p>
+<p class="say after">{age}{checked}</p>
 
 <h2>Work for one round</h2>
 <p class="say">Instructions for the fastest build in each language. On the two Arduinos it's clock

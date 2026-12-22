@@ -128,6 +128,8 @@ KINDS = [
     ("C", "GCC -Os", "c"),
     ("C", "Clang -O2", "c"),
     ("C", "Clang -Oz", "c"),
+    ("C", "GCC -O3", "c"),
+    ("C", "Clang -O3", "c"),
     ("C++", "GCC -O2", "cpp"),
     ("C++", "GCC -Os", "cpp"),
     ("Rust", "opt-level=3", "rs"),
