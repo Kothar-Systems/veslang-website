@@ -126,7 +126,7 @@ height="40"></a>
 </span><span class="ln">    <span class="type">Reserved</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln">    <span class="type">Firmware</span> <span class="op">=</span> <span class="num">4</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">This goes on from the listing of <code class="s">Speed</code> above.</p></figure>
 <p><code class="s">Run</code> carries a <code class="s">Speed</code>, and <code class="s">Run(2000)</code> makes one. A case carries at most one value, and a case that needs several carries a record. A case may fix its tag, as <code class="s">Usable = 1</code> does for a number that hardware or firmware defines.</p>
 <p>A choice may also cut a number into ranges. The value stays a plain number, and a <code class="s">when</code> on it names the cases.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Celsius</span><span class="op">:</span> <span class="kw">choice</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="num">125</span> <span class="op">-&gt;</span> <span class="type">i16</span> <span class="op">{</span>

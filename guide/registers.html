@@ -165,7 +165,7 @@ height="40"></a>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">flip_overrun</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit">    usart<span class="op">.</span>status<span class="op">.</span>overrun <span class="op">=</span> <span class="kw">not</span> usart<span class="op">.</span>status<span class="op">.</span>overrun
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 2 with <a href="../guide/errors.html#V0902">V0902</a>, an <code class="s">acknowledge</code> field read, changed and written.</p></figure>
+</span></code></pre><p class="stop">The build stops on line 2 with <a href="../guide/errors.html#V0902">V0902</a>, an <code class="s">acknowledge</code> field read, changed and written.</p><p class="yet">This goes on from the listing of <code class="s">USART</code> above.</p></figure>
 <p>Writing a device needs the right to change it. A plain parameter only reads:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">turn_on</span><span class="op">(</span>usart<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>

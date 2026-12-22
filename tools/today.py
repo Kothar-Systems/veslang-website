@@ -83,30 +83,54 @@ def project(name):
     return "builds", ""
 
 
-def judge(source, above, stop, level):
-    """Gives builds, stops, gap or not yet, with the first thing the compiler said."""
+def attempt(sources, stop, level):
+    """Builds the last listing with those before it, and gives a verdict and the first message."""
     first = ""
-    home = file_of(source)
-    for sources in ([source], [*above, source]):
-        beside = [x for x in sources[:-1] if file_of(x) == home]
-        shift = sum(len(x.split("\n")) + 1 for x in beside)
-        for build in (BUILD, BOARD):
-            build = build.replace("proof = Errors", f"proof = {level}")
-            code, codes, said = check(sources, build)
-            if stop:
-                want, line = stop.split(":")
-                place = (want, f"src/{home}", str(int(line) + shift))
-                if place in [(code, file, at) for code, _, file, at in codes]:
-                    others = [x[0] for x in codes if x[0] != want]
-                    if not others:
-                        return "stops", ""
-                if code == 0:
-                    first = "it builds"
-            elif code == 0:
-                return "builds", ""
-            if codes and (not first or "FeatherF405" in build):
-                first = "{} {} ({}:{})".format(*codes[0])
-    return "gap" if first == "it builds" else "not yet", first
+    home = file_of(sources[-1])
+    beside = [x for x in sources[:-1] if file_of(x) == home]
+    shift = sum(len(x.split("\n")) + 1 for x in beside)
+    for build in (BUILD, BOARD):
+        build = build.replace("proof = Errors", f"proof = {level}")
+        code, codes, said = check(sources, build)
+        if stop:
+            want, line = stop.split(":")
+            place = (want, f"src/{home}", str(int(line) + shift))
+            if place in [(code, file, at) for code, _, file, at in codes]:
+                others = [x[0] for x in codes if x[0] != want]
+                if not others:
+                    return "stops", ""
+            if code == 0:
+                first = "it builds"
+        elif code == 0:
+            return "builds", ""
+        if codes and (not first or "FeatherF405" in build):
+            first = "{} {} ({}:{})".format(*codes[0])
+    return "", first
+
+
+def name_of(listing, users):
+    """The first name a listing declares that one of the users mentions."""
+    names = re.findall(r"^(?:type |module |reactor )?([A-Za-z_][\w:]*)(?=[(:<\s])", listing, re.M)
+    names = [x.rstrip(":") for x in names if x not in ("use", "check", "type", "module", "reactor")]
+    used = [x for x in names if any(re.search(rf"\b{x}\b", user) for user in users)]
+    return (used or names)[0]
+
+
+def judge(source, above, stop, level):
+    """Gives builds, stops, gap or not yet, the first message, and the listings it goes on from."""
+    verdict, first = attempt([source], stop, level)
+    if verdict:
+        return verdict, "", []
+    verdict, later = attempt([*above, source], stop, level)
+    if not verdict:
+        first = later or first
+        return "gap" if first == "it builds" else "not yet", first, []
+    needed = list(above)
+    for one in above:
+        fewer = [x for x in needed if x != one]
+        if attempt([*fewer, source], stop, level)[0]:
+            needed = fewer
+    return verdict, "", [name_of(x, [source, *needed[at + 1 :]]) for at, x in enumerate(needed)]
 
 
 def main():
@@ -140,11 +164,14 @@ def main():
                 continue
             stop = re.search(r"stop=(V\d+:\d+)", options)
             level = re.search(r"level=(\w+)", options)
-            verdict, first = judge(
+            verdict, first, needs = judge(
                 source, above, stop and stop.group(1), level.group(1) if level else "Errors"
             )
             key = hashlib.sha1(source.encode()).hexdigest()[:12]
             found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
+            if needs:
+                found[key]["needs"] = needs
+                print(f"{path.stem:16} goes on from {', '.join(needs)}")
             if not stop and source not in above:
                 above.append(source)
     (ROOT / "guide" / "today.json").write_text(json.dumps(found, indent=1) + "\n")

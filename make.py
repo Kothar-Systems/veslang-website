@@ -136,14 +136,12 @@ SAID = {
 }
 
 
-TODAY = {
-    key: one["verdict"]
-    for key, one in json.loads((ROOT / "guide" / "today.json").read_text()).items()
-}
+TODAY = json.loads((ROOT / "guide" / "today.json").read_text())
 
 
-def listing(language, source, title="", mark="", stop="", up="", said="", yet=False):
+def listing(language, source, title="", mark="", stop="", up="", said="", today=None):
     """One listing with its title, marked lines and the error that stops it."""
+    today = today or {}
     marked = numbers(mark)
     foot = ""
     kind = "code"
@@ -159,7 +157,12 @@ def listing(language, source, title="", mark="", stop="", up="", said="", yet=Fa
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
         kind += " stopped" if said.endswith("ves") else ""
-    if yet:
+    if "needs" in today:
+        names = [f"<code>{html.escape(one)}</code>" for one in today["needs"]]
+        several = "s" if len(names) > 1 else ""
+        joined = " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
+        foot += f'<p class="yet">This goes on from the listing{several} of {joined} above.</p>'
+    if today.get("verdict") == "not yet":
         foot += '<p class="yet">Version 6 doesn\'t build this one yet.</p>'
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
@@ -334,7 +337,7 @@ def fences(text, up):
         held.append(
             listing(
                 words[0], source, opts.get("title", ""), opts.get("mark", ""),
-                opts.get("stop", ""), up, yet=TODAY.get(key) == "not yet",
+                opts.get("stop", ""), up, today=TODAY.get(key),
             )
         )
         return f"\n\nHELD{len(held) - 1}HELD\n\n"
@@ -368,7 +371,8 @@ def chapter(name):
     about = re.search(r"^> (.*)\n", text, re.M).group(1)
     text = re.sub(r"\A# .*\n> .*\n", "", text)
     for kind in ("builds", "stops"):
-        text = text.replace(f"TODAY_{kind.upper()}", str(list(TODAY.values()).count(kind)))
+        count = sum(one["verdict"] == kind for one in TODAY.values())
+        text = text.replace(f"TODAY_{kind.upper()}", str(count))
     text, held = fences(text, "../")
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<table>", '<div class="scroll"><table>').replace(
