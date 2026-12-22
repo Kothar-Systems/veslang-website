@@ -77,7 +77,7 @@ A time is a whole count of nanoseconds. `60s` is 60,000,000,000 and no `u32` hol
 
 ## Values with no first value
 
-A value may leave off `=` when its `$` block says where its bytes come from. `zeroed` puts it in zero filled RAM at no cost in flash. `region noinit` keeps what was there before the reset.
+A value may leave off `=` when its `$` block says where its bytes come from. `zeroed` puts it in zero filled RAM at no cost in flash. `region noinit` keeps what was there before the reset, and it needs a region named `noinit` in [build.ves](projects.html#the-project-file). `linear` means that the value [can't be copied](memory.html#values-that-must-be-given-back).
 
 ```ves
 var samples: [i16; 64] $ {

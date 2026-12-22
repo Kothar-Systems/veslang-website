@@ -50,7 +50,7 @@ These words are reserved everywhere. Each is one word with no underscore. The on
 |---|---|---|
 | `true` `false` | The two values of `bool`. | [Numbers](numbers.html) |
 | `and` `or` `not` | Join conditions. | [Operators](operators.html) |
-| `as` | Converts, and faults when the value does not fit. | [Numbers](numbers.html#narrowing-with-a-conversion) |
+| `as` | Converts a number that must fit. | [Numbers](numbers.html#narrowing-with-a-conversion) |
 | `ref` | Gives the address of a value or field. | [Memory](memory.html#raw-memory) |
 | `none` | A function that gives nothing. | [Functions](functions.html) |
 | `never` | A function that does not return. | [Functions](functions.html) |
