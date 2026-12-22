@@ -19,37 +19,22 @@ It does the job of C, C++ and assembly, and its compiler stops bugs that theirs 
 <h2>DMA is where firmware breaks</h2>
 <div>
 <p>DMA fills your buffer while the CPU does something else. C has no idea it's happening, so it lets
-you read bytes that aren't there yet. It goes wrong so often that ST keeps an article called <a
+you read bytes that aren't there yet. ST gets this so often that it keeps an article called <a
 href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">DMA is
 not working on STM32H7 devices</a>.</p>
-<p>Watch 64 bytes arrive, and read the last one too early.</p>
+<p>This C asks for 64 bytes from a serial port and reads the last one. GCC reads it in the very next
+instruction. At 115,200 baud, on an STM32F405 at 168 MHz, that byte is still 933,000 cycles away.</p>
 </div>
 </div>
 
-<div class="exhibit" id="exhibit">
 <div class="pair">
-<div>
-<h3>C</h3>
-<div class="code" data-side="c">
-<pre tabindex="0"><code>{{exhibit-c}}</code></pre>
-<div class="bytes" aria-hidden="true">{{bytes}}</div>
-<p class="said"><b>It builds.</b> You read an old byte, because DMA hasn't got there yet.</p>
+<div class="tabs">
+<span class="tab">C</span>
+<div class="pane open">{{c today/dma.c mark=8 said=dma-c}}</div>
 </div>
-</div>
-<div>
-<h3>Ves</h3>
-<div class="code held stopped" data-side="ves">
-<pre tabindex="0"><code>{{exhibit-ves}}</code></pre>
-<div class="bytes" aria-hidden="true">{{bytes}}</div>
-<p class="said"><b>It won't build.</b> <a href="guide/errors.html#V1001">V1001</a>: DMA has
-<code>frame</code> until it's done.</p>
-</div>
-</div>
-</div>
-<div class="controls" hidden>
-<button type="button" class="button" id="read">Read the last byte now</button>
-<button type="button" class="plain-button" id="again">Start again</button>
-<span id="progress"></span>
+<div class="tabs">
+<span class="tab">Ves, version 6</span>
+<div class="pane open">{{ves dma_early.ves mark=7 said=dma-ves}}</div>
 </div>
 </div>
 
@@ -70,8 +55,7 @@ else.</td></tr>
 <td>The second one wins. The first one stops getting data.</td>
 <td>A channel has one owner, so the second driver won't build.</td></tr>
 </table>
-<p class="note">DMA is part of version 6. Its rules are written, and the compiler gets them with the
-first boards. <a href="guide/dma.html">Read the DMA chapter</a></p>
+<p class="note">These are the rules of version 6. The compiler gets them with the first boards. <a href="guide/dma.html">Read the DMA chapter</a></p>
 </div>
 </section>
 

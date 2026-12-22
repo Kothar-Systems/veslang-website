@@ -109,6 +109,10 @@ def program(name, lines=None):
 
 
 SAID = {
+    "dma-c": "<b>It builds.</b> GCC 14.2 gives no warning. You get whatever was in the buffer "
+    "before.",
+    "dma-ves": "<b>It won't build.</b><pre><code>error[V1001]: frame is inside a DMA token\n"
+    "and may still be written</code></pre>",
     "c": "<b>It builds.</b> GCC 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
     "<code>-Wconversion</code> <code>-Wstrict-overflow=5</code> and <code>-fanalyzer</code>.",
     "cpp": "<b>It builds.</b> G++ 14.2 gives no warning, even with <code>-Wall</code> <code>-Wextra</code> "
@@ -136,7 +140,7 @@ def listing(language, source, title="", mark="", stop="", up="", said=""):
         )
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
-        kind += " stopped" if said == "ves" else ""
+        kind += " stopped" if said.endswith("ves") else ""
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
     return (
@@ -339,29 +343,7 @@ def guide_list(groups):
 
 BUILD_TIMES = json.loads((ROOT / "bench" / "buildtime.json").read_text())
 
-BYTES = [(i * 73 + 41) % 256 for i in range(64)]
-WRITTEN = 26
-
-EXHIBIT = {
-    "c": ("c", "start_receive(DMA1_Stream1, frame, 64);\nuint8_t last = frame[63];"),
-    "ves": (
-        "ves", "token = DMA::start(channel, frame, ref usart.data, 5)\nlast: u8 = frame[63]"
-    ),
-}
-
-
-def byte_cells():
-    out = []
-    for i, byte in enumerate(BYTES):
-        kind = ' class="new"' if i < WRITTEN else ""
-        out.append(f"<i{kind}>{byte:02X}</i>")
-    return "".join(out)
-
-
 PARTS = {
-    "bytes": byte_cells,
-    "exhibit-c": lambda: highlight(EXHIBIT["c"][1], "c", {2}),
-    "exhibit-ves": lambda: highlight(EXHIBIT["ves"][1], "ves", {2}),
     "count": benchmarks.count,
     "speed": benchmarks.speed_table,
     "jobs": benchmarks.job_list,
@@ -416,7 +398,7 @@ def macro(match, groups):
     )
 
 
-SCRIPTS = {"results": ("results-data.js", "results.js"), "index": ("exhibit.js",)}
+SCRIPTS = {"results": ("results-data.js", "results.js"), "index": ("film.js",)}
 
 
 def write_pages(groups):

@@ -50,41 +50,48 @@ It does the job of C, C++ and assembly, and its compiler stops bugs that theirs 
 <h2>DMA is where firmware breaks</h2>
 <div>
 <p>DMA fills your buffer while the CPU does something else. C has no idea it's happening, so it lets
-you read bytes that aren't there yet. It goes wrong so often that ST keeps an article called <a
+you read bytes that aren't there yet. ST gets this so often that it keeps an article called <a
 href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">DMA is
 not working on STM32H7 devices</a>.</p>
-<p>Watch 64 bytes arrive, and read the last one too early.</p>
+<p>This C asks for 64 bytes from a serial port and reads the last one. GCC reads it in the very next
+instruction. At 115,200 baud, on an STM32F405 at 168 MHz, that byte is still 933,000 cycles away.</p>
 </div>
 </div>
 
-<div class="exhibit" id="exhibit">
 <div class="pair">
-<div>
-<h3>C</h3>
-<div class="code" data-side="c">
-<pre tabindex="0"><code><span class="ln"><span class="fn">start_receive</span><span class="op">(</span><span class="type">DMA1_Stream1</span><span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln hit"><span class="type">uint8_t</span> last <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">;</span>
-</span></code></pre>
-<div class="bytes" aria-hidden="true"><i class="new">29</i><i class="new">72</i><i class="new">BB</i><i class="new">04</i><i class="new">4D</i><i class="new">96</i><i class="new">DF</i><i class="new">28</i><i class="new">71</i><i class="new">BA</i><i class="new">03</i><i class="new">4C</i><i class="new">95</i><i class="new">DE</i><i class="new">27</i><i class="new">70</i><i class="new">B9</i><i class="new">02</i><i class="new">4B</i><i class="new">94</i><i class="new">DD</i><i class="new">26</i><i class="new">6F</i><i class="new">B8</i><i class="new">01</i><i class="new">4A</i><i>93</i><i>DC</i><i>25</i><i>6E</i><i>B7</i><i>00</i><i>49</i><i>92</i><i>DB</i><i>24</i><i>6D</i><i>B6</i><i>FF</i><i>48</i><i>91</i><i>DA</i><i>23</i><i>6C</i><i>B5</i><i>FE</i><i>47</i><i>90</i><i>D9</i><i>22</i><i>6B</i><i>B4</i><i>FD</i><i>46</i><i>8F</i><i>D8</i><i>21</i><i>6A</i><i>B3</i><i>FC</i><i>45</i><i>8E</i><i>D7</i><i>20</i></div>
-<p class="said"><b>It builds.</b> You read an old byte, because DMA hasn't got there yet.</p>
+<div class="tabs">
+<span class="tab">C</span>
+<div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">"usart.h"</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="fn">start_receive</span><span class="op">(</span><span class="type">DMA1_Stream1</span><span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln hit">    <span class="type">uint8_t</span> last <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="fn">transfer_done</span><span class="op">(</span><span class="type">DMA1_Stream1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> last<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds.</b> GCC 14.2 gives no warning. You get whatever was in the buffer before.</div></figure></div>
 </div>
-</div>
-<div>
-<h3>Ves</h3>
-<div class="code held stopped" data-side="ves">
-<pre tabindex="0"><code><span class="ln">token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
-</span><span class="ln hit">last<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span>
-</span></code></pre>
-<div class="bytes" aria-hidden="true"><i class="new">29</i><i class="new">72</i><i class="new">BB</i><i class="new">04</i><i class="new">4D</i><i class="new">96</i><i class="new">DF</i><i class="new">28</i><i class="new">71</i><i class="new">BA</i><i class="new">03</i><i class="new">4C</i><i class="new">95</i><i class="new">DE</i><i class="new">27</i><i class="new">70</i><i class="new">B9</i><i class="new">02</i><i class="new">4B</i><i class="new">94</i><i class="new">DD</i><i class="new">26</i><i class="new">6F</i><i class="new">B8</i><i class="new">01</i><i class="new">4A</i><i>93</i><i>DC</i><i>25</i><i>6E</i><i>B7</i><i>00</i><i>49</i><i>92</i><i>DB</i><i>24</i><i>6D</i><i>B6</i><i>FF</i><i>48</i><i>91</i><i>DA</i><i>23</i><i>6C</i><i>B5</i><i>FE</i><i>47</i><i>90</i><i>D9</i><i>22</i><i>6B</i><i>B4</i><i>FD</i><i>46</i><i>8F</i><i>D8</i><i>21</i><i>6A</i><i>B3</i><i>FC</i><i>45</i><i>8E</i><i>D7</i><i>20</i></div>
-<p class="said"><b>It won't build.</b> <a href="guide/errors.html#V1001">V1001</a>: DMA has
-<code class="s">frame</code> until it's done.</p>
-</div>
-</div>
-</div>
-<div class="controls" hidden>
-<button type="button" class="button" id="read">Read the last byte now</button>
-<button type="button" class="plain-button" id="again">Start again</button>
-<span id="progress"></span>
+<div class="tabs">
+<span class="tab">Ves, version 6</span>
+<div class="pane open"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">receive</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span>
+</span><span class="ln">    usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
+</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln hit">    last<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code>error[V1001]: frame is inside a DMA token
+and may still be written</code></pre></div></figure></div>
 </div>
 </div>
 
@@ -105,8 +112,7 @@ else.</td></tr>
 <td>The second one wins. The first one stops getting data.</td>
 <td>A channel has one owner, so the second driver won't build.</td></tr>
 </table>
-<p class="note">DMA is part of version 6. Its rules are written, and the compiler gets them with the
-first boards. <a href="guide/dma.html">Read the DMA chapter</a></p>
+<p class="note">These are the rules of version 6. The compiler gets them with the first boards. <a href="guide/dma.html">Read the DMA chapter</a></p>
 </div>
 </section>
 
@@ -473,7 +479,7 @@ and a language server.</td></tr>
 </section>
 
 </main>
-<script src="exhibit.js" defer></script>
+<script src="film.js" defer></script>
 <footer class="foot">
 <div class="wrap">
 <img src="logo/ves-seal.svg" alt="" width="150" height="150">

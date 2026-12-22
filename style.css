@@ -464,8 +464,7 @@ td:last-child {
     color: var(--soft);
 }
 
-.pair + .rows,
-.exhibit + .rows {
+.pair + .rows {
     margin-top: 64px;
 }
 
@@ -635,8 +634,7 @@ pre code {
     color: var(--red);
 }
 
-.said b,
-.stopped.back-to-you .said b {
+.said b {
     font-weight: 400;
     color: var(--ink);
 }
@@ -706,70 +704,6 @@ pre code {
 .notes dd {
     margin: 4px 0 24px;
     color: var(--soft);
-}
-
-/* the DMA exhibit */
-
-.exhibit .code {
-    height: 100%;
-}
-
-.exhibit h3 {
-    margin-bottom: 14px;
-}
-
-.exhibit .pair > div {
-    display: flex;
-    flex-direction: column;
-}
-
-.exhibit pre {
-    flex: none;
-    padding: 20px 0 14px;
-}
-
-.bytes {
-    display: grid;
-    grid-template-columns: repeat(16, minmax(0, 1fr));
-    gap: 4px;
-    padding: 6px 24px 20px;
-}
-
-.bytes i {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    border-radius: 6px;
-    background: #1a1f27;
-    color: var(--dim);
-    font: 12px/1 var(--mono);
-    transition: background-color 0.25s, color 0.25s;
-}
-
-.bytes .new {
-    background: #32477f;
-    color: var(--ink);
-}
-
-.bytes .read {
-    background: #8f2c2f;
-    color: var(--ink);
-    box-shadow: 0 0 0 2px var(--red);
-}
-
-.held .bytes i {
-    box-shadow: inset 0 0 0 1px #3d4a6e;
-}
-
-.back-to-you .bytes i {
-    background: var(--ink);
-    color: var(--ground);
-    box-shadow: none;
-}
-
-.exhibit .said {
-    flex: 1;
-    min-height: 88px;
 }
 
 .controls {
@@ -1442,10 +1376,6 @@ pre code {
         background: linear-gradient(rgb(7 8 10 / 50%), rgb(7 8 10 / 82%) 46%, rgb(7 8 10 / 92%));
     }
 
-    .bytes {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-        padding: 6px 16px 18px;
-    }
 
     .tabs {
         display: flex;
@@ -1533,9 +1463,5 @@ pre code {
     .sky,
     .earth {
         animation: none;
-    }
-
-    .bytes i {
-        transition: none;
     }
 }
