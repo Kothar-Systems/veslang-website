@@ -40,7 +40,8 @@ def run(command, seconds=30, where=None):
             timeout=seconds,
             stdin=subprocess.DEVNULL,
         )
-        return (done.stdout + done.stderr).strip(), done.returncode
+        said = done.stdout + done.stderr
+        return said.replace(str(HERE), "cases").strip(), done.returncode
     except subprocess.TimeoutExpired as late:
         return (late.stdout or b"").decode().strip(), None
 

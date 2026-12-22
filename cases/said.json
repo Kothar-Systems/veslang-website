@@ -113,25 +113,25 @@
  "brake": {
   "adb": {
    "verdict": "Won't build",
-   "warnings": "bug.adb:7:07: error: missing case value: \"Brake\"\ngnatmake: \"/home/nox/Projects/veslang-website/cases/brake/bug.adb\" compilation error"
+   "warnings": "bug.adb:7:07: error: missing case value: \"Brake\"\ngnatmake: \"cases/brake/bug.adb\" compilation error"
   },
   "bug": {
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/brake/bug.c: In function \u2018apply\u2019:\n/home/nox/Projects/veslang-website/cases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
+   "warnings": "cases/brake/bug.c: In function \u2018apply\u2019:\ncases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
   },
   "c": {
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/brake/bug.c: In function \u2018apply\u2019:\n/home/nox/Projects/veslang-website/cases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
+   "warnings": "cases/brake/bug.c: In function \u2018apply\u2019:\ncases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
   },
   "cpp": {
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/brake/bug.cpp: In function \u2018int power_for(Command, int)\u2019:\n/home/nox/Projects/veslang-website/cases/brake/bug.cpp:7:12: warning: enumeration value \u2018Brake\u2019 not handled in switch [-Wswitch]\n    7 |     switch (command) {\n      |            ^"
+   "warnings": "cases/brake/bug.cpp: In function \u2018int power_for(Command, int)\u2019:\ncases/brake/bug.cpp:7:12: warning: enumeration value \u2018Brake\u2019 not handled in switch [-Wswitch]\n    7 |     switch (command) {\n      |            ^"
   },
   "fix": {
    "code": 0,
@@ -139,7 +139,7 @@
   },
   "rs": {
    "verdict": "Won't build",
-   "warnings": "error[E0004]: non-exhaustive patterns: `Command::Brake` not covered\n  --> /home/nox/Projects/veslang-website/cases/brake/bug.rs:9:11\n   |\n 9 |     match command {\n   |           ^^^^^^^ pattern `Command::Brake` not covered\n   |\nnote: `Command` defined here\n  --> /home/nox/Projects/veslang-website/cases/brake/bug.rs:2:6\n   |\n 2 | enum Command {\n   |      ^^^^^^^\n...\n 5 |     Brake,\n   |     ----- not covered\n   = note: the matched value is of type `Command`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n11 ~         Command::Forward => 200,\n12 ~         Command::Brake => todo!(),\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0004`."
+   "warnings": "error[E0004]: non-exhaustive patterns: `Command::Brake` not covered\n  --> cases/brake/bug.rs:9:11\n   |\n 9 |     match command {\n   |           ^^^^^^^ pattern `Command::Brake` not covered\n   |\nnote: `Command` defined here\n  --> cases/brake/bug.rs:2:6\n   |\n 2 | enum Command {\n   |      ^^^^^^^\n...\n 5 |     Brake,\n   |     ----- not covered\n   = note: the matched value is of type `Command`\nhelp: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown\n   |\n11 ~         Command::Forward => 200,\n12 ~         Command::Brake => todo!(),\n   |\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0004`."
   },
   "stop": {
    "code": 1,
@@ -174,7 +174,7 @@
   },
   "rs": {
    "verdict": "Won't build",
-   "warnings": "error[E0503]: cannot use `frame[_]` because it was mutably borrowed\n  --> /home/nox/Projects/veslang-website/cases/chip/bug.rs:19:16\n   |\n18 |     let transfer = start_receive(frame);\n   |                    --------------------\n   |                    |             |\n   |                    |             `*frame` is borrowed here\n   |                    argument requires that `*frame` is borrowed for `'static`\n19 |     let last = frame[63];\n   |                ^^^^^^^^^ use of borrowed `*frame`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0503`."
+   "warnings": "error[E0503]: cannot use `frame[_]` because it was mutably borrowed\n  --> cases/chip/bug.rs:19:16\n   |\n18 |     let transfer = start_receive(frame);\n   |                    --------------------\n   |                    |             |\n   |                    |             `*frame` is borrowed here\n   |                    argument requires that `*frame` is borrowed for `'static`\n19 |     let last = frame[63];\n   |                ^^^^^^^^^ use of borrowed `*frame`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0503`."
   },
   "stop": {
    "code": 1,
@@ -208,25 +208,25 @@
  "flags": {
   "adb": {
    "verdict": "Won't build",
-   "warnings": "bug.adb:6:07: error: expected type \"Standard.Boolean\"\nbug.adb:6:07: error: found type \"Interfaces.Unsigned_8\"\nbug.adb:6:07: error: possible missing parens for modular operation\nbug.adb:6:24: warning: condition is always True [-gnatwc]\ngnatmake: \"/home/nox/Projects/veslang-website/cases/flags/bug.adb\" compilation error"
+   "warnings": "bug.adb:6:07: error: expected type \"Standard.Boolean\"\nbug.adb:6:07: error: found type \"Interfaces.Unsigned_8\"\nbug.adb:6:07: error: possible missing parens for modular operation\nbug.adb:6:24: warning: condition is always True [-gnatwc]\ngnatmake: \"cases/flags/bug.adb\" compilation error"
   },
   "bug": {
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/flags/bug.c: In function \u2018ready\u2019:\n/home/nox/Projects/veslang-website/cases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
+   "warnings": "cases/flags/bug.c: In function \u2018ready\u2019:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
   },
   "c": {
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/flags/bug.c: In function \u2018ready\u2019:\n/home/nox/Projects/veslang-website/cases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
+   "warnings": "cases/flags/bug.c: In function \u2018ready\u2019:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
   },
   "cpp": {
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "/home/nox/Projects/veslang-website/cases/flags/bug.cpp: In function \u2018bool ready(uint8_t)\u2019:\n/home/nox/Projects/veslang-website/cases/flags/bug.cpp:6:25: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    6 |     return flags & 0x80 != 0;\n      |                    ~~~~~^~~~"
+   "warnings": "cases/flags/bug.cpp: In function \u2018bool ready(uint8_t)\u2019:\ncases/flags/bug.cpp:6:25: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    6 |     return flags & 0x80 != 0;\n      |                    ~~~~~^~~~"
   },
   "fix": {
    "code": 0,
@@ -277,7 +277,7 @@
   },
   "rs": {
    "verdict": "Won't build",
-   "warnings": "error[E0133]: use of mutable static is unsafe and requires unsafe block\n --> /home/nox/Projects/veslang-website/cases/hits/bug.rs:4:5\n  |\n4 |     HITS += 1;\n  |     ^^^^ use of mutable static\n  |\n  = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior\n\nerror[E0133]: use of mutable static is unsafe and requires unsafe block\n --> /home/nox/Projects/veslang-website/cases/hits/bug.rs:9:28\n  |\n9 |     println!(\"counted {}\", HITS);\n  |                            ^^^^ use of mutable static\n  |\n  = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0133`."
+   "warnings": "error[E0133]: use of mutable static is unsafe and requires unsafe block\n --> cases/hits/bug.rs:4:5\n  |\n4 |     HITS += 1;\n  |     ^^^^ use of mutable static\n  |\n  = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior\n\nerror[E0133]: use of mutable static is unsafe and requires unsafe block\n --> cases/hits/bug.rs:9:28\n  |\n9 |     println!(\"counted {}\", HITS);\n  |                            ^^^^ use of mutable static\n  |\n  = note: mutable statics can be mutated by multiple threads: aliasing violations or data races will cause undefined behavior\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0133`."
   },
   "stop": {
    "code": 1,
@@ -427,7 +427,7 @@
   },
   "rs": {
    "verdict": "Won't build",
-   "warnings": "error[E0382]: use of moved value: `pins.pa5`\n  --> /home/nox/Projects/veslang-website/cases/motor/bug.rs:20:32\n   |\n19 |     let mut motor = Motor { pin: pins.pa5 };\n   |                                  -------- value moved here\n20 |     let mut lamp = Lamp { pin: pins.pa5 };\n   |                                ^^^^^^^^ value used here after move\n   |\n   = note: move occurs because `pins.pa5` has type `Pin`, which does not implement the `Copy` trait\n\nwarning: variable `lamp` is assigned to, but never used\n  --> /home/nox/Projects/veslang-website/cases/motor/bug.rs:20:9\n   |\n20 |     let mut lamp = Lamp { pin: pins.pa5 };\n   |         ^^^^^^^^\n   |\n   = note: consider using `_lamp` instead\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: value assigned to `lamp` is never read\n  --> /home/nox/Projects/veslang-website/cases/motor/bug.rs:22:5\n   |\n22 |     lamp.pin.high = false;\n   |     ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0382`."
+   "warnings": "error[E0382]: use of moved value: `pins.pa5`\n  --> cases/motor/bug.rs:20:32\n   |\n19 |     let mut motor = Motor { pin: pins.pa5 };\n   |                                  -------- value moved here\n20 |     let mut lamp = Lamp { pin: pins.pa5 };\n   |                                ^^^^^^^^ value used here after move\n   |\n   = note: move occurs because `pins.pa5` has type `Pin`, which does not implement the `Copy` trait\n\nwarning: variable `lamp` is assigned to, but never used\n  --> cases/motor/bug.rs:20:9\n   |\n20 |     let mut lamp = Lamp { pin: pins.pa5 };\n   |         ^^^^^^^^\n   |\n   = note: consider using `_lamp` instead\n   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: value assigned to `lamp` is never read\n  --> cases/motor/bug.rs:22:5\n   |\n22 |     lamp.pin.high = false;\n   |     ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = help: maybe it is overwritten before being read?\n   = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default\n\nerror: aborting due to 1 previous error; 2 warnings emitted\n\nFor more information about this error, try `rustc --explain E0382`."
   },
   "stop": {
    "code": 1,
@@ -440,7 +440,7 @@
  "orbiter": {
   "adb": {
    "verdict": "Won't build",
-   "warnings": "bug.adb:14:19: error: invalid operand types for operator \"+\"\nbug.adb:14:19: error: left operand has type \"Newton_Seconds\" defined at line 4\nbug.adb:14:19: error: right operand has type \"Pound_Seconds\" defined at line 5\ngnatmake: \"/home/nox/Projects/veslang-website/cases/orbiter/bug.adb\" compilation error"
+   "warnings": "bug.adb:14:19: error: invalid operand types for operator \"+\"\nbug.adb:14:19: error: left operand has type \"Newton_Seconds\" defined at line 4\nbug.adb:14:19: error: right operand has type \"Pound_Seconds\" defined at line 5\ngnatmake: \"cases/orbiter/bug.adb\" compilation error"
   },
   "bug": {
    "code": 0,
@@ -456,7 +456,7 @@
   },
   "cpp": {
    "verdict": "Won't build",
-   "warnings": "/home/nox/Projects/veslang-website/cases/orbiter/bug.cpp: In function \u2018int main()\u2019:\n/home/nox/Projects/veslang-website/cases/orbiter/bug.cpp:26:11: error: no match for \u2018operator+=\u2019 (operand types are \u2018NewtonSeconds\u2019 and \u2018const PoundSeconds\u2019)\n   26 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\n/home/nox/Projects/veslang-website/cases/orbiter/bug.cpp:6:20: note: candidate: \u2018NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\n/home/nox/Projects/veslang-website/cases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from \u2018const PoundSeconds\u2019 to \u2018NewtonSeconds\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
+   "warnings": "cases/orbiter/bug.cpp: In function \u2018int main()\u2019:\ncases/orbiter/bug.cpp:26:11: error: no match for \u2018operator+=\u2019 (operand types are \u2018NewtonSeconds\u2019 and \u2018const PoundSeconds\u2019)\n   26 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\ncases/orbiter/bug.cpp:6:20: note: candidate: \u2018NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\ncases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from \u2018const PoundSeconds\u2019 to \u2018NewtonSeconds\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
   },
   "fix": {
    "code": 0,
@@ -464,7 +464,7 @@
   },
   "rs": {
    "verdict": "Won't build",
-   "warnings": "error[E0308]: mismatched types\n  --> /home/nox/Projects/veslang-website/cases/orbiter/bug.rs:22:14\n   |\n22 |     total += firing.impulse;\n   |              ^^^^^^^^^^^^^^ expected `NewtonSeconds`, found `PoundSeconds`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`."
+   "warnings": "error[E0308]: mismatched types\n  --> cases/orbiter/bug.rs:22:14\n   |\n22 |     total += firing.impulse;\n   |              ^^^^^^^^^^^^^^ expected `NewtonSeconds`, found `PoundSeconds`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0308`."
   },
   "stop": {
    "code": 1,
@@ -506,7 +506,7 @@
   },
   "rs": {
    "code": 101,
-   "output": "thread 'main' (1468953) panicked at /home/nox/Projects/veslang-website/cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+   "output": "thread 'main' (1468953) panicked at cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
    "verdict": "Stops as it runs",
    "warnings": ""
   },
