@@ -34,7 +34,7 @@
    "file": "fix.ves",
    "lines": "9-14",
    "mark": "2",
-   "note": "It builds. If the sensor is late, you get told, and you switch the heater off."
+   "note": "It builds. If the sensor is late, the function gives false."
   }
  },
  "chip": {
@@ -52,9 +52,9 @@
   },
   "fix": {
    "file": "fix.ves",
-   "lines": "9-23",
-   "mark": "13",
-   "note": "It builds. The buffer is back, so you can read it."
+   "lines": "9-25",
+   "mark": "11",
+   "note": "It builds. You read the byte once DMA says it's done. If it's late, you don't."
   }
  },
  "orbiter": {
@@ -72,7 +72,7 @@
   "fix": {
    "file": "fix.ves",
    "mark": "14",
-   "note": "It builds. The number is converted before it's added."
+   "note": "It builds. The number is converted before it's added, and a sum that's too big stops at the end of the range."
   }
  },
  "server": {
@@ -105,7 +105,7 @@
    "file": "fix.ves",
    "lines": "7-12,24-30",
    "mark": "5,11",
-   "note": "It builds. Same early exit, and the light goes off by itself:"
+   "note": "It builds. Same early return, and the light goes off by itself:"
   }
  },
  "motor": {

@@ -135,13 +135,15 @@ height="40"></a>
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
 </span><span class="ln">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln hit">                last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">                bytes
+</span><span class="ln">            <span class="op">}</span>
 </span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln">        <span class="op">}</span>
-</span><span class="ln hit">        last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The buffer is back, so you can read it.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it's done. If it's late, you don't.</b></div></figure></div></div></div>
 <h2 id="one-transfer"><a href="#one-transfer">One transfer</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram

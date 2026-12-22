@@ -49,10 +49,9 @@ into all of it. Here are six of them, and what Ves does about each one.</p>
 <div class="wrap ask">
 <div>
 <h2>How do you make a train vanish?</h2>
-<p>Give it 256 axles. The counter by the track stops at 255 and goes back to 0, so the line reads
-empty. Swiss rail rules <a
+<p>Give it 256 axles. A one byte counter goes back to 0, and the line reads empty. Swiss rail rules <a
 href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">banned
-that train</a>.</p>
+that train</a> for that reason.</p>
 </div>
 <p class="reading"><b data-count="axles">255</b><span>axles on the line</span></p>
 </div>
@@ -80,8 +79,8 @@ that train</a>.</p>
 </span></code></pre><div class="said"><b>It builds. The count stops at 255 and never jumps to 0.</b></div></figure></div></div></div>
 <table class="rows same">
 <tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
-<tr><td>Boeing 787</td><td>After 248 days switched on, a counter overflowed and the plane could lose
-all AC power (<a
+<tr><td>Boeing 787</td><td>After 248 days switched on, a counter could overflow and take out all AC
+power (<a
 href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA</a>).</td>
 <td>Won't build</td></tr>
 <tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
@@ -89,8 +88,8 @@ the check that its beam parts were in place (<a href="https://web.mit.edu/6.033/
 Turner</a>).</td>
 <td>Won't build</td></tr>
 <tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
-href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). A signed 16 bit number ends at
-32,767.</td>
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A
+signed 16 bit number ends at 32,767.</td>
 <td>Won't build</td></tr>
 <tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
@@ -131,7 +130,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. If the sensor is late, you get told, and you switch the heater off.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. If the sensor is late, the function gives false.</b></div></figure></div></div></div>
 </div>
 </section>
 
@@ -140,9 +139,8 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 <div class="wrap ask">
 <div>
 <h2>Why did the CPU read garbage?</h2>
-<p>DMA was still filling the buffer, and C let you read it anyway. ST gets this so often that it keeps
-<a href="https://community.st.com/t5/stm32-mcus/dma-is-not-working-on-stm32h7-devices/ta-p/49498">an
-article</a> about it.</p>
+<p>DMA was still filling the buffer, and C let you read it anyway. At 115,200 baud on a 168 MHz chip,
+the last byte is a long way off.</p>
 </div>
 <p class="reading"><b>933,000</b><span>cycles too early</span></p>
 </div>
@@ -182,13 +180,15 @@ article</a> about it.</p>
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
 </span><span class="ln">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln hit">                last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">                bytes
+</span><span class="ln">            <span class="op">}</span>
 </span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln">        <span class="op">}</span>
-</span><span class="ln hit">        last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The buffer is back, so you can read it.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it's done. If it's late, you don't.</b></div></figure></div></div></div>
 <p class="note"><a href="guide/dma.html">DMA in the guide</a></p>
 </div>
 </section>
@@ -203,7 +203,7 @@ data-small="img/mars-map-2048.webp" role="img" aria-label="Mars, turning"></canv
 href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
 Orbiter</a>.</p>
 </div>
-<p class="reading"><b>57 km</b><span>above Mars, planned 226</span></p>
+<p class="reading"><b>57 km</b><span>above Mars, NASA's estimate. The plan was 226</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
@@ -246,7 +246,7 @@ Orbiter</a>.</p>
 </span><span class="ln hit">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The number is converted before it's added.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. The number is converted before it's added, and a sum that's too big stops at the end of the range.</b></div></figure></div></div></div>
 <p class="note">Both programs have to share this one description of the file. Ves can't see a wrong unit
 in the file itself.</p>
 </div>
@@ -291,7 +291,7 @@ memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 <tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
 <tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
 href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
-report</a>). 8.5 million Windows computers went down (<a
+report</a>). About 8.5 million Windows computers went down (<a
 href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
 <td>Won't build</td></tr>
 </table>
@@ -305,8 +305,9 @@ may end past the list</code>.</p>
 <div class="wrap ask">
 <div>
 <h2>Why is your watch dead by lunch?</h2>
-<p>Someone returned early and left the light on. In Ves it goes off on every way out. Garmin had to <a href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">fix a
-watch</a> whose blood oxygen sensor came on after an app and ate the battery.</p>
+<p>Something stayed on. Garmin had <a
+href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">a blood oxygen sensor</a> that came on
+after you used an app. Here it's a light, and one early return.</p>
 </div>
 </div>
 <div class="wrap after">
@@ -333,7 +334,7 @@ watch</a> whose blood oxygen sensor came on after an app and ate the battery.</p
 </span><span class="ln">        _ <span class="op">-&gt;</span> sample
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Same early exit, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. Same early return, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
 </div>
 </section>
 
@@ -484,7 +485,7 @@ both</a>.</p>
 </div>
 <table class="rows two">
 <tr><td>Works now</td><td>Version 6 builds itself, byte for byte, in about half a second. The compiler
-is one file and needs no LLVM, assembler, linker or libc. It builds programs for Linux on x86-64, Arm,
+needs no LLVM, assembler, linker or libc. It builds programs for Linux on x86-64, Arm,
 and RISC-V at 32 and 64 bits.</td></tr>
 <tr><td>Next</td><td>The first two boards. Then DMA, drivers, deadlines, and limits on cycles and
 stack.</td></tr>

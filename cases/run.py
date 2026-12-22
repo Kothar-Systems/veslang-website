@@ -46,13 +46,12 @@ def run(command, seconds=30, where=None):
 
 
 def compiler(source, program):
-    level = "-O0" if source.parent.name == "boeing787" else "-O2"
     board = "usart.h" in source.read_text()
     return {
-        ".c": ["arm-none-eabi-gcc", *ARM, level, *WARN] if board else ["gcc", level, *WARN],
-        ".cpp": ["g++", "-std=c++20", level, *WARN],
+        ".c": ["arm-none-eabi-gcc", *ARM, "-O2", *WARN] if board else ["gcc", "-O2", *WARN],
+        ".cpp": ["g++", "-std=c++20", "-O2", *WARN],
         ".rs": ["rustc", "--edition", "2024", "-C", "opt-level=2"],
-        ".adb": ["gnatmake", "-q", "-gnat2022", "-gnatwa", level],
+        ".adb": ["gnatmake", "-q", "-gnat2022", "-gnatwa", "-O2"],
     }[source.suffix] + ["-o", program, source]
 
 

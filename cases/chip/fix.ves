@@ -15,9 +15,11 @@ reactor Receiver {
     on start {
         token = DMA::start(channel, frame, ref usart.data, 64)
         frame = when wait token within 1_000_000 cycles {
-            Done(bytes) -> bytes
+            Done(bytes) -> {
+                last = validate(bytes[63])
+                bytes
+            }
             Late -> DMA::abort(token)
         }
-        last = validate(frame[63])
     }
 }
