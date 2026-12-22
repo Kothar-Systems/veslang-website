@@ -368,11 +368,17 @@ def works_count(kind="all"):
     return str(len(kinds[kind]))
 
 
-def works_cuts():
-    """The count of simulated power cuts, from the row on journals."""
+def works_figure():
+    """The count of simulated power cuts, if the row on journals still gives it with 0 wrong."""
     rows = json.loads((ROOT / "works.json").read_text())["rows"]
-    row = next(row for row in rows if row["part"].startswith("Journals"))
-    return re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", row["proven by"]).group(1)
+    text = " ".join(row["proven by"] for row in rows if row["part"].startswith("Journals"))
+    found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", text)
+    if not found:
+        return ""
+    return (
+        f'<a class="figure" href="#journals"><b>{found.group(1)}</b>'
+        "<span>simulated power cuts during a flash write or erase, 0 wrong</span></a>"
+    )
 
 
 def works_when():
@@ -659,7 +665,7 @@ PARTS = {
     "target-count-six": lambda: targets.count_word("six"),
     "works-jump": works_jump,
     "works-list": works_list,
-    "works-cuts": works_cuts,
+    "works-figure": works_figure,
     "works-count": works_count,
     "works-count-whole": lambda: works_count("whole"),
     "works-count-gap": lambda: works_count("gap"),
