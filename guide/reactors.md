@@ -92,7 +92,7 @@ reactor Writer {
 |---|---|
 | `on start` | At boot, and after each restart. |
 | `on every 1ms` | On a timer. |
-| `on interrupt usart1_idle` | On an interrupt line. |
+| `on interrupt usart1` | On an interrupt line. |
 | `on input commands(command)` | When a message arrives. |
 | `on dma half ring(lower)` | When DMA has filled the first half of a buffer. |
 | `on dma full ring(upper)` | When DMA has filled the second half. |
@@ -125,6 +125,44 @@ connect Source.levels -> Sink.levels
 ```
 
 `connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
+
+One case the build can't size: an interrupt that sends to a slower reactor. The port fills, and the sender faults and restarts, again and again. Give the reader `overrun latest`, and it keeps only the newest value:
+
+```ves
+reactor Motor {
+    owns pace: Timer = timer2
+    output reports: u32
+    var count: u32 = 0
+
+    on start {
+        pace = Timer::start(pace, apb1_clock, 1_000_000, 1000)
+        pace.interrupts.elapsed = true
+    }
+
+    on interrupt timer2 {
+        _ = Timer::take_elapsed(pace)
+        count = count +% 1
+        send(reports, count)
+    } $ {
+        priority 1
+    }
+}
+
+reactor Display {
+    input reports: u32
+    var newest: u32 = 0
+
+    on input reports(report) {
+        newest = report
+    } $ {
+        overrun latest
+    }
+}
+
+connect Motor.reports -> Display.reports
+```
+
+An `on every` reaction waits for the reader, so it never fills the port.
 
 ## Priority and deadlines
 

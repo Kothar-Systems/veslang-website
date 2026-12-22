@@ -251,7 +251,7 @@ height="40"></a>
 <td>On a timer.</td>
 </tr>
 <tr>
-<td><code class="s">on interrupt usart1_idle</code></td>
+<td><code class="s">on interrupt usart1</code></td>
 <td>On an interrupt line.</td>
 </tr>
 <tr>
@@ -291,6 +291,40 @@ height="40"></a>
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
 <p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
+<p>One case the build can't size: an interrupt that sends to a slower reactor. The port fills, and the sender faults and restarts, again and again. Give the reader <code class="s">overrun latest</code>, and it keeps only the newest value:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
+</span><span class="ln">    <span class="kw">output</span> reports<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln">    <span class="kw">var</span> count<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        pace <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>pace<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
+</span><span class="ln">        pace<span class="op">.</span>interrupts<span class="op">.</span>elapsed <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">interrupt</span> timer2 <span class="op">{</span>
+</span><span class="ln">        _ <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">take_elapsed</span><span class="op">(</span>pace<span class="op">)</span>
+</span><span class="ln">        count <span class="op">=</span> count <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        <span class="fn">send</span><span class="op">(</span>reports<span class="op">,</span> count<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">priority</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Display</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">input</span> reports<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln">    <span class="kw">var</span> newest<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">reports</span><span class="op">(</span>report<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        newest <span class="op">=</span> report
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
+</span></code></pre></figure>
+<p>An <code class="s">on every</code> reaction waits for the reader, so it never fills the port.</p>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
