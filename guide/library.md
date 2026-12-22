@@ -44,6 +44,7 @@
 | `Log` | `info` `warn` |
 | `GPIO` | `high` `low` `toggle` `read` |
 | `ADC` | `start` `read` |
+| `Encoder` | `start` `moved` |
 | `Button` | `step` |
 | `SoftwareWatchdog` | `watch` `report` `end_period` |
 | `Atomic` | `add` `swap` |

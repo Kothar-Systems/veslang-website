@@ -193,27 +193,13 @@ height="40"></a>
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <p><code class="s">Speed</code>, <code class="s">Duty</code> and <code class="s">Sum</code> carry their limits in the type, so the sum of the errors can't wind up past 64,000.</p>
 <p><code>bits(count -% state.count, i16)</code> is how far the wheel turned. The counter wraps at 65,536 and the wheel turns both ways, and this line is right for both.</p>
 <h2 id="the-board"><a href="#the-board">The board</a></h2>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Drive</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">Counting</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">Encoder</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    counting<span class="op">:</span> <span class="type">Counting</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln">    mode<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span>
-</span><span class="ln">    inputs<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">24</span>
-</span><span class="ln">    count<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">36</span>
-</span><span class="ln">    end<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">44</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln">wheel_timer<span class="op">:</span> <span class="type">Encoder</span> <span class="kw">at</span> <span class="num">0x4000_0400</span>
-</span><span class="ln">
-</span><span class="ln">wheel<span class="op">:</span> <span class="type">Encoder</span> <span class="op">=</span> wheel_timer <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">wheel<span class="op">:</span> <span class="type">Encoder</span> <span class="op">=</span> encoder3 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">pins</span> pa6<span class="op">,</span> pa7
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -235,11 +221,8 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">        encoder<span class="op">.</span>inputs <span class="op">=</span> <span class="num">0x0101</span>
-</span><span class="ln">        encoder<span class="op">.</span>mode <span class="op">=</span> <span class="num">3</span>
-</span><span class="ln">        encoder<span class="op">.</span>end <span class="op">=</span> <span class="num">0xFFFF</span>
-</span><span class="ln">        encoder<span class="op">.</span>counting<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">        state <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">at_rest</span><span class="op">(</span>encoder<span class="op">.</span>count<span class="op">)</span>
+</span><span class="ln">        encoder <span class="op">=</span> <span class="type">Encoder</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>encoder<span class="op">)</span>
+</span><span class="ln">        state <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">at_rest</span><span class="op">(</span>encoder<span class="op">.</span>steps<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">targets</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">{</span>
@@ -247,7 +230,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln">        duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>state<span class="op">,</span> target<span class="op">,</span> encoder<span class="op">.</span>count<span class="op">)</span>
+</span><span class="ln">        duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>state<span class="op">,</span> target<span class="op">,</span> encoder<span class="op">.</span>steps<span class="op">)</span>
 </span><span class="ln">        <span class="kw">when</span> duty <span class="op">{</span>
 </span><span class="ln">            <span class="op">-</span><span class="num">1000</span><span class="op">..</span><span class="op">-</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln">                <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>direction<span class="op">)</span>
@@ -277,8 +260,8 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Commander</span><span class="op">.</span>speeds <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>targets
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
-<p>The chip module has no encoder timer, so this file describes one and places it at its address. <code class="s">wheel</code> gives it two pins. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
+</span></code></pre></figure>
+<p><code class="s">encoder3</code> is timer 3 of the chip, counting the steps of a wheel from two signals. <code class="s">wheel</code> gives it the pins for them, and the build stops with <a href="errors.html#V0915">V0915</a> when a pin can't carry its signal. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
 <p>The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
 <p>This runs the same <code class="s">drive.ves</code> on Linux against a simulated motor. After three seconds the motor jams.</p>
@@ -323,7 +306,7 @@ height="40"></a>
 </span><span class="ln">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><span class="ln">499 ms, duty 600, speed 300
 </span><span class="ln">999 ms, duty 603, speed 300
 </span><span class="ln">1499 ms, duty -580, speed -224

@@ -17,7 +17,7 @@ The loop runs every millisecond. It reads how far the wheel turned, moves the wa
 ```ves project=motor file=programs/motor/board.ves title=src/main.ves
 ```
 
-The chip module has no encoder timer, so this file describes one and places it at its address. `wheel` gives it two pins. `Commander` stands in for whatever sends the speeds.
+`encoder3` is timer 3 of the chip, counting the steps of a wheel from two signals. `wheel` gives it the pins for them, and the build stops with [V0915](errors.html#V0915) when a pin can't carry its signal. `Commander` stands in for whatever sends the speeds.
 
 The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.
 
