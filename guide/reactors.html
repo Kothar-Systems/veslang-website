@@ -61,7 +61,7 @@ height="40"></a>
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html" aria-current="page">Reactors</a>
-<ul><li><a href="#the-parts-of-a-reactor">The parts of a reactor</a></li><li><a href="#reactions">Reactions</a></li><li><a href="#ports">Ports</a></li><li><a href="#priority-and-deadlines">Priority and deadlines</a></li><li><a href="#when-a-reaction-faults">When a reaction faults</a></li><li><a href="#raw-interrupts">Raw interrupts</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#the-parts-of-a-reactor">The parts of a reactor</a></li><li><a href="#reactions">Reactions</a></li><li><a href="#ports">Ports</a></li><li><a href="#priority-and-deadlines">Priority and deadlines</a></li><li><a href="#when-a-reaction-faults">When a reaction faults</a></li><li><a href="#raw-interrupts">Raw interrupts</a></li></ul></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
 <li><a href="outside-data.html">Outside data and secrets</a></li>
@@ -98,6 +98,46 @@ height="40"></a>
 <h1>Reactors</h1>
 <p class="about">State, reactions, ports, priorities, restarts and raw interrupts.</p>
 <p>Reactors and raw interrupts are the only concurrency in Ves. There are no threads and no locks.</p>
+<h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
+<p>The interrupt lands between reading the count and clearing it, and the C loses that count.</p>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="kw">volatile</span> <span class="type">uint32_t</span> hits<span class="op">;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="kw">volatile</span> <span class="type">uint32_t</span> happened<span class="op">;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> counted<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">on_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="op">(</span><span class="kw">void</span><span class="op">)</span>line<span class="op">;</span>
+</span><span class="ln">    happened<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln hit">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
+</span><span class="ln hit">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  1443</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
+</span><span class="ln hit">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
+</span><span class="ln hit">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Report</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln hit">        count <span class="op">=</span> <span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"hits </span><span class="hole">{count}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
 <h2 id="the-parts-of-a-reactor"><a href="#the-parts-of-a-reactor">The parts of a reactor</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm

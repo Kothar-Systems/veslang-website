@@ -3,6 +3,13 @@
 
 Reactors and raw interrupts are the only concurrency in Ves. There are no threads and no locks.
 
+## What goes wrong in C
+
+The interrupt lands between reading the count and clearing it, and the C loses that count.
+
+```case hits
+```
+
 ## The parts of a reactor
 
 ```ves

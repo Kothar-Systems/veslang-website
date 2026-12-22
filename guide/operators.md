@@ -1,6 +1,13 @@
 # Operators
 > Every operator and mark, and the order they apply in.
 
+## What goes wrong in C
+
+C compares before it masks, so this looks at the wrong bit.
+
+```case flags
+```
+
 ## Arithmetic
 
 | Operator | Result |

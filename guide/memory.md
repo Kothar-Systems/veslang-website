@@ -3,6 +3,13 @@
 
 Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. The build adds them up, so it knows the most memory the program can use.
 
+## What goes wrong in C
+
+One early `return` in C and the light stays on.
+
+```case watch
+```
+
 ## Pools
 
 A pool holds a fixed number of items.

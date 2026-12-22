@@ -1,6 +1,13 @@
 # Branching and patterns
 > `when`, coverage, guards, and taking values apart.
 
+## What goes wrong in C
+
+Somebody adds a command and misses one `switch`. The C still builds, and the motor keeps its power.
+
+```case brake
+```
+
 ## when
 
 `when` is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.

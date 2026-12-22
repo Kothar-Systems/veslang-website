@@ -49,7 +49,7 @@ height="40"></a>
 <ul>
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html" aria-current="page">Numbers</a>
-<ul><li><a href="#types">Types</a></li><li><a href="#every-result-has-a-range">Every result has a range</a></li><li><a href="#narrowing-with-a-branch">Narrowing with a branch</a></li><li><a href="#narrowing-with-a-conversion">Narrowing with a conversion</a></li><li><a href="#wrapping-and-saturating">Wrapping and saturating</a></li><li><a href="#division-shifts-and-bits">Division, shifts and bits</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#types">Types</a></li><li><a href="#every-result-has-a-range">Every result has a range</a></li><li><a href="#narrowing-with-a-branch">Narrowing with a branch</a></li><li><a href="#narrowing-with-a-conversion">Narrowing with a conversion</a></li><li><a href="#wrapping-and-saturating">Wrapping and saturating</a></li><li><a href="#division-shifts-and-bits">Division, shifts and bits</a></li></ul></li>
 <li><a href="types.html">Types</a></li>
 <li><a href="functions.html">Functions</a></li>
 <li><a href="contracts.html">Contracts</a></li>
@@ -97,6 +97,29 @@ height="40"></a>
 <main id="main">
 <h1>Numbers</h1>
 <p class="about">Exact ranges, why a sum can stop the build, and the ways to narrow a result.</p>
+<h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
+<p>A counter in C runs past the end of its type and starts again at 0. Nothing warns you.</p>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> axles<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">axle_passed</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln hit">    axles<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. After 256 axles:</b><pre><code><span class="tl">axles: 0</span><span class="tl">line clear</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="train" id="train-stop" checked><label for="train-stop">Ves</label><input type="radio" name="train" id="train-fix"><label for="train-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Track</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> axles<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln hit">        axles <span class="op">=</span> axles <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: axles + 1 may not fit in u8</span><span class="tl">at src/main.ves:5</span><span class="tl">axles + 1 is 1..256, from a sum on line 5.</span><span class="tl">u8 holds 0..255.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Track</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> axles<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln hit">        axles <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>axles <span class="op">+</span> <span class="num">1</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. The count stops at 255 and never jumps to 0.</b></div></figure></div></div></div>
 <h2 id="types"><a href="#types">Types</a></h2>
 <div class="scroll"><table>
 <thead>

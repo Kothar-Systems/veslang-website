@@ -1,6 +1,13 @@
 # Numbers
 > Exact ranges, why a sum can stop the build, and the ways to narrow a result.
 
+## What goes wrong in C
+
+A counter in C runs past the end of its type and starts again at 0. Nothing warns you.
+
+```case train
+```
+
 ## Types
 
 | Type | Holds |

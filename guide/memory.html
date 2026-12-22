@@ -63,7 +63,7 @@ height="40"></a>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html" aria-current="page">Memory</a>
-<ul><li><a href="#pools">Pools</a></li><li><a href="#values-that-must-be-given-back">Values that must be given back</a></li><li><a href="#the-allocator">The allocator</a></li><li><a href="#stacks">Stacks</a></li><li><a href="#raw-memory">Raw memory</a></li><li><a href="#virtual-memory">Virtual memory</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#pools">Pools</a></li><li><a href="#values-that-must-be-given-back">Values that must be given back</a></li><li><a href="#the-allocator">The allocator</a></li><li><a href="#stacks">Stacks</a></li><li><a href="#raw-memory">Raw memory</a></li><li><a href="#virtual-memory">Virtual memory</a></li></ul></li>
 <li><a href="outside-data.html">Outside data and secrets</a></li>
 <li><a href="units.html">Units, frames and age</a></li>
 <li><a href="journals.html">Journals</a></li>
@@ -98,6 +98,32 @@ height="40"></a>
 <h1>Memory</h1>
 <p class="about">Static values, pools, one bounded allocator, things that must be given back, and raw addresses.</p>
 <p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. The build adds them up, so it knows the most memory the program can use.</p>
+<h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
+<p>One early <code class="s">return</code> in C and the light stays on.</p>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">return</span> sample<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln">    port<span class="op">:</span> <span class="type">Port</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">linear</span>
+</span><span class="ln hit">    <span class="claim">release</span> turn_off
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln">    <span class="kw">when</span> sample <span class="op">{</span>
+</span><span class="ln hit">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        _ <span class="op">-&gt;</span> sample
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. Same early exit, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
 <h2 id="pools"><a href="#pools">Pools</a></h2>
 <p>A pool holds a fixed number of items.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>

@@ -265,6 +265,9 @@ def fences(text, up):
 
     def hold(match):
         words = match.group(1).split(" ", 1)
+        if words[0] == "case":
+            held.append(case(words[1]))
+            return f"\n\nHELD{len(held) - 1}HELD\n\n"
         opts = options(words[1]) if len(words) > 1 else {}
         source = match.group(2)
         if "file" in opts:

@@ -53,7 +53,7 @@ height="40"></a>
 <li><a href="functions.html">Functions</a></li>
 <li><a href="contracts.html">Contracts</a></li>
 <li><a href="branching.html" aria-current="page">Branching and patterns</a>
-<ul><li><a href="#when">when</a></li><li><a href="#several-values-at-once">Several values at once</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#patterns-outside-a-branch">Patterns outside a branch</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#when">when</a></li><li><a href="#several-values-at-once">Several values at once</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#patterns-outside-a-branch">Patterns outside a branch</a></li></ul></li>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
@@ -97,6 +97,49 @@ height="40"></a>
 <main id="main">
 <h1>Branching and patterns</h1>
 <p class="about"><code class="s">when</code>, coverage, guards, and taking values apart.</p>
+<h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
+<p>Somebody adds a command and misses one <code class="s">switch</code>. The C still builds, and the motor keeps its power.</p>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">enum</span> command <span class="op">{</span> <span class="type">STOP</span><span class="op">,</span> <span class="type">FORWARD</span><span class="op">,</span> <span class="type">BRAKE</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">static</span> <span class="kw">int</span> power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">apply</span><span class="op">(</span><span class="kw">enum</span> command command<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">switch</span> <span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">case</span> <span class="type">STOP</span><span class="op">:</span>
+</span><span class="ln">        power <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">case</span> <span class="type">FORWARD</span><span class="op">:</span>
+</span><span class="ln">        power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
+</span><span class="ln">        <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. After BRAKE:</b><pre><code><span class="tl">power: 200</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="brake" id="brake-stop" checked><label for="brake-stop">Ves</label><input type="radio" name="brake" id="brake-fix"><label for="brake-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won't build. It names the row you're missing.</b><pre><code><span class="tl bad">error[V0302]: no row matches Brake</span><span class="tl">at src/main.ves:8</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
+</span><span class="ln hit">        <span class="type">Brake</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. Every command has a row.</b></div></figure></div></div></div>
 <h2 id="when"><a href="#when">when</a></h2>
 <p><code class="s">when</code> is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">severity</span><span class="op">(</span>reading<span class="op">:</span> <span class="type">Celsius</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>

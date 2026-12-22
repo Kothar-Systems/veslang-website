@@ -1,6 +1,13 @@
 # Outside data and secrets
 > Packets, bytes that can't be trusted yet, and keys that must not leak through timing.
 
+## What goes wrong in C
+
+C lets whoever sent the message decide how much of your memory goes back.
+
+```case server
+```
+
 ## Packets
 
 A layout describes bytes on a wire as well as registers. A field names its byte order.
@@ -59,6 +66,11 @@ classify(byte: untrusted u8) = u8 {
 ```
 
 ## Secrets
+
+A compare that stops at the first wrong letter tells whoever is timing it how much they got right.
+
+```case key
+```
 
 A `secret` value never decides a branch, an index or an early exit, because each of those can be measured from outside.
 

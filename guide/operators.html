@@ -85,7 +85,7 @@ height="40"></a>
 <ul>
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html" aria-current="page">Operators</a>
-<ul><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#bits">Bits</a></li><li><a href="#comparison-and-logic">Comparison and logic</a></li><li><a href="#marks">Marks</a></li><li><a href="#order">Order</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#bits">Bits</a></li><li><a href="#comparison-and-logic">Comparison and logic</a></li><li><a href="#marks">Marks</a></li><li><a href="#order">Order</a></li></ul></li>
 <li><a href="claims.html">Claims</a></li>
 <li><a href="library.html">Library</a></li>
 <li><a href="errors.html">Error codes</a></li>
@@ -97,6 +97,19 @@ height="40"></a>
 <main id="main">
 <h1>Operators</h1>
 <p class="about">Every operator and mark, and the order they apply in.</p>
+<h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
+<p>C compares before it masks, so this looks at the wrong bit.</p>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln hit">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln hit">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span><span class="tl">at src/main.ves:2</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln hit">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. Now you've said which goes first.</b></div></figure></div></div></div>
 <h2 id="arithmetic"><a href="#arithmetic">Arithmetic</a></h2>
 <div class="scroll"><table>
 <thead>

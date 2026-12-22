@@ -3,6 +3,13 @@
 
 Ves has no `while`. Every loop has a bound the build can see.
 
+## What goes wrong in C
+
+This C waits for a sensor that never answers. It waits forever.
+
+```case kettle
+```
+
 ## Library functions
 
 A body of one short expression uses a library function.
@@ -43,6 +50,11 @@ usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
 `vectorized` is a claim. The build vectorizes the loop, or stops and gives the reason.
 
 ## Recursion
+
+A function that calls itself takes more stack each time. Here the sender decides how many times.
+
+```case brackets
+```
 
 Recursion suits work where each step consumes a different amount, such as fields that carry their own length. The call must be the last thing the function does, and `decreases` names the parameter that falls on every call.
 

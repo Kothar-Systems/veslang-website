@@ -1,6 +1,13 @@
 # Units, frames and age
 > Quantities that can't be mixed up, directions that belong to a frame, and readings that expire.
 
+## What goes wrong in C
+
+To C a number is just a number, so pound seconds go into newton seconds without a word.
+
+```case orbiter
+```
+
 ## Units
 
 ```ves

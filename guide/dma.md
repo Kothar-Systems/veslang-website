@@ -1,7 +1,14 @@
 # DMA
 > A transfer that owns its buffer, and a ring that never stops.
 
-DMA moves data between a peripheral and memory while the processor does something else. In C nothing stops the program from touching the buffer during the transfer, and the cache may hold an old copy of it afterwards. In Ves the transfer holds the buffer, so neither can happen.
+DMA moves data between a peripheral and memory while the processor does something else. In C nothing stops the program from touching the buffer during the transfer. In Ves the transfer holds the buffer, and a program that touches it early doesn't build.
+
+## What goes wrong in C
+
+This C reads the last byte before DMA has written it.
+
+```case chip
+```
 
 ## One transfer
 
