@@ -65,7 +65,7 @@ def faults(source, options):
         if name and not name.group(1).isupper():
             out.append(f"line {number} names a type in small letters")
         field = re.match(r"\s*(\w+): ", line)
-        if field and field.group(1) in KEYWORDS - {"frame", "input", "output"}:
+        if field and field.group(1) in KEYWORDS - {"input", "output"}:
             out.append(f"line {number} uses the keyword {field.group(1)} as a name")
     if depth:
         out.append(f"leaves {''.join(depth)} open")

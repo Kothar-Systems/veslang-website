@@ -174,16 +174,6 @@ height="44"></a>
 <td><a href="cpu.html#reserved-registers">The CPU</a></td>
 </tr>
 <tr>
-<td><code class="s">unit</code></td>
-<td>Declares a unit.</td>
-<td><a href="units.html">Units</a></td>
-</tr>
-<tr>
-<td><code class="s">frame</code></td>
-<td>Declares a frame of reference.</td>
-<td><a href="units.html#frames">Units</a></td>
-</tr>
-<tr>
 <td><code class="s">check</code></td>
 <td>A test that runs before every build.</td>
 <td><a href="build-time.html#checks">Build time</a></td>
@@ -258,17 +248,12 @@ height="44"></a>
 <td><a href="repetition.html#for">Repetition</a></td>
 </tr>
 <tr>
-<td><code class="s">reduce</code></td>
-<td>Carries a total through a <code class="s">for</code>.</td>
-<td><a href="repetition.html#for">Repetition</a></td>
-</tr>
-<tr>
 <td><code class="s">collect</code></td>
 <td>Gathers the values of a <code class="s">for</code> into an array.</td>
 <td><a href="repetition.html#for">Repetition</a></td>
 </tr>
 <tr>
-<td><code class="s">wait</code> <code class="s">within</code></td>
+<td><code class="s">wait</code></td>
 <td>Polls hardware up to a limit.</td>
 <td><a href="repetition.html#waiting-on-hardware">Repetition</a></td>
 </tr>
@@ -405,6 +390,18 @@ height="44"></a>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>At the start of a declaration, before a name</td>
+<td><code class="s">unit</code> <code class="s">frame</code></td>
+</tr>
+<tr>
+<td>After the condition of a <code class="s">wait</code></td>
+<td><code class="s">within</code></td>
+</tr>
+<tr>
+<td>After the comma of a <code class="s">for</code></td>
+<td><code class="s">reduce</code></td>
+</tr>
 <tr>
 <td>After <code class="s">on</code></td>
 <td><code class="s">start</code> <code class="s">half</code> <code class="s">full</code></td>

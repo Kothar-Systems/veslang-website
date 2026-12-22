@@ -20,8 +20,6 @@ These words are reserved everywhere. Each is one word with no underscore.
 | `use` | Lets a file drop the front of a module's path. | [Modules](modules.html#using-a-module) |
 | `extern` | Imports C functions. | [The CPU](cpu.html#c) |
 | `reserve` | Keeps the compiler off a register. | [The CPU](cpu.html#reserved-registers) |
-| `unit` | Declares a unit. | [Units](units.html) |
-| `frame` | Declares a frame of reference. | [Units](units.html#frames) |
 | `check` | A test that runs before every build. | [Build time](build-time.html#checks) |
 
 ## Inside a reactor
@@ -42,9 +40,8 @@ These words are reserved everywhere. Each is one word with no underscore.
 | `when` | The only branch. | [Branching](branching.html) |
 | `if` | A guard on a row of a `when`. | [Branching](branching.html#patterns) |
 | `for` `in` | Goes through a list. `in` also names a state or a frame. | [Repetition](repetition.html#for) |
-| `reduce` | Carries a total through a `for`. | [Repetition](repetition.html#for) |
 | `collect` | Gathers the values of a `for` into an array. | [Repetition](repetition.html#for) |
-| `wait` `within` | Polls hardware up to a limit. | [Repetition](repetition.html#waiting-on-hardware) |
+| `wait` | Polls hardware up to a limit. | [Repetition](repetition.html#waiting-on-hardware) |
 | `ret` | Leaves a function early with a value. | [Functions](functions.html) |
 
 ## Values and operators
@@ -84,6 +81,9 @@ These are ordinary names everywhere else.
 
 | Where | Words |
 |---|---|
+| At the start of a declaration, before a name | `unit` `frame` |
+| After the condition of a `wait` | `within` |
+| After the comma of a `for` | `reduce` |
 | After `on` | `start` `half` `full` |
 | Inside a layout | `at` `byte` `bit` `width` `read` `write` `acknowledge` `consume` `after` `big` `little` `length` `checksum` |
 | Inside a journal | `version` `migrate` `from` `old` |

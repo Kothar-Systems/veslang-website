@@ -5,7 +5,7 @@ import re
 
 KEYWORDS = set(
     "type choice record layout journal states reactor interrupt connect module use extern reserve "
-    "unit frame check var ghost owns input output on every when wait within for in reduce collect "
+    "check var ghost owns input output on every when wait for in collect "
     "ret none never true false and or not as if change take copy ref untrusted secret atomic dma "
     "asm quote of per".split()
 )
@@ -101,6 +101,11 @@ def ves_line(line, state):
         elif token in ("frame", "unit"):
             named = first and after == " " and parts[i + 2][0] == "name"
             out.append(span("kw", token) if named else token)
+        elif token == "within":
+            out.append(span("kw", token) if "wait " in line else token)
+        elif token == "reduce":
+            kind = "fn" if after == "(" else "kw"
+            out.append(span(kind, token))
         elif token in ("name", "code") and not re.search(r"\(.*: name\b.*= code \{", line):
             out.append(token)
         elif token in KEYWORDS and before != "." and after not in ("(", "::"):
