@@ -57,7 +57,7 @@ usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
 | `for item in list, reduce total: T = 0 { }` | The last total. The value of the body is the next total. |
 | `for item in list, collect { }` | An array of the values of the body. |
 
-`stack 64` is a [limit](proofs.html#limits). `vectorized` will ask for vector instructions, and it stops the build today, because no target has them yet.
+`stack 64` is a [limit](proofs.html#limits). `vectorized` asks for vector instructions. x86-64, the STM32F405 and the Pico 2 have them. On Arm 64 and RISC-V it stops the build with [V0421](errors.html#V0421).
 
 ## Recursion
 
