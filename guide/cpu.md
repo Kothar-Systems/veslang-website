@@ -47,23 +47,47 @@ Names inside the block refer to Ves values and functions.
 
 ## C
 
-```ves unprotected=vendor_crc
-extern c "libvendor.a" {
-    vendor_crc(data: [u8; ..64], size: usize) = u32 $ {
-        stack 312
-    }
-}
+Ves links C functions out of an archive, the `.a` file a vendor gives you. This one works out a checksum:
 
-checked_crc(data: [u8; ..64]) = u32 {
-    validate(vendor_crc(data, length(data)))
-} $ {
-    public
+```c file=vendor.c title=crc.c
+```
+
+Pack it and put `libvendor.a` beside `build.ves`:
+
+```sh
+gcc -O2 -c crc.c
+ar rcs libvendor.a crc.o
+```
+
+The program declares the function and calls it with the characters 1 to 9:
+
+```ves file=vendor.ves title=src/main.ves unprotected=vendor_crc
+```
+
+C can write to any memory, so `build.ves` has to name each C function the program calls, as `unprotected = [vendor_crc]`. Without that line the build stops with [V0805](errors.html#V0805). With it the program prints:
+
+```out
+crc 3421780262
+```
+
+Python's `zlib` gives the same number.
+
+A C function needs a stack figure, since the build can't see inside it. What it returns is untrusted until `validate` takes it in.
+
+Names in Ves start with a small letter. When the name in C doesn't, `name` gives it:
+
+```ves
+extern c "libhal.a" {
+    hal_delay(count: u32) = none $ {
+        name "HAL_Delay"
+        stack 64
+    }
 }
 ```
 
-C calls don't work yet. The build can't link a C library, so it stops at the first call with [V0807](errors.html#V0807).
+C archives link on x86-64 and on Cortex-M. A whole number, a `bool` and an address cross as they are. A list or a record crosses as its address. Floats don't cross yet, and neither do 64 bit numbers on a Cortex-M. The build stops there with [V0807](errors.html#V0807), and also at C++ that has to run before the program starts.
 
-The declaration is checked already. A C function needs a stack figure, since the build can't see inside it, and what it returns is untrusted. It can also write to any memory, so `build.ves` has to name it, as `unprotected = [vendor_crc]`. Without that line the build stops with [V0805](errors.html#V0805).
+We linked newlib, with its math library, and libgcc. Nobody has tried an archive from a chip vendor yet.
 
 ## The GPU
 

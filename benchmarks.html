@@ -57,15 +57,15 @@ Version 6 uses the registers the chip has.</p>
 
 <h2 id="build">Build time</h2>
 <p class="say">Processor time to build all twelve programs for x86-64, on one busy computer on 23 December 2026, with the
-Ves compiler of 09:18. Ves checks every function in its time, and it writes the image itself, with no assembler and
+Ves compiler of 10:37. Ves checks every function in its time, and it writes the image itself, with no assembler and
 no linker.</p>
-<div class="bars"><div class="line ves"><p>Ves<span>with its checks</span></p><div><i style="--n: 0.1631"></i><b>0.2 s</b></div></div><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 0.2703"></i><b>0.3 s</b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.3141"></i><b>0.4 s</b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.3369"></i><b>0.4 s</b></div></div><div class="line"><p>C<span>Clang -O2</span></p><div><i style="--n: 0.5024"></i><b>0.6 s</b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 1.0000"></i><b>1.2 s</b></div></div></div>
+<div class="bars"><div class="line ves"><p>Ves<span>with its checks</span></p><div><i style="--n: 0.2040"></i><b>0.2 s</b></div></div><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 0.2955"></i><b>0.3 s</b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.3174"></i><b>0.3 s</b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.3737"></i><b>0.4 s</b></div></div><div class="line"><p>C<span>Clang -O2</span></p><div><i style="--n: 0.5262"></i><b>0.6 s</b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 1.0000"></i><b>1.0 s</b></div></div></div>
 
 <h2 id="compiler">The size of the compiler</h2>
 <p class="say">The Ves number is the compiler with its whole library, for every target it has. The GCC
 number is its C and C++ compilers, driver, assembler and linker for Arm alone. The Rust number is
 <code class="s">rustc</code> with the LLVM it ships with.</p>
-<div class="bars"><div class="line ves"><p>Ves<span>with its library</span></p><div><i style="--n: 0.0126"></i><b>4,714,011 bytes</b></div></div><div class="line"><p>GCC<span>C and C++ for Arm</span></p><div><i style="--n: 0.2003"></i><b>74,693,504 bytes</b></div></div><div class="line"><p>Rust<span>rustc and LLVM</span></p><div><i style="--n: 1.0000"></i><b>372,982,480 bytes</b></div></div></div>
+<div class="bars"><div class="line ves"><p>Ves<span>with its library</span></p><div><i style="--n: 0.0129"></i><b>4,821,749 bytes</b></div></div><div class="line"><p>GCC<span>C and C++ for Arm</span></p><div><i style="--n: 0.2003"></i><b>74,693,504 bytes</b></div></div><div class="line"><p>Rust<span>rustc and LLVM</span></p><div><i style="--n: 1.0000"></i><b>372,982,480 bytes</b></div></div></div>
 
 <h2 id="hello">A program that prints one line</h2>
 <p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You can

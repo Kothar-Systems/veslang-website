@@ -63,3 +63,4 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | Entry | What it claims |
 |---|---|
 | `stack 312` | The stack the C function uses. Every import needs one. |
+| `name "HAL_Delay"` | The name in C, when Ves can't write it. |

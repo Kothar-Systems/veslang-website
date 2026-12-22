@@ -16,7 +16,8 @@
 | `Core`, `Clock`, `IOPorts` | Parts of the processor. |
 | `Pin`, `SPI`, `PWM` | Devices. |
 | `DMAChannel`, `DMAToken` | A DMA channel, and a transfer in flight. |
-| `Transform<a, b>`, `vector3` | A change of frame, and a vector in one. |
+| `Transform<a, b>` | A rotation from the frame `a` to the frame `b`. |
+| `vector3` | Three `fixed32`, with a unit and a frame if you name them. |
 
 ## Functions with no module
 
@@ -49,6 +50,7 @@
 | `SoftwareWatchdog` | `watch` `report` `end_period` |
 | `Atomic` | `add` `swap` |
 | `DMA` | `start` `abort` `circular` |
+| `Transform` | `from_rows` `from_tested_rows` `from_quaternion` `around_first` `around_second` `around_third` `turn` `join` `inverse` |
 | `Memory` | `read` `read_at` `read_bytes` `read_array` `view` `write` `fill_after` |
 | `Boot` | `entry` `jump` `halt` `startup` |
 | `CPU` | `on_stack` |

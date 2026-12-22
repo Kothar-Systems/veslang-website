@@ -31,28 +31,65 @@ mixed: fixed32 of rpm = target_speed + supply
 
 `m per s` divides one unit by another. Units exist only during the build and take no bytes.
 
-The build doesn't catch every mix yet. A list literal or a `map` puts plain numbers into a vector that has a unit, and nothing stops it.
+The items of a list need the right unit too. Here two plain numbers go into a velocity:
+
+```ves stop=V0610:5
+unit m
+unit s
+
+drift(east: fixed32, north: fixed32) = vector3 of m per s {
+    [east, north, 0.0]
+}
+```
 
 ## Frames
 
-A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.
+A direction means something only in a frame of reference. The sensor on a drone sits at an angle in the body, and the body tilts over the ground. That makes three frames.
 
 ```ves
 unit m
 unit s
 
+frame sensor
 frame body
 frame world
 
-to_world(
+mount: Transform<sensor, body> = Transform::from_rows([
+    [0.0, 1.0, 0.0],
+    [-1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0],
+])
+
+seen_from_world(
+    reading: vector3 of m per s in sensor,
     attitude: Transform<body, world>,
-    velocity: vector3 of m per s in body,
 ) = vector3 of m per s in world {
-    transform(attitude, velocity)
+    Transform::turn(Transform::join(mount, attitude), reading)
 }
 ```
 
-A velocity in `body` can't be added to one in `world`. `transform` is the way from one to the other, and it needs the attitude that relates them.
+`mount` says how the sensor sits in the body, and `attitude` says how the body lies in the world. `Transform::join` makes one turn out of the two. `Transform::turn` takes the reading through it.
+
+Join them in the wrong order and the build stops:
+
+```ves stop=V0611:9
+frame sensor
+frame body
+frame world
+
+sensor_to_world(
+    mount: Transform<sensor, body>,
+    attitude: Transform<body, world>,
+) = Transform<sensor, world> {
+    Transform::join(attitude, mount)
+}
+```
+
+`from_rows` takes only a rotation. Leave out the minus sign and the rows describe a mirror image, so the build stops with [V0410](errors.html#V0410).
+
+Each join rounds a little. After a few dozen to a few thousand joins in a row the result is no longer close enough to a rotation, and we have no function yet that puts it right.
+
+Two angles in different frames don't add up either:
 
 ```ves stop=V0611:6
 frame body
@@ -62,6 +99,8 @@ pitch: fixed32 in body = 10
 heading: fixed32 in world = 5
 combined: fixed32 in body = pitch + heading
 ```
+
+One item taken out of a vector keeps its unit and has no frame, so the build can't check the frame of a single item.
 
 ## Age
 

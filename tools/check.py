@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every Ves listing of the site, and compares each with the language documents.
+"""Checks every Ves listing and grammar rule of the site against the language documents.
 
 usage: check.py [DOCS...]
 """
@@ -78,6 +78,33 @@ def faults(source, options):
     return out
 
 
+def rules(text):
+    """Gives each grammar rule by its name, with the spaces evened out and no note behind it."""
+    found = {}
+    for block in re.findall(r"^```[a-z]*\n(.*?)^```$", text, re.S | re.M):
+        name = None
+        for line in block.split("\n"):
+            head = re.match(r"(\w+) = ", line)
+            if head:
+                name = head.group(1)
+                found.setdefault(name, re.split(r"(?<=\S) {4,}", line)[0])
+            elif name and line.startswith("  "):
+                found[name] += " " + line.strip()
+            else:
+                name = None
+    return {name: " ".join(rule.split()) for name, rule in found.items()}
+
+
+def grammar_faults(docs):
+    """Compares the rules of the grammar page, and the rules they name, with the reference."""
+    said = rules(docs)
+    page = rules((ROOT / "guide" / "grammar.md").read_text())
+    out = [f"{name} differs" for name, rule in page.items() if said.get(name) != rule]
+    bare = " ".join(re.sub(r'"[^"]*"', "", rule) for rule in page.values())
+    named = set(re.findall(r"\w+", bare))
+    return out + [f"{name} is missing" for name in sorted(named & set(said) - set(page))]
+
+
 def main():
     docs = "\n".join(pathlib.Path(p).read_text() for p in sys.argv[1:])
     known = {line.strip() for line in docs.split("\n")}
@@ -105,6 +132,9 @@ def main():
         fresh = [x for x in source.split("\n") if x.strip() and x.strip() not in known]
         if fresh:
             print(f"{name}: {len(fresh)} lines of its own, first {fresh[0].strip()[:70]!r}")
+    for fault in grammar_faults(docs) if docs else []:
+        bad += 1
+        print(f"grammar.md: {fault}")
     print(f"{count} listings, {bad} faults")
     sys.exit(bool(bad))
 
