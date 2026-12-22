@@ -231,10 +231,25 @@ figcaption,
 }
 
 .page-index .top {
-    position: absolute;
+    position: fixed;
     left: 0;
     right: 0;
     background: none;
+    transition:
+        transform 0.35s,
+        background-color 0.35s;
+}
+
+.page-index .top.away {
+    transform: translateY(-100%);
+}
+
+.page-index .top.over {
+    background: rgb(7 8 10 / 86%);
+}
+
+.page-index .top:focus-within {
+    transform: none;
 }
 
 .go {
@@ -292,6 +307,25 @@ figcaption,
     max-width: calc(var(--half) - var(--gap));
     margin: 22px 0 28px;
     font-size: 20px;
+}
+
+.halt {
+    position: absolute;
+    right: 0;
+    bottom: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dim);
+    font: 13px/1.6 var(--mono);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 5px;
+    cursor: pointer;
+}
+
+.halt:hover {
+    color: var(--ink);
 }
 
 .hero .go {
@@ -1567,6 +1601,11 @@ pre code {
     .verdicts td:nth-child(n + 2)::before {
         content: attr(data-in);
         color: var(--dim);
+    }
+
+    .halt {
+        position: static;
+        margin-top: 26px;
     }
 
     .ask {

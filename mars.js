@@ -90,7 +90,9 @@
     const tick = (now) => {
         running = near && ready;
         if (running) {
-            paint(now / 1000);
+            if (!document.documentElement.classList.contains("halted")) {
+                paint(now / 1000);
+            }
             requestAnimationFrame(tick);
         }
     };

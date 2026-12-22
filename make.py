@@ -248,7 +248,7 @@ def verdict_table(here):
 
 def film(name, about):
     return (
-        f'<div class="film"><video muted loop playsinline preload="none" aria-label="{about}" '
+        f'<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" '
         f'data-wide="film/{name}.mp4" data-tall="film/{name}-tall.mp4"></video>'
         f'<picture><source media="(max-width: 800px)" srcset="film/{name}-tall.webp">'
         f'<img src="film/{name}.webp" alt="{about}" loading="lazy"></picture></div>'

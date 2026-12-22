@@ -100,9 +100,10 @@
         }
     };
 
+    const halted = () => document.documentElement.classList.contains("halted");
     let last = 0;
     const tick = (now) => {
-        if (now - last > 30 && !document.body.classList.contains("covered")) {
+        if (now - last > 30 && !document.body.classList.contains("covered") && !halted()) {
             last = now;
             shift = -(scrollY / innerHeight) * 1.4 * DEGREE;
             paint(now / 1000);
