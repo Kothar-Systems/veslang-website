@@ -81,6 +81,8 @@ channel_total(readings: [Reading; ..32]) = u32 {
 }
 ```
 
+`Bounded<Reading, 32>` is a list of at most 32 readings that knows how many it holds.
+
 A function argument is always inlined. It can't be stored, returned or called through a variable, so the build knows the target of every call. Stack and cycle limits are worked out from those calls.
 
 ## Pure functions

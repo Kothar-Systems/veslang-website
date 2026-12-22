@@ -56,6 +56,8 @@ span(window: Window) = u16 {
 }
 ```
 
+`-|` subtracts and stops at the ends of the type, and `clamp` limits a number to a type. [Numbers](numbers.html) covers both.
+
 A bare literal has no type of its own. It takes one from where it goes: a typed name, a parameter, a field or the other side of an operator. Where nothing gives it a type the build stops with [V0506](errors.html#V0506).
 
 ## Literals

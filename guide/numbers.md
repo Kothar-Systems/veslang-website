@@ -108,7 +108,7 @@ moved(earlier: u16, later: u16) = i16 -> bits(later -% earlier, i16)
 
 ## Division, shifts and bits
 
-`/` and `%` need a divisor that is not zero. At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build:
+`/` and `%` need a divisor that is not zero. At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build. Here `input parts` is a [port](reactors.html#ports), and `on input` runs when a message arrives on it:
 
 ```ves stop=V0502:6
 reactor Splitter {
