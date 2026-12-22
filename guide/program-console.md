@@ -21,16 +21,16 @@ It waits for those 16. Someone who types two letters gets no answer, so a prompt
 
 ## The reactor
 
-```ves file=console.ves lines=18-37 title=src/main.ves
+```ves file=console.ves lines=18-38 title=src/main.ves
 ```
 
 `DMA::circular` gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the `bytes` port. They stay `untrusted`, so whatever receives them must check them before using one as an index or a size.
 
 `DMA::left(receive)` says how many bytes the ring still has to go before it starts again.
 
-Another reactor connects to the port:
+Another reactor takes the bytes, and `connect` joins its port to the first one:
 
-```ves file=console.ves lines=39-50 title=src/main.ves
+```ves file=console.ves lines=40-51 title=src/main.ves
 ```
 
 The build can't tell how long `Parser` may be held up, so `Parser` says what happens when it falls behind. `overrun fault` restarts it. `overrun latest` and `overrun drop` go on and lose bytes.
