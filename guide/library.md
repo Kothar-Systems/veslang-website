@@ -94,7 +94,7 @@ check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
 | Firmware | `BootManifest` `SealedFile` |
 | Formats | `CBOR`, for writing only, and `DER` for ECDSA signatures |
 
-All 82,648 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 71 kinds of misuse we tried.
+All 82,713 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 71 kinds of misuse we tried.
 
 When a function that touches a secret returns to one that doesn't, the build clears the registers and the stack it used.
 

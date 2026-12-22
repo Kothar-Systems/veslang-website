@@ -274,7 +274,7 @@ WORKS_GROUPS = {
     "Numbers": ["Floats", "Math functions", "Whole number", "Random numbers", "Vector loops"],
     "Machine code and limits": [
         "Tail recursion", "`asm` blocks", "`reserve`", "Regions for", "Stack", "Cycles", "Bytes",
-        "Energy",
+        "Energy", "Values the compiler",
     ],
     "The compiler and its tools": [
         "`ves check`", "`ves run`", "`ves show`", "`ves explain`", "`ves new`", "`ves serve`",

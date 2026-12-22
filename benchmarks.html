@@ -56,16 +56,16 @@ Version 6 uses the registers the chip has.</p>
 <div class="scroll"><table class="figures"><tr><th>Platform</th><th class="num">Our first compiler</th><th class="num">Version 6</th></tr><tr><td data-in="Platform">x86-64 Linux</td><td data-in="Our first compiler" class="num">3.1</td><td data-in="Version 6" class="num">1.4</td></tr><tr><td data-in="Platform">Raspberry Pi 4, Cortex-A72</td><td data-in="Our first compiler" class="num">3.7</td><td data-in="Version 6" class="num">1.1</td></tr><tr><td data-in="Platform">STM32F405, Cortex-M4F</td><td data-in="Our first compiler" class="num">26</td><td data-in="Version 6" class="num">1.1</td></tr><tr><td data-in="Platform">RISC-V 64 bit board</td><td data-in="Our first compiler" class="num">7.0</td><td data-in="Version 6" class="num">1.4</td></tr><tr><td data-in="Platform">SiFive E, RISC-V 32 bit</td><td data-in="Our first compiler" class="num">15</td><td data-in="Version 6" class="num">1.3</td></tr></table></div>
 
 <h2 id="build">Build time</h2>
-<p class="say">Processor time to build all twelve programs for x86-64, on one busy computer. GCC and GNAT
+<p class="say">Processor time to build all twelve programs for x86-64, on one busy computer on 23 December 2026. GCC and GNAT
 are faster. Ves checks every function in its time, and it writes the image itself, with no assembler and no
 linker.</p>
-<div class="bars"><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 0.2940"></i><b>0.7 s</b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.3123"></i><b>0.8 s</b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.3692"></i><b>0.9 s</b></div></div><div class="line ves"><p>Ves<span>with its checks</span></p><div><i style="--n: 0.4723"></i><b>1.1 s</b></div></div><div class="line"><p>C<span>Clang -O2</span></p><div><i style="--n: 0.4965"></i><b>1.2 s</b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 1.0000"></i><b>2.4 s</b></div></div></div>
+<div class="bars"><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 0.3214"></i><b>0.6 s</b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.3255"></i><b>0.6 s</b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.3612"></i><b>0.7 s</b></div></div><div class="line ves"><p>Ves<span>with its checks</span></p><div><i style="--n: 0.5367"></i><b>1.1 s</b></div></div><div class="line"><p>C<span>Clang -O2</span></p><div><i style="--n: 0.5556"></i><b>1.1 s</b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 1.0000"></i><b>2.0 s</b></div></div></div>
 
 <h2 id="compiler">The size of the compiler</h2>
 <p class="say">The Ves number is the compiler with its whole library, for every target it has. The GCC
 number is its C and C++ compilers, driver, assembler and linker for Arm alone. The Rust number is
 <code class="s">rustc</code> with the LLVM it ships with.</p>
-<div class="bars"><div class="line ves"><p>Ves<span>with its library</span></p><div><i style="--n: 0.0124"></i><b>4,629,492 bytes</b></div></div><div class="line"><p>GCC<span>C and C++ for Arm</span></p><div><i style="--n: 0.2003"></i><b>74,693,504 bytes</b></div></div><div class="line"><p>Rust<span>rustc and LLVM</span></p><div><i style="--n: 1.0000"></i><b>372,982,480 bytes</b></div></div></div>
+<div class="bars"><div class="line ves"><p>Ves<span>with its library</span></p><div><i style="--n: 0.0126"></i><b>4,682,233 bytes</b></div></div><div class="line"><p>GCC<span>C and C++ for Arm</span></p><div><i style="--n: 0.2003"></i><b>74,693,504 bytes</b></div></div><div class="line"><p>Rust<span>rustc and LLVM</span></p><div><i style="--n: 1.0000"></i><b>372,982,480 bytes</b></div></div></div>
 
 <h2 id="hello">A program that prints one line</h2>
 <p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You can
@@ -92,7 +92,7 @@ href="https://github.com/Kothar-Systems/veslang-website/issues">tell us</a>.</p>
 </table>
 
 <h2 id="math">The math library</h2>
-<p class="say"><a href="math.html">Sine, square root and 22 more</a>, with their wrong answers and their speed
+<p class="say"><a href="math.html">Sine, square root and 22 more</a>, with how often they miss the closest number and their speed
 beside C.</p>
 
 <h2 id="how">How we measured</h2>

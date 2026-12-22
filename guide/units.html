@@ -160,6 +160,7 @@ height="40"></a>
 </span><span class="ln hit">mixed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> target_speed <span class="op">+</span> supply
 </span></code></pre><p class="stop">The build stops on line 6 with <a href="../guide/errors.html#V0610">V0610</a>, values of different units added or compared.</p></figure>
 <p><code class="s">m per s</code> divides one unit by another. Units exist only during the build and take no bytes.</p>
+<p>The build doesn't catch every mix yet. A list literal or a <code class="s">map</code> puts plain numbers into a vector that has a unit, and nothing stops it.</p>
 <h2 id="frames"><a href="#frames">Frames</a></h2>
 <p>A direction means something only in a frame of reference. The body of a drone and the ground under it are two frames.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m

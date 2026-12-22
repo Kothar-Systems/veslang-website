@@ -16,6 +16,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HEADS = ["part", "works on", "proven by", "missing"]
 NOTHING = {"", "none", "nothing", "no"}
+INSIDE = re.compile(r"tests/|reports/|\d\d:\d\d|full test|[Nn]o report|`\w+\.py`|\bB\d+\b|\(\d\d\)")
 NAMES = {
     "Programs that build and should be refused": "Refusing wrong programs",
     "Machine code that computes something wrong": "Right machine code",
@@ -55,11 +56,16 @@ def main():
         row["part"] = NAMES.get(row["part"], row["part"])
         if row["missing"].lower().rstrip(".") in NOTHING:
             row["missing"] = ""
+    raw = [row["part"] for row in found if INSIDE.search(" ".join(row.values()))]
+    if raw:
+        sys.exit("these parts hold notes of the compiler's team: " + "; ".join(raw))
     held = {"when": sys.argv[2], "rows": found}
     (ROOT / "works.json").write_text(json.dumps(held, indent=1) + "\n")
-    for edit in edits:
-        if "used" not in edit:
-            print("the report changed:", edit["part"][:60], "/", edit["field"])
+    stale = [edit for edit in edits if "used" not in edit]
+    for edit in stale:
+        print("the report changed:", edit["part"][:60], "/", edit["field"])
+    if stale:
+        sys.exit("works.json stays as it was, until works_edits.json fits the report")
     whole = sum(not row["missing"] for row in found)
     print(f"{len(found)} parts, {whole} with nothing missing")
 

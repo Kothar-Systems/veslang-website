@@ -338,7 +338,7 @@ def math_functions():
     kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
     out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
     heads = [kind.split(",")[0] for kind in kinds]
-    out += [f'<th class="num">{head}, wrong</th><th class="num">Inputs</th>' for head in heads]
+    out += [f'<th class="num">{head}, missed</th><th class="num">Inputs</th>' for head in heads]
     out.append("</tr>")
     for title in dict.fromkeys(r["title"] for r in rows):
         here = {math_kind(r): r for r in rows if r["title"] == title}
