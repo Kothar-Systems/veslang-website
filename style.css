@@ -804,16 +804,6 @@ td:last-child {
     width: auto;
 }
 
-.rows.thirds tr > * {
-    width: 33%;
-    padding-right: var(--gap);
-}
-
-.rows.fourths tr > * {
-    width: 25%;
-    padding-right: var(--gap);
-}
-
 .rows td + td {
     color: var(--soft);
 }
@@ -1164,6 +1154,158 @@ pre code {
 
 .split .code {
     margin: 0;
+}
+
+/* the parts of the compiler: a group folds, a part has its name beside its test */
+
+.parts-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 40px var(--gap);
+    padding: 0 0 72px;
+}
+
+.parts-lead p {
+    max-width: calc(var(--half) - var(--gap));
+    margin: 26px 0 0;
+    font-size: 20px;
+}
+
+.figure {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+    max-width: calc(var(--half) - var(--gap));
+    font: 14px/1.5 var(--mono);
+    text-align: right;
+    text-decoration: none;
+}
+
+.figure span {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 5px;
+}
+
+.figure:hover span {
+    text-decoration-thickness: 2px;
+}
+
+.figure b {
+    font-size: clamp(48px, 6.4vw, 92px);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+
+.plain > .jump {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px var(--gap);
+    max-width: none;
+    margin: 0 0 80px;
+    padding: 0;
+    color: var(--ink);
+    list-style: none;
+}
+
+.jump li {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.jump span {
+    display: block;
+    margin-top: 6px;
+    color: var(--dim);
+    font: 14px/1.5 var(--mono);
+}
+
+.group {
+    margin: 0 0 72px;
+    background: var(--ground);
+}
+
+.group summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px var(--gap);
+    padding: 0 0 20px;
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+    cursor: pointer;
+}
+
+.group summary::-webkit-details-marker {
+    display: none;
+}
+
+.group summary span {
+    color: var(--dim);
+    font: 14px/1.5 var(--mono);
+}
+
+.group summary::after {
+    content: "Open";
+    grid-row: 1;
+    grid-column: 2;
+    font: 14px/1.5 var(--mono);
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 5px;
+}
+
+.group[open] summary::after {
+    content: "Close";
+}
+
+.part {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px var(--gap);
+    padding: 18px 0 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.part h3 {
+    font-size: 21px;
+    text-wrap: pretty;
+}
+
+.part h3 code {
+    font-size: 0.8em;
+}
+
+.part p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.part .on {
+    max-width: calc(var(--quarter) * 1.6);
+    margin-top: 5px;
+    color: var(--dim);
+    font: 14px/1.5 var(--mono);
+}
+
+.part .lacks {
+    margin-top: 6px;
+    color: var(--soft);
+}
+
+.part .lacks b {
+    margin-right: 0.7em;
+    color: var(--sand);
+    font: 14px/1.5 var(--mono);
+}
+
+.plain .part p code {
+    padding: 0;
+    background: none;
 }
 
 /* the targets: a row for each family, a column for each state */
@@ -1765,14 +1907,6 @@ b.builds {
 
 
 
-    .thirds td[data-in]::before,
-    .fourths td[data-in]::before {
-        content: attr(data-in);
-        display: block;
-        font: 13px/1.6 var(--mono);
-        color: var(--dim);
-    }
-
     .verdicts td:nth-child(n + 2) {
         display: grid;
         grid-template-columns: 5em 1fr;
@@ -2119,6 +2253,10 @@ b.builds {
 }
 
 @media (max-width: 1080px) {
+    .plain > .jump {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .split {
         margin-top: 88px;
     }
@@ -2173,7 +2311,9 @@ b.builds {
 }
 
 @media (max-width: 640px) {
-    .split {
+    .split,
+    .parts-lead,
+    .part {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -2183,6 +2323,46 @@ b.builds {
 
     .planned-lists {
         row-gap: 64px;
+    }
+
+    .parts-lead {
+        padding-bottom: 48px;
+    }
+
+    .parts-lead p {
+        max-width: none;
+        margin-top: 18px;
+        font-size: 18px;
+    }
+
+    .figure {
+        justify-items: start;
+        max-width: none;
+        text-align: left;
+    }
+
+    .plain > .jump {
+        display: none;
+    }
+
+    .group {
+        margin: 0;
+    }
+
+    .group summary {
+        padding: 20px 0;
+    }
+
+    .group summary h2 {
+        font-size: 26px;
+    }
+
+    .group[open] {
+        margin-bottom: 48px;
+    }
+
+    .part .on {
+        max-width: none;
     }
 
     .matrix,
