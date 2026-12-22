@@ -13,7 +13,7 @@ The target library ships the chip module of each chip it supports. Its names, su
 
 ## The board module
 
-A board module names what is wired to what.
+A board module names what is wired to what. This is part of the one for the Feather, which comes with the library:
 
 ```ves
 module Boards::FeatherF405 {
@@ -36,6 +36,8 @@ module Boards::FeatherF405 {
 ```
 
 `build.ves` picks the board with `board = FeatherF405`, and code reaches it as `Board`. A program that uses `Board::led` builds for every board that names a `led`.
+
+The library has the boards `FeatherF405` and `Pico2`, and the machine `virt` of QEMU as `QemuVirt` and `QemuVirt64`. A project can't bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as [below](#your-own-wiring).
 
 At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
 
@@ -79,11 +81,11 @@ Each pin needs a mode such as `input` or `output`, or the build stops with [V091
 
 ## A chip with no chip module
 
-A project for a chip with no SVD file names a core in `build.ves` in place of a board, as `target = CortexM4`. It writes its own layouts and places them. This is Blinky written that way.
+A project for a chip with no SVD file names a core in `build.ves` in place of a board, as `target = CortexM4`. It writes its own layouts, places them, and turns on its own clocks and pins. This is Blinky written that way, for the red LED of the Feather on pin 1 of port C.
 
 ```ves title=src/main.ves
 type Ahb1Clocks: layout {
-    gpio_a: bool at bit 0
+    gpio_c: bool at bit 2
 }
 
 type Clocks: layout {
@@ -98,24 +100,24 @@ type PinMode: choice -> u8 {
 }
 
 type Pins: layout {
-    pin5_mode: PinMode at bit 10 width 2
+    pin1_mode: PinMode at bit 2 width 2
     output_levels: u16 at byte 20
 }
 
 clocks: Clocks at 0x4002_3800
-port_a: Pins at 0x4002_0000
+port_c: Pins at 0x4002_0800
 
 reactor Blinky {
     owns enables: Clocks = clocks
-    owns port: Pins = port_a
+    owns port: Pins = port_c
 
     on start {
-        enables.ahb1.gpio_a = true
-        port.pin5_mode = Output
+        enables.ahb1.gpio_c = true
+        port.pin1_mode = Output
     }
 
     on every 500ms {
-        port.output_levels = port.output_levels ^ 0x0020
+        port.output_levels = port.output_levels ^ 0x0002
     }
 }
 ```
