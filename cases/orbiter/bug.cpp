@@ -1,22 +1,28 @@
 #include <iostream>
 
-struct Firing {
-    double impulse; // pound-force seconds
+struct NewtonSeconds {
+    double value = 0.0;
+
+    NewtonSeconds& operator+=(NewtonSeconds other)
+    {
+        value += other.value;
+        return *this;
+    }
 };
 
-class Trajectory {
-public:
-    void add(const Firing& firing) { total_ += firing.impulse; }
-    double total() const { return total_; }
+struct PoundSeconds {
+    double value = 0.0;
+};
 
-private:
-    double total_ = 0.0; // newton seconds
+struct Firing {
+    PoundSeconds impulse;
 };
 
 int main()
 {
-    Trajectory path;
+    NewtonSeconds total;
+    const Firing firing{{100.0}};
 
-    path.add(Firing{100.0});
-    std::cout << "counted " << path.total() << '\n';
+    total += firing.impulse;
+    std::cout << "counted " << total.value << '\n';
 }

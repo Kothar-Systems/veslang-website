@@ -10,6 +10,8 @@ The interrupt lands between reading the count and clearing it, and the C loses t
 ```case hits
 ```
 
+An `atomic` value can still lose a count if you read it and then clear it in two steps. `Atomic::swap` does both in one.
+
 ## The parts of a reactor
 
 ```ves

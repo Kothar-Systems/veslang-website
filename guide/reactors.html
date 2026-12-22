@@ -123,7 +123,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
@@ -138,6 +138,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
+<p>An <code class="s">atomic</code> value can still lose a count if you read it and then clear it in two steps. <code class="s">Atomic::swap</code> does both in one.</p>
 <h2 id="the-parts-of-a-reactor"><a href="#the-parts-of-a-reactor">The parts of a reactor</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm

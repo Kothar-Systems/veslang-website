@@ -39,13 +39,15 @@ The switch ignores it and the motor keeps its power.</p>
 <code>volatile</code> doesn't help.</p>
 </div>
 {{case hits}}
+<p class="note">Read an <code>atomic</code> and then clear it, and you lose counts in Ves too. Use
+<code>swap</code>.</p>
 </div>
 </section>
 
 <section class="room" id="brackets">
 <div class="wrap">
 <div class="intro">
-<h2>What does a million brackets do?</h2>
+<h2>What do ten million brackets do?</h2>
 <p>Every bracket calls the function again and takes more
 stack. Whoever sends the message decides how much.</p>
 </div>

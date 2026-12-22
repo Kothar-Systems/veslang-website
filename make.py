@@ -216,6 +216,9 @@ def case(name):
     return f'<div class="pair proof">{left}<div class="tabs">{tabs}{panes}</div></div>'
 
 
+TODAY = [
+    one["verdict"] for one in json.loads((ROOT / "guide" / "today.json").read_text()).values()
+]
 BUGS = [
     ("train", "index", "A counter that runs out"),
     ("kettle", "index", "A wait with no end"),
@@ -225,7 +228,7 @@ BUGS = [
     ("watch", "index", "A light left on"),
     ("motor", "why", "Two drivers on one pin"),
     ("brake", "why", "A case you forgot"),
-    ("hits", "why", "A count shared with an interrupt"),
+    ("hits", "why", "A plain variable shared with an interrupt"),
     ("brackets", "why", "Recursion with no limit"),
     ("key", "why", "A compare that leaks the key"),
     ("flags", "why", "Two operators in the wrong order"),
@@ -311,6 +314,8 @@ def chapter(name):
     title = re.match(r"# (.*)\n", text).group(1)
     about = re.search(r"^> (.*)\n", text, re.M).group(1)
     text = re.sub(r"\A# .*\n> .*\n", "", text)
+    for kind in ("builds", "stops"):
+        text = text.replace(f"TODAY_{kind.upper()}", str(TODAY.count(kind)))
     text, held = fences(text, "../")
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<table>", '<div class="scroll"><table>').replace(

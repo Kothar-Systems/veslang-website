@@ -1,22 +1,24 @@
-struct Firing {
-    /// pound-force seconds
-    impulse: f64,
-}
+use std::ops::AddAssign;
 
-#[derive(Default)]
-struct Trajectory {
-    /// newton seconds
-    total: f64,
-}
+#[derive(Clone, Copy, Default)]
+struct NewtonSeconds(f64);
 
-impl Trajectory {
-    fn add(&mut self, firing: &Firing) {
-        self.total += firing.impulse;
+#[derive(Clone, Copy)]
+struct PoundSeconds(f64);
+
+impl AddAssign for NewtonSeconds {
+    fn add_assign(&mut self, other: Self) {
+        self.0 += other.0;
     }
 }
 
+struct Firing {
+    impulse: PoundSeconds,
+}
+
 fn main() {
-    let mut path = Trajectory::default();
-    path.add(&Firing { impulse: 100.0 });
-    println!("counted {}", path.total);
+    let firing = Firing { impulse: PoundSeconds(100.0) };
+    let mut total = NewtonSeconds::default();
+    total += firing.impulse;
+    println!("counted {}", total.0);
 }

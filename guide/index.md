@@ -46,7 +46,7 @@ Three marks carry every contract in Ves. You will meet them on types, functions 
 
 This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V.
 
-It can already build 27 of the listings here, and it refuses 11 of the ones that must not build, with the same error on the same line. Most of the others need a board, a device or DMA, which it doesn't have yet. They follow the version 6 reference.
+It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. The rest need a device or a pool that it doesn't have yet, or a definition from another chapter. They follow the version 6 reference.
 
 ## Reading order
 

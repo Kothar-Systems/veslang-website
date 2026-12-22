@@ -2,17 +2,19 @@ with Ada.Text_IO;
 
 procedure Bug is
    type Text_Access is access String;
-   Text : constant Text_Access := new String'(1 .. 1_000_000 => '[');
+   Text : constant Text_Access := new String'(1 .. 10_000_000 => '[');
 
-   function Depth (At_Index : Positive) return Natural is
-      Name : String (1 .. 64) := [others => ' '];
+   function Skip (Start : Positive) return Positive is
+      Place : Positive := Start + 1;
    begin
-      if At_Index > Text'Last or else Text (At_Index) /= '[' then
-         return 0;
+      if Text (Start) /= '[' then
+         return Place;
       end if;
-      Name (1) := Text (At_Index);
-      return Depth (At_Index + 1) + (if Name (1) = '[' then 1 else 0);
-   end Depth;
+      while Place <= Text'Last and then Text (Place) /= ']' loop
+         Place := Skip (Place);
+      end loop;
+      return Place + 1;
+   end Skip;
 begin
-   Ada.Text_IO.Put_Line ("depth:" & Depth (1)'Image);
+   Ada.Text_IO.Put_Line ("read" & Skip (1)'Image);
 end Bug;

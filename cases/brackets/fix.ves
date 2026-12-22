@@ -2,6 +2,7 @@ depth(message: [u8; ..65535]) = u32 {
     for byte in message, reduce open: u32 = 0 {
         when byte {
             0x5B -> open +| 1
+            0x5D -> open -| 1
             _ -> open
         }
     }

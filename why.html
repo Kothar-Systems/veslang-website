@@ -173,7 +173,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
@@ -188,36 +188,42 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
+<p class="note">Read an <code class="s">atomic</code> and then clear it, and you lose counts in Ves too. Use
+<code class="s">swap</code>.</p>
 </div>
 </section>
 
 <section class="room" id="brackets">
 <div class="wrap">
 <div class="intro">
-<h2>What does a million brackets do?</h2>
+<h2>What do ten million brackets do?</h2>
 <p>Every bracket calls the function again and takes more
 stack. Whoever sends the message decides how much.</p>
 </div>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">int</span> <span class="fn">depth</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>text<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span><span class="fn">skip</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>text<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">char</span> name<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text<span class="op">+</span><span class="op">+</span> <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">return</span> text<span class="op">;</span>
 </span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="fn">read_name</span><span class="op">(</span>name<span class="op">,</span> text<span class="op">)</span><span class="op">;</span>
-</span><span class="ln hit">    <span class="kw">return</span> <span class="fn">depth</span><span class="op">(</span>text <span class="op">+</span> <span class="num">1</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>name<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="kw">while</span> <span class="op">(</span><span class="op">*</span>text <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">']'</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit">        text <span class="op">=</span> <span class="fn">skip</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">    <span class="kw">return</span> <span class="op">*</span>text <span class="op">?</span> text <span class="op">+</span> <span class="num">1</span> <span class="op">:</span> text<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. A million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">depth</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> message <span class="op">{</span>
-</span><span class="ln hit">        <span class="op">[</span><span class="num">0x5B</span><span class="op">,</span> <span class="op">..</span>rest<span class="op">]</span> <span class="op">-&gt;</span> <span class="fn">depth</span><span class="op">(</span>rest<span class="op">)</span> <span class="op">+</span> <span class="num">1</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It builds. Ten million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">when</span> message<span class="op">[</span>start<span class="op">]</span> <span class="op">{</span>
+</span><span class="ln hit">            <span class="num">0x5B</span> <span class="op">-&gt;</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> start <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">            _ <span class="op">-&gt;</span> start <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> start
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. This call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: depth(rest) calls its own function and has work left after it</span><span class="tl">at src/main.ves:3</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">depth</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won't build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span><span class="tl">at src/main.ves:4</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0"><code><span class="ln"><span class="fn">depth</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="kw">for</span> byte <span class="kw">in</span> message<span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln">        <span class="kw">when</span> byte <span class="op">{</span>
 </span><span class="ln">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
+</span><span class="ln">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
 </span><span class="ln">            _ <span class="op">-&gt;</span> open
 </span><span class="ln">        <span class="op">}</span>
 </span><span class="ln">    <span class="op">}</span>

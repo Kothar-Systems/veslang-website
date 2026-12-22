@@ -1,6 +1,9 @@
-depth(message: [u8; ..65535]) = u32 {
-    when message {
-        [0x5B, ..rest] -> depth(rest) + 1
-        _ -> 0
+skip(message: [u8; ..65535], start: usize) = usize {
+    when start < length(message) {
+        true -> when message[start] {
+            0x5B -> skip(message, skip(message, start + 1))
+            _ -> start + 1
+        }
+        false -> start
     }
 }

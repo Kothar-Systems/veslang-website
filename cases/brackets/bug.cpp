@@ -1,19 +1,22 @@
+#include <cstddef>
 #include <iostream>
 #include <string>
 #include <string_view>
 
-int depth(std::string_view text)
+std::size_t skip(std::string_view text, std::size_t at)
 {
-    if (text.empty() || text.front() != '[') {
-        return 0;
+    if (text[at++] != '[') {
+        return at;
     }
-    const std::string name{text.substr(0, 40)};
-    return depth(text.substr(1)) + (name.front() == '[' ? 1 : 0);
+    while (at < text.size() && text[at] != ']') {
+        at = skip(text, at);
+    }
+    return at < text.size() ? at + 1 : at;
 }
 
 int main()
 {
-    const std::string text(1000000, '[');
+    const std::string text(10000000, '[');
 
-    std::cout << "depth: " << depth(text) << '\n';
+    std::cout << "read " << skip(text, 0) << '\n';
 }

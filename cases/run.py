@@ -63,7 +63,7 @@ def verdict(built, warnings, code, output):
         return "Cleans up"
     if "ready: yes" in output:
         return "Gets it right"
-    if code in CRASHES or "Storage_Error" in output or "stack overflow" in output:
+    if code in CRASHES:
         return "Crashes"
     if code not in (0, None):
         return "Stops as it runs"
