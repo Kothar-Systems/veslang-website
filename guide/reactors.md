@@ -10,7 +10,7 @@ The interrupt lands between reading the count and clearing it, and the C loses t
 ```case hits
 ```
 
-Reading an `atomic` value and then clearing it in a second step loses counts the same way, so that stops the build too, with [V1513](errors.html#V1513). `Atomic::swap` does both in one.
+Reading an `atomic` value and then clearing it in a second step loses counts the same way, so that stops the build too, with [V1513](errors.html#V1513). `Atomic::swap` does both in one. The build still misses a few forms of this mistake, and [What works](../works.html#gap) lists them.
 
 ## The parts of a reactor
 
@@ -192,7 +192,7 @@ Deadlines, from the trigger to the end
     73  the interrupt of the clock
 ```
 
-Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one.
+Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. In a program that writes its flash, an interrupt or an urgent timer can't have one. The time a failed check takes isn't counted.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 

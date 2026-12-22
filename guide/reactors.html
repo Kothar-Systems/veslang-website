@@ -142,7 +142,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
-<p>Reading an <code class="s">atomic</code> value and then clearing it in a second step loses counts the same way, so that stops the build too, with <a href="errors.html#V1513">V1513</a>. <code class="s">Atomic::swap</code> does both in one.</p>
+<p>Reading an <code class="s">atomic</code> value and then clearing it in a second step loses counts the same way, so that stops the build too, with <a href="errors.html#V1513">V1513</a>. <code class="s">Atomic::swap</code> does both in one. The build still misses a few forms of this mistake, and <a href="../works.html#gap">What works</a> lists them.</p>
 <h2 id="the-parts-of-a-reactor"><a href="#the-parts-of-a-reactor">The parts of a reactor</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
@@ -346,7 +346,7 @@ height="40"></a>
 </span><span class="ln">    168  a round of the schedule that moves the time on
 </span><span class="ln">    73  the interrupt of the clock
 </span></code></pre></figure>
-<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one.</p>
+<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. In a program that writes its flash, an interrupt or an urgent timer can't have one. The time a failed check takes isn't counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>

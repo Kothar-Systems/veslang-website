@@ -125,3 +125,7 @@ first_byte(
 ```
 
 The registers of the DMA controller belong to the `DMA` module. A program that writes one stops the build with [V1002](errors.html#V1002), also through a `layout` placed at the controller's address.
+
+## Tests
+
+Transfers have run in our own simulator of the Pico 2. QEMU has no DMA for the STM32F405, so nobody has seen a transfer there yet, and none has run on a physical chip.

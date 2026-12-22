@@ -131,6 +131,7 @@ height="40"></a>
 </table></div>
 <p>A build that can't reach its level stops. Start at <code class="s">Flow</code> while the program takes shape, and raise it.</p>
 <p>At <code class="s">Timing</code>, a program for the STM32F405 with a <code class="s">deadline</code> needs the line <code class="s">costs = STM32F405</code> in <code class="s">build.ves</code>. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.</p>
+<p>The build doesn't follow most tests joined by <code class="s">or</code>, so it refuses some programs that are right.</p>
 <h2 id="what-happens-below-a-level"><a href="#what-happens-below-a-level">What happens below a level</a></h2>
 <p>A rule the build does not have to prove is checked while the program runs. This program builds at <code class="s">Flow</code>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
