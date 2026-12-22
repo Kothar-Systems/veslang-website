@@ -433,7 +433,7 @@ figcaption,
 .film::after {
     background: rgb(7 8 10 / 84%);
     opacity: 0;
-    transition: opacity 0.7s;
+    transition: opacity 0.4s;
 }
 
 .deep .film::after {
@@ -565,6 +565,12 @@ figcaption,
     color: var(--sand);
 }
 
+.note code {
+    padding: 0;
+    background: none;
+    font-size: 1em;
+}
+
 .after .note {
     margin: 22px 0 0;
 }
@@ -582,14 +588,14 @@ figcaption,
 
 .moves .proof > * {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(24px);
     transition:
-        opacity 0.7s,
-        transform 0.9s cubic-bezier(0.16, 0.8, 0.3, 1);
+        opacity 0.35s,
+        transform 0.5s cubic-bezier(0.16, 0.8, 0.3, 1);
 }
 
 .moves .proof > * + * {
-    transition-delay: 0.14s;
+    transition-delay: 0.08s;
 }
 
 .moves .proof.seen > * {
@@ -599,19 +605,19 @@ figcaption,
 
 .moves .proof .tl {
     opacity: 0;
-    transition: opacity 0.2s 0.9s;
+    transition: opacity 0.2s 0.4s;
 }
 
 .moves .proof .tl:nth-child(2) {
-    transition-delay: 1.15s;
+    transition-delay: 0.52s;
 }
 
 .moves .proof .tl:nth-child(3) {
-    transition-delay: 1.4s;
+    transition-delay: 0.64s;
 }
 
 .moves .proof .tl:nth-child(n + 4) {
-    transition-delay: 1.65s;
+    transition-delay: 0.76s;
 }
 
 .moves .proof.seen .tl {
@@ -623,7 +629,7 @@ figcaption,
     background-color: transparent;
     background-repeat: no-repeat;
     background-size: 0 100%;
-    transition: background-size 0.6s 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+    transition: background-size 0.4s 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
 .moves .proof.seen .ln.hit {
