@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Reads the compiler's report of what works and writes works.json for the page of that name.
+
+usage: python3 tools/works.py REPORT "23 December 2026, 06:30"
+
+It takes every table whose heads are Part, Works on, Proven by and Missing, in any order.
+"""
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HEADS = ["part", "works on", "proven by", "missing"]
+NOTHING = {"", "none", "nothing", "no"}
+
+
+def cells(line):
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+
+
+def rows(text):
+    order = None
+    for line in text.split("\n"):
+        if not line.lstrip().startswith("|"):
+            order = None
+            continue
+        held = cells(line)
+        heads = [cell.lower().strip("*` ") for cell in held]
+        if all(head in heads for head in HEADS):
+            order = [heads.index(head) for head in HEADS]
+        elif order and not set("".join(held)) <= set("-: "):
+            yield {head: held[at] for head, at in zip(HEADS, order)}
+
+
+def main():
+    found = list(rows(pathlib.Path(sys.argv[1]).read_text()))
+    if not found:
+        sys.exit("no table with the heads Part, Works on, Proven by and Missing")
+    for row in found:
+        if row["missing"].lower().rstrip(".") in NOTHING:
+            row["missing"] = ""
+    (ROOT / "works.json").write_text(json.dumps({"when": sys.argv[2], "rows": found}, indent=1) + "\n")
+    whole = sum(not row["missing"] for row in found)
+    print(f"{len(found)} parts, {whole} with nothing missing")
+
+
+if __name__ == "__main__":
+    main()

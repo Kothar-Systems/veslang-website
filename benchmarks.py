@@ -278,3 +278,51 @@ def job_list():
 
 def count():
     return number(len(RESULTS))
+
+
+MATH = json.loads((BENCH / "math.json").read_text()) if (BENCH / "math.json").exists() else []
+
+
+def math_functions():
+    """Rows of a function and a library with its wrong answers and its largest miss."""
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>Library</th>']
+    out.append('<th class="num">Wrong</th><th class="num">Inputs</th><th class="num">Miss</th></tr>')
+    seen = set()
+    for r in MATH:
+        name = (r["job"], r["language"], r["mode"])
+        if "ulp" not in r or name in seen:
+            continue
+        seen.add(name)
+        wrong = number(r["wrong"]) if "wrong" in r else ""
+        inputs = number(r["inputs"]) if "inputs" in r else ""
+        out.append(
+            f"<tr><td>{r.get('title', r['job'])}</td><td>{r['language']}, {r['mode']}</td>"
+            f'<td class="num">{wrong}</td><td class="num">{inputs}</td>'
+            f'<td class="num">{r["ulp"]:.3g}</td></tr>'
+        )
+    return "".join(out) + "</table></div>"
+
+
+def math_work():
+    """Rows of a function on a platform with the work of one call in each library."""
+    rows = [r for r in MATH if work(r) is not None]
+    kinds = list(dict.fromkeys((r["language"], r["mode"]) for r in rows))
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>Platform</th>']
+    out += [f'<th class="num">{language}, {mode}</th>' for language, mode in kinds]
+    out.append("</tr>")
+    for job, platform in dict.fromkeys((r["job"], r["platform"]) for r in rows):
+        same = [r for r in rows if (r["job"], r["platform"]) == (job, platform)]
+        here = {(r["language"], r["mode"]): r for r in same}
+        first = next(iter(here.values()))
+        out.append(f"<tr><td>{first.get('title', job)}</td><td>{PLATFORMS.get(platform, platform)}</td>")
+        low = min(work(r) for r in here.values())
+        for kind in kinds:
+            r = here.get(kind)
+            mark = "num low" if r and work(r) == low else "num"
+            out.append(f'<td class="{mark}">{number(work(r)) if r else ""}</td>')
+        out.append("</tr>")
+    return "".join(out) + "</table></div>"
+
+
+def math_count():
+    return number(len(MATH))

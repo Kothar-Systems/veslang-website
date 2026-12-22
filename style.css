@@ -342,7 +342,9 @@ figcaption,
 .page-why,
 .page-targets,
 .page-benchmarks,
-.page-sponsor {
+.page-sponsor,
+.page-works,
+.page-math {
     background: none;
 }
 
@@ -794,6 +796,16 @@ td:last-child {
 
 .rows.two tr > :nth-child(2) {
     width: auto;
+}
+
+.rows.thirds tr > * {
+    width: 33%;
+    padding-right: var(--gap);
+}
+
+.rows.fourths tr > * {
+    width: 25%;
+    padding-right: var(--gap);
 }
 
 .rows td + td {
@@ -1643,6 +1655,14 @@ pre code {
 
 
 
+
+    .thirds td[data-in]::before,
+    .fourths td[data-in]::before {
+        content: attr(data-in);
+        display: block;
+        font: 13px/1.6 var(--mono);
+        color: var(--dim);
+    }
 
     .verdicts td:nth-child(n + 2) {
         display: grid;

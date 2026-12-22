@@ -23,6 +23,10 @@ PAGES = [
     ("sponsor", "Sponsor", "Sponsor Ves"),
     ("results", "", "Every benchmark result of Ves"),
 ]
+if (ROOT / "works.json").exists():
+    PAGES.append(("works", "", "What works in Ves"))
+if (ROOT / "bench" / "math.json").exists():
+    PAGES.append(("math", "", "The math library of Ves"))
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -245,6 +249,39 @@ BUGS = [
     ("watch", "index", "A light left on"),
     ("flags", "why", "Two operators in the wrong order"),
 ]
+
+
+def works(whole):
+    """The parts of the compiler that work, from works.json, whole or with a gap."""
+    out = []
+    for row in json.loads((ROOT / "works.json").read_text())["rows"]:
+        if bool(row["missing"]) == whole or not row["works on"]:
+            continue
+        gap = "" if whole else f"<td data-in=\"Missing\">{inline(row['missing'])}</td>"
+        out.append(
+            f"<tr><td>{inline(row['part'])}</td>"
+            f"<td data-in=\"Works on\">{inline(row['works on'])}</td>"
+            f"<td data-in=\"Checked by\">{inline(row['proven by'])}</td>{gap}</tr>"
+        )
+    last = "" if whole else "<th>Missing</th>"
+    heads = f"<tr><th>Part</th><th>Works on</th><th>Checked by</th>{last}</tr>"
+    kind = "thirds" if whole else "fourths"
+    return f'<table class="rows {kind}">{heads}' + "\n".join(out) + "</table>"
+
+
+def works_when():
+    return json.loads((ROOT / "works.json").read_text())["when"]
+
+
+def works_missing():
+    """The parts that work nowhere yet."""
+    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    out = [
+        f"<tr><td>{inline(row['part'])}</td><td>{inline(row['missing'])}</td></tr>"
+        for row in rows
+        if not row["works on"]
+    ]
+    return '<table class="rows two">' + "\n".join(out) + "</table>"
 
 
 def verdict_table(here):
@@ -495,6 +532,13 @@ PARTS = {
         "s",
     ),
     "since": benchmarks.since_table,
+    "works-whole": lambda: works(True),
+    "works-gap": lambda: works(False),
+    "works-missing": works_missing,
+    "works-when": works_when,
+    "math-functions": benchmarks.math_functions,
+    "math-work": benchmarks.math_work,
+    "math-count": benchmarks.math_count,
     "compiler-size": lambda: benchmarks.bars(
         [
             (
@@ -550,6 +594,8 @@ SCRIPTS = {
     "targets": ("stars.js",),
     "benchmarks": ("stars.js",),
     "sponsor": ("stars.js",),
+    "works": ("stars.js",),
+    "math": ("stars.js",),
     "results": ("results-data.js", "results.js"),
 }
 
