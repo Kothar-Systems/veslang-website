@@ -42,8 +42,11 @@
   });
   fill(selects.language, names.map(function (name) { return [name, name]; }));
 
+  var names = ["Program", "Platform", "Language", "Build", "Bytes", "Work", "Against the best"];
+
   function cell(row, text, kind) {
     var td = document.createElement("td");
+    td.dataset["in"] = names[row.children.length];
     if (kind) td.className = kind;
     if (typeof text === "string") td.textContent = text;
     else td.appendChild(text);

@@ -47,7 +47,7 @@ compiler. The Ves programs use that compiler's syntax, which is older than versi
 result only counts when they match after one round and again after several.</li>
 <li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's
 clock cycles. The start-up code and the printing are left out. We ran the board programs in
-simulators, so this says nothing about flash wait states or caches.</li>
+simulators, so flash wait states and caches aren't counted.</li>
 <li>Size is every byte that goes on the chip, with the start-up code and the code that prints. C, C++,
 Rust and Ada share one small start-up file. Ves uses its own.</li>
 <li>Rust and Ada keep the run-time checks they have by default. Ves checks while it builds and
