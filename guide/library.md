@@ -56,3 +56,26 @@
 | `Arm`, `X86` | One function for each instruction. |
 
 Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `Allocator::get`, `Allocator::give`, `Stack::carve`, `SPI::transfer`, and `view`, `size`, `recover` and `commit` on layouts and journals.
+
+## Cryptography
+
+`library/crypto` is written in Ves alone and runs on every target from one source.
+
+| Part | Modules |
+|---|---|
+| Hashes | `SHA256` `SHA384` `SHA512` `SHA3` `SHAKE128` `SHAKE256` `AsconHash256` |
+| Codes and keys | `HMAC` `HKDF` `CMAC` `Poly1305` |
+| Sealed messages | `ChaCha20Poly1305` `CCM` `GCM` `AsconAEAD128` |
+| Curves | `X25519` `Ed25519` `ECDH` `ECDSA` |
+| Signatures that outlast a quantum computer | `LMS` `HSS` `MLDSA`, for checking only |
+| Key exchange that outlasts one | `MLKEM` |
+| Links | `Noise` `OSCORE` `MAVLinkSigning` `SDLSCommands` `SDLSTelemetry` |
+| Firmware | `BootManifest` `SealedFile` |
+
+288,968 of 288,968 answers match published test vectors and independent models, on x86-64, Cortex-M code and both widths of RISC-V, in an emulator. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.
+
+Know this before you use it:
+
+- Nobody outside the project has audited it.
+- It hasn't run on a physical chip.
+- On Cortex-M and RISC-V the compiler can still leave a copy of a key in memory.

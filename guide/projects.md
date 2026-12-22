@@ -23,23 +23,17 @@ blinky/
 ```ves title=build.ves
 flash: Region = Region { start = 0x0800_0000, size = 1MiB }
 sram: Region = Region { start = 0x2000_0000, size = 112KiB }
-iram: Region = Region { start = 0x2001_C000, size = 12KiB }
-noinit: Region = Region { start = 0x2001_F000, size = 4KiB }
 ccm: Region = Region { start = 0x1000_0000, size = 64KiB }
 scratch: Allocator = Allocator { region = sram, size = 16KiB }
 
 build: Project = Project {
     entry = "src/main.ves",
     board = FeatherF405,
-    silicon = RevisionY,
-    image = Image { format = MCUboot, signed = true, region = flash },
-    regions = [flash, sram, iram, noinit, ccm],
-    energy = "boards/stm32f405.energy",
-    power = Power { energy = 40uJ, period = 1ms },
-    proof = Timing,
+    image = Image { format = ELF },
+    regions = [flash, sram, ccm],
+    proof = Errors,
     faults = Restart { limit = 3, within = 1s, then = ResetBoard },
-    watchdog = Watchdog { period = 50ms, requires = [Link, Motor] },
-    cores = [CoreAssignment { index = 0, reactors = [Link, Motor] }],
+    cores = [CoreAssignment { index = 0, reactors = [Blinky] }],
 }
 ```
 
@@ -48,14 +42,13 @@ build: Project = Project {
 | `entry` | The file that holds the reactors. |
 | `board` | The board module. The board names its chip, so the target follows. |
 | `target` | Takes the place of `board` for a bare core such as `CortexM4`, or for `LinuxX86_64`. |
-| `silicon` | The revision of the chip, which picks its errata. |
-| `image` | The file format, whether it is signed, and the region it must fit. |
+| `image` | The file format. ELF is the only one so far, and the default. |
 | `regions` | The memory code may use. Two regions that overlap stop the build. |
-| `energy`, `power` | The energy model of the board and the energy allowed in each period. |
-| `proof` | How far the build must prove. See [Proof levels](proofs.html). |
+| `proof` | How far the build must check. See [Proof levels](proofs.html). |
 | `faults` | What happens when a reactor breaks a rule. |
-| `watchdog` | The reactors that must each run within the period. With no line here the watchdog stays off. |
 | `cores` | Which core runs each reactor. With no line here every reactor runs on core 0. |
+
+Four more fields have a place in the language: `silicon` for the errata of a chip revision, `energy` and `power` for a power budget, and `watchdog`. Version 6 stops the build when you write one, because nothing acts on them yet.
 
 The names in `build.ves` are visible in every file, so a function can say `region iram` and a reactor can own `flash`.
 

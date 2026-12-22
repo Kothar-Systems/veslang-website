@@ -46,6 +46,7 @@ height="40"></a>
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
 <h2>Language</h2>
 <ul>
@@ -78,8 +79,9 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
-<li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
@@ -89,7 +91,7 @@ height="40"></a>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
 <li><a href="library.html" aria-current="page">Library</a>
-<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li></ul></li>
+<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#cryptography">Cryptography</a></li></ul></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -289,6 +291,57 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>Some functions belong to a type: <code class="s">Clock::hertz</code>, <code class="s">Pool::get</code>, <code class="s">Pool::give</code>, <code class="s">Allocator::get</code>, <code class="s">Allocator::give</code>, <code class="s">Stack::carve</code>, <code class="s">SPI::transfer</code>, and <code class="s">view</code>, <code class="s">size</code>, <code class="s">recover</code> and <code class="s">commit</code> on layouts and journals.</p>
+<h2 id="cryptography"><a href="#cryptography">Cryptography</a></h2>
+<p><code class="s">library/crypto</code> is written in Ves alone and runs on every target from one source.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hashes</td>
+<td><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">AsconHash256</code></td>
+</tr>
+<tr>
+<td>Codes and keys</td>
+<td><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">Poly1305</code></td>
+</tr>
+<tr>
+<td>Sealed messages</td>
+<td><code class="s">ChaCha20Poly1305</code> <code class="s">CCM</code> <code class="s">GCM</code> <code class="s">AsconAEAD128</code></td>
+</tr>
+<tr>
+<td>Curves</td>
+<td><code class="s">X25519</code> <code class="s">Ed25519</code> <code class="s">ECDH</code> <code class="s">ECDSA</code></td>
+</tr>
+<tr>
+<td>Signatures that outlast a quantum computer</td>
+<td><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code>, for checking only</td>
+</tr>
+<tr>
+<td>Key exchange that outlasts one</td>
+<td><code class="s">MLKEM</code></td>
+</tr>
+<tr>
+<td>Links</td>
+<td><code class="s">Noise</code> <code class="s">OSCORE</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>288,968 of 288,968 answers match published test vectors and independent models, on x86-64, Cortex-M code and both widths of RISC-V, in an emulator. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.</p>
+<p>Know this before you use it:</p>
+<ul>
+<li>Nobody outside the project has audited it.</li>
+<li>It hasn't run on a physical chip.</li>
+<li>On Cortex-M and RISC-V the compiler can still leave a copy of a key in memory.</li>
+</ul>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="claims.html"><span>Previous</span>Claims</a>
 <a class="next" href="errors.html"><span>Next</span>Error codes</a>

@@ -31,11 +31,32 @@ def check(source, build):
         (folder / "build.ves").write_text(build)
         (folder / "src" / "main.ves").write_text(source + "\n")
         done = subprocess.run(
-            [VES, "check", folder], capture_output=True, text=True, stdin=subprocess.DEVNULL
+            [VES, "build", folder], capture_output=True, text=True, stdin=subprocess.DEVNULL
         )
     said = done.stdout + done.stderr
     codes = re.findall(r"error\[(V\d+)\]: ([^\n]*)\nat src/main\.ves:(\d+)", said)
     return done.returncode, codes, said
+
+
+def project(name):
+    """Builds a program of several files for the board and for Linux, and keeps what it prints."""
+    parts = ROOT / "programs" / name
+    for main, build in (("board.ves", BOARD), ("test.ves", BUILD)):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = pathlib.Path(temporary)
+            (folder / "src").mkdir()
+            (folder / "build.ves").write_text(build)
+            for file in parts.glob("*.ves"):
+                if file.name not in ("board.ves", "test.ves"):
+                    (folder / "src" / file.name).write_text(file.read_text())
+            (folder / "src" / "main.ves").write_text((parts / main).read_text())
+            done = subprocess.run([VES, "build", folder], capture_output=True, text=True)
+            if done.returncode:
+                return "not yet", (done.stdout + done.stderr).split("\n")[0]
+            if main == "test.ves":
+                ran = subprocess.run([folder / "build" / "program"], capture_output=True, text=True)
+                (parts / "output.txt").write_text(ran.stdout + ran.stderr)
+    return "builds", ""
 
 
 def judge(source, above, stop, level):
@@ -69,8 +90,26 @@ def main():
             options, source = match.group(1), match.group(2).rstrip("\n")
             named = re.search(r"file=(\S+)", options)
             if named:
-                source = (ROOT / "programs" / named.group(1)).read_text().rstrip("\n")
-            if "title=build.ves" in options or not source.strip():
+                place = named.group(1)
+                source = (ROOT / place if "/" in place else ROOT / "programs" / place).read_text()
+                source = source.rstrip("\n")
+            if not source.strip():
+                continue
+            if "title=build.ves" in options:
+                sample = "hex.ves" if "LinuxX86_64" in source else "blinky.ves"
+                code, codes, _ = check((ROOT / "programs" / sample).read_text(), source)
+                key = hashlib.sha1(source.encode()).hexdigest()[:12]
+                found[key] = {
+                    "chapter": path.stem,
+                    "verdict": "not yet" if code else "builds",
+                    "first": " ".join(codes[0][:2]) if codes else "",
+                }
+                continue
+            many = re.search(r"project=(\w+)", options)
+            if many:
+                verdict, first = project(many.group(1))
+                key = hashlib.sha1(source.encode()).hexdigest()[:12]
+                found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
                 continue
             stop = re.search(r"stop=(V\d+:\d+)", options)
             level = re.search(r"level=(\w+)", options)

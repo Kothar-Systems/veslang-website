@@ -44,7 +44,7 @@ set_speed(change pwm: PWM, request: u16) = none {
 
 ## Limits
 
-Limits stand in the `$` block of a function or a reaction. Version 6 reads them today and doesn't measure them yet, so none of them stops a build. This is how they will work.
+Limits stand in the `$` block of a function or a reaction. The build counts what the code can take, and it stops when that goes over the limit.
 
 ```ves
 type Percent: u8 ? 0..100
@@ -57,14 +57,21 @@ scale(level: Percent, full: u16) = u16 ! 0..full {
 }
 ```
 
+Ask for 12 cycles and you get this:
+
+```out
+error[V0420]: scale can take 18 cycles, and its limit is 12
+```
+
 | Limit | Counted over |
 |---|---|
 | `cycles` | The longest path through the function and what it calls. |
 | `stack` | The deepest chain of calls, with the interrupts that may land on top. |
 | `bytes` | The machine code of the function. |
-| `energy` | A model of the board, always the worst case. |
+| `energy` | A model of the board. |
+| `deadline` | The time from the trigger of a reaction to its end. |
 
-A cycle count is exact on a core that runs in order from memory with no wait states and no other bus master. Everywhere else it is an upper bound, and the report says why.
+The cycle count adds the longest time of each instruction on the longest path. `energy` and `deadline` stop the build for now, with a message that nothing checks them yet.
 
 ## The report
 

@@ -39,7 +39,6 @@ sram: Region = Region { start = 0x2000_0000, size = 112KiB }
 build: Project = Project {
     entry = "src/main.ves",
     board = FeatherF405,
-    silicon = RevisionY,
     regions = [flash, sram],
     proof = Errors,
     faults = Restart { limit = 3, within = 1s, then = ResetBoard },

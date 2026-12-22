@@ -46,6 +46,7 @@ height="40"></a>
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
 <h2>Language</h2>
 <ul>
@@ -79,8 +80,9 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
-<li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
@@ -150,7 +152,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="limits"><a href="#limits">Limits</a></h2>
-<p>Limits stand in the <code class="s">$</code> block of a function or a reaction. Version 6 reads them today and doesn't measure them yet, so none of them stops a build. This is how they will work.</p>
+<p>Limits stand in the <code class="s">$</code> block of a function or a reaction. The build counts what the code can take, and it stops when that goes over the limit.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
@@ -159,6 +161,9 @@ height="40"></a>
 </span><span class="ln">    <span class="claim">cycles</span> <span class="num">40</span>
 </span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Ask for 12 cycles and you get this:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0420]</span>: scale can take 18 cycles, and its limit is 12
 </span></code></pre></figure>
 <div class="scroll"><table>
 <thead>
@@ -182,11 +187,15 @@ height="40"></a>
 </tr>
 <tr>
 <td><code class="s">energy</code></td>
-<td>A model of the board, always the worst case.</td>
+<td>A model of the board.</td>
+</tr>
+<tr>
+<td><code class="s">deadline</code></td>
+<td>The time from the trigger of a reaction to its end.</td>
 </tr>
 </tbody>
 </table></div>
-<p>A cycle count is exact on a core that runs in order from memory with no wait states and no other bus master. Everywhere else it is an upper bound, and the report says why.</p>
+<p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">energy</code> and <code class="s">deadline</code> stop the build for now, with a message that nothing checks them yet.</p>
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p>Every build writes a report. This is part of one for a motor controller.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">stack        Link 184 bytes, Motor 212 bytes, tach 32 bytes, all proven

@@ -47,6 +47,7 @@ height="40"></a>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html" aria-current="page">Projects</a>
 <ul><li><a href="#files">Files</a></li><li><a href="#the-project-file">The project file</a></li><li><a href="#commands">Commands</a></li></ul></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
 <h2>Language</h2>
 <ul>
@@ -79,8 +80,9 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
-<li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
@@ -113,23 +115,17 @@ height="40"></a>
 <p><code class="s">build.ves</code> is written in Ves. It names the memory of the board, the board itself, the image to write and how much the build must prove.</p>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
-</span><span class="ln">iram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2001_C000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">12KiB</span> <span class="op">}</span>
-</span><span class="ln">noinit<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2001_F000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">4KiB</span> <span class="op">}</span>
 </span><span class="ln">ccm<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x1000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">64KiB</span> <span class="op">}</span>
 </span><span class="ln">scratch<span class="op">:</span> <span class="type">Allocator</span> <span class="op">=</span> <span class="type">Allocator</span> <span class="op">{</span> region <span class="op">=</span> sram<span class="op">,</span> size <span class="op">=</span> <span class="num">16KiB</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
 </span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
 </span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
-</span><span class="ln">    silicon <span class="op">=</span> <span class="type">RevisionY</span><span class="op">,</span>
-</span><span class="ln">    image <span class="op">=</span> <span class="type">Image</span> <span class="op">{</span> format <span class="op">=</span> <span class="type">MCUboot</span><span class="op">,</span> signed <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> region <span class="op">=</span> flash <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> iram<span class="op">,</span> noinit<span class="op">,</span> ccm<span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    energy <span class="op">=</span> <span class="str">"boards/stm32f405.energy"</span><span class="op">,</span>
-</span><span class="ln">    power <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span> energy <span class="op">=</span> <span class="num">40uJ</span><span class="op">,</span> period <span class="op">=</span> <span class="num">1ms</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    proof <span class="op">=</span> <span class="type">Timing</span><span class="op">,</span>
+</span><span class="ln">    image <span class="op">=</span> <span class="type">Image</span> <span class="op">{</span> format <span class="op">=</span> <span class="type">ELF</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> ccm<span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
 </span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    watchdog <span class="op">=</span> <span class="type">Watchdog</span> <span class="op">{</span> period <span class="op">=</span> <span class="num">50ms</span><span class="op">,</span> requires <span class="op">=</span> <span class="op">[</span><span class="type">Link</span><span class="op">,</span> <span class="type">Motor</span><span class="op">]</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    cores <span class="op">=</span> <span class="op">[</span><span class="type">CoreAssignment</span> <span class="op">{</span> index <span class="op">=</span> <span class="num">0</span><span class="op">,</span> reactors <span class="op">=</span> <span class="op">[</span><span class="type">Link</span><span class="op">,</span> <span class="type">Motor</span><span class="op">]</span> <span class="op">}</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    cores <span class="op">=</span> <span class="op">[</span><span class="type">CoreAssignment</span> <span class="op">{</span> index <span class="op">=</span> <span class="num">0</span><span class="op">,</span> reactors <span class="op">=</span> <span class="op">[</span><span class="type">Blinky</span><span class="op">]</span> <span class="op">}</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -153,32 +149,20 @@ height="40"></a>
 <td>Takes the place of <code class="s">board</code> for a bare core such as <code class="s">CortexM4</code>, or for <code class="s">LinuxX86_64</code>.</td>
 </tr>
 <tr>
-<td><code class="s">silicon</code></td>
-<td>The revision of the chip, which picks its errata.</td>
-</tr>
-<tr>
 <td><code class="s">image</code></td>
-<td>The file format, whether it is signed, and the region it must fit.</td>
+<td>The file format. ELF is the only one so far, and the default.</td>
 </tr>
 <tr>
 <td><code class="s">regions</code></td>
 <td>The memory code may use. Two regions that overlap stop the build.</td>
 </tr>
 <tr>
-<td><code class="s">energy</code>, <code class="s">power</code></td>
-<td>The energy model of the board and the energy allowed in each period.</td>
-</tr>
-<tr>
 <td><code class="s">proof</code></td>
-<td>How far the build must prove. See <a href="proofs.html">Proof levels</a>.</td>
+<td>How far the build must check. See <a href="proofs.html">Proof levels</a>.</td>
 </tr>
 <tr>
 <td><code class="s">faults</code></td>
 <td>What happens when a reactor breaks a rule.</td>
-</tr>
-<tr>
-<td><code class="s">watchdog</code></td>
-<td>The reactors that must each run within the period. With no line here the watchdog stays off.</td>
 </tr>
 <tr>
 <td><code class="s">cores</code></td>
@@ -186,6 +170,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
+<p>Four more fields have a place in the language: <code class="s">silicon</code> for the errata of a chip revision, <code class="s">energy</code> and <code class="s">power</code> for a power budget, and <code class="s">watchdog</code>. Version 6 stops the build when you write one, because nothing acts on them yet.</p>
 <p>The names in <code class="s">build.ves</code> are visible in every file, so a function can say <code class="s">region iram</code> and a reactor can own <code class="s">flash</code>.</p>
 <h2 id="commands"><a href="#commands">Commands</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">check</span> <span class="arg">blinky</span>
@@ -195,7 +180,7 @@ height="40"></a>
 <p><code class="s">ves check</code> finds types and proofs and writes no code. <code class="s">ves build</code> writes the program to <code class="s">blinky/build/program</code>. <code class="s">ves run</code> builds a Linux program and starts it. Leave the folder out to use the one you're in. <a href="commands.html">Commands</a> lists the rest.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="first-program.html"><span>Previous</span>A first program</a>
-<a class="next" href="values.html"><span>Next</span>Values</a>
+<a class="next" href="first-mistakes.html"><span>Next</span>First mistakes</a>
 </nav>
 </main>
 </div>

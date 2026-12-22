@@ -1,0 +1,51 @@
+use Button
+
+user_button: Pin = pc7 $ {
+    input
+}
+
+type Mode: choice -> u8 {
+    Off
+    Slow
+    Fast
+}
+
+next(mode: Mode) = Mode {
+    when mode {
+        Off -> Slow
+        Slow -> Fast
+        Fast -> Off
+    }
+}
+
+type Phase: u8 ? 0..199
+
+is_lit(mode: Mode, phase: Phase) = bool {
+    when mode {
+        Off -> false
+        Slow -> phase < 100
+        Fast -> phase % 40 < 20
+    }
+}
+
+reactor Light {
+    owns led: Pin = Board::led
+    owns contact: Pin = user_button
+    var button: Button::State = Button::released()
+    var mode: Mode = Off
+    var phase: Phase = 0
+
+    on every 5ms {
+        event = Button::read(button, not GPIO::read(contact))
+        mode = when event {
+            Button::Quiet -> mode
+            Button::Short -> next(mode)
+            Button::Long -> Off
+        }
+        phase = phase +% 1
+        when is_lit(mode, phase) {
+            true -> GPIO::high(led)
+            false -> GPIO::low(led)
+        }
+    }
+}

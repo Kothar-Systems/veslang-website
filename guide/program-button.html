@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Debounce a button, tell a short press from a long one, and test it with no board.">
+<meta property="og:title" content="A button and a light, Ves guide">
+<meta property="og:description" content="Debounce a button, tell a short press from a long one, and test it with no board.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>A button and a light, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-button.html" aria-current="page">A button and a light</a>
+<ul><li><a href="#the-button">The button</a></li><li><a href="#the-light">The light</a></li><li><a href="#the-test">The test</a></li></ul></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>A button and a light</h1>
+<p class="about">Debounce a button, tell a short press from a long one, and test it with no board.</p>
+<p>A short press steps the light through off, slow and fast. Holding for a second switches it off.</p>
+<h2 id="the-button"><a href="#the-button">The button</a></h2>
+<figure class="code"><figcaption>src/button.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">A push button that is read every 5 ms. A level counts once four readings in a row agree.</span>
+</span><span class="ln"><span class="doc">"""</span>
+</span><span class="ln"><span class="kw">module</span> <span class="type">Button</span> <span class="op">{</span>
+</span><span class="ln">    <span class="doc">@type</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    What the button did at this reading. A press ends as Short, or gives Long after one second.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="kw">type</span> <span class="type">Event</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Quiet</span>
+</span><span class="ln">        <span class="type">Short</span>
+</span><span class="ln">        <span class="type">Long</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@type</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    What is known about one button between readings.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln">        steady<span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4</span>
+</span><span class="ln">        down<span class="op">:</span> <span class="type">bool</span>
+</span><span class="ln">        held<span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">200</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    A button that nobody has touched.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="fn">released</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">State</span> <span class="op">{</span> steady <span class="op">=</span> <span class="num">0</span><span class="op">,</span> down <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> held <span class="op">=</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">    Takes one reading, where true means pressed, and says what it completes.</span>
+</span><span class="ln"><span class="doc">    """</span>
+</span><span class="ln">    <span class="fn">read</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">,</span> is_down<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> is_down <span class="op">==</span> button<span class="op">.</span>down <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> button<span class="op">.</span>steady <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> button<span class="op">.</span>steady <span class="op">=</span> <span class="fn">min</span><span class="op">(</span><span class="op">[</span>button<span class="op">.</span>steady <span class="op">+</span> <span class="num">1</span><span class="op">,</span> <span class="num">4</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">        <span class="kw">when</span> button<span class="op">.</span>steady <span class="op">{</span>
+</span><span class="ln">            <span class="num">4</span> <span class="op">-&gt;</span> <span class="fn">turn</span><span class="op">(</span>button<span class="op">)</span>
+</span><span class="ln">            _ <span class="op">-&gt;</span> <span class="fn">hold</span><span class="op">(</span>button<span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">public</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fn">turn</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
+</span><span class="ln">        was_down <span class="op">=</span> button<span class="op">.</span>down
+</span><span class="ln">        was_short <span class="op">=</span> button<span class="op">.</span>held <span class="op">&lt;</span> <span class="num">200</span>
+</span><span class="ln">        button<span class="op">.</span>down <span class="op">=</span> <span class="kw">not</span> was_down
+</span><span class="ln">        button<span class="op">.</span>steady <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">        button<span class="op">.</span>held <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">        <span class="kw">when</span> was_down <span class="kw">and</span> was_short <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Short</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Quiet</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="fn">hold</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="op">(</span>button<span class="op">.</span>down<span class="op">,</span> button<span class="op">.</span>held<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">198</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln">                button<span class="op">.</span>held <span class="op">=</span> button<span class="op">.</span>held <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln">                <span class="type">Quiet</span>
+</span><span class="ln">            <span class="op">}</span>
+</span><span class="ln">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">199</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln">                button<span class="op">.</span>held <span class="op">=</span> <span class="num">200</span>
+</span><span class="ln">                <span class="type">Long</span>
+</span><span class="ln">            <span class="op">}</span>
+</span><span class="ln">            _ <span class="op">-&gt;</span> <span class="type">Quiet</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A level counts once four readings in a row agree. The rules on <code class="s">steady</code> and <code class="s">held</code> say how far each may count, so the last step of both has to be written down. Take out the row for 199 and <code class="s">button.held + 1</code> no longer fits.</p>
+<h2 id="the-light"><a href="#the-light">The light</a></h2>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Button</span>
+</span><span class="ln">
+</span><span class="ln">user_button<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pc7 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">input</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Mode</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Off</span>
+</span><span class="ln">    <span class="type">Slow</span>
+</span><span class="ln">    <span class="type">Fast</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">next</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> mode <span class="op">{</span>
+</span><span class="ln">        <span class="type">Off</span> <span class="op">-&gt;</span> <span class="type">Slow</span>
+</span><span class="ln">        <span class="type">Slow</span> <span class="op">-&gt;</span> <span class="type">Fast</span>
+</span><span class="ln">        <span class="type">Fast</span> <span class="op">-&gt;</span> <span class="type">Off</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Phase</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">199</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">is_lit</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">,</span> phase<span class="op">:</span> <span class="type">Phase</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> mode <span class="op">{</span>
+</span><span class="ln">        <span class="type">Off</span> <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln">        <span class="type">Slow</span> <span class="op">-&gt;</span> phase <span class="op">&lt;</span> <span class="num">100</span>
+</span><span class="ln">        <span class="type">Fast</span> <span class="op">-&gt;</span> phase <span class="op">%</span> <span class="num">40</span> <span class="op">&lt;</span> <span class="num">20</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Light</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">    <span class="kw">owns</span> contact<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> user_button
+</span><span class="ln">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">released</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">    <span class="kw">var</span> mode<span class="op">:</span> <span class="type">Mode</span> <span class="op">=</span> <span class="type">Off</span>
+</span><span class="ln">    <span class="kw">var</span> phase<span class="op">:</span> <span class="type">Phase</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">5ms</span> <span class="op">{</span>
+</span><span class="ln">        event <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>button<span class="op">,</span> <span class="kw">not</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>contact<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        mode <span class="op">=</span> <span class="kw">when</span> event <span class="op">{</span>
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> mode
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="fn">next</span><span class="op">(</span>mode<span class="op">)</span>
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Off</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        phase <span class="op">=</span> phase <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="fn">is_lit</span><span class="op">(</span>mode<span class="op">,</span> phase<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>The build turns on the clock of each port and sets the pins up before <code class="s">on start</code>. There's no pull-up setting yet, so the button needs its own resistor. Nobody has run this on a physical board yet.</p>
+<h2 id="the-test"><a href="#the-test">The test</a></h2>
+<p><code class="s">button.ves</code> knows nothing about pins, so this program runs it on Linux. Each number in <code class="s">runs</code> is a count of readings, and the level flips after each one. The short runs are the bounce.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Button</span>
+</span><span class="ln">
+</span><span class="ln">runs<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln">    <span class="num">40</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">30</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">60</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">250</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">50</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">199</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">80</span><span class="op">,</span>
+</span><span class="ln"><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">replay</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span><span class="op">,</span> <span class="kw">change</span> at<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> length<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> is_down<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>length <span class="op">{</span>
+</span><span class="ln">        event <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>button<span class="op">,</span> is_down<span class="op">)</span>
+</span><span class="ln">        at <span class="op">=</span> at <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">        <span class="kw">when</span> event <span class="op">{</span>
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{at}</span><span class="str"> short"</span><span class="op">)</span>
+</span><span class="ln">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{at}</span><span class="str"> long"</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">released</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">    <span class="kw">var</span> at<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span>index<span class="op">,</span> length<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>runs<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="fn">replay</span><span class="op">(</span>button<span class="op">,</span> at<span class="op">,</span> length<span class="op">,</span> index <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>It prints the reading at which each press counted:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">145 short
+</span><span class="ln">349 long
+</span><span class="ln">456 short
+</span><span class="ln">660 short
+</span></code></pre></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="commands.html"><span>Previous</span>Commands</a>
+<a class="next" href="program-motor.html"><span>Next</span>A motor loop</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

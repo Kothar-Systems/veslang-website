@@ -288,6 +288,8 @@ def fences(text, up):
             return f"\n\nHELD{len(held) - 1}HELD\n\n"
         opts = options(words[1]) if len(words) > 1 else {}
         source = whole = match.group(2)
+        if "run" in opts:
+            source = (ROOT / "programs" / opts["run"] / "output.txt").read_text()
         if "file" in opts:
             source = program(opts["file"], opts.get("lines"))
             whole = program(opts["file"])

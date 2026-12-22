@@ -18,4 +18,4 @@ type Level: u16 ? 0..4095
 level_of(raw: untrusted u16) = Level -> clamp(validate(raw), Level)
 ```
 
-`cycles 260` and `stack 16` are limits. Once version 6 [measures them](proofs.html#limits), a change to `convert` that takes longer will stop the build.
+`cycles 260` and `stack 16` are [limits](proofs.html#limits). A change to `convert` that takes longer stops the build.

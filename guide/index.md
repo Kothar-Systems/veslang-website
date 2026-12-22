@@ -30,7 +30,7 @@ A Ves build works out facts about the program and stops when one does not hold.
 - Every peripheral, buffer and pin has one owner. Two pieces of code can't hold the same UART.
 - Every branch covers every value. A `when` with a case missing names the case.
 - Every wait on hardware has a limit in cycles.
-- Cycles, stack, bytes and energy are limits you write beside the code. Version 6 doesn't [measure them](proofs.html#limits) yet.
+- Cycles, stack and bytes are [limits](proofs.html#limits) you write beside the code, and a change that goes over one stops the build.
 
 ## The three marks
 

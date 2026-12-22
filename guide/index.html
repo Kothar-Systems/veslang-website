@@ -47,6 +47,7 @@ height="40"></a>
 <ul><li><a href="#what-the-build-checks">What the build checks</a></li><li><a href="#the-three-marks">The three marks</a></li><li><a href="#state-of-the-compiler">State of the compiler</a></li><li><a href="#reading-order">Reading order</a></li></ul></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
 <h2>Language</h2>
 <ul>
@@ -79,8 +80,9 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
-<li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
@@ -122,7 +124,7 @@ height="40"></a>
 <li>Every peripheral, buffer and pin has one owner. Two pieces of code can't hold the same UART.</li>
 <li>Every branch covers every value. A <code class="s">when</code> with a case missing names the case.</li>
 <li>Every wait on hardware has a limit in cycles.</li>
-<li>Cycles, stack, bytes and energy are limits you write beside the code. Version 6 doesn't <a href="proofs.html#limits">measure them</a> yet.</li>
+<li>Cycles, stack and bytes are <a href="proofs.html#limits">limits</a> you write beside the code, and a change that goes over one stops the build.</li>
 </ul>
 <h2 id="the-three-marks"><a href="#the-three-marks">The three marks</a></h2>
 <p>Three marks carry every contract in Ves. You will meet them on types, functions and reactors.</p>
@@ -154,7 +156,7 @@ height="40"></a>
 </table></div>
 <h2 id="state-of-the-compiler"><a href="#state-of-the-compiler">State of the compiler</a></h2>
 <p>This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V.</p>
-<p>It builds 73 of the listings here, and it refuses 21 of the ones that must not build, with the same error on the same line. The rest need a device or a pool that it doesn't have yet, or a definition from another chapter. They follow the version 6 reference.</p>
+<p>It builds 83 of the listings here, and it refuses 22 of the ones that must not build, with the same error on the same line. The rest need a device or a pool that it doesn't have yet, or a definition from another chapter. They follow the version 6 reference.</p>
 <h2 id="reading-order"><a href="#reading-order">Reading order</a></h2>
 <p>The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. The Reference lists every keyword, operator, claim and error code on one page each.</p>
 <nav class="turn" aria-label="Chapters">

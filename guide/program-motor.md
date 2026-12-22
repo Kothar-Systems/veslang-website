@@ -1,57 +1,34 @@
-# A motor controller
-> Commands over a radio link, a speed limit in flash, a tachometer and a deadline.
+# A motor loop
+> An encoder, a ramp, a PI loop with limits and a stall check, tested against a simulated motor.
 
-Two reactors and one raw interrupt drive a motor. `Link` receives packets by DMA and turns them into commands. `Motor` sets the PWM every millisecond. The interrupt counts pulses from the tachometer.
+The loop runs every millisecond. It reads how far the wheel turned, moves the wanted speed towards the target by at most 2 a step, and works out how hard to push. If it pushes hard for half a second and nothing moves, it stops for good.
 
-```text
-usart1  ->  Link  ->  commands  ->  Motor  ->  pwm1
-pa0     ->  interrupt tach  ->  pulses  ->  Motor
-flash   <-> Settings
+## The loop
+
+```ves project=motor file=programs/motor/drive.ves title=src/drive.ves
 ```
 
-## Types
+`Speed`, `Duty` and `Sum` carry their limits in the type, so the sum of the errors can't wind up past 64,000.
 
-```ves file=motor.ves lines=1-25 title=src/main.ves
+`bits(count -% state.count, i16)` is how far the wheel turned. The counter wraps at 65,536 and the wheel turns both ways, and this line is right for both.
+
+## The board
+
+```ves project=motor file=programs/motor/board.ves title=src/main.ves
 ```
 
-A `Speed` can't hold more than 4000, so no path through the program can set a higher one. `Settings` is a [journal](journals.html) that keeps the limit through a power loss.
+The chip module has no encoder timer, so this file describes one and places it at its address. `wheel` gives it two pins. `Commander` stands in for whatever sends the speeds.
 
-## Wiring
+The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.
 
-```ves file=motor.ves lines=27-40 title=src/main.ves
+## The test
+
+This runs the same `drive.ves` on Linux against a simulated motor. After three seconds the motor jams.
+
+```ves project=motor file=programs/motor/test.ves title=src/main.ves
 ```
 
-The pins of the radio, the motor and the tachometer stand in one place. The build sets them up at boot.
-
-## Receiving a packet
-
-```ves file=motor.ves lines=58-94 title=src/main.ves
+```out run=motor
 ```
 
-Every path gives the frame back to the pool. When the transfer is late, `DMA::abort` returns the buffer and `drop_frame` gives it back. When the checksum is wrong, `keep_valid` has given it back already.
-
-## The link
-
-```ves file=motor.ves lines=96-120 title=src/main.ves
-```
-
-On each start `Link` sends the crash record of the last run, if there is one, so a report comes back from a board in the field. `gap 1ms` states how often the interrupt can come, and `cycles 3000` limits the work it does.
-
-## The motor
-
-```ves file=motor.ves lines=122-156 title=src/main.ves
-```
-
-A command may interrupt the timer reaction, because priority 2 is more urgent than 4. `deadline 500us` limits the time from the arrival of a command to the end of the reaction. The rule on `measured` must hold after each one.
-
-## The tachometer
-
-```ves file=motor.ves lines=158-164 title=src/main.ves
-```
-
-`pulses` is atomic, so the interrupt and `Motor` may both touch it. `Atomic::swap(pulses, 0)` reads the count and clears it in one step.
-
-## The whole file
-
-```ves file=motor.ves title=src/main.ves
-```
+The speed reaches each target, the loop pushes at full duty when the motor jams, and then it gives up. The same loop in C and in Python gives the same duty at all 4,000 steps.

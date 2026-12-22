@@ -1,0 +1,29 @@
+use Button
+
+runs: [u16; 20] = [
+    40, 1, 2, 1, 30, 2, 1, 60, 3, 1, 4, 250, 1, 1, 50, 5, 5, 199, 4, 80,
+]
+
+replay(change button: Button::State, change at: u32, length: u16, is_down: bool) = none {
+    for _ in 1..length {
+        event = Button::read(button, is_down)
+        at = at +% 1
+        when event {
+            Button::Quiet -> none
+            Button::Short -> Log::info("{at} short")
+            Button::Long -> Log::info("{at} long")
+        }
+    }
+}
+
+reactor Main {
+    var button: Button::State = Button::released()
+    var at: u32 = 0
+
+    on start {
+        for (index, length) in enumerate(runs) {
+            replay(button, at, length, index % 2 == 1)
+        }
+        Linux::exit(0)
+    }
+}

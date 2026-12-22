@@ -1,0 +1,80 @@
+use Drive
+
+type Counting: layout {
+    enable: bool at bit 0
+}
+
+type Encoder: layout {
+    counting: Counting at byte 0
+    mode: u16 at byte 8
+    inputs: u16 at byte 24
+    count: u16 at byte 36
+    end: u16 at byte 44
+}
+
+wheel_timer: Encoder at 0x4000_0400
+
+wheel: Encoder = wheel_timer $ {
+    pins pa6, pa7
+}
+
+bridge: PWM = pwm1 $ {
+    pins pa8
+}
+
+backwards: Pin = pb5 $ {
+    output
+}
+
+reactor Motor {
+    owns pwm: PWM = bridge
+    owns direction: Pin = backwards
+    owns encoder: Encoder = wheel
+    input targets: Drive::Speed
+    var state: Drive::State = Drive::at_rest(0)
+    var target: Drive::Speed = 0
+
+    on start {
+        pwm.compare = 0
+        encoder.inputs = 0x0101
+        encoder.mode = 3
+        encoder.end = 0xFFFF
+        encoder.counting.enable = true
+        state = Drive::at_rest(encoder.count)
+    }
+
+    on input targets(speed) {
+        target = speed
+    }
+
+    on every 1ms {
+        duty = Drive::step(state, target, encoder.count)
+        when duty {
+            -1000..-1 -> {
+                GPIO::high(direction)
+                pwm.compare = -duty
+            }
+            _ -> {
+                GPIO::low(direction)
+                pwm.compare = duty
+            }
+        }
+    } $ {
+        priority 1
+    }
+}
+
+reactor Commander {
+    output speeds: Drive::Speed
+    var tick: u8 = 0
+
+    on every 500ms {
+        tick = tick +% 1
+        send(speeds, when tick % 2 {
+            0 -> 0
+            _ -> 200
+        })
+    }
+}
+
+connect Commander.speeds -> Motor.targets

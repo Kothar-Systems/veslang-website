@@ -1,0 +1,78 @@
+@module """
+A push button that is read every 5 ms. A level counts once four readings in a row agree.
+"""
+module Button {
+    @type """
+    What the button did at this reading. A press ends as Short, or gives Long after one second.
+    """
+    type Event: choice -> u8 {
+        Quiet
+        Short
+        Long
+    } $ {
+        public
+    }
+
+    @type """
+    What is known about one button between readings.
+    """
+    type State: record {
+        steady: u8 ? 0..4
+        down: bool
+        held: u16 ? 0..200
+    } $ {
+        public
+    }
+
+    @function """
+    A button that nobody has touched.
+    """
+    released() = State {
+        State { steady = 0, down = false, held = 0 }
+    } $ {
+        public
+    }
+
+    @function """
+    Takes one reading, where true means pressed, and says what it completes.
+    """
+    read(change button: State, is_down: bool) = Event {
+        when is_down == button.down {
+            true -> button.steady = 0
+            false -> button.steady = min([button.steady + 1, 4])
+        }
+
+        when button.steady {
+            4 -> turn(button)
+            _ -> hold(button)
+        }
+    } $ {
+        public
+    }
+
+    turn(change button: State) = Event {
+        was_down = button.down
+        was_short = button.held < 200
+        button.down = not was_down
+        button.steady = 0
+        button.held = 0
+        when was_down and was_short {
+            true -> Short
+            false -> Quiet
+        }
+    }
+
+    hold(change button: State) = Event {
+        when (button.down, button.held) {
+            (true, 0..198) -> {
+                button.held = button.held + 1
+                Quiet
+            }
+            (true, 199) -> {
+                button.held = 200
+                Long
+            }
+            _ -> Quiet
+        }
+    }
+}

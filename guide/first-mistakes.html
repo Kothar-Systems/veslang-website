@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="The messages you&#x27;ll meet in your first week, and what to write.">
+<meta property="og:title" content="First mistakes, Ves guide">
+<meta property="og:description" content="The messages you&#x27;ll meet in your first week, and what to write.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>First mistakes, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<h2>Start</h2>
+<ul>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html" aria-current="page">First mistakes</a>
+<ul><li><a href="#lines-the-compiler-can-t-read">Lines the compiler can't read</a></li><li><a href="#numbers">Numbers</a></li><li><a href="#values-and-names">Values and names</a></li><li><a href="#while-it-runs">While it runs</a></li></ul></li>
+</ul>
+<h2>Language</h2>
+<ul>
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<h2>Hardware</h2>
+<ul>
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<h2>Build</h2>
+<ul>
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<h2>Programs</h2>
+<ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Library</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>First mistakes</h1>
+<p class="about">The messages you'll meet in your first week, and what to write.</p>
+<h2 id="lines-the-compiler-can-t-read"><a href="#lines-the-compiler-can-t-read">Lines the compiler can't read</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You wrote</th>
+<th>It says</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">f(count: u8 ? 0..4)</code></td>
+<td>expected a comma or ), found ?</td>
+<td><code class="s">type Count: u8 ? 0..4</code> first, then <code class="s">count: Count</code>. Only a field of a record takes a rule in place.</td>
+</tr>
+<tr>
+<td><code class="s">if a &gt; 4 { ... }</code></td>
+<td>expected a value, found if</td>
+<td><code class="s">when</code>, which is the only <a href="branching.html">branch</a>.</td>
+</tr>
+<tr>
+<td><code class="s">return a</code></td>
+<td>expected the end of the line, found a</td>
+<td><code class="s">ret a</code>, or <code class="s">a</code> alone as the last line.</td>
+</tr>
+<tr>
+<td><code class="s">// a comment</code></td>
+<td>expected a declaration, found /</td>
+<td>There are no comments. Text for a reader goes in a <a href="modules.html">documentation block</a>.</td>
+</tr>
+<tr>
+<td><code class="s">[0; 64]</code></td>
+<td>expected a comma or ], found ;</td>
+<td><code class="s">map(0..63, (_) -&gt; 0)</code></td>
+</tr>
+<tr>
+<td><code class="s">collect(a: u8)</code></td>
+<td>collect is a keyword and can't be a name</td>
+<td>Another name. <a href="keywords.html">Keywords</a> has the list.</td>
+</tr>
+<tr>
+<td><code>Some(byte) -&gt; _ = put(byte)</code></td>
+<td>expected a value, found _</td>
+<td>Braces around it: <code>Some(byte) -&gt; { _ = put(byte) }</code>, on three lines.</td>
+</tr>
+<tr>
+<td><code>(place) -&gt; words[place] = 0</code></td>
+<td>expected a comma or ), found =</td>
+<td>A <code class="s">for</code>. A function argument holds one expression and no assignment.</td>
+</tr>
+<tr>
+<td>a line that ends in <code class="s">and</code></td>
+<td>expected a value, found the end of the line</td>
+<td>Parentheses around the whole condition.</td>
+</tr>
+<tr>
+<td><code class="s">$ {</code> at the start of a line</td>
+<td>expected a declaration, found $</td>
+<td><code class="s">$ {</code> on the line where the body ends.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="numbers"><a href="#numbers">Numbers</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You wrote</th>
+<th>It says</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">f(a: u16) = u8 -&gt; a</code></td>
+<td>a may not fit in u8</td>
+<td><code class="s">clamp(a, u8)</code> to stop at the end, <code class="s">wrap(a, u8)</code> to keep the low bits, or a <code class="s">when</code> that splits the range.</td>
+</tr>
+<tr>
+<td><code class="s">later - earlier</code> with two counters that wrap</td>
+<td>later - earlier may not fit in i16</td>
+<td><code>bits(later -% earlier, i16)</code>. The help line offers <code class="s">clamp</code>, and that gives the wrong answer here.</td>
+</tr>
+<tr>
+<td><code class="s">error = wanted - speed</code> with two ranged types</td>
+<td>wanted - speed has no type of its own</td>
+<td><code>error: i32 = wanted - speed</code></td>
+</tr>
+<tr>
+<td><code class="s">min(a, b)</code></td>
+<td>min takes 1 arguments, and is given 2</td>
+<td><code class="s">min([a, b])</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A condition with <code class="s">and</code> doesn't narrow the second value. This sum can't be shown to fit:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">longer</span><span class="op">(</span>down<span class="op">:</span> <span class="type">bool</span><span class="op">,</span> held<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> down <span class="kw">and</span> held <span class="op">&lt;</span> <span class="num">200</span> <span class="op">{</span>
+</span><span class="ln hit">        <span class="kw">true</span> <span class="op">-&gt;</span> held <span class="op">+</span> <span class="num">60</span>
+</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes.</p></figure>
+<p>Match both values at once, and it can:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">longer</span><span class="op">(</span>down<span class="op">:</span> <span class="type">bool</span><span class="op">,</span> held<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>down<span class="op">,</span> held<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">195</span><span class="op">)</span> <span class="op">-&gt;</span> held <span class="op">+</span> <span class="num">60</span>
+</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="values-and-names"><a href="#values-and-names">Values and names</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You wrote</th>
+<th>It says</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">x = a</code>, then <code class="s">x = x +% 1</code></td>
+<td>x is fixed, so it can't be assigned</td>
+<td><code class="s">var x = a</code></td>
+</tr>
+<tr>
+<td><code class="s">Led(a: u8)</code></td>
+<td>Led starts with a capital letter, and this name takes a small one</td>
+<td><code class="s">led</code>. Types, cases, reactors and modules take the capital.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="while-it-runs"><a href="#while-it-runs">While it runs</a></h2>
+<ul>
+<li>A <a href="reactors.html#ports">port</a> holds 16 values. The 17th <code class="s">send</code> before the other side reads is a fault, <code class="s">V1507</code>.</li>
+<li><code class="s">Log::info("{held}")</code> takes a name or a field between the braces. For a sum, give it a name first.</li>
+<li>A <code class="s">bool</code> comes out of the log as 1 or 0.</li>
+<li><code class="s">on every 5ms</code> still wakes the chip every millisecond.</li>
+</ul>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="projects.html"><span>Previous</span>Projects</a>
+<a class="next" href="values.html"><span>Next</span>Values</a>
+</nav>
+</main>
+</div>
+<script src="../search.js" defer></script>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -23,7 +23,7 @@ def listings():
             if match.group(2).strip():
                 yield path.name, match.group(1), match.group(2).rstrip("\n")
     pages = "".join(p.read_text() for p in (ROOT / "pages").glob("*.html"))
-    for path in sorted((ROOT / "programs").glob("*.ves")):
+    for path in sorted((ROOT / "programs").glob("**/*.ves")):
         stop = re.search(rf"\{{\{{ves {path.name}[^}}]*(stop=\S+?)\}}", pages)
         yield path.name, " " + stop.group(1) if stop else "", path.read_text().rstrip("\n")
 

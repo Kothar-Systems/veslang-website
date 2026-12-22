@@ -133,8 +133,8 @@ def six_platforms():
 
 def speed_table():
     others = [
-        ("C, GCC", "C", "GCC -O2"), ("C, Clang", "C", "Clang -O2"), ("C++", "C++", "GCC -O2"),
-        ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
+        ("GCC -O2", "C", "GCC -O2"), ("GCC -O3", "C", "GCC -O3"), ("Clang -O3", "C", "Clang -O3"),
+        ("C++ -O2", "C++", "GCC -O2"), ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
     ]
     if SIX:
         return table_of(six_platforms(), [("Ves", "Ves", "version 6"), *others])

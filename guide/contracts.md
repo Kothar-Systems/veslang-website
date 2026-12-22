@@ -54,19 +54,18 @@ A bare range after `!` means the result lies in it, as `! low..high` does above.
 A `$` block after a declaration holds every claim about how it is built, placed and checked, one on each line.
 
 ```ves
+type Percent: u8 ? 0..100
+
 scale(level: Percent, full: u16) = u16 ! 0..full {
     (full * level) / 100
 } $ {
-    public
-    region iram
+    region sram
     cycles 40
     stack 8
 }
 ```
 
-`region iram` runs `scale` from RAM. `cycles 40` and `stack 8` are limits. The build will stop when the function goes over one, once version 6 [measures them](proofs.html#limits). An entry with no effect is an error. Deleting an entry never changes what the program computes.
-
-You do not have to work the figures out. `ves costs` measures them and writes them into the block. From then on a change that costs more fails until `ves costs --accept` takes the new figures.
+`region sram` runs `scale` from RAM. `cycles 40` and `stack 8` are [limits](proofs.html#limits), and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.
 
 [Claims](claims.html) lists every entry and where it may stand.
 

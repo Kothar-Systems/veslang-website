@@ -1,0 +1,41 @@
+use Drive
+
+type Velocity: i32 ? -200_000..200_000
+
+target_at(time: u32) = Drive::Speed {
+    when time {
+        0..1199 -> 300
+        1200..2399 -> -250
+        _ -> 200
+    }
+}
+
+pushed(velocity: Velocity, duty: Drive::Duty, time: u32) = Velocity {
+    force: i32 = (duty * 128) - velocity
+    when time {
+        0..2999 -> clamp(velocity + (force / 64), Velocity)
+        _ -> 0
+    }
+}
+
+reactor Bench {
+    var state: Drive::State = Drive::at_rest(65_000)
+    var position: i32 = 16_640_000
+    var velocity: Velocity = 0
+
+    on start {
+        for time in 0..3999 {
+            now = wrap(time, u32)
+            duty = Drive::step(state, target_at(now), wrap(position / 256, u16))
+            velocity = pushed(velocity, duty, now)
+            position = position +% velocity
+            speed: i32 = velocity / 256
+            when now % 500 {
+                499 -> Log::info("{now} ms, duty {duty}, speed {speed}")
+                _ -> none
+            }
+        }
+        Log::info("stalled {state.stalled}")
+        Linux::exit(0)
+    }
+}

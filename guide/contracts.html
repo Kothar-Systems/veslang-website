@@ -46,6 +46,7 @@ height="40"></a>
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
 <h2>Language</h2>
 <ul>
@@ -79,8 +80,9 @@ height="40"></a>
 </ul>
 <h2>Programs</h2>
 <ul>
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
-<li><a href="program-motor.html">A motor controller</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
@@ -134,17 +136,17 @@ height="40"></a>
 <p>A bare range after <code class="s">!</code> means the result lies in it, as <code class="s">! low..high</code> does above. A range with fixed ends goes in the result type.</p>
 <h2 id="claims"><a href="#claims">Claims</a></h2>
 <p>A <code class="s">$</code> block after a declaration holds every claim about how it is built, placed and checked, one on each line.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
 </span><span class="ln">    <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">public</span>
-</span><span class="ln">    <span class="claim">region</span> iram
+</span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln">    <span class="claim">cycles</span> <span class="num">40</span>
 </span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">region iram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are limits. The build will stop when the function goes over one, once version 6 <a href="proofs.html#limits">measures them</a>. An entry with no effect is an error. Deleting an entry never changes what the program computes.</p>
-<p>You do not have to work the figures out. <code class="s">ves costs</code> measures them and writes them into the block. From then on a change that costs more fails until <code class="s">ves costs --accept</code> takes the new figures.</p>
+<p><code class="s">region sram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are <a href="proofs.html#limits">limits</a>, and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.</p>
 <p><a href="claims.html">Claims</a> lists every entry and where it may stand.</p>
 <h2 id="rules-on-state"><a href="#rules-on-state">Rules on state</a></h2>
 <p>A reactor may hold a rule over its own state. It must hold after every reaction. The build checks it at the <code class="s">Contracts</code> <a href="proofs.html">level</a> and above.</p>

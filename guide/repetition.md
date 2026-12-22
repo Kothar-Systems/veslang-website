@@ -47,8 +47,6 @@ usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
         }
     }
 } $ {
-    vectorized
-    cycles 400
     stack 64
 }
 ```
@@ -59,7 +57,7 @@ usable_bytes(entries: [MemoryEntry; ..128]) = u64 {
 | `for item in list, reduce total: T = 0 { }` | The last total. The value of the body is the next total. |
 | `for item in list, collect { }` | An array of the values of the body. |
 
-`vectorized` is a claim. The build vectorizes the loop, or stops and gives the reason.
+`stack 64` is a [limit](proofs.html#limits). `vectorized` will ask for vector instructions, and it stops the build today, because no target has them yet.
 
 ## Recursion
 
