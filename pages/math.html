@@ -7,9 +7,8 @@
 
 <h2 id="right">Answers that miss the closest number</h2>
 <p class="say">A function misses when another <code>f32</code> is closer to the true answer. The true answers come
-from MPFR, and all of this ran on x86-64. C is glibc 2.41, and the C standard doesn't ask for the closest number. It
-ran on every input for {{math-c-full}} of the functions, and on 8,388,608 random ones for the rest. It misses none on
-{{math-c-right}} of the 24, and on the others it's off by one or two places.</p>
+from MPFR, and all of this ran on x86-64. C is glibc 2.41, and the C standard doesn't ask for the closest number. Both
+ran on every input. C misses none on {{math-c-right}} of the 24, and on the others it's off by one or two places.</p>
 {{math-functions}}
 <p class="say after">C has no function for 1 over the square root, so that row is <code>1/sqrtf</code>, which
 rounds twice.</p>

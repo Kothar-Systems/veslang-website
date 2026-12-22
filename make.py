@@ -574,7 +574,6 @@ PARTS = {
     "math-functions": benchmarks.math_functions,
     "math-work": benchmarks.math_work,
     "math-count": benchmarks.math_count,
-    "math-c-full": benchmarks.math_c_full,
     "math-c-right": benchmarks.math_c_right,
     "math-c-faster": benchmarks.math_c_faster,
     "compiler-size": lambda: benchmarks.bars(

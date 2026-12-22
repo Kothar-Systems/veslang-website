@@ -316,10 +316,6 @@ def math_c(test):
     return number(sum(test(r) for r in math_judged() if r["language"] == "C"))
 
 
-def math_c_full():
-    return math_c(lambda r: r["judged"].startswith("every"))
-
-
 def math_c_right():
     return math_c(lambda r: r["wrong"] == 0)
 
