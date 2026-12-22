@@ -156,9 +156,12 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">bytes</span><span class="op">(</span>byte<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">        seen <span class="op">=</span> seen <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">        <span class="claim">overrun</span> <span class="claim">fault</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p>The build can't tell how long <code class="s">Parser</code> may be held up, so <code class="s">Parser</code> says what happens when it falls behind. <code class="s">overrun fault</code> restarts it. <code class="s">overrun latest</code> and <code class="s">overrun drop</code> go on and lose bytes.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="program-motor.html"><span>Previous</span>A motor loop</a>
 <a class="next" href="program-analog.html"><span>Next</span>An analog input module</a>

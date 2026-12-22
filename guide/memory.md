@@ -152,6 +152,13 @@ is_whole(flash: Region, header: ImageHeader) = bool {
     }
 }
 
+leave(change core: Core, program: Region) = never {
+    when Boot::entry(program, image_place) {
+        Some(entry) -> Boot::jump(core, entry)
+        Nothing -> Boot::halt(core)
+    }
+}
+
 reactor Loader {
     owns core: Core = main_core
     owns program: Region = flash
@@ -159,7 +166,7 @@ reactor Loader {
     on start {
         when ImageHeader::view(Memory::read_bytes(program, header_place, ImageHeader::size)) {
             Ok(header) -> when is_whole(program, header) {
-                true -> Boot::jump(core, image_place)
+                true -> leave(core, program)
                 false -> Boot::halt(core)
             }
             Bad(_) -> Boot::halt(core)
@@ -168,7 +175,7 @@ reactor Loader {
 }
 ```
 
-`ImageHeader::view` checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.
+`Boot::entry` gives `Nothing` when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. `Boot::jump` takes only an entry that it has tested. `ImageHeader::view` checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.
 
 An address outside every region in `build.ves` and every device of the chip stops the build with [V0906](errors.html#V0906).
 

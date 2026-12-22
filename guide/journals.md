@@ -4,6 +4,8 @@
 Settings kept in flash fail in two ways: the power goes during a write, or new firmware reads what old firmware wrote. A journal covers both.
 
 ```ves
+type Speed: u16 ? 0..4000
+
 type Settings: journal in flash version 2 {
     gain: fraction16 = 0.5
     limit: Speed = 2000

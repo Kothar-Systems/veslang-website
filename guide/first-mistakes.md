@@ -36,6 +36,6 @@
 
 ## While it runs
 
-- A reactor that prints its first line over and over is restarting after a fault. A full [port](reactors.html#ports) is a common cause.
+- A reactor that prints its first line over and over is restarting after a fault.
 - `Log::info("{held}")` takes a name or a field between the braces. For a sum, give it a name first.
 - A `bool` comes out of the log as 1 or 0.

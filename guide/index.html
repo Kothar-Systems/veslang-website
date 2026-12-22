@@ -121,7 +121,7 @@ height="40"></a>
 <p>A Ves build works out facts about the program and stops when one does not hold.</p>
 <ul>
 <li>Every number has a range. A sum that may not fit its type stops the build, and the message gives the range.</li>
-<li>Every peripheral, buffer and pin has one owner. Two reactors can't own the same UART.</li>
+<li>Every peripheral, buffer and pin has one owner. Another reactor can't own the same UART or write to it.</li>
 <li>Every branch covers every value. A <code class="s">when</code> with a case missing names the case.</li>
 <li>Every wait on hardware has a limit in cycles.</li>
 <li>Cycles, stack and bytes are <a href="proofs.html#limits">limits</a> you write beside the code, and a change that goes over one stops the build.</li>

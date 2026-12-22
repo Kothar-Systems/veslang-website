@@ -126,7 +126,7 @@ connect Source.levels -> Sink.levels
 
 `connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
 
-One case the build can't size: an interrupt that sends to a slower reactor. The port fills, and the sender faults and restarts, again and again. Give the reader `overrun latest`, and it keeps only the newest value:
+An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with [V1508](errors.html#V1508) until the reader says what happens to a value that finds the port full. `overrun latest` keeps the newest, `overrun drop` keeps the oldest, and `overrun fault` restarts the reader:
 
 ```ves
 reactor Motor {
@@ -162,8 +162,6 @@ reactor Display {
 connect Motor.reports -> Display.reports
 ```
 
-An `on every` reaction waits for the reader, so it never fills the port.
-
 ## Priority and deadlines
 
 Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. `deadline 500us` will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.
@@ -178,14 +176,15 @@ A write to a pin or a device happens at once, so a later fault in the same react
 
 `build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
 
-Crash records aren't built yet. One will hold the registers, the rule, the value and the reaction, and survive the reset, so that a reactor can send it on the next boot:
+A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named `noinit` in `build.ves`, 1 KiB at the end of the RAM for example:
 
 ```ves
 reactor Reporter {
-    owns uart: USART = usart2
+    owns uart: USART = Board::console
     owns records: Region = noinit
 
     on start {
+        uart = UART::start(uart, apb1_clock, 115_200)
         Crashlog::send(records, uart)
     }
 }

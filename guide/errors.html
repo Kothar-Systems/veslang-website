@@ -111,11 +111,12 @@ height="40"></a>
 <div id="V0113"><dt>V0113</dt><dd>A case of a choice written with a dot.</dd></div>
 <div id="V0114"><dt>V0114</dt><dd>A function called with a dot after a value.</dd></div>
 <div id="V0116"><dt>V0116</dt><dd>An expression, a type or a block nested too deeply to read.</dd></div>
+<div id="V0117"><dt>V0117</dt><dd>A program with more reactions, ports or rows of a <code class="s">when</code> than the build can hold.</dd></div>
 <div id="V0201"><dt>V0201</dt><dd>A name declared nowhere.</dd></div>
 <div id="V0202"><dt>V0202</dt><dd>A name declared twice in one module.</dd></div>
 <div id="V0203"><dt>V0203</dt><dd>A member used outside its module without <code class="s">public</code>.</dd></div>
 <div id="V0204"><dt>V0204</dt><dd>A <code class="s">use</code> that names a single item.</dd></div>
-<div id="V0205"><dt>V0205</dt><dd>A module whose name does not match the path of its file.</dd></div>
+<div id="V0205"><dt>V0205</dt><dd>A module whose name does not match the path of its file, or one in the entry file.</dd></div>
 <div id="V0206"><dt>V0206</dt><dd>A second module in one file.</dd></div>
 <div id="V0207"><dt>V0207</dt><dd>A value outside a function, or an <code class="s">owns</code> line, with no type.</dd></div>
 <div id="V0208"><dt>V0208</dt><dd>A value with no <code class="s">=</code> and nothing that says where its bytes come from.</dd></div>
@@ -131,6 +132,8 @@ height="40"></a>
 <div id="V0218"><dt>V0218</dt><dd>A linear or sealed type built outside the module that declares it.</dd></div>
 <div id="V0219"><dt>V0219</dt><dd>A ghost value read by code that runs.</dd></div>
 <div id="V0220"><dt>V0220</dt><dd>A part of a value changed where the change would outlive a fault.</dd></div>
+<div id="V0221"><dt>V0221</dt><dd>A warning: a function for any type, or one that takes functions, that nothing calls and nothing checks.</dd></div>
+<div id="V0222"><dt>V0222</dt><dd>A warning: a range <code class="s">0..(n -| 1)</code>, which still holds 0 when <code class="s">n</code> is 0.</dd></div>
 </dl>
 <h2 id="branches-and-choices"><a href="#branches-and-choices">Branches and choices</a></h2>
 <dl class="codes">
@@ -165,7 +168,7 @@ height="40"></a>
 </dl>
 <h2 id="numbers-and-parameters"><a href="#numbers-and-parameters">Numbers and parameters</a></h2>
 <dl class="codes">
-<div id="V0501"><dt>V0501</dt><dd>A value whose range may not fit where it goes.</dd></div>
+<div id="V0501"><dt>V0501</dt><dd>A value whose range may not fit where it goes, or a comparison that can never change.</dd></div>
 <div id="V0502"><dt>V0502</dt><dd>A divisor that may be zero.</dd></div>
 <div id="V0503"><dt>V0503</dt><dd>A shift by the width of the type or more.</dd></div>
 <div id="V0504"><dt>V0504</dt><dd>An index that may be out of range.</dd></div>
@@ -178,7 +181,7 @@ height="40"></a>
 <div id="V0520"><dt>V0520</dt><dd>One value passed as <code class="s">change</code> twice in a call.</dd></div>
 <div id="V0521"><dt>V0521</dt><dd>A name used after <code class="s">take</code> moved it.</dd></div>
 <div id="V0522"><dt>V0522</dt><dd>A <code class="s">change</code> parameter that holds no value when the function ends.</dd></div>
-<div id="V0523"><dt>V0523</dt><dd>A value passed as <code class="s">change</code> and used again in the same call.</dd></div>
+<div id="V0523"><dt>V0523</dt><dd>A value passed as <code class="s">change</code> and used again in the same call, or a list whose count changes in a loop over it.</dd></div>
 </dl>
 <h2 id="units-frames-and-age"><a href="#units-frames-and-age">Units, frames and age</a></h2>
 <dl class="codes">
@@ -191,6 +194,7 @@ height="40"></a>
 <div id="V0701"><dt>V0701</dt><dd>A linear value still held when its path ends.</dd></div>
 <div id="V0702"><dt>V0702</dt><dd>A <code class="s">release</code> that can't give its parts back.</dd></div>
 <div id="V0703"><dt>V0703</dt><dd>A linear value copied.</dd></div>
+<div id="V0704"><dt>V0704</dt><dd>A buffer given back to a pool it did not come from, found at run time.</dd></div>
 </dl>
 <h2 id="recursion-function-arguments-and-c"><a href="#recursion-function-arguments-and-c">Recursion, function arguments and C</a></h2>
 <dl class="codes">
@@ -213,13 +217,16 @@ height="40"></a>
 <div id="V0908"><dt>V0908</dt><dd>A read of a <code class="s">write</code> field.</dd></div>
 <div id="V0909"><dt>V0909</dt><dd>A device written through a parameter that is only read.</dd></div>
 <div id="V0910"><dt>V0910</dt><dd>Two fields of a layout that overlap.</dd></div>
+<div id="V0911"><dt>V0911</dt><dd>A read that changes the device, through a parameter that is not <code class="s">change</code>.</dd></div>
+<div id="V0912"><dt>V0912</dt><dd>Arithmetic on an <code class="s">addr</code>.</dd></div>
+<div id="V0913"><dt>V0913</dt><dd>A field read straight through an <code class="s">addr</code>.</dd></div>
 <div id="V0914"><dt>V0914</dt><dd>A write to a field that shares its register with a flag that a read clears.</dd></div>
-<div id="V0915"><dt>V0915</dt><dd>A pin or a device with two uses that can't both hold.</dd></div>
+<div id="V0915"><dt>V0915</dt><dd>A pin with no mode, or a pin or a device with two uses that can't both hold.</dd></div>
 </dl>
 <h2 id="dma-and-outside-data"><a href="#dma-and-outside-data">DMA and outside data</a></h2>
 <dl class="codes">
 <div id="V1001"><dt>V1001</dt><dd>A buffer used while a DMA token holds it.</dd></div>
-<div id="V1002"><dt>V1002</dt><dd>A DMA controller register used outside <code class="s">DMA</code>.</dd></div>
+<div id="V1002"><dt>V1002</dt><dd>A register of the DMA controller used outside the <code class="s">DMA</code> module.</dd></div>
 <div id="V1003"><dt>V1003</dt><dd>A DMA reaction with no circular transfer.</dd></div>
 <div id="V1004"><dt>V1004</dt><dd>A DMA channel with no wire to the device.</dd></div>
 <div id="V1005"><dt>V1005</dt><dd>A buffer in a region that no DMA channel reaches.</dd></div>
@@ -237,9 +244,9 @@ height="40"></a>
 <div id="V1201"><dt>V1201</dt><dd>A library that uses a reserved register.</dd></div>
 <div id="V1202"><dt>V1202</dt><dd>Assembly outside a naked function.</dd></div>
 <div id="V1203"><dt>V1203</dt><dd>An instruction the target does not allow.</dd></div>
+<div id="V1204"><dt>V1204</dt><dd>An instruction of an <code class="s">asm</code> block that writes a register <code class="s">touches</code> does not name.</dd></div>
 <div id="V1301"><dt>V1301</dt><dd>A documentation tag above the wrong kind of thing.</dd></div>
 <div id="V1401"><dt>V1401</dt><dd>A <code class="s">kernel</code> on a target with no GPU.</dd></div>
-<div id="V1402"><dt>V1402</dt><dd>A <code class="s">kernel</code> that is not pure, holds a device, recurses or does not fit.</dd></div>
 </dl>
 <h2 id="reactors"><a href="#reactors">Reactors</a></h2>
 <dl class="codes">
@@ -267,11 +274,18 @@ height="40"></a>
 <div id="V1604"><dt>V1604</dt><dd>A build that does not reach its proof level.</dd></div>
 <div id="V1605"><dt>V1605</dt><dd>A field of <code class="s">build.ves</code> that the target does not take.</dd></div>
 <div id="V1606"><dt>V1606</dt><dd>A watchdog that would reset the board, because a reactor it needs may not run in time.</dd></div>
+<div id="V1609"><dt>V1609</dt><dd>A folder with no <code class="s">build.ves</code>, a <code class="s">build.ves</code> with no <code class="s">Project</code>, or an entry file that is not there.</dd></div>
+<div id="V1610"><dt>V1610</dt><dd>A flash region that starts where the vector table can't stand.</dd></div>
 <div id="V1701"><dt>V1701</dt><dd>A generator that declares a name its caller did not give.</dd></div>
 <div id="V1702"><dt>V1702</dt><dd>A build time call that runs out of steps.</dd></div>
 <div id="V1703"><dt>V1703</dt><dd>A <code class="s">check</code> that is false.</dd></div>
 <div id="V1704"><dt>V1704</dt><dd>A call to a <code class="s">consteval</code> function with a value known only at run time.</dd></div>
 <div id="V1705"><dt>V1705</dt><dd>A <code class="s">consteval</code> function that is not pure.</dd></div>
+<div id="V1801"><dt>V1801</dt><dd>A journal field of a type that flash can't keep.</dd></div>
+<div id="V1802"><dt>V1802</dt><dd>A journal that does not fit the sectors of its region.</dd></div>
+<div id="V1803"><dt>V1803</dt><dd>A claim, a version or a <code class="s">migrate</code> line of a journal in the wrong form.</dd></div>
+<div id="V1804"><dt>V1804</dt><dd>A journal used with another region than its own, found at run time.</dd></div>
+<div id="V1805"><dt>V1805</dt><dd>A commit that kept nothing and whose result nothing reads, found at run time.</dd></div>
 </dl>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="library.html"><span>Previous</span>Library</a>

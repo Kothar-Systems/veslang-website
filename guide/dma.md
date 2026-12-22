@@ -124,4 +124,4 @@ first_byte(
 }
 ```
 
-You can't reach a register of the controller through a `DMAChannel`, or the build stops with [V1002](errors.html#V1002). A `layout` that you place at the controller's address still writes it, and nothing stops you yet.
+The registers of the DMA controller belong to the `DMA` module. A program that writes one stops the build with [V1002](errors.html#V1002), also through a `layout` placed at the controller's address.

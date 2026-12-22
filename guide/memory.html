@@ -243,6 +243,13 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
+</span><span class="ln"><span class="fn">leave</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> program<span class="op">:</span> <span class="type">Region</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">entry</span><span class="op">(</span>program<span class="op">,</span> image_place<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>entry<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> entry<span class="op">)</span>
+</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Loader</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> core<span class="op">:</span> <span class="type">Core</span> <span class="op">=</span> main_core
 </span><span class="ln">    <span class="kw">owns</span> program<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
@@ -250,7 +257,7 @@ height="40"></a>
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln">        <span class="kw">when</span> <span class="type">ImageHeader</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">read_bytes</span><span class="op">(</span>program<span class="op">,</span> header_place<span class="op">,</span> <span class="type">ImageHeader</span><span class="op">::</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln">            <span class="type">Ok</span><span class="op">(</span>header<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">when</span> <span class="fn">is_whole</span><span class="op">(</span>program<span class="op">,</span> header<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> image_place<span class="op">)</span>
+</span><span class="ln">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">leave</span><span class="op">(</span>core<span class="op">,</span> program<span class="op">)</span>
 </span><span class="ln">                <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
 </span><span class="ln">            <span class="op">}</span>
 </span><span class="ln">            <span class="type">Bad</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
@@ -258,7 +265,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
+<p><code class="s">Boot::entry</code> gives <code class="s">Nothing</code> when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. <code class="s">Boot::jump</code> takes only an entry that it has tested. <code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
 <p>An address outside every region in <code class="s">build.ves</code> and every device of the chip stops the build with <a href="errors.html#V0906">V0906</a>.</p>
 <h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
 <p>Page table entries are layouts, as below. Mapping a page isn't built yet.</p>

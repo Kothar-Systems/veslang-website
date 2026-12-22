@@ -190,7 +190,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>A time is a whole count of nanoseconds. <code class="s">60s</code> is 60,000,000,000 and no <code class="s">u32</code> holds that, so <code class="s">ticks &gt; 60s</code> is never true for a <code class="s">u32</code>. Keep a time in a <code class="s">u64</code>.</p>
+<p>A time is a whole count of nanoseconds. <code class="s">60s</code> is 60,000,000,000 and no <code class="s">u32</code> holds that, so <code class="s">ticks &gt; 60s</code> stops the build when <code class="s">ticks</code> is a <code class="s">u32</code>. Keep a time in a <code class="s">u64</code>.</p>
 <h2 id="values-with-no-first-value"><a href="#values-with-no-first-value">Values with no first value</a></h2>
 <p>A value may leave off <code class="s">=</code> when its <code class="s">$</code> block says where its bytes come from. <code class="s">zeroed</code> puts it in zero filled RAM at no cost in flash. <code class="s">region noinit</code> keeps what was there before the reset.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>

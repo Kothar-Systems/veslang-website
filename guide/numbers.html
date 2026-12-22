@@ -176,7 +176,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>Put the sum into a <code class="s">u8</code> and the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> first <span class="op">+</span> second
-</span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes.</p></figure>
+</span></code></pre><p class="stop">The build stops on line 1 with <a href="../guide/errors.html#V0501">V0501</a>, a value whose range may not fit where it goes, or a comparison that can never change.</p></figure>
 <p>A plain <code class="s">+</code>, <code class="s">-</code> or <code class="s">*</code> therefore never overflows. The place where the result lands decides whether the program builds.</p>
 <h2 id="narrowing-with-a-branch"><a href="#narrowing-with-a-branch">Narrowing with a branch</a></h2>
 <p>Splitting on a condition narrows the range in each row. Inside the <code class="s">true</code> row below, the build knows that <code class="s">later</code> is at least <code class="s">earlier</code>, so the difference fits a <code class="s">u8</code>.</p>

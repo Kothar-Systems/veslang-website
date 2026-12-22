@@ -291,7 +291,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
 <p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
-<p>One case the build can't size: an interrupt that sends to a slower reactor. The port fills, and the sender faults and restarts, again and again. Give the reader <code class="s">overrun latest</code>, and it keeps only the newest value:</p>
+<p>An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with <a href="errors.html#V1508">V1508</a> until the reader says what happens to a value that finds the port full. <code class="s">overrun latest</code> keeps the newest, <code class="s">overrun drop</code> keeps the oldest, and <code class="s">overrun fault</code> restarts the reader:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
 </span><span class="ln">    <span class="kw">output</span> reports<span class="op">:</span> <span class="type">u32</span>
@@ -324,7 +324,6 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
 </span></code></pre></figure>
-<p>An <code class="s">on every</code> reaction waits for the reader, so it never fills the port.</p>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. A reaction with a smaller number may interrupt one with a larger number. <code class="s">deadline 500us</code> will limit the time from the trigger to the end of the reaction. Writing one stops the build for now, because nothing checks it yet.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
@@ -332,16 +331,17 @@ height="40"></a>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
 <p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. The output pins of a failed reactor go low before it starts again.</p>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
-<p>Crash records aren't built yet. One will hold the registers, the rule, the value and the reaction, and survive the reset, so that a reactor can send it on the next boot:</p>
+<p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>, 1 KiB at the end of the RAM for example:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
+</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
 </span><span class="ln">
 </span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        uart <span class="op">=</span> <span class="type">UART</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>uart<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
 </span><span class="ln">        <span class="type">Crashlog</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>records<span class="op">,</span> uart<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <h2 id="raw-interrupts"><a href="#raw-interrupts">Raw interrupts</a></h2>
 <p>A raw interrupt runs outside the schedule, for timing too tight for a reactor. It may touch only atomic values, the devices it owns and <code class="s">send</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>

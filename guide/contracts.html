@@ -141,12 +141,11 @@ height="40"></a>
 </span><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
 </span><span class="ln">    <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">region</span> sram
 </span><span class="ln">    <span class="claim">cycles</span> <span class="num">40</span>
 </span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">region sram</code> runs <code class="s">scale</code> from RAM. <code class="s">cycles 40</code> and <code class="s">stack 8</code> are <a href="proofs.html#limits">limits</a>, and the build stops when the function goes over one. An entry with no effect is an error.</p>
+<p><code class="s">cycles 40</code> and <code class="s">stack 8</code> are <a href="proofs.html#limits">limits</a>, and the build stops when the function goes over one. An entry with no effect is an error.</p>
 <p><a href="claims.html">Claims</a> lists every entry and where it may stand.</p>
 <h2 id="rules-on-state"><a href="#rules-on-state">Rules on state</a></h2>
 <p>A reactor may hold a rule over its own state. It must hold after every reaction. The build checks it at the <code class="s">Contracts</code> <a href="proofs.html">level</a> and above.</p>

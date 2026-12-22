@@ -30,5 +30,7 @@ It waits for those 16. Someone who types two letters gets no answer, so a prompt
 
 Another reactor connects to the port:
 
-```ves file=console.ves lines=39-48 title=src/main.ves
+```ves file=console.ves lines=39-50 title=src/main.ves
 ```
+
+The build can't tell how long `Parser` may be held up, so `Parser` says what happens when it falls behind. `overrun fault` restarts it. `overrun latest` and `overrun drop` go on and lose bytes.

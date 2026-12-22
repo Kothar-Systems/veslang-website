@@ -59,13 +59,12 @@ type Percent: u8 ? 0..100
 scale(level: Percent, full: u16) = u16 ! 0..full {
     (full * level) / 100
 } $ {
-    region sram
     cycles 40
     stack 8
 }
 ```
 
-`region sram` runs `scale` from RAM. `cycles 40` and `stack 8` are [limits](proofs.html#limits), and the build stops when the function goes over one. An entry with no effect is an error.
+`cycles 40` and `stack 8` are [limits](proofs.html#limits), and the build stops when the function goes over one. An entry with no effect is an error.
 
 [Claims](claims.html) lists every entry and where it may stand.
 

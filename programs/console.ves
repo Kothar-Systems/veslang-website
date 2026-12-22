@@ -43,6 +43,8 @@ reactor Parser {
 
     on input bytes(byte) {
         seen = seen +% 1
+    } $ {
+        overrun fault
     }
 }
 

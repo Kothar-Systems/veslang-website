@@ -75,7 +75,7 @@ tach_pin: Pin = pa0 $ {
 }
 ```
 
-`interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. There's no pull-up setting yet, so a button needs its own resistor.
+Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. There's no pull-up setting yet, so a button needs its own resistor.
 
 ## A chip with no chip module
 

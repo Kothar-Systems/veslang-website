@@ -119,7 +119,7 @@ height="40"></a>
 <p>The compiler keeps off <code class="s">r10</code> everywhere. <code class="s">r9</code> gets a name and a type.</p>
 <h2 id="assembly"><a href="#assembly">Assembly</a></h2>
 <p>A block of assembly stands only in a function marked <code class="s">naked</code>, which has no entry or exit code of its own. It lists the registers it touches.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">stack_top<span class="op">:</span> <span class="type">addr</span> <span class="op">=</span> <span class="num">0x2001_C000</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln">stack_top<span class="op">:</span> <span class="type">addr</span> <span class="op">=</span> <span class="num">0x2001_BF00</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">reset_stub</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">asm</span> <span class="kw">touches</span> sp <span class="op">{</span>
@@ -129,7 +129,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">naked</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <p>Names inside the block refer to Ves values and functions.</p>
 <h2 id="c"><a href="#c">C</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">extern</span> <span class="kw">c</span> <span class="str">"libvendor.a"</span> <span class="op">{</span>

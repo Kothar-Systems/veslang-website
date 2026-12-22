@@ -4,7 +4,7 @@
 usage: VES=/path/to/ves python3 tools/today.py
 
 A listing is tried for Linux and for the board of cases/chip/build.ves, alone and then with the
-listings above it in the same chapter.
+listings above it in the same chapter. A module goes into the file that its path names.
 """
 
 import hashlib
@@ -21,20 +21,44 @@ sys.path.insert(0, str(ROOT / "cases"))
 
 from run import BUILD, VES  # noqa: E402
 
-BOARD = (ROOT / "cases" / "chip" / "build.ves").read_text()
+NOINIT = "noinit: Region = Region { start = 0x2001_BC00, size = 1KiB }"
+BOARD = (
+    (ROOT / "cases" / "chip" / "build.ves")
+    .read_text()
+    .replace("size = 112KiB }", f"size = 111KiB }}\n{NOINIT}")
+    .replace("[flash, sram]", "[flash, sram, noinit]")
+)
 
 
-def check(source, build):
+IDLE = "reactor Idle {\n    var n: u8 = 0\n\n    on every 1s {\n        n = n +% 1\n    }\n}"
+
+
+def file_of(source):
+    """Gives the file under src that a listing belongs in."""
+    module = re.search(r"^module ([\w:]+)", source, re.M)
+    if not module:
+        return "main.ves"
+    parts = module.group(1).split("::")
+    return "/".join(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", x).lower() for x in parts) + ".ves"
+
+
+def check(sources, build):
+    """Builds the listings as one project and gives each error with its file and line."""
+    files = {}
+    for source in sources:
+        files.setdefault(file_of(source), []).append(source)
+    files.setdefault("main.ves", [IDLE])
     with tempfile.TemporaryDirectory() as temporary:
         folder = pathlib.Path(temporary)
-        (folder / "src").mkdir()
         (folder / "build.ves").write_text(build)
-        (folder / "src" / "main.ves").write_text(source + "\n")
+        for name, texts in files.items():
+            (folder / "src" / name).parent.mkdir(parents=True, exist_ok=True)
+            (folder / "src" / name).write_text("\n\n".join(texts) + "\n")
         done = subprocess.run(
             [VES, "build", folder], capture_output=True, text=True, stdin=subprocess.DEVNULL
         )
     said = done.stdout + done.stderr
-    codes = re.findall(r"error\[(V\d+)\]: ([^\n]*)\nat src/main\.ves:(\d+)", said)
+    codes = re.findall(r"error\[(V\d+)\]: ([^\n]*)\nat ([\w/.]+):(\d+)", said)
     return done.returncode, codes, said
 
 
@@ -62,23 +86,26 @@ def project(name):
 def judge(source, above, stop, level):
     """Gives builds, stops, gap or not yet, with the first thing the compiler said."""
     first = ""
-    for text in (source, "\n\n".join([*above, source])):
-        shift = len(text.split("\n")) - len(source.split("\n"))
+    home = file_of(source)
+    for sources in ([source], [*above, source]):
+        beside = [x for x in sources[:-1] if file_of(x) == home]
+        shift = sum(len(x.split("\n")) + 1 for x in beside)
         for build in (BUILD, BOARD):
             build = build.replace("proof = Errors", f"proof = {level}")
-            code, codes, said = check(text, build)
+            code, codes, said = check(sources, build)
             if stop:
                 want, line = stop.split(":")
-                if (want, int(line) + shift) in [(c, int(at)) for c, _, at in codes]:
-                    others = [c for c, _, _ in codes if c != want]
+                place = (want, f"src/{home}", str(int(line) + shift))
+                if place in [(code, file, at) for code, _, file, at in codes]:
+                    others = [x[0] for x in codes if x[0] != want]
                     if not others:
                         return "stops", ""
                 if code == 0:
                     first = "it builds"
             elif code == 0:
                 return "builds", ""
-            if codes and not first:
-                first = " ".join(codes[0][:2])
+            if codes and (not first or "FeatherF405" in build):
+                first = "{} {} ({}:{})".format(*codes[0])
     return "gap" if first == "it builds" else "not yet", first
 
 
@@ -97,7 +124,7 @@ def main():
                 continue
             if "title=build.ves" in options:
                 sample = "hex.ves" if "LinuxX86_64" in source else "blinky.ves"
-                code, codes, _ = check((ROOT / "programs" / sample).read_text(), source)
+                code, codes, _ = check([(ROOT / "programs" / sample).read_text()], source)
                 key = hashlib.sha1(source.encode()).hexdigest()[:12]
                 found[key] = {
                     "chapter": path.stem,

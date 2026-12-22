@@ -7,11 +7,12 @@ V0112 a name that breaks the capital letter rule
 V0113 a case of a choice written with a dot
 V0114 a function called with a dot after a value
 V0116 an expression, a type or a block nested too deeply to read
+V0117 a program with more reactions, ports or rows of a `when` than the build can hold
 V0201 a name declared nowhere
 V0202 a name declared twice in one module
 V0203 a member used outside its module without `public`
 V0204 a `use` that names a single item
-V0205 a module whose name does not match the path of its file
+V0205 a module whose name does not match the path of its file, or one in the entry file
 V0206 a second module in one file
 V0207 a value outside a function, or an `owns` line, with no type
 V0208 a value with no `=` and nothing that says where its bytes come from
@@ -27,6 +28,8 @@ V0217 a value or a type that depends on itself
 V0218 a linear or sealed type built outside the module that declares it
 V0219 a ghost value read by code that runs
 V0220 a part of a value changed where the change would outlive a fault
+V0221 a warning: a function for any type, or one that takes functions, that nothing calls and nothing checks
+V0222 a warning: a range `0..(n -| 1)`, which still holds 0 when `n` is 0
 ## Branches and choices
 V0301 two rows that match one value
 V0302 a value that no row matches
@@ -55,7 +58,7 @@ V0427 a deadline not met
 V0428 the power limit of the project exceeded
 V0429 a journal that would wear out its flash within its lifetime
 ## Numbers and parameters
-V0501 a value whose range may not fit where it goes
+V0501 a value whose range may not fit where it goes, or a comparison that can never change
 V0502 a divisor that may be zero
 V0503 a shift by the width of the type or more
 V0504 an index that may be out of range
@@ -68,7 +71,7 @@ V0511 a call with the wrong number of arguments
 V0520 one value passed as `change` twice in a call
 V0521 a name used after `take` moved it
 V0522 a `change` parameter that holds no value when the function ends
-V0523 a value passed as `change` and used again in the same call
+V0523 a value passed as `change` and used again in the same call, or a list whose count changes in a loop over it
 ## Units, frames and age
 V0610 values of different units added or compared
 V0611 values of different frames mixed without a transform
@@ -77,6 +80,7 @@ V0620 a `fresh` value that may be too old
 V0701 a linear value still held when its path ends
 V0702 a `release` that can't give its parts back
 V0703 a linear value copied
+V0704 a buffer given back to a pool it did not come from, found at run time
 ## Recursion, function arguments and C
 V0801 recursion with no `decreases`
 V0802 a C function with no stack figure
@@ -95,11 +99,14 @@ V0907 a write to a `read` field
 V0908 a read of a `write` field
 V0909 a device written through a parameter that is only read
 V0910 two fields of a layout that overlap
+V0911 a read that changes the device, through a parameter that is not `change`
+V0912 arithmetic on an `addr`
+V0913 a field read straight through an `addr`
 V0914 a write to a field that shares its register with a flag that a read clears
-V0915 a pin or a device with two uses that can't both hold
+V0915 a pin with no mode, or a pin or a device with two uses that can't both hold
 ## DMA and outside data
 V1001 a buffer used while a DMA token holds it
-V1002 a DMA controller register used outside `DMA`
+V1002 a register of the DMA controller used outside the `DMA` module
 V1003 a DMA reaction with no circular transfer
 V1004 a DMA channel with no wire to the device
 V1005 a buffer in a region that no DMA channel reaches
@@ -115,9 +122,9 @@ V1106 a secret in the text of a `Log` call
 V1201 a library that uses a reserved register
 V1202 assembly outside a naked function
 V1203 an instruction the target does not allow
+V1204 an instruction of an `asm` block that writes a register `touches` does not name
 V1301 a documentation tag above the wrong kind of thing
 V1401 a `kernel` on a target with no GPU
-V1402 a `kernel` that is not pure, holds a device, recurses or does not fit
 ## Reactors
 V1501 a reaction that touches the state of another reactor
 V1502 a raw interrupt that touches a plain value
@@ -141,8 +148,15 @@ V1603 an allocator that does not fit its region
 V1604 a build that does not reach its proof level
 V1605 a field of `build.ves` that the target does not take
 V1606 a watchdog that would reset the board, because a reactor it needs may not run in time
+V1609 a folder with no `build.ves`, a `build.ves` with no `Project`, or an entry file that is not there
+V1610 a flash region that starts where the vector table can't stand
 V1701 a generator that declares a name its caller did not give
 V1702 a build time call that runs out of steps
 V1703 a `check` that is false
 V1704 a call to a `consteval` function with a value known only at run time
 V1705 a `consteval` function that is not pure
+V1801 a journal field of a type that flash can't keep
+V1802 a journal that does not fit the sectors of its region
+V1803 a claim, a version or a `migrate` line of a journal in the wrong form
+V1804 a journal used with another region than its own, found at run time
+V1805 a commit that kept nothing and whose result nothing reads, found at run time

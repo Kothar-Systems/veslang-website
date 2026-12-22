@@ -102,14 +102,16 @@ height="40"></a>
 <h1>Journals</h1>
 <p class="about">A record in flash that survives power loss and knows its older versions.</p>
 <p>Settings kept in flash fail in two ways: the power goes during a write, or new firmware reads what old firmware wrote. A journal covers both.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Settings</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">2</span> <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Settings</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">2</span> <span class="op">{</span>
 </span><span class="ln">    gain<span class="op">:</span> <span class="type">fraction16</span> <span class="op">=</span> <span class="num">0.5</span>
 </span><span class="ln">    limit<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">2000</span>
 </span><span class="ln">    <span class="kw">migrate</span> <span class="kw">from</span> <span class="num">1</span> <span class="op">{</span>
 </span><span class="ln">        limit <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>old<span class="op">.</span>limit <span class="op">*</span> <span class="num">40</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <p>The record lives in two slots, each with a sequence number and a CRC. A write cut short by a power loss leaves the other slot valid.</p>
 <p><code class="s">migrate from 1</code> runs at boot when the stored record was written by version 1. <code class="s">old</code> is that record. Here version 1 kept the limit in units of 40.</p>
 <h2 id="reading-and-writing"><a href="#reading-and-writing">Reading and writing</a></h2>
@@ -127,7 +129,7 @@ height="40"></a>
 </span><span class="ln">        <span class="type">Settings</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>settings<span class="op">,</span> storage<span class="op">)</span>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">Version 6 doesn't build this one yet.</p></figure>
+</span></code></pre></figure>
 <p><code class="s">Settings::recover</code> gives the newest valid slot, or the defaults when neither is valid. <code class="s">Settings::commit</code> writes at the line where you call it and nowhere else.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="units.html"><span>Previous</span>Units, frames and age</a>

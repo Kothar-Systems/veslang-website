@@ -27,7 +27,7 @@ There is no clock setup, no pin register and no main loop. The board module name
 A Ves build works out facts about the program and stops when one does not hold.
 
 - Every number has a range. A sum that may not fit its type stops the build, and the message gives the range.
-- Every peripheral, buffer and pin has one owner. Two reactors can't own the same UART.
+- Every peripheral, buffer and pin has one owner. Another reactor can't own the same UART or write to it.
 - Every branch covers every value. A `when` with a case missing names the case.
 - Every wait on hardware has a limit in cycles.
 - Cycles, stack and bytes are [limits](proofs.html#limits) you write beside the code, and a change that goes over one stops the build.

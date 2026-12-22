@@ -31,7 +31,7 @@ The compiler keeps off `r10` everywhere. `r9` gets a name and a type.
 A block of assembly stands only in a function marked `naked`, which has no entry or exit code of its own. It lists the registers it touches.
 
 ```ves
-stack_top: addr = 0x2001_C000
+stack_top: addr = 0x2001_BF00
 
 reset_stub() = never {
     asm touches sp {
