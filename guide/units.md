@@ -3,7 +3,7 @@
 
 ## What goes wrong in C
 
-To C a number is just a number, so pound seconds go into newton seconds without a word.
+To C a number is just a number, so pound seconds go into newton seconds with no warning.
 
 ```case orbiter
 ```

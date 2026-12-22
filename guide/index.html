@@ -41,16 +41,16 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html" aria-current="page">Introduction</a>
 <ul><li><a href="#what-the-build-checks">What the build checks</a></li><li><a href="#the-three-marks">The three marks</a></li><li><a href="#state-of-the-compiler">State of the compiler</a></li><li><a href="#reading-order">Reading order</a></li></ul></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -60,8 +60,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -72,22 +72,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -127,7 +127,7 @@ height="40"></a>
 <li>Cycles, stack and bytes are <a href="proofs.html#limits">limits</a> you write beside the code, and a change that goes over one stops the build.</li>
 </ul>
 <h2 id="the-three-marks"><a href="#the-three-marks">The three marks</a></h2>
-<p>Three marks carry every contract in Ves. You will meet them on types, functions and reactors.</p>
+<p>Every contract in Ves is written with one of three marks. You will meet them on types, functions and reactors.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -138,19 +138,19 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">?</code></td>
-<td>This must hold.</td>
-<td><code>type Speed: u16 ? 0..4000</code></td>
+<td data-in="Mark"><code class="s">?</code></td>
+<td data-in="Meaning">This must hold.</td>
+<td data-in="Example"><code>type Speed: u16 ? 0..4000</code></td>
 </tr>
 <tr>
-<td><code class="s">!</code></td>
-<td>The function promises this about its result.</td>
-<td><code>scale(level: Percent, full: u16) = u16 ! 0..full</code></td>
+<td data-in="Mark"><code class="s">!</code></td>
+<td data-in="Meaning">The function promises this about its result.</td>
+<td data-in="Example"><code>scale(level: Percent, full: u16) = u16 ! 0..full</code></td>
 </tr>
 <tr>
-<td><code class="s">$</code></td>
-<td>How this is built, placed and checked.</td>
-<td><code class="s">$ { region iram }</code></td>
+<td data-in="Mark"><code class="s">$</code></td>
+<td data-in="Meaning">How this is built, placed and checked.</td>
+<td data-in="Example"><code class="s">$ { region iram }</code></td>
 </tr>
 </tbody>
 </table></div>

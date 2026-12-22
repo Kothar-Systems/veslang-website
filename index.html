@@ -111,7 +111,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 <div class="wrap ask">
 <div>
 <h2>A wait with no end</h2>
-<p>The sensor never answers, so the kettle stays on. GCC doesn't say a word.</p>
+<p>The sensor never answers, so the kettle stays on. GCC gives no warning.</p>
 </div>
 <p class="reading" aria-hidden="true"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
 </div>
@@ -257,7 +257,7 @@ Orbiter</a>.</p>
 </span><span class="ln hit">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, without a word.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
 <p class="note">Both programs have to share this one description of the file. Ves can't see a wrong unit
 in the file itself.</p>
 </div>
@@ -268,8 +268,8 @@ in the file itself.</p>
 <div class="wrap ask">
 <div>
 <h2>A length nobody checked</h2>
-<p>You send 4 letters and say you sent 32. The server believes you, and sends back whatever came next in
-memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
+<p>You send 4 letters and say you sent 32. The server uses your 32 and sends back whatever came next
+in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </div>
 </div>
 <div class="wrap after">

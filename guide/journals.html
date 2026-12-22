@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="A record in flash that survives power loss and knows its older versions.">
+<meta name="description" content="A record in flash that survives power loss and can read its older versions.">
 <meta property="og:title" content="Journals, Ves guide">
-<meta property="og:description" content="A record in flash that survives power loss and knows its older versions.">
+<meta property="og:description" content="A record in flash that survives power loss and can read its older versions.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
 <title>Journals, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -72,22 +72,22 @@ height="40"></a>
 <ul><li><a href="#reading-and-writing">Reading and writing</a></li></ul></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -100,7 +100,7 @@ height="40"></a>
 </aside>
 <main id="main">
 <h1>Journals</h1>
-<p class="about">A record in flash that survives power loss and knows its older versions.</p>
+<p class="about">A record in flash that survives power loss and can read its older versions.</p>
 <p>Settings kept in flash fail in two ways: the power goes during a write, or new firmware reads what old firmware wrote. A journal covers both.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">

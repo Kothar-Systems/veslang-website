@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -71,14 +71,14 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html" aria-current="page">A button and a light</a>
 <ul><li><a href="#the-button">The button</a></li><li><a href="#the-light">The light</a></li><li><a href="#the-test">The test</a></li></ul></li>
 <li><a href="program-motor.html">A motor loop</a></li>
@@ -86,8 +86,8 @@ height="40"></a>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -239,7 +239,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>The build turns on the clock of each port and sets the pins up before <code class="s">on start</code>. There's no pull-up setting yet, so the button needs its own resistor. Nobody has run this on a physical board yet.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
-<p><code class="s">button.ves</code> knows nothing about pins, so this program runs it on Linux. It needs a project of its own: type <code class="s">ves new button_test</code>, copy <code class="s">button.ves</code> into its <code class="s">src</code>, and put this in its <code class="s">src/main.ves</code>. Each number in <code class="s">runs</code> is a count of readings, and the level flips after each one. The short runs are the bounce.</p>
+<p><code class="s">button.ves</code> names no pins, so this program runs it on Linux. It needs a project of its own: type <code class="s">ves new button_test</code>, copy <code class="s">button.ves</code> into its <code class="s">src</code>, and put this in its <code class="s">src/main.ves</code>. Each number in <code class="s">runs</code> is a count of readings, and the level flips after each one. The short runs are the bounce.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Button</span>
 </span><span class="ln">
 </span><span class="ln">runs<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>

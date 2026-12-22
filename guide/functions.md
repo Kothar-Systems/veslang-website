@@ -44,7 +44,7 @@ trimmed(copy entry: MemoryEntry) = MemoryEntry {
 
 `trimmed` shortens its own copy, and the caller's entry stays as it was.
 
-One value can't be passed as `change` and used again in the same call, so a function never sees a value move under it:
+One value can't be passed as `change` and used again in the same call, so a value never changes while a function uses it:
 
 ```ves stop=V0523:9
 add_to(change total: u32, step: u32) = none {

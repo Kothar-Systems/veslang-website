@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -60,8 +60,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -72,22 +72,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -175,9 +175,9 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><p class="stop">The build stops on line 8 with <a href="../guide/errors.html#V0302">V0302</a>, a value that no row matches.</p></figure>
-<p><code class="s">_</code> covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then points at every <code class="s">when</code> that must answer it.</p>
+<p><code class="s">_</code> covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then stops at every <code class="s">when</code> that has no row for it.</p>
 <h2 id="several-values-at-once"><a href="#several-values-at-once">Several values at once</a></h2>
-<p>A tuple turns a state machine into a table.</p>
+<p>With a tuple, a state machine is written as a table.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Event</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln">    <span class="type">Start</span>
 </span><span class="ln">    <span class="type">Locked</span>
@@ -214,40 +214,40 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">0</code>, <code class="s">true</code></td>
-<td>That value.</td>
+<td data-in="Pattern"><code class="s">0</code>, <code class="s">true</code></td>
+<td data-in="Matches">That value.</td>
 </tr>
 <tr>
-<td><code class="s">1..9</code></td>
-<td>A range, both ends included.</td>
+<td data-in="Pattern"><code class="s">1..9</code></td>
+<td data-in="Matches">A range, both ends included.</td>
 </tr>
 <tr>
-<td><code class="s">Hot</code>, <code class="s">Run(speed)</code></td>
-<td>A case, and the value it carries.</td>
+<td data-in="Pattern"><code class="s">Hot</code>, <code class="s">Run(speed)</code></td>
+<td data-in="Matches">A case, and the value it carries.</td>
 </tr>
 <tr>
-<td><code class="s">name</code></td>
-<td>Anything, and binds it.</td>
+<td data-in="Pattern"><code class="s">name</code></td>
+<td data-in="Matches">Anything, and binds it.</td>
 </tr>
 <tr>
-<td><code class="s">^last</code></td>
-<td>The value that <code class="s">last</code> already holds.</td>
+<td data-in="Pattern"><code class="s">^last</code></td>
+<td data-in="Matches">The value that <code class="s">last</code> already holds.</td>
 </tr>
 <tr>
-<td><code class="s">_</code></td>
-<td>Anything.</td>
+<td data-in="Pattern"><code class="s">_</code></td>
+<td data-in="Matches">Anything.</td>
 </tr>
 <tr>
-<td><code class="s">(a, b)</code></td>
-<td>A tuple.</td>
+<td data-in="Pattern"><code class="s">(a, b)</code></td>
+<td data-in="Matches">A tuple.</td>
 </tr>
 <tr>
-<td><code class="s">Window { low, high }</code></td>
-<td>A record or layout, by field name.</td>
+<td data-in="Pattern"><code class="s">Window { low, high }</code></td>
+<td data-in="Matches">A record or layout, by field name.</td>
 </tr>
 <tr>
-<td><code class="s">[first, ..rest]</code></td>
-<td>An array, and what follows.</td>
+<td data-in="Pattern"><code class="s">[first, ..rest]</code></td>
+<td data-in="Matches">An array, and what follows.</td>
 </tr>
 </tbody>
 </table></div>

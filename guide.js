@@ -39,7 +39,9 @@
   function fit() {
     tables.forEach(function (table) {
       table.classList.remove("fold");
-      table.classList.toggle("fold", table.offsetWidth > table.parentNode.clientWidth);
+      var last = table.querySelector("td:last-child");
+      var tight = last !== null && last.offsetWidth < 130;
+      table.classList.toggle("fold", tight || table.offsetWidth > table.parentNode.clientWidth);
     });
   }
   window.addEventListener("resize", fit);

@@ -24,7 +24,7 @@ reserve r10
 reserve r9 as frame_base: addr
 ```
 
-The compiler keeps off `r10` everywhere. `r9` gets a name and a type.
+The compiler never uses `r10`. `r9` gets a name and a type.
 
 ## Assembly
 

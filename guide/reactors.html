@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html" aria-current="page">Reactors</a>
@@ -72,22 +72,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -195,24 +195,24 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">owns</code></td>
-<td>Takes a device, pin, region or DMA channel. One reactor owns each.</td>
+<td data-in="Line"><code class="s">owns</code></td>
+<td data-in="What it does">Takes a device, pin, region or DMA channel. One reactor owns each.</td>
 </tr>
 <tr>
-<td><code class="s">var</code></td>
-<td>State that lasts between reactions.</td>
+<td data-in="Line"><code class="s">var</code></td>
+<td data-in="What it does">State that lasts between reactions.</td>
 </tr>
 <tr>
-<td><code class="s">input</code>, <code class="s">output</code></td>
-<td>Ports for messages.</td>
+<td data-in="Line"><code class="s">input</code>, <code class="s">output</code></td>
+<td data-in="What it does">Ports for messages.</td>
 </tr>
 <tr>
-<td><code class="s">?</code></td>
-<td>A rule that must hold after every reaction.</td>
+<td data-in="Line"><code class="s">?</code></td>
+<td data-in="What it does">A rule that must hold after every reaction.</td>
 </tr>
 <tr>
-<td><code class="s">on</code></td>
-<td>A reaction.</td>
+<td data-in="Line"><code class="s">on</code></td>
+<td data-in="What it does">A reaction.</td>
 </tr>
 </tbody>
 </table></div>
@@ -243,34 +243,34 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">on start</code></td>
-<td>At boot, and after each restart.</td>
+<td data-in="Trigger"><code class="s">on start</code></td>
+<td data-in="Runs">At boot, and after each restart.</td>
 </tr>
 <tr>
-<td><code class="s">on every 1ms</code></td>
-<td>On a timer.</td>
+<td data-in="Trigger"><code class="s">on every 1ms</code></td>
+<td data-in="Runs">On a timer.</td>
 </tr>
 <tr>
-<td><code class="s">on interrupt usart1</code></td>
-<td>On an interrupt line.</td>
+<td data-in="Trigger"><code class="s">on interrupt usart1</code></td>
+<td data-in="Runs">On an interrupt line.</td>
 </tr>
 <tr>
-<td><code>on input commands(command)</code></td>
-<td>When a message arrives.</td>
+<td data-in="Trigger"><code>on input commands(command)</code></td>
+<td data-in="Runs">When a message arrives.</td>
 </tr>
 <tr>
-<td><code class="s">on dma half ring(lower)</code></td>
-<td>When DMA has filled the first half of a buffer.</td>
+<td data-in="Trigger"><code class="s">on dma half ring(lower)</code></td>
+<td data-in="Runs">When DMA has filled the first half of a buffer.</td>
 </tr>
 <tr>
-<td><code class="s">on dma full ring(upper)</code></td>
-<td>When DMA has filled the second half.</td>
+<td data-in="Trigger"><code class="s">on dma full ring(upper)</code></td>
+<td data-in="Runs">When DMA has filled the second half.</td>
 </tr>
 </tbody>
 </table></div>
 <p>The reactions of one reactor never overlap, so state needs no protection.</p>
 <h2 id="ports"><a href="#ports">Ports</a></h2>
-<p>Reactors talk by sending values.</p>
+<p>Reactors send each other values.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Source</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">output</span> levels<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln">

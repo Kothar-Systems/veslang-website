@@ -290,45 +290,47 @@ def count():
 MATH = rows_of("math.json")
 
 
+def math_kind(row):
+    """The name of a library as a column says it."""
+    library = row["mode"].removeprefix("GCC -O2, ")
+    return "Ves" if row["language"] == "Ves" else f'{row["language"]}, {library}'
+
+
 def math_functions():
-    """Rows of a function and a library with its wrong answers and its largest miss."""
-    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>Library</th>']
-    out += [f'<th class="num">{head}</th>' for head in ("Wrong", "Inputs", "Miss")]
+    """One row for each function on x86-64, with the wrong answers and inputs of each library."""
+    rows = [r for r in MATH if r["platform"] == "x86-64" and "wrong" in r]
+    kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
+    out += [f'<th class="num">{kind}, wrong</th><th class="num">Inputs</th>' for kind in kinds]
     out.append("</tr>")
-    seen = set()
-    for r in MATH:
-        name = (r["job"], r["language"], r["mode"])
-        if "ulp" not in r or name in seen:
-            continue
-        seen.add(name)
-        wrong = number(r["wrong"]) if "wrong" in r else ""
-        inputs = number(r["inputs"]) if "inputs" in r else ""
-        out.append(
-            f"<tr><td>{r.get('title', r['job'])}</td><td>{r['language']}, {r['mode']}</td>"
-            f'<td class="num">{wrong}</td><td class="num">{inputs}</td>'
-            f'<td class="num">{r["ulp"]:.3g}</td></tr>'
-        )
+    for title in dict.fromkeys(r["title"] for r in rows):
+        here = {math_kind(r): r for r in rows if r["title"] == title}
+        low = min(r["wrong"] / r["inputs"] for r in here.values())
+        out.append(f"<tr><td>{title}</td>")
+        for kind in kinds:
+            r = here.get(kind)
+            mark = "num low" if r and r["wrong"] / r["inputs"] == low else "num"
+            wrong, inputs = (number(r["wrong"]), number(r["inputs"])) if r else ("", "")
+            out.append(f'<td class="{mark}">{wrong}</td><td class="num">{inputs}</td>')
+        out.append("</tr>")
     return "".join(out) + "</table></div>"
 
 
 def math_work():
-    """Rows of a function on a platform with the work of one call in each library."""
+    """One row for each function counted on Thumb, with the instructions of one call."""
     rows = [r for r in MATH if work(r) is not None]
-    kinds = list(dict.fromkeys((r["language"], r["mode"]) for r in rows))
-    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>Platform</th>']
-    out += [f'<th class="num">{language}, {mode}</th>' for language, mode in kinds]
+    kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
+    out += [f'<th class="num">{kind}</th>' for kind in kinds]
     out.append("</tr>")
-    for job, platform in dict.fromkeys((r["job"], r["platform"]) for r in rows):
-        same = [r for r in rows if (r["job"], r["platform"]) == (job, platform)]
-        here = {(r["language"], r["mode"]): r for r in same}
-        first = next(iter(here.values()))
-        where = PLATFORMS.get(platform, platform)
-        out.append(f"<tr><td>{first.get('title', job)}</td><td>{where}</td>")
+    for title in dict.fromkeys(r["title"] for r in rows):
+        here = {math_kind(r): r for r in rows if r["title"] == title}
         low = min(work(r) for r in here.values())
+        out.append(f"<tr><td>{title}</td>")
         for kind in kinds:
             r = here.get(kind)
             mark = "num low" if r and work(r) == low else "num"
-            out.append(f'<td class="{mark}">{number(work(r)) if r else ""}</td>')
+            out.append(f'<td class="{mark}">{round(work(r)) if r else ""}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
 

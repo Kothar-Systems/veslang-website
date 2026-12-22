@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -71,23 +71,23 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html" aria-current="page">Commands</a>
 <ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -112,56 +112,56 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">ves check blinky</code></td>
-<td>Finds types and proofs. Writes no code.</td>
+<td data-in="Command"><code class="s">ves check blinky</code></td>
+<td data-in="What it does">Finds types and proofs. Writes no code.</td>
 </tr>
 <tr>
-<td><code class="s">ves build blinky</code></td>
-<td>Writes the program to <code class="s">blinky/build/program</code>.</td>
+<td data-in="Command"><code class="s">ves build blinky</code></td>
+<td data-in="What it does">Writes the program to <code class="s">blinky/build/program</code>.</td>
 </tr>
 <tr>
-<td><code class="s">ves run hello</code></td>
-<td>Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU.</td>
+<td data-in="Command"><code class="s">ves run hello</code></td>
+<td data-in="What it does">Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU.</td>
 </tr>
 <tr>
-<td><code class="s">ves fmt blinky</code></td>
-<td>Writes each file in the one layout Ves has. <code class="s">ves fmt -</code> does the same for its input.</td>
+<td data-in="Command"><code class="s">ves fmt blinky</code></td>
+<td data-in="What it does">Writes each file in the one layout Ves has. <code class="s">ves fmt -</code> does the same for its input.</td>
 </tr>
 <tr>
-<td><code class="s">ves show hex hex_digit</code></td>
-<td>Prints the intermediate code of a function.</td>
+<td data-in="Command"><code class="s">ves show hex hex_digit</code></td>
+<td data-in="What it does">Prints the intermediate code of a function.</td>
 </tr>
 <tr>
-<td><code>ves show rows hex --function hex_digit</code></td>
-<td>Prints each <code class="s">when</code> of a function and the values its last row takes.</td>
+<td data-in="Command"><code>ves show rows hex <span class="s">--function</span> hex_digit</code></td>
+<td data-in="What it does">Prints each <code class="s">when</code> of a function and the values its last row takes.</td>
 </tr>
 <tr>
-<td><code>ves show stack hex --function hex_digit</code></td>
-<td>Prints the deepest way down from a function, with the bytes each one holds.</td>
+<td data-in="Command"><code>ves show stack hex <span class="s">--function</span> hex_digit</code></td>
+<td data-in="What it does">Prints the deepest way down from a function, with the bytes each one holds.</td>
 </tr>
 <tr>
-<td><code>ves show layout console --function start_usart</code></td>
-<td>Prints where each field lies in the types a function works with.</td>
+<td data-in="Command"><code>ves show layout console <span class="s">--function</span> start_usart</code></td>
+<td data-in="What it does">Prints where each field lies in the types a function works with.</td>
 </tr>
 <tr>
-<td><code class="s">ves value limits.ves</code></td>
-<td>Prints the values of a file as JSON. <code class="s">limit: u16 = 1000</code> gives <code class="s">{"limit":1000}</code>.</td>
+<td data-in="Command"><code class="s">ves value limits.ves</code></td>
+<td data-in="What it does">Prints the values of a file as JSON. <code class="s">limit: u16 = 1000</code> gives <code class="s">{"limit":1000}</code>.</td>
 </tr>
 <tr>
-<td><code class="s">ves report blinky</code></td>
-<td>Prints memory, stack, and the bytes and cycles of each function.</td>
+<td data-in="Command"><code class="s">ves report blinky</code></td>
+<td data-in="What it does">Prints memory, stack, and the bytes and cycles of each function.</td>
 </tr>
 <tr>
-<td><code>ves new blinky FeatherF405</code></td>
-<td>Makes a project that builds at once.</td>
+<td data-in="Command"><code>ves new blinky FeatherF405</code></td>
+<td data-in="What it does">Makes a project that builds at once.</td>
 </tr>
 <tr>
-<td><code class="s">ves explain V0302</code></td>
-<td>Says what an error code means.</td>
+<td data-in="Command"><code class="s">ves explain V0302</code></td>
+<td data-in="What it does">Says what an error code means.</td>
 </tr>
 <tr>
-<td><code class="s">ves serve</code></td>
-<td>Answers an editor.</td>
+<td data-in="Command"><code class="s">ves serve</code></td>
+<td data-in="What it does">Answers an editor.</td>
 </tr>
 </tbody>
 </table></div>
@@ -177,36 +177,36 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">ves test</code></td>
-<td>Run tests on this machine in simulated time.</td>
+<td data-in="Command"><code class="s">ves test</code></td>
+<td data-in="What it will do">Run tests on this machine in simulated time.</td>
 </tr>
 <tr>
-<td><code class="s">ves costs</code></td>
-<td>Write measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
+<td data-in="Command"><code class="s">ves costs</code></td>
+<td data-in="What it will do">Write measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
 </tr>
 <tr>
-<td><code class="s">ves debug</code></td>
-<td>Open the debugger on the board.</td>
+<td data-in="Command"><code class="s">ves debug</code></td>
+<td data-in="What it will do">Open the debugger on the board.</td>
 </tr>
 <tr>
-<td><code class="s">ves trace</code></td>
-<td>Record timestamped inputs from a board.</td>
+<td data-in="Command"><code class="s">ves trace</code></td>
+<td data-in="What it will do">Record timestamped inputs from a board.</td>
 </tr>
 <tr>
-<td><code class="s">ves replay crash.bin</code></td>
-<td>Run a trace or a crash record again on this machine.</td>
+<td data-in="Command"><code class="s">ves replay crash.bin</code></td>
+<td data-in="What it will do">Run a trace or a crash record again on this machine.</td>
 </tr>
 <tr>
-<td><code class="s">ves import STM32F405.svd</code></td>
-<td>Write a chip module from an SVD file.</td>
+<td data-in="Command"><code class="s">ves import STM32F405.svd</code></td>
+<td data-in="What it will do">Write a chip module from an SVD file.</td>
 </tr>
 <tr>
-<td><code class="s">ves export Packet elixir</code></td>
-<td>Write a decoder for a layout in Elixir, Python, C or Wireshark.</td>
+<td data-in="Command"><code class="s">ves export Packet elixir</code></td>
+<td data-in="What it will do">Write a decoder for a layout in Elixir, Python, C or Wireshark.</td>
 </tr>
 <tr>
-<td><code class="s">ves report --since last</code></td>
-<td>Print what changed since the last build.</td>
+<td data-in="Command"><code class="s">ves report --since last</code></td>
+<td data-in="What it will do">Print what changed since the last build.</td>
 </tr>
 </tbody>
 </table></div>

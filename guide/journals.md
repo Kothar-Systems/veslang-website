@@ -1,5 +1,5 @@
 # Journals
-> A record in flash that survives power loss and knows its older versions.
+> A record in flash that survives power loss and can read its older versions.
 
 Settings kept in flash fail in two ways: the power goes during a write, or new firmware reads what old firmware wrote. A journal covers both.
 

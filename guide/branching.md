@@ -47,11 +47,11 @@ rank(state: LinkState) = u8 {
 }
 ```
 
-`_` covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then points at every `when` that must answer it.
+`_` covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then stops at every `when` that has no row for it.
 
 ## Several values at once
 
-A tuple turns a state machine into a table.
+With a tuple, a state machine is written as a table.
 
 ```ves
 type Event: choice -> u8 {

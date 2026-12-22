@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -71,22 +71,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -111,52 +111,52 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">Maybe&lt;T&gt;</code></td>
-<td><code class="s">Some(value)</code> or <code class="s">Nothing</code>.</td>
+<td data-in="Type"><code class="s">Maybe&lt;T&gt;</code></td>
+<td data-in="What it is"><code class="s">Some(value)</code> or <code class="s">Nothing</code>.</td>
 </tr>
 <tr>
-<td><code class="s">Checked&lt;T&gt;</code></td>
-<td><code class="s">Ok(value)</code> or <code class="s">Bad(fault)</code>.</td>
+<td data-in="Type"><code class="s">Checked&lt;T&gt;</code></td>
+<td data-in="What it is"><code class="s">Ok(value)</code> or <code class="s">Bad(fault)</code>.</td>
 </tr>
 <tr>
-<td><code class="s">Waited&lt;T&gt;</code></td>
-<td><code class="s">Done(value)</code> or <code class="s">Late</code>.</td>
+<td data-in="Type"><code class="s">Waited&lt;T&gt;</code></td>
+<td data-in="What it is"><code class="s">Done(value)</code> or <code class="s">Late</code>.</td>
 </tr>
 <tr>
-<td><code class="s">Pool&lt;T, n&gt;</code></td>
-<td>A fixed store of <code class="s">n</code> items.</td>
+<td data-in="Type"><code class="s">Pool&lt;T, n&gt;</code></td>
+<td data-in="What it is">A fixed store of <code class="s">n</code> items.</td>
 </tr>
 <tr>
-<td><code class="s">Bounded&lt;T, n&gt;</code></td>
-<td>An array of at most <code class="s">n</code> items, with a count.</td>
+<td data-in="Type"><code class="s">Bounded&lt;T, n&gt;</code></td>
+<td data-in="What it is">An array of at most <code class="s">n</code> items, with a count.</td>
 </tr>
 <tr>
-<td><code class="s">Region</code></td>
-<td>A stretch of memory a function may read or write.</td>
+<td data-in="Type"><code class="s">Region</code></td>
+<td data-in="What it is">A stretch of memory a function may read or write.</td>
 </tr>
 <tr>
-<td><code class="s">Allocator</code></td>
-<td>The one source of memory sized at run time.</td>
+<td data-in="Type"><code class="s">Allocator</code></td>
+<td data-in="What it is">The one source of memory sized at run time.</td>
 </tr>
 <tr>
-<td><code class="s">Stack</code></td>
-<td>A stack carved from a region.</td>
+<td data-in="Type"><code class="s">Stack</code></td>
+<td data-in="What it is">A stack carved from a region.</td>
 </tr>
 <tr>
-<td><code class="s">Core</code>, <code class="s">Clock</code>, <code class="s">IOPorts</code></td>
-<td>Parts of the processor.</td>
+<td data-in="Type"><code class="s">Core</code>, <code class="s">Clock</code>, <code class="s">IOPorts</code></td>
+<td data-in="What it is">Parts of the processor.</td>
 </tr>
 <tr>
-<td><code class="s">Pin</code>, <code class="s">SPI</code>, <code class="s">PWM</code></td>
-<td>Devices.</td>
+<td data-in="Type"><code class="s">Pin</code>, <code class="s">SPI</code>, <code class="s">PWM</code></td>
+<td data-in="What it is">Devices.</td>
 </tr>
 <tr>
-<td><code class="s">DMAChannel</code>, <code class="s">DMAToken</code></td>
-<td>A DMA channel, and a transfer in flight.</td>
+<td data-in="Type"><code class="s">DMAChannel</code>, <code class="s">DMAToken</code></td>
+<td data-in="What it is">A DMA channel, and a transfer in flight.</td>
 </tr>
 <tr>
-<td><code class="s">Transform&lt;a, b&gt;</code>, <code class="s">vector3</code></td>
-<td>A change of frame, and a vector in one.</td>
+<td data-in="Type"><code class="s">Transform&lt;a, b&gt;</code>, <code class="s">vector3</code></td>
+<td data-in="What it is">A change of frame, and a vector in one.</td>
 </tr>
 </tbody>
 </table></div>
@@ -170,60 +170,60 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">wrap(x, T)</code> <code class="s">clamp(x, T)</code> <code class="s">bits(x, T)</code></td>
-<td>Convert a number.</td>
+<td data-in="Function"><code class="s">wrap(x, T)</code> <code class="s">clamp(x, T)</code> <code class="s">bits(x, T)</code></td>
+<td data-in="What it does">Convert a number.</td>
 </tr>
 <tr>
-<td><code class="s">length(view)</code></td>
-<td>The count of a view.</td>
+<td data-in="Function"><code class="s">length(view)</code></td>
+<td data-in="What it does">The count of a view.</td>
 </tr>
 <tr>
-<td><code class="s">map(list, f)</code></td>
-<td>An array of the results.</td>
+<td data-in="Function"><code class="s">map(list, f)</code></td>
+<td data-in="What it does">An array of the results.</td>
 </tr>
 <tr>
-<td><code class="s">each(list, f)</code></td>
-<td>Runs <code class="s">f</code> for its effect.</td>
+<td data-in="Function"><code class="s">each(list, f)</code></td>
+<td data-in="What it does">Runs <code class="s">f</code> for its effect.</td>
 </tr>
 <tr>
-<td><code class="s">reduce(list, first, f)</code></td>
-<td>Carries a total through the list.</td>
+<td data-in="Function"><code class="s">reduce(list, first, f)</code></td>
+<td data-in="What it does">Carries a total through the list.</td>
 </tr>
 <tr>
-<td><code class="s">keep(list, f)</code></td>
-<td>The items where <code class="s">f</code> holds, in a <code class="s">Bounded</code>.</td>
+<td data-in="Function"><code class="s">keep(list, f)</code></td>
+<td data-in="What it does">The items where <code class="s">f</code> holds, in a <code class="s">Bounded</code>.</td>
 </tr>
 <tr>
-<td><code class="s">find(list, f)</code></td>
-<td>The first item where <code class="s">f</code> holds, as a <code class="s">Maybe</code>.</td>
+<td data-in="Function"><code class="s">find(list, f)</code></td>
+<td data-in="What it does">The first item where <code class="s">f</code> holds, as a <code class="s">Maybe</code>.</td>
 </tr>
 <tr>
-<td><code class="s">any</code> <code class="s">all</code> <code class="s">count</code></td>
-<td>Test the items.</td>
+<td data-in="Function"><code class="s">any</code> <code class="s">all</code> <code class="s">count</code></td>
+<td data-in="What it does">Test the items.</td>
 </tr>
 <tr>
-<td><code class="s">sum</code> <code class="s">min</code> <code class="s">max</code></td>
-<td>Of a list. <code class="s">min(a, b)</code> and <code class="s">max(a, b)</code> take two values.</td>
+<td data-in="Function"><code class="s">sum</code> <code class="s">min</code> <code class="s">max</code></td>
+<td data-in="What it does">Of a list. <code class="s">min(a, b)</code> and <code class="s">max(a, b)</code> take two values.</td>
 </tr>
 <tr>
-<td><code class="s">zip</code> <code class="s">enumerate</code></td>
-<td>Pair items with another list, or with their index.</td>
+<td data-in="Function"><code class="s">zip</code> <code class="s">enumerate</code></td>
+<td data-in="What it does">Pair items with another list, or with their index.</td>
 </tr>
 <tr>
-<td><code class="s">send(port, value)</code></td>
-<td>Puts a value on an output port.</td>
+<td data-in="Function"><code class="s">send(port, value)</code></td>
+<td data-in="What it does">Puts a value on an output port.</td>
 </tr>
 <tr>
-<td><code class="s">validate(value)</code></td>
-<td>Accepts an untrusted value.</td>
+<td data-in="Function"><code class="s">validate(value)</code></td>
+<td data-in="What it does">Accepts an untrusted value.</td>
 </tr>
 <tr>
-<td><code class="s">declassify(value)</code></td>
-<td>Lets a secret out.</td>
+<td data-in="Function"><code class="s">declassify(value)</code></td>
+<td data-in="What it does">Lets a secret out.</td>
 </tr>
 <tr>
-<td><code class="s">fields(shape)</code></td>
-<td>The fields of a record or layout, during the build.</td>
+<td data-in="Function"><code class="s">fields(shape)</code></td>
+<td data-in="What it does">The fields of a record or layout, during the build.</td>
 </tr>
 </tbody>
 </table></div>
@@ -237,56 +237,56 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">Log</code></td>
-<td><code class="s">info</code> <code class="s">warn</code> <code class="s">error</code></td>
+<td data-in="Module"><code class="s">Log</code></td>
+<td data-in="Members"><code class="s">info</code> <code class="s">warn</code> <code class="s">error</code></td>
 </tr>
 <tr>
-<td><code class="s">GPIO</code></td>
-<td><code class="s">high</code> <code class="s">low</code> <code class="s">toggle</code> <code class="s">read</code></td>
+<td data-in="Module"><code class="s">GPIO</code></td>
+<td data-in="Members"><code class="s">high</code> <code class="s">low</code> <code class="s">toggle</code> <code class="s">read</code></td>
 </tr>
 <tr>
-<td><code class="s">ADC</code></td>
-<td><code class="s">start</code> <code class="s">read</code></td>
+<td data-in="Module"><code class="s">ADC</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">read</code></td>
 </tr>
 <tr>
-<td><code class="s">Encoder</code></td>
-<td><code class="s">start</code> <code class="s">moved</code></td>
+<td data-in="Module"><code class="s">Encoder</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">moved</code></td>
 </tr>
 <tr>
-<td><code class="s">Button</code></td>
-<td><code class="s">open</code> <code class="s">step</code></td>
+<td data-in="Module"><code class="s">Button</code></td>
+<td data-in="Members"><code class="s">open</code> <code class="s">step</code></td>
 </tr>
 <tr>
-<td><code class="s">SoftwareWatchdog</code></td>
-<td><code class="s">watch</code> <code class="s">report</code> <code class="s">end_period</code></td>
+<td data-in="Module"><code class="s">SoftwareWatchdog</code></td>
+<td data-in="Members"><code class="s">watch</code> <code class="s">report</code> <code class="s">end_period</code></td>
 </tr>
 <tr>
-<td><code class="s">Atomic</code></td>
-<td><code class="s">add</code> <code class="s">swap</code></td>
+<td data-in="Module"><code class="s">Atomic</code></td>
+<td data-in="Members"><code class="s">add</code> <code class="s">swap</code></td>
 </tr>
 <tr>
-<td><code class="s">DMA</code></td>
-<td><code class="s">start</code> <code class="s">abort</code> <code class="s">circular</code></td>
+<td data-in="Module"><code class="s">DMA</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">abort</code> <code class="s">circular</code></td>
 </tr>
 <tr>
-<td><code class="s">Memory</code></td>
-<td><code class="s">read</code> <code class="s">read_at</code> <code class="s">read_bytes</code> <code class="s">read_array</code> <code class="s">view</code> <code class="s">write</code> <code class="s">fill_after</code></td>
+<td data-in="Module"><code class="s">Memory</code></td>
+<td data-in="Members"><code class="s">read</code> <code class="s">read_at</code> <code class="s">read_bytes</code> <code class="s">read_array</code> <code class="s">view</code> <code class="s">write</code> <code class="s">fill_after</code></td>
 </tr>
 <tr>
-<td><code class="s">Boot</code></td>
-<td><code class="s">entry</code> <code class="s">jump</code> <code class="s">halt</code> <code class="s">startup</code></td>
+<td data-in="Module"><code class="s">Boot</code></td>
+<td data-in="Members"><code class="s">entry</code> <code class="s">jump</code> <code class="s">halt</code> <code class="s">startup</code></td>
 </tr>
 <tr>
-<td><code class="s">CPU</code></td>
-<td><code class="s">on_stack</code></td>
+<td data-in="Module"><code class="s">CPU</code></td>
+<td data-in="Members"><code class="s">on_stack</code></td>
 </tr>
 <tr>
-<td><code class="s">Linux</code></td>
-<td><code class="s">write</code> <code class="s">exit</code></td>
+<td data-in="Module"><code class="s">Linux</code></td>
+<td data-in="Members"><code class="s">write</code> <code class="s">exit</code></td>
 </tr>
 <tr>
-<td><code class="s">Arm</code>, <code class="s">X86</code></td>
-<td>One function for each instruction.</td>
+<td data-in="Module"><code class="s">Arm</code>, <code class="s">X86</code></td>
+<td data-in="Members">One function for each instruction.</td>
 </tr>
 </tbody>
 </table></div>
@@ -306,36 +306,36 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td>Hashes</td>
-<td><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">AsconHash256</code></td>
+<td data-in="Part">Hashes</td>
+<td data-in="Modules"><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">AsconHash256</code></td>
 </tr>
 <tr>
-<td>Codes and keys</td>
-<td><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">Poly1305</code></td>
+<td data-in="Part">Codes and keys</td>
+<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">Poly1305</code></td>
 </tr>
 <tr>
-<td>Sealed messages</td>
-<td><code class="s">ChaCha20Poly1305</code> <code class="s">CCM</code> <code class="s">GCM</code> <code class="s">AsconAEAD128</code></td>
+<td data-in="Part">Sealed messages</td>
+<td data-in="Modules"><code class="s">ChaCha20Poly1305</code> <code class="s">CCM</code> <code class="s">GCM</code> <code class="s">AsconAEAD128</code></td>
 </tr>
 <tr>
-<td>Curves</td>
-<td><code class="s">X25519</code> <code class="s">Ed25519</code> <code class="s">ECDH</code> <code class="s">ECDSA</code></td>
+<td data-in="Part">Curves</td>
+<td data-in="Modules"><code class="s">X25519</code> <code class="s">Ed25519</code> <code class="s">ECDH</code> <code class="s">ECDSA</code></td>
 </tr>
 <tr>
-<td>Signatures that outlast a quantum computer</td>
-<td><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code>, for checking only</td>
+<td data-in="Part">Signatures that outlast a quantum computer</td>
+<td data-in="Modules"><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code>, for checking only</td>
 </tr>
 <tr>
-<td>Key exchange that outlasts one</td>
-<td><code class="s">MLKEM</code></td>
+<td data-in="Part">Key exchange that outlasts a quantum computer</td>
+<td data-in="Modules"><code class="s">MLKEM</code></td>
 </tr>
 <tr>
-<td>Links</td>
-<td><code class="s">Noise</code> <code class="s">OSCORE</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
+<td data-in="Part">Links</td>
+<td data-in="Modules"><code class="s">Noise</code> <code class="s">OSCORE</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
 </tr>
 <tr>
-<td>Firmware</td>
-<td><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
+<td data-in="Part">Firmware</td>
+<td data-in="Modules"><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
 </tr>
 </tbody>
 </table></div>

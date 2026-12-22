@@ -436,6 +436,7 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     )
     foot = FOOT.format(up=up, nav="\n".join(site_nav("", up).split("\n")[1:]))
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
+    body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
     tags = "".join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
     return head + labelled(body) + tags + foot
 

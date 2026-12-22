@@ -101,7 +101,7 @@ The reactions of one reactor never overlap, so state needs no protection.
 
 ## Ports
 
-Reactors talk by sending values.
+Reactors send each other values.
 
 ```ves
 reactor Source {

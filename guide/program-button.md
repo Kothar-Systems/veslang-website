@@ -21,7 +21,7 @@ The build turns on the clock of each port and sets the pins up before `on start`
 
 ## The test
 
-`button.ves` knows nothing about pins, so this program runs it on Linux. It needs a project of its own: type `ves new button_test`, copy `button.ves` into its `src`, and put this in its `src/main.ves`. Each number in `runs` is a count of readings, and the level flips after each one. The short runs are the bounce.
+`button.ves` names no pins, so this program runs it on Linux. It needs a project of its own: type `ves new button_test`, copy `button.ves` into its `src`, and put this in its `src/main.ves`. Each number in `runs` is a count of readings, and the level flips after each one. The short runs are the bounce.
 
 ```ves project=button file=programs/button/test.ves title=src/main.ves
 ```

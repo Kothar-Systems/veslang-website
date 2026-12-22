@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html" aria-current="page">Numbers</a>
 <ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#types">Types</a></li><li><a href="#every-result-has-a-range">Every result has a range</a></li><li><a href="#narrowing-with-a-branch">Narrowing with a branch</a></li><li><a href="#narrowing-with-a-conversion">Narrowing with a conversion</a></li><li><a href="#wrapping-and-saturating">Wrapping and saturating</a></li><li><a href="#division-shifts-and-bits">Division, shifts and bits</a></li></ul></li>
@@ -60,8 +60,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -72,22 +72,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -136,32 +136,32 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">u8</code> <code class="s">u16</code> <code class="s">u32</code> <code class="s">u64</code></td>
-<td>Whole numbers from 0.</td>
+<td data-in="Type"><code class="s">u8</code> <code class="s">u16</code> <code class="s">u32</code> <code class="s">u64</code></td>
+<td data-in="Holds">Whole numbers from 0.</td>
 </tr>
 <tr>
-<td><code class="s">i8</code> <code class="s">i16</code> <code class="s">i32</code> <code class="s">i64</code></td>
-<td>Whole numbers with a sign.</td>
+<td data-in="Type"><code class="s">i8</code> <code class="s">i16</code> <code class="s">i32</code> <code class="s">i64</code></td>
+<td data-in="Holds">Whole numbers with a sign.</td>
 </tr>
 <tr>
-<td><code class="s">usize</code> <code class="s">isize</code></td>
-<td>As wide as an address of the chip. Sizes, counts and indexes are <code class="s">usize</code>.</td>
+<td data-in="Type"><code class="s">usize</code> <code class="s">isize</code></td>
+<td data-in="Holds">As wide as an address of the chip. Sizes, counts and indexes are <code class="s">usize</code>.</td>
 </tr>
 <tr>
-<td><code class="s">fraction16</code> <code class="s">fraction32</code></td>
-<td>From -1 up to 1.</td>
+<td data-in="Type"><code class="s">fraction16</code> <code class="s">fraction32</code></td>
+<td data-in="Holds">From -1 up to 1.</td>
 </tr>
 <tr>
-<td><code class="s">fixed32</code></td>
-<td>16 bits before the point and 16 after.</td>
+<td data-in="Type"><code class="s">fixed32</code></td>
+<td data-in="Holds">16 bits before the point and 16 after.</td>
 </tr>
 <tr>
-<td><code class="s">f32</code> <code class="s">f64</code></td>
-<td>Floats, run on the chip's FPU.</td>
+<td data-in="Type"><code class="s">f32</code> <code class="s">f64</code></td>
+<td data-in="Holds">Floats, run on the chip's FPU.</td>
 </tr>
 <tr>
-<td><code class="s">bool</code></td>
-<td><code class="s">true</code> or <code class="s">false</code>.</td>
+<td data-in="Type"><code class="s">bool</code></td>
+<td data-in="Holds"><code class="s">true</code> or <code class="s">false</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -206,20 +206,20 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">x as T</code></td>
-<td>Checks that <code class="s">x</code> fits. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, the build stops when it can't prove that. At <code class="s">Flow</code> the program checks it as it runs, and faults if it doesn't fit.</td>
+<td data-in="Form"><code class="s">x as T</code></td>
+<td data-in="What it does">Checks that <code class="s">x</code> fits. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, the build stops when it can't prove that. At <code class="s">Flow</code> the program checks it as it runs, and faults if it doesn't fit.</td>
 </tr>
 <tr>
-<td><code class="s">wrap(x, T)</code></td>
-<td>Keeps the low bits that fit. In a type with a range it goes round the range, so with <code class="s">200..1000</code> it turns 100 into 901.</td>
+<td data-in="Form"><code class="s">wrap(x, T)</code></td>
+<td data-in="What it does">Keeps the low bits that fit. In a type with a range it goes round the range, so with <code class="s">200..1000</code> it turns 100 into 901.</td>
 </tr>
 <tr>
-<td><code class="s">clamp(x, T)</code></td>
-<td>Limits <code class="s">x</code> to the range of <code class="s">T</code>. Use it for a heater level or a duty.</td>
+<td data-in="Form"><code class="s">clamp(x, T)</code></td>
+<td data-in="What it does">Limits <code class="s">x</code> to the range of <code class="s">T</code>. Use it for a heater level or a duty.</td>
 </tr>
 <tr>
-<td><code class="s">bits(x, T)</code></td>
-<td>Reads the same bits as a type of the same width.</td>
+<td data-in="Form"><code class="s">bits(x, T)</code></td>
+<td data-in="What it does">Reads the same bits as a type of the same width.</td>
 </tr>
 </tbody>
 </table></div>

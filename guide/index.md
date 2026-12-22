@@ -34,7 +34,7 @@ A Ves build works out facts about the program and stops when one does not hold.
 
 ## The three marks
 
-Three marks carry every contract in Ves. You will meet them on types, functions and reactors.
+Every contract in Ves is written with one of three marks. You will meet them on types, functions and reactors.
 
 | Mark | Meaning | Example |
 |---|---|---|

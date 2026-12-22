@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -60,8 +60,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -72,22 +72,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
@@ -124,20 +124,20 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">level: u16</code></td>
-<td>Reads the caller's value. No copy is made, whatever its size.</td>
+<td data-in="Form"><code class="s">level: u16</code></td>
+<td data-in="Meaning">Reads the caller's value. No copy is made, whatever its size.</td>
 </tr>
 <tr>
-<td><code class="s">copy entry: Entry</code></td>
-<td>Gets its own copy, which it may change.</td>
+<td data-in="Form"><code class="s">copy entry: Entry</code></td>
+<td data-in="Meaning">Gets its own copy, which it may change.</td>
 </tr>
 <tr>
-<td><code class="s">change counter: u32</code></td>
-<td>Updates the caller's value in place.</td>
+<td data-in="Form"><code class="s">change counter: u32</code></td>
+<td data-in="Meaning">Updates the caller's value in place.</td>
 </tr>
 <tr>
-<td><code class="s">take frame: Frame</code></td>
-<td>Moves the value in. The caller's name ends.</td>
+<td data-in="Form"><code class="s">take frame: Frame</code></td>
+<td data-in="Meaning">Moves the value in. The caller's name ends.</td>
 </tr>
 </tbody>
 </table></div>
@@ -152,7 +152,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">trimmed</code> shortens its own copy, and the caller's entry stays as it was.</p>
-<p>One value can't be passed as <code class="s">change</code> and used again in the same call, so a function never sees a value move under it:</p>
+<p>One value can't be passed as <code class="s">change</code> and used again in the same call, so a value never changes while a function uses it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add_to</span><span class="op">(</span><span class="kw">change</span> total<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> step<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln">    total <span class="op">=</span> total <span class="op">+%</span> step
 </span><span class="ln"><span class="op">}</span>

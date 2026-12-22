@@ -74,7 +74,7 @@ check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
 | Sealed messages | `ChaCha20Poly1305` `CCM` `GCM` `AsconAEAD128` |
 | Curves | `X25519` `Ed25519` `ECDH` `ECDSA` |
 | Signatures that outlast a quantum computer | `LMS` `HSS` `MLDSA`, for checking only |
-| Key exchange that outlasts one | `MLKEM` |
+| Key exchange that outlasts a quantum computer | `MLKEM` |
 | Links | `Noise` `OSCORE` `MAVLinkSigning` `SDLSCommands` `SDLSTelemetry` |
 | Firmware | `BootManifest` `SealedFile` |
 

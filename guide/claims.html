@@ -41,15 +41,15 @@ height="40"></a>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<h2>Start</h2>
-<ul>
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
-<h2>Language</h2>
-<ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
 <li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html">Types</a></li>
@@ -59,8 +59,8 @@ height="40"></a>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
 </ul>
-<h2>Hardware</h2>
-<ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
 <li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
@@ -71,22 +71,22 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<h2>Build</h2>
-<ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
-<h2>Programs</h2>
-<ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
 <li><a href="program-hex.html">A Linux program</a></li>
 </ul>
-<h2>Reference</h2>
-<ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html" aria-current="page">Claims</a>
@@ -112,60 +112,60 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">public</code></td>
-<td>Other modules may call it.</td>
+<td data-in="Entry"><code class="s">public</code></td>
+<td data-in="What it claims">Other modules may call it.</td>
 </tr>
 <tr>
-<td><code class="s">region iram</code></td>
-<td>Its code runs from that region.</td>
+<td data-in="Entry"><code class="s">region iram</code></td>
+<td data-in="What it claims">Its code runs from that region.</td>
 </tr>
 <tr>
-<td><code class="s">cycles 40</code></td>
-<td>It takes at most 40 cycles.</td>
+<td data-in="Entry"><code class="s">cycles 40</code></td>
+<td data-in="What it claims">It takes at most 40 cycles.</td>
 </tr>
 <tr>
-<td><code class="s">stack 8</code></td>
-<td>It uses at most 8 bytes of stack.</td>
+<td data-in="Entry"><code class="s">stack 8</code></td>
+<td data-in="What it claims">It uses at most 8 bytes of stack.</td>
 </tr>
 <tr>
-<td><code class="s">bytes 120</code></td>
-<td>Its machine code takes at most 120 bytes.</td>
+<td data-in="Entry"><code class="s">bytes 120</code></td>
+<td data-in="What it claims">Its machine code takes at most 120 bytes.</td>
 </tr>
 <tr>
-<td><code class="s">energy 2uJ</code></td>
-<td>It uses at most 2 microjoules. It needs the energy file of your board.</td>
+<td data-in="Entry"><code class="s">energy 2uJ</code></td>
+<td data-in="What it claims">It uses at most 2 microjoules. It needs the energy file of your board.</td>
 </tr>
 <tr>
-<td><code class="s">vectorized</code></td>
-<td>Its loops use vector instructions. See <a href="repetition.html#for">for</a> for the targets that have them.</td>
+<td data-in="Entry"><code class="s">vectorized</code></td>
+<td data-in="What it claims">Its loops use vector instructions. See <a href="repetition.html#for">for</a> for the targets that have them.</td>
 </tr>
 <tr>
-<td><code class="s">unroll 4</code> <code class="s">tile 8</code></td>
-<td>The shape of its loops. No target acts on them yet, so they stop the build.</td>
+<td data-in="Entry"><code class="s">unroll 4</code> <code class="s">tile 8</code></td>
+<td data-in="What it claims">The shape of its loops. No target acts on them yet, so they stop the build.</td>
 </tr>
 <tr>
-<td><code class="s">decreases fields</code></td>
-<td>That parameter falls on every recursive call.</td>
+<td data-in="Entry"><code class="s">decreases fields</code></td>
+<td data-in="What it claims">That parameter falls on every recursive call.</td>
 </tr>
 <tr>
-<td><code class="s">depth 8</code></td>
-<td>At most 8 calls of a recursive function are open at once. One more is a fault.</td>
+<td data-in="Entry"><code class="s">depth 8</code></td>
+<td data-in="What it claims">At most 8 calls of a recursive function are open at once. One more is a fault.</td>
 </tr>
 <tr>
-<td><code class="s">consteval</code></td>
-<td>It runs only during the build.</td>
+<td data-in="Entry"><code class="s">consteval</code></td>
+<td data-in="What it claims">It runs only during the build.</td>
 </tr>
 <tr>
-<td><code class="s">kernel</code></td>
-<td>It runs on the GPU.</td>
+<td data-in="Entry"><code class="s">kernel</code></td>
+<td data-in="What it claims">It runs on the GPU.</td>
 </tr>
 <tr>
-<td><code class="s">naked</code></td>
-<td>It has no entry or exit code, and may hold assembly.</td>
+<td data-in="Entry"><code class="s">naked</code></td>
+<td data-in="What it claims">It has no entry or exit code, and may hold assembly.</td>
 </tr>
 <tr>
-<td><code class="s">phase before_dram</code></td>
-<td>It runs before DRAM is ready, and can't touch it. No target has DRAM yet, so it stops the build.</td>
+<td data-in="Entry"><code class="s">phase before_dram</code></td>
+<td data-in="What it claims">It runs before DRAM is ready, and can't touch it. No target has DRAM yet, so it stops the build.</td>
 </tr>
 </tbody>
 </table></div>
@@ -179,24 +179,24 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">priority 2</code></td>
-<td>How urgent it is. 0 is the most urgent.</td>
+<td data-in="Entry"><code class="s">priority 2</code></td>
+<td data-in="What it claims">How urgent it is. 0 is the most urgent.</td>
 </tr>
 <tr>
-<td><code class="s">deadline 500us</code></td>
-<td>The longest time from the trigger to the end.</td>
+<td data-in="Entry"><code class="s">deadline 500us</code></td>
+<td data-in="What it claims">The longest time from the trigger to the end.</td>
 </tr>
 <tr>
-<td><code class="s">gap 1ms</code></td>
-<td>The least time between two triggers.</td>
+<td data-in="Entry"><code class="s">gap 1ms</code></td>
+<td data-in="What it claims">The least time between two triggers.</td>
 </tr>
 <tr>
-<td><code class="s">overrun drop</code></td>
-<td>A trigger that comes while it runs is dropped. <code class="s">latest</code> keeps the newest, and <code class="s">fault</code> faults.</td>
+<td data-in="Entry"><code class="s">overrun drop</code></td>
+<td data-in="What it claims">A trigger that comes while it runs is dropped. <code class="s">latest</code> keeps the newest, and <code class="s">fault</code> faults.</td>
 </tr>
 <tr>
-<td><code class="s">cycles</code> <code class="s">stack</code> <code class="s">energy</code></td>
-<td>Limits, as on functions.</td>
+<td data-in="Entry"><code class="s">cycles</code> <code class="s">stack</code> <code class="s">energy</code></td>
+<td data-in="What it claims">Limits, as on functions.</td>
 </tr>
 </tbody>
 </table></div>
@@ -210,32 +210,32 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">public</code></td>
-<td>Other modules may use it.</td>
+<td data-in="Entry"><code class="s">public</code></td>
+<td data-in="What it claims">Other modules may use it.</td>
 </tr>
 <tr>
-<td><code class="s">align 4096</code></td>
-<td>Its address is a multiple of 4096.</td>
+<td data-in="Entry"><code class="s">align 4096</code></td>
+<td data-in="What it claims">Its address is a multiple of 4096.</td>
 </tr>
 <tr>
-<td><code class="s">region sram</code></td>
-<td>Its values live in that region.</td>
+<td data-in="Entry"><code class="s">region sram</code></td>
+<td data-in="What it claims">Its values live in that region.</td>
 </tr>
 <tr>
-<td><code class="s">linear</code></td>
-<td>Its values can't be copied and must be handed on.</td>
+<td data-in="Entry"><code class="s">linear</code></td>
+<td data-in="What it claims">Its values can't be copied and must be handed on.</td>
 </tr>
 <tr>
-<td><code class="s">release deselect</code></td>
-<td>That function runs when a path ends still holding one.</td>
+<td data-in="Entry"><code class="s">release deselect</code></td>
+<td data-in="What it claims">That function runs when a path ends still holding one.</td>
 </tr>
 <tr>
-<td><code class="s">sealed</code></td>
-<td>Only the module that declares it builds a value of it.</td>
+<td data-in="Entry"><code class="s">sealed</code></td>
+<td data-in="What it claims">Only the module that declares it builds a value of it.</td>
 </tr>
 <tr>
-<td><code class="s">kept</code></td>
-<td>A change to a value of it stays when the reaction faults.</td>
+<td data-in="Entry"><code class="s">kept</code></td>
+<td data-in="What it claims">A change to a value of it stays when the reaction faults.</td>
 </tr>
 </tbody>
 </table></div>
@@ -249,40 +249,40 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">public</code></td>
-<td>Other modules may use it.</td>
+<td data-in="Entry"><code class="s">public</code></td>
+<td data-in="What it claims">Other modules may use it.</td>
 </tr>
 <tr>
-<td><code class="s">zeroed</code></td>
-<td>It starts as zero bytes and takes no flash.</td>
+<td data-in="Entry"><code class="s">zeroed</code></td>
+<td data-in="What it claims">It starts as zero bytes and takes no flash.</td>
 </tr>
 <tr>
-<td><code class="s">region noinit</code></td>
-<td>It lives in that region.</td>
+<td data-in="Entry"><code class="s">region noinit</code></td>
+<td data-in="What it claims">It lives in that region.</td>
 </tr>
 <tr>
-<td><code class="s">linear</code></td>
-<td>It can't be copied.</td>
+<td data-in="Entry"><code class="s">linear</code></td>
+<td data-in="What it claims">It can't be copied.</td>
 </tr>
 <tr>
-<td><code class="s">little</code></td>
-<td>Its low byte comes first in memory, as on every target.</td>
+<td data-in="Entry"><code class="s">little</code></td>
+<td data-in="What it claims">Its low byte comes first in memory, as on every target.</td>
 </tr>
 <tr>
-<td><code class="s">output</code> <code class="s">input</code> <code class="s">analog</code></td>
-<td>The mode of a pin. <code class="s">output high</code> sets its level at boot.</td>
+<td data-in="Entry"><code class="s">output</code> <code class="s">input</code> <code class="s">analog</code></td>
+<td data-in="What it claims">The mode of a pin. <code class="s">output high</code> sets its level at boot.</td>
 </tr>
 <tr>
-<td><code class="s">fault high</code> <code class="s">fault low</code></td>
-<td>The level of an output pin after its reactor faults.</td>
+<td data-in="Entry"><code class="s">fault high</code> <code class="s">fault low</code></td>
+<td data-in="What it claims">The level of an output pin after its reactor faults.</td>
 </tr>
 <tr>
-<td><code class="s">interrupt tach rising</code></td>
-<td>Names an interrupt line for the edges of a pin. <code class="s">falling</code> and <code class="s">both</code> also work.</td>
+<td data-in="Entry"><code class="s">interrupt tach rising</code></td>
+<td data-in="What it claims">Names an interrupt line for the edges of a pin. <code class="s">falling</code> and <code class="s">both</code> also work.</td>
 </tr>
 <tr>
-<td><code class="s">pins pb6, pb7</code></td>
-<td>Joins those pins to a device.</td>
+<td data-in="Entry"><code class="s">pins pb6, pb7</code></td>
+<td data-in="What it claims">Joins those pins to a device.</td>
 </tr>
 </tbody>
 </table></div>
@@ -296,8 +296,8 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td><code class="s">stack 312</code></td>
-<td>The stack the C function uses. Every import needs one.</td>
+<td data-in="Entry"><code class="s">stack 312</code></td>
+<td data-in="What it claims">The stack the C function uses. Every import needs one.</td>
 </tr>
 </tbody>
 </table></div>
