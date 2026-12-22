@@ -101,7 +101,7 @@ height="40"></a>
 <main id="main">
 <h1>Memory</h1>
 <p class="about">Static values, pools, one bounded allocator, things that must be given back, and raw addresses.</p>
-<p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. The build adds them up, so it knows the most memory the program can use.</p>
+<p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. <code class="s">ves report</code> adds up the flash, the RAM and the worst stack, and it says <code class="s">unknown</code> for a stack it can't work out.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>One early <code class="s">return</code> in C and the light stays on.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
@@ -123,7 +123,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
 </span><span class="ln">    <span class="kw">when</span> sample <span class="op">{</span>
-</span><span class="ln hit">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln hit">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
 </span><span class="ln">        _ <span class="op">-&gt;</span> sample
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
@@ -261,7 +261,7 @@ height="40"></a>
 <p><code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
 <p>An address outside every region in <code class="s">build.ves</code> and every device of the chip stops the build with <a href="errors.html#V0906">V0906</a>.</p>
 <h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
-<p>Page table entries are layouts. Mapping gives a region for the new window, so code can't use a virtual address that was never mapped.</p>
+<p>Page table entries are layouts, as below. Mapping a page isn't built yet.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">PageEntry</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln">    present<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
 </span><span class="ln">    writable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">1</span>

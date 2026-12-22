@@ -48,7 +48,7 @@ build: Project = Project {
 | `faults` | What happens when a reactor breaks a rule. |
 | `cores` | Which core runs each reactor. With no line here every reactor runs on core 0. |
 
-Four more fields have a place in the language: `silicon` for the errata of a chip revision, `energy` and `power` for a power budget, and `watchdog`. Version 6 stops the build when you write one, because nothing acts on them yet.
+`watchdog = Watchdog { period = 50ms, requires = [Blinky] }` resets the board when a reactor stops running. `energy` and `power` set a power budget and need the energy file of your board. `silicon` picks the errata of a chip revision, and it stops the build until a chip module has some.
 
 The names in `build.ves` are visible in every file, so a function can say `region iram` and a reactor can own `flash`.
 

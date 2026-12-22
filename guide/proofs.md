@@ -71,23 +71,35 @@ error[V0420]: scale can take 18 cycles, and its limit is 12
 | `energy` | A model of the board. |
 | `deadline` | The time from the trigger of a reaction to its end. |
 
-The cycle count adds the longest time of each instruction on the longest path. `energy` and `deadline` stop the build for now, with a message that nothing checks them yet.
+The cycle count adds the longest time of each instruction on the longest path. `deadline` stops the build for now, with a message that nothing checks it yet. `energy` needs the energy file of your board.
 
 ## The report
 
-Every build writes a report. This is part of one for a motor controller.
+`ves report` prints what the build knows about a program. This is the start of the one for [the serial receiver](program-console.html):
 
 ```text
-stack        Link 184 bytes, Motor 212 bytes, tach 32 bytes, all proven
-cycles       Link 2900 bound, flash through the ART cache
-             Motor 3100 bound, flash through the ART cache
-             scale 40 bound, iram shared with DMA
-energy       1.6 uJ per 1 ms worst case, limit 40 uJ
-proof        timing reached
-releases     deselect called at 1 path end
-tested       (a +% b) -% b == a: 10000 samples, seed 0x5EED, not counted as proof
-not proven   whether Motor ever receives a command; each reaction is proven to end
-secrets      accept declassifies once
+Memory
+     3776 of 1048576 bytes of flash for code, constants and first values
+      160 of 114688 bytes of sram for values
+
+Stack at its worst
+      212 bytes for the schedule and all it runs
+      316 bytes for interrupt line 12, which runs Receiver on dma half receive
+       44 bytes for the interrupt nothing holds back, which runs Bare::take_exception
+       44 bytes for a hard fault, which runs Bare::take_exception
+       44 bytes for a fault of memory, bus or use, which runs Bare::take_exception
+      804 bytes in all, with 36 for the registers each interrupt saves
+   114528 bytes are left for it
+
+Functions, largest first
+Cycles leave out the interrupts that arrive in between.
+    bytes    stack              cycles
+      518      188  proven     unknown           Receiver on start
+      432  unknown             unknown           Receiver on dma half receive
+      408       68  proven        4315  untested DMA::begin
+      276  unknown             unknown           Bare::take_exception
+      136  unknown                 276  untested Bare::time_now
+      124       32  proven         221  proven   Faults::may_restart
 ```
 
-It separates what was proven from what was only tested, and it lists what the build does not prove.
+It says `unknown` where it can't tell, and it lists each `validate` and `declassify` and each release the build added.

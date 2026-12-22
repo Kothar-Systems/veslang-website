@@ -1,7 +1,7 @@
 # Memory
 > Static values, pools, one bounded allocator, things that must be given back, and raw addresses.
 
-Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. The build adds them up, so it knows the most memory the program can use.
+Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. `ves report` adds up the flash, the RAM and the worst stack, and it says `unknown` for a stack it can't work out.
 
 ## What goes wrong in C
 
@@ -174,7 +174,7 @@ An address outside every region in `build.ves` and every device of the chip stop
 
 ## Virtual memory
 
-Page table entries are layouts. Mapping gives a region for the new window, so code can't use a virtual address that was never mapped.
+Page table entries are layouts, as below. Mapping a page isn't built yet.
 
 ```ves
 type PageEntry: layout {

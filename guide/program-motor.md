@@ -31,4 +31,4 @@ This runs the same `drive.ves` on Linux against a simulated motor. After three s
 ```out run=motor
 ```
 
-The speed reaches each target, the loop pushes at full duty when the motor jams, and then it gives up. The same loop in C and in Python gives the same duty at all 4,000 steps.
+The speed reaches each target, the loop pushes at full duty when the motor jams, and then it gives up. The same loop in C and in Python gives the same duty at all 4,000 steps. Both are [on GitHub](https://github.com/kothar-systems/veslang-website/tree/main/programs/motor).

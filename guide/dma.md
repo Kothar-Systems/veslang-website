@@ -28,7 +28,7 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
 
 `dma [u8; 64]` is a buffer that DMA may write, aligned to the cache line.
 
-`DMA::start` moves `frame` into a token. From that line the name `frame` is gone. Two things give the buffer back: a `wait` that ends in `Done`, or `DMA::abort`. The cache is cleaned at the start and invalidated at the end.
+`DMA::start` moves `frame` into a token. From that line the name `frame` is gone. Two things give the buffer back: a `wait` that ends in `Done`, or `DMA::abort`. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.
 
 Reading the buffer while the token holds it stops the build:
 
@@ -124,4 +124,4 @@ first_byte(
 }
 ```
 
-The registers of the DMA controller belong to the `DMA` module. A program that writes one stops the build with [V1002](errors.html#V1002).
+You can't reach a register of the controller through a `DMAChannel`, or the build stops with [V1002](errors.html#V1002). A `layout` that you place at the controller's address still writes it, and nothing stops you yet.

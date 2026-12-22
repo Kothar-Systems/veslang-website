@@ -17,11 +17,11 @@ it. Here are six of them, and what Ves does about each one.</p>
 {{film plane The wing of an airliner against the last light of the day}}
 <div class="wrap ask">
 <div>
-<h2>248 days</h2>
-<p>Leave a Boeing 787 switched on that long and a counter could overflow and take out all AC power, the
-<a
+<h2>A counter that runs out</h2>
+<p>In 2015 the <a
 href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
-warned</a>. By our sum, that's a signed 32 bit count of hundredths of a second.</p>
+warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our
+sum, that's a signed 32 bit count of hundredths of a second.</p>
 </div>
 <p class="reading"><b data-count="ticks" aria-hidden="true">2,147,483,647</b><span><span
 class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
@@ -38,7 +38,7 @@ href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and T
 trains with 256 axles (<a
 href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
 community</a>).</td>
-<td>Won't build</td></tr>
+<td>A one byte count won't build</td></tr>
 <tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
 href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A signed 16
 bit number ends at 32,767.</td>
@@ -69,10 +69,11 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 {{film chip Light moving across the contacts of a small chip}}
 <div class="wrap ask">
 <div>
-<h2>933,000 cycles too early</h2>
-<p>DMA was still filling the buffer, and C let you read it anyway. That's how far off the last byte is at
+<h2>A buffer read too soon</h2>
+<p>DMA was still filling the buffer, and C let you read it anyway. The last byte was this far off, at
 115,200 baud on a 168 MHz chip.</p>
 </div>
+<p class="reading"><b>933,000</b><span>cycles too early</span></p>
 </div>
 <div class="wrap after">
 {{case chip}}
@@ -130,7 +131,7 @@ href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-
 <h2>A light left on</h2>
 <p>One early return, and the light on your wrist runs the battery down. Garmin had <a
 href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">a blood oxygen sensor</a> that came on
-after you used an app.</p>
+after you used an app. They don't say why.</p>
 </div>
 </div>
 <div class="wrap after">
@@ -160,7 +161,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 <div class="wrap">
 <div class="intro">
 <h2>What it looks like</h2>
-<p>An LED, a serial port and a set of registers. Nobody has run these on a physical board yet.</p>
+<p>An LED, a serial port and the registers of a random number generator. Nobody has run these on a physical board yet.</p>
 </div>
 <div class="tabs">
 <input type="radio" name="tab" id="tab-1" checked>
@@ -174,9 +175,9 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 {{ves blinky.ves}}
 <dl class="notes">
 <dt><code>owns</code></dt>
-<dd>The reactor takes the pin. Nothing else in the program can touch it.</dd>
+<dd>The reactor takes the pin. A second <code>owns</code> of it won't build.</dd>
 <dt><code>on every 500ms</code></dt>
-<dd>That's the whole schedule. The build sets up the timer.</dd>
+<dd>The build makes the timer from this line.</dd>
 <dt><code>when</code></dt>
 <dd>The only branch in Ves. Miss a case and it won't build.</dd>
 </dl>
@@ -190,16 +191,17 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 <dt><code>on dma half</code></dt>
 <dd>Runs when DMA has filled the first 16 bytes, and lends you those bytes.</dd>
 <dt><code>untrusted u8</code></dt>
-<dd>A received byte can't be an index or a size until you check it.</dd>
+<dd>A received byte can't be an index or a size until you check it or accept it with
+<code>validate</code>.</dd>
 </dl>
 </div>
 
 <div class="pane pair">
-{{ves usart.ves mark=3,11}}
+{{ves random.ves lines=1-23 mark=12,20}}
 <dl class="notes">
-<dt><code>read after status.received</code></dt>
-<dd>You have to wait on that flag before you read the register.</dd>
-<dt><code>USART in Off</code></dt>
+<dt><code>read after status.ready</code></dt>
+<dd>You have to see that flag set before you read the register.</dd>
+<dt><code>Random in Off</code></dt>
 <dd>The type says the device is off. Hand in one that's running and it won't build.</dd>
 <dt><code>take</code></dt>
 <dd>Moves the device in. You get it back running.</dd>
@@ -213,21 +215,20 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 <div class="wrap">
 <div class="intro">
 <h2>Where it's at</h2>
-<p>There's no release yet. We need boards and time, and you can <a href="sponsor.html">help with
-both</a>.</p>
+<p>There's no release yet. We need boards and time. <a
+href="sponsor.html">Sponsoring</a> isn't open yet.</p>
 </div>
 <table class="rows two">
-<tr><td>Works now</td><td>Version 6 builds itself, byte for byte, in about half a second. The compiler
+<tr><td>Works now</td><td>Version 6 builds itself, byte for byte. The compiler
 needs no LLVM, assembler, linker or libc. It builds programs for Linux on x86-64, Arm,
 and RISC-V at 32 and 64 bits. Its <a href="guide/library.html#cryptography">crypto
-library</a> matches 288,968 published answers in an emulator, and nobody outside the project has audited it
-yet.</td></tr>
+library</a> gives the right answer in all 72,242 test cases on four targets, three of them in an emulator, and nobody
+outside the project has audited it yet.</td></tr>
 <tr><td>Next</td><td>Our first board, the Feather STM32F405. The compiler builds for it, and we haven't
-run it on one yet. Then drivers, deadlines, and limits on cycles and stack.</td></tr>
+run it on one yet. Then drivers and deadlines.</td></tr>
 <tr><td>Coming back</td><td>Our first compiler did <a href="targets.html">32 targets</a>, from a 16 bit
 PC to a Raspberry Pi 4. We're moving them to version 6 one at a time.</td></tr>
-<tr><td>Later</td><td>An optimiser for speed, vector instructions, more chips, debugging on the board
-and a language server.</td></tr>
+<tr><td>Later</td><td>More speed, vector instructions, more chips and debugging on the board.</td></tr>
 </table>
 </div>
 </section>

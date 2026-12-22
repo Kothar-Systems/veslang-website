@@ -331,7 +331,7 @@ height="40"></a>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
-<p>The registers, the rule, the value and the reaction go into a crash record that survives the reset. A reactor can send it on the next boot:</p>
+<p>Crash records aren't built yet. One will hold the registers, the rule, the value and the reaction, and survive the reset, so that a reactor can send it on the next boot:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
 </span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
 </span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit

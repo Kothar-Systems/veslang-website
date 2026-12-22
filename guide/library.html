@@ -147,7 +147,7 @@ height="40"></a>
 <td>Parts of the processor.</td>
 </tr>
 <tr>
-<td><code class="s">Pin</code>, <code class="s">SPI</code>, <code class="s">PWM</code>, <code class="s">DRAMController</code></td>
+<td><code class="s">Pin</code>, <code class="s">SPI</code>, <code class="s">PWM</code></td>
 <td>Devices.</td>
 </tr>
 <tr>
@@ -222,10 +222,6 @@ height="40"></a>
 <td>Lets a secret out.</td>
 </tr>
 <tr>
-<td><code>transform(attitude, vector)</code></td>
-<td>Moves a vector to another frame.</td>
-</tr>
-<tr>
 <td><code class="s">fields(shape)</code></td>
 <td>The fields of a record or layout, during the build.</td>
 </tr>
@@ -265,20 +261,8 @@ height="40"></a>
 <td><code class="s">entry</code> <code class="s">jump</code> <code class="s">halt</code> <code class="s">startup</code></td>
 </tr>
 <tr>
-<td><code class="s">Crashlog</code></td>
-<td><code class="s">send</code></td>
-</tr>
-<tr>
 <td><code class="s">CPU</code></td>
 <td><code class="s">on_stack</code></td>
-</tr>
-<tr>
-<td><code class="s">MMU</code></td>
-<td><code class="s">map</code></td>
-</tr>
-<tr>
-<td><code class="s">DRAM</code></td>
-<td><code class="s">calibrate</code></td>
 </tr>
 <tr>
 <td><code class="s">Linux</code></td>
@@ -335,9 +319,10 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>288,968 of 288,968 answers match published test vectors and independent models, on x86-64, Cortex-M code and both widths of RISC-V, in an emulator. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.</p>
+<p>All 72,242 test cases give the right answer on x86-64, and on 32 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library. A nonce can be used once, a key has one owner, and the build refused all 54 kinds of misuse we tried.</p>
 <p>Know this before you use it:</p>
 <ul>
+<li>The tests live with the compiler, so you can't run them yet.</li>
 <li>Nobody outside the project has audited it.</li>
 <li>It hasn't run on a physical chip.</li>
 <li>On Cortex-M and RISC-V the compiler can still leave a copy of a key in memory.</li>

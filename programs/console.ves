@@ -36,3 +36,14 @@ reactor Receiver {
         each(upper, (byte) -> send(bytes, byte))
     }
 }
+
+reactor Parser {
+    var seen: u32 = 0
+    input bytes: untrusted u8
+
+    on input bytes(byte) {
+        seen = seen +% 1
+    }
+}
+
+connect Receiver.bytes -> Parser.bytes

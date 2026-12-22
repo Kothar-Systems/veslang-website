@@ -30,15 +30,5 @@ It waits for those 16. Someone who types two letters gets no answer, so a prompt
 
 Another reactor connects to the port:
 
-```ves
-reactor Parser {
-    var seen: u32 = 0
-    input bytes: untrusted u8
-
-    on input bytes(byte) {
-        seen = seen +% 1
-    }
-}
-
-connect Receiver.bytes -> Parser.bytes
+```ves file=console.ves lines=39-48 title=src/main.ves
 ```

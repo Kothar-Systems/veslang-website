@@ -43,7 +43,7 @@ CHIPS = [
     (
         "AArch64",
         [
-            ("Linux", "ARMv8-A", "ELF", "works"),
+            ("Linux", "ARMv8-A", "ELF", "six"),
             ("UEFI", "ARMv8-A", "PE", "works"),
             ("Raspberry Pi 4", "BCM2711, Cortex-A72", "Flat", "works"),
             ("Generic board", "Cortex-A53", "ELF", "works"),

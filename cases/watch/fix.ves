@@ -24,7 +24,7 @@ turn_off(take light: Light) = Port {
 read_pulse(change port: Port, sample: u8) = u8 {
     light = turn_on(port)
     when sample {
-        0 -> 0
+        0 -> ret 0
         _ -> sample
     }
 }

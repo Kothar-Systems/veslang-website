@@ -71,4 +71,4 @@ module Sensors::Analog {
 
 `@module` stands above a module, `@type` above a type, `@function` above a function and `@doc` above anything else. A tag above the wrong kind of thing stops the build.
 
-`h Sensors::Analog` in `ves debug` prints the module with each signature, rule and proven figure beside its text, and an editor shows the same on hover.
+An editor shows the text on hover, beside the signature and its rule.

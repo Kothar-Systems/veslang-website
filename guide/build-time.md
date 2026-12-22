@@ -51,7 +51,7 @@ check for every level: Percent { scale(level, 4000) <= 4000 }
 check for every a: u32, b: u32 { (a +% b) -% b == a }
 ```
 
-`check for every` tries values of the types it names. A `Percent` has 101 values, so the build tries them all and reports the line as proven. Two `u32` values have too many, so it tries a sample and reports the line as tested, with the count and the seed.
+`check for every` tries values of the types it names. A `Percent` has 101 values, so the build tries them all. Two `u32` values have too many, so it tries a sample. A sample that passes doesn't settle the line.
 
 ## Generators
 

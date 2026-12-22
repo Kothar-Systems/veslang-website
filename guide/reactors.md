@@ -176,7 +176,7 @@ A reaction works on a copy of its state and commits at the end. If a rule breaks
 
 `build.ves` sets the limit. With `faults = Restart { limit = 3, within = 1s, then = ResetBoard }`, a fourth fault within one second resets the board.
 
-The registers, the rule, the value and the reaction go into a crash record that survives the reset. A reactor can send it on the next boot:
+Crash records aren't built yet. One will hold the registers, the rule, the value and the reaction, and survive the reset, so that a reactor can send it on the next boot:
 
 ```ves
 reactor Reporter {

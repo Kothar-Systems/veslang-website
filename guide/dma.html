@@ -166,7 +166,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">dma [u8; 64]</code> is a buffer that DMA may write, aligned to the cache line.</p>
-<p><code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The cache is cleaned at the start and invalidated at the end.</p>
+<p><code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.</p>
 <p>Reading the buffer while the token holds it stops the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln">    <span class="claim">region</span> sram
@@ -248,7 +248,7 @@ height="40"></a>
 </span><span class="ln">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The registers of the DMA controller belong to the <code class="s">DMA</code> module. A program that writes one stops the build with <a href="errors.html#V1002">V1002</a>.</p>
+<p>You can't reach a register of the controller through a <code class="s">DMAChannel</code>, or the build stops with <a href="errors.html#V1002">V1002</a>. A <code class="s">layout</code> that you place at the controller's address still writes it, and nothing stops you yet.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="reactors.html"><span>Previous</span>Reactors</a>
 <a class="next" href="memory.html"><span>Next</span>Memory</a>

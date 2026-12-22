@@ -13,6 +13,9 @@ These work today. Leave the folder out to use the one you're in.
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
 | `ves show blinky severity` | Prints the intermediate code of a function. |
 | `ves value build.ves` | Prints the values of a file as JSON. |
+| `ves report blinky` | Prints memory, stack, and the bytes and cycles of each function. |
+| `ves new blinky FeatherF405` | Makes a project that builds at once. |
+| `ves explain V0302` | Says what an error code means. |
 | `ves serve` | Answers an editor. |
 
 Add `all` after a command to see every error. Without it you get the first ones.
@@ -21,13 +24,11 @@ These are on the way:
 
 | Command | What it will do |
 |---|---|
-| `ves new blinky` | Make a project folder. |
 | `ves test` | Run tests on this machine in simulated time. |
 | `ves costs` | Write measured cycles, stack, bytes and energy into `$` blocks. |
 | `ves debug` | Open the debugger on the board. |
 | `ves trace` | Record timestamped inputs from a board. |
 | `ves replay crash.bin` | Run a trace or a crash record again on this machine. |
-| `ves explain V0302` | Explain an error code. |
 | `ves import STM32F405.svd` | Write a chip module from an SVD file. |
 | `ves export Packet elixir` | Write a decoder for a layout in Elixir, Python, C or Wireshark. |
 | `ves report --since last` | Print what changed since the last build. |
@@ -51,7 +52,7 @@ Types
 
 ## Logs
 
-`Log::info("speed {speed}")` may stand anywhere, in a pure function too. The text stays out of flash. Only a number for the line and the raw bytes of `speed` leave the chip, and the tool on your machine puts them back together.
+`Log::info("speed {speed}")` may stand anywhere, in a pure function too. The text is stored in flash with your code.
 
 ## Reading an error
 

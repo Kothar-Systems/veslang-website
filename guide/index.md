@@ -1,7 +1,7 @@
 # Introduction
 > What Ves is for, how a program is put together, and how to read this guide.
 
-Ves is a language for firmware, drivers, kernels and boot code. It is for anything with a chip in it, from a kettle to a drone on Mars, where nobody can attach a debugger after launch.
+Ves is a language for firmware, drivers, kernels and boot code. It is for anything with a chip in it, and for places where nobody can attach a debugger.
 
 This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.
 
@@ -27,7 +27,7 @@ There is no clock setup, no pin register and no main loop. The board module name
 A Ves build works out facts about the program and stops when one does not hold.
 
 - Every number has a range. A sum that may not fit its type stops the build, and the message gives the range.
-- Every peripheral, buffer and pin has one owner. Two pieces of code can't hold the same UART.
+- Every peripheral, buffer and pin has one owner. Two reactors can't own the same UART.
 - Every branch covers every value. A `when` with a case missing names the case.
 - Every wait on hardware has a limit in cycles.
 - Cycles, stack and bytes are [limits](proofs.html#limits) you write beside the code, and a change that goes over one stops the build.
@@ -46,7 +46,7 @@ Three marks carry every contract in Ves. You will meet them on types, functions 
 
 This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V.
 
-It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. The rest need a device or a pool that it doesn't have yet, or a definition from another chapter. They follow the version 6 reference.
+It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.
 
 ## Reading order
 

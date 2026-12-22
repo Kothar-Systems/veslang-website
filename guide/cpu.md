@@ -3,7 +3,7 @@
 
 ## Instructions
 
-Every instruction of the target is a typed function. The compiler emits that instruction.
+Many of the target's instructions are typed functions. The compiler emits that instruction.
 
 ```ves
 reverse_bits(word: u32) = u32 -> Arm::rbit(word)
@@ -24,7 +24,7 @@ reserve r10
 reserve r9 as frame_base: addr
 ```
 
-The compiler keeps off `r10` everywhere. `r9` gets a name and a type. The build scans C libraries as well and refuses one that uses a reserved register.
+The compiler keeps off `r10` everywhere. `r9` gets a name and a type.
 
 ## Assembly
 
@@ -61,7 +61,7 @@ checked_crc(data: [u8; ..64]) = u32 {
 }
 ```
 
-A C function needs a stack figure, since the build can't see inside it. What it returns is untrusted. It never holds a device, and on a chip with an MPU it runs in its own compartment. A bad access inside `vendor_crc` restarts the reactor that called it and leaves the rest running.
+C calls don't work yet, and the build stops at the first one. A C function will need a stack figure, since the build can't see inside it, and what it returns will be untrusted.
 
 ## The GPU
 

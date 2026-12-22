@@ -86,7 +86,7 @@ It runs in constant stack. Without `decreases` the build stops with [V0801](erro
 
 ## Waiting on hardware
 
-`wait` polls a condition for at most a given number of cycles. It is the only way to poll.
+`wait` polls a condition for at most a given number of cycles. Use it to poll hardware.
 
 ```ves
 read_byte(change usart: USART in On) = Waited<untrusted u8> {

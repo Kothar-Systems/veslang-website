@@ -1,0 +1,38 @@
+type RandomControl: layout {
+    enable: bool at bit 2
+}
+
+type RandomStatus: layout {
+    ready: bool at bit 0 read
+}
+
+type Random: layout {
+    control: RandomControl at byte 0
+    status: RandomStatus at byte 4
+    number: u32 at byte 8 read after status.ready
+} states {
+    Off ? control.enable == false
+    On ? control.enable == true
+}
+
+random: Random at 0x5006_0800
+
+start_random(take device: Random in Off) = Random in On {
+    device.control.enable = true
+    device
+}
+
+reactor Dice {
+    owns device: Random = random
+
+    on start {
+        device = start_random(device)
+    }
+
+    on every 1s {
+        when device.status.ready {
+            true -> Log::info("{device.number}")
+            false -> none
+        }
+    }
+}

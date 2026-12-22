@@ -65,7 +65,7 @@ scale(level: Percent, full: u16) = u16 ! 0..full {
 }
 ```
 
-`region sram` runs `scale` from RAM. `cycles 40` and `stack 8` are [limits](proofs.html#limits), and the build stops when the function goes over one. An entry with no effect is an error. Deleting an entry never changes what the program computes.
+`region sram` runs `scale` from RAM. `cycles 40` and `stack 8` are [limits](proofs.html#limits), and the build stops when the function goes over one. An entry with no effect is an error.
 
 [Claims](claims.html) lists every entry and where it may stand.
 

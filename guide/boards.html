@@ -102,7 +102,7 @@ height="40"></a>
 <h1>Chips and boards</h1>
 <p class="about">Where device names come from, naming your own wiring, and a chip with no chip module.</p>
 <h2 id="the-chip-module"><a href="#the-chip-module">The chip module</a></h2>
-<p><code class="s">ves import</code> reads the SVD file that a chip maker publishes and writes a chip module. It holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.</p>
+<p><code class="s">ves import</code> will read the SVD file that a chip maker publishes and write a chip module. A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">import</span> <span class="arg">STM32F405.svd</span>
 </span></code></pre></figure>
 <p>The target library ships the chip module of each chip it supports. Its names, such as <code class="s">usart1</code>, <code class="s">pc1</code> and <code class="s">dma2_stream5</code>, are visible in every file.</p>

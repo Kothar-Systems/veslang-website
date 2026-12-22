@@ -3,7 +3,7 @@
 
 ## The chip module
 
-`ves import` reads the SVD file that a chip maker publishes and writes a chip module. It holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.
+`ves import` will read the SVD file that a chip maker publishes and write a chip module. A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.
 
 ```sh
 ves import STM32F405.svd

@@ -195,21 +195,33 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">energy</code> and <code class="s">deadline</code> stop the build for now, with a message that nothing checks them yet.</p>
+<p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">deadline</code> stops the build for now, with a message that nothing checks it yet. <code class="s">energy</code> needs the energy file of your board.</p>
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
-<p>Every build writes a report. This is part of one for a motor controller.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">stack        Link 184 bytes, Motor 212 bytes, tach 32 bytes, all proven
-</span><span class="ln">cycles       Link 2900 bound, flash through the ART cache
-</span><span class="ln">             Motor 3100 bound, flash through the ART cache
-</span><span class="ln">             scale 40 bound, iram shared with DMA
-</span><span class="ln">energy       1.6 uJ per 1 ms worst case, limit 40 uJ
-</span><span class="ln">proof        timing reached
-</span><span class="ln">releases     deselect called at 1 path end
-</span><span class="ln">tested       (a +% b) -% b == a: 10000 samples, seed 0x5EED, not counted as proof
-</span><span class="ln">not proven   whether Motor ever receives a command; each reaction is proven to end
-</span><span class="ln">secrets      accept declassifies once
+<p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">Memory
+</span><span class="ln">     3776 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln">      160 of 114688 bytes of sram for values
+</span><span class="ln">
+</span><span class="ln">Stack at its worst
+</span><span class="ln">      212 bytes for the schedule and all it runs
+</span><span class="ln">      316 bytes for interrupt line 12, which runs Receiver on dma half receive
+</span><span class="ln">       44 bytes for the interrupt nothing holds back, which runs Bare::take_exception
+</span><span class="ln">       44 bytes for a hard fault, which runs Bare::take_exception
+</span><span class="ln">       44 bytes for a fault of memory, bus or use, which runs Bare::take_exception
+</span><span class="ln">      804 bytes in all, with 36 for the registers each interrupt saves
+</span><span class="ln">   114528 bytes are left for it
+</span><span class="ln">
+</span><span class="ln">Functions, largest first
+</span><span class="ln">Cycles leave out the interrupts that arrive in between.
+</span><span class="ln">    bytes    stack              cycles
+</span><span class="ln">      518      188  proven     unknown           Receiver on start
+</span><span class="ln">      432  unknown             unknown           Receiver on dma half receive
+</span><span class="ln">      408       68  proven        4315  untested DMA::begin
+</span><span class="ln">      276  unknown             unknown           Bare::take_exception
+</span><span class="ln">      136  unknown                 276  untested Bare::time_now
+</span><span class="ln">      124       32  proven         221  proven   Faults::may_restart
 </span></code></pre></figure>
-<p>It separates what was proven from what was only tested, and it lists what the build does not prove.</p>
+<p>It says <code class="s">unknown</code> where it can't tell, and it lists each <code class="s">validate</code> and <code class="s">declassify</code> and each release the build added.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="build-time.html"><span>Previous</span>Build time</a>
 <a class="next" href="commands.html"><span>Next</span>Commands</a>

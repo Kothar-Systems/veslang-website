@@ -1,5 +1,5 @@
 # An analog input module
-> A documented module that reads the ADC, with a time limit and measured costs.
+> A documented module that reads the ADC, with limits on time, cycles and stack.
 
 This module reads one channel of the ADC. It shows a public interface with its documentation, its rule and its limits in one file.
 

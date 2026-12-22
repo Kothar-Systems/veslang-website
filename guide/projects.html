@@ -170,7 +170,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>Four more fields have a place in the language: <code class="s">silicon</code> for the errata of a chip revision, <code class="s">energy</code> and <code class="s">power</code> for a power budget, and <code class="s">watchdog</code>. Version 6 stops the build when you write one, because nothing acts on them yet.</p>
+<p><code>watchdog = Watchdog { period = 50ms, requires = [Blinky] }</code> resets the board when a reactor stops running. <code class="s">energy</code> and <code class="s">power</code> set a power budget and need the energy file of your board. <code class="s">silicon</code> picks the errata of a chip revision, and it stops the build until a chip module has some.</p>
 <p>The names in <code class="s">build.ves</code> are visible in every file, so a function can say <code class="s">region iram</code> and a reactor can own <code class="s">flash</code>.</p>
 <h2 id="commands"><a href="#commands">Commands</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">check</span> <span class="arg">blinky</span>

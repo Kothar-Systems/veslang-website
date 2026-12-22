@@ -3,7 +3,7 @@
 <h1>Benchmarks</h1>
 <p class="about">We wrote twelve firmware jobs in Ves, C, C++, Rust and Ada and ran them on 19
 platforms. That's {{count}} results, and every one gave the right answer. The Ves numbers are from our
-first compiler. We'll run them again when version 6 does boards.</p>
+first compiler. Version 6 comes next.</p>
 <p class="go"><a class="button" href="results.html">Search every result</a>
 <a href="#code">See the code</a></p>
 
@@ -20,20 +20,18 @@ compilers, driver, assembler and linker for Arm alone. The Rust number is <code>
 
 <h2 id="hello">A program that prints one line</h2>
 <p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You
-can make C this small too, if you throw out its library and write the start-up code yourself. In Ves
-this is just what you get. Version 6 writes 4,856 bytes for the same line so far, and we haven't
-started shrinking it.</p>
+can make C this small too, if you throw out its library and write the start-up code yourself. Our first
+compiler wrote 288 bytes. Version 6 writes about 5,000 so far, and we haven't started shrinking it.</p>
 {{hello-size}}
 
 <h2 id="speed">Speed</h2>
-<p class="say">Ves is slow right now. It has no optimiser yet, so the chip does every step the way you
-wrote it. This is how much work each language takes for the same twelve jobs, with GCC at
-<code>-O2</code> as 1. Less is better.</p>
+<p class="say">How much work each language takes for the same twelve jobs, with GCC at <code>-O2</code> as 1.
+Each figure is the geometric mean of the twelve. Less is better. This Ves is our first compiler, which had no
+optimiser. Version 6 has one, and its numbers aren't up yet.</p>
 {{speed}}
-<p class="say after">Rust at level 3 did the least work on every platform, also next to C at
-<code>-O3</code>. Ves was at its worst on the two 8 bit Arduinos, because our first compiler did its sums in 64
-bits on every chip. The optimiser comes after
-version 6 does everything the first compiler did.</p>
+<p class="say after">Over all twelve jobs, Rust at level 3 did the least work on every platform, also next to C
+at <code>-O3</code>. On single jobs C often beat it. Ves was at its worst on the two 8 bit Arduinos, because
+our first compiler did its sums in 64 bits on every chip.</p>
 
 <h2 id="code">The programs</h2>
 <p class="say">We wrote each one the way people who use that language would write it, then tuned it. If
@@ -55,7 +53,7 @@ Rust and Ada share one small start-up file. Ves uses its own.</li>
 <li>Rust and Ada keep the run-time checks they have by default. Ves checks while it builds and
 leaves the checks out, and the index also has it with them left in.</li>
 <li>Build time is processor time, best of three, on a Ryzen 7 8845HS under Debian 13.</li>
-<li>The sources, the runner and the raw numbers are in <a
+<li>The sources, the runner and the raw numbers of the twelve jobs are in <a
 href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">one folder</a>.</li>
 </ul>
 </main>

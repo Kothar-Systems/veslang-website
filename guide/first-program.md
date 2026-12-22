@@ -20,7 +20,7 @@ reactor Blinky {
 
 `reactor Blinky` declares a unit of work with its own state. A program is a set of reactors, and each reacts to time, to an interrupt or to a message.
 
-`owns led: Pin = Board::led` takes the LED pin. While `Blinky` owns the pin, nothing else in the program can reach it. `Board` is the board module that the project file picks, so the same program builds for any board that names a `led`.
+`owns led: Pin = Board::led` takes the LED pin. A second reactor that owns the same pin stops the build. `Board` is the board module that the project file picks, so the same program builds for any board that names a `led`.
 
 `var lit: bool = false` is state. A name without `var` never changes.
 
