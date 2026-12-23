@@ -36,13 +36,24 @@
     }
   });
 
-  var tables = [].slice.call(document.querySelectorAll(".scroll > table"));
+  var tables = [].slice.call(document.querySelectorAll(".scroll > table:not(.index)"));
   function fit() {
     tables.forEach(function (table) {
       table.classList.remove("fold");
-      var last = table.querySelector("td:last-child");
-      var tight = last !== null && last.offsetWidth < 130;
-      table.classList.toggle("fold", tight || table.offsetWidth > table.parentNode.clientWidth);
+      var cells = [].slice.call(table.querySelectorAll("td, th"));
+      var tight = cells.some(function (cell) {
+        var edge = cell.getBoundingClientRect().right;
+        return cell.scrollWidth > cell.clientWidth + 1 ||
+          [].some.call(cell.querySelectorAll("code"), function (code) {
+            return code.getBoundingClientRect().right > edge;
+          });
+      });
+      var prose = [].some.call(table.querySelectorAll("td:first-child"), function (cell) {
+        return cell.textContent.length > 24 && !cell.querySelector("code");
+      });
+      var columns = table.querySelector("th:nth-child(3)") ? 620 : prose ? 480 : 0;
+      var narrow = table.offsetWidth < columns;
+      table.classList.toggle("fold", tight || narrow);
     });
   }
   window.addEventListener("resize", fit);

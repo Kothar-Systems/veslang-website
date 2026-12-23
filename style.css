@@ -926,8 +926,9 @@ pre code {
 }
 
 .ln {
+    --pad: 24px;
     display: block;
-    padding: 0 24px;
+    padding: 0 var(--pad);
 }
 
 .ln.hit {
@@ -1736,7 +1737,10 @@ b.builds {
     font-size: 13px;
 }
 
-.book .pair .ln,
+.book .pair .ln {
+    --pad: 18px;
+}
+
 .book .pair .said {
     padding-left: 18px;
     padding-right: 18px;
@@ -2232,7 +2236,8 @@ b.builds {
     }
 
     .ln {
-        padding: 0 16px 0 calc(16px + (var(--in, 0) + 2) * 1ch);
+        --pad: 16px;
+        padding: 0 var(--pad) 0 calc(var(--pad) + (var(--in, 0) + 2) * 1ch);
         text-indent: calc((var(--in, 0) + 2) * -1ch);
         white-space: pre-wrap;
         overflow-wrap: anywhere;
@@ -2450,6 +2455,60 @@ b.builds {
         font: 13px/1.6 var(--mono);
         color: var(--dim);
         white-space: normal;
+    }
+}
+
+.book .scroll > table:not(.fold) {
+    table-layout: fixed;
+}
+
+.book .scroll > table:not(.fold):not(:has(th:nth-child(3))) th:first-child {
+    width: 34%;
+}
+
+.book table.index th:first-child {
+    width: 26%;
+}
+
+.book table.index th:last-child {
+    width: 24%;
+}
+
+@media (max-width: 640px) {
+    .book table.index,
+    .book table.index tbody {
+        display: block;
+    }
+
+    .book table.index thead {
+        display: none;
+    }
+
+    .book table.index tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px;
+        padding: 14px 0 16px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .book table.index tr:last-child {
+        border-bottom: 0;
+    }
+
+    .book table.index td {
+        padding: 0;
+        border: 0;
+    }
+
+    .book table.index td:nth-child(2) {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        color: var(--soft);
+    }
+
+    .book table.index td:last-child {
+        font-size: 17px;
     }
 }
 

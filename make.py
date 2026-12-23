@@ -505,8 +505,13 @@ def chapter(name):
         text = text.replace(f"TODAY_{kind.upper()}", str(count))
     text, held = fences(text, "../")
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
+    body = re.sub(r"<code>[^<]*</code>", lambda m: m.group().replace("\\|", "|"), body)
     body = body.replace("<table>", '<div class="scroll"><table>').replace(
         "</table>", "</table></div>"
+    )
+    body = re.sub(
+        r"<table>(?=\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>Chapter</th>\s*</tr>)",
+        '<table class="index">', body, flags=re.S,
     )
     body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)
     body = body.replace("<p>@@errors@@</p>", error_tables())
