@@ -12,8 +12,10 @@ These work today. Leave the folder out to use the one you're in.
 | `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU, and one for the Pico 2 goes onto the board. |
 | `ves put blinky` | Copies a program to a Pico 2 over USB, as [The first ten minutes](start.html) shows for `ves run`. |
 | `ves listen` | Shows the log of the program on a Pico 2, and sends it what you type. |
+| `ves test brake` | Runs the [tests](tests.html) of a project. |
+| `ves debug brake` | Runs a program one statement at a time. See [the debugger](#the-debugger). |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
-| `ves show hex hex_digit` | Prints the intermediate code of a function. |
+| `ves show ir hex --function hex_digit` | Prints the code between source and machine code, with the range of each value. |
 | `ves show rows hex --function hex_digit` | Prints each `when` of a function and the values its last row takes. |
 | `ves show stack hex --function hex_digit` | Prints the deepest way down from a function, with the bytes each one holds. |
 | `ves show layout console --function start_usart` | Prints where each field lies in the types a function works with. |
@@ -22,6 +24,7 @@ These work today. Leave the folder out to use the one you're in.
 | `ves new blinky FeatherF405` | Makes a project that builds at once. |
 | `ves explain V0302` | Says what an error code means. |
 | `ves serve` | Answers an editor. |
+| `ves version` | Names the compiler you have. |
 
 Add `all` after a command to see every error. Without it you get the first ones.
 
@@ -31,9 +34,7 @@ These are on the way:
 
 | Command | What it will do |
 |---|---|
-| `ves test` | Run tests on this machine in simulated time. |
 | `ves costs` | Write measured cycles, stack, bytes and energy into `$` blocks. |
-| `ves debug` | Open the debugger on the board. |
 | `ves trace` | Record timestamped inputs from a board. |
 | `ves replay crash.bin` | Run a trace or a crash record again on this machine. |
 | `ves import STM32F405.svd` | Write a chip module from an SVD file. |
@@ -42,20 +43,41 @@ These are on the way:
 
 ## The debugger
 
-The debugger is on the way too. `ves debug` will show the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a `when` or a write to a register field.
-
-`h` prints the documentation of a module, and the live state of a device:
+`ves debug` builds a program and holds it before its first statement. Here it goes through the brake program of [Tests](tests.html):
 
 ```text
-ves-d> h Sensors::Analog
-
-Sensors::Analog
-Reads analog inputs through ADC1, one channel at a time.
-
-Types
-  Channel      u8 ? 0..15
-               An ADC1 input pin. The F405 has 16 external channels.
+$ ves debug brake
+src/main.ves:7 in Main on start
+            Linux::write(out, 0x30 + Pressure::step(200) / 26)
+> stop step
+Holds at src/pressure.ves:5
+            when pedal > 20 {
+> go
+src/pressure.ves:5 in Pressure::step
+            when pedal > 20 {
+> names
+  pedal: u8 = 200
+> next
+src/pressure.ves:6 in Pressure::step
+                true -> min(pedal - 20, greatest)
+> calls
+* Pressure::step at src/pressure.ves:6
+  Main on start at src/main.ves:7
+> go
+6
+The program ended with 0.
 ```
+
+| Command | What it does |
+|---|---|
+| `go` | Goes on to a stop line, a fault or the end. |
+| `next` | Goes to the next statement. `into` goes into a call, and `out` leaves it. |
+| `stop 12` | Holds at line 12. `stop step` holds at a function. |
+| `names` | Lists the names of the function with their values. |
+| `values` | Lists what the reactors keep between reactions. |
+| `calls` | Lists the calls that lead here. |
+
+It runs programs for Linux, and programs for the Feather in the emulator. A Pico 2 needs a debug server in between, and so far we've only tried that with a simulated one.
 
 ## Logs
 

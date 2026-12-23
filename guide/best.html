@@ -89,6 +89,7 @@ height="40"></a>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
 <p id="in-programs">Programs</p>
@@ -239,7 +240,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">help: the row Done(value) of a wait on the token has it, and DMA::abort(token) ends the transfer at once</span></code></pre></div></figure>
 <p>The wait has a limit in cycles, and the row <code class="s">Late</code> says what happens then. <a href="dma.html">DMA</a> has rings and half transfers.</p>
 <h2 id="a-count-shared-with-an-interrupt"><a href="#a-count-shared-with-an-interrupt">A count shared with an interrupt</a></h2>
 <p>An interrupt adds to <code class="s">pulses</code> between the read and the write, and that pulse is gone. The build finds the gap:</p>
@@ -321,7 +322,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::equal compares two secret lists and does not branch, and declassify makes a value plain</span></code></pre></div></figure>
 <p>The build then walks the finished machine code and checks it again. It also clears a secret from the registers and the stack when the function that used it is done. <a href="crypto.html">Crypto</a> builds on this.</p>
 <h2 id="settings-that-survive-a-power-cut"><a href="#settings-that-survive-a-power-cut">Settings that survive a power cut</a></h2>
 <p>A journal is a record in flash. A new one never touches the one before, so a write that is cut short loses only itself. The flash wears out all the same, and the build knows how fast:</p>
@@ -373,7 +374,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=b55cba11" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=897e08fc" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

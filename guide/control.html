@@ -89,6 +89,7 @@ height="40"></a>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
 <p id="in-programs">Programs</p>
@@ -200,7 +201,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">check settles()</code> runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.</p>
-<p>The output never leaves 0 to 1000, the rule of <code class="s">Power</code>. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call <code class="s">PID::restart</code> after a pause.</p>
+<p>The output never leaves 0 to 1000, the rule of <code class="s">Power</code>. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call <code class="s">PID::restart</code> after a pause, and <code class="s">PID::tune</code> to change the gains while it runs.</p>
 <h2 id="dates"><a href="#dates">Dates</a></h2>
 <p><code class="s">Date</code> turns seconds since 1970 into a date and back, for the years 1970 to 2099, in UTC:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">landing<span class="op">:</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">=</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">{</span>
@@ -217,7 +218,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=b55cba11" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=897e08fc" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

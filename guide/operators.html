@@ -88,6 +88,7 @@ height="40"></a>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 </ul>
 <p id="in-programs">Programs</p>
@@ -268,14 +269,14 @@ height="40"></a>
 <p>The bit operators stand outside this order. Beside a comparison, an arithmetic operator or a different bit operator they need parentheses:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln">flags<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0x81</span>
 </span><span class="ln hit">top_set<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0505">V0505</a>]: != and &amp; are mixed without parentheses</span><span class="tl">help: (flags &amp; 0x80) != 0 does the part in parentheses first</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0505">V0505</a>]: != and &amp; are mixed without parentheses</span><span class="tl">help: (flags &amp; 0x80) != 0 does &amp; first</span><span class="tl">help: flags &amp; (0x80 != 0) does != first</span></code></pre></div></figure>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="keywords.html"><span>Previous</span>Keywords</a>
 <a class="next" href="claims.html"><span>Next</span>Claims</a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=b55cba11" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=897e08fc" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

@@ -15,7 +15,7 @@
 <section id="alph">
 <div class="lede">
 <h2>Boards and networks</h2>
-<p>This part is called Alph. It links boards, speaks MQTT, runs a command once, shares their work and brings
+<p>This part is called Alph. It links boards, serves web pages, speaks MQTT, runs a command once, shares their work and brings
 a system back after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
 </div>
 {{cluster}}
@@ -80,6 +80,10 @@ right answer on five processors, four of them in an emulator.</p>
 <tr><td><code>ves build</code>, <code>ves run</code></td><td>Build a program and start it: on Linux, in an emulator for the
 Feather, or on a <a href="guide/start.html">Pico 2 over USB</a>. The last one has only met a
 simulated board so far.</td></tr>
+<tr><td><code>ves test</code></td><td>Tries your <a href="guide/tests.html">tests</a> with millions of values, and names
+each change to your code that no test would notice.</td></tr>
+<tr><td><code>ves debug</code></td><td>Goes through a program one statement at a time, on Linux or in the emulator for the
+Feather.</td></tr>
 <tr><td><code>ves report</code></td><td>Memory, stack and cycles of each function, and each place where data was
 taken on trust.</td></tr>
 <tr><td><code>ves explain</code></td><td>What an error means, with a program that has it and the same one put

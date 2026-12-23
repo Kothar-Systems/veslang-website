@@ -88,6 +88,7 @@ height="40"></a>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html" aria-current="page">Commands</a>
 <ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
 </ul>
@@ -144,12 +145,20 @@ height="40"></a>
 <td data-in="What it does">Shows the log of the program on a Pico 2, and sends it what you type.</td>
 </tr>
 <tr>
+<td data-in="Command"><code class="s">ves test brake</code></td>
+<td data-in="What it does">Runs the <a href="tests.html">tests</a> of a project.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">ves debug brake</code></td>
+<td data-in="What it does">Runs a program one statement at a time. See <a href="#the-debugger">the debugger</a>.</td>
+</tr>
+<tr>
 <td data-in="Command"><code class="s">ves fmt blinky</code></td>
 <td data-in="What it does">Writes each file in the one layout Ves has. <code class="s">ves fmt -</code> does the same for its input.</td>
 </tr>
 <tr>
-<td data-in="Command"><code class="s">ves show hex hex_digit</code></td>
-<td data-in="What it does">Prints the intermediate code of a function.</td>
+<td data-in="Command"><code>ves show ir hex <span class="s">--function</span> hex_digit</code></td>
+<td data-in="What it does">Prints the code between source and machine code, with the range of each value.</td>
 </tr>
 <tr>
 <td data-in="Command"><code>ves show rows hex <span class="s">--function</span> hex_digit</code></td>
@@ -183,6 +192,10 @@ height="40"></a>
 <td data-in="Command"><code class="s">ves serve</code></td>
 <td data-in="What it does">Answers an editor.</td>
 </tr>
+<tr>
+<td data-in="Command"><code class="s">ves version</code></td>
+<td data-in="What it does">Names the compiler you have.</td>
+</tr>
 </tbody>
 </table></div>
 <p>Add <code class="s">all</code> after a command to see every error. Without it you get the first ones.</p>
@@ -197,16 +210,8 @@ height="40"></a>
 </thead>
 <tbody>
 <tr>
-<td data-in="Command"><code class="s">ves test</code></td>
-<td data-in="What it will do">Run tests on this machine in simulated time.</td>
-</tr>
-<tr>
 <td data-in="Command"><code class="s">ves costs</code></td>
 <td data-in="What it will do">Write measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
-</tr>
-<tr>
-<td data-in="Command"><code class="s">ves debug</code></td>
-<td data-in="What it will do">Open the debugger on the board.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves trace</code></td>
@@ -231,17 +236,63 @@ height="40"></a>
 </tbody>
 </table></div>
 <h2 id="the-debugger"><a href="#the-debugger">The debugger</a></h2>
-<p>The debugger is on the way too. <code class="s">ves debug</code> will show the state of each reactor, the messages in its ports, the DMA tokens it holds and the most stack it has used. A breakpoint can stop on a reaction, a row of a <code class="s">when</code> or a write to a register field.</p>
-<p><code class="s">h</code> prints the documentation of a module, and the live state of a device:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">ves-d&gt; h Sensors::Analog
-</span><span class="ln">
-</span><span class="ln">Sensors::Analog
-</span><span class="ln">Reads analog inputs through ADC1, one channel at a time.
-</span><span class="ln">
-</span><span class="ln">Types
-</span><span class="ln" style="--in: 2">  Channel      u8 ? 0..15
-</span><span class="ln" style="--in: 15">               An ADC1 input pin. The F405 has 16 external channels.
+<p><code class="s">ves debug</code> builds a program and holds it before its first statement. Here it goes through the brake program of <a href="tests.html">Tests</a>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">$ ves debug brake
+</span><span class="ln">src/main.ves:7 in Main on start
+</span><span class="ln" style="--in: 12">            Linux::write(out, 0x30 + Pressure::step(200) / 26)
+</span><span class="ln">&gt; stop step
+</span><span class="ln">Holds at src/pressure.ves:5
+</span><span class="ln" style="--in: 12">            when pedal &gt; 20 {
+</span><span class="ln">&gt; go
+</span><span class="ln">src/pressure.ves:5 in Pressure::step
+</span><span class="ln" style="--in: 12">            when pedal &gt; 20 {
+</span><span class="ln">&gt; names
+</span><span class="ln" style="--in: 2">  pedal: u8 = 200
+</span><span class="ln">&gt; next
+</span><span class="ln">src/pressure.ves:6 in Pressure::step
+</span><span class="ln" style="--in: 16">                true -&gt; min(pedal - 20, greatest)
+</span><span class="ln">&gt; calls
+</span><span class="ln">* Pressure::step at src/pressure.ves:6
+</span><span class="ln" style="--in: 2">  Main on start at src/main.ves:7
+</span><span class="ln">&gt; go
+</span><span class="ln">6
+</span><span class="ln">The program ended with 0.
 </span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Command"><code class="s">go</code></td>
+<td data-in="What it does">Goes on to a stop line, a fault or the end.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">next</code></td>
+<td data-in="What it does">Goes to the next statement. <code class="s">into</code> goes into a call, and <code class="s">out</code> leaves it.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">stop 12</code></td>
+<td data-in="What it does">Holds at line 12. <code class="s">stop step</code> holds at a function.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">names</code></td>
+<td data-in="What it does">Lists the names of the function with their values.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">values</code></td>
+<td data-in="What it does">Lists what the reactors keep between reactions.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">calls</code></td>
+<td data-in="What it does">Lists the calls that lead here.</td>
+</tr>
+</tbody>
+</table></div>
+<p>It runs programs for Linux, and programs for the Feather in the emulator. A Pico 2 needs a debug server in between, and so far we've only tried that with a simulated one.</p>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
 <p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. The text is stored in flash with your code.</p>
 <h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
@@ -257,12 +308,12 @@ height="40"></a>
 </span></code></pre></figure>
 <p><a href="errors.html">Error codes</a> lists all of them.</p>
 <nav class="turn" aria-label="Chapters">
-<a class="prev" href="proofs.html"><span>Previous</span>Proof levels</a>
+<a class="prev" href="tests.html"><span>Previous</span>Tests</a>
 <a class="next" href="program-button.html"><span>Next</span>A button and a light</a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=b55cba11" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=897e08fc" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

@@ -1,5 +1,5 @@
 # Boards and networks
-> Links between boards, MQTT, commands that run once, shared work and restarts in order.
+> Links between boards, MQTT, web pages, a firewall, commands that run once, shared work and restarts in order.
 
 Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It's called Alph, so its modules start with `Alph::`, and a program holds only the ones it calls.
 
@@ -16,6 +16,9 @@ Boards lose bytes, get reset and go quiet. This part of the standard library dea
 | `Recovery` | Stops and starts the parts of a system in order. |
 | `MQTT` | Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable. |
 | `Net` | Opens TCP connections on Linux, in both directions. |
+| `TCP`, `UDP`, `IP` | Let a board talk to any computer, over a network card or a cable. |
+| `HTTP` | Reads what a browser asks and writes the answer. |
+| `Router` | Sends packets from one cable to another, with a firewall. |
 | `Readings` | Keeps measurements while nobody is there to take them, and hands them over in order. |
 | `Frame` | Makes one message into bytes with a check. It finds up to 5 wrong bits. |
 
@@ -176,6 +179,61 @@ The client keeps up to 40 messages until the broker has them. When the line is c
 
 `Net` is for Linux. On a board, give `MQTT` the bytes of a serial port or the USB cable. The topic is in `client.reader.topic`. MQTT keeps nothing secret, so seal what others may not read.
 
+## A web server on a board
+
+`HTTP` turns a question from a browser into an answer:
+
+```ves
+use Alph::HTTP
+
+answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
+    var page: Bounded<u8, 1024> = Bounded()
+    _ = when question.path == "/" {
+        true -> HTTP::answer(page, question, Fine, "text/html", "<h1>Hello from a board</h1>")
+        false -> HTTP::answer(page, question, NotFound, "text/plain", "no such page")
+    }
+    page
+}
+```
+
+`TCP` carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 21,080 bytes. We asked it for its page in the emulator QEMU, and it answered.
+
+There's no TLS yet, so a page that switches something belongs on a line you trust. WiFi and names such as `example.com` don't work yet either.
+
+## A firewall that the build tries
+
+`Router` asks a function of yours about each new conversation. This one lets the home call out and nobody call in:
+
+```ves
+use Alph::Router
+
+inside: u8 = 0
+
+outside: u8 = 1
+
+rules(wish: Router::Wish) = Router::Verdict {
+    when wish.from_side {
+        ^inside -> Pass
+        _ -> Ignore
+    }
+}
+
+from_outside(to_side: u8, port: u16) = Router::Wish {
+    Router::Wish {
+        from_side = outside,
+        to_side = to_side,
+        protocol = 6,
+        from = [0, 0, 0, 0],
+        to = [0, 0, 0, 0],
+        to_port = port,
+    }
+}
+
+check for every to_side: u8, port: u16 { rules(from_outside(to_side, port)) != Pass }
+```
+
+The last line covers every TCP port on every side. Let one of them in, and the build stops.
+
 ## Commands that run once
 
 A command carries a ticket. The board that acts looks it up in its ledger first, and the ledger knows seven answers:
@@ -256,5 +314,6 @@ start part 2
 - Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.
 - We played 118,168 old messages at `Seal`. It took none of them.
 - `MQTT` sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven't tried Mosquitto yet.
+- `TCP` moved 2,100 streams between two boards over a line that damaged, lost, doubled or swapped a fifth of the packets. All of them arrived whole.
 
 None of it has run on a physical board.

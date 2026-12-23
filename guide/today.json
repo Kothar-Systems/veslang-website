@@ -9,6 +9,16 @@
   "verdict": "builds",
   "first": ""
  },
+ "d1de774fc71e": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "586591e8418d": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
  "97e00e5bd127": {
   "chapter": "alph",
   "verdict": "builds",
@@ -68,7 +78,8 @@
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V1001]: frame is held by a DMA transfer, and its token gives it back"
+   "error[V1001]: frame is held by a DMA transfer, and its token gives it back",
+   "help: the row Done(value) of a wait on the token has it, and DMA::abort(token) ends the transfer at once"
   ]
  },
  "f43c55d21b4e": {
@@ -128,7 +139,8 @@
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V1102]: this branches on a secret"
+   "error[V1102]: this branches on a secret",
+   "help: Secrets::equal compares two secret lists and does not branch, and declassify makes a value plain"
   ]
  },
  "f88208b3894d": {
@@ -314,7 +326,8 @@
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V0521]: nonce was moved away by take, so its name has ended"
+   "error[V0521]: nonce was moved away by take, so its name has ended",
+   "help: go on with what that call gave back, or make another one"
   ]
  },
  "98b6ab30b2c7": {
@@ -589,7 +602,8 @@
   "first": "",
   "says": [
    "error[V0505]: != and & are mixed without parentheses",
-   "help: (flags & 0x80) != 0 does the part in parentheses first"
+   "help: (flags & 0x80) != 0 does & first",
+   "help: flags & (0x80 != 0) does != first"
   ]
  },
  "199834612d2f": {
@@ -892,6 +906,19 @@
   "says": [
    "error[V0201]: togle is declared nowhere",
    "help: did you mean toggle"
+  ]
+ },
+ "e3bc9b4c2c24": {
+  "chapter": "tests",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f5f99d011306": {
+  "chapter": "tests",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Pressure"
   ]
  },
  "20c4476ed353": {

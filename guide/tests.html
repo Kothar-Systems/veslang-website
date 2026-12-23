@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="`ves test` runs your tests with values of its own, and names what they miss.">
+<meta property="og:title" content="Tests, Ves guide">
+<meta property="og:description" content="`ves test` runs your tests with values of its own, and names what they miss.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Tests, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=f9441a4e">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-standard-library">Standard library</p>
+<ul aria-labelledby="in-standard-library">
+<li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and dates</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html" aria-current="page">Tests</a>
+<ul><li><a href="#writing-a-test">Writing a test</a></li><li><a href="#a-test-that-fails">A test that fails</a></li><li><a href="#what-your-tests-miss">What your tests miss</a></li><li><a href="#limits">Limits</a></li></ul></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Tests</h1>
+<p class="about"><code class="s">ves test</code> runs your tests with values of its own, and names what they miss.</p>
+<p>A <code class="s">check</code> line runs in the build. A test runs on your computer, so it can try millions of values.</p>
+<h2 id="writing-a-test"><a href="#writing-a-test">Writing a test</a></h2>
+<p>This module turns the way a pedal moves into brake pressure. The first 20 steps do nothing, and the pressure never goes over 180:</p>
+<figure class="code"><figcaption>src/pressure.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Pressure</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    greatest<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">180</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">step</span><span class="op">(</span>pedal<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> pedal <span class="op">&gt;</span> <span class="num">20</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">min</span><span class="op">(</span>pedal <span class="op">-</span> <span class="num">20</span><span class="op">,</span> greatest<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A test is a function that gives a <code class="s">bool</code>, in a module whose name ends in <code class="s">Tests</code>:</p>
+<figure class="code"><figcaption>src/pressure/tests.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Pressure</span><span class="op">::</span><span class="type">Tests</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">Pressure</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">rests_without_a_foot</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">never_goes_over</span><span class="op">(</span>pedal<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>pedal<span class="op">)</span> <span class="op">&lt;=</span> <span class="num">180</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">more_foot_never_brakes_less</span><span class="op">(</span>one<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> two<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> one <span class="op">&lt;=</span> two <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>one<span class="op">)</span> <span class="op">&lt;=</span> <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>two<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="yet">This goes on from the listing of <code class="s">Pressure</code> above.</p></figure>
+<p>A test with no parameters runs once. A parameter gets a new value in each try, and the tries go on for one second:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">$ ves test brake
+</span><span class="ln">right  rests without a foot
+</span><span class="ln">right  never goes over, in 82248256 tries
+</span><span class="ln">right  more foot never brakes less, in 29629504 tries
+</span><span class="ln">
+</span><span class="ln">3 tests, none wrong, 2.0 s, seed 108181
+</span></code></pre></figure>
+<p><code class="s">ves build</code> leaves these modules out, so tests take no room on the chip.</p>
+<h2 id="a-test-that-fails"><a href="#a-test-that-fails">A test that fails</a></h2>
+<p>Somebody forgets the limit and writes <code class="s">true -&gt; pedal - 20</code>. The test names a pedal that goes over:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">WRONG  never goes over
+</span><span class="ln" style="--in: 7">       | for pedal = 255
+</span><span class="ln" style="--in: 7">       it gives false
+</span><span class="ln" style="--in: 7">       at src/pressure/tests.ves:8
+</span></code></pre></figure>
+<p><code>ves test brake <span class="s">--seed</span> 891798</code> tries the same values again. The seed stands in the last line of each run.</p>
+<h2 id="what-your-tests-miss"><a href="#what-your-tests-miss">What your tests miss</a></h2>
+<p><code class="s">--plant</code> changes one thing at a time in your code and runs the tests again. It names each change that no test noticed:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">$ ves test brake --plant
+</span><span class="ln">missed  20 became 21, at src/pressure.ves:5
+</span><span class="ln">missed  &gt; became &gt;=, at src/pressure.ves:5
+</span><span class="ln">missed  20 became 21, at src/pressure.ves:6
+</span><span class="ln">missed  - became +, at src/pressure.ves:6
+</span><span class="ln">7 changes, 1 noticed by a test, 2 stopped by the build, 4 missed, 1 s
+</span></code></pre></figure>
+<p>Below each it prints the line of code, which we left out here. All three tests are right, and still nothing says how hard the brake should pull. This one does:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">starts_softly() = bool {
+</span><span class="ln" style="--in: 4">    Pressure::step(21) == 1 and Pressure::step(100) == 80
+</span><span class="ln">}
+</span></code></pre></figure>
+<p>Now one of the seven is missed: <code class="s">&gt;</code> became <code class="s">&gt;=</code>. For a pedal of 20 both give 0, so no test can notice it.</p>
+<h2 id="limits"><a href="#limits">Limits</a></h2>
+<ul>
+<li>Tests run on your computer, also those of a project for a board. They reach no pin and no register.</li>
+<li>Reactors take no part yet.</li>
+<li>A test that runs longer than 10 s is stopped. <code class="s">--time 60</code> gives it more.</li>
+<li>Only a test may use a module of tests. Anything else stops the build with <a href="errors.html#V0203">V0203</a>.</li>
+</ul>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="proofs.html"><span>Previous</span>Proof levels</a>
+<a class="next" href="commands.html"><span>Next</span>Commands</a>
+</nav>
+</main>
+</div>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=897e08fc" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

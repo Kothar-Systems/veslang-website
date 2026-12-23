@@ -54,3 +54,22 @@ is_a_day(day: Date::Day) = bool {
 
 check is_a_day(29)
 check not is_a_day(30)
+
+=== Call `PID::restart` after a pause, and `PID::tune` to change the gains while it runs.
+builds
+type Power: u16 ? 0..1000
+
+slow: PID::Gains = PID::Gains { proportional = 0.5, integral = 5.0, derivative = 0.0 }
+
+fast: PID::Gains = PID::Gains { proportional = 1.5, integral = 5.0, derivative = 0.0 }
+
+changed() = bool {
+    var loop: PID::Loop<Power> = PID::start(slow, 10ms, Power::low, Power::high)
+    _ = PID::step(loop, 400 as i32, 0 as i32)
+    PID::tune(loop, fast, 10ms)
+    _ = PID::step(loop, 400 as i32, 0 as i32)
+    PID::restart(loop)
+    true
+}
+
+check changed()

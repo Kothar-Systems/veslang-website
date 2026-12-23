@@ -83,7 +83,7 @@ reactor Motor {
 
 `check settles()` runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.
 
-The output never leaves 0 to 1000, the rule of `Power`. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call `PID::restart` after a pause.
+The output never leaves 0 to 1000, the rule of `Power`. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call `PID::restart` after a pause, and `PID::tune` to change the gains while it runs.
 
 ## Dates
 
