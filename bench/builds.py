@@ -45,6 +45,9 @@ RUST_FLAGS = [
     "-C", "lto=fat",
 ]
 
+# Rust writes the path of a source into the program, and the folder must not change its size.
+SHORT_PATHS = ["--remap-path-prefix", f"{HERE}/="]
+
 START_FLAGS = ["-fno-builtin", "-fno-tree-loop-distribute-patterns"]
 LINK_FLAGS = ["-nostdlib", "-static", "-Wl,--gc-sections,--build-id=none,-s,--no-warn-rwx-segments"]
 
@@ -100,7 +103,7 @@ def build_rust_library(work_folder, platform, kind, job, library):
     environment = dict(os.environ)
     flags = [
         *RUST_FLAGS, "-C", f"opt-level={level}", "-C", "relocation-model=static",
-        "--target", target,
+        "--target", target, *SHORT_PATHS,
     ]
 
     if cpu:
