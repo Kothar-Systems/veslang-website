@@ -196,7 +196,7 @@ answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
 }
 ```
 
-`TCP` carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 21,080 bytes. We asked it for its page in the emulator QEMU, and it answered.
+`TCP` carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 21,040 bytes. We asked it for its page in the emulator QEMU, and it answered.
 
 There's no TLS yet, so a page that switches something belongs on a line you trust. WiFi and names such as `example.com` don't work yet either.
 
