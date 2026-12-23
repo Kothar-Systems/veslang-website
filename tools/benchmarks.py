@@ -260,11 +260,16 @@ def cost_table():
 
     for row in COSTS:
         spent = row["cycles"] / HERTZ * 1_000_000
-        text = f"{spent:.1f}" if spent < 100 else f"{spent:.0f}"
+        unit = "µs"
+
+        if spent >= 10_000:
+            spent, unit = spent / 1000, "ms"
+
+        text = f"{spent:.1f}" if spent < 100 else number(round(spent))
         out.append(
             f'<tr><td><code>{row["call"]}</code></td><td>{row["about"]}</td>'
             f'<td class="num">{with_unit(number(row["cycles"]), "cycles")}</td>'
-            f'<td class="num">{with_unit(text, "µs")}</td>'
+            f'<td class="num">{with_unit(text, unit)}</td>'
             f'<td class="num">{with_unit(row["stack"], "bytes")}</td></tr>'
         )
 

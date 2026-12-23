@@ -13,6 +13,8 @@ These work today. Leave the folder out to use the one you're in.
 | `ves put blinky` | Copies a program to a Pico 2 over USB, as [The first ten minutes](start.html) shows for `ves run`. |
 | `ves listen` | Shows the log of the program on a Pico 2, and sends it what you type. |
 | `ves test brake` | Runs the [tests](tests.html) of a project. |
+| `ves trace turns` | Runs a program and keeps all it reads. See [recording a run](#recording-a-run). |
+| `ves replay turns` | Runs it again with the same input. |
 | `ves debug brake` | Runs a program one statement at a time. See [the debugger](#the-debugger). |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
 | `ves show ir hex --function hex_digit` | Prints the code between source and machine code, with the range of each value. |
@@ -35,8 +37,6 @@ These are on the way:
 | Command | What it will do |
 |---|---|
 | `ves costs` | Write measured cycles, stack, bytes and energy into `$` blocks. |
-| `ves trace` | Record timestamped inputs from a board. |
-| `ves replay crash.bin` | Run a trace or a crash record again on this machine. |
 | `ves import STM32F405.svd` | Write a chip module from an SVD file. |
 | `ves export Packet elixir` | Write a decoder for a layout in Elixir, Python, C or Wireshark. |
 | `ves report --since last` | Print what changed since the last build. |
@@ -78,6 +78,60 @@ The program ended with 0.
 | `calls` | Lists the calls that lead here. |
 
 It runs programs for Linux, and programs for the Feather in the emulator. A Pico 2 needs a debug server in between, and so far we've only tried that with a simulated one.
+
+## Recording a run
+
+A bug that shows up once in a hundred runs is hard to catch. `ves trace` keeps everything a program reads: the keyboard, files, connections and the clock. This one reads turns per minute:
+
+```ves title=src/main.ves
+reactor Main {
+    owns keyboard: Stdin = stdin
+
+    on start {
+        var line: Bounded<u8, 32> = Bounded()
+        for _ in 1..3 {
+            when Linux::read_line(keyboard, line) {
+                Ended -> Linux::exit(0)
+                _ -> none
+            }
+
+            when Text::read_number(line, 0) {
+                Some(speed) if speed > 0 and speed <= 4000 -> {
+                    time: u16 = 60_000 / speed
+                    Log::info("one turn takes {time} ms")
+                }
+                _ -> Log::info("no speed")
+            }
+
+            Bounded::clear(line)
+        }
+
+        Linux::exit(0)
+    }
+}
+```
+
+```text
+$ ves trace turns
+400
+one turn takes 150 ms
+fast
+no speed
+1200
+one turn takes 50 ms
+14 inputs and 10 outputs in 0.023117011 s, kept in build/program.trace
+```
+
+`ves replay` runs it again with the same input. It opens no file and no connection. Change the program first, and it names the first line that comes out differently. Here the limit went from 4000 down to 1000:
+
+```text
+$ ves replay turns
+The output differs from the trace, first at 0.022963146 s, line 24:
+  in the trace  "one turn takes "
+  this time     "no speed"
+```
+
+`ves replay turns --debug` goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.
 
 ## Logs
 

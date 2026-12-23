@@ -84,7 +84,7 @@ The cycle count adds the longest time of each instruction on the longest path. `
 ```text
 Memory
      3536 of 1048576 bytes of flash for code, constants and first values
-      288 of 114688 bytes of sram for values
+      256 of 114688 bytes of sram for values
 
 Stack at its worst
       256 bytes for the schedule and all it runs
@@ -93,7 +93,7 @@ Stack at its worst
         0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
         8 bytes for the tick of the clock, which runs Bare::count_tick
       460 bytes in all, with 36 for the registers each interrupt saves
-   114112 bytes are left for it
+   114144 bytes are left for it
 
 Functions, largest first
 Cycles leave out the time of interrupts that arrive in between.

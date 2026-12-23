@@ -90,7 +90,7 @@ height="40"></a>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html" aria-current="page">Commands</a>
-<ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
+<ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#recording-a-run">Recording a run</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
 </ul>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
@@ -147,6 +147,14 @@ height="40"></a>
 <tr>
 <td data-in="Command"><code class="s">ves test brake</code></td>
 <td data-in="What it does">Runs the <a href="tests.html">tests</a> of a project.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">ves trace turns</code></td>
+<td data-in="What it does">Runs a program and keeps all it reads. See <a href="#recording-a-run">recording a run</a>.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">ves replay turns</code></td>
+<td data-in="What it does">Runs it again with the same input.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves debug brake</code></td>
@@ -212,14 +220,6 @@ height="40"></a>
 <tr>
 <td data-in="Command"><code class="s">ves costs</code></td>
 <td data-in="What it will do">Write measured cycles, stack, bytes and energy into <code class="s">$</code> blocks.</td>
-</tr>
-<tr>
-<td data-in="Command"><code class="s">ves trace</code></td>
-<td data-in="What it will do">Record timestamped inputs from a board.</td>
-</tr>
-<tr>
-<td data-in="Command"><code class="s">ves replay crash.bin</code></td>
-<td data-in="What it will do">Run a trace or a crash record again on this machine.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves import STM32F405.svd</code></td>
@@ -293,6 +293,50 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>It runs programs for Linux, and programs for the Feather in the emulator. A Pico 2 needs a debug server in between, and so far we've only tried that with a simulated one.</p>
+<h2 id="recording-a-run"><a href="#recording-a-run">Recording a run</a></h2>
+<p>A bug that shows up once in a hundred runs is hard to catch. <code class="s">ves trace</code> keeps everything a program reads: the keyboard, files, connections and the clock. This one reads turns per minute:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> keyboard<span class="op">:</span> <span class="type">Stdin</span> <span class="op">=</span> stdin
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">3</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">read_line</span><span class="op">(</span>keyboard<span class="op">,</span> line<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Ended</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">Text</span><span class="op">::</span><span class="fn">read_number</span><span class="op">(</span>line<span class="op">,</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Some</span><span class="op">(</span>speed<span class="op">)</span> <span class="kw">if</span> speed <span class="op">&gt;</span> <span class="num">0</span> <span class="kw">and</span> speed <span class="op">&lt;=</span> <span class="num">4000</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    time<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">60_000</span> <span class="op">/</span> speed
+</span><span class="ln" style="--in: 20">                    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"one turn takes </span><span class="hole">{time}</span><span class="str"> ms"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"no speed"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="type">Bounded</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>line<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><span class="ln">$ ves trace turns
+</span><span class="ln">400
+</span><span class="ln">one turn takes 150 ms
+</span><span class="ln">fast
+</span><span class="ln">no speed
+</span><span class="ln">1200
+</span><span class="ln">one turn takes 50 ms
+</span><span class="ln">14 inputs and 10 outputs in 0.023117011 s, kept in build/program.trace
+</span></code></pre></figure>
+<p><code class="s">ves replay</code> runs it again with the same input. It opens no file and no connection. Change the program first, and it names the first line that comes out differently. Here the limit went from 4000 down to 1000:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">$ ves replay turns
+</span><span class="ln">The output differs from the trace, first at 0.022963146 s, line 24:
+</span><span class="ln" style="--in: 2">  in the trace  "one turn takes "
+</span><span class="ln" style="--in: 2">  this time     "no speed"
+</span></code></pre></figure>
+<p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.</p>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
 <p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. The text is stored in flash with your code.</p>
 <h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
@@ -313,7 +357,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=3a3db9c4" data-index="../web/search.js?v=18576718" defer></script>
+<script src="../web/guide.js?v=3a3db9c4" data-index="../web/search.js?v=93f34e17" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

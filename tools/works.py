@@ -13,6 +13,8 @@ INSIDE = re.compile(r"tests/|reports/|\d\d:\d\d|full test|[Nn]o report|`\w+\.py`
 NAMES = {
     "Programs that build and should be refused": "Refusing wrong programs",
     "Machine code that computes something wrong": "Right machine code",
+    "`ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`":
+        "`ves costs`, `ves import`, `ves export`",
 }
 MEASURED = ("Size with", "Instructions run", "Vector loops against")
 

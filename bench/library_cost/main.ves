@@ -76,6 +76,12 @@ sine_of(angle: f32) = f32 {
     LIMIT 1
 }
 
+crc32_of_64(bytes: [u8; 64]) = u32 {
+    Checksum::crc32(bytes)
+} $ {
+    LIMIT 1
+}
+
 reactor Main {
     owns led: Pin = Board::led
     var queue: Bounded<u16, 8> = Bounded()
@@ -86,6 +92,7 @@ reactor Main {
     var filter: Filter::LowPass = Filter::low_pass(0.25)
     var last: Bounded<u16, 5> = Bounded()
     var line: Bounded<u8, 32> = Bounded()
+    var bytes: [u8; 64] = map(0..63, (_) -> 0)
     var tick: u32 = 0
 
     on every 10ms {
@@ -110,6 +117,8 @@ reactor Main {
         calm = smooth_one(filter, small)
         middle = median_of_5(last, small)
         wave = sine_of(tick as f32)
+        bytes[tick % 64] = wrap(tick, u8)
+        sum = crc32_of_64(bytes)
         day = date_of(clamp(tick, Date::Seconds))
         number_to_line(line, wrap(tick, i32))
         read: i64 = when number_from_line(line) {
@@ -118,7 +127,7 @@ reactor Main {
         }
 
         when (has_in_16(set, tick) and wave > 0.5 and power > calm and middle > found and
-            day.second > 3 and read > 9) {
+            day.second > 3 and read > 9 and sum > 5) {
             true -> GPIO::high(led)
             false -> GPIO::low(led)
         }

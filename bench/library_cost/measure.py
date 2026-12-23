@@ -22,7 +22,9 @@ NAMES = {
     "pid_step": ("PID::step", "Works out the next output"),
     "date_of": ("Date::from_seconds", "Turns seconds into a date"),
     "number_to_line": ("Text::add_number", "Writes a number into a line of text"),
+    "number_from_line": ("Text::read_number", "Reads a number from a line of 32 letters"),
     "sine_of": ("Float32::sine", "Gives the sine of an angle"),
+    "crc32_of_64": ("Checksum::crc32", "Sums up 64 bytes"),
 }
 SAID = re.compile(r"^error\[V042[04]\]: (\w+) (?:can take|needs|takes) ([\d,]+) ", re.M)
 
