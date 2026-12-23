@@ -29,17 +29,22 @@ KINDS = [
     ("Ada", "GNAT -O2", "adb"),
     ("Ada", "GNAT -Os", "adb"),
 ]
+
 START_KIND = ("C", "GCC -Os", "c")
+
 LEAN_FLAGS = [
     "-ffreestanding", "-ffunction-sections", "-fdata-sections", "-fno-asynchronous-unwind-tables",
     "-fno-unwind-tables", "-fno-stack-protector", "-fno-pic",
 ]
+
 C_FLAGS = ["-std=c17"]
 CPP_FLAGS = ["-std=c++20", "-fno-exceptions", "-fno-rtti", "-fno-threadsafe-statics"]
+
 RUST_FLAGS = [
     "--edition", "2021", "--crate-type", "staticlib", "-C", "panic=abort", "-C", "codegen-units=1",
     "-C", "lto=fat",
 ]
+
 START_FLAGS = ["-fno-builtin", "-fno-tree-loop-distribute-patterns"]
 LINK_FLAGS = ["-nostdlib", "-static", "-Wl,--gc-sections,--build-id=none,-s,--no-warn-rwx-segments"]
 
@@ -117,6 +122,7 @@ def build_ada_object(work_folder, platform, kind, job, object_file):
         *choose_compiler(platform, kind), "-c", mode.split()[-1], "-gnat2022", *LEAN_FLAGS,
         f"--RTS={runtime}", f"-I{source.parent}", source, "-o", object_file,
     ]
+
     run_build_step(command, folder=object_file.parent)
 
 
@@ -127,6 +133,7 @@ def build_c_object(platform, kind, job, object_file):
         *choose_compiler(platform, kind), "-c", mode.split()[-1], *LEAN_FLAGS,
         *(CPP_FLAGS if language == "C++" else C_FLAGS), source, "-o", object_file,
     ]
+
     run_build_step(command)
 
 
@@ -169,6 +176,7 @@ def build_start(work_folder, platform, rounds):
         *choose_compiler(platform, START_KIND), "-c", "-Os", *LEAN_FLAGS, *START_FLAGS, *defines,
         HERE / "start" / "start.c", "-o", unfinished_file,
     ]
+
     run_build_step(command)
     unfinished_file.rename(object_file)
 
@@ -192,6 +200,7 @@ def build_image(work_folder, platform, kind, job, rounds=1):
         *choose_compiler(platform, START_KIND), *LINK_FLAGS, "-T", layout,
         start_object, job_object, *libraries, "-o", image,
     ]
+
     run_build_step(command)
 
     return image

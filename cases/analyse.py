@@ -6,11 +6,13 @@ import re
 import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
+
 CHECKERS = {
     "GCC -fanalyzer": ["gcc", "-std=c11", "-O2", "-fanalyzer", "-c", "-o", "/dev/null"],
     "Clang's analyzer": ["clang", "--analyze", "-std=c11", "-o", "/dev/null"],
     "clang-tidy": ["clang-tidy", "--quiet", "--checks=-*,bugprone-*,cert-*,misc-*"],
 }
+
 LAST_ARGUMENTS = {"clang-tidy": ["--", "-std=c11"]}
 
 

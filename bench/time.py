@@ -84,6 +84,7 @@ def read_arguments():
         description=__doc__,
         epilog="The environment names the compiler VES and the folder GNAT.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="folder to make for the programs")
     parser.add_argument("jobs", nargs="*", help="jobs to time; all without them, for time.json")
 

@@ -118,6 +118,7 @@ def read_arguments():
         epilog="VES names the compiler and STEP the program that bench/tools/step.c builds. "
         "OUT names the file in bench for the results.",
     )
+
     parser.add_argument("work", type=pathlib.Path, help="folder for the projects")
     parser.add_argument("jobs", nargs="*", help="jobs to measure; all without them")
 

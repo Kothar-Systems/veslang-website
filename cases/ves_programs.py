@@ -8,6 +8,7 @@ from commands import run_command
 from machine_code import read_machine_code
 
 VES = os.environ.get("VES", "ves")
+
 BUILD = """build: Project = Project {
     entry = "src/main.ves",
     target = LinuxX86_64,
@@ -15,9 +16,12 @@ BUILD = """build: Project = Project {
     proof = Errors,
     faults = Restart { limit = 0, within = 1s, then = Exit },
 }
+
 """
+
 CORRECT_PROGRAMS = {"fix", "patterns", "registers", "instructions"}
 SOURCE_ECHO = re.compile(r"\s|help:|\d+ functions of|Made ")
+
 REPORT_NUMBERS = {
     "flash": r"(\d+) of \d+ bytes of flash",
     "stack": r"(\d+) bytes in all",

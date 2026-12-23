@@ -100,6 +100,7 @@ def judge_code(options, source, above):
         read_stop(options),
         read_settings(options),
     )
+
     entry = {"verdict": verdict, "first": message}
 
     if verdict == "stops":

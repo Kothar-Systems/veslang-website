@@ -40,6 +40,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="empty folder for the projects")
 
     return parser.parse_args()

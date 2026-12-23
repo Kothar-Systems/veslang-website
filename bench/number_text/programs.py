@@ -14,9 +14,11 @@ ARM_FLAGS = [
     "-O2", "-ffunction-sections", "-fdata-sections", "-mcpu=cortex-m4", "-mthumb",
     "-mfloat-abi=hard", "-mfpu=fpv4-sp-d16",
 ]
+
 LINK_FLAGS = ["--specs=rdimon.specs", "-Wl,--gc-sections", "-Wl,-Ttext-segment=0x100000"]
 C_COMPILER = ["arm-none-eabi-gcc"]
 CPP_COMPILER = ["arm-none-eabi-g++", "-std=c++20", "-fno-exceptions", "-fno-rtti"]
+
 RUST_FLAGS = [
     "--edition=2021", "--target=thumbv7em-none-eabi", "-Copt-level=3", "-Cpanic=abort",
     "-Ctarget-cpu=cortex-m4", "-Awarnings",
@@ -28,6 +30,7 @@ WRITE_CALLS = {
     2: "NumberText::from_f64(bits(Inputs::doubles[index], f64))",
     3: "NumberText::from_u64(Inputs::wholes[index])",
 }
+
 WHOLE_CALLS = {0: "index as u64", 7: "all_six(index)"}
 
 # The call that reads, the type of its bits, and the job that writes the text it reads.
@@ -41,6 +44,7 @@ def build_with_gcc(folder, language, compiler, source, job, count, is_shown):
         *compiler, *ARM_FLAGS, "-w", *defines, "-I", folder, HERE / source, *LINK_FLAGS,
         "-o", program,
     ]
+
     run_command(command)
 
     return program
@@ -60,6 +64,7 @@ def build_rust(folder, job, count, is_shown):
         f"const JOB: u8 = {job};\nconst COUNT: usize = {count};\n"
         f"const SHOW: bool = {str(is_shown).lower()};\n"
     )
+
     text = (HERE / "main.rs").read_text().replace(include_line, include_line + settings)
     source = folder / "main.rs"
     source.write_text(text)

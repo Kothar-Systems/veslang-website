@@ -5,11 +5,13 @@ import random
 import struct
 
 COUNT = 220
+
 C_KINDS = {
     "singles": ("uint32_t", "u"),
     "doubles": ("uint64_t", "ull"),
     "wholes": ("uint64_t", "ull"),
 }
+
 RUST_KINDS = {"singles": "u32", "doubles": "u64", "wholes": "u64"}
 
 

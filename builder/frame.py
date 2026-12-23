@@ -65,6 +65,7 @@ type="button">DMA</button><button type="button">GPIO::high</button>\
 <ol id="found"></ol>
 </dialog>
 """
+
 FOOT = """<footer class="foot">
 <div class="wrap">
 <div>

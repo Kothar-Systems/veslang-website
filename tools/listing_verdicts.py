@@ -69,6 +69,7 @@ def find_name(source, users):
     names = [
         name.rstrip(":") for name in DECLARATION.findall(source) if name not in OPENING_WORDS
     ]
+
     used_names = [
         name for name in names if any(re.search(rf"\b{name}\b", user) for user in users)
     ]

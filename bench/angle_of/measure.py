@@ -36,9 +36,11 @@ def build_c(folder, flags, is_called, count, is_shown):
     defines = [
         f"-DCOUNT={count}", f"-DCALLS={int(is_called)}", *(["-DSHOW"] if is_shown else []),
     ]
+
     command = [
         *C_COMPILER, *flags, *defines, HERE / "main.c", *LINK_FLAGS, "-o", program,
     ]
+
     run_command(command)
 
     return program
@@ -98,6 +100,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="folder to make for the programs")
 
     return parser.parse_args()

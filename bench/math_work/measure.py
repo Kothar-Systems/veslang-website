@@ -17,10 +17,12 @@ from tracing import count_instructions  # noqa: E402
 
 FEW, MANY = 100, 1100
 C_COMPILER = ["arm-none-eabi-gcc", "-O2", "-mcpu=cortex-m4", "-mthumb"]
+
 FLOAT_FLAGS = {
     "GCC -O2, newlib, hardware float": ["-mfloat-abi=hard", "-mfpu=fpv4-sp-d16"],
     "GCC -O2, newlib, software float": ["-mfloat-abi=soft"],
 }
+
 LINK_FLAGS = ["--specs=rdimon.specs", "-Wl,-Ttext-segment=0x100000", "-lm"]
 
 # The inputs as the bits of an f32.
@@ -100,9 +102,11 @@ def build_newlib(folder, name, call, mode, count, is_called):
         f"-DCOUNT={count}",
         f"-DCALL={make_c_call(call) if is_called else 'x'}",
     ]
+
     command = [
         *C_COMPILER, *FLOAT_FLAGS[mode], *defines, HERE / "main.c", *LINK_FLAGS, "-o", program,
     ]
+
     run_command(command)
 
     return program
@@ -140,6 +144,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="folder to make for the programs")
 
     return parser.parse_args()

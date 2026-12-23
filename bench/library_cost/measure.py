@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE.parent))
 from project_folders import VES  # noqa: E402
 
 BOARD = HERE.parent.parent / "cases" / "chip" / "build.ves"
+
 CALLS = {
     "push_one": ("Queue::push", "Puts one item into a queue of 8"),
     "pop_one": ("Queue::pop", "Takes the next one out"),
@@ -29,6 +30,7 @@ CALLS = {
     "sine_of": ("Float32::sine", "Gives the sine of an angle"),
     "crc32_of_64": ("Checksum::crc32", "Sums up 64 bytes"),
 }
+
 LIMITS = ("cycles", "stack")
 COST = re.compile(r"^error\[V042[04]\]: (\w+) (?:can take|needs|takes) ([\d,]+) ", re.M)
 
@@ -65,6 +67,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="empty folder for the projects")
 
     return parser.parse_args()
@@ -77,6 +80,7 @@ def main():
         {"call": call, "about": about, **{limit: costs[limit][name] for limit in LIMITS}}
         for name, (call, about) in CALLS.items()
     ]
+
     (HERE.parent / "library_cost.json").write_text(json.dumps(rows, indent=1) + "\n")
 
     for row in rows:

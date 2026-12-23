@@ -39,11 +39,13 @@ def find_plan_faults(plan, words):
         for _, rows in read_families(plan)
         for planned_names, purpose, _ in rows
     }
+
     changed = [
         f"{name} says something else in the plan: {purposes[name]}"
         for name, word in words["modules"].items()
         if name in purposes and word.get("was", purposes[name]) != purposes[name]
     ]
+
     dropped = [
         f"the plan has no {name} any more" for name in words["modules"] if name not in purposes
     ]

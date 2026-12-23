@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 from builder.highlight import KEYWORDS  # noqa: E402
 
 PARTS = re.compile(r'"[^"]*"|\'[^\']*\'|\w+|[\[\]{}()|]')
+
 TOKEN_KINDS = {
     "text", "quantity", "decimal", "integer", "TypeName", "name", "NL", "doc_tag", "keyword",
     "line",

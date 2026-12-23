@@ -22,6 +22,7 @@ LETTER_SPACING = 17
 WORD_SPACE = 420
 FOOT_GAP = 0.4  # radians
 STAR_DROP = 42
+
 STAR_POINTS = (
     (0, -25), (6, -6), (25, 0), (6, 6),
     (0, 25), (-6, 6), (-25, 0), (-6, -6),

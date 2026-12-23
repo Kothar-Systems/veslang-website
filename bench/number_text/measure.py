@@ -17,10 +17,12 @@ from image_size import read_loaded_size  # noqa: E402
 from tracing import EMULATOR, count_instructions  # noqa: E402
 
 FEW, MANY = 20, COUNT
+
 JOBS = {
     1: "f32 to text", 2: "f64 to text", 3: "u64 to text",
     4: "text to f32", 5: "text to f64", 6: "text to u64",
 }
+
 EMPTY_JOB, ALL_JOBS = 0, 7
 
 
@@ -103,6 +105,7 @@ def measure_sizes(folder):
         empty_size, full_size = (
             read_loaded_size(build(folder, job, 1, False)) for job in (EMPTY_JOB, ALL_JOBS)
         )
+
         rows.append({"job": "all six", "language": language, "bytes": full_size - empty_size})
         print(rows[-1], empty_size, flush=True)
 
@@ -114,6 +117,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="empty folder for the programs")
 
     return parser.parse_args()

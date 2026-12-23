@@ -14,6 +14,7 @@ TOKENS = re.compile(
     r"|(?P<sign>::|->|\.\.|[+*-][%|]|<<|>>|[=!<>]=|[-+*/%&|^<>=.,:;?!$~()\[\]{}_])"
     r"|(?P<space>[ \t]+)"
 )
+
 ASSEMBLY = re.compile(r"(?P<head>\basm touches [^\n{]*\{\n)(?P<lines>.*?)(?P<foot>\n *\})", re.S)
 LINE_END = ("NL", "\n")
 

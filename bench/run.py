@@ -135,6 +135,7 @@ def read_arguments():
         epilog="The environment names the tools: VES, COUNTER, CYCLES, STEP, GNAT and CC1PLUS. "
         "LIMIT holds the seconds an emulator may run.",
     )
+
     parser.add_argument("work", type=pathlib.Path, help="folder for the images, kept between runs")
     parser.add_argument("--jobs", default="", help="jobs to measure, with commas between them")
     parser.add_argument("--platforms", default="", help="platforms to measure, with commas")

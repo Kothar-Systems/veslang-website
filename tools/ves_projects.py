@@ -13,12 +13,14 @@ from ves_programs import BUILD, VES  # noqa: E402
 
 NOINIT = "noinit: Region = Region { start = 0x2001_BC00, size = 1KiB }"
 LINUX_BUILD = BUILD
+
 BOARD_BUILD = (
     (ROOT / "cases" / "chip" / "build.ves")
     .read_text()
     .replace("size = 112KiB }", f"size = 111KiB }}\n{NOINIT}")
     .replace("[flash, sram]", "[flash, sram, noinit]")
 )
+
 IDLE = "reactor Idle {\n    var n: u8 = 0\n\n    on every 1s {\n        n = n +% 1\n    }\n}"
 
 

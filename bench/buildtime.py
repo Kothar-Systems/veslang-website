@@ -70,6 +70,7 @@ def read_arguments():
         description=__doc__,
         epilog="The environment names the compiler VES and the folder GNAT.",
     )
+
     parser.add_argument("folder", type=pathlib.Path, help="empty folder for the builds")
 
     return parser.parse_args()

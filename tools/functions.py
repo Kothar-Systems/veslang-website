@@ -8,6 +8,7 @@ import pathlib
 from library_documents import read_document
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
 BOOKS = [
     {
         "slug": "calls-basics",

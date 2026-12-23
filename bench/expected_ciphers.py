@@ -9,6 +9,7 @@ from expected_total import MASK
 FIPS_KEY = bytes(range(16))
 RFC_KEY = bytes(range(32))
 MIX_ROW = [2, 3, 1, 1]
+
 QUARTERS = [
     (0, 4, 8, 12), (1, 5, 9, 13), (2, 6, 10, 14), (3, 7, 11, 15),
     (0, 5, 10, 15), (1, 6, 11, 12), (2, 7, 8, 13), (3, 4, 9, 14),
@@ -43,6 +44,7 @@ def substitute_byte(value):
         (candidate for candidate in range(256) if multiply_bytes(value, candidate) == 1),
         0,
     )
+
     substitute = 0x63
 
     for i in range(5):

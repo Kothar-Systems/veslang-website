@@ -7,11 +7,13 @@ from commands import run_command
 
 HERE = pathlib.Path(__file__).resolve().parent
 VES = os.environ.get("VES", "ves")
+
 BUILD = """build: Project = Project {
     entry = "src/main.ves",
     target = %s,
     proof = Errors,
 }
+
 """
 
 
@@ -29,6 +31,7 @@ def write_job_project(folder, target, job, main_file="six.ves"):
         "main.ves": (HERE / "start" / main_file).read_text(),
         "job.ves": (HERE / job / "six.ves").read_text(),
     }
+
     write_project(folder, target, files)
 
 

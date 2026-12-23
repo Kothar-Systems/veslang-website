@@ -34,6 +34,7 @@ def run_in_emulator(platform, image, note=None):
         stderr=subprocess.STDOUT,
         stdin=subprocess.DEVNULL,
     )
+
     guard = threading.Timer(LIMIT, machine.kill)
     guard.start()
     digits = machine.stdout.read(9)

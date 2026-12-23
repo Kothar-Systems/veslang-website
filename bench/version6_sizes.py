@@ -17,7 +17,9 @@ HELLO = """reactor Main {
         Linux::exit(0)
     }
 }
+
 """
+
 LIBRARY_FOLDERS = ("core", "stdlib", "targets", "boards", "chips")
 
 
@@ -46,6 +48,7 @@ def read_arguments():
         description=__doc__,
         epilog="VES names the compiler. OUT names the file in bench for the results.",
     )
+
     parser.add_argument("work", type=pathlib.Path, help="folder for the program")
 
     return parser.parse_args()

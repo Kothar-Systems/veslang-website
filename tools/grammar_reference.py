@@ -53,6 +53,7 @@ def find_grammar_faults(reference):
         and name not in FILLED_IN
         and reference_rules[name] != rule
     ]
+
     missing = find_used_names(page_rules) & set(reference_rules) - set(page_rules)
 
     return different + [f"{name} is missing" for name in sorted(missing)]

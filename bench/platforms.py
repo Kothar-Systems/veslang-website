@@ -151,6 +151,7 @@ ARM_BOARDS = {
         "defines": ["CADENCE=0xE0000000"],
     },
 }
+
 OTHER_BOARDS = {
     "raspi4": {
         "ves": "aarch64-bare-raspi4",
@@ -203,7 +204,9 @@ OTHER_BOARDS = {
         "defines": [],
     },
 }
+
 DEFAULTS = {"rust_cpu": "", "clang": "", "memory": None, "tools": ARM_TOOLS, "defines": ["LINUX"]}
+
 PLATFORMS = {
     name: {**DEFAULTS, **platform}
     for name, platform in {**LINUX_PLATFORMS, **ARM_BOARDS, **OTHER_BOARDS}.items()

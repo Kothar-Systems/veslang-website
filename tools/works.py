@@ -10,15 +10,18 @@ import sys
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 HEADS = ["part", "works on", "proven by", "missing"]
 NOTHING = {"", "none", "nothing", "no"}
+
 TEAM_NOTE = re.compile(
     r"tests/|reports/|\d\d:\d\d|full test|[Nn]o report|`\w+\.py`|\bB\d+\b|\(\d\d\)"
 )
+
 PART_NAMES = {
     "Programs that build and should be refused": "Refusing wrong programs",
     "Machine code that computes something wrong": "Right machine code",
     "`ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`":
         "`ves costs`, `ves import`, `ves export`",
 }
+
 MEASURED = ("Size with", "Instructions run", "Vector loops against")
 
 
@@ -46,7 +49,6 @@ def read_rows(report):
 
 def apply_edits(row, edits):
     """Puts the words of the site into a row and marks each edit that fits the report."""
-
     for edit in edits:
         if row["part"] == edit["part"] and row[edit["field"]] == edit["was"]:
             edit["used"] = True
@@ -100,9 +102,10 @@ def main():
         tidy_row(row)
 
     refuse_team_notes(rows)
+    refuse_stale_edits(edits)
+
     works = {"when": arguments.date, "rows": rows}
     (DATA / "works.json").write_text(json.dumps(works, indent=1) + "\n")
-    refuse_stale_edits(edits)
 
     whole_count = sum(not row["missing"] for row in rows)
     print(f"{len(rows)} parts, {whole_count} with nothing missing")
