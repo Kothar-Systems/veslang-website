@@ -100,3 +100,81 @@ b.builds {
     margin: 0;
     color: var(--soft);
 }
+
+@media (max-width: 800px) {
+    .matrix th,
+    .matrix td {
+        padding-right: 1.25rem;
+    }
+
+    .matrix tbody th {
+        font-size: 1.3125rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .planned-lists {
+        row-gap: 4rem;
+    }
+
+    .matrix,
+    .matrix thead,
+    .matrix tbody,
+    .matrix tr,
+    .matrix th,
+    .matrix td {
+        display: block;
+        width: auto;
+    }
+
+    .matrix th,
+    .matrix td {
+        padding: 0;
+        border: 0;
+    }
+
+    .matrix thead th {
+        padding: 0 0 1.125rem;
+    }
+
+    .matrix thead th:first-child,
+    .matrix td:empty {
+        display: none;
+    }
+
+    .matrix thead b {
+        font-size: 1.5rem;
+    }
+
+    .matrix thead span:not(.unseen) {
+        margin: 2px 0 0.375rem;
+    }
+
+    .matrix tbody tr {
+        padding: 1.625rem 0 0.5rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .matrix tbody tr:last-child > * {
+        border: 0;
+    }
+
+    .matrix tbody th {
+        margin-bottom: 0.875rem;
+        font-size: 1.75rem;
+    }
+
+    .matrix td {
+        margin-bottom: 1.25rem;
+    }
+
+    .matrix td > b {
+        display: block;
+        margin-bottom: 0.375rem;
+        font: 1rem/1.5 var(--small);
+    }
+
+    .matrix li {
+        margin-bottom: 0.625rem;
+    }
+}

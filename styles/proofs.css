@@ -40,3 +40,10 @@
 .moves .proof.seen .ln.hit::before {
     transform: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .moves .proof > *,
+    .moves .proof .ln.hit::before {
+        transition: none;
+    }
+}

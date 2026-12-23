@@ -8,8 +8,7 @@
     padding: min(37vw, 36vh) 0 clamp(2.5rem, 9vh, 6.875rem);
 }
 
-/* Saturn stands in the middle of its picture. The planet keeps to the right of the text, and a low
-   window makes it smaller. */
+/* The planet keeps clear of the text, and a low window makes it smaller. */
 .sky {
     --wide: min(125vw, 215vh);
     position: absolute;
@@ -25,12 +24,6 @@
     mix-blend-mode: screen;
     transform-origin: 50% 43%;
     animation: arrive 9s cubic-bezier(0.16, 0.7, 0.3, 1) both;
-}
-
-@media (min-width: 1921px) {
-    .sky {
-        background-image: url("img/saturn-3840.avif");
-    }
 }
 
 @keyframes arrive {
@@ -68,7 +61,7 @@
     cursor: pointer;
 }
 
-/* The switch keeps its place before the script brings it in. */
+/* Keeps its place until the script shows it, so nothing moves. */
 .halt[hidden] {
     display: block !important;
     visibility: hidden;
@@ -82,4 +75,57 @@
     font-size: 1rem;
     max-width: none;
     margin: 0;
+}
+
+.hero > .by {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    max-width: calc(100% - 2.5rem);
+    text-align: right;
+    z-index: 3;
+    margin: 0;
+    color: var(--dim);
+    font: 0.9375rem/1.5 var(--small);
+    transition: opacity 0.4s;
+}
+
+.hero > .by.gone {
+    opacity: 0;
+}
+
+@media (min-width: 1921px) {
+    .sky {
+        background-image: url("img/saturn-3840.avif");
+    }
+}
+
+@media (max-width: 1080px) {
+    .hero p {
+        max-width: 40em;
+    }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        padding-top: 98vw;
+    }
+
+    .hero > .by {
+        top: 88vw;
+        bottom: auto;
+    }
+
+    .sky {
+        left: 0;
+        width: 100%;
+        aspect-ratio: 4200 / 5250;
+        background: url("img/saturn-narrow.webp") center top / 100% 100% no-repeat;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sky {
+        animation: none;
+    }
 }

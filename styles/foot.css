@@ -37,40 +37,53 @@
     color: var(--dim);
 }
 
-.doors {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4.5rem var(--gap);
-}
-
-.doors h2 {
-    margin: 0 0 1.5rem;
-}
-
-.doors ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.doors li {
-    padding: 0.875rem 0 0.9375rem;
-    border-top: 1px solid var(--line);
-}
-
-.doors li a {
-    font-size: 1.375rem;
-}
-
-.doors li span {
-    display: block;
-    color: var(--soft);
-}
-
 .foot nav a {
     text-decoration-color: transparent;
 }
 
 .foot nav a:hover {
     text-decoration-color: var(--blue);
+}
+
+@media (max-width: 800px) {
+    .foot nav {
+        gap: 0;
+        align-content: start;
+    }
+
+    .foot nav a {
+        display: inline-block;
+        padding: 0.5rem 0;
+    }
+
+    .foot .wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 1.25rem;
+    }
+
+    .foot .wrap > div {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    .foot img {
+        width: 7.5rem;
+        height: 7.5rem;
+        margin: 0 auto 1rem;
+    }
+
+    .foot p {
+        max-width: none;
+    }
+
+    .foot nav:first-of-type {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .foot nav:first-of-type p {
+        display: none;
+    }
 }

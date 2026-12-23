@@ -1,3 +1,37 @@
+.rows.same tr > :nth-child(2) {
+    width: var(--half);
+    padding-right: var(--gap);
+}
+
+.rows.same td:last-child {
+    color: var(--blue);
+}
+
+.verdicts {
+    table-layout: fixed;
+}
+
+.rows.verdicts tr > :first-child {
+    width: 28%;
+}
+
+.rows.verdicts tr > :nth-child(n + 2) {
+    width: 14.4%;
+    font: 1rem/1.5 var(--small);
+}
+
+.verdicts .let {
+    color: var(--dim);
+}
+
+.verdicts .got {
+    color: var(--ink);
+}
+
+.verdicts td:last-child {
+    color: var(--blue);
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -15,10 +49,6 @@ th {
     padding-top: 0;
     color: var(--dim);
     font-weight: 400;
-}
-
-tr:last-child > td {
-    border-bottom: 0;
 }
 
 th:last-child,
@@ -56,6 +86,52 @@ td:last-child {
     color: var(--soft);
 }
 
-.pair + .rows {
-    margin-top: 4rem;
+.num:not(td):not(th) {
+    color: var(--sand);
+}
+
+/* A star behind a figure would read as a decimal point. */
+.scroll:has(> .figures) {
+    margin-inline: -0.625rem;
+    padding-inline: 0.625rem;
+    background: var(--ground);
+}
+
+@media (max-width: 800px) {
+    .verdicts td:nth-child(n + 2) {
+        display: grid;
+        grid-template-columns: 5em 1fr;
+        padding: 0 0 0.25rem;
+    }
+
+    .verdicts td:nth-child(n + 2)::before {
+        content: attr(data-in);
+        color: var(--dim);
+    }
+
+    .rows,
+    .rows tbody,
+    .rows tr,
+    .rows td {
+        display: block;
+        width: auto !important;
+    }
+
+    .rows tr {
+        padding: 1.125rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .rows tr:last-child {
+        border-bottom: 0;
+    }
+
+    .rows tr:has(th) {
+        display: none;
+    }
+
+    .rows td {
+        padding: 0 0 0.5rem;
+        border: 0;
+    }
 }

@@ -1,3 +1,7 @@
+figcaption {
+    color: var(--dim);
+}
+
 .code {
     position: relative;
     display: flex;
@@ -28,16 +32,12 @@
     color: var(--ink);
 }
 
-/* The first line of a listing with no title makes room for the button. */
+/* Makes room for the Copy button in the first line. */
 .code:has(> .copy):not(:has(> figcaption)) > pre::before {
     content: "";
     float: right;
     width: 4.75rem;
     height: 1.5rem;
-}
-
-.tabs .code:has(> .copy) > pre::before {
-    content: none;
 }
 
 pre {
@@ -58,56 +58,11 @@ pre code {
     font-size: inherit;
 }
 
-pre .s {
-    white-space: inherit;
-}
-
 .whole {
     display: none;
 }
 
-@supports selector(:has(a)) {
-    .code:has(> .whole) pre {
-        max-height: min(36.875rem, 72vh);
-        max-height: min(36.875rem, 72svh);
-        overflow: auto;
-    }
-
-    .code:has(> .whole input:checked) pre {
-        max-height: none;
-    }
-
-    .whole {
-        display: block;
-        padding: 0.8125rem 1.5rem;
-        border-top: 1px solid var(--line);
-        font: 1rem/1.4 var(--small);
-        cursor: pointer;
-    }
-
-    .whole input {
-        position: absolute;
-        opacity: 0;
-    }
-
-    .whole span {
-        text-decoration: underline;
-        text-decoration-color: var(--blue);
-        text-underline-offset: 0.3125rem;
-    }
-
-    .whole input:checked ~ .more-lines,
-    .whole input:not(:checked) ~ .fewer-lines {
-        display: none;
-    }
-
-    .whole:has(:focus-visible) {
-        outline: 2px solid var(--blue);
-        outline-offset: -0.25rem;
-    }
-}
-
-/* A line too long for its box goes on two letters further in, so no listing scrolls sideways. */
+/* A long line goes on two letters further in, so no listing scrolls sideways. */
 .ln {
     --pad: 1.5rem;
     display: block;
@@ -176,80 +131,66 @@ pre .s {
     width: auto;
 }
 
-.kw,
-.claim,
-.lay {
-    color: var(--blue);
+@media (max-width: 800px) {
+    .ln {
+        --pad: 1rem;
+    }
+
+    .ln.carets {
+        display: none;
+    }
+
+    .said,
+    .stop {
+        padding: 0.875rem 1rem 1.125rem;
+    }
+
+    .code figcaption {
+        padding: 1rem 1rem 0;
+    }
+
+    pre {
+        font-size: 0.875rem;
+    }
 }
 
-.type,
-.str,
-.num:not(td):not(th) {
-    color: var(--sand);
-}
+@supports selector(:has(a)) {
+    .code:has(> .whole) pre {
+        max-height: min(36.875rem, 72vh);
+        max-height: min(36.875rem, 72svh);
+        overflow: auto;
+    }
 
-.fn,
-.hole {
-    color: var(--ink);
-}
+    .code:has(> .whole input:checked) pre {
+        max-height: none;
+    }
 
-.mark {
-    color: var(--sand);
-}
+    .whole {
+        display: block;
+        padding: 0.8125rem 1.5rem;
+        border-top: 1px solid var(--line);
+        font: 1rem/1.4 var(--small);
+        cursor: pointer;
+    }
 
-.err {
-    color: var(--red);
-}
+    .whole input {
+        position: absolute;
+        opacity: 0;
+    }
 
-.op,
-.doc,
-.help {
-    color: var(--dim);
-}
+    .whole span {
+        text-decoration: underline;
+        text-decoration-color: var(--blue);
+        text-underline-offset: 0.3125rem;
+    }
 
-.notes {
-    margin: 0;
-    padding-top: 1.125rem;
-}
+    .whole input:checked ~ .more-lines,
+    .whole input:not(:checked) ~ .fewer-lines {
+        display: none;
+    }
 
-.notes dt {
-    color: var(--ink);
-}
-
-.notes dt code {
-    margin-right: 0.5rem;
-    font-size: 0.9375rem;
-}
-
-.notes dd {
-    margin: 0.25rem 0 1.5rem;
-    color: var(--soft);
-}
-
-.answer {
-    padding: 0.8125rem 1.5rem 1rem;
-    border-top: 1px solid var(--line);
-}
-
-.answer summary {
-    font: 1rem/1.4 var(--small);
-    text-decoration: underline;
-    text-decoration-color: var(--blue);
-    text-underline-offset: 0.3125rem;
-    list-style: none;
-    cursor: pointer;
-}
-
-.answer summary::-webkit-details-marker {
-    display: none;
-}
-
-.answer p {
-    margin: 0.875rem 0 0.5rem;
-    color: var(--soft);
-}
-
-.answer b {
-    color: var(--ink);
-    font-weight: 400;
+    .whole:has(:focus-visible) {
+        outline: 2px solid var(--blue);
+        outline-offset: -0.25rem;
+    }
 }

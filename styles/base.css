@@ -1,6 +1,4 @@
-/* Every left edge sits on a quarter of the page. The blue and the sand are Saturn's rings.
-   Blue marks Ves and the best number, red an error and sand a warning. */
-
+/* Every left edge on the page sits on a multiple of --quarter. */
 :root {
     color-scheme: dark;
     --ground: #07080a;
@@ -33,9 +31,7 @@
     color: var(--ground);
 }
 
-/* Every size counts in rem, so the whole page grows with a wide window. */
-/* From 1920 pixels on the page grows with the window, so it looks the same however far a reader
-   zooms out. A low window holds it back. */
+/* Grows with the window, so the page looks the same at any zoom. A low window holds it back. */
 html {
     font-size: max(100%, min(100% + (100vw - 1350px) * 0.0075, 127%), min(1.056vw, 2.13vh));
     background: var(--ground);
@@ -54,7 +50,7 @@ body {
     touch-action: manipulation;
 }
 
-/* A link answers only where its words are, also in a list that stretches it. */
+/* In a stretched list a link would answer far from its words. */
 nav a,
 li > a,
 dt > a,
@@ -188,4 +184,44 @@ code {
     padding: 0.5rem 0.875rem;
     background: var(--ink);
     color: var(--ground);
+}
+
+.top nav,
+.foot,
+.button,
+.go,
+.back,
+.tabs > label,
+.tab,
+.side,
+th,
+figcaption,
+.said,
+.filters,
+.turn span,
+.line span,
+.line b,
+.figures td.num,
+#index td,
+#count {
+    font-family: var(--small);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+tr:last-child > td {
+    border-bottom: 0;
+}
+
+@media (max-width: 800px) {
+    :root {
+        --bar: 4rem;
+        --page: calc(100vw - 2.5rem);
+    }
+}
+
+@media (max-height: 420px) {
+    :root {
+        --bar: 3.25rem;
+    }
 }

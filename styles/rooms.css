@@ -39,25 +39,35 @@
     margin: 0;
 }
 
-.wide {
-    margin: 0 0 3.5rem;
+.pair > .tabs {
+    margin: 0;
 }
 
-.wide img {
-    width: 100%;
-    height: auto;
-    border-radius: 1.125rem;
+.pair pre {
+    font-size: 0.875rem;
 }
 
-figcaption,
-.note {
-    color: var(--dim);
+.intro + .thirds {
+    margin-top: 0;
 }
 
-.wide figcaption {
-    padding-top: 0.875rem;
+.learn {
+    margin: 0;
+    font: 1.0625rem/1.5 var(--small);
 }
 
-.note {
-    margin: 1.125rem 0 0;
+.intro .learn {
+    grid-column: 2;
+    margin: 0;
+}
+
+@media (max-width: 1080px) {
+    .intro,
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .intro .learn {
+        grid-column: 1;
+    }
 }

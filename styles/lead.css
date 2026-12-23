@@ -46,22 +46,37 @@
     font-size: 1.375rem;
 }
 
-.split {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.125rem var(--gap);
-    align-items: start;
-    margin-top: 7rem;
-}
+@media (max-width: 800px) {
+    .lead {
+        min-height: 0;
+    }
 
-.split h2 {
-    margin-bottom: 1.125rem;
-}
+    .lead .film {
+        bottom: auto;
+        height: 21.25rem;
+    }
 
-.split p {
-    color: var(--soft);
-}
+    .lead .film::before {
+        background: linear-gradient(to top, var(--ground), rgb(7 8 10 / 0%) 60%);
+    }
 
-.split .code {
-    margin: 0;
+    .lead .globe canvas {
+        width: 19.375rem;
+        height: 19.375rem;
+        transform: translate(-50%, -52%);
+    }
+
+    .lead .wrap {
+        padding: 21.875rem 0 5.25rem;
+    }
+
+    .lead h1 {
+        max-width: 8em;
+    }
+
+    .lead p {
+        max-width: 32em;
+        margin-top: 1rem;
+        font-size: 1.1875rem;
+    }
 }

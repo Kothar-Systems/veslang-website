@@ -22,8 +22,6 @@
     opacity: 1;
 }
 
-/* A film holds still while its code scrolls over it. */
-
 .scene {
     position: relative;
     scroll-margin-top: calc(-1 * var(--bar) - 1.5rem);
@@ -153,7 +151,6 @@
     text-align: right;
 }
 
-.hero > .by,
 .film > .by {
     position: absolute;
     right: 1.25rem;
@@ -167,7 +164,6 @@
     transition: opacity 0.4s;
 }
 
-.hero > .by.gone,
 .deep .film > .by {
     opacity: 0;
 }
@@ -217,50 +213,81 @@
     padding: 6vh 0 30vh;
 }
 
-.after .rows {
-    margin-top: 2.5rem;
+.ask .learn {
+    margin-top: 1.125rem;
+    font: 1.0625rem/1.5 var(--small);
 }
 
-.rows.same tr > :nth-child(2) {
-    width: var(--half);
-    padding-right: var(--gap);
+@media (max-width: 800px) {
+    /* Text fills a phone, so the stars behind it are dimmer. */
+    #stars.ready {
+        opacity: 0.55;
+    }
+
+    .ask {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: end;
+        gap: 1.75rem;
+        padding-bottom: 4.75rem;
+    }
+
+    .ask p {
+        max-width: 32em;
+        margin-top: 1rem;
+        font-size: 1.1875rem;
+    }
+
+    .ask .reading {
+        order: -1;
+        justify-items: start;
+        text-align: left;
+    }
+
+    .after {
+        padding: 5vh 0 26vh;
+    }
+
+    .scene:not(.lead) .film picture,
+    .scene:not(.lead) .film video {
+        bottom: auto;
+        height: 62%;
+        mask-image: linear-gradient(to bottom, #000000 60%, transparent);
+    }
+
+    .film picture {
+        position: absolute;
+        inset: 0;
+    }
+
+    .globe canvas,
+    .scene:not(.lead) #moon {
+        left: 50%;
+        top: calc(var(--bar) + 43vw);
+        width: 84vw;
+        height: 84vw;
+        transform: translate(-50%, -50%);
+    }
 }
 
-.rows.same td:last-child {
-    color: var(--blue);
+@media (max-height: 420px), (max-height: 540px) and (max-width: 800px) {
+    /* Too low for text over a film, so the text comes below it. */
+    .scene:not(.lead) .film {
+        position: relative;
+        top: 0;
+        height: 72vh;
+        height: 72svh;
+    }
+
+    .ask {
+        min-height: 0;
+        margin-top: 0;
+        padding: 1.75rem 0 2.5rem;
+    }
 }
 
-.verdicts {
-    table-layout: fixed;
-}
-
-.rows.verdicts tr > :first-child {
-    width: 28%;
-}
-
-.rows.verdicts tr > :nth-child(n + 2) {
-    width: 14.4%;
-    font: 1rem/1.5 var(--small);
-}
-
-.verdicts .let {
-    color: var(--dim);
-}
-
-.verdicts .got {
-    color: var(--ink);
-}
-
-.verdicts td:last-child {
-    color: var(--blue);
-}
-
-.note code {
-    padding: 0;
-    background: none;
-    font-size: 1em;
-}
-
-.after .note {
-    margin: 1.375rem 0 0;
+@media (prefers-reduced-motion: reduce) {
+    .film video,
+    .film::after {
+        transition: none;
+    }
 }

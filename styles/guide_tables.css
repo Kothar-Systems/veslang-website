@@ -1,3 +1,7 @@
+.book .scroll > table:not(.fold) {
+    table-layout: fixed;
+}
+
 .book .scroll > table:not(.fold):not(:has(th:nth-child(3))) th:first-child {
     width: 34%;
 }
@@ -12,6 +16,54 @@
 
 .book table.index th:last-child {
     width: 28%;
+}
+
+.book table.fold,
+.book table.fold tbody,
+.book table.fold tr,
+.book table.fold td {
+    display: block;
+}
+
+.book table.fold thead {
+    display: none;
+}
+
+.book table.fold tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.book table.fold tr:last-child {
+    border-bottom: 0;
+}
+
+.book table.fold td {
+    padding: 0 0.1875rem 0.25rem 0;
+    border: 0;
+}
+
+.book table.fold td[data-in="In Ves"]::before,
+.book table.fold tr:has(td:nth-child(3)) td + td::before {
+    content: attr(data-in);
+    display: block;
+    font: 0.9375rem/1.6 var(--small);
+    color: var(--dim);
+}
+
+.book table.fold.brief td + td {
+    position: relative;
+    padding-left: 7.5rem;
+}
+
+.book table.fold.brief tr td + td::before {
+    position: absolute;
+    left: 0;
+}
+
+.book .scroll:has(> table.index),
+.book .scroll:has(> table.fold) {
+    overflow-x: clip;
 }
 
 @media (max-width: 640px) {
@@ -53,53 +105,4 @@
         justify-self: end;
         font-size: 1.0625rem;
     }
-}
-
-.book table.fold,
-.book table.fold tbody,
-.book table.fold tr,
-.book table.fold td {
-    display: block;
-}
-
-.book table.fold thead {
-    display: none;
-}
-
-.book table.fold tr {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.book table.fold tr:last-child {
-    border-bottom: 0;
-}
-
-.book table.fold td {
-    padding: 0 0.1875rem 0.25rem 0;
-    border: 0;
-}
-
-.book table.fold td[data-in="In Ves"]::before,
-.book table.fold tr:has(td:nth-child(3)) td + td::before {
-    content: attr(data-in);
-    display: block;
-    font: 0.9375rem/1.6 var(--small);
-    color: var(--dim);
-}
-
-/* Short values stand beside the names of their columns. */
-.book table.fold.brief td + td {
-    position: relative;
-    padding-left: 7.5rem;
-}
-
-.book table.fold.brief tr td + td::before {
-    position: absolute;
-    left: 0;
-}
-
-.book .scroll:has(> table.index),
-.book .scroll:has(> table.fold) {
-    overflow-x: clip;
 }

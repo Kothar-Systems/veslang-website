@@ -89,8 +89,7 @@
 }
 
 .book main > p,
-.book main > ul,
-.book main > ol {
+.book main > ul {
     max-width: 44em;
     color: var(--soft);
 }
@@ -120,9 +119,6 @@
 .book .pair .said {
     padding-left: 1.125rem;
     padding-right: 1.125rem;
-}
-
-.book .pair .said {
     font-size: 0.9375rem;
 }
 
@@ -140,38 +136,13 @@
 
 .book main > p > code,
 .book main li code,
-.book td code,
-.plain p code,
-.plain li code {
+.book td code {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     padding: 0.12em 0.36em 0.16em;
     border-radius: 0.375rem;
     background: var(--raise);
     color: var(--ink);
-}
-
-.codes div {
-    display: grid;
-    grid-template-columns: 6.875rem minmax(0, 1fr);
-    padding: 0.5625rem 0;
-    border-bottom: 1px solid var(--line);
-    scroll-margin-top: calc(var(--bar) + 1.5rem);
-}
-
-.codes div:target {
-    background: var(--raise);
-    box-shadow: -0.875rem 0 0 var(--raise), 0.875rem 0 0 var(--raise);
-}
-
-.codes dt {
-    font: 0.9375rem/2 var(--mono);
-    color: var(--red);
-}
-
-.codes dd {
-    margin: 0;
-    color: var(--soft);
 }
 
 .turn {
@@ -202,31 +173,49 @@
     text-align: right;
 }
 
-.entries {
-    margin: 1.5rem 0 0;
+@media (max-width: 800px) {
+    .book {
+        display: block;
+    }
+
+    .side {
+        position: static;
+        margin-left: 0;
+        height: auto;
+        padding: 1rem 0 0;
+    }
+
+    .toc {
+        margin-top: 0.875rem;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .toc > summary {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        cursor: pointer;
+    }
+
+    .toc > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .toc > summary::after {
+        content: "Open";
+        text-decoration: underline;
+        text-decoration-color: var(--blue);
+        text-underline-offset: 0.3125rem;
+    }
+
+    .toc[open] > summary::after {
+        content: "Close";
+    }
 }
 
-.entries div {
-    padding: 0.875rem 0 0.9375rem;
-    border-top: 1px solid var(--line);
-    scroll-margin-top: calc(var(--bar) + 1.5rem);
-}
-
-.entries div:target {
-    background: var(--raise);
-    box-shadow: -0.875rem 0 0 var(--raise), 0.875rem 0 0 var(--raise);
-}
-
-.entries dt {
-    font: 0.9375rem/1.65 var(--mono);
-}
-
-.entries dt .ln {
-    --pad: 0rem;
-}
-
-.entries dd {
-    max-width: 44em;
-    margin: 0.375rem 0 0;
-    color: var(--soft);
+@media (max-width: 360px) {
+    .book td code {
+        overflow-wrap: anywhere;
+    }
 }
