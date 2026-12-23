@@ -41,7 +41,7 @@ drive(phase: Phase, now: Inputs) = Outputs ! is_safe(result, now) {
 
 If the water runs out halfway, that heater burns dry. With `heater = now.is_full` it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. [Contracts](contracts.html) has more on promises.
 
-## A motor move played in the build
+## A simulated motor move
 
 A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. `too_far` plays a whole move, and the `check` lines do that each time you build:
 
@@ -77,7 +77,7 @@ check too_far(3199) == 0
 
 An even move is right, and an odd one goes a step too far. The mistake is `left > speed`, and `left > speed + 1` cures it. On a machine you'd find this weeks later. None of the `check` lines take up room on the chip.
 
-## Boards that cover for each other
+## Shared work between boards
 
 Three boards share a motor, a camera and a map. The plan says who does what and who takes over. The `check` line tries every way to lose one board, and the build stops when a board would get more than it can do.
 
@@ -97,7 +97,7 @@ check Plan::worst_load(plan, 3, 1) <= 100
 
 At 50 percent it builds. You can cut the power to a board on the [Ecosystem](../ecosystem.html#alph) page, and [Alph](alph.html) has the rest.
 
-## A command that must not run twice
+## Commands that run once
 
 A rover tells its arm to drop a sample. The answer gets lost, so the rover asks again. `Once` keeps a ledger, and the arm looks up what became of the first request.
 
@@ -123,7 +123,7 @@ drop_sample(change ledger: Once::Ledger<u16, 4>, ticket: Once::Ticket) = none {
 
 Every `when` in Ves works this way. [Branching](branching.html) has more.
 
-## Time as a limit in the code
+## Time limits
 
 A reaction can have a deadline. The build adds up the longest way through the code and everything that can run before it ends.
 
@@ -141,7 +141,7 @@ reactor Blinky {
 
 `cycles`, `stack` and `bytes` are limits too, on any function. Deadlines work on the STM32F405 so far. [Proof levels](proofs.html#limits) lists them all.
 
-## DMA takes the buffer with it
+## Ownership of DMA buffers
 
 `DMA::start` moves the buffer into a token. Until the transfer ends, nobody can read it.
 
@@ -185,7 +185,7 @@ interrupt timer2 {
 
 `total = total +% Atomic::swap(pulses, 0)` does both in one step. [Reactors](reactors.html) explains who may share what.
 
-## Numbers that know how far they go
+## Ranges of numbers
 
 The build works out the range of every sum. In C this one wraps when both numbers are large. In Ves it gives the middle:
 
@@ -203,7 +203,7 @@ type Percent: u8 ? 0..100
 scale(level: Percent, full: u16) = u16 -> full * level
 ```
 
-## An index that can't miss
+## Checked indexes
 
 `best` starts at 0 and only ever takes a value of `at`. So the build knows it lies in the list, and the program needs no test when it runs.
 
@@ -239,7 +239,7 @@ loudest_of(levels: [u16; 8]) = usize {
 }
 ```
 
-## Directions that know their frame
+## Directions with a frame
 
 A sensor sits at an angle in a drone, and the drone tilts over the ground. Mix up the order of the two turns and the build stops:
 
@@ -258,7 +258,7 @@ sensor_to_world(
 
 Units work the same way, and neither takes a byte in the image. [Units, frames and age](units.html) has both.
 
-## Secrets that stay secret
+## Secrets
 
 The time a branch takes gives away what it looked at. So a `secret` can't decide one:
 
@@ -273,7 +273,7 @@ check_key(key: secret u8) = u8 {
 
 The build then walks the finished machine code and checks it again. It also clears a secret from the registers and the stack when the function that used it is done. [Crypto](crypto.html) builds on this.
 
-## Settings that survive a power cut
+## Settings in flash
 
 A journal is a record in flash. A new one never touches the one before, so a write that is cut short loses only itself. The flash wears out all the same, and the build knows how fast:
 
@@ -302,7 +302,7 @@ reactor Meter {
 
 Commit every 5 seconds and it builds. [Journals](journals.html) has reading, writing and moving old settings to new firmware.
 
-## A fault that stops one part
+## Faults in one reactor
 
 When a rule breaks, the reactor it broke in starts again and the others keep running. You say what each pin does in between:
 
@@ -315,7 +315,7 @@ power_latch: Pin = pb5 $ {
 
 [When a reaction faults](reactors.html#when-a-reaction-faults) has the whole order.
 
-## Tests that run in the build
+## Checks in the build
 
 A `check` line runs each time you build. `for every` tries all values of a small type.
 

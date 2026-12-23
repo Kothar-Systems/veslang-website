@@ -47,7 +47,7 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
 }
 ```
 
-## A ring that never stops
+## Circular transfers
 
 `DMA::circular` fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.
 

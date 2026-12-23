@@ -40,8 +40,10 @@ def span(kind, text):
 
 def text_token(token):
     out = []
+
     for part in re.split(r"(\{[^}]*\})", token):
         out.append(span("hole" if part.startswith("{") else "str", part) if part else "")
+
     return "".join(out)
 
 
@@ -54,26 +56,32 @@ def ves_line(line, state):
     if state["doc"]:
         if line.strip() == '"""':
             state["doc"] = False
+
         return span("doc", line)
+
     out = []
     parts = list(tokens(line))
     layout = bool(re.search(r"\bat (byte|bit) \d", line)) or bool(
         re.match(r"\s*\w+: .*\b(length|checksum|read|write)\b", line) and state["layout"]
     )
     claims_here = state["claims"] > 0
+
     if re.search(r"\$ \{", line):
         state["claims"] = 1
     elif claims_here and line.strip().startswith("}"):
         state["claims"] = 0
         claims_here = False
+
     if re.search(r"(:|=) layout \{", line):
         state["layout"] = True
     elif line.startswith("}"):
         state["layout"] = False
-    for i, (kind, token) in enumerate(parts):
-        after = parts[i + 1][1] if i + 1 < len(parts) else ""
-        before = parts[i - 1][1] if i else ""
-        first = not any(k != "space" for k, _ in parts[:i])
+
+    for place, (kind, token) in enumerate(parts):
+        after = parts[place + 1][1] if place + 1 < len(parts) else ""
+        before = parts[place - 1][1] if place else ""
+        first = not any(other_kind != "space" for other_kind, _ in parts[:place])
+
         if kind == "space":
             out.append(token)
         elif kind == "doc":
@@ -99,7 +107,7 @@ def ves_line(line, state):
         elif re.search(r"\bat 0x", line) and token == "at":
             out.append(span("kw", token))
         elif token in ("frame", "unit"):
-            named = first and after == " " and parts[i + 2][0] == "name"
+            named = first and after == " " and parts[place + 2][0] == "name"
             out.append(span("kw", token) if named else token)
         elif token == "within":
             out.append(span("kw", token) if "wait " in line else token)
@@ -128,6 +136,7 @@ def ves_line(line, state):
             out.append(span("fn", token))
         else:
             out.append(html.escape(token, quote=False))
+
     return "".join(out)
 
 
@@ -164,6 +173,7 @@ def token_pattern(language):
         else r"\b0x[0-9A-Fa-f_]+u?\b|\b\d[\d_]*(?:[iu]\d+)?\b"
     )
     before = r"#!?\[[^\]]*\]" if language == "rust" else r"^\s*#\w+"
+
     return re.compile(
         rf"(?P<note>{NOTES[language]})|(?P<pre>{before})"
         r"|(?P<text>\"[^\"\n]*\"|<[a-z0-9_/]+(?:\.h)?>(?=\s*$)|'[^'\\]'(?!\w))"
@@ -177,20 +187,27 @@ PATTERNS = {name: token_pattern(name) for name in WORDS}
 def is_type(language, token):
     if language == "today":
         return bool(re.match(r"(u?int\d+|float\d+|address|bool|none|bits|reg)$", token))
+
     if language == "rust":
         return bool(RUST_TYPES.match(token)) or token[0].isupper()
+
     if language == "ada":
         return token.startswith("Unsigned_") or token in ("Integer", "String", "Boolean")
-    return token.endswith("_t") or bool(re.match(r"[A-Z][A-Za-z0-9]*[a-z0-9]$|[A-Z]{2,}\w*$", token))
+
+    return token.endswith("_t") or bool(
+        re.match(r"[A-Z][A-Za-z0-9]*[a-z0-9]$|[A-Z]{2,}\w*$", token)
+    )
 
 
 def code_line(language):
     def render(line, _state):
         out = []
-        parts = [(m.lastgroup, m.group()) for m in PATTERNS[language].finditer(line)]
-        for i, (kind, token) in enumerate(parts):
-            after = parts[i + 1][1] if i + 1 < len(parts) else ""
+        parts = [(match.lastgroup, match.group()) for match in PATTERNS[language].finditer(line)]
+
+        for place, (kind, token) in enumerate(parts):
+            after = parts[place + 1][1] if place + 1 < len(parts) else ""
             word = token.lower() if language == "ada" else token
+
             if kind == "note":
                 out.append(span("doc", token))
             elif kind == "pre":
@@ -209,6 +226,7 @@ def code_line(language):
                 out.append(span("op", token))
             else:
                 out.append(html.escape(token, quote=False))
+
         return "".join(out)
 
     return render
@@ -216,47 +234,63 @@ def code_line(language):
 
 def asm_line(line, _state):
     match = re.match(r"(\s*)(\.?\w+)(:?)(.*)$", line)
+
     if not match:
         return html.escape(line, quote=False)
+
     space, word, colon, rest = match.groups()
     kind = "fn" if colon else "doc" if word.startswith(".") else "kw"
-    rest = re.sub(r"\b(r\d+|lr|sp|pc)\b|(#\d+)", lambda m: span(
-        "type" if m.group(1) else "num", m.group()), html.escape(rest, quote=False))
+    rest = re.sub(r"\b(r\d+|lr|sp|pc)\b|(#\d+)", lambda found: span(
+        "type" if found.group(1) else "num", found.group()), html.escape(rest, quote=False))
+
     return space + span(kind, word) + colon + rest
 
 
 def shell_line(line, _state):
     words = line.split(" ")
+
     if words[0] == "ves" and len(words) > 1:
-        rest = [span("num" if w.startswith("--") else "arg", w) for w in words[2:]]
+        rest = [span("num" if word.startswith("--") else "arg", word) for word in words[2:]]
+
         return " ".join([span("fn", "ves"), span("kw", words[1])] + rest)
+
     return html.escape(line, quote=False)
 
 
 def output_line(line, _state):
     match = re.match(r"(error|warning)(\[V\d+\])(:.*)?$", line)
+
     if match:
         kind = "err" if match.group(1) == "error" else "warn"
         text = html.escape(match.group(3) or "", quote=False)
+
         return span(kind, match.group(1) + match.group(2)) + text
+
     if re.match(r"\s*\^+\s*$", line):
         return span("err", line)
+
     if line.startswith("help:"):
         return span("help", "help:") + html.escape(line[5:], quote=False)
+
     return html.escape(line, quote=False)
 
 
 def grammar_line(line, _state):
     out = []
+
     for part in re.split(r"(\"[^\"]*\"|'[^']*')", line):
         if part[:1] in ('"', "'"):
             out.append(span("str", part))
             continue
+
         head = re.match(r"(\w+)( = .*)", part) if not out else None
+
         if head:
             out.append(span("fn", head.group(1)))
             part = head.group(2)
+
         out.append(re.sub(r"([\[\]{}()|=])", r'<span class="op">\1</span>', html.escape(part)))
+
     return "".join(out)
 
 
@@ -279,9 +313,11 @@ def highlight(source, language, marked=()):
     state = {"doc": False, "claims": 0, "layout": False}
     render = LINES.get(language, lambda line, _state: html.escape(line, quote=False))
     out = []
+
     for number, line in enumerate(source.rstrip("\n").split("\n"), 1):
         hit = " hit" if number in marked else ""
         inset = len(line) - len(line.lstrip(" "))
         style = f' style="--in: {inset}"' if inset else ""
         out.append(f'<span class="ln{hit}"{style}>{render(line, state)}\n</span>')
+
     return "".join(out)

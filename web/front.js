@@ -10,14 +10,18 @@
     const film = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
             const video = target.querySelector("video");
+
             if (!video) {
                 continue;
             }
+
             if (isIntersecting && !video.src && !still) {
                 video.src = narrow.matches ? video.dataset.tall : video.dataset.wide;
                 video.addEventListener("playing", () => video.classList.add("on"), { once: true });
             }
+
             video.near = isIntersecting;
+
             if (isIntersecting && !still && !halted()) {
                 video.play().catch(() => {});
             } else {
@@ -62,6 +66,7 @@
         for (const { target, isIntersecting } of seen) {
             const run = counters[target.dataset.count];
             clearInterval(target.timer);
+
             if (isIntersecting && !still && !halted()) {
                 target.from ??= performance.now();
                 const step = () => run(target, (performance.now() - target.from) / 1000);
@@ -74,6 +79,7 @@
         for (const { target, intersectionRatio } of seen) {
             target.covers = intersectionRatio > 0.99;
         }
+
         document.body.classList.toggle("covered", films.some((one) => one.covers));
     }, { threshold: [0.9, 0.995, 1] });
 
@@ -82,12 +88,15 @@
     root.classList.add("moves");
 
     const halt = document.querySelector(".halt");
+
     if (halt && !still) {
         const show = () => {
             if (halted()) {
                 document.querySelector(".sky")?.getAnimations().forEach((one) => one.finish());
             }
+
             halt.textContent = halted() ? "Start the motion" : "Stop the motion";
+
             for (const video of document.querySelectorAll(".film video")) {
                 if (halted()) {
                     video.pause();
@@ -108,14 +117,17 @@
 
     const top = document.querySelector(".page-index .top");
     let before = scrollY;
+
     if (top) {
         addEventListener("scroll", () => {
             const down = scrollY > before + 4;
             const up = scrollY < before - 4;
+
             if (down || up) {
                 top.classList.toggle("away", down && scrollY > 200);
                 before = scrollY;
             }
+
             top.classList.toggle("over", scrollY > 200);
         }, { passive: true });
     }

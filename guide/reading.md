@@ -75,7 +75,7 @@ check second_or_zero((2, 9)) == 0
 | `Board::led` | `led` from the module `Board`. |
 | `~name` | In a generator, the code or name that `name` holds. |
 
-## The last line is the result
+## Results of functions
 
 A function has no `return`. Its last line is what it gives back. `ret` leaves early:
 
@@ -95,7 +95,7 @@ check level_of(3) == 3
 
 `none` means "no value". As a type it says that a function gives nothing back, and in a row it says that nothing happens.
 
-## A small letter in a row takes anything
+## Names in patterns
 
 A name with a small letter gives a name to whatever comes. To compare with a value you have, put `^` in front:
 
@@ -115,7 +115,7 @@ check not is_limit(3)
 
 Leave out the `^` and the build stops with [V0202](errors.html#V0202), since `limit` is taken. Types and cases start with a capital letter, so `Idle ->` always means the case.
 
-## Rows have no order
+## Order of rows
 
 A `switch` in C or a `match` in Rust goes from top to bottom, and the first row that fits wins. In Ves two rows that fit the same value stop the build:
 
@@ -148,7 +148,7 @@ check not is_expected(20, 1)
 
 You can move the rows around and the program stays the same.
 
-## Both ends belong to a range
+## Ends of a range
 
 `0..9` is ten numbers, and 9 is one of them. In Rust and Python the end is left out.
 
@@ -164,7 +164,7 @@ check is_digit(9)
 check not is_digit(10)
 ```
 
-## A sum has a range and no type
+## Types of sums
 
 The build works out how large a sum can get. It doesn't guess where you want to keep it, so you say so:
 
@@ -177,7 +177,7 @@ add(first: u8, second: u8) = u16 {
 
 With `total: u16` it builds, and `add(200, 100)` is 300.
 
-## Nothing gets lost in silence
+## Dropped results
 
 A result that nobody uses stops the build, and so does a name that nobody reads ([V0214](errors.html#V0214)):
 
@@ -189,7 +189,7 @@ run() = none {
 }
 ```
 
-## A list is a value
+## Lists as values
 
 `=` copies a list. A change to the copy leaves the first one alone:
 
@@ -206,7 +206,7 @@ check first_after_change() == 1
 
 A function that changes what you hand it says `change` before the name, and you see it in its first line.
 
-## Code that writes code
+## Generators
 
 Ves has no macros that paste text, as `#define` does in C. A generator does that job. It is a function that gives back code, and the build checks what it wrote like any other code. This one writes a function that logs every field of a record:
 
@@ -243,13 +243,13 @@ dump_reading(value: Reading) = none {
 
 Add a field to `Reading`, and the next build logs it too. [Build time](build-time.html) has more.
 
-## What isn't there
+## Syntax from other languages
 
 | You may look for | In Ves |
 |---|---|
 | `if` and `else` | `when`, with a row for `true` and one for `false`. |
 | `while` | `for` with a limit, or `wait` for hardware. |
-| `#define` and macros | A named value, a function, or a [generator](#code-that-writes-code). |
+| `#define` and macros | A named value, a function, or a [generator](#generators). |
 | `null` | `Maybe<T>`, which is `Some(value)` or `Nothing`. |
 | `//` comments | A [documentation block](modules.html) above the item. |
 | `0b1010` | `0xA` |

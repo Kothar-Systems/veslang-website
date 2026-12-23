@@ -82,7 +82,7 @@ height="40"></a>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html" aria-current="page">Boards and networks</a>
-<ul><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#a-firewall-that-the-build-tries">A firewall that the build tries</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<ul><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="crypto.html">Crypto</a></li>
 </ul>
 <p id="in-build">Build</p>
@@ -346,7 +346,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">TCP</code> carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,184 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
 <p>There's no TLS yet, so a page that switches something belongs on a line you trust. WiFi and names such as <code class="s">example.com</code> don't work yet either.</p>
-<h2 id="a-firewall-that-the-build-tries"><a href="#a-firewall-that-the-build-tries">A firewall that the build tries</a></h2>
+<h2 id="firewall-rules"><a href="#firewall-rules">Firewall rules</a></h2>
 <p><code class="s">Router</code> asks a function of yours about each new conversation. This one lets the home call out and nobody call in:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Router</span>
 </span><span class="ln">
@@ -415,7 +415,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p><code class="s">Once::ask</code> takes a function that stores the ledger, and no command starts before that has worked. <a href="best.html#a-command-that-must-not-run-twice">Best features</a> has a program.</p>
+<p><code class="s">Once::ask</code> takes a function that stores the ledger, and no command starts before that has worked. <a href="best.html#commands-that-run-once">Best features</a> has a program.</p>
 <h2 id="work-shared-between-boards"><a href="#work-shared-between-boards">Work shared between boards</a></h2>
 <p>Every board holds the same plan. A duty lists the boards that can do it, the first choice first.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span>
@@ -473,7 +473,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=3ebe2e16" defer></script>
+<script src="../web/guide.js?v=3a3db9c4" data-index="../web/search.js?v=fd52e222" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

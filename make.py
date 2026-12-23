@@ -106,10 +106,12 @@ ABOUT = (
 
 def errors():
     out = {}
+
     for line in (ROOT / "guide" / "errors.txt").read_text().splitlines():
         if line.startswith("V"):
             code, text = line.split(" ", 1)
             out[code] = text
+
     return out
 
 
@@ -122,21 +124,26 @@ def inline(text):
 
 def numbers(text):
     out = set()
+
     for part in (text or "").split(","):
         if "-" in part:
-            a, b = part.split("-")
-            out.update(range(int(a), int(b) + 1))
+            first, last = part.split("-")
+            out.update(range(int(first), int(last) + 1))
         elif part:
             out.add(int(part))
+
     return out
 
 
 def program(name, lines=None):
     path = ROOT / name if "/" in name else ROOT / "programs" / name
     text = path.read_text().rstrip("\n").split("\n")
+
     if lines:
         spans = [tuple(map(int, span.split("-"))) for span in lines.split(",")]
-        return "\n\n".join("\n".join(text[a - 1:b]) for a, b in spans)
+
+        return "\n\n".join("\n".join(text[first - 1:last]) for first, last in spans)
+
     return "\n".join(text)
 
 
@@ -168,6 +175,7 @@ def listing(language, source, title="", mark="", stop="", up="", said="", today=
     marked = numbers(mark)
     foot = ""
     kind = "code"
+
     if stop:
         code, line = stop.split(":")
         marked.add(int(line))
@@ -177,21 +185,27 @@ def listing(language, source, title="", mark="", stop="", up="", said="", today=
             f'<p class="stop">The build stops on line {line} with {link}, '
             f"{inline(ERRORS[code])}.</p>"
         )
+
         if today.get("says"):
             words = tool_lines(today["says"]).replace(code, link, 1)
             foot = f'<div class="said"><b>The build stops on line {line}.</b>{words}</div>'
+
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
         kind += " stopped" if said.endswith("ves") else ""
+
     if "needs" in today:
         names = [f"<code>{html.escape(one)}</code>" for one in today["needs"]]
         several = "s" if len(names) > 1 else ""
         joined = " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))
         foot += f'<p class="yet">This goes on from the listing{several} of {joined} above.</p>'
+
     if today.get("verdict") == "not yet":
         foot += '<p class="yet">Version 6 doesn\'t build this one yet.</p>'
+
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
+
     return (
         f'<figure class="{kind}">{head}<pre tabindex="0"><code>{body}</code></pre>{foot}</figure>'
     )
@@ -204,11 +218,14 @@ SPOKEN = json.loads((ROOT / "cases" / "said.json").read_text())
 def tool_lines(lines):
     """A tool's own words, one line each, with the error in red."""
     out = []
+
     for line in lines:
         if line.startswith("at src/"):
             continue
+
         kind = "tl bad" if line.startswith("error") else "tl"
         out.append(f'<span class="{kind}">{html.escape(line, quote=False)}</span>')
+
     return "<pre><code>" + "".join(out) + "</code></pre>"
 
 
@@ -216,20 +233,25 @@ def case_listing(name, kind, part):
     """One program of a case with what the tools said about it."""
     spoken = SPOKEN[name].get(kind, {})
     source = program(f"cases/{name}/{part['file']}", part.get("lines"))
+
     if kind == "bug":
         said = f"<b>{part['note']}</b>"
+
         if "output" in spoken:
             said += tool_lines(spoken["output"].split("\n"))
     elif kind == "stop":
         said = f"<b>{part['note']}</b>" + tool_lines(part.get("says") or spoken["says"])
     else:
         said = f"<b>{part['note']}</b>"
+
         if "output" in spoken:
             said += tool_lines(spoken["output"].split("\n"))
+
     language = {".c": "c", ".adb": "ada", ".ves": "ves"}[pathlib.Path(part["file"]).suffix]
     body = highlight(source, language, numbers(part.get("mark", "")))
     look = {"bug": "code", "stop": "code stopped", "fix": "code fixed"}[kind]
     spoken_name = {"bug": "C code", "stop": "Ves code", "fix": "Ves code, corrected"}[kind]
+
     return (
         f'<figure class="{look}"><pre tabindex="0" role="region" aria-label="{spoken_name}">'
         f'<code>{body}</code></pre>'
@@ -244,12 +266,15 @@ def case(name):
         f'<div class="tabs"><span class="tab">C</span>'
         f'<div class="pane open">{case_listing(name, "bug", parts["bug"])}</div></div>'
     )
+
     if "stop" not in parts:
         right = (
             f'<div class="tabs"><span class="tab">Ves</span>'
             f'<div class="pane open">{case_listing(name, "fix", parts["fix"])}</div></div>'
         )
+
         return f'<div class="pair proof">{left}{right}</div>'
+
     tabs = (
         f'<input type="radio" name="{name}" id="{name}-stop" checked>'
         f'<label for="{name}-stop">Ves</label>'
@@ -261,6 +286,7 @@ def case(name):
         for kind in ("stop", "fix")
     )
     right = f'<div class="tabs" role="group" aria-label="Ves">{tabs}{panes}</div>'
+
     return f'<div class="pair proof">{left}{right}</div>'
 
 
@@ -302,11 +328,13 @@ WORKS_GROUPS = {
         "Vector loops",
     ],
     "Machine code and limits": [
-        "Tail recursion", "Calls of C", "`asm` blocks", "`reserve`", "Regions for", "Stack", "Cycles", "Bytes",
+        "Tail recursion", "Calls of C", "`asm` blocks", "`reserve`", "Regions for", "Stack",
+        "Cycles", "Bytes",
         "Energy", "Values the compiler",
     ],
     "The compiler and its tools": [
-        "`ves check`", "`ves run`", "`ves put`", "`ves show`", "`ves explain`", "`ves new`", "`ves serve`",
+        "`ves check`", "`ves run`", "`ves put`", "`ves show`", "`ves explain`", "`ves new`",
+        "`ves serve`",
         "Grammar", "The compiler", "Refusing wrong", "Right machine code",
     ],
 }
@@ -321,6 +349,7 @@ def whole_names(text):
 def works_cell(text):
     """A cell of the report with a capital at its start and each processor's name on one line."""
     text = whole_names(text)
+
     return text if text.startswith(("<", "x86")) else text[:1].upper() + text[1:]
 
 
@@ -328,12 +357,14 @@ def works_groups():
     """The rows of works.json by subject, each group with the parts that lack nothing first."""
     rows = json.loads((DATA / "works.json").read_text())["rows"]
     held = {name: [] for name in [*WORKS_GROUPS, "Other parts", "Not there yet"]}
+
     for row in rows:
         homes = [
             name for name, starts in WORKS_GROUPS.items() if row["part"].startswith(tuple(starts))
         ]
         home = homes[0] if homes else "Other parts"
         held[home if row["works on"] else "Not there yet"].append(row)
+
     return {
         name: sorted(parts, key=lambda row: bool(row["missing"]))
         for name, parts in held.items()
@@ -344,8 +375,10 @@ def works_groups():
 def works_tally(parts):
     whole = sum(not row["missing"] for row in parts)
     gaps = len(parts) - whole
+
     if not any(row["works on"] for row in parts):
         return f"{len(parts)} parts"
+
     return ", ".join(
         filter(None, [whole and f"{whole} with no gap", gaps and f"{gaps} with a gap"])
     )
@@ -360,6 +393,7 @@ def works_jump():
         f'<li><a href="#{works_anchor(name)}">{name}</a><span>{works_tally(parts)}</span></li>'
         for name, parts in works_groups().items()
     )
+
     return f'<ul class="jump">{items}</ul>'
 
 
@@ -370,6 +404,7 @@ def works_part(row):
     test = f"<p>{works_cell(row['proven by'])}</p>" if row["proven by"] else ""
     lacks = f"<b>Missing</b>{works_cell(row['missing'])}" if row["missing"] else ""
     lacks = f'<p class="lacks">{lacks}</p>' if lacks else ""
+
     return (
         f'<div class="part"{anchor}><div><h3>{works_cell(row["part"])}</h3>{on}</div>'
         f"<div>{test}{lacks}</div></div>"
@@ -394,6 +429,7 @@ def works_count(kind="all"):
         "gap": [row for row in rows if row["missing"] and row["works on"]],
         "none": [row for row in rows if not row["works on"]],
     }
+
     return str(len(kinds[kind]))
 
 
@@ -402,8 +438,10 @@ def works_figure():
     rows = json.loads((DATA / "works.json").read_text())["rows"]
     text = " ".join(row["proven by"] for row in rows if row["part"].startswith("Journals"))
     found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", text)
+
     if not found:
         return ""
+
     return (
         f'<a class="figure" href="#journals"><b>{found.group(1)}</b>'
         "<span>simulated power cuts during a flash write or erase, 0 wrong</span></a>"
@@ -418,6 +456,7 @@ def verdict_table(here):
     """What five languages do with the same twelve bugs, as cases/run.py found it."""
     heads = ["C", "C++", "Rust", "Ada", "Ves"]
     out = ["<tr><th>Bug</th>" + "".join(f"<th>{one}</th>" for one in heads) + "</tr>"]
+
     for name, page, words in BUGS:
         spoken = SPOKEN[name]
         found = [spoken[kind]["verdict"] for kind in ("c", "cpp", "rs", "adb")]
@@ -428,6 +467,7 @@ def verdict_table(here):
         )
         link = f"#{name}" if page == here else f"{page}.html#{name}"
         out.append(f'<tr><td><a href="{link}">{words}</a></td>{cells}</tr>')
+
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
 
@@ -437,44 +477,55 @@ LIBRARY = json.loads((DATA / "library.json").read_text())
 def library_families():
     """The families of the library with the suites first, then what is still to come."""
     families = sorted(LIBRARY["there"], key=lambda family: family["title"] != "Suites")
+
     for title, planned in (("Being written", False), ("Planned", True)):
         rows = [row for row in LIBRARY["coming"] if row["planned"] == planned]
         families.append({"title": title, "rows": rows})
+
     return [family for family in families if family["rows"]]
 
 
 def module_name(row, up):
     name = " ".join(f"<code>{one.replace('::', '::<wbr>')}</code>" for one in row["name"].split())
+
     return f'<a href="{up}{row["link"]}">{name}</a>' if row.get("link") else name
 
 
 def library_directory():
     """Every module under its family, with what it does and its functions, for the guide."""
     out = []
+
     for family in library_families():
         rows = []
+
         for row in family["rows"]:
             calls = " ".join(f"<code>{one}</code>" for one in row.get("functions", "").split())
             calls = f'<span class="calls">{calls}</span>' if calls else ""
             rows.append(f'<div><dt>{module_name(row, "")}</dt>'
                         f'<dd>{inline(row["does"])}.{calls}</dd></div>')
+
         title = family["title"]
         out.append(f'<div class="family" id="{slug(title)}"><h3>{title}</h3>'
                    f'<dl>{"".join(rows)}</dl></div>')
+
     return f'<div class="directory">{"".join(out)}</div>'
 
 
 def task_list():
     """What a reader wants to do, with the page that teaches it and the names it takes."""
     out = []
+
     for group in json.loads((DATA / "tasks.json").read_text()):
         rows = []
+
         for text, link, names in group["tasks"]:
             used = re.findall(r"\$ves \w+|[\w:]+", names)
             used = "".join(f"<li><code>{one.lstrip('$')}</code></li>" for one in used)
             rows.append(f'<div><dt><a href="{link}">{text}</a></dt><dd><ul>{used}</ul></dd></div>')
+
         title = group["title"]
         out.append(f'<div class="family"><h3>{title}</h3><dl>{"".join(rows)}</dl></div>')
+
     return f'<div class="directory tasks">{"".join(out)}</div>'
 
 
@@ -485,9 +536,11 @@ def by(name):
     """The maker of a picture, for its bottom right corner."""
     held = CREDITS[name]
     who = html.escape(held["by"])
+
     if "pexels.com" in held["page"]:
         number = held["page"].rstrip("/").split("/")[-1]
         who = f"by {who}, Pexels" if who else f"Pexels video {number}"
+
     return f'<p class="by"><a href="{held["page"]}">{who}</a></p>'
 
 
@@ -495,6 +548,7 @@ def refused():
     """How many of the twelve bugs Ves refuses, and what it does with the others."""
     others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
     words = "no one two three four five six seven eight nine ten eleven twelve".split()
+
     return f"{words[len(BUGS) - others]} and cleans up after the other {words[others]}"
 
 
@@ -517,16 +571,22 @@ def fences(text, up):
 
     def hold(match):
         words = match.group(1).split(" ", 1)
+
         if words[0] == "case":
             held.append(case(words[1]))
+
             return f"\n\nHELD{len(held) - 1}HELD\n\n"
+
         opts = options(words[1]) if len(words) > 1 else {}
         source = whole = match.group(2)
+
         if "run" in opts:
             source = (ROOT / "programs" / opts["run"] / "output.txt").read_text()
+
         if "file" in opts:
             source = program(opts["file"], opts.get("lines"))
             whole = program(opts["file"])
+
         key = hashlib.sha1(whole.rstrip("\n").encode()).hexdigest()[:12]
         held.append(
             listing(
@@ -534,28 +594,34 @@ def fences(text, up):
                 opts.get("stop", ""), up, today=TODAY.get(key),
             )
         )
+
         return f"\n\nHELD{len(held) - 1}HELD\n\n"
 
     text = re.sub(r"^```(\S+[^\n]*)\n(.*?)^```$", hold, text, flags=re.S | re.M)
+
     return text, held
 
 
 def slug(text):
     text = re.sub(r"<.*?>", "", text)
+
     return re.sub(r"[^a-z0-9]+", "-", html.unescape(text).lower()).strip("-")
 
 
 def error_tables():
     out = []
+
     for line in (ROOT / "guide" / "errors.txt").read_text().splitlines():
         if line.startswith("## "):
             if out:
                 out.append("</dl>")
+
             out.append(f"<h2>{html.escape(line[3:])}</h2>\n<dl class=\"codes\">")
         else:
             code, text = line.split(" ", 1)
             text = inline(text[0].upper() + text[1:])
             out.append(f'<div id="{code}"><dt>{code}</dt><dd>{text}.</dd></div>')
+
     return "\n".join(out + ["</dl>"])
 
 
@@ -564,12 +630,14 @@ def chapter(name):
     title = re.match(r"# (.*)\n", text).group(1)
     about = re.search(r"^> (.*)\n", text, re.M).group(1)
     text = re.sub(r"\A# .*\n> .*\n", "", text)
+
     for kind in ("builds", "stops"):
         count = sum(one["verdict"] == kind for one in TODAY.values())
         text = text.replace(f"TODAY_{kind.upper()}", str(count))
+
     text, held = fences(text, "../")
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
-    body = re.sub(r"<code>[^<]*</code>", lambda m: m.group().replace("\\|", "|"), body)
+    body = re.sub(r"<code>[^<]*</code>", lambda found: found.group().replace("\\|", "|"), body)
     body = body.replace("<table>", '<div class="scroll"><table>').replace(
         "</table>", "</table></div>"
     )
@@ -577,7 +645,7 @@ def chapter(name):
         r"<table>(?=\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>(?:Chapter|Example)</th>\s*</tr>)",
         '<table class="index">', body, flags=re.S,
     )
-    body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)
+    body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda found: held[int(found.group(1))], body)
     body = body.replace("<p>@@errors@@</p>", error_tables())
     body = body.replace("<p>@@library@@</p>", library_directory())
     parts = []
@@ -585,35 +653,44 @@ def chapter(name):
     def head(match):
         anchor = slug(match.group(1))
         parts.append((anchor, re.sub(r"<.*?>", "", match.group(1))))
+
         return f'<h2 id="{anchor}"><a href="#{anchor}">{match.group(1)}</a></h2>'
 
     body = re.sub(r"<h2>(.*?)</h2>", head, body)
+
     return {"name": name, "title": title, "about": about, "body": body, "parts": parts}
 
 
 def contents():
     groups = []
     lines = (ROOT / "guide" / "contents.txt").read_text().splitlines()
+
     for group, names in zip(lines[::2], lines[1::2]):
         groups.append((group, [chapter(name) for name in names.split()]))
+
     return groups
 
 
 def site_nav(current, up):
     out = []
+
     for name, label, _ in PAGES[1:]:
         if not label:
             continue
+
         if name == "sponsor":
             here = ' aria-current="page"' if current == "guide" else ""
             out.append(f'<a href="{up}guide/index.html"{here}>Guide</a>')
+
         here = ' aria-current="page"' if current == name else ""
         out.append(f'<a href="{up}{name}.html"{here}>{label}</a>')
+
     return "\n".join(out)
 
 
 def labelled(body):
     """Gives each cell of a folding table the name of its column."""
+
     def table(match):
         heads = [
             re.sub(r"<.*?>", "", head).replace('"', "&quot;")
@@ -622,6 +699,7 @@ def labelled(body):
 
         def row(line):
             names = iter(heads)
+
             return re.sub(
                 r"<td\b", lambda _: f'<td data-in="{next(names, "")}"', line.group(0)
             )
@@ -648,30 +726,41 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     tags = "".join(
         f'<script src="{up}{stamped(name)}"{index} defer></script>\n' for name in scripts
     )
+
     return head + labelled(body) + tags + foot
 
 
 def side(groups, current):
     out = []
+
     for group, chapters in groups:
         label = f"in-{slug(group)}"
         out.append(f'<p id="{label}">{group}</p>\n<ul aria-labelledby="{label}">')
+
         for one in chapters:
             here = one["name"] == current
             attr = ' aria-current="page"' if here else ""
             item = f'<li><a href="{one["name"]}.html"{attr}>{one["title"]}</a>'
+
             if here and one["parts"] and one["name"] != "errors":
-                subs = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in one["parts"])
+                subs = "".join(
+                    f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in one["parts"]
+                )
                 item += f"\n<ul>{subs}</ul>"
+
             out.append(item + "</li>")
+
         out.append("</ul>")
+
     return "\n".join(out)
 
 
 def turn(kind, one):
     label = "Previous" if kind == "prev" else "Next"
+
     if not one:
         return "<span></span>"
+
     return (
         f'<a class="{kind}" href="{one["name"]}.html"><span>{label}</span>'
         f'{one["title"]}</a>'
@@ -680,9 +769,10 @@ def turn(kind, one):
 
 def write_guide(groups):
     flat = [one for _, chapters in groups for one in chapters]
-    for i, one in enumerate(flat):
-        before = flat[i - 1] if i else None
-        after = flat[i + 1] if i + 1 < len(flat) else None
+
+    for place, one in enumerate(flat):
+        before = flat[place - 1] if place else None
+        after = flat[place + 1] if place + 1 < len(flat) else None
         nav = side(groups, one["name"])
         body = f"""<div class="book wrap">
 <aside class="side">
@@ -716,12 +806,14 @@ def write_guide(groups):
 
 def write_search(groups):
     index = []
+
     for group, chapters in groups:
         for one in chapters:
             parts = re.split(r'<h2 id="([^"]+)">.*?</h2>', one["body"])
             sections = [("", one["about"] + " " + parts[0])]
             sections += list(zip(parts[1::2], parts[2::2]))
             names = dict(one["parts"])
+
             for anchor, text in sections:
                 plain = html.unescape(re.sub(r"<[^>]+>", " ", text))
                 index.append(
@@ -731,19 +823,23 @@ def write_search(groups):
                         " ".join(plain.split())[:1500],
                     ]
                 )
+
     for code, text in ERRORS.items():
         index.append(["Error codes", code, f"errors.html#{code}", text.replace("`", "")])
+
     rows = ",\n".join(json.dumps(row, ensure_ascii=False) for row in index)
     (WEB / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
 
 
 def guide_list(groups):
     out = []
+
     for group, chapters in groups:
         items = " ".join(
             f'<a href="guide/{one["name"]}.html">{one["title"]}</a>' for one in chapters
         )
         out.append(f'<tr><td>{group}</td><td class="chapters">{items}</td></tr>')
+
     return "\n".join(out)
 
 
@@ -830,24 +926,33 @@ PARTS = {
 
 def macro(match, groups):
     words = match.group(1).split(" ", 2)
+
     if words[0] == "guide":
         return guide_list(groups)
+
     if words[0] in PARTS:
         return PARTS[words[0]]()
+
     if words[0] == "verdicts":
         return verdict_table(words[1])
+
     if words[0] == "case":
         return case(words[1])
+
     if words[0] == "film":
         return film(words[1], words[2])
+
     if words[0] == "by":
         return by(words[1])
+
     if words[0] == "mark":
         return (WEB / "logo" / words[1]).read_text().strip()
+
     opts = options(match.group(1))
     source = program(words[1], opts.get("lines"))
     title = opts.get("title", "").replace("_", " ")
     tried = TODAY.get(hashlib.sha1(source.rstrip("\n").encode()).hexdigest()[:12], {})
+
     return listing(
         words[0], source, title, opts.get("mark", ""), opts.get("stop", ""),
         said=opts.get("said", ""), today={"says": tried.get("says")},
@@ -870,7 +975,7 @@ SCRIPTS = {
 def write_pages(groups):
     for name, _, title in PAGES:
         text = (ROOT / "pages" / f"{name}.html").read_text()
-        body = re.sub(r"\{\{([^}]+)\}\}", lambda m: macro(m, groups), text)
+        body = re.sub(r"\{\{([^}]+)\}\}", lambda match: macro(match, groups), text)
         scripts = SCRIPTS.get(name, ())
         here = "benchmarks" if name == "results" else name
         page = frame(title, name, here, body, scripts=scripts)
@@ -880,6 +985,7 @@ def write_pages(groups):
 def write_benchmarks():
     benchmarks.write_index()
     (ROOT / "results").mkdir(exist_ok=True)
+
     for job, (title, about) in benchmarks.JOBS.items():
         page = frame(
             f"{title}, Ves benchmarks", "job", "benchmarks", benchmarks.job_page(job), "../", about

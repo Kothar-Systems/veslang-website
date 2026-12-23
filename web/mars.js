@@ -3,6 +3,7 @@
 (() => {
     const canvas = document.getElementById("mars");
     const gl = canvas && canvas.getContext("webgl", { antialias: true, premultipliedAlpha: true });
+
     if (!gl) {
         return;
     }
@@ -58,9 +59,11 @@
     compile(gl.VERTEX_SHADER, VERTEX);
     compile(gl.FRAGMENT_SHADER, FRAGMENT);
     gl.linkProgram(program);
+
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
         return;
     }
+
     gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -89,10 +92,12 @@
 
     const tick = (now) => {
         running = near && ready;
+
         if (running) {
             if (!document.documentElement.classList.contains("halted")) {
                 paint(now / 1000);
             }
+
             requestAnimationFrame(tick);
         }
     };
@@ -110,6 +115,7 @@
             fit();
             paint(0);
             canvas.classList.add("ready");
+
             if (!still.matches) {
                 requestAnimationFrame(tick);
             }
@@ -120,6 +126,7 @@
 
     new IntersectionObserver((seen) => {
         near = seen[0].isIntersecting;
+
         if (near && !ready && !canvas.dataset.asked) {
             canvas.dataset.asked = "yes";
             load();

@@ -117,6 +117,7 @@ def count(state=None):
 def count_word(state):
     small = "none one two three four five six seven eight nine ten eleven twelve".split()
     number = count(state)
+
     return small[number] if number < len(small) else str(number)
 
 
@@ -127,6 +128,7 @@ def joined(text):
 
 def target(board, chip, image):
     image = image.replace("Flat", "flat").replace("Disk", "disk")
+
     return f"<li>{board}<span>{chip} ({image})</span></li>"
 
 
@@ -141,25 +143,33 @@ def target_table():
         '<table class="matrix"><thead><tr><th scope="col"><span class="unseen">Processor family'
         f"</span></th>{heads}</tr></thead><tbody>"
     ]
+
     for family, rows in CHIPS:
-        anchor = "".join(c if c.isalnum() else "-" for c in family.lower())
+        anchor = "".join(letter if letter.isalnum() else "-" for letter in family.lower())
         out.append(f'<tr id="{anchor}"><th scope="row">{joined(family)}</th>')
+
         for name, (title, _) in COLUMNS.items():
             items = "".join(target(*row[:3]) for row in rows if row[3] == name)
             cell = f'<b class="{name}">{title}</b><ul>{items}</ul>' if items else ""
             out.append(f'<td class="{name}">{cell}</td>')
+
         out.append("</tr>")
+
     out.append("</tbody></table>")
+
     return "\n".join(out)
 
 
 def planned_lists():
     out = ['<div class="split planned-lists">']
+
     for title, anchor, rows in (
         ("Planned architectures", "planned", PLANNED),
         ("Planned processor features", "features", FEATURES),
     ):
         items = "".join(f"<div><dt>{name}</dt><dd>{joined(what)}</dd></div>" for name, what in rows)
         out.append(f'<section><h2 id="{anchor}">{title}</h2><dl>{items}</dl></section>')
+
     out.append("</div>")
+
     return "\n".join(out)

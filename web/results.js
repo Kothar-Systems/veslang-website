@@ -14,13 +14,14 @@
   var shown = step;
   var sort = { key: "work", up: true };
 
-  var rows = data.rows.map(function (r) {
-    var kind = data.kinds[r[2]];
+  var rows = data.rows.map(function (row) {
+    var kind = data.kinds[row[2]];
+
     return {
-      job: data.jobs[r[0]], platform: data.platforms[r[1]], language: kind[0], mode: kind[1],
-      bytes: r[3], work: r[4], times: r[5], cycles: data.cycles.indexOf(r[1]) >= 0,
-      order: r[0] * 100 + r[1],
-      text: [data.jobs[r[0]].join(" "), data.platforms[r[1]].join(" "), kind.join(" ")]
+      job: data.jobs[row[0]], platform: data.platforms[row[1]], language: kind[0], mode: kind[1],
+      bytes: row[3], work: row[4], times: row[5], cycles: data.cycles.indexOf(row[1]) >= 0,
+      order: row[0] * 100 + row[1],
+      text: [data.jobs[row[0]].join(" "), data.platforms[row[1]].join(" "), kind.join(" ")]
         .join(" ").toLowerCase()
     };
   });
@@ -57,20 +58,25 @@
     if (selects.program.value && row.job[0] !== selects.program.value) return false;
     if (selects.platform.value && row.platform[0] !== selects.platform.value) return false;
     if (selects.language.value && row.language !== selects.language.value) return false;
+
     return words.every(function (word) { return row.text.indexOf(word) >= 0; });
   }
 
-  function compare(a, b) {
+  function compare(first, second) {
     var key = sort.key;
+
     if (key === "work" || key === "times") {
-      if (!a.work !== !b.work) return a.work ? -1 : 1;
+      if (!first.work !== !second.work) return first.work ? -1 : 1;
     }
-    var x = key === "program" ? a.order : key === "platform" ? a.platform[1]
-      : key === "language" ? a.language + a.mode : a[key];
-    var y = key === "program" ? b.order : key === "platform" ? b.platform[1]
-      : key === "language" ? b.language + b.mode : b[key];
-    var d = x < y ? -1 : x > y ? 1 : a.order - b.order || a.work - b.work;
-    return sort.up ? d : -d;
+
+    var left = key === "program" ? first.order : key === "platform" ? first.platform[1]
+      : key === "language" ? first.language + first.mode : first[key];
+    var right = key === "program" ? second.order : key === "platform" ? second.platform[1]
+      : key === "language" ? second.language + second.mode : second[key];
+    var tie = first.order - second.order || first.work - second.work;
+    var order = left < right ? -1 : left > right ? 1 : tie;
+
+    return sort.up ? order : -order;
   }
 
   function draw() {

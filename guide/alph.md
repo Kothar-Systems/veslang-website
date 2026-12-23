@@ -200,7 +200,7 @@ answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
 
 There's no TLS yet, so a page that switches something belongs on a line you trust. WiFi and names such as `example.com` don't work yet either.
 
-## A firewall that the build tries
+## Firewall rules
 
 `Router` asks a function of yours about each new conversation. This one lets the home call out and nobody call in:
 
@@ -248,7 +248,7 @@ A command carries a ticket. The board that acts looks it up in its ledger first,
 | `Busy` | There's no room now. |
 | `Elsewhere` | The ticket is for another ledger, such as the one of a board you replaced. |
 
-`Once::ask` takes a function that stores the ledger, and no command starts before that has worked. [Best features](best.html#a-command-that-must-not-run-twice) has a program.
+`Once::ask` takes a function that stores the ledger, and no command starts before that has worked. [Best features](best.html#commands-that-run-once) has a program.
 
 ## Work shared between boards
 

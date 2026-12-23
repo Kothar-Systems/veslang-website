@@ -10,7 +10,9 @@
   if (window.matchMedia("(max-width: 800px)").matches) {
     toc.open = false;
   }
+
   var here = document.querySelector('.toc a[aria-current="page"]');
+
   if (here) {
     var side = document.querySelector(".side");
     side.scrollTop = here.offsetTop - side.clientHeight / 3;
@@ -37,12 +39,14 @@
   });
 
   var tables = [].slice.call(document.querySelectorAll(".scroll > table:not(.index)"));
+
   function fit() {
     tables.forEach(function (table) {
       table.classList.remove("fold");
       var cells = [].slice.call(table.querySelectorAll("td, th"));
       var tight = cells.some(function (cell) {
         var edge = cell.getBoundingClientRect().right;
+
         return cell.scrollWidth > cell.clientWidth + 1 ||
           [].some.call(cell.querySelectorAll("code"), function (code) {
             return code.getBoundingClientRect().right > edge;
@@ -56,6 +60,7 @@
       table.classList.toggle("fold", tight || narrow);
     });
   }
+
   window.addEventListener("resize", fit);
   document.fonts.ready.then(fit);
 
@@ -65,6 +70,7 @@
   function score(row, words) {
     var total = 0;
     var fields = [row[1].toLowerCase(), row[0].toLowerCase(), row[3].toLowerCase()];
+
     for (var i = 0; i < words.length; i++) {
       var best = 0;
       if (!fields[0] && fields[1].indexOf(words[i]) === 0) best = 14;
@@ -75,6 +81,7 @@
       if (!best) return 0;
       total += best;
     }
+
     return total;
   }
 
@@ -88,7 +95,7 @@
     var hits = index
       .map(function (row) { return [score(row, words), row]; })
       .filter(function (hit) { return hit[0]; })
-      .sort(function (a, b) { return b[0] - a[0]; })
+      .sort(function (first, second) { return second[0] - first[0]; })
       .slice(0, 14);
     hits.forEach(function (hit) {
       var row = hit[1];
@@ -102,6 +109,7 @@
       item.appendChild(link);
       found.appendChild(item);
     });
+
     if (!hits.length) {
       var none = document.createElement("li");
       none.textContent = "Nothing in the guide matches.";
@@ -123,6 +131,7 @@
     if (event.key === "ArrowDown") { move(1); event.preventDefault(); }
     if (event.key === "ArrowUp") { move(-1); event.preventDefault(); }
     if (event.key === "Escape") { input.value = ""; show(); input.blur(); }
+
     if (event.key === "Enter") {
       var links = found.querySelectorAll("a");
       if (links.length) window.location.href = links[Math.max(at, 0)].href;

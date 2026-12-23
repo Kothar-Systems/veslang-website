@@ -15,6 +15,7 @@ RESULTS = json.loads((BENCH / "results.json").read_text())
 
 def rows_of(name):
     path = BENCH / name
+
     return json.loads(path.read_text()) if path.exists() else []
 
 
@@ -94,30 +95,33 @@ def work(row):
     return row.get("instructions", row.get("cycles"))
 
 
-def number(n):
-    return f"{n:,}"
+def number(count):
+    return f"{count:,}"
 
 
 def pick(job=None, platform=None, language=None, mode=None):
     return [
-        r for r in RESULTS
-        if (job is None or r["job"] == job) and (platform is None or r["platform"] == platform)
-        and (language is None or r["language"] == language) and (mode is None or r["mode"] == mode)
+        row for row in RESULTS
+        if (job is None or row["job"] == job) and (platform is None or row["platform"] == platform)
+        and (language is None or row["language"] == language)
+        and (mode is None or row["mode"] == mode)
     ]
 
 
 def ratio(platform, language, mode, what=work, base="GCC -O2"):
     """The mean over the twelve programs of the work or the bytes against one build of the C."""
     logs = []
+
     for job in JOBS:
         one = what(pick(job, platform, language, mode)[0])
         first = what(pick(job, platform, "C", base)[0])
         logs.append(math.log(one / first))
+
     return math.exp(sum(logs) / len(logs))
 
 
-def times(n):
-    return f"{n:.1f}×" if n < 10 else f"{n:.0f}×"
+def times(factor):
+    return f"{factor:.1f}×" if factor < 10 else f"{factor:.0f}×"
 
 
 def with_unit(text, unit):
@@ -125,18 +129,23 @@ def with_unit(text, unit):
     return f'{text} <span class="unit">{unit}</span>'
 
 
-def amount(n):
+def amount(count):
     """Bytes as a person reads them, with 1 KB as 1,000 bytes."""
-    if n < 1000:
-        return with_unit(number(n), "bytes")
-    if n < 1_000_000:
-        return with_unit(f"{n / 1000:.1f}" if n < 100_000 else f"{n / 1000:.0f}", "KB")
-    return with_unit(f"{n / 1_000_000:.1f}" if n < 100_000_000 else f"{n / 1_000_000:.0f}", "MB")
+
+    if count < 1000:
+        return with_unit(number(count), "bytes")
+
+    if count < 1_000_000:
+        return with_unit(f"{count / 1000:.1f}" if count < 100_000 else f"{count / 1000:.0f}", "KB")
+
+    digits = 1 if count < 100_000_000 else 0
+
+    return with_unit(f"{count / 1_000_000:.{digits}f}", "MB")
 
 
-def steps(n, platform=""):
+def steps(count, platform=""):
     """A count of instructions, or of cycles on the two Arduinos."""
-    return with_unit(number(n), "cycles" if platform in ("uno", "mega") else "instr.")
+    return with_unit(number(count), "cycles" if platform in ("uno", "mega") else "instr.")
 
 
 def table_of(platforms, kinds, what=work, base="GCC -O2"):
@@ -144,18 +153,22 @@ def table_of(platforms, kinds, what=work, base="GCC -O2"):
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
+
     for platform in platforms:
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
+
         for _, language, mode in kinds:
             have = pick(platform=platform, language=language, mode=mode)
             text = times(ratio(platform, language, mode, what, base)) if have else ""
             out.append(f'<td class="num">{text}</td>')
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 def six_platforms():
-    return [p for p in PLATFORMS if any(r["platform"] == p for r in SIX)]
+    return [platform for platform in PLATFORMS if any(row["platform"] == platform for row in SIX)]
 
 
 def speed_table():
@@ -163,9 +176,12 @@ def speed_table():
         ("GCC -O2", "C", "GCC -O2"), ("GCC -O3", "C", "GCC -O3"), ("Clang -O3", "C", "Clang -O3"),
         ("C++ -O2", "C++", "GCC -O2"), ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
     ]
+
     if SIX:
         return table_of(six_platforms(), [("Ves", "Ves", "version 6"), *others])
+
     first = ("x86-64", "raspi4", "rv64", "sifive", "microbit", "stm32f405", "uno")
+
     return table_of(first, [("Ves", "Ves", "release"), *others])
 
 
@@ -178,23 +194,28 @@ def size_table():
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
+
     for platform in six_platforms():
         sums = [
-            sum(r["bytes"] for r in pick(platform=platform, language=language, mode=mode))
+            sum(row["bytes"] for row in pick(platform=platform, language=language, mode=mode))
             for _, language, mode in kinds
         ]
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
+
         for total in sums:
             low = " low" if total == min(sums) else ""
             out.append(f'<td class="num{low}">{amount(total)}</td>')
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 TIMES = rows_of("time.json")
 TIMED = [
     ("Ves", "Ves"), ("GCC -O2", "C GCC -O2"), ("GCC -O3", "C GCC -O3"),
-    ("Clang -O3", "C Clang -O3"), ("C++ -O2", "C++ GCC -O2"), ("Rust", "Rust opt-level=3"), ("Ada", "Ada GNAT -O2"),
+    ("Clang -O3", "C Clang -O3"), ("C++ -O2", "C++ GCC -O2"),
+    ("Rust", "Rust opt-level=3"), ("Ada", "Ada GNAT -O2"),
 ]
 
 
@@ -206,18 +227,23 @@ def time_table():
     out = ['<div class="scroll"><table class="figures"><tr><th>One round of</th>']
     out += [f'<th class="num">{label}</th>' for label, _ in TIMED]
     out.append("</tr>")
+
     for job, held in TIMES.items():
         out.append(f'<tr><td><a href="results/{job}.html">{JOBS[job][0]}</a></td>')
+
         for _, name in TIMED:
             low = " low" if held[name] <= min(held.values()) * 1.05 else ""
             out.append(f'<td class="num{low}">{with_unit(number(round(held[name])), "ns")}</td>')
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 def time_mean():
     """How much longer Ves takes than GCC at -O2, as the geometric mean over the jobs."""
     logs = [math.log(held["Ves"] / held["C GCC -O2"]) for held in TIMES.values()]
+
     return f"{math.exp(sum(logs) / len(logs)):.1f}"
 
 
@@ -231,6 +257,7 @@ def cost_table():
     out = ['<div class="scroll"><table class="figures"><tr><th>Call</th><th>What it does</th>']
     out += [f'<th class="num">{head}</th>' for head in heads]
     out.append("</tr>")
+
     for row in COSTS:
         spent = row["cycles"] / HERTZ * 1_000_000
         text = f"{spent:.1f}" if spent < 100 else f"{spent:.0f}"
@@ -240,6 +267,7 @@ def cost_table():
             f'<td class="num">{with_unit(text, "µs")}</td>'
             f'<td class="num">{with_unit(row["stack"], "bytes")}</td></tr>'
         )
+
     return "".join(out) + "</table></div>"
 
 
@@ -254,79 +282,101 @@ def bars(rows, unit):
     """Rows of (label, note, value). The longest bar fills the space it has."""
     most = max(value for _, _, value in rows)
     out = ['<div class="bars">']
+
     for label, note, value in rows:
         kind = " ves" if label == "Ves" else ""
+
         if unit == "bytes":
             text = amount(value)
         else:
             text = with_unit(number(value) if isinstance(value, int) else f"{value:.2f}", unit)
+
         out.append(
             f'<div class="line{kind}"><p>{label}<span>{note}</span></p>'
             f'<div><i style="--n: {value / most:.4f}"></i><b>{text}</b></div></div>'
         )
+
     return "".join(out) + "</div>"
 
 
 def best(job, platform, language, what, six=False):
     values = [
-        what(r)
-        for r in pick(job, platform, language)
-        if what(r) is not None and (r["mode"] == "version 6") == six
+        what(row)
+        for row in pick(job, platform, language)
+        if what(row) is not None and (row["mode"] == "version 6") == six
     ]
+
     return min(values) if values else None
 
 
 def job_table(job, what, say):
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     heads = [name for name, _, _ in LANGUAGES]
+
     if SIX:
         heads = ["Ves 6", "Ves, first", *heads[1:]]
+
     out += [f'<th class="num">{name}</th>' for name in heads]
     out.append("</tr>")
+
     for platform, label in PLATFORMS.items():
         values = [best(job, platform, name, what) for name, _, _ in LANGUAGES]
+
         if SIX:
             values.insert(0, best(job, platform, "Ves", what, six=True))
+
         if not any(values):
             continue
-        low = min(v for v in values if v is not None)
+
+        low = min(value for value in values if value is not None)
         out.append(f"<tr><td>{label}</td>")
-        for v in values:
-            mark = ' class="num low"' if v == low else ' class="num"'
-            out.append(f"<td{mark}>{say(v, platform) if v is not None else ''}</td>")
+
+        for value in values:
+            mark = ' class="num low"' if value == low else ' class="num"'
+            out.append(f"<td{mark}>{say(value, platform) if value is not None else ''}</td>")
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 def source(job, ending, language):
     path = BENCH / job / f"{job}.{ending}"
+
     if SIX and ending == "ves":
         path, language = BENCH / job / "six.ves", "ves"
+
     text = path.read_text()
     body = highlight(text, language)
+
     return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
 
 
 def job_times(job):
     held = []
+
     for _, name in TIMED:
         language, _, note = name.partition(" ")
         held.append((language, note, round(TIMES[job][name])))
+
     return bars(sorted(held, key=lambda bar: bar[2]), "ns")
 
 
 def job_page(job):
     title, about = JOBS[job]
     labels, panes = [], []
-    for i, (name, ending, language) in enumerate(LANGUAGES, 1):
-        checked = " checked" if i == 1 else ""
+
+    for place, (name, ending, language) in enumerate(LANGUAGES, 1):
+        checked = " checked" if place == 1 else ""
         labels.append(
-            f'<input type="radio" name="code" id="code-{i}"{checked}>'
-            f'<label for="code-{i}">{name}</label>'
+            f'<input type="radio" name="code" id="code-{place}"{checked}>'
+            f'<label for="code-{place}">{name}</label>'
         )
         panes.append(f'<div class="pane">{source(job, ending, language)}</div>')
+
     checked = CHECKED.get(job, "A separate Python version gives the same answers.")
     age = "" if SIX else "This Ves is our first compiler's syntax, which is older than version 6. "
+
     return f"""<main id="main" class="wrap plain">
 <p class="back"><a href="../benchmarks.html">Benchmarks</a></p>
 <h1>{title}</h1>
@@ -340,19 +390,19 @@ def job_page(job):
 <p class="say after">{age}{checked}</p>
 
 <h2>Time for one round</h2>
-<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns, with other programs running. A second run
-gave times up to 44 % longer, so compare them with each other. Less is better.</p>
+<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns, with other programs running. A
+second run gave times up to 44 % longer, so compare them with each other. Less is better.</p>
 {job_times(job)}
 
 <h2>Work for one round</h2>
-<p class="say">Instructions for the fastest build in each language, counted one by one. On the two Arduinos
-it's clock cycles, at 16 MHz. Less is better.</p>
+<p class="say">Instructions for the fastest build in each language, counted one by one. On the two
+Arduinos it's clock cycles, at 16 MHz. Less is better.</p>
 {job_table(job, work, steps)}
 
 <h2>Size on the chip</h2>
-<p class="say">The smallest build in each language, with the start-up code and the code that prints the
-answer. 1 KB is 1,000 bytes.</p>
-{job_table(job, lambda row: row["bytes"], lambda n, _: amount(n))}
+<p class="say">The smallest build in each language, with the start-up code and the code that prints
+the answer. 1 KB is 1,000 bytes.</p>
+{job_table(job, lambda row: row["bytes"], lambda count, _: amount(count))}
 <p class="say after"><a href="../results.html?program={job}">Every build of this program</a></p>
 </main>
 """
@@ -361,18 +411,21 @@ answer. 1 KB is 1,000 bytes.</p>
 def write_index():
     """The rows of the index as short arrays, with names held once."""
     jobs, platforms = list(JOBS), list(PLATFORMS)
-    kinds = sorted({(r["language"], r["mode"]) for r in RESULTS})
+    kinds = sorted({(result["language"], result["mode"]) for result in RESULTS})
     rows = []
-    for r in RESULTS:
-        same = [work(x) for x in pick(r["job"], r["platform"]) if work(x)] if work(r) else []
+
+    for result in RESULTS:
+        beside = pick(result["job"], result["platform"]) if work(result) else []
+        same = [work(other) for other in beside if work(other)]
         rows.append([
-            jobs.index(r["job"]), platforms.index(r["platform"]),
-            kinds.index((r["language"], r["mode"])), r["bytes"], work(r) or 0,
-            round(work(r) / min(same), 2) if same else 0,
+            jobs.index(result["job"]), platforms.index(result["platform"]),
+            kinds.index((result["language"], result["mode"])), result["bytes"], work(result) or 0,
+            round(work(result) / min(same), 2) if same else 0,
         ])
+
     data = {
         "jobs": [[job, JOBS[job][0]] for job in jobs],
-        "platforms": [[p, PLATFORMS[p]] for p in platforms],
+        "platforms": [[platform, PLATFORMS[platform]] for platform in platforms],
         "kinds": [[language, MODES.get(mode, mode)] for language, mode in kinds],
         "cycles": [platforms.index("uno"), platforms.index("mega")],
     }
@@ -385,11 +438,13 @@ def write_index():
 
 def job_list():
     out = ['<table class="rows two">']
+
     for job, (title, about) in JOBS.items():
         out.append(
             f'<tr><td><a href="results/{job}.html">{title}</a></td>'
             f"<td>{html.escape(about, quote=False)}</td></tr>"
         )
+
     return "\n".join(out + ["</table>"])
 
 
@@ -405,68 +460,79 @@ def math_kind(row):
     library = row["mode"].removeprefix("GCC -O2, ")
     library = library.replace("newlib, hardware float", "float unit")
     library = library.replace("newlib, software float", "no float unit")
+
     return "Ves" if row["language"] == "Ves" else f'{row["language"]}, {library}'
 
 
 def math_judged():
-    return [r for r in MATH if r["platform"] == "x86-64" and "wrong" in r]
+    return [row for row in MATH if row["platform"] == "x86-64" and "wrong" in row]
 
 
 def math_c(test):
     """Counts the C functions on x86-64 that pass a test."""
-    return number(sum(test(r) for r in math_judged() if r["language"] == "C"))
+    return number(sum(test(row) for row in math_judged() if row["language"] == "C"))
 
 
 def math_c_right():
-    return math_c(lambda r: r["wrong"] == 0)
+    return math_c(lambda row: row["wrong"] == 0)
 
 
 def math_c_faster():
     """Counts the functions where newlib with a float unit takes fewer instructions than Ves."""
-    rows = [r for r in MATH if work(r) is not None]
-    ves = {r["title"]: work(r) for r in rows if r["language"] == "Ves"}
-    unit = {r["title"]: work(r) for r in rows if "hardware" in r["mode"]}
+    rows = [row for row in MATH if work(row) is not None]
+    ves = {row["title"]: work(row) for row in rows if row["language"] == "Ves"}
+    unit = {row["title"]: work(row) for row in rows if "hardware" in row["mode"]}
+
     return f"{sum(unit[title] < ves[title] for title in unit)} of the {len(unit)}"
 
 
 def math_functions(titles=()):
-    """One row for each function on x86-64, with the inputs and the wrong answers of each library."""
+    """One row for each function on x86-64, with its inputs and each library's wrong answers."""
     rows = math_judged()
     out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
     out.append("<th>In C</th>")
-    out += [f'<th class="num">{head}</th>' for head in ("Inputs tried", "Inputs Ves missed", "Inputs C missed")]
+    heads = ("Inputs tried", "Inputs Ves missed", "Inputs C missed")
+    out += [f'<th class="num">{head}</th>' for head in heads]
     out.append("</tr>")
-    for title in titles or dict.fromkeys(r["title"] for r in rows):
-        here = {r["language"]: r for r in rows if r["title"] == title}
-        wrong = {name: r["wrong"] for name, r in here.items()}
+
+    for title in titles or dict.fromkeys(row["title"] for row in rows):
+        here = {row["language"]: row for row in rows if row["title"] == title}
+        wrong = {name: row["wrong"] for name, row in here.items()}
         out.append(
             f'<tr><td>{title}</td><td class="num call">{here["C"]["call"]}</td>'
             f'<td class="num">{number(here["Ves"]["inputs"])}</td>'
         )
+
         for name in ("Ves", "C"):
             low = " low" if wrong[name] == min(wrong.values()) else ""
             out.append(f'<td class="num{low}">{number(wrong[name])}</td>')
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 def math_work():
     """One row for each function counted on Thumb, with the instructions of one call."""
-    rows = [r for r in MATH if work(r) is not None]
-    kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
+    rows = [row for row in MATH if work(row) is not None]
+    kinds = sorted({math_kind(row) for row in rows}, key=lambda kind: (kind != "Ves", kind))
     out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
     out += [f'<th class="num">{kind}</th>' for kind in kinds]
     out.append("</tr>")
-    for title in dict.fromkeys(r["title"] for r in rows):
-        here = {math_kind(r): r for r in rows if r["title"] == title}
-        low = min(work(r) for r in here.values())
+
+    for title in dict.fromkeys(row["title"] for row in rows):
+        here = {math_kind(row): row for row in rows if row["title"] == title}
+        low = min(work(row) for row in here.values())
         out.append(f"<tr><td>{title}</td>")
+
         for kind in kinds:
-            r = here.get(kind)
-            mark = "num low" if r and work(r) == low else "num"
-            text = steps(round(work(r))) if r else "no such function"
+            row = here.get(kind)
+            mark = "num low" if row and work(row) == low else "num"
+            text = steps(round(work(row))) if row else "no such function"
             out.append(f'<td class="{mark}">{text}</td>')
+
         out.append("</tr>")
+
     return "".join(out) + "</table></div>"
 
 
@@ -481,11 +547,12 @@ SWITCHED = 3000
 
 
 def cluster():
-    """Three boards that share their work, with what the program recorded for each loss and return."""
+    """Three boards that share work, with what the program recorded for each loss and return."""
     first = next(row for row in CLUSTER if row["before"] == 7)["changes"][:3]
     has = {duty: boards for _, duty, boards in first}
     out = ['<div class="cluster"><p class="scale"><span>0 %</span>']
     out.append("<span>all of its time, 100 %</span></p>")
+
     for board in range(3):
         held = [has[duty] >> board & 1 for duty in range(3)]
         load = sum(size for (_, size), on in zip(DUTIES, held) if on)
@@ -493,27 +560,35 @@ def cluster():
             f'<div class="board"><p class="name">Board {board}<span class="load">busy {load} % of '
             f'the time</span></p><ul class="duties">'
         )
+
         for duty, ((name, size), on) in enumerate(zip(DUTIES, held)):
             whose = "" if duty == board else f"<i>for board {duty}</i>"
             out.append(
                 f'<li class="{"on" if on else ""}" style="--load:{size}">'
                 f"<b>{name}</b><span>{size} %</span>{whose}</li>"
             )
+
         out.append('</ul><button class="button" type="button" hidden>')
         out.append(f"Switch board {board} off</button></div>")
+
     out.append('<ol class="news" aria-live="polite"><li>All three boards are on, and each does ')
     out.append("its own job.</li></ol>")
     out.append('<table class="rows same">')
+
     for board in range(3):
-        row = next(x for x in CLUSTER if x["before"] == 7 and x["board"] == board)
+        row = next(
+            record for record in CLUSTER if record["before"] == 7 and record["board"] == board
+        )
         at, duty, boards = row["changes"][-1]
         out.append(
             f"<tr><td>Board {board} goes off</td>"
             f"<td>Board {boards.bit_length() - 1} {DUTIES[duty][0]}</td>"
             f"<td>after {at - SWITCHED} ms</td></tr>"
         )
+
     out.append("</table>")
     rows = json.dumps(CLUSTER, separators=(",", ":"))
+
     return "".join(out) + f'<script type="application/json">{rows}</script></div>'
 
 
@@ -528,6 +603,7 @@ def angle_missed():
 def angle_work():
     """The instructions of one call, for Ves and for C with and without a float unit."""
     held = [(*name.partition(", ")[::2], count) for name, count in ANGLE["instructions"].items()]
+
     return bars(sorted(held, key=lambda bar: bar[2]), "instr.")
 
 
@@ -536,26 +612,31 @@ TEXTS = rows_of("number_text.json")
 
 def text_work(numbers):
     """One row for each way between a number and its text, with the instructions of one call."""
-    rows = [r for r in TEXTS if r.get("numbers") == numbers]
-    kinds = list(dict.fromkeys(r["language"] for r in rows))
+    rows = [row for row in TEXTS if row.get("numbers") == numbers]
+    kinds = list(dict.fromkeys(row["language"] for row in rows))
     out = ['<div class="scroll"><table class="figures four"><tr><th>Call</th>']
     out += [f'<th class="num">{kind}</th>' for kind in kinds]
     out.append("</tr>")
-    for job in dict.fromkeys(r["job"] for r in rows):
-        here = [r["instructions"] for r in rows if r["job"] == job]
+
+    for job in dict.fromkeys(row["job"] for row in rows):
+        here = [row["instructions"] for row in rows if row["job"] == job]
         cells = "".join(
             f'<td class="num{" low" if count == min(here) else ""}">{steps(count)}</td>'
             for count in here
         )
         name = re.sub(r"[fu]\d\d", lambda kind: f"<code>{kind.group()}</code>", job)
         out.append(f"<tr><td>{name.replace('text to', 'Text to')}</td>{cells}</tr>")
+
     return "".join(out) + "</table></div>"
 
 
 def text_size():
     """What a program grows by when it uses all six calls."""
     about = {"Ves": "", "C": "newlib", "C++": "std::to_chars", "Rust": "core"}
-    held = [(r["language"], about[r["language"]], r["bytes"]) for r in TEXTS if "bytes" in r]
+    held = [
+        (row["language"], about[row["language"]], row["bytes"]) for row in TEXTS if "bytes" in row
+    ]
+
     return bars(sorted(held, key=lambda bar: bar[2]), "bytes")
 
 

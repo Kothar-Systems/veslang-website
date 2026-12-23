@@ -76,6 +76,6 @@ make_dump(function_name: name, shape: type) = code {
 
 `quote` holds code and `~` puts a value into it. `fields(shape)` lists the fields of a record or layout. The last line declares a function named `dump_packet` that logs each field of a `Packet`.
 
-[Reading Ves](reading.html#code-that-writes-code) goes through one sign by sign and has the code that it writes.
+[Reading Ves](reading.html#generators) goes through one sign by sign and has the code that it writes.
 
 Every name a generator declares comes from its caller, so a search for `dump_packet` finds the line that made it. Each expansion is written to `build/gen` as a source file you can read and step through.

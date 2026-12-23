@@ -23,17 +23,20 @@ function show(duty, holders) {
 
 function say(text, time) {
     const line = document.createElement("li");
+
     if (time) {
         const after = document.createElement("b");
         after.textContent = `after ${time} ms`;
         line.append(after, " ");
     }
+
     line.append(text);
     news.append(line);
 }
 
 function tell(duty, holders, time, before) {
     const place = Math.log2(holders);
+
     if (Number.isInteger(place) && holders !== before[duty]) {
         say(`Board ${place} ${work[duty]} now.`, time - switched);
     } else if (holders === 0 && duty === 0 && before[0] !== 0) {
@@ -57,9 +60,11 @@ function flip(place) {
     button.textContent = `Switch board ${place} ${isOn ? "off" : "on"}`;
     news.textContent = "";
     say(isOn ? `Board ${place} has power again.` : `Board ${place} lost its power.`);
+
     if (!running) {
         say("Every board is off, so nothing runs.");
     }
+
     for (const [time, duty, holders] of record.changes) {
         if (time < switched) {
             show(duty, holders);
@@ -67,6 +72,7 @@ function flip(place) {
         } else {
             const step = () => {
                 show(duty, holders);
+
                 if (running) {
                     tell(duty, holders, time, before);
                 }

@@ -48,7 +48,7 @@ height="40"></a>
 <li><a href="start.html">The first ten minutes</a></li>
 <li><a href="best.html">Best features</a></li>
 <li><a href="reading.html" aria-current="page">Reading Ves</a>
-<ul><li><a href="#brackets">Brackets</a></li><li><a href="#taking-a-value-apart">Taking a value apart</a></li><li><a href="#signs">Signs</a></li><li><a href="#the-last-line-is-the-result">The last line is the result</a></li><li><a href="#a-small-letter-in-a-row-takes-anything">A small letter in a row takes anything</a></li><li><a href="#rows-have-no-order">Rows have no order</a></li><li><a href="#both-ends-belong-to-a-range">Both ends belong to a range</a></li><li><a href="#a-sum-has-a-range-and-no-type">A sum has a range and no type</a></li><li><a href="#nothing-gets-lost-in-silence">Nothing gets lost in silence</a></li><li><a href="#a-list-is-a-value">A list is a value</a></li><li><a href="#code-that-writes-code">Code that writes code</a></li><li><a href="#what-isn-t-there">What isn't there</a></li></ul></li>
+<ul><li><a href="#brackets">Brackets</a></li><li><a href="#taking-a-value-apart">Taking a value apart</a></li><li><a href="#signs">Signs</a></li><li><a href="#results-of-functions">Results of functions</a></li><li><a href="#names-in-patterns">Names in patterns</a></li><li><a href="#order-of-rows">Order of rows</a></li><li><a href="#ends-of-a-range">Ends of a range</a></li><li><a href="#types-of-sums">Types of sums</a></li><li><a href="#dropped-results">Dropped results</a></li><li><a href="#lists-as-values">Lists as values</a></li><li><a href="#generators">Generators</a></li><li><a href="#syntax-from-other-languages">Syntax from other languages</a></li></ul></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -244,7 +244,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<h2 id="the-last-line-is-the-result"><a href="#the-last-line-is-the-result">The last line is the result</a></h2>
+<h2 id="results-of-functions"><a href="#results-of-functions">Results of functions</a></h2>
 <p>A function has no <code class="s">return</code>. Its last line is what it gives back. <code class="s">ret</code> leaves early:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">level_of</span><span class="op">(</span>raw<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> raw <span class="op">{</span>
@@ -259,7 +259,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">level_of</span><span class="op">(</span><span class="num">3</span><span class="op">)</span> <span class="op">==</span> <span class="num">3</span>
 </span></code></pre></figure>
 <p><code class="s">none</code> means "no value". As a type it says that a function gives nothing back, and in a row it says that nothing happens.</p>
-<h2 id="a-small-letter-in-a-row-takes-anything"><a href="#a-small-letter-in-a-row-takes-anything">A small letter in a row takes anything</a></h2>
+<h2 id="names-in-patterns"><a href="#names-in-patterns">Names in patterns</a></h2>
 <p>A name with a small letter gives a name to whatever comes. To compare with a value you have, put <code class="s">^</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">limit<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">10</span>
 </span><span class="ln">
@@ -274,7 +274,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_limit</span><span class="op">(</span><span class="num">3</span><span class="op">)</span>
 </span></code></pre></figure>
 <p>Leave out the <code class="s">^</code> and the build stops with <a href="errors.html#V0202">V0202</a>, since <code class="s">limit</code> is taken. Types and cases start with a capital letter, so <code class="s">Idle -&gt;</code> always means the case.</p>
-<h2 id="rows-have-no-order"><a href="#rows-have-no-order">Rows have no order</a></h2>
+<h2 id="order-of-rows"><a href="#order-of-rows">Order of rows</a></h2>
 <p>A <code class="s">switch</code> in C or a <code class="s">match</code> in Rust goes from top to bottom, and the first row that fits wins. In Ves two rows that fit the same value stop the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">is_known</span><span class="op">(</span>steps<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> code<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>steps<span class="op">,</span> code<span class="op">)</span> <span class="op">{</span>
@@ -299,7 +299,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_expected</span><span class="op">(</span><span class="num">20</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span>
 </span></code></pre></figure>
 <p>You can move the rows around and the program stays the same.</p>
-<h2 id="both-ends-belong-to-a-range"><a href="#both-ends-belong-to-a-range">Both ends belong to a range</a></h2>
+<h2 id="ends-of-a-range"><a href="#ends-of-a-range">Ends of a range</a></h2>
 <p><code class="s">0..9</code> is ten numbers, and 9 is one of them. In Rust and Python the end is left out.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">is_digit</span><span class="op">(</span>value<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> value <span class="op">{</span>
@@ -311,7 +311,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">is_digit</span><span class="op">(</span><span class="num">9</span><span class="op">)</span>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_digit</span><span class="op">(</span><span class="num">10</span><span class="op">)</span>
 </span></code></pre></figure>
-<h2 id="a-sum-has-a-range-and-no-type"><a href="#a-sum-has-a-range-and-no-type">A sum has a range and no type</a></h2>
+<h2 id="types-of-sums"><a href="#types-of-sums">Types of sums</a></h2>
 <p>The build works out how large a sum can get. It doesn't guess where you want to keep it, so you say so:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">=</span> first <span class="op">+</span> second
@@ -319,7 +319,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0506">V0506</a>]: first + second has no type of its own, so it needs one written</span><span class="tl">first + second is 0..510, from a sum on line 2.</span><span class="tl">help: write total: u16 = first + second</span></code></pre></div></figure>
 <p>With <code class="s">total: u16</code> it builds, and <code class="s">add(200, 100)</code> is 300.</p>
-<h2 id="nothing-gets-lost-in-silence"><a href="#nothing-gets-lost-in-silence">Nothing gets lost in silence</a></h2>
+<h2 id="dropped-results"><a href="#dropped-results">Dropped results</a></h2>
 <p>A result that nobody uses stops the build, and so does a name that nobody reads (<a href="errors.html#V0214">V0214</a>):</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">twice</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> level <span class="op">*</span> <span class="num">2</span>
 </span><span class="ln">
@@ -327,7 +327,7 @@ height="40"></a>
 </span><span class="ln hit" style="--in: 4">    <span class="fn">twice</span><span class="op">(</span><span class="num">4</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: _ = drops a result on purpose</span></code></pre></div></figure>
-<h2 id="a-list-is-a-value"><a href="#a-list-is-a-value">A list is a value</a></h2>
+<h2 id="lists-as-values"><a href="#lists-as-values">Lists as values</a></h2>
 <p><code class="s">=</code> copies a list. A change to the copy leaves the first one alone:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    first<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span>
@@ -339,7 +339,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">==</span> <span class="num">1</span>
 </span></code></pre></figure>
 <p>A function that changes what you hand it says <code class="s">change</code> before the name, and you see it in its first line.</p>
-<h2 id="code-that-writes-code"><a href="#code-that-writes-code">Code that writes code</a></h2>
+<h2 id="generators"><a href="#generators">Generators</a></h2>
 <p>Ves has no macros that paste text, as <code class="s">#define</code> does in C. A generator does that job. It is a function that gives back code, and the build checks what it wrote like any other code. This one writes a function that logs every field of a record:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Reading</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    warmth<span class="op">:</span> <span class="type">i32</span>
@@ -369,7 +369,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>Add a field to <code class="s">Reading</code>, and the next build logs it too. <a href="build-time.html">Build time</a> has more.</p>
-<h2 id="what-isn-t-there"><a href="#what-isn-t-there">What isn't there</a></h2>
+<h2 id="syntax-from-other-languages"><a href="#syntax-from-other-languages">Syntax from other languages</a></h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -388,7 +388,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="You may look for"><code class="s">#define</code> and macros</td>
-<td data-in="In Ves">A named value, a function, or a <a href="#code-that-writes-code">generator</a>.</td>
+<td data-in="In Ves">A named value, a function, or a <a href="#generators">generator</a>.</td>
 </tr>
 <tr>
 <td data-in="You may look for"><code class="s">null</code></td>
@@ -422,7 +422,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=3ebe2e16" defer></script>
+<script src="../web/guide.js?v=3a3db9c4" data-index="../web/search.js?v=fd52e222" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

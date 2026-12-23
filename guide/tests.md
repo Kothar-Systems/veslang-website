@@ -71,7 +71,7 @@ WRONG  never goes over
 
 `ves test brake --seed 793551` tries the same values again. The seed stands in the last line of each run.
 
-## What your tests miss
+## Gaps in the tests
 
 `--plant` changes one thing at a time in your code and runs the tests again. It names each change that no test noticed:
 

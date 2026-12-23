@@ -20,11 +20,12 @@ def outline(letter):
     pen = SVGPathPen(GLYPHS)
     glyph = GLYPHS[CODES[ord(letter)]]
     glyph.draw(pen)
+
     return pen.getCommands(), glyph.width
 
 
-def num(x):
-    return f"{x:.2f}".rstrip("0").rstrip(".")
+def num(value):
+    return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
 def ring(radius, width, ink):
@@ -34,28 +35,41 @@ def ring(radius, width, ink):
 def letter_v(scale, ink):
     """A capital V with the middle of its shape at the origin."""
     shape = outline("V")[0]
-    x, y = num(-341 * scale), num(349 * scale)
-    return f'<path transform="matrix({scale} 0 0 -{scale} {x} {y})" d="{shape}" fill="{ink}"/>'
+    left, bottom = num(-341 * scale), num(349 * scale)
+
+    place = f"matrix({scale} 0 0 -{scale} {left} {bottom})"
+
+    return f'<path transform="{place}" d="{shape}" fill="{ink}"/>'
 
 
 def around(text, radius, size, space, gap, ink):
     """The text on a circle, centred on the top, with a star in the gap at the foot."""
-    widths = [420 * size if c == " " else outline(c)[1] * size + space for c in text]
+    widths = [420 * size if letter == " " else outline(letter)[1] * size + space for letter in text]
     turn = 2 * math.pi - gap
     grow = turn * radius / sum(widths)
     out, at = "", -turn / 2
-    for c, width in zip(text, widths):
+
+    for letter, width in zip(text, widths):
         step = width * grow / radius
-        if c != " ":
+
+        if letter != " ":
             half = num(-(width - space) / 2)
             angle = num(math.degrees(at + step / 2))
+            shape = outline(letter)[0]
             out += (
                 f'<g transform="rotate({angle}) translate({half} {-radius})">'
-                f'<path transform="scale({size} -{size})" d="{outline(c)[0]}" fill="{ink}"/></g>'
+                f'<path transform="scale({size} -{size})" d="{shape}" fill="{ink}"/></g>'
             )
+
         at += step
-    y, a, b = radius + 42, 25, 6
-    star = f"M0 {y - a}L{b} {y - b}L{a} {y}L{b} {y + b}L0 {y + a}L{-b} {y + b}L{-a} {y}L{-b} {y - b}Z"
+
+    height, long_axis, short_axis = radius + 42, 25, 6
+    points = (
+        (0, -long_axis), (short_axis, -short_axis), (long_axis, 0), (short_axis, short_axis),
+        (0, long_axis), (-short_axis, short_axis), (-long_axis, 0), (-short_axis, -short_axis),
+    )
+    star = "M" + "L".join(f"{across} {height + down}" for across, down in points) + "Z"
+
     return out + f'<path d="{star}" fill="{ink}"/>'
 
 
@@ -67,16 +81,18 @@ def seal(ink):
 
 
 def word(ink):
-    out, x = "", 0
+    out, pen = "", 0
+
     for name in "Ves":
         shape, width = outline(name)
-        out += f'<path transform="matrix(1 0 0 -1 {x} 0)" d="{shape}" fill="{ink}"/>'
-        x += width + (KERN_VE if name == "V" else 0)
-    return out, x
+        out += f'<path transform="matrix(1 0 0 -1 {pen} 0)" d="{shape}" fill="{ink}"/>'
+        pen += width + (KERN_VE if name == "V" else 0)
+
+    return out, pen
 
 
 def write(name, inner, box):
-    view = " ".join(num(b) for b in box)
+    view = " ".join(num(edge) for edge in box)
     text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}">{inner}</svg>\n'
     (ROOT / "web" / "logo" / name).write_text(text)
 

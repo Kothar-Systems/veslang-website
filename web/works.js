@@ -7,6 +7,7 @@
 
     const aim = () => {
         const group = place()?.closest(".group");
+
         if (group) {
             group.open = true;
             place().scrollIntoView();
@@ -17,6 +18,7 @@
         for (const group of groups) {
             group.open = !narrow.matches;
         }
+
         aim();
     };
 
