@@ -111,6 +111,20 @@ frame_kind(kind: u8, sequence: u8, last: u8, payload: [u8; ..64]) = u8 {
 
 `if` after a pattern is a guard. It is the only place `if` appears in Ves. A guard counts toward coverage when the build can prove its range.
 
+## A test in one line
+
+```ves
+average(total: u32, count: u32) = u32 {
+    _ = count > 0 or ret 0
+    total / count
+}
+
+check average(10, 4) == 2
+check average(10, 0) == 0
+```
+
+When the test fails, `or ret` leaves the function. Behind that line the build knows that `count` isn't 0, so the division is safe. Without it the build stops with [V0502](errors.html#V0502). `_ =` says that nobody needs the result of the test.
+
 ## Patterns outside a branch
 
 The same patterns work in an assignment, in `for` and in the parameters of a function written in place.

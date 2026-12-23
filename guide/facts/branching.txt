@@ -58,3 +58,34 @@ first_of(message: [u8; ..8]) = u8 {
     [first, ..] = message
     first
 }
+
+=== When the test fails, `or ret` leaves the function.
+builds
+average(total: u32, count: u32) = u32 {
+    _ = count > 0 or ret 0
+    total / count
+}
+
+reactor Main {
+    owns given: Arguments = arguments
+
+    on start {
+        count = clamp(Linux::argument_count(given), u32)
+        Linux::exit((average(100, count) & 0x7F) as u8)
+    }
+}
+
+=== Behind that line the build knows that `count` isn't 0, so the division is safe.
+stops V0502
+average(total: u32, count: u32) = u32 {
+    total / count
+}
+
+reactor Main {
+    owns given: Arguments = arguments
+
+    on start {
+        count = clamp(Linux::argument_count(given), u32)
+        Linux::exit((average(100, count) & 0x7F) as u8)
+    }
+}

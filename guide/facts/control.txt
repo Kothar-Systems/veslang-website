@@ -1,0 +1,56 @@
+=== Each one starts at its first reading:
+builds
+first() = u16 {
+    var filter: Filter::LowPass = Filter::low_pass(0.125)
+    Filter::smooth(filter, 800 as u16)
+}
+
+mean() = u16 {
+    var last: Bounded<u16, 4> = Bounded()
+    Filter::mean(last, 800 as u16)
+}
+
+check first() == 800
+check mean() == 800
+
+=== The type can carry a unit, and the filter keeps it.
+builds
+unit celsius
+
+warmer(change filter: Filter::LowPass, reading: i32 of celsius) = i32 of celsius {
+    Filter::smooth(filter, reading)
+}
+
+=== Change the gains so that it never settles, and there is no program.
+stops V1703
+type Speed: i32 ? -2_000..2_000
+
+type Power: u16 ? 0..1000
+
+gains: PID::Gains = PID::Gains { proportional = 0.5, integral = 0.0, derivative = 0.0 }
+
+settles() = bool {
+    var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
+    var speed: Speed = 0
+    for _ in 1..300 {
+        power = PID::step(loop, 400 as i32, speed)
+        speed = clamp(speed + ((power - speed) / 8), Speed)
+    }
+
+    speed > 390 and speed < 410
+}
+
+check settles()
+
+=== A day that its month doesn't have, such as 30 February, gives `Nothing`.
+builds
+is_a_day(day: Date::Day) = bool {
+    moment = Date::Moment { year = 2024, month = 2, day = day, hour = 0, minute = 0, second = 0 }
+    when Date::to_seconds(moment) {
+        Some(_) -> true
+        Nothing -> false
+    }
+}
+
+check is_a_day(29)
+check not is_a_day(30)

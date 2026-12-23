@@ -1,0 +1,101 @@
+# Control and dates
+> Smooth a reading, hold a speed, and turn seconds into a date.
+
+None of these needs a `use` line.
+
+## Filters
+
+A sensor that jumps needs a filter. Each one starts at its first reading:
+
+| Filter | What it does |
+|---|---|
+| `Filter::smooth` | Goes part of the way to each new reading. |
+| `Filter::median` | Gives the middle one of the last readings, so a single wrong one drops out. |
+| `Filter::mean` | Gives the mean of the last readings. |
+
+```ves
+without_spike() = u16 {
+    var last: Bounded<u16, 3> = Bounded()
+    _ = Filter::median(last, 501)
+    _ = Filter::median(last, 4095)
+    Filter::median(last, 503)
+}
+
+check without_spike() == 503
+```
+
+The type can carry a unit, and the filter keeps it.
+
+## A control loop
+
+`PID` holds a speed, a temperature or an angle. This motor loop runs 100 times a second:
+
+```ves title=src/main.ves
+type Speed: i32 ? -2_000..2_000
+
+type Power: u16 ? 0..1000
+
+pulses: PWM = pwm4 $ {
+    pins pb6
+}
+
+wheel: Encoder = encoder3 $ {
+    pins pc6, pc7
+}
+
+gains: PID::Gains = PID::Gains { proportional = 0.5, integral = 5.0, derivative = 0.0 }
+
+wanted: Speed = 400
+
+settles() = bool {
+    var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
+    var speed: Speed = 0
+    for _ in 1..300 {
+        power = PID::step(loop, wanted, speed)
+        speed = clamp(speed + ((power - speed) / 8), Speed)
+    }
+
+    speed > 390 and speed < 410
+}
+
+check settles()
+
+reactor Motor {
+    owns motor: PWM = pulses
+    owns encoder: Encoder = wheel
+    var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
+    var before: u16 = 0
+
+    on start {
+        encoder = Encoder::start(encoder)
+        before = encoder.steps
+        motor.compare = 0
+    }
+
+    on every 10ms {
+        now = encoder.steps
+        speed = clamp(Encoder::moved(before, now), Speed)
+        before = now
+        motor.compare = PID::step(loop, wanted, speed)
+    }
+}
+```
+
+`check settles()` runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.
+
+The output never leaves 0 to 1000, the rule of `Power`. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call `PID::restart` after a pause.
+
+## Dates
+
+`Date` turns seconds since 1970 into a date and back, for the years 1970 to 2099, in UTC:
+
+```ves
+landing: Date::Moment = Date::Moment {
+    year = 2021, month = 2, day = 18, hour = 20, minute = 55, second = 0,
+}
+
+check Date::from_seconds(1_613_681_700) == landing
+check Date::weekday(1_613_681_700) == Thursday
+```
+
+`Date::to_seconds` goes the other way. A day that its month doesn't have, such as 30 February, gives `Nothing`. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.

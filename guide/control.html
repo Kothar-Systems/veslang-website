@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Smooth a reading, hold a speed, and turn seconds into a date.">
+<meta property="og:title" content="Control and dates, Ves guide">
+<meta property="og:description" content="Smooth a reading, hold a speed, and turn seconds into a date.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Control and dates, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=f9441a4e">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-standard-library">Standard library</p>
+<ul aria-labelledby="in-standard-library">
+<li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html" aria-current="page">Control and dates</a>
+<ul><li><a href="#filters">Filters</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#dates">Dates</a></li></ul></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Control and dates</h1>
+<p class="about">Smooth a reading, hold a speed, and turn seconds into a date.</p>
+<p>None of these needs a <code class="s">use</code> line.</p>
+<h2 id="filters"><a href="#filters">Filters</a></h2>
+<p>A sensor that jumps needs a filter. Each one starts at its first reading:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Filter"><code class="s">Filter::smooth</code></td>
+<td data-in="What it does">Goes part of the way to each new reading.</td>
+</tr>
+<tr>
+<td data-in="Filter"><code class="s">Filter::median</code></td>
+<td data-in="What it does">Gives the middle one of the last readings, so a single wrong one drops out.</td>
+</tr>
+<tr>
+<td data-in="Filter"><code class="s">Filter::mean</code></td>
+<td data-in="What it does">Gives the mean of the last readings.</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">without_spike</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">,</span> <span class="num">3</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">501</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">4095</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">503</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">without_spike</span><span class="op">(</span><span class="op">)</span> <span class="op">==</span> <span class="num">503</span>
+</span></code></pre></figure>
+<p>The type can carry a unit, and the filter keeps it.</p>
+<h2 id="a-control-loop"><a href="#a-control-loop">A control loop</a></h2>
+<p><code class="s">PID</code> holds a speed, a temperature or an angle. This motor loop runs 100 times a second:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">2_000</span><span class="op">..</span><span class="num">2_000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln">pulses<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm4 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> pb6
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">wheel<span class="op">:</span> <span class="type">Encoder</span> <span class="op">=</span> encoder3 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> pc6<span class="op">,</span> pc7
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">gains<span class="op">:</span> <span class="type">PID</span><span class="op">::</span><span class="type">Gains</span> <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="type">Gains</span> <span class="op">{</span> proportional <span class="op">=</span> <span class="num">0.5</span><span class="op">,</span> integral <span class="op">=</span> <span class="num">5.0</span><span class="op">,</span> derivative <span class="op">=</span> <span class="num">0.0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">wanted<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">400</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">settles</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> loop<span class="op">:</span> <span class="type">PID</span><span class="op">::</span><span class="type">Loop</span><span class="op">&lt;</span><span class="type">Power</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>gains<span class="op">,</span> <span class="num">10ms</span><span class="op">,</span> <span class="type">Power</span><span class="op">::</span>low<span class="op">,</span> <span class="type">Power</span><span class="op">::</span>high<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> speed<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">300</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        power <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>loop<span class="op">,</span> wanted<span class="op">,</span> speed<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        speed <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>speed <span class="op">+</span> <span class="op">(</span><span class="op">(</span>power <span class="op">-</span> speed<span class="op">)</span> <span class="op">/</span> <span class="num">8</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    speed <span class="op">&gt;</span> <span class="num">390</span> <span class="kw">and</span> speed <span class="op">&lt;</span> <span class="num">410</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">settles</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pulses
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> encoder<span class="op">:</span> <span class="type">Encoder</span> <span class="op">=</span> wheel
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> loop<span class="op">:</span> <span class="type">PID</span><span class="op">::</span><span class="type">Loop</span><span class="op">&lt;</span><span class="type">Power</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>gains<span class="op">,</span> <span class="num">10ms</span><span class="op">,</span> <span class="type">Power</span><span class="op">::</span>low<span class="op">,</span> <span class="type">Power</span><span class="op">::</span>high<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> before<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        encoder <span class="op">=</span> <span class="type">Encoder</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>encoder<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        before <span class="op">=</span> encoder<span class="op">.</span>steps
+</span><span class="ln" style="--in: 8">        motor<span class="op">.</span>compare <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> encoder<span class="op">.</span>steps
+</span><span class="ln" style="--in: 8">        speed <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Encoder</span><span class="op">::</span><span class="fn">moved</span><span class="op">(</span>before<span class="op">,</span> now<span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        before <span class="op">=</span> now
+</span><span class="ln" style="--in: 8">        motor<span class="op">.</span>compare <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>loop<span class="op">,</span> wanted<span class="op">,</span> speed<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">check settles()</code> runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.</p>
+<p>The output never leaves 0 to 1000, the rule of <code class="s">Power</code>. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call <code class="s">PID::restart</code> after a pause.</p>
+<h2 id="dates"><a href="#dates">Dates</a></h2>
+<p><code class="s">Date</code> turns seconds since 1970 into a date and back, for the years 1970 to 2099, in UTC:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">landing<span class="op">:</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">=</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    year <span class="op">=</span> <span class="num">2021</span><span class="op">,</span> month <span class="op">=</span> <span class="num">2</span><span class="op">,</span> day <span class="op">=</span> <span class="num">18</span><span class="op">,</span> hour <span class="op">=</span> <span class="num">20</span><span class="op">,</span> minute <span class="op">=</span> <span class="num">55</span><span class="op">,</span> second <span class="op">=</span> <span class="num">0</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">from_seconds</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> landing
+</span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">weekday</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> <span class="type">Thursday</span>
+</span></code></pre></figure>
+<p><code class="s">Date::to_seconds</code> goes the other way. A day that its month doesn't have, such as 30 February, gives <code class="s">Nothing</code>. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="data.html"><span>Previous</span>Lists and text</a>
+<a class="next" href="math.html"><span>Next</span>Math</a>
+</nav>
+</main>
+</div>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=d8c06d54" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

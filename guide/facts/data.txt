@@ -1,0 +1,112 @@
+=== So `length`, `each`, `find` and patterns work on them too.
+builds
+type Pair: (u8, u16)
+
+all_of_it() = usize {
+    var levels: Bounded<(u8, u16), 8> = Bounded()
+    _ = Map::put(levels, 3, 400)
+    _ = Map::put(levels, 7, 250)
+    var total: u32 = 0
+    for (_, level) in levels {
+        total = total +% level
+    }
+
+    is_there = when find(levels, ((_, level)) -> level == 250) {
+        Some(_) -> true
+        Nothing -> false
+    }
+
+    when (is_there, levels) {
+        (true, [_, ..]) -> length(levels) + (total % 7) as usize
+        _ -> 0
+    }
+}
+
+check all_of_it() == 2 + 650 % 7
+
+=== `push` gives `false` when the queue is full, and you have to take that answer or write `_ =`.
+stops V0215
+fill() = none {
+    var orders: Bounded<u16, 1> = Bounded()
+    Queue::push(orders, 5)
+}
+
+=== `push_latest` always finds room, since it drops the oldest item.
+builds
+kept() = u16 {
+    var orders: Bounded<u16, 2> = Bounded()
+    Queue::push_latest(orders, 1)
+    Queue::push_latest(orders, 2)
+    Queue::push_latest(orders, 3)
+    when orders {
+        [first, ..] -> first
+        [] -> 0
+    }
+}
+
+check kept() == 2
+
+=== `when orders { [next, ..] -> ... }` looks at the next item and leaves it there.
+builds
+looked() = usize {
+    var orders: Bounded<u16, 2> = Bounded()
+    _ = Queue::push(orders, 9)
+    next: u16 = when orders {
+        [next, ..] -> next
+        [] -> 0
+    }
+    when next == 9 {
+        true -> length(orders)
+        false -> 0
+    }
+}
+
+check looked() == 1
+
+=== `place_in` finds a place in a sorted list by halving it, and `around` gives the two items beside that place, such as the two points of a calibration table.
+builds
+points: [u16; 4] = [100, 200, 300, 400]
+
+beside() = u16 {
+    when List::around(points, (point) -> point < 250) {
+        (Some(low), Some(high)) -> low +| high
+        _ -> 0
+    }
+}
+
+check beside() == 500
+check List::place_in(points, (point) -> point < 250) == 2
+
+=== Leave that row out, and the build stops with [V0302](errors.html#V0302).
+stops V0302
+level_of(sensor: u8) = u16 {
+    var levels: Bounded<(u8, u16), 8> = Bounded()
+    _ = Map::put(levels, 3, 400)
+    when Map::find(levels, sensor) {
+        Some(level) -> level
+    }
+}
+
+check level_of(3) == 400
+
+=== Leave the test out, and the build stops.
+stops V0501
+type Speed: u16 ? 0..4000
+
+speed_in(line: Bounded<u8, 64>) = Maybe<Speed> {
+    when Text::read_number(line, 2) {
+        Some(speed) -> Some(speed)
+        _ -> Nothing
+    }
+}
+
+=== What doesn't fit into a line is cut.
+builds
+short() = Bounded<u8, 4> {
+    var line: Bounded<u8, 4> = Bounded()
+    Text::add(line, "speed")
+    line
+}
+
+check short() == "spee"
+check Text::is_full(short())
