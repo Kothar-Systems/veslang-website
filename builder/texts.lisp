@@ -3,7 +3,7 @@
 (defpackage #:ves-website/builder/texts
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:quote-meta-chars #:regex-replace-all)
-  (:export #:cut-end #:cut-start #:ends-with #:fill-template #:holds #:join-lines #:join-texts
+  (:export #:cut-end #:cut-start #:ends-with #:holds #:join-lines #:join-texts
            #:make-slug #:make-title-case #:read-numbers #:read-options #:replace-text
            #:split-at-first #:split-lines #:split-words #:starts-with #:trim-line-ends))
 
@@ -86,14 +86,3 @@
   (loop for word in (split-words text)
         when (find #\= word)
           collect (multiple-value-call #'cons (split-at-first "=" word))))
-
-(defun fill-template (template values)
-  "Puts the values in the place of their names, which stand in braces. VALUES is a property list."
-  (regex-replace-all
-   "\\{([a-z_]+)\\}"
-   template
-   (lambda (mark name)
-     (declare (ignore mark))
-     (or (getf values (intern (string-upcase (substitute #\- #\_ name)) :keyword))
-         (error "the template asks for ~a, and nothing has that name" name)))
-   :simple-calls t))

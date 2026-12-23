@@ -10,7 +10,7 @@
   (:import-from #:ves-website/builder/numbers #:format-count)
   (:import-from #:ves-website/builder/programs #:read-program)
   (:import-from #:ves-website/builder/tabs #:make-tab)
-  (:import-from #:ves-website/builder/texts #:join-lines #:split-at-first)
+  (:import-from #:ves-website/builder/texts #:join-lines)
   (:import-from #:ves-website/builder/tool-output #:make-tool-lines)
   (:export #:count-code-bytes #:make-exhibit #:read-report #:show-machine-code #:show-mistake
            #:show-program))
@@ -36,12 +36,10 @@
              (loop for (kind . program) in programs
                    collect (make-pane case-name kind program)))))
 
-(defun show-program (case-name words)
-  "The words are the kind of a program and, if they say so, the lines to show."
-  (multiple-value-bind (kind spans) (split-at-first " " words)
-    (let ((source (read-program (format nil "cases/~a/~a.ves" case-name kind)
-                                (and (string/= spans "") spans))))
-      (element "figure" '(:class "code") (make-code-box (highlight source "ves"))))))
+(defun show-program (case-name kind &optional spans)
+  "SPANS are the lines to show, if not all."
+  (let ((source (read-program (format nil "cases/~a/~a.ves" case-name kind) spans)))
+    (element "figure" '(:class "code") (make-code-box (highlight source "ves")))))
 
 (defun show-mistake (case-name kind)
   (make-tool-lines (list (first (field (find-tool-result case-name kind) "says")))))

@@ -50,13 +50,17 @@
   "Turns `words` into code, and escapes the text."
   (regex-replace-all "`([^`]+)`" (escape-text text) "<code>\\1</code>"))
 
+(defun write-name (name)
+  "A name with small letters, such as :|viewBox|, stays as it is."
+  (if (some #'lower-case-p (string name))
+      (string name)
+      (string-downcase name)))
+
 (defun write-attributes (attributes output)
-  "Leaves out an attribute whose value is NIL, and writes one that is T with its name alone.
-A name with capital letters is a string."
+  "Leaves out an attribute whose value is NIL, and writes one that is T with its name alone."
   (loop for (name value) on attributes by #'cddr
-        for written-name = (if (stringp name) name (string-downcase name))
         when value
-          do (format output " ~a~:[=\"~a\"~;~]" written-name (eq value t) value)))
+          do (format output " ~a~:[=\"~a\"~;~]" (write-name name) (eq value t) value)))
 
 (defun write-contents (contents output)
   "Contents are texts and lists of contents."

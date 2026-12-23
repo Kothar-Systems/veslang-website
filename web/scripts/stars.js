@@ -46,8 +46,8 @@
     function readStars(buffer) {
         var bytes = new DataView(buffer);
         var stars = [];
-        var _js6 = bytes.byteLength;
-        for (var start = 0; start < _js6; start += bytesOfAStar) {
+        var _js1 = bytes.byteLength;
+        for (var start = 0; start < _js1; start += bytesOfAStar) {
             stars.push(readStar(bytes, start));
         };
         return new Float32Array(stars.flat());

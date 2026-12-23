@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
@@ -12,81 +10,35 @@
 <title>Ves, the language for embedded systems</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
-crossorigin>
+<link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web/style.css?v=79a5a1cb">
 </head>
-<body class="page-index">
-<a class="skip" href="#main">Skip to the text</a>
-<header class="top">
-<div class="wrap">
-<a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88"
-height="40"></a>
-<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
-<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
-<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
-<path class="opened" d="M9 1l16 16M25 1L9 17"/>
-</svg>
-</button>
-<nav id="menu" popover aria-label="Site">
-<a href="why.html">Why Ves</a>
+<body class="page-index"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="why.html">Why Ves</a>
 <a href="benchmarks.html">Benchmarks</a>
 <a href="ecosystem.html">Ecosystem</a>
 <a href="targets.html">Targets</a>
 <a href="guide/index.html">Guide</a>
-<a href="sponsor.html">Sponsor</a>
-</nav>
-<button class="search-button" type="button" aria-label="Search the site">
-<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
-6.5 6.5 0 0 1 0 13z"/></svg>
-<span>Search</span>
-</button>
-</div>
+<a href="sponsor.html">Sponsor</a></nav>
+<button class="search-button" type="button" aria-label="Search the site"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><span>Search</span></button></div>
 </header>
-<dialog id="site-search" aria-label="Search the site">
-<div class="asking">
-<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
-6.5 6.5 0 0 1 0 13z"/></svg>
-<input id="find" type="search" placeholder="Search the site" autocomplete="off"
-spellcheck="false" aria-label="Search">
-<button class="close" type="button">Close</button>
-</div>
-<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
-type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<dialog id="site-search" aria-label="Search the site"><div class="asking"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="find" type="search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search"><button class="close" type="button">Close</button></div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
 <ol id="found"></ol>
 </dialog>
-<canvas id="stars" data-src="web/img/stars.bin" aria-hidden="true"></canvas>
-<main id="main">
-
-<section class="hero">
-<div class="sky" aria-hidden="true"></div>
-<div class="wrap">
-<h1>The language for embedded systems</h1>
-<p>Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of
-it. Here are six of them, and what Ves does about each one. There’s no release yet.</p>
-<p class="go"><a class="button" href="#get">What you get</a>
-<a href="guide/index.html">Read the guide</a></p>
-<button class="halt" type="button" hidden>Stop the motion</button>
-</div>
-<p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA17172">NASA/JPL-Caltech/SSI</a></p>
-</section>
-
-<section class="scene" id="boeing787">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/plane.mp4" data-tall="web/film/plane-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/plane-tall.webp"><img src="web/film/plane.webp" alt="The wing of an airliner against the last light of the day" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/10675969/">Pexels video 10675969</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>A counter that runs out</h2>
-<p>In 2015 the <a target="_blank" rel="noopener" href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
-warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our
-sum, that’s a signed 32 bit count of hundredths of a second.</p>
+<canvas id="stars" data-src="web/img/stars.bin" aria-hidden="true"></canvas><main id="main"><section class="hero"><div class="sky" aria-hidden="true"></div>
+<div class="wrap"><h1>The language for embedded systems</h1>
+<p>Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of it. Here are six of them, and what Ves does about each one. There’s no release yet.</p>
+<p class="go"><a class="button" href="#get">What you get</a> <a href="guide/index.html">Read the guide</a></p>
+<button class="halt" type="button" hidden>Stop the motion</button></div>
+<p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA17172">NASA/JPL-Caltech/SSI</a></p></section>
+<section class="scene" id="boeing787"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/plane.mp4" data-tall="web/film/plane-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/plane-tall.webp"><img src="web/film/plane.webp" alt="The wing of an airliner against the last light of the day" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/10675969/">Pexels video 10675969</a></p></div><div class="wrap ask"><div><h2>A counter that runs out</h2>
+<p>In 2015 the <a target="_blank" rel="noopener" href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our sum, that’s a signed 32 bit count of hundredths of a second.</p>
 <p class="learn"><a href="guide/numbers.html">Numbers in the guide</a></p>
 </div>
-<p class="reading"><b data-reading="ticks" aria-hidden="true">2,147,483,647</b><span><span
-class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
+<p class="reading"><b data-reading="ticks" aria-hidden="true">2,147,483,647</b><span><span class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">count_tick_every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
@@ -108,26 +60,16 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">find_elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
-</span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div></div>
 </section>
-
-<section class="scene" id="thruster">
-<div class="film globe"><canvas id="moon" data-big="web/img/moon-map-4096.avif"
-data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning"></canvas>
-<p class="by"><a target="_blank" rel="noopener" href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>A wait with no end</h2>
-<p>This program opens a thruster and waits for a sensor that never answers. The Moon probe Clementine lost its
-fuel in 1994 because its computer froze and its thrusters <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is
-Clementine’s own.</p>
+<section class="scene" id="thruster"><div class="film globe"><canvas id="moon" data-big="web/img/moon-map-4096.avif" data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning"></canvas><p class="by"><a target="_blank" rel="noopener" href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
+<div class="wrap ask"><div><h2>A wait with no end</h2>
+<p>This program opens a thruster and waits for a sensor that never answers. The Moon probe Clementine lost its fuel in 1994 because its computer froze and its thrusters <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is Clementine’s own.</p>
 <p class="learn"><a href="guide/repetition.html#waiting-on-hardware">Waiting in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="thrust">11:00</b><span>minutes with the thrusters on</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster on"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
@@ -151,23 +93,15 @@ Clementine’s own.</p>
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. If the sensor is late, the function gives false.</b></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. If the sensor is late, the function gives false.</b></div></figure></div></div></div></div>
 </section>
-
-<section class="scene" id="chip">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>A buffer read too soon</h2>
-<p>DMA fills a buffer while the processor does something else. This C reads the last byte long before it has
-arrived, at 115,200 baud on a 168 MHz chip.</p>
+<section class="scene" id="chip"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div><div class="wrap ask"><div><h2>A buffer read too soon</h2>
+<p>DMA fills a buffer while the processor does something else. This C reads the last byte long before it has arrived, at 115,200 baud on a 168 MHz chip.</p>
 <p class="learn"><a href="guide/dma.html">DMA in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="cycles">933,000</b><span>cycles too early</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive_byte</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
@@ -217,25 +151,16 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it’s done. If it’s late, you don’t.</b></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it’s done. If it’s late, you don’t.</b></div></figure></div></div></div></div>
 </section>
-
-<section class="scene" id="orbiter">
-<div class="film globe"><canvas id="mars" data-big="web/img/mars-map-4096.avif"
-data-small="web/img/mars-map-2048.avif" role="img" aria-label="Mars, turning"></canvas>
-<p class="by"><a target="_blank" rel="noopener" href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>One file, two units</h2>
-<p>One program wrote pound seconds. The next one read newton seconds. That’s how <a target="_blank" rel="noopener" href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
-Orbiter</a>.</p>
+<section class="scene" id="orbiter"><div class="film globe"><canvas id="mars" data-big="web/img/mars-map-4096.avif" data-small="web/img/mars-map-2048.avif" role="img" aria-label="Mars, turning"></canvas><p class="by"><a target="_blank" rel="noopener" href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
+<div class="wrap ask"><div><h2>One file, two units</h2>
+<p>One program wrote pound seconds. The next one read newton seconds. That’s how <a target="_blank" rel="noopener" href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate Orbiter</a>.</p>
 <p class="learn"><a href="guide/units.html">Units in the guide</a></p>
 </div>
 <p class="reading"><b>57 km</b><span>above Mars, NASA’s estimate. The plan was 226 km</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    double impulse<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
@@ -275,23 +200,15 @@ Orbiter</a>.</p>
 </span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>total<span class="op">:</span> <span class="type">Total</span><span class="op">,</span> file<span class="op">:</span> <span class="type">Firing</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">Push</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Both programs have to use this one description of the file.</b></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. Both programs have to use this one description of the file.</b></div></figure></div></div></div></div>
 </section>
-
-<section class="scene" id="server">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/server.mp4" data-tall="web/film/server-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/server-tall.webp"><img src="web/film/server.webp" alt="Lights on a rack of servers" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/7140928/">by MrColo, Pexels</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>A length nobody checked</h2>
-<p>You send 4 letters and say you sent 32. The server uses your 32 and sends back whatever came next
-in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.com/">Heartbleed</a>.</p>
+<section class="scene" id="server"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/server.mp4" data-tall="web/film/server-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/server-tall.webp"><img src="web/film/server.webp" alt="Lights on a rack of servers" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/7140928/">by MrColo, Pexels</a></p></div><div class="wrap ask"><div><h2>A length nobody checked</h2>
+<p>You send 4 letters and say you sent 32. The server uses your 32 and sends back whatever came next in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.com/">Heartbleed</a>.</p>
 <p class="learn"><a href="guide/outside-data.html">Outside data in the guide</a></p>
 </div>
 <p class="reading"><b>64 KB</b><span>of the server’s memory in one answer</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">write_reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>reply<span class="op">)</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">write_reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>reply<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint16_t</span> claimed <span class="op">=</span> packet<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span> <span class="op">|</span> packet<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
@@ -316,23 +233,15 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 </span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div></div>
 </section>
-
-<section class="scene" id="flash">
-<div class="film"><picture><source type="image/avif" media="(max-width: 800px)" srcset="web/img/peacoq-narrow.avif"><source type="image/avif" srcset="web/img/peacoq-1920.avif 1920w, web/img/peacoq-2880.avif 2880w" sizes="100vw"><img src="web/img/peacoq-1920.webp" alt="A black chip from JPL with bright lines that fan out from its middle"></picture><p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA25260">NASA/JPL-Caltech, background removed</a></p></div>
-<div class="wrap ask">
-<div>
-<h2>A memory that wears out</h2>
-<p>Each write wears flash down a little. In 2021 Tesla <a target="_blank" rel="noopener" href="https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF">recalled these cars</a>, because the flash in them
-wears out and takes the screen and the rear camera with it. Ves does the sum before the program runs.</p>
+<section class="scene" id="flash"><div class="film"><picture><source type="image/avif" media="(max-width: 800px)" srcset="web/img/peacoq-narrow.avif"><source type="image/avif" srcset="web/img/peacoq-1920.avif 1920w, web/img/peacoq-2880.avif 2880w" sizes="100vw"><img src="web/img/peacoq-1920.webp" alt="A black chip from JPL with bright lines that fan out from its middle"></picture><p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA25260">NASA/JPL-Caltech, background removed</a></p></div><div class="wrap ask"><div><h2>A memory that wears out</h2>
+<p>Each write wears flash down a little. In 2021 Tesla <a target="_blank" rel="noopener" href="https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF">recalled these cars</a>, because the flash in them wears out and takes the screen and the rear camera with it. Ves does the sum before the program runs.</p>
 <p class="learn"><a href="guide/journals.html">Journals in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="cars">134,951</b><span>cars recalled</span></p>
 </div>
-<div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> total<span class="op">;</span>
+<div class="wrap after"><div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> total<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">save_every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
@@ -379,19 +288,12 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. One write in 5 seconds lasts longer than 10 years.</b></div></figure></div></div></div>
-</div>
+</span></code></pre><div class="said"><b>It builds. One write in 5 seconds lasts longer than 10 years.</b></div></figure></div></div></div></div>
 </section>
-
-<section class="room first" id="knows">
-<div class="wrap">
-<div class="intro five-three">
-<h2>What the build knows</h2>
-<p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
-runs. Pick a tab to break the program.</p>
+<section class="room first" id="knows"><div class="wrap"><div class="intro five-three"><h2>What the build knows</h2>
+<p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything runs. Pick a tab to break the program.</p>
 </div>
-<div class="five-three">
-<div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">Too slow</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+<div class="five-three"><div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">Too slow</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
@@ -533,34 +435,26 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div>
-<dl class="facts">
-<div><dt>4,001</dt><dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd></div>
-<div><dt>20 ms</dt><dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd></div>
-<div><dt>1,229</dt><dd>cycles at most from a new distance to the wheels, by the build’s own count. We
-haven’t timed it on a chip.</dd></div>
-<div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,628 bytes of flash.</dd></div>
+</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div><dl class="facts"><div><dt>4,001</dt>
+<dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd>
+</div>
+<div><dt>20 ms</dt>
+<dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd>
+</div>
+<div><dt>1,229</dt>
+<dd>cycles at most from a new distance to the wheels, by the build’s own count. We haven’t timed it on a chip.</dd>
+</div>
+<div><dt>144</dt>
+<dd>bytes of stack at the worst moment, and 1,628 bytes of flash.</dd>
+</div>
 </dl>
 </div>
 </div>
 </section>
-
-<section class="room" id="language">
-<div class="wrap">
-<div class="intro five-three">
-<h2>The language</h2>
-<p>You branch on <a href="guide/branching.html">patterns</a>, a <a href="guide/registers.html">register</a> is a type, and
-an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
+<section class="room" id="language"><div class="wrap"><div class="intro five-three"><h2>The language</h2>
+<p>You branch on <a href="guide/branching.html">patterns</a>, a <a href="guide/registers.html">register</a> is a type, and an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </div>
-<div class="tabs" role="group" aria-label="Three programs">
-<input type="radio" name="language" id="language-1" checked>
-<label for="language-1">Patterns</label>
-<input type="radio" name="language" id="language-2">
-<label for="language-2">Registers</label>
-<input type="radio" name="language" id="language-3">
-<label for="language-3">Instructions</label>
-<div class="pane pair beside">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Mode</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+<div class="tabs" role="group" aria-label="Three programs"><input type="radio" name="language" id="language-1" checked><label for="language-1">Patterns</label><input type="radio" name="language" id="language-2"><label for="language-2">Registers</label><input type="radio" name="language" id="language-3"><label for="language-3">Instructions</label><div class="pane pair beside"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Mode</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Cruise</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Descent</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Landed</span>
@@ -583,16 +477,13 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="fn">find_next_mode</span><span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span><span class="num">2000</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="type">Descent</span>
-</span></code></pre></figure>
-<dl class="slips">
-<dt>Leave out the last row</dt>
+</span></code></pre></figure><dl class="slips"><dt>Leave out the last row</dt>
 <dd><pre><code><span class="tl bad">error[V0302]: no row matches (Cruise, Radar)</span></code></pre></dd>
 <dt>Match the same thing twice</dt>
 <dd><pre><code><span class="tl bad">error[V0301]: rows overlap, both match (Descent, Touchdown)</span></code></pre></dd>
 </dl>
 </div>
-<div class="pane pair beside">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">RandomControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+<div class="pane pair beside"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">RandomControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
 </span><span class="ln" style="--in: 4">    calls<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span>
 </span><span class="ln"><span class="op">}</span>
@@ -617,9 +508,7 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    device
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl class="slips">
-<dt>Read the number too early</dt>
+</span></code></pre></figure><dl class="slips"><dt>Read the number too early</dt>
 <dd><pre><code><span class="tl bad">error[V0901]: device.number is read before a wait on status.ready</span></code></pre></dd>
 <dt>Switch it on twice</dt>
 <dd><pre><code><span class="tl bad">error[V0905]: start_random needs Random in Off, and device is in On</span></code></pre></dd>
@@ -627,8 +516,7 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 <dd><pre><code><span class="tl bad">error[V0907]: ready can only be read</span></code></pre></dd>
 </dl>
 </div>
-<div class="pane pair beside">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">SamplePair</span><span class="op">:</span> <span class="type">u32</span>
+<div class="pane pair beside"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">SamplePair</span><span class="op">:</span> <span class="type">u32</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">limit_torque</span><span class="op">(</span>torque<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">ssat</span><span class="op">(</span>torque<span class="op">,</span> <span class="num">12</span><span class="op">)</span>
 </span><span class="ln">
@@ -648,9 +536,7 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">multiply_pairs</span><span class="op">(</span>samples<span class="op">,</span> weights<span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl class="slips">
-<dt>What the chip gets for <code class="s">on every 1ms</code></dt>
+</span></code></pre></figure><dl class="slips"><dt>What the chip gets for <code class="s">on every 1ms</code></dt>
 <dd><pre class="machine"><code><span class="ln"><span class="kw">movs</span>   <span class="type">r0</span>, <span class="num">#0</span>
 </span><span class="ln"><span class="kw">movs</span>   <span class="type">r1</span>, <span class="num">#0</span>
 </span><span class="ln"><span class="fn">loop</span>:
@@ -665,68 +551,54 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln"><span class="fn">end</span>:
 </span><span class="ln"><span class="kw">ssat</span>   <span class="type">r0</span>, <span class="num">#12</span>, <span class="type">r0</span>
 </span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r9</span>]
-</span></code></pre>
-<p>32 bytes. The addresses in <code class="s">r7</code>, <code class="s">r8</code> and <code class="s">r9</code> are set
-once, when the board starts.</p></dd>
+</span></code></pre><p>32 bytes. The addresses in <code class="s">r7</code>, <code class="s">r8</code> and <code class="s">r9</code> are set once, when the board starts.</p>
+</dd>
 </dl>
 </div>
 </div>
 </div>
 </section>
-
-<section class="room" id="get">
-<div class="wrap">
-<h2>What you get</h2>
-<ul class="points">
-<li><h3>Bugs stop at the build</h3>
-<p>C builds all thirteen of our test bugs. Ves refuses twelve. <a href="why.html#languages">See the table</a></p></li>
+<section class="room" id="get"><div class="wrap"><h2>What you get</h2>
+<ul class="points"><li><h3>Bugs stop at the build</h3>
+<p>C builds all thirteen of our test bugs. Ves refuses twelve. <a href="why.html#languages">See the table</a></p>
+</li>
 <li><h3>A report with every build</h3>
-<p>The size, the deepest stack and the longest time of every function. <a href="guide/proofs.html#the-report">Read one</a></p></li>
+<p>The size, the deepest stack and the longest time of every function. <a href="guide/proofs.html#the-report">Read one</a></p>
+</li>
 <li><h3>Your C stays</h3>
-<p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p></li>
+<p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p>
+</li>
 <li><h3>One tool</h3>
-<p>7.0 MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in
-0.22 s. <a href="benchmarks.html#build">Build times</a></p></li>
+<p>7.0 MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in 0.22 s. <a href="benchmarks.html#build">Build times</a></p>
+</li>
 <li><h3>The hard parts are written</h3>
-<p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact
-math</a> come with it.</p></li>
+<p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact math</a> come with it.</p>
+</li>
 <li><h3>About as fast as C</h3>
-<p>On a PC, twelve firmware jobs take 0.91 times as long as with GCC at <code class="s">-O2</code>, on average.
-Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p></li>
+<p>On a PC, twelve firmware jobs take 0.91 times as long as with GCC at <code class="s">-O2</code>, on average. Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p>
+</li>
 </ul>
 </div>
 </section>
-
-<section class="room" id="state">
-<div class="wrap">
-<div class="intro over-thirds">
-<h2>Where it’s at</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. <a href="works.html">What works</a> has every
-part and how we checked it, and you can <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">ask us on GitHub</a>.</p>
+<section class="room" id="state"><div class="wrap"><div class="intro over-thirds"><h2>Where it’s at</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. <a href="works.html">What works</a> has every part and how we checked it, and you can <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">ask us on GitHub</a>.</p>
 </div>
-<div class="thirds">
-<div>
-<h3>Works now</h3>
-<ul>
-<li>The compiler, written in Ves, builds itself</li>
+<div class="thirds"><div><h3>Works now</h3>
+<ul><li>The compiler, written in Ves, builds itself</li>
 <li>Linux on x86-64, Arm and RISC-V</li>
 <li>Feather STM32F405 and Pico 2, in simulators</li>
 <li>Tests, a debugger and an editor server</li>
 </ul>
 </div>
-<div>
-<h3>Not yet</h3>
-<ul>
-<li>A release. It’s closed source for now</li>
+<div><h3>Not yet</h3>
+<ul><li>A release. It’s closed source for now</li>
 <li>A run on a physical board</li>
 <li>An audit or a certificate from outside</li>
 <li><a href="benchmarks.html">Speed and size</a> like C</li>
 </ul>
 </div>
-<div>
-<h3>Next</h3>
-<ul>
-<li>A physical Pico 2, then a Feather</li>
+<div><h3>Next</h3>
+<ul><li>A physical Pico 2, then a Feather</li>
 <li>More drivers</li>
 <li>The rest of our <a href="targets.html">32 targets</a></li>
 </ul>
@@ -734,22 +606,15 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </div>
 </div>
 </section>
-
-<section class="room" id="closer">
-<div class="wrap doors">
-<div>
-<h2>The technical side</h2>
-<ul>
-<li><a href="benchmarks.html">Benchmarks</a><span>Speed and size beside C, C++, Rust and Ada</span></li>
+<section class="room" id="closer"><div class="wrap doors"><div><h2>The technical side</h2>
+<ul><li><a href="benchmarks.html">Benchmarks</a><span>Speed and size beside C, C++, Rust and Ada</span></li>
 <li><a href="ecosystem.html">Ecosystem</a><span>The standard library and the tools</span></li>
 <li><a href="targets.html">Targets</a><span>The chips and boards, and what ran on each</span></li>
 <li><a href="works.html">What works</a><span>Every part, its test and what’s missing</span></li>
 </ul>
 </div>
-<div>
-<h2>For developers</h2>
-<ul>
-<li><a href="guide/index.html">Guide</a><span>From a first LED to a proven deadline</span></li>
+<div><h2>For developers</h2>
+<ul><li><a href="guide/index.html">Guide</a><span>From a first LED to a proven deadline</span></li>
 <li><a href="guide/best.html">Best features</a><span>The code, and what the build says</span></li>
 <li><a href="guide/start.html">The first ten minutes</a><span>From an empty folder to a light on a board</span></li>
 <li><a href="why.html">Why Ves</a><span>Eight more bugs, in five languages</span></li>
@@ -757,52 +622,41 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </div>
 </div>
 </section>
-
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
 <script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=1d1f8638" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
 <script src="web/scripts/webgl.js?v=95b8bb60" defer></script>
-<script src="web/scripts/stars.js?v=44045fd8" defer></script>
+<script src="web/scripts/stars.js?v=8e25817e" defer></script>
 <script src="web/scripts/globe.js?v=4aef7697" defer></script>
 <script src="web/scripts/films.js?v=3fdf24bf" defer></script>
 <script src="web/scripts/scenes.js?v=93b27416" defer></script>
 <script src="web/scripts/readings.js?v=e329e509" defer></script>
 <script src="web/scripts/renew.js?v=51a6c7a5" defer></script>
-<footer class="foot">
-<div class="wrap">
-<div>
-<img src="web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
-rel="noopener">Kothar Systems</a>. It’s closed source
-and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
 <p class="source">Stars: Yale Bright Star Catalogue</p>
 </div>
-<nav aria-label="Ves">
-<p>Ves</p>
+<nav aria-label="Ves"><p>Ves</p>
+
 <a href="index.html">Front page</a>
 <a href="why.html">Why Ves</a>
 <a href="sponsor.html">Sponsor</a>
-<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank"
-rel="noopener">Contact</a>
-</nav>
-<nav aria-label="Technical">
-<p>Technical</p>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
 <a href="benchmarks.html">Benchmarks</a>
 <a href="ecosystem.html">Ecosystem</a>
 <a href="targets.html">Targets</a>
 <a href="works.html">What works</a>
-<a href="math.html">Math results</a>
-</nav>
-<nav aria-label="Developers">
-<p>Developers</p>
+<a href="math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
 <a href="guide/index.html">Guide</a>
 <a href="guide/start.html">The first ten minutes</a>
 <a href="guide/best.html">Best features</a>
 <a href="guide/library.html">Standard library</a>
-<a href="guide/errors.html">Error codes</a>
-</nav>
+<a href="guide/errors.html">Error codes</a></nav>
 </div>
 </footer>
 </body>

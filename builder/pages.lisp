@@ -2,10 +2,11 @@
 
 (defpackage #:ves-website/builder/pages
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:read-text #:write-text)
+  (:import-from #:ves-website/builder/files #:locate #:write-text)
+  (:import-from #:ves-website/builder/forms #:render-all)
   (:import-from #:ves-website/builder/frame #:frame-page)
-  (:import-from #:ves-website/builder/page-marks #:fill-marks)
-  (:export #:fill-pages #:page-body #:page-name #:page-title #:write-missing-page
+  (:import-from #:ves-website/builder/page-parts #:make-part #:read-page)
+  (:export #:make-pages #:page-body #:page-name #:page-title #:write-missing-page
            #:write-pages))
 
 (in-package #:ves-website/builder/pages)
@@ -29,15 +30,15 @@
     ("works" "What works in Ves" ,@*sky* "works")
     ("math" "The math library of Ves" ,@*sky* "race")))
 
-(defun read-page (name)
-  (read-text (locate "pages/" name ".html")))
+(defun render-page (name)
+  (render-all (read-page name) #'make-part))
 
-(defun fill-pages ()
+(defun make-pages ()
   (loop for (name title . scripts) in *pages*
         collect (make-page :name name
                            :title title
                            :scripts scripts
-                           :body (fill-marks (read-page name)))))
+                           :body (render-page name))))
 
 (defun find-menu-name (page)
   (if (string= (page-name page) "results")
@@ -56,7 +57,7 @@
 (defun write-missing-page ()
   "GitHub serves this page at any depth, so its links start at the root of the site."
   (write-text (locate "404.html")
-              (frame-page (read-page "404")
+              (frame-page (render-page "404")
                           :title "No such page, Ves"
                           :kind "missing"
                           :path-to-root "/veslang-website/")))

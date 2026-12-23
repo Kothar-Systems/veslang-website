@@ -2,29 +2,42 @@
 
 (defpackage #:ves-website/tools/page-programs
   (:use #:common-lisp)
-  (:import-from #:cl-ppcre #:quote-meta-chars #:register-groups-bind)
   (:import-from #:ves-website/builder/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/page-parts #:read-page)
   (:import-from #:ves-website/builder/texts #:trim-line-ends)
   (:import-from #:ves-website/tools/guide-listings #:make-listing)
   (:export #:find-page-programs))
 
 (in-package #:ves-website/tools/page-programs)
 
-(defun read-pages ()
-  (apply #'uiop:strcat (mapcar #'read-text (directory (locate "pages/*.html")))))
+(defun is-ves-part (form)
+  (and (symbolp (first form))
+       (string-equal (first form) "ves")))
 
-(defun find-stop (pages file)
-  "The option of the mark that shows the file, such as stop=V0501:4."
-  (let ((mark (format nil "\\{\\{ves ~a[^}]*(stop=\\S+?)\\}" (quote-meta-chars file))))
-    (register-groups-bind (stop) (mark pages)
-      stop)))
+(defun list-ves-parts (form)
+  "Every list inside of the form that shows a file, such as (ves \"nonce.ves\" :mark \"3\")."
+  (cond ((atom form) '())
+        ((is-ves-part form) (list form))
+        (t (loop for part in form
+                 append (list-ves-parts part)))))
+
+(defun read-ves-parts ()
+  (loop for path in (directory (locate "pages/*.lisp"))
+        append (list-ves-parts (read-page (pathname-name path)))))
+
+(defun find-stop (ves-parts file)
+  "The option of the part that shows the file, such as stop=V0501:4."
+  (loop for (nil shown-file . settings) in ves-parts
+        for stop = (getf settings :stop)
+        when (and stop (string= shown-file file))
+          return (uiop:strcat "stop=" stop)))
 
 (defun find-page-programs ()
   "A listing for each program, whose options are empty when it builds."
-  (let ((pages (read-pages))
+  (let ((ves-parts (read-ves-parts))
         (paths (directory (locate "programs/**/*.ves"))))
     (loop for path in (sort paths #'string< :key #'namestring)
           for file = (file-namestring path)
           collect (make-listing :name file
-                                :options (or (find-stop pages file) "")
+                                :options (or (find-stop ves-parts file) "")
                                 :source (trim-line-ends (read-text path))))))

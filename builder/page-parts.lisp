@@ -1,8 +1,7 @@
-;;;; The marks in the texts of the main pages, such as {{case key}}, and what takes their place.
+;;;; The parts of the main pages that the builder makes, such as (case "key") for a famous bug.
 
-(defpackage #:ves-website/builder/page-marks
+(defpackage #:ves-website/builder/page-parts
   (:use #:common-lisp)
-  (:import-from #:cl-ppcre #:regex-replace-all #:split)
   (:import-from #:ves-website/builder/benchmark-jobs #:make-job-list)
   (:import-from #:ves-website/builder/call-costs #:make-cost-table)
   (:import-from #:ves-website/builder/cases #:make-case)
@@ -16,6 +15,7 @@
   (:import-from #:ves-website/builder/job-times
                 #:find-mean-behind-best #:find-mean-time #:find-mean-time-without
                 #:make-time-pairs #:make-time-table)
+  (:import-from #:ves-website/builder/files #:locate)
   (:import-from #:ves-website/builder/library #:count-modules)
   (:import-from #:ves-website/builder/listings #:make-listing #:read-option)
   (:import-from #:ves-website/builder/math-results
@@ -28,7 +28,6 @@
   (:import-from #:ves-website/builder/targets
                 #:count-targets #:make-planned-lists #:make-target-table #:spell-target-count)
   (:import-from #:ves-website/builder/tasks #:make-task-list)
-  (:import-from #:ves-website/builder/texts #:read-options)
   (:import-from #:ves-website/builder/verdict-table #:count-refused #:make-verdict-table)
   (:import-from #:ves-website/builder/verdicts #:find-verdict #:keep-message)
   (:import-from #:ves-website/builder/work-tables
@@ -36,16 +35,16 @@
   (:import-from #:ves-website/builder/works
                 #:count-parts #:make-figure #:make-jump-list #:make-part-list)
   (:import-from #:ves-website/builder/works-groups #:read-works-date)
-  (:export #:fill-marks))
+  (:export #:make-part #:read-page))
 
-(in-package #:ves-website/builder/page-marks)
+(in-package #:ves-website/builder/page-parts)
 
 (defun count-all-targets ()
   (format nil "~d" (count-targets)))
 
-;; The first word of a mark, the function that fills it, and words that it always takes. The
-;; second word of a mark and the rest of it go along, if the mark has them.
-(defparameter *fillers*
+;; The name of a part, the function that makes it, and words that it always takes. The words
+;; behind the name go along.
+(defparameter *makers*
   '(("all-targets" make-target-table) ("angle-missed" count-missed-angles)
     ("angle-work" make-angle-bars) ("build-time" make-build-time-bars)
     ("build-ves" format-ves-build-time) ("by" credit-picture) ("case" make-case)
@@ -74,20 +73,29 @@
     ("works-jump" make-jump-list) ("works-list" make-part-list)
     ("works-when" read-works-date)))
 
-(defun make-page-listing (language file &optional (words ""))
+(defparameter *languages* '("ves" "c" "cpp" "asm"))
+
+(defun name-options (settings)
+  "Pairs of a name and a value."
+  (loop for (name value) on settings by #'cddr
+        collect (cons (string-downcase name) value)))
+
+(defun make-page-listing (language file &rest settings)
   "A main page stands alone, so its listings leave out the notes on other listings."
-  (let* ((options (read-options words))
+  (let* ((options (name-options settings))
          (source (read-program file (read-option "lines" options))))
     (make-listing language source options (keep-message (find-verdict source)))))
 
-(defun fill-mark (mark text)
-  "A mark that starts with the name of a language is a listing."
-  (declare (ignore mark))
-  (destructuring-bind (kind &rest words) (split " " text :limit 3)
-    (let ((filler (rest (assoc kind *fillers* :test #'string=))))
-      (if filler
-          (apply (first filler) (append (rest filler) words))
-          (apply #'make-page-listing kind words)))))
+(defun make-part (form)
+  "Gives the HTML. A list that starts with the name of a language is a listing."
+  (destructuring-bind (name &rest words) form
+    (let* ((kind (string-downcase name))
+           (maker (rest (assoc kind *makers* :test #'string=))))
+      (cond (maker (apply (first maker) (append (rest maker) words)))
+            ((member kind *languages* :test #'string=) (apply #'make-page-listing kind words))
+            (t (error "nothing makes the part ~a" kind))))))
 
-(defun fill-marks (text)
-  (regex-replace-all "\\{\\{([^}]+)\\}\\}" text #'fill-mark :simple-calls t))
+(defun read-page (name)
+  "The lists of a page, whose names of parts are symbols of this package."
+  (let ((*package* (find-package '#:ves-website/builder/page-parts)))
+    (uiop:read-file-forms (locate "pages/" name ".lisp") :external-format :utf-8)))

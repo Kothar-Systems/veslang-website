@@ -3,7 +3,7 @@
 (defpackage #:ves-website/builder/scripts
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:regex-replace-all #:scan)
-  (:import-from #:parenscript #:ps*)
+  (:import-from #:parenscript #:*ps-gensym-counter* #:ps*)
   (:import-from #:ves-website/builder/browser-forms)
   (:import-from #:ves-website/builder/files #:locate #:write-text)
   (:import-from #:ves-website/builder/texts #:replace-text)
@@ -26,8 +26,10 @@
     plain-code))
 
 (defun compile-script (path)
-  "One function around the whole script keeps its names out of the page."
-  (drop-cleared-values (ps* `((lambda () ,@(read-forms path))))))
+  "One function around the whole script keeps its names out of the page.
+Parenscript numbers some names, and a count from 0 gives a script the same names in every build."
+  (let ((*ps-gensym-counter* 0))
+    (drop-cleared-values (ps* `((lambda () ,@(read-forms path)))))))
 
 (defun write-scripts ()
   (dolist (path (directory (locate "scripts/*.lisp")))

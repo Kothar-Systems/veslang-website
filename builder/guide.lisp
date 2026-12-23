@@ -2,18 +2,24 @@
 
 (defpackage #:ves-website/builder/guide
   (:use #:common-lisp)
+  (:import-from #:parenscript #:@ #:chain #:ps)
   (:import-from #:ves-website/builder/chapter
                 #:chapter-about #:chapter-body #:chapter-name #:chapter-sections #:chapter-title)
-  (:import-from #:ves-website/builder/files #:locate #:read-text #:write-text)
+  (:import-from #:ves-website/builder/files #:locate #:write-text)
+  (:import-from #:ves-website/builder/forms #:render)
   (:import-from #:ves-website/builder/frame #:frame-page)
   (:import-from #:ves-website/builder/html #:element #:mark-code)
-  (:import-from #:ves-website/builder/texts #:fill-template #:join-lines)
+  (:import-from #:ves-website/builder/texts #:join-lines)
   (:export #:list-chapters #:write-guide))
 
 (in-package #:ves-website/builder/guide)
 
 (defparameter *scripts* '("guide_contents" "guide_tables" "copy"))
-(defparameter *page* (read-text (locate "builder/templates/guide_page.html")))
+
+;; Runs before the page is drawn, so the contents never fold in front of the reader.
+(defparameter *fold-contents*
+  (ps (setf (@ (chain document (query-selector ".toc")) open)
+            (not (@ (match-media "(max-width: 800px)") matches)))))
 
 (defun name-page (chapter)
   (uiop:strcat (chapter-name chapter) ".html"))
@@ -56,13 +62,20 @@
       "<span></span>"))
 
 (defun make-guide-body (groups chapter previous-chapter next-chapter)
-  (fill-template *page*
-                 (list :contents (make-contents groups chapter)
-                       :title (chapter-title chapter)
-                       :about (mark-code (chapter-about chapter))
-                       :body (chapter-body chapter)
-                       :previous-link (make-turn-link "prev" "Previous" previous-chapter)
-                       :next-link (make-turn-link "next" "Next" next-chapter))))
+  (render
+   `(:div :class "book wrap"
+     (:aside :class "side"
+      (:details :class "toc" :open t
+       (:summary "Contents")
+       (:nav :aria-label "Guide" (:raw ,(make-contents groups chapter))))
+      (:script (:raw ,*fold-contents*)))
+     (:main :id "main"
+      (:h1 (:raw ,(chapter-title chapter)))
+      (:p :class "about" (:raw ,(mark-code (chapter-about chapter))))
+      (:raw ,(chapter-body chapter))
+      (:nav :class "turn" :aria-label "Chapters"
+       (:raw ,(make-turn-link "prev" "Previous" previous-chapter))
+       (:raw ,(make-turn-link "next" "Next" next-chapter)))))))
 
 (defun list-chapters (groups)
   (loop for (nil . chapters) in groups
