@@ -1,66 +1,88 @@
 #!/usr/bin/env python3
-"""VES=ves python3 bench/buildtime.py EMPTY_FOLDER times six compilers, in processor seconds."""
+"""Times how long six compilers take to build all jobs, in processor seconds."""
 
+import argparse
 import json
 import pathlib
 import resource
-import subprocess
-import sys
 
-import expect
-import run
-from version6_sizes import HERE, VES, folder_for
+from builds import KINDS, build_image, build_start
+from expect import JOBS
+from project_folders import HERE, build_project, write_job_project
+from runtimes import write_ada_runtimes
 
 MODES = ("GCC -O2", "Clang -O2", "opt-level=3", "GNAT -O2")
+TURNS = 3
 
 
-def spent():
-    use = resource.getrusage(resource.RUSAGE_CHILDREN)
+def read_processor_time():
+    """The seconds that all tools started by this script took up to this point."""
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
 
-    return use.ru_utime + use.ru_stime
-
-
-def build_ves(folders):
-    for folder in folders:
-        subprocess.run([VES, "build", folder], check=True, capture_output=True)
+    return usage.ru_utime + usage.ru_stime
 
 
-def build_others(work, kind):
-    for job in run.JOBS:
-        run.build(work, "x86-64", kind, job)
+def write_ves_projects(folder):
+    project_folders = [folder / f"ves-{job}" for job in JOBS]
+
+    for project_folder, job in zip(project_folders, JOBS):
+        write_job_project(project_folder, "LinuxX86_64", job)
+
+    return project_folders
+
+
+def time_ves(project_folders):
+    start_time = read_processor_time()
+
+    for project_folder in project_folders:
+        build_project(project_folder)
+
+    return read_processor_time() - start_time
+
+
+def time_kind(work_folder, kind):
+    start_time = read_processor_time()
+
+    for job in JOBS:
+        build_image(work_folder, "x86-64", kind, job)
+
+    return read_processor_time() - start_time
+
+
+def time_turn(work_folder, project_folders):
+    """The time of each compiler, with the parts that all builds share made before."""
+    work_folder.mkdir(parents=True)
+    write_ada_runtimes(work_folder)
+    build_start(work_folder, "x86-64", 1)
+    times = {"Ves": time_ves(project_folders)}
+
+    for kind in KINDS:
+        language, mode, _ = kind
+
+        if mode in MODES:
+            times[f"{language} {mode}"] = time_kind(work_folder, kind)
+
+    return times
+
+
+def read_arguments():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="The environment names the compiler VES and the folder GNAT.",
+    )
+    parser.add_argument("folder", type=pathlib.Path, help="empty folder for the builds")
+
+    return parser.parse_args()
 
 
 def main():
-    base = pathlib.Path(sys.argv[1])
-    start = (HERE / "start" / "six.ves").read_text()
-    folders = [
-        folder_for(
-            base,
-            f"ves-{job.__name__}",
-            {"main.ves": start, "job.ves": (HERE / job.__name__ / "six.ves").read_text()},
-        )
-        for job in expect.ALL
-    ]
-    kinds = [kind for kind in run.KINDS if kind[1] in MODES]
-    times = {}
+    folder = read_arguments().folder
+    project_folders = write_ves_projects(folder)
+    turns = [time_turn(folder / f"round-{i}", project_folders) for i in range(TURNS)]
+    times = {name: round(min(turn[name] for turn in turns), 3) for name in turns[0]}
 
-    for turn in range(3):
-        work = base / f"round-{turn}"
-        work.mkdir(parents=True)
-        run.ada_runtime(work)
-        run.start_build(work, "x86-64", 1)
-        before = spent()
-        build_ves(folders)
-        times.setdefault("Ves", []).append(spent() - before)
-
-        for kind in kinds:
-            before = spent()
-            build_others(work, kind)
-            times.setdefault(f"{kind[0]} {kind[1]}", []).append(spent() - before)
-
-    found = {name: round(min(held), 3) for name, held in times.items()}
-    (HERE / "buildtime.json").write_text(json.dumps(found) + "\n")
-    print(found)
+    (HERE / "buildtime.json").write_text(json.dumps(times) + "\n")
+    print(times)
 
 
 if __name__ == "__main__":

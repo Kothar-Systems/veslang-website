@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""VES=ves STEP=step python3 bench/version6.py WORK [job ...] counts the work of a round."""
+"""Counts the instructions that one round of each job takes in version 6 of Ves."""
 
+import argparse
 import json
+import math
 import os
 import pathlib
 import subprocess
-import sys
 
-import expect
-from run import size
+from expect import JOBS, format_answer
+from image_size import read_loaded_size
+from project_folders import HERE, VES, write_job_project
+from stored_results import read_gcc_counts
+from tracing import TRACE, count_trace_lines
 
-HERE = pathlib.Path(__file__).resolve().parent
-VES = os.environ["VES"]
-STEP = os.environ["STEP"]
-TRACE = ["-one-insn-per-tb", "-d", "nochain,exec", "-D"]
 PLATFORMS = {
     "x86-64": ("LinuxX86_64", None),
     "rv64": ("LinuxRISCV64", "qemu-riscv64"),
@@ -21,106 +21,123 @@ PLATFORMS = {
     "stm32f405": ("LinuxThumb", "qemu-arm"),
     "raspi4": ("LinuxArm64", "qemu-aarch64"),
 }
-BUILD = """build: Project = Project {
-    entry = "src/main.ves",
-    target = %s,
-    proof = Errors,
-}
-"""
 
 
-def spend(program, machine, rounds, note):
+def run_with_limit(command):
+    return subprocess.run(command, capture_output=True, text=True, timeout=120)
+
+
+def count_run(program, emulator, rounds, note):
     """Gives the answer and the number of instructions of a run."""
-    given = [str(argument) for argument in range(2, rounds + 1)]
+    # A program does one round, and one more for each argument.
+    arguments = [str(argument) for argument in range(2, rounds + 1)]
 
-    if machine is None:
-        done = subprocess.run([STEP, program, *given], capture_output=True, text=True, timeout=120)
+    if emulator is None:
+        done = run_with_limit([os.environ["STEP"], program, *arguments])
 
         return done.stdout.strip(), int(done.stderr)
 
-    command = [machine, *TRACE, note, program, *given]
-    done = subprocess.run(command, capture_output=True, text=True, timeout=120)
+    done = run_with_limit([emulator, *TRACE, note, program, *arguments])
 
-    with open(note) as lines:
-        count = sum(1 for line in lines if line.startswith("Trace"))
-
-    os.remove(note)
-
-    return done.stdout.strip(), count
+    return done.stdout.strip(), count_trace_lines(note)
 
 
-def measure(work, platform, job):
-    target, machine = PLATFORMS[platform]
-    folder = work / f"{platform}-{job}"
-    (folder / "src").mkdir(parents=True, exist_ok=True)
-    (folder / "src" / "main.ves").write_text((HERE / "start" / "six.ves").read_text())
-    (folder / "src" / "job.ves").write_text((HERE / job / "six.ves").read_text())
-    (folder / "build.ves").write_text(BUILD % target)
-    made = subprocess.run([VES, "build", folder], capture_output=True, text=True)
-    program = folder / "build" / "program"
+def build_job(folder, target, job):
+    """Builds a job, or raises the first line of what the build says."""
+    write_job_project(folder, target, job)
+    done = subprocess.run([VES, "build", folder], capture_output=True, text=True)
 
-    if made.returncode:
-        return None, (made.stdout + made.stderr).strip().split("\n")[0]
+    if done.returncode:
+        raise RuntimeError((done.stdout + done.stderr).strip().split("\n")[0])
 
-    spent = []
+    return folder / "build" / "program"
+
+
+def measure_job(work_folder, platform, job):
+    """The size of a job and its instructions in one round, without the start of the program."""
+    target, emulator = PLATFORMS[platform]
+    folder = work_folder / f"{platform}-{job}"
+    program = build_job(folder, target, job)
+    counts = []
 
     for rounds in (1, 3):
-        said, count = spend(program, machine, rounds, folder / "trace")
-        wanted = f"{getattr(expect, job)(rounds):08X}"
+        answer, count = count_run(program, emulator, rounds, folder / "trace")
+        wanted_answer = format_answer(job, rounds)
 
-        if said != wanted:
-            return None, f"{rounds} rounds gave {said!r}, wanted {wanted}"
+        if answer != wanted_answer:
+            raise RuntimeError(f"{rounds} rounds gave {answer!r}, wanted {wanted_answer}")
 
-        spent.append(count)
+        counts.append(count)
 
-    row = dict(job=job, platform=platform, language="Ves", mode="version 6", bytes=size(program))
-    row["instructions"] = round((spent[1] - spent[0]) / 2)
+    return {
+        "job": job,
+        "platform": platform,
+        "language": "Ves",
+        "mode": "version 6",
+        "bytes": read_loaded_size(program),
+        "instructions": round((counts[1] - counts[0]) / 2),
+    }
 
-    return row, ""
+
+def measure_platform(work_folder, platform, jobs, gcc_counts):
+    rows = []
+    ratios = []
+
+    for job in jobs:
+        try:
+            row = measure_job(work_folder, platform, job)
+        except RuntimeError as fault:
+            print(platform, job, fault)
+            continue
+
+        ratio = row["instructions"] / gcc_counts[job, platform]
+        print(platform, job, row["instructions"], f"{ratio:.2f}", row["bytes"], flush=True)
+        rows.append(row)
+        ratios.append(ratio)
+
+    if ratios:
+        mean_ratio = math.prod(ratio ** (1 / len(ratios)) for ratio in ratios)
+        print(f"{platform}: {len(ratios)} right, {mean_ratio:.2f} times GCC -O2")
+
+    return rows
+
+
+def store_rows(path, rows):
+    """Writes the rows, and keeps the old ones of jobs that were not measured."""
+    measured = {(row["job"], row["platform"]) for row in rows}
+    old_rows = json.loads(path.read_text()) if path.exists() else []
+    kept_rows = [row for row in old_rows if (row["job"], row["platform"]) not in measured]
+
+    all_rows = sorted(rows + kept_rows, key=lambda row: (row["job"], row["platform"]))
+    path.write_text(json.dumps(all_rows, indent=0) + "\n")
+
+
+def read_arguments():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="VES names the compiler and STEP the program that bench/tools/step.c builds. "
+        "OUT names the file in bench for the results.",
+    )
+    parser.add_argument("work", type=pathlib.Path, help="folder for the projects")
+    parser.add_argument("jobs", nargs="*", help="jobs to measure; all without them")
+
+    return parser.parse_args()
 
 
 def main():
-    work = pathlib.Path(sys.argv[1])
-    jobs = sys.argv[2:] or [job.__name__ for job in expect.ALL]
-    held = json.loads((HERE / "results.json").read_text())
-    gcc = {
-        (result["job"], result["platform"]): result["instructions"]
-        for result in held
-        if result["mode"] == "GCC -O2" and result["language"] == "C" and "instructions" in result
-    }
+    arguments = read_arguments()
+    gcc_counts = read_gcc_counts()
     rows = []
 
     for platform in PLATFORMS:
-        shares = []
+        rows += measure_platform(
+            arguments.work,
+            platform,
+            arguments.jobs or JOBS,
+            gcc_counts,
+        )
 
-        for job in jobs:
-            row, fault = measure(work, platform, job)
-
-            if not row:
-                print(platform, job, fault)
-                continue
-
-            rows.append(row)
-            shares.append(row["instructions"] / gcc[job, platform])
-            print(platform, job, row["instructions"], f"{shares[-1]:.2f}", row["bytes"], flush=True)
-
-        if shares:
-            middle = 1.0
-
-            for share in shares:
-                middle *= share ** (1 / len(shares))
-
-            print(f"{platform}: {len(shares)} right, {middle:.2f} times GCC -O2")
-
-    store = HERE / os.environ.get("OUT", "version6.json")
-    new = {(row["job"], row["platform"]) for row in rows}
-
-    if store.exists():
-        old = json.loads(store.read_text())
-        rows += [row for row in old if (row["job"], row["platform"]) not in new]
-
-    rows.sort(key=lambda row: (row["job"], row["platform"]))
-    store.write_text(json.dumps(rows, indent=0) + "\n")
+    store_rows(HERE / os.environ.get("OUT", "version6.json"), rows)
 
 
 if __name__ == "__main__":

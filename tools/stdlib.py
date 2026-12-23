@@ -1,148 +1,153 @@
 #!/usr/bin/env python3
-"""python3 tools/stdlib.py VESLANG_FOLDER [--check] writes or compares data/library.json."""
+"""Writes data/library.json from the plan of the library and the last commit of the compiler."""
 
+import argparse
 import json
 import pathlib
-import re
-import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-SUITES = {
-    "Math", "Random", "Net", "Alph", "Crypto", "Signal", "Telemetry", "Encoding", "Modbus",
-}
+from library_modules import read_committed_names, read_draft_names
+from library_plan import find_plan_faults, read_families
 
-
-def git(folder, *words):
-    return subprocess.run(["git", "-C", folder, *words], capture_output=True, text=True).stdout
-
-
-def modules(folder):
-    """Every name a program can put before :: in the last commit."""
-    found = git(folder, "grep", "-hoE", r"^(module|driver|device) [A-Z][A-Za-z0-9:]*", "HEAD", "--",
-                "core", "stdlib", "chips")
-    names = {line.split()[1].rstrip(":") for line in found.splitlines()}
-    suites = {name.split("::")[0] for name in names} & SUITES
-    told = git(folder, "show", "HEAD:docs/reference.md")
-    names |= set(re.findall(r"\b([A-Z]\w+)::[a-z]", told))
-    chips = git(folder, "grep", "-hE", r"^    ([A-Z]\w*::\w+\(|\w+: [A-Z]\w* at 0x)", "HEAD", "--",
-                "chips")
-    names |= set(re.findall(r"^    (?:\w+: )?([A-Z]\w*)(?:::| at )", chips, re.M))
-
-    return names | suites
-
-
-def drafts(folder):
-    """The modules that lie in the working folder, in a commit or not."""
-    files = [path for name in ("core", "stdlib") for path in (folder / name).rglob("*.ves")]
-
-    return {name for path in files
-            for name in re.findall(r"^module ([A-Z][A-Za-z0-9:]*)", path.read_text(), re.M)}
-
-
-def families(plan):
-    for part in re.split(r"^## ", plan, flags=re.M)[1:]:
-        title, body = part.split("\n", 1)
-        rows = []
-
-        for line in body.splitlines():
-            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-
-            if len(cells) == 4 and re.fullmatch(r"`\w+`(, `\w+`)*", cells[0]):
-                named, today = (re.findall(r"`([\w:]+)`", cells[at]) for at in (0, 3))
-                rows.append((named, cells[1], today))
-
-        if rows:
-            yield title, rows
+DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+LIBRARY = DATA / "library.json"
 
 
 def read_words():
-    return json.loads((ROOT / "data" / "library_words.json").read_text())
+    return json.loads((DATA / "library_words.json").read_text())
 
 
-def planned_rows(plan, words, there, begun):
+def read_library():
+    if not LIBRARY.exists():
+        return {"there": [], "coming": []}
+
+    return json.loads(LIBRARY.read_text())
+
+
+def find_present_names(row, committed):
+    planned_names, _, present_names = row
+
+    return (
+        [name for name in planned_names if name in committed]
+        or [name for name in present_names if name in committed]
+    )
+
+
+def describe_module(row, words):
+    planned_names, purpose, _ = row
+    word = words["modules"].get(planned_names[0], {})
+
+    return word.get("does", purpose[0].upper() + purpose[1:])
+
+
+def make_present_row(row, names, words):
+    planned_names, _, _ = row
+    word = words["modules"].get(planned_names[0], {})
+
+    return {
+        "name": " ".join(names),
+        "does": describe_module(row, words),
+        "link": word.get("link", ""),
+        "functions": word.get("functions", ""),
+    }
+
+
+def make_coming_row(row, drafts, words):
+    planned_names, _, present_names = row
+    draft = next((name for name in planned_names + present_names if name in drafts), None)
+
+    return {
+        "name": draft or planned_names[0],
+        "does": describe_module(row, words),
+        "planned": not draft,
+    }
+
+
+def sort_plan(plan, words, committed, drafts):
     """Sorts the names of the plan into families that are there and names still to come."""
-    families_there, coming = [], []
+    present_families = []
+    coming = []
 
-    for title, rows in families(plan):
-        held = []
+    for plan_title, plan_rows in read_families(plan):
+        present_rows = []
 
-        for named, does, today in rows:
-            word = words["modules"].get(named[0], {})
-            does = word.get("does", does[0].upper() + does[1:])
-            used = [name for name in named if name in there]
-            used = used or [name for name in today if name in there]
+        for row in plan_rows:
+            names = find_present_names(row, committed)
 
-            if used:
-                links = {part: word.get(part, "") for part in ("link", "functions")}
-                held.append({"name": " ".join(used), "does": does, **links})
+            if names:
+                present_rows.append(make_present_row(row, names, words))
             else:
-                started = next((name for name in named + today if name in begun), None)
-                coming.append(
-                    {"name": started or named[0], "does": does, "planned": not started}
-                )
+                coming.append(make_coming_row(row, drafts, words))
 
-        title = words["titles"].get(title, title)
-        held = words["more"].get(title, []) + held
+        title = words["titles"].get(plan_title, plan_title)
+        present_rows = words["more"].get(title, []) + present_rows
 
-        if held:
-            families_there.append({"title": title, "rows": held})
+        if present_rows:
+            present_families.append({"title": title, "rows": present_rows})
 
-    return families_there, coming
+    return {"there": present_families, "coming": coming}
 
 
-def plan_faults(plan, words):
-    """Names whose words stand for a text the plan has changed or dropped."""
-    told = {named[0]: does for _, rows in families(plan) for named, does, _ in rows}
-    changed = [
-        f"{name} says something else in the plan: {told[name]}"
-        for name, word in words["modules"].items()
-        if name in told and word.get("was", told[name]) != told[name]
-    ]
-    gone = [f"the plan has no {name} any more" for name in words["modules"] if name not in told]
-
-    return changed + gone
-
-
-def missing_names(words, there):
+def find_missing_names(words, committed):
     """Names that a page uses and the last commit lacks."""
-    groups = json.loads((ROOT / "data" / "tasks.json").read_text())
+    groups = json.loads((DATA / "tasks.json").read_text())
     used = [name for group in groups for _, _, names in group["tasks"] for name in names.split()]
     used += [row["name"] for rows in words["more"].values() for row in rows]
-    missing = [name for name in used if name[0].isupper() and name not in there]
+    missing = [name for name in used if name[0].isupper() and name not in committed]
 
     return [f"{name} is not in the last commit" for name in missing]
 
 
-def gather(folder):
-    words = read_words()
-    plan = (folder / "reports" / "Stdlib modules.md").read_text()
-    there, coming = planned_rows(plan, words, modules(folder), drafts(folder))
-    faults = plan_faults(plan, words) + missing_names(words, modules(folder))
+def list_names(library):
+    return {
+        name
+        for family in library["there"]
+        for row in family["rows"]
+        for name in row["name"].split()
+    }
 
-    return {"there": there, "coming": coming}, faults
+
+def print_changes(library, old_library):
+    names = list_names(library)
+    old_names = list_names(old_library)
+
+    print("new in the library:", ", ".join(sorted(names - old_names)) or "nothing")
+    print("gone or renamed:", ", ".join(sorted(old_names - names)) or "nothing")
 
 
-def names(library):
-    return {name for family in library["there"] for row in family["rows"]
-            for name in row["name"].split()}
+def read_arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=pathlib.Path, help="the folder of the compiler")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="compare data/library.json and leave it as it is",
+    )
+
+    return parser.parse_args()
 
 
 def main():
-    library, faults = gather(pathlib.Path(sys.argv[1]))
-    path = ROOT / "data" / "library.json"
-    old = json.loads(path.read_text()) if path.exists() else {"there": [], "coming": []}
-    print("new in the library:", ", ".join(sorted(names(library) - names(old))) or "nothing")
-    print("gone or renamed:", ", ".join(sorted(names(old) - names(library))) or "nothing")
+    arguments = read_arguments()
+    folder = arguments.folder
+    plan = (folder / "reports" / "Stdlib modules.md").read_text()
+    words = read_words()
+    committed = read_committed_names(folder)
+
+    library = sort_plan(plan, words, committed, read_draft_names(folder))
+    old_library = read_library()
+    print_changes(library, old_library)
+
+    faults = find_plan_faults(plan, words) + find_missing_names(words, committed)
 
     for fault in faults:
         print("fault:", fault)
 
-    if "--check" in sys.argv:
-        sys.exit(1 if faults or library != old else 0)
+    if arguments.check:
+        sys.exit(1 if faults or library != old_library else 0)
 
-    path.write_text(json.dumps(library, indent=1, ensure_ascii=False) + "\n")
-    print(len(names(library)), "there,", len(library["coming"]), "to come")
+    LIBRARY.write_text(json.dumps(library, indent=1, ensure_ascii=False) + "\n")
+    print(len(list_names(library)), "there,", len(library["coming"]), "to come")
     sys.exit(1 if faults else 0)
 
 

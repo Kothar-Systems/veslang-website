@@ -1,112 +1,124 @@
 #!/usr/bin/env python3
-"""VES=ves python3 bench/angle_of/measure.py EMPTY_FOLDER judges and counts angle_of."""
+"""Judges the answers of angle_of in Ves and in C, and counts its instructions."""
 
+import argparse
 import json
-import os
 import pathlib
-import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-VES = os.environ["VES"]
+sys.path.insert(0, str(HERE.parent))
+
+from commands import run_command  # noqa: E402
+from project_folders import build_project, write_project  # noqa: E402
+from tracing import EMULATOR, count_instructions  # noqa: E402
+
 FEW, MANY, ALL = 20, 1020, 1_000_000
-UNIT = ["-mfloat-abi=hard", "-mfpu=fpv4-sp-d16"]
-ARM = ["arm-none-eabi-gcc", "-O2", "-mcpu=cortex-m4", "-mthumb"]
-LINK = ["--specs=rdimon.specs", "-Wl,-Ttext-segment=0x100000", "-lm"]
-EMULATOR = ["qemu-arm", "-cpu", "cortex-m4"]
-BUILD = """build: Project = Project {
-    entry = "src/main.ves",
-    target = %s,
-    proof = Errors,
-}
-"""
+FLOAT_UNIT = ["-mfloat-abi=hard", "-mfpu=fpv4-sp-d16"]
+C_COMPILER = ["arm-none-eabi-gcc", "-O2", "-mcpu=cortex-m4", "-mthumb"]
+LINK_FLAGS = ["--specs=rdimon.specs", "-Wl,-Ttext-segment=0x100000", "-lm"]
 
 
-def run(command, given=None):
-    done = subprocess.run(
-        [str(part) for part in command],
-        input=given,
-        capture_output=True,
-        text=True,
+def build_ves(folder, target, is_called, count, is_shown):
+    call = "angle_bits(up, across)" if is_called else "bits(up, u32) ^ bits(across, u32)"
+    text = (HERE / "six.ves").read_text()
+    text = text.replace("COUNT", str(count)).replace("CALL", call)
+    text = text.replace("SHOWN", str(is_shown).lower())
+
+    project_folder = folder / f"ves-{target}-{is_called}-{count}-{is_shown}"
+    write_project(project_folder, target, {"main.ves": text})
+
+    return build_project(project_folder)
+
+
+def build_c(folder, flags, is_called, count, is_shown):
+    program = folder / f"c-{len(flags)}-{is_called}-{count}-{is_shown}"
+    defines = [
+        f"-DCOUNT={count}", f"-DCALLS={int(is_called)}", *(["-DSHOW"] if is_shown else []),
+    ]
+    command = [
+        *C_COMPILER, *flags, *defines, HERE / "main.c", *LINK_FLAGS, "-o", program,
+    ]
+    run_command(command)
+
+    return program
+
+
+def count_loop(folder, build, target, is_called):
+    """The instructions that a program takes for its last 1,000 rounds."""
+    many, few = (
+        count_instructions(build(folder, target, is_called, count, False), folder / "trace")
+        for count in (MANY, FEW)
     )
 
-    if done.returncode:
-        sys.exit(f"{command[0]}: {(done.stdout + done.stderr)[:1500]}")
-
-    return done.stdout
+    return many - few
 
 
-def build_ves(folder, target, calls, count, shown):
-    place = folder / f"ves-{target}-{calls}-{count}-{shown}"
-    (place / "src").mkdir(parents=True)
-    (place / "build.ves").write_text(BUILD % target)
-    call = "angle_bits(up, across)" if calls else "bits(up, u32) ^ bits(across, u32)"
-    text = (HERE / "six.ves").read_text().replace("COUNT", str(count)).replace("CALL", call)
-    (place / "src" / "main.ves").write_text(text.replace("SHOWN", str(shown).lower()))
-    run([VES, "build", place])
-
-    return place / "build" / "program"
-
-
-def build_c(folder, flags, calls, count, shown):
-    out = folder / f"c-{len(flags)}-{calls}-{count}-{shown}"
-    given = [f"-DCOUNT={count}", f"-DCALLS={int(calls)}", *(["-DSHOW"] if shown else [])]
-    run([*ARM, *flags, *given, HERE / "main.c", *LINK, "-o", out])
-
-    return out
-
-
-def spent(program, folder):
-    note = folder / "trace"
-    run([*EMULATOR, "-one-insn-per-tb", "-d", "nochain,exec", "-D", note, program])
-
-    with open(note) as lines:
-        count = sum(1 for line in lines if line.startswith("Trace"))
-
-    note.unlink()
-
-    return count
-
-
-def cost(folder, build, kind):
+def count_call(folder, build, target):
     """The mean instructions of one call, without those of the loop."""
-    of_loop, of_all = (
-        spent(build(folder, kind, calls, MANY, False), folder)
-        - spent(build(folder, kind, calls, FEW, False), folder)
-        for calls in (False, True)
-    )
+    empty_loop = count_loop(folder, build, target, False)
+    full_loop = count_loop(folder, build, target, True)
 
-    return round((of_all - of_loop) / (MANY - FEW))
+    return round((full_loop - empty_loop) / (MANY - FEW))
+
+
+def run_answers(folder):
+    """What each program prints for all pairs of numbers."""
+    host_program = build_ves(folder, "LinuxX86_64", True, ALL, True)
+    arm_program = build_ves(folder, "LinuxThumb", True, ALL, True)
+    c_program = build_c(folder, FLOAT_UNIT, True, ALL, True)
+
+    return {
+        "Ves, x86-64": run_command([host_program]),
+        "Ves, Cortex-M4": run_command([*EMULATOR, arm_program]),
+        "C, newlib": run_command([*EMULATOR, c_program]),
+    }
+
+
+def count_missed(folder, answers):
+    """How many answers of each program differ from the nearest f32, and how many of glibc do."""
+    judge = folder / "judge"
+    run_command(["gcc", "-O2", HERE / "judge.c", "-lmpfr", "-lm", "-o", judge])
+    missed = {}
+
+    for name, text in answers.items():
+        line_count, wrong_count, glibc_wrong_count = map(int, run_command([judge], text).split())
+
+        if line_count != ALL:
+            sys.exit(f"{name} gave {line_count} answers")
+
+        missed[name] = wrong_count
+        missed["C, glibc"] = glibc_wrong_count
+
+    return missed
+
+
+def read_arguments():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="VES names the compiler.",
+    )
+    parser.add_argument("folder", type=pathlib.Path, help="folder to make for the programs")
+
+    return parser.parse_args()
 
 
 def main():
-    folder = pathlib.Path(sys.argv[1])
+    folder = read_arguments().folder
     folder.mkdir(parents=True)
-    judge = folder / "judge"
-    run(["gcc", "-O2", HERE / "judge.c", "-lmpfr", "-lm", "-o", judge])
-    answers = {
-        "Ves, x86-64": run([build_ves(folder, "LinuxX86_64", True, ALL, True)]),
-        "Ves, Cortex-M4": run([*EMULATOR, build_ves(folder, "LinuxThumb", True, ALL, True)]),
-        "C, newlib": run([*EMULATOR, build_c(folder, UNIT, True, ALL, True)]),
+
+    results = {
+        "pairs": ALL,
+        "missed": count_missed(folder, run_answers(folder)),
+        "instructions": {
+            "Ves": count_call(folder, build_ves, "LinuxThumb"),
+            "C, float unit": count_call(folder, build_c, FLOAT_UNIT),
+            "C, no float unit": count_call(folder, build_c, []),
+        },
     }
-    found = {"pairs": ALL, "missed": {}, "instructions": {}}
 
-    for name, given in answers.items():
-        lines, wrong, wrong_here = map(int, run([judge], given).split())
-
-        if lines != ALL:
-            sys.exit(f"{name} gave {lines} answers")
-
-        found["missed"][name] = wrong
-        found["missed"]["C, glibc"] = wrong_here
-
-    found["instructions"] = {
-        "Ves": cost(folder, build_ves, "LinuxThumb"),
-        "C, float unit": cost(folder, build_c, UNIT),
-        "C, no float unit": cost(folder, build_c, []),
-    }
-    print(found)
-    (HERE.parent / "angle_of.json").write_text(json.dumps(found, indent=1) + "\n")
+    print(results)
+    (HERE.parent / "angle_of.json").write_text(json.dumps(results, indent=1) + "\n")
 
 
 if __name__ == "__main__":

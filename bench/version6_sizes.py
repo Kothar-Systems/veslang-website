@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""VES=ves python3 bench/version6_sizes.py WORK measures the compiler and a hello program."""
+"""Measures the size of the compiler, of its library and of a program that prints Hello."""
 
+import argparse
 import json
 import os
 import pathlib
-import subprocess
-import sys
 
-from version6 import BUILD, HERE, VES
+from commands import run_command
+from project_folders import HERE, VES, build_project, write_project
 
 HELLO = """reactor Main {
     owns out: Stdout = stdout
@@ -18,38 +18,52 @@ HELLO = """reactor Main {
     }
 }
 """
+LIBRARY_FOLDERS = ("core", "stdlib", "targets", "boards", "chips")
 
 
-def folder_for(work, name, files):
-    folder = work / name
-    (folder / "src").mkdir(parents=True, exist_ok=True)
-    (folder / "build.ves").write_text(BUILD % "LinuxX86_64")
+def build_hello(folder):
+    write_project(folder, "LinuxX86_64", {"main.ves": HELLO})
+    program = build_project(folder)
+    text = run_command([program])
+    assert text == "Hello\n", text
 
-    for file, text in files.items():
-        (folder / "src" / file).write_text(text)
+    return program
 
-    return folder
+
+def measure_library(compiler):
+    """The bytes of all sources in the folders beside the build folder of the compiler."""
+    compiler_folder = compiler.resolve().parent.parent
+
+    return sum(
+        source.stat().st_size
+        for name in LIBRARY_FOLDERS
+        for source in (compiler_folder / name).rglob("*.ves")
+    )
+
+
+def read_arguments():
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="VES names the compiler. OUT names the file in bench for the results.",
+    )
+    parser.add_argument("work", type=pathlib.Path, help="folder for the program")
+
+    return parser.parse_args()
 
 
 def main():
-    work = pathlib.Path(sys.argv[1])
-    hello = folder_for(work, "hello", {"main.ves": HELLO})
-    subprocess.run([VES, "build", hello], check=True, capture_output=True)
-    said = subprocess.run([hello / "build" / "program"], capture_output=True, text=True).stdout
-    assert said == "Hello\n", said
-    beside = pathlib.Path(VES).resolve().parent.parent
-    files = [
-        source.stat().st_size
-        for name in ("core", "stdlib", "targets", "boards", "chips")
-        for source in (beside / name).rglob("*.ves")
-    ]
-    found = {
-        "compiler": pathlib.Path(VES).stat().st_size,
-        "library": sum(files),
-        "hello": (hello / "build" / "program").stat().st_size,
+    arguments = read_arguments()
+    hello = build_hello(arguments.work / "hello")
+    compiler = pathlib.Path(VES)
+    sizes = {
+        "compiler": compiler.stat().st_size,
+        "library": measure_library(compiler),
+        "hello": hello.stat().st_size,
     }
-    (HERE / os.environ.get("OUT", "version6_sizes.json")).write_text(json.dumps(found) + "\n")
-    print(found)
+
+    store = HERE / os.environ.get("OUT", "version6_sizes.json")
+    store.write_text(json.dumps(sizes) + "\n")
+    print(sizes)
 
 
 if __name__ == "__main__":

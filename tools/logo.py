@@ -13,10 +13,22 @@ GLYPHS = FONT.getGlyphSet()
 CODES = FONT.getBestCmap()
 INK, GROUND = "#f4f5f2", "#07080a"
 KERN_VE = -100
-LINE = "THE LANGUAGE FOR EMBEDDED SYSTEMS"
+ROUND_BOX = (-500, -500, 1000, 1000)
+
+SEAL_TEXT = "THE LANGUAGE FOR EMBEDDED SYSTEMS"
+TEXT_RADIUS = 351
+LETTER_SCALE = 0.112
+LETTER_SPACING = 17
+WORD_SPACE = 420
+FOOT_GAP = 0.4  # radians
+STAR_DROP = 42
+STAR_POINTS = (
+    (0, -25), (6, -6), (25, 0), (6, 6),
+    (0, 25), (-6, 6), (-25, 0), (-6, -6),
+)
 
 
-def outline(letter):
+def read_outline(letter):
     pen = SVGPathPen(GLYPHS)
     glyph = GLYPHS[CODES[ord(letter)]]
     glyph.draw(pen)
@@ -24,86 +36,109 @@ def outline(letter):
     return pen.getCommands(), glyph.width
 
 
-def num(value):
+def format_number(value):
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
-def ring(radius, width, ink):
+def draw_ring(radius, width, ink):
     return f'<circle r="{radius}" fill="none" stroke="{ink}" stroke-width="{width}"/>'
 
 
-def letter_v(scale, ink):
+def draw_centred_v(scale, ink):
     """A capital V with the middle of its shape at the origin."""
-    shape = outline("V")[0]
-    left, bottom = num(-341 * scale), num(349 * scale)
-
+    shape, _ = read_outline("V")
+    left = format_number(-341 * scale)
+    bottom = format_number(349 * scale)
     place = f"matrix({scale} 0 0 -{scale} {left} {bottom})"
 
     return f'<path transform="{place}" d="{shape}" fill="{ink}"/>'
 
 
-def around(text, radius, size, space, gap, ink):
-    """The text on a circle, centred on the top, with a star in the gap at the foot."""
-    widths = [420 * size if letter == " " else outline(letter)[1] * size + space for letter in text]
-    turn = 2 * math.pi - gap
-    grow = turn * radius / sum(widths)
-    out, at = "", -turn / 2
+def measure_seal_letter(letter):
+    if letter == " ":
+        return WORD_SPACE * LETTER_SCALE
 
-    for letter, width in zip(text, widths):
-        step = width * grow / radius
+    _, width = read_outline(letter)
+
+    return width * LETTER_SCALE + LETTER_SPACING
+
+
+def draw_seal_letter(letter, width, angle, ink):
+    """One letter with its foot on the circle, turned by an angle in radians from the top."""
+    shape, _ = read_outline(letter)
+    left = format_number(-(width - LETTER_SPACING) / 2)
+    degrees = format_number(math.degrees(angle))
+
+    return (
+        f'<g transform="rotate({degrees}) translate({left} {-TEXT_RADIUS})">'
+        f'<path transform="scale({LETTER_SCALE} -{LETTER_SCALE})" d="{shape}" fill="{ink}"/></g>'
+    )
+
+
+def draw_seal_text(ink):
+    """The text on a circle, centred on the top."""
+    widths = [measure_seal_letter(letter) for letter in SEAL_TEXT]
+    text_angle = 2 * math.pi - FOOT_GAP
+    stretch = text_angle * TEXT_RADIUS / sum(widths)
+    start_angle = -text_angle / 2
+    drawing = ""
+
+    for letter, width in zip(SEAL_TEXT, widths):
+        letter_angle = width * stretch / TEXT_RADIUS
 
         if letter != " ":
-            half = num(-(width - space) / 2)
-            angle = num(math.degrees(at + step / 2))
-            shape = outline(letter)[0]
-            out += (
-                f'<g transform="rotate({angle}) translate({half} {-radius})">'
-                f'<path transform="scale({size} -{size})" d="{shape}" fill="{ink}"/></g>'
-            )
+            drawing += draw_seal_letter(letter, width, start_angle + letter_angle / 2, ink)
 
-        at += step
+        start_angle += letter_angle
 
-    height, long_axis, short_axis = radius + 42, 25, 6
-    points = (
-        (0, -long_axis), (short_axis, -short_axis), (long_axis, 0), (short_axis, short_axis),
-        (0, long_axis), (-short_axis, short_axis), (-long_axis, 0), (-short_axis, -short_axis),
-    )
-    star = "M" + "L".join(f"{across} {height + down}" for across, down in points) + "Z"
-
-    return out + f'<path d="{star}" fill="{ink}"/>'
+    return drawing
 
 
-def seal(ink):
-    return (
-        ring(488, 14, ink) + ring(462, 4, ink) + ring(318, 7, ink)
-        + around(LINE, 351, 0.112, 17, 0.4, ink) + letter_v(0.6, ink)
-    )
+def draw_star(ink):
+    height = TEXT_RADIUS + STAR_DROP
+    outline = "M" + "L".join(f"{across} {height + down}" for across, down in STAR_POINTS) + "Z"
+
+    return f'<path d="{outline}" fill="{ink}"/>'
 
 
-def word(ink):
-    out, pen = "", 0
+def draw_seal(ink):
+    rings = draw_ring(488, 14, ink) + draw_ring(462, 4, ink) + draw_ring(318, 7, ink)
 
-    for name in "Ves":
-        shape, width = outline(name)
-        out += f'<path transform="matrix(1 0 0 -1 {pen} 0)" d="{shape}" fill="{ink}"/>'
-        pen += width + (KERN_VE if name == "V" else 0)
-
-    return out, pen
+    return rings + draw_seal_text(ink) + draw_star(ink) + draw_centred_v(0.6, ink)
 
 
-def write(name, inner, box):
-    view = " ".join(num(edge) for edge in box)
-    text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}">{inner}</svg>\n'
+def draw_favicon():
+    ground = f'<circle r="500" fill="{GROUND}"/>'
+
+    return ground + draw_ring(468, 44, INK) + draw_centred_v(0.92, INK)
+
+
+def draw_word(ink):
+    """The word Ves and its width in font units."""
+    drawing = ""
+    right = 0
+
+    for letter in "Ves":
+        shape, width = read_outline(letter)
+        drawing += f'<path transform="matrix(1 0 0 -1 {right} 0)" d="{shape}" fill="{ink}"/>'
+        right += width + (KERN_VE if letter == "V" else 0)
+
+    return drawing, right
+
+
+def write_svg(name, drawing, box):
+    view = " ".join(format_number(edge) for edge in box)
+    text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}">{drawing}</svg>\n'
     (ROOT / "web" / "logo" / name).write_text(text)
 
 
 def main():
-    letters, right = word(INK)
-    write("ves-word.svg", letters, (17, -712, right - 17, 726))
-    write("ves-seal.svg", seal(INK), (-500, -500, 1000, 1000))
-    write("ves-seal-dark.svg", seal(GROUND), (-500, -500, 1000, 1000))
-    back = f'<circle r="500" fill="{GROUND}"/>'
-    write("favicon.svg", back + ring(468, 44, INK) + letter_v(0.92, INK), (-500, -500, 1000, 1000))
+    word, right = draw_word(INK)
+    write_svg("ves-word.svg", word, (17, -712, right - 17, 726))
+
+    write_svg("ves-seal.svg", draw_seal(INK), ROUND_BOX)
+    write_svg("ves-seal-dark.svg", draw_seal(GROUND), ROUND_BOX)
+    write_svg("favicon.svg", draw_favicon(), ROUND_BOX)
 
 
 if __name__ == "__main__":

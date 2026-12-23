@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""VES=ves python3 tools/facts.py [CHAPTER...] tries the sentences in guide/facts."""
+"""Tries the sentences in guide/facts."""
 
-import os
+import argparse
 import pathlib
 import re
-import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-
-from today import BOARD, BUILD, check  # noqa: E402
+from ves_projects import (
+    BOARD_BUILD,
+    LINUX_BUILD,
+    ROOT,
+    build_listings,
+    build_project,
+    run_project,
+    write_project,
+)
 
 PRINTER = """
 
@@ -26,77 +30,110 @@ reactor Printer {
 }"""
 
 
-def entries(path):
-    for part in re.split(r"^=== ", path.read_text(), flags=re.M)[1:]:
-        said, wanted, program = part.split("\n", 2)
-        wanted, level = re.match(r"(.*?)(?:; (Flow|Errors|Contracts|Timing))?$", wanted).groups()
-        yield said, wanted, level or "Errors", program.strip("\n")
+def read_facts(path):
+    """Each sentence of a chapter with the wanted result, the proof level and the program."""
+
+    for entry in re.split(r"^=== ", path.read_text(), flags=re.M)[1:]:
+        sentence, result, program = entry.split("\n", 2)
+        wanted, level = re.match(
+            r"(.*?)(?:; (Flow|Errors|Contracts|Timing))?$",
+            result,
+        ).groups()
+
+        yield {
+            "chapter": path.stem,
+            "sentence": sentence,
+            "wanted": wanted,
+            "level": level or "Errors",
+            "program": program.strip("\n"),
+        }
 
 
-def printed(program):
-    with tempfile.TemporaryDirectory() as folder:
-        place = pathlib.Path(folder)
-        (place / "src").mkdir()
-        (place / "build.ves").write_text(BUILD)
-        (place / "src" / "main.ves").write_text(program + PRINTER + "\n")
-        done = subprocess.run([os.environ["VES"], "build", place], capture_output=True, text=True)
+def print_text(program):
+    """What a program prints on one line, or the first line of what the build says."""
 
-        if done.returncode:
-            return (done.stdout + done.stderr).split("\n")[0]
+    with tempfile.TemporaryDirectory() as temporary:
+        folder = pathlib.Path(temporary)
+        write_project(folder, LINUX_BUILD, {"main.ves": program + PRINTER + "\n"})
+        code, message = build_project(folder)
 
-        ran = subprocess.run([place / "build" / "program"], capture_output=True, text=True)
+        if code:
+            return message.split("\n")[0]
 
-        return " / ".join((ran.stdout + ran.stderr).split("\n")).strip(" /")
+        return " / ".join(run_project(folder).split("\n")).strip(" /")
 
 
-def judge(one):
-    chapter, said, wanted, level, program = one
-    text = (ROOT / "guide" / f"{chapter}.md").read_text()
+def describe_build(program, build):
+    code, errors, _ = build_listings([program], build)
 
-    if said not in text:
-        return chapter, said, "is not in the chapter"
+    if code == 0:
+        return "builds"
+
+    if not errors:
+        return "stops with no code"
+
+    error_code, message, _, line = errors[0]
+
+    return f"stops {error_code} ({message}, line {line})"
+
+
+def is_wanted(result, wanted):
+    if wanted.startswith("says "):
+        return wanted.removeprefix("says ") in result
+
+    return result == wanted or result.startswith(wanted + " ")
+
+
+def find_fault(fact):
+    """What is wrong with a sentence, or nothing if it holds."""
+    chapter = (ROOT / "guide" / f"{fact['chapter']}.md").read_text()
+    wanted = fact["wanted"]
+
+    if fact["sentence"] not in chapter:
+        return "is not in the chapter"
 
     if wanted.startswith("prints"):
-        found = printed(program)
+        text = print_text(fact["program"])
 
-        return chapter, said, "" if found == wanted[7:] else f"wanted {wanted}, found {found}"
+        return "" if text == wanted[7:] else f"wanted {wanted}, found {text}"
 
-    found = []
+    level = f"proof = {fact['level']}"
+    results = [
+        describe_build(fact["program"], build.replace("proof = Errors", level))
+        for build in (LINUX_BUILD, BOARD_BUILD)
+    ]
 
-    for build in (BUILD, BOARD):
-        code, codes, _ = check([program], build.replace("proof = Errors", f"proof = {level}"))
+    if any(is_wanted(result, wanted) for result in results):
+        return ""
 
-        if code == 0:
-            found.append("builds")
-        else:
-            found.append("stops " + (codes[0][0] if codes else "with no code"))
-            found[-1] += "".join(f" ({codes[0][1]}, line {codes[0][3]})" for _ in codes[:1])
+    return f"wanted {wanted}, found {' and '.join(results)}"
 
-    ok = any(one == wanted or one.startswith(wanted + " ") for one in found)
 
-    if wanted.startswith("says "):
-        ok = any(wanted[5:] in one for one in found)
+def read_arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("chapters", nargs="*", help="chapters to try; all without them")
 
-    return chapter, said, "" if ok else f"wanted {wanted}, found {' and '.join(found)}"
+    return parser.parse_args()
 
 
 def main():
-    jobs = []
-
-    for path in sorted((ROOT / "guide" / "facts").glob("*.txt")):
-        if not sys.argv[1:] or path.stem in sys.argv[1:]:
-            jobs += [(path.stem, *one) for one in entries(path)]
+    chapters = read_arguments().chapters
+    facts = [
+        fact
+        for path in sorted((ROOT / "guide" / "facts").glob("*.txt"))
+        if not chapters or path.stem in chapters
+        for fact in read_facts(path)
+    ]
 
     with ThreadPoolExecutor(3) as pool:
-        answers = list(pool.map(judge, jobs))
+        faults = list(pool.map(find_fault, facts))
 
-    wrong = [one for one in answers if one[2]]
+    for fact, fault in zip(facts, faults):
+        if fault:
+            print(f"{fact['chapter']}: {fact['sentence']}\n    {fault}")
 
-    for chapter, said, why in wrong:
-        print(f"{chapter}: {said}\n    {why}")
-
-    print(f"{len(answers) - len(wrong)} of {len(answers)} sentences hold")
-    sys.exit(bool(wrong))
+    print(f"{faults.count('')} of {len(facts)} sentences hold")
+    sys.exit(any(faults))
 
 
 if __name__ == "__main__":

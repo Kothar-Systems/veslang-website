@@ -3,7 +3,8 @@
 This folder holds twelve programs in five languages and the shared start-up file.
 
 ```bash
-VES=ves COUNTER=count.so CYCLES=cycles STEP=step python3 bench/run.py WORK --out results.json
+export VES=ves GNAT=gnat COUNTER=count.so CYCLES=cycles STEP=step
+python3 bench/run.py WORK --out results.json
 ```
 
 - `run.py` builds each program for each platform, runs it, compares its answer with `expect.py` and

@@ -1,117 +1,93 @@
 #!/usr/bin/env python3
-"""python3 tools/functions.py DOCS_FOLDER writes data/functions.json from the library documents."""
+"""Writes data/functions.json from the library documents."""
 
+import argparse
 import json
 import pathlib
-import re
-import sys
+
+from library_documents import read_document
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOOKS = [
-    ("calls-basics", "Basic calls", "Text, lists, time, memory and control.", [
-        ("library.md", [
-            "On every target", "Text, lists and queues", "Readings, control and dates",
-        ]),
-    ]),
-    ("calls-math", "Math calls", "Numbers, numbers as text and random numbers.", [
-        ("library.md", ["Numbers", "Numbers and text", "Random numbers"]),
-    ]),
-    ("calls-signals", "Signal and data calls", "Signals, encodings, Modbus and telemetry.", [
-        ("library.md", ["Signals", "Encodings and Modbus"]), ("telemetry.md", None),
-    ]),
-    ("calls-chips", "Chip calls", "Pins, buses, DMA, sensors, Linux and single instructions.", [
-        ("library.md", [
-            "On a chip", "The STM32F405", "The RP2350", "Sensors", "A Linux process",
-            "Instructions",
-        ]),
-    ]),
-    ("calls-crypto", "Crypto calls", "Each module of the crypto library.", [
-        ("crypto_reference.md", None),
-    ]),
-    ("calls-alph", "Alph calls", "Each module for links, networks and shared work.", [
-        ("alph.md", None),
-    ]),
+    {
+        "slug": "calls-basics",
+        "title": "Basic calls",
+        "about": "Text, lists, time, memory and control.",
+        "sources": {
+            "library.md": [
+                "On every target", "Text, lists and queues", "Readings, control and dates",
+            ],
+        },
+    },
+    {
+        "slug": "calls-math",
+        "title": "Math calls",
+        "about": "Numbers, numbers as text and random numbers.",
+        "sources": {"library.md": ["Numbers", "Numbers and text", "Random numbers"]},
+    },
+    {
+        "slug": "calls-signals",
+        "title": "Signal and data calls",
+        "about": "Signals, encodings, Modbus and telemetry.",
+        "sources": {"library.md": ["Signals", "Encodings and Modbus"], "telemetry.md": None},
+    },
+    {
+        "slug": "calls-chips",
+        "title": "Chip calls",
+        "about": "Pins, buses, DMA, sensors, Linux and single instructions.",
+        "sources": {
+            "library.md": [
+                "On a chip", "The STM32F405", "The RP2350", "Sensors", "A Linux process",
+                "Instructions",
+            ],
+        },
+    },
+    {
+        "slug": "calls-crypto",
+        "title": "Crypto calls",
+        "about": "Each module of the crypto library.",
+        "prefix": "Crypto::",
+        "sources": {"crypto_reference.md": None},
+    },
+    {
+        "slug": "calls-alph",
+        "title": "Alph calls",
+        "about": "Each module for links, networks and shared work.",
+        "sources": {"alph.md": None},
+    },
 ]
 
 
-def join_lines(text):
-    return re.sub(r"\s*\n\s*", " ", text.strip())
-
-
-def read_dashes(body):
-    """Entries written as a list, with the signature in code and the rest behind a colon."""
-    entries = []
-
-    for line in re.findall(r"^- (`.*?)(?=\n- |\n\n|\Z)", body, re.M | re.S):
-        match = re.match(r"(`+)(.*?)\1(?:: (.*))?$", join_lines(line), re.S)
-
-        if match:
-            entries.append([match.group(2).strip(), match.group(3) or ""])
-
-    return entries
-
-
-def read_blocks(body):
-    """Entries written as a block of code with a paragraph below it."""
-    parts = re.split(r"^```\n(.*?)^```\n", body, flags=re.M | re.S)
-
-    return [
-        [code.rstrip("\n"), join_lines(words)] for code, words in zip(parts[1::2], parts[2::2])
+def read_book(folder, book):
+    prefix = book.get("prefix", "")
+    modules = [
+        {**module, "name": prefix + module["name"]}
+        for file, titles in book["sources"].items()
+        for module in read_document(folder / file, titles)
     ]
 
-
-def read_modules(text, level):
-    modules = []
-
-    for part in re.split(rf"^{level} ", text, flags=re.M)[1:]:
-        name, body = part.split("\n", 1)
-        body = re.split(r"^#+ ", body, flags=re.M)[0]
-        is_dashed = re.search(r"^- `", body, re.M)
-        entries = read_dashes(body) if is_dashed else read_blocks(body)
-        about = re.split(r"^(?:- `|```)", body, flags=re.M)[0]
-
-        if entries:
-            modules.append({"name": name, "about": join_lines(about), "entries": entries})
-
-    return modules
+    return {
+        "slug": book["slug"],
+        "title": book["title"],
+        "about": book["about"],
+        "modules": modules,
+    }
 
 
-def read_source(folder, file, titles):
-    text = (folder / file).read_text()
+def read_arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=pathlib.Path, help="the docs folder of the compiler")
 
-    if titles is None:
-        return read_modules(text, "##" if file == "crypto_reference.md" else "###")
-
-    found = dict(
-        part.split("\n", 1) for part in re.split(r"^## ", text, flags=re.M)[1:]
-    )
-
-    modules = []
-
-    for title in titles:
-        for module in read_modules(found[title], "###"):
-            chip = re.match(r"The ((?:STM32|RP)\w+)$", title)
-            modules.append({**module, "chip": chip.group(1)} if chip else module)
-
-    return modules
+    return parser.parse_args()
 
 
 def main():
-    folder = pathlib.Path(sys.argv[1])
-    books = []
+    arguments = read_arguments()
+    books = [read_book(arguments.folder, book) for book in BOOKS]
 
-    for slug, title, about, sources in BOOKS:
-        modules = [
-            module for file, titles in sources for module in read_source(folder, file, titles)
-        ]
-        prefix = "Crypto::" if slug == "calls-crypto" else ""
-
-        for module in modules:
-            module["name"] = prefix + module["name"]
-
-        books.append({"slug": slug, "title": title, "about": about, "modules": modules})
-        count = sum(len(module["entries"]) for module in modules)
-        print(f"{title}: {len(modules)} modules, {count} calls")
+    for book in books:
+        call_count = sum(len(module["entries"]) for module in book["modules"])
+        print(f"{book['title']}: {len(book['modules'])} modules, {call_count} calls")
 
     text = json.dumps(books, ensure_ascii=False, indent=0)
     (ROOT / "data" / "functions.json").write_text(text + "\n")
