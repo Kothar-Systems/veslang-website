@@ -42,11 +42,22 @@ def find_ves_time(ranked):
     return next(time for time, build in ranked if build == "Ves")
 
 
-def find_mean_time():
-    """How many times as long as GCC at -O2 Ves takes, as the mean over the programs."""
-    ratios = [times["Ves"] / times["C GCC -O2"] for times in TIMES.values()]
+def find_mean_time(language, mode):
+    """How many times as long as another build Ves takes, as the mean over the programs."""
+    ratios = [times["Ves"] / times[f"{language} {mode}"] for times in TIMES.values()]
 
-    return f"{find_geometric_mean(ratios):.1f}"
+    return f"{find_geometric_mean(ratios):.2f}"
+
+
+def find_mean_time_without(left_out_job):
+    """The mean time against GCC at -O2 when one of the programs does not count."""
+    ratios = [
+        times["Ves"] / times["C GCC -O2"]
+        for job, times in TIMES.items()
+        if job != left_out_job
+    ]
+
+    return f"{find_geometric_mean(ratios):.2f}"
 
 
 def find_mean_behind_best():

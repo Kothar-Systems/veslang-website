@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Smooth a reading, hold a speed, and turn seconds into a date.">
+<meta name="description" content="Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.">
 <meta property="og:title" content="Control and dates, Ves guide">
-<meta property="og:description" content="Smooth a reading, hold a speed, and turn seconds into a date.">
+<meta property="og:description" content="Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Control and dates, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -93,7 +93,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html" aria-current="page">Control and dates</a>
-<ul><li><a href="#filters">Filters</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#dates">Dates</a></li></ul></li>
+<ul><li><a href="#filters">Filters</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#dates">Dates</a></li><li><a href="#satellite-receivers">Satellite receivers</a></li></ul></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
@@ -130,8 +130,8 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </aside>
 <main id="main">
 <h1>Control and dates</h1>
-<p class="about">Smooth a reading, hold a speed, and turn seconds into a date.</p>
-<p>None of these needs a <code class="s">use</code> line.</p>
+<p class="about">Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.</p>
+<p>Only the satellite receiver needs a <code class="s">use</code> line.</p>
 <h2 id="filters"><a href="#filters">Filters</a></h2>
 <p>A sensor that jumps needs a filter. Each one starts at its first reading:</p>
 <div class="scroll"><table>
@@ -235,7 +235,29 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">from_seconds</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> landing
 </span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">weekday</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> <span class="type">Thursday</span>
 </span></code></pre></figure>
-<p><code class="s">Date::to_seconds</code> goes the other way. A day that its month doesn’t have, such as 30 February, gives <code class="s">Nothing</code>. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.</p>
+<p><code class="s">Date::to_seconds</code> goes the other way. A day that its month doesn’t have, such as 30 February, gives <code class="s">Nothing</code>. A chip only counts from its start, so the first time has to come from a network, a satellite receiver, a clock chip or a person.</p>
+<h2 id="satellite-receivers"><a href="#satellite-receivers">Satellite receivers</a></h2>
+<p>A receiver for GPS, Galileo, GLONASS or BeiDou sends lines of text over a serial port. <code class="s">NMEA</code> reads them byte by byte:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">NMEA</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">NMEA</span><span class="op">::</span><span class="type">Place</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">read_place</span><span class="op">(</span>sentence<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">120</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Place</span><span class="op">::</span><span class="type">Place</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> receiver<span class="op">:</span> <span class="type">NMEA</span><span class="op">::</span><span class="type">Receiver</span> <span class="op">=</span> <span class="type">NMEA</span><span class="op">::</span><span class="fn">make_empty</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last_place<span class="op">:</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Place</span><span class="op">::</span><span class="type">Place</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Nothing</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> byte <span class="kw">in</span> sentence <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">NMEA</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>receiver<span class="op">,</span> byte<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Moved</span><span class="op">(</span>track<span class="op">)</span> <span class="kw">if</span> track<span class="op">.</span>is_measured <span class="op">-&gt;</span> last_place <span class="op">=</span> track<span class="op">.</span>place
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    last_place
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A place is two whole numbers in ten millionths of a degree, which is about a centimetre. <code class="s">481_173_000</code> is 48.1173 degrees north. The sentence also gives the time, the speed and the course, and another one the height.</p>
+<p>Receivers send places that they’ve only guessed as well, so ask <code class="s">is_measured</code> first. A damaged sentence comes back as <code class="s">Damaged</code>.</p>
+<p>So far a simulated Pico 2 has read such lines, and no receiver has been on the other end.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="data.html"><span>Previous</span>Lists and text</a>
 <a class="next" href="math.html"><span>Next</span>Math</a>
@@ -244,7 +266,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

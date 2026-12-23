@@ -9,8 +9,7 @@ import sys
 from grammar_reference import find_grammar_faults
 from guide_listings import find_chapters, read_listings, read_stop
 from listing_form import ERROR_CODES, find_form_faults
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from page_programs import find_page_programs
 
 
 def find_guide_listings():
@@ -18,16 +17,6 @@ def find_guide_listings():
         for options, source in read_listings(chapter_path):
             if source.strip():
                 yield chapter_path.name, options, source
-
-
-def find_programs():
-    """The programs in files, with the stop that the page showing them asks for."""
-    pages = "".join(page.read_text() for page in (ROOT / "pages").glob("*.html"))
-
-    for path in sorted((ROOT / "programs").glob("**/*.ves")):
-        stop = re.search(rf"\{{\{{ves {path.name}[^}}]*(stop=\S+?)\}}", pages)
-        options = " " + stop.group(1) if stop else ""
-        yield path.name, options, path.read_text().rstrip("\n")
 
 
 def read_cases(docs):
@@ -116,7 +105,8 @@ def main():
     arguments = read_arguments()
     docs = "\n".join(document.read_text() for document in arguments.documents)
     cases = read_cases(docs)
-    listings = [*find_guide_listings(), *find_programs()]
+    programs = [(path.name, options, source) for path, options, source in find_page_programs()]
+    listings = [*find_guide_listings(), *programs]
     faults = find_listing_faults(listings, cases)
 
     if docs:

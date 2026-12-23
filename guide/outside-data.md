@@ -32,13 +32,27 @@ check Packet::size == 5
 
 `Packet::view` checks the length, every field and the checksum, copies the bytes and gives `Ok` or `Bad`. After `Ok`, the packet is an ordinary value. A checksum finds bytes that went wrong on the way. It doesn't say who sent them, and [Crypto](crypto.html) does.
 
-A field may hold the count of an array that follows it:
+A field may count an array that follows it, and say how it counts. This frame comes from the radio receiver of a drone. Its `size` is two more than the bytes of the payload, the check begins at `kind`, and the check byte lies right behind the last byte that is there:
 
 ```ves
-type Message: layout {
-    kind: u8 at byte 0
-    count: u8 length entries
-    entries: [u8; ..16]
+type Frame: layout {
+    address: u8
+    size: u8 length payload + 2
+    kind: u8
+    payload: [u8; ..60]
+    crc: u8 checksum crc8 from kind
+}
+```
+
+`pack` goes the other way and gives the bytes to send. You name every field but the count and the checksum, and `pack` fills those in:
+
+```ves
+make_packet(speed: u16, sequence: u8) = [u8; 5] {
+    Packet::pack(Packet { kind = 1, speed = speed, sequence = sequence })
+}
+
+make_frame(kind: u8, payload: [u8; ..60]) = Bounded<u8, 64> {
+    Frame::pack(Frame { address = 0xC8, kind = kind, payload = payload })
 }
 ```
 

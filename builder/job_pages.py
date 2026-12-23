@@ -42,8 +42,8 @@ PAGE = """<main id="main" class="wrap plain">
 <h2>Time for one round</h2>
 <p class="say">A round is the whole job once, as the line at the top says.
 {place} Shorter is faster.</p>
-<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 90 turns, taken in
-six passes. Two halves of the passes lie within 7 % of each other.</p>
+<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 45 turns, taken in
+three passes.</p>
 {times}
 
 <h2>Work for one round</h2>

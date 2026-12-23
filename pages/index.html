@@ -197,12 +197,14 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 <li><h3>Your C stays</h3>
 <p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p></li>
 <li><h3>One tool</h3>
-<p>{{compiler-mb}} MB with the whole library. There's no LLVM, assembler, linker or libc.</p></li>
+<p>{{compiler-mb}} MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in
+{{build-ves}} s. <a href="benchmarks.html#build">Build times</a></p></li>
 <li><h3>The hard parts are written</h3>
 <p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact
 math</a> come with it.</p></li>
-<li><h3>Fast builds</h3>
-<p>Twelve programs in {{build-ves}} s. GCC takes {{build-gcc}} s and Rust {{build-rust}} s. <a href="benchmarks.html#build">All six</a></p></li>
+<li><h3>About as fast as C</h3>
+<p>On a PC, twelve firmware jobs take {{time-mean C GCC -O2}} times as long as with GCC at <code>-O2</code>, on average.
+Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p></li>
 </ul>
 </div>
 </section>

@@ -13,11 +13,12 @@ BOOKS = [
     {
         "slug": "calls-basics",
         "title": "Basic calls",
-        "about": "Text, lists, time, memory and control.",
+        "about": "Text, lists, time, memory, control and patterns in text.",
         "sources": {
             "library.md": [
                 "On every target", "Text, lists and queues", "Readings, control and dates",
             ],
+            "pattern.md": None,
         },
     },
     {
@@ -35,12 +36,13 @@ BOOKS = [
     {
         "slug": "calls-chips",
         "title": "Chip calls",
-        "about": "Pins, buses, DMA, sensors, Linux and single instructions.",
+        "about": "Pins, buses, DMA, sensors, satellite receivers, Linux and single instructions.",
         "sources": {
             "library.md": [
                 "On a chip", "The STM32F405", "The RP2350", "Sensors", "A Linux process",
                 "Instructions",
             ],
+            "nmea.md": None,
         },
     },
     {

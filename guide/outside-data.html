@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -178,13 +178,24 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="kw">check</span> <span class="type">Packet</span><span class="op">::</span>size <span class="op">==</span> <span class="num">5</span>
 </span></code></pre></figure>
 <p><code class="s">Packet::view</code> checks the length, every field and the checksum, copies the bytes and gives <code class="s">Ok</code> or <code class="s">Bad</code>. After <code class="s">Ok</code>, the packet is an ordinary value. A checksum finds bytes that went wrong on the way. It doesn’t say who sent them, and <a href="crypto.html">Crypto</a> does.</p>
-<p>A field may hold the count of an array that follows it:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Message</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    kind<span class="op">:</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 4">    count<span class="op">:</span> <span class="type">u8</span> <span class="lay">length</span> entries
-</span><span class="ln" style="--in: 4">    entries<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16</span><span class="op">]</span>
+<p>A field may count an array that follows it, and say how it counts. This frame comes from the radio receiver of a drone. Its <code class="s">size</code> is two more than the bytes of the payload, the check begins at <code class="s">kind</code>, and the check byte lies right behind the last byte that is there:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    address<span class="op">:</span> <span class="type">u8</span>
+</span><span class="ln" style="--in: 4">    size<span class="op">:</span> <span class="type">u8</span> <span class="lay">length</span> payload <span class="op">+</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    kind<span class="op">:</span> <span class="type">u8</span>
+</span><span class="ln" style="--in: 4">    payload<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">60</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    crc<span class="op">:</span> <span class="type">u8</span> <span class="lay">checksum</span> crc8 <span class="kw">from</span> kind
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p><code class="s">pack</code> goes the other way and gives the bytes to send. You name every field but the count and the checksum, and <code class="s">pack</code> fills those in:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">make_packet</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> sequence<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">5</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Packet</span><span class="op">::</span><span class="fn">pack</span><span class="op">(</span><span class="type">Packet</span> <span class="op">{</span> kind <span class="op">=</span> <span class="num">1</span><span class="op">,</span> speed <span class="op">=</span> speed<span class="op">,</span> sequence <span class="op">=</span> sequence <span class="op">}</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">make_frame</span><span class="op">(</span>kind<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> payload<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">60</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Frame</span><span class="op">::</span><span class="fn">pack</span><span class="op">(</span><span class="type">Frame</span> <span class="op">{</span> address <span class="op">=</span> <span class="num">0xC8</span><span class="op">,</span> kind <span class="op">=</span> kind<span class="op">,</span> payload <span class="op">=</span> payload <span class="op">}</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><p class="yet">This goes on from the listings of <code class="s">Packet</code> and <code class="s">Frame</code> above.</p></figure>
 <h2 id="untrusted-values"><a href="#untrusted-values">Untrusted values</a></h2>
 <p>Bytes from a register, a wire, raw memory or C are <code class="s">untrusted</code>. Until something checks them they can’t be an index, a size or the subject of a branch.</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Slot</span><span class="op">:</span> <span class="type">usize</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">3</span>
@@ -265,7 +276,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

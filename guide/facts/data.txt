@@ -110,3 +110,35 @@ short() = Bounded<u8, 4> {
 
 check short() == "spee"
 check Text::is_full(short())
+
+=== The build turns the expression into a table, so a wrong one stops the build
+stops V0410
+use Pattern
+
+form: [u8; 6] = "v[0-9+"
+
+version: Pattern::Table<70> = Pattern::make(form)
+
+is_version(text: [u8; ..20]) = bool -> Pattern::fits(version, text)
+=== `Pattern::find` gives the first part of a text that fits.
+builds
+use Pattern
+
+digits: Pattern::Table<6> = Pattern::make("[0-9]+")
+
+number_in(text: [u8; ..20]) = Bounded<u8, 20> {
+    when Pattern::find(digits, text) {
+        Some(part) -> Pattern::copy_part(text, part)
+        Nothing -> Bounded()
+    }
+}
+
+check number_in("drone 42 of 50") == "42"
+=== For bytes that come one at a time, `Pattern::follow` needs one byte of memory and no buffer.
+builds
+use Pattern
+
+digits: Pattern::Table<6> = Pattern::make("[0-9]+")
+
+check Pattern::is_fitting(Pattern::follow(digits, digits.first, 0x37))
+check Pattern::State::high == 255

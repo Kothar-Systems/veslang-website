@@ -3,6 +3,13 @@
 import html
 
 
+def choose_line_look(line):
+    if line.startswith("error"):
+        return "tl bad"
+
+    return "tl way" if line.startswith(" ") else "tl"
+
+
 def make_tool_lines(lines):
     """Puts each line in a span, with errors in red and without the lines that name a file."""
     spans = []
@@ -11,7 +18,7 @@ def make_tool_lines(lines):
         if line.startswith("at src/"):
             continue
 
-        kind = "tl bad" if line.startswith("error") else "tl"
-        spans.append(f'<span class="{kind}">{html.escape(line, quote=False)}</span>')
+        text = html.escape(line, quote=False)
+        spans.append(f'<span class="{choose_line_look(line)}">{text}</span>')
 
     return "<pre><code>" + "".join(spans) + "</code></pre>"

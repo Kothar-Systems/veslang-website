@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -262,17 +262,20 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <figure class="code"><pre tabindex="0"><code><span class="ln">$ ves debug brake
 </span><span class="ln">src/main.ves:7 in Main on start
 </span><span class="ln" style="--in: 12">            Linux::write(out, 0x30 + Pressure::step(200) / 26)
+</span><span class="ln">At 57.315 us, 57.315 us after it went on.
 </span><span class="ln">&gt; stop step
 </span><span class="ln">Holds at src/pressure.ves:5
 </span><span class="ln" style="--in: 12">            when pedal &gt; 20 {
 </span><span class="ln">&gt; go
 </span><span class="ln">src/pressure.ves:5 in Pressure::step
 </span><span class="ln" style="--in: 12">            when pedal &gt; 20 {
+</span><span class="ln">At 83.183 us, 25.868 us after it went on.
 </span><span class="ln">&gt; names
 </span><span class="ln" style="--in: 2">  pedal: u8 = 200
 </span><span class="ln">&gt; next
 </span><span class="ln">src/pressure.ves:6 in Pressure::step
 </span><span class="ln" style="--in: 16">                true -&gt; min(pedal - 20, greatest)
+</span><span class="ln">At 139.587 us, 56.404 us after it went on.
 </span><span class="ln">&gt; calls
 </span><span class="ln">* Pressure::step at src/pressure.ves:6
 </span><span class="ln" style="--in: 2">  Main on start at src/main.ves:7
@@ -298,7 +301,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Command"><code class="s">stop 12</code></td>
-<td data-in="What it does">Holds at line 12. <code class="s">stop step</code> holds at a function.</td>
+<td data-in="What it does">Holds at line 12. <code class="s">stop step</code> holds at a function, and <code>stop 12 when pedal &gt; 100</code> only where that is true.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">names</code></td>
@@ -359,19 +362,22 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 2">  in the trace  "one turn takes "
 </span><span class="ln" style="--in: 2">  this time     "no speed"
 </span></code></pre></figure>
-<p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.</p>
+<p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a physical board.</p>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
 <p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. It writes numbers and truth values, and a <code class="s">bool</code> comes out as 1 or 0. For a choice, write a line in each row of a <code class="s">when</code>. The text is stored in flash with your code. On Linux the lines go to standard error, on a Pico 2 over the USB cable, and on the Feather to a debugger that listens.</p>
 <h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
-<p>An error gives its code, the place, the cause, and the range of each value it names with the line that range came from. Many give a fix in a <code class="s">help</code> line, and <code class="s">ves explain</code> has one for almost every code.</p>
+<p>An error gives its code, the place, the cause, and what each value it names can be. A <code class="s">help</code> line says what the code could become, and the lines below it hold that code. Where there’s a choice you get two opposites: one keeps the function as it is, and the other changes its type. <code class="s">ves explain</code> has more on almost every code.</p>
 <figure class="code output"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0501]</span>: later - earlier may not fit in u8
 </span><span class="ln">at src/main.ves:8
 </span><span class="ln" style="--in: 4">    gap(earlier: u8, later: u8) = u8 -&gt; later - earlier
 </span><span class="ln carets" style="--in: 40"><span class="err">                                        ^^^^^^^^^^^^^^^</span>
-</span><span class="ln">later - earlier is -255..255, from u8 minus u8 on line 8.
-</span><span class="ln">The result of gap holds 0..255, from its type u8 on line 8.
-</span><span class="ln"><span class="help">help:</span> later -| earlier stops at 0
-</span><span class="ln"><span class="help">help:</span> split it with when later &gt;= earlier, whose row true has no number below 0
+</span><span class="ln">later - earlier can be anything from -255 to 255.
+</span><span class="ln">The result of gap is a u8, which goes from 0 to 255.
+</span><span class="ln">For example, later = 0 and earlier = 255 give -255.
+</span><span class="ln"><span class="help">help:</span> gap stays a u8, and stops at 0
+</span><span class="ln" style="--in: 4">    later -| earlier
+</span><span class="ln"><span class="help">help:</span> gap gives a type that goes below 0
+</span><span class="ln" style="--in: 4">    gap(earlier: u8, later: u8) = i16
 </span></code></pre></figure>
 <p><a href="errors.html">Error codes</a> lists all of them.</p>
 <nav class="turn" aria-label="Chapters">
@@ -382,7 +388,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

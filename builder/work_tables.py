@@ -29,12 +29,20 @@ def find_work(job, platform, language, mode):
     return count_work(row)
 
 
-def compare_work(platform, language, mode):
+def compare_work(platform, language, mode, jobs=JOBS):
     """The mean over the programs of the work against the C that GCC builds at -O2."""
     return find_geometric_mean([
         find_work(job, platform, language, mode) / find_work(job, platform, "C", "GCC -O2")
-        for job in JOBS
+        for job in jobs
     ])
+
+
+def describe_work_without(left_out_job):
+    """The least and the most work of Ves over the instruction sets, without one program."""
+    jobs = [job for job in JOBS if job != left_out_job]
+    factors = [compare_work(platform, "Ves", "version 6", jobs) for platform in INSTRUCTION_SETS]
+
+    return f"{min(factors):.1f} to {max(factors):.1f}"
 
 
 def make_work_cells(platform, builds, is_best_marked):

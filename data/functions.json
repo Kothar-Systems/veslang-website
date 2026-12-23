@@ -2,7 +2,7 @@
 {
 "slug": "calls-basics",
 "title": "Basic calls",
-"about": "Text, lists, time, memory and control.",
+"about": "Text, lists, time, memory, control and patterns in text.",
 "modules": [
 {
 "name": "Atomic",
@@ -565,6 +565,76 @@
 [
 "weekday(seconds: Seconds) = Weekday",
 "The day of the week."
+]
+]
+},
+{
+"name": "Pattern",
+"about": "Tells whether text has a form such as \"-?[0-9]+\", by a table that the build makes.",
+"entries": [
+[
+"type Size: usize ? 1..8128",
+""
+],
+[
+"type State: u8",
+"What a text has reached in a table. Text goes in byte by byte with follow."
+],
+[
+"type Table<cells: Size>: record {\n    groups: [u8; 129]\n    width: u8\n    first: State\n    next: [State; cells]\n}",
+"groups has the group of each letter, and that of all bytes above 127. next has the state behind each state and group, and its highest bit says that the text fits."
+],
+[
+"type Part: record {\n    first: usize\n    count: usize\n}",
+"A part of a text: count bytes from the place first on."
+],
+[
+"lost: State = 0",
+""
+],
+[
+"make(pattern: [u8; ..256]) = Table<cells> ? is_pattern(pattern) and has_room(pattern, cells)",
+"Makes the table of a pattern. count_cells gives the size that it needs."
+],
+[
+"is_pattern(pattern: [u8; ..256]) = bool",
+""
+],
+[
+"find_fault(pattern: [u8; ..256]) = usize",
+"Gives the number of the first letter that is wrong in a pattern, or 0 for a right one."
+],
+[
+"has_room(pattern: [u8; ..256], cells: usize) = bool",
+""
+],
+[
+"count_cells(pattern: [u8; ..256]) = usize",
+"Gives a number that no table has for a pattern with too many states."
+],
+[
+"follow(table: Table<cells>, state: State, byte: u8) = State",
+"Gives the state behind one more byte."
+],
+[
+"is_fitting(state: State) = bool",
+"Tells whether the bytes so far have the form of the pattern."
+],
+[
+"fits(table: Table<cells>, text: [u8; ..65_535]) = bool",
+"Tells whether a whole text has the form of the pattern."
+],
+[
+"measure(table: Table<cells>, text: [u8; ..65_535]) = Maybe<usize>",
+"Gives the length of the longest beginning of a text that has the form of the pattern."
+],
+[
+"find(table: Table<cells>, text: [u8; ..65_535]) = Maybe<Part>",
+"Finds the first part of a text that has the form, and the longest one from there. A text of 100 bytes takes up to 5,050 looks at a byte."
+],
+[
+"copy_part(text: [u8; ..count], part: Part) = Bounded<u8, count>",
+"Gives the bytes of a part that find has found."
 ]
 ]
 }
@@ -2909,7 +2979,7 @@
 {
 "slug": "calls-chips",
 "title": "Chip calls",
-"about": "Pins, buses, DMA, sensors, Linux and single instructions.",
+"about": "Pins, buses, DMA, sensors, satellite receivers, Linux and single instructions.",
 "modules": [
 {
 "name": "Clock",
@@ -3442,6 +3512,10 @@
 [
 "type PWM: layout { enable: bool, divider: u16, count: u16, compare: u16, second: u16, last_step: u16 }",
 "A pair of pins with pulses."
+],
+[
+"PWM::set_both(change pwm: PWM, compare: u16, second: u16) = none",
+"Sets both compare values in one store, so no period runs with one of them new and the other old."
 ],
 [
 "type ADC: layout { control: ADCControl, data: untrusted u16, samples: untrusted u16, pause: u32 }",
@@ -4047,6 +4121,158 @@
 [
 "sti(change core: Core) = none",
 "Lets interrupts through again."
+]
+]
+},
+{
+"name": "NMEA",
+"about": "Reads the sentences of satellite receivers and of instruments on boats (NMEA 0183).",
+"entries": [
+[
+"longest: usize = 120",
+"The most letters between $ and *. The standard has 79, and many receivers send more."
+],
+[
+"type Receiver: record {\n    text: Bounded<u8, 120>\n    stage: Stage\n    sum: u8\n    told_sum: u8\n}",
+"text holds the newest sentence without its $ and its sum, until the next one begins. Zeroed memory is a receiver that waits for its first sentence."
+],
+[
+"type News: choice -> u8 {\n    NoNews\n    Located: Position::Position\n    Moved: Track::Track\n    Other\n    Damaged\n}",
+"Other stands for a whole sentence of another kind, whose fields NMEA::Fields reads."
+],
+[
+"make_empty() = Receiver",
+""
+],
+[
+"receive(change receiver: Receiver, byte: untrusted u8) = News",
+"Takes one byte from the line. A sentence without a sum counts as damaged, and so does one with a field that can't be read."
+],
+[
+"write(change line: Bounded<u8, room>, text: [u8; ..120]) = bool",
+"Adds a sentence to a line, with its $, its sum and the end of the line. text stands between $ and *. Gives false, and adds nothing, when it does not fit or holds a letter that it may not."
+]
+]
+},
+{
+"name": "NMEA::Position",
+"about": "The sentence GGA: where the receiver is, and how good that is.",
+"entries": [
+[
+"type Quality: choice -> u8 {\n    Unknown\n    Measured\n    Corrected\n    Military\n    Precise\n    AlmostPrecise\n    Guessed\n    Typed\n    Simulated\n}",
+"How a place was found. Precise and AlmostPrecise use a station on the ground (RTK). Only the first five after Unknown come from satellites."
+],
+[
+"type Position: record {\n    time: Maybe<Clock::TimeOfDay>\n    place: Maybe<Place::Place>\n    quality: Quality\n    satellites: u8\n    dilution: Maybe<u32>\n    height: Maybe<i32>\n}",
+"place is Nothing while the receiver does not know it. height is in millimetres above the sea. dilution is in hundredths: up to 200 is good, and above 1000 a place says little."
+],
+[
+"is_measured(position: Position) = bool",
+"Tells whether satellites have measured the place now."
+],
+[
+"read(text: [u8; ..120]) = Maybe<Position>",
+"Gives Nothing when a field can't be read."
+]
+]
+},
+{
+"name": "NMEA::Track",
+"about": "The sentence RMC: where the receiver is, when that was, and where it goes how fast.",
+"entries": [
+[
+"type Track: record {\n    midnight: Maybe<Date::Seconds>\n    time: Maybe<Clock::TimeOfDay>\n    place: Maybe<Place::Place>\n    speed: Maybe<u32>\n    course: Maybe<u32>\n    is_measured: bool\n}",
+"speed is in millimetres a second, and course in hundredths of a degree from north by east. A receiver that stands still often leaves it out. is_measured says that satellites gave all of it."
+],
+[
+"read(text: [u8; ..120]) = Maybe<Track>",
+"Gives Nothing when a field can't be read."
+],
+[
+"find_seconds(track: Track) = Maybe<Date::Seconds>",
+"Gives the seconds since 1970 when the sentence holds a date and a time."
+]
+]
+},
+{
+"name": "NMEA::Place",
+"about": "Places on the earth. A sentence writes 48 degrees and 7.038 minutes north as 4807.038,N.",
+"entries": [
+[
+"type Place: record {\n    latitude: i32 ? -900_000_000..900_000_000\n    longitude: i32 ? -1_800_000_000..1_800_000_000\n}",
+"In ten millionths of a degree, which is about a centimetre: 481_173_000 for 48.1173 degrees. North and east are above 0."
+],
+[
+"type Reading: choice -> u8 {\n    Empty\n    Known: Place\n    Wrong\n}",
+""
+],
+[
+"read(text: [u8; ..120], number: u8) = Reading",
+"Reads four fields: a latitude, N or S, a longitude, and E or W."
+]
+]
+},
+{
+"name": "NMEA::Clock",
+"about": "The time of day and the date in a sentence, which are UTC.",
+"entries": [
+[
+"type TimeOfDay: u32 ? 0..86_399_999",
+"Milliseconds since midnight."
+],
+[
+"read_time(text: [u8; ..120], number: u8) = Maybe<TimeOfDay>",
+"Reads a time such as 123519.25. The second 60 of a leap second counts as 59."
+],
+[
+"read_date(text: [u8; ..120], number: u8) = Maybe<Date::Seconds>",
+"Reads a date such as 230394, the day first. The years 80 to 99 are those before 2000."
+]
+]
+},
+{
+"name": "NMEA::Fields",
+"about": "The fields of a sentence, which stand between commas. Field 0 is the name of the sentence.",
+"entries": [
+[
+"type Span: record {\n    first: usize\n    end: usize\n}",
+"Where a field stands in its sentence."
+],
+[
+"type Number: choice -> u8 {\n    Empty\n    Whole: i64\n    Wrong\n}",
+"Empty is a field that holds nothing, or that the sentence does not have."
+],
+[
+"type Places: u8 ? 0..9",
+""
+],
+[
+"find(text: [u8; ..120], number: u8) = Span",
+""
+],
+[
+"is_kind(text: [u8; ..120], kind: [u8; ..3]) = bool",
+"Tells whether a sentence is of a kind such as \"GGA\", from any system of satellites."
+],
+[
+"read_single(text: [u8; ..120], number: u8) = u8",
+"Gives the single letter of a field, or 0 when it holds none or several."
+],
+[
+"is_wrong(number: Number) = bool",
+""
+],
+[
+"find_count(number: Number) = Maybe<u32>",
+"Gives a number that can't be below 0, or Nothing for a field that holds none."
+],
+[
+"count_or_zero(number: Number) = u32",
+""
+],
+[
+"read_number(text: [u8; ..120], number: u8, places: Places) = Number",
+"Reads a decimal number as a whole one with this many places behind the point: 4500 for \"4.5\" with 3 places. More places are left out, and more than 9 digits before the point are wrong."
 ]
 ]
 }
@@ -7235,6 +7461,10 @@
 "The address that has a 1 in each bit of the network, such as 255.255.255.0 for 24."
 ],
 [
+"make_mask_word(bits: Bits) = u32",
+"The same mask as one number."
+],
+[
 "count_bits(mask: Address) = Bits",
 "How many bits of a mask are 1 from its beginning on."
 ],
@@ -7543,6 +7773,52 @@
 ]
 },
 {
+"name": "Alph::HTTP::WebServer",
+"about": "A small web server over TCP: it lets visitors in, reads their questions and sends the answers.",
+"entries": [
+[
+"type Count: usize ? 1..32",
+"How many visitors are there at once. A browser opens some streams together, so four are good."
+],
+[
+"type Room: usize ? 512..65_535",
+"The bytes that a visitor's stream keeps. A whole answer with its front has to fit."
+],
+[
+"type WebServer<places: Count, room: Room, body: usize>: record {\n    visitors: [Visitor::Visitor<room, body>; places]\n    backlog: TCP::Backlog<8>\n    port: u16\n    last_number: u32\n}",
+"body is how many bytes a Post may bring."
+],
+[
+"type Ticket: record {\n    place: usize\n    number: u32\n}",
+"Names the visitor who has asked, for the answer."
+],
+[
+"open(change server: WebServer<places, room, body>, port: u16) = none",
+"Opens a server without visitors. Call it once before anything else here."
+],
+[
+"receive(\n    change server: WebServer<places, room, body>,\n    packet: [u8; ..1500],\n    part: Header::Part,\n    now: Time::Moment,\n) = bool",
+"Gives a packet to the visitor it is for. Gives false when it is for nobody here, and TCP::refuse can say so to its sender then."
+],
+[
+"update(change server: WebServer<places, room, body>, start: u32, now: Time::Moment) = none",
+"Lets the visitors go on, and the next one in. Call it every few milliseconds, with a random start each time, as for TCP::open."
+],
+[
+"take_question(\n    change server: WebServer<places, room, body>,\n    change question: HTTP::Question<body>,\n) = Maybe<Ticket>",
+"Gives each question once. Call it until it gives Nothing. The answer may come later, but the visitor leaves 15 seconds after it came."
+],
+[
+"answer(\n    change server: WebServer<places, room, body>,\n    ticket: Ticket,\n    status: HTTP::Status,\n    kind: [u8; ..64],\n    page: [u8; ..65_535],\n) = bool",
+"Sends an answer. kind names what the page is, such as text/html. Gives false when the visitor has left, or when the answer has no room and the visitor was told of a failure."
+],
+[
+"transmit(\n    change server: WebServer<places, room, body>,\n    change host: IP::Host,\n    now: Time::Moment,\n    change packet: Bounded<u8, size>,\n) = bool",
+"Fills a packet with the next segment that is due, and gives true when there is one. Call it until it gives false."
+]
+]
+},
+{
 "name": "Alph::Net",
 "about": "TCP connections of a program on Linux, without ever waiting for them.",
 "entries": [
@@ -7847,10 +8123,6 @@
 ""
 ],
 [
-"holds(route: Route, address: IP::Address) = bool",
-""
-],
-[
 "find(routes: [Route; ..256], address: IP::Address) = Maybe<Way>",
 ""
 ],
@@ -7878,15 +8150,19 @@
 ],
 [
 "type Size: usize ? 1..32_768",
-"How many conversations a table can hold. Each one needs a port of its own from 32,768 up."
+"How many conversations a table can hold. The ports that they show lie from 32,768 up."
 ],
 [
-"type Table<count: Size>: record {\n    flows: [Flow; count]\n    first: [u16; count]\n    next: [u16; count]\n    turn: u16\n}",
-"first has the beginning of each chain and next what follows a place. Both count from 1, and 0 ends a chain. turn moves on with every new conversation."
+"type Table<count: Size>: record {\n    flows: [Flow; count]\n    by_ends: Links::Links<count>\n    by_port: Links::Links<count>\n    turn: Place<count>\n}",
+"by_ends leads from both ends of a conversation to its place, and by_port from the port that it shows. turn is the place that was given out last."
 ],
 [
 "type Place<count: Size>: usize ? 0..(count - 1)",
 ""
+],
+[
+"type Known<count: Size>: record {\n    place: Place<count>\n    is_answer: bool\n}",
+"The conversation of a packet. is_answer says that the packet comes from its outer end."
 ],
 [
 "clear(change table: Table<count>) = none",
@@ -7907,6 +8183,10 @@
 [
 "is_alive(flow: Flow, now: Time::Moment) = bool",
 ""
+],
+[
+"find_known(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Known<count>>",
+"Finds the conversation of a packet between two ends that see each other's true addresses."
 ],
 [
 "find_going_out(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Place<count>>",
@@ -7931,6 +8211,162 @@
 [
 "begin_again(change table: Table<count>, place: Place<count>) = none",
 "Notes that the inner end opens a stream between the same ends again."
+]
+]
+},
+{
+"name": "Alph::TLS",
+"about": "A client for TLS 1.3 (RFC 8446) over any stream. It knows the server by a public key or a secret.",
+"entries": [
+[
+"type Stage: choice -> u8 {\n    Greeting\n    Choosing\n    Naming\n    Proving\n    Ending\n    Open\n    Over\n}",
+"Which message of the server comes next."
+],
+[
+"type Proof: choice -> u8 {\n    ByKey: Signature::Key\n    BySecret\n}",
+"How the server proves who it is. The client reads no certificate, so it checks no chain, no name and no date. The shared secret itself goes to open_by_secret only."
+],
+[
+"type Debt: record {\n    has_certificate: bool\n    has_finish: bool\n    has_new_keys: bool\n    asks_for_keys: bool\n    has_alert: bool\n    alert: u8\n}",
+"What the client has to send by itself, in this order. asks_for_keys goes with the new keys and wants some of the server too. alert is a number of RFC 8446, 6."
+],
+[
+"type Trouble: choice -> u8 {\n    NoTrouble\n    NoAgreement\n    NotProven\n    Damaged\n    TooLong\n    Unexpected\n    Refused\n}",
+"Why a stream ended early. NotProven: this is not the server that you want. Refused: refusal is the number of the cause, and before Opened anybody on the way may have sent it."
+],
+[
+"type News: choice -> u8 {\n    NoNews\n    Opened\n    Arrived\n    Ended\n    Broken\n}",
+"Opened: messages may go out. Arrived: buffer.body holds a message, which the next byte clears. Ended: the server sends nothing more. Broken: trouble says why, and the stream has to end."
+],
+[
+"type Client: record {\n    stage: Stage\n    proof: Proof\n    own_key: X25519::PrivateKey\n    root: HKDF::Root\n    sender: Traffic::Traffic\n    taker: Traffic::Traffic\n    transcript: SHA256::Hasher\n    message: Message::Message\n    digest: SHA256::Digest\n    own_proof: SHA256::Digest\n    debt: Debt\n    trouble: Trouble\n    refusal: u8\n    most: usize\n    protocol: Bounded<u8, 32>\n    has_protocol: bool\n    has_asked: bool\n    has_keys: bool\n    has_ended: bool\n}",
+"root is the newest secret that both ends have, and most the longest message for one record. has_protocol says that the server agreed to the protocol of the wish. Many servers name none."
+],
+[
+"no_debt: Debt = Debt {\n    has_certificate = false,\n    has_finish = false,\n    has_new_keys = false,\n    asks_for_keys = false,\n    has_alert = false,\n    alert = 0,\n}",
+""
+],
+[
+"overhead: usize = 22",
+"How many bytes a record has more than its message."
+],
+[
+"open_by_key(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    key: Signature::Key,\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
+"Begins with a server that has this public key, and writes the first record into a line. seeds are 64 new random bytes, whose first half nobody else may see. A wish for a secret gives false."
+],
+[
+"open_by_secret(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    shared: secret [u8; ..64],\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
+"Begins with a server that has the same secret, which wish.secret_name names. Fewer than 16 bytes give false, and so do bytes that are all the same, as in memory where nobody has put any."
+],
+[
+"make_closed() = Client",
+"A client without a server, which a program holds until it opens one."
+],
+[
+"make_no_key() = X25519::PrivateKey",
+""
+],
+[
+"make_no_root() = HKDF::Root",
+"A root that stands where no secret is yet."
+],
+[
+"forget(take client: Client) = none",
+"Erases all secrets of a stream that is over."
+],
+[
+"receive(change client: Client, change buffer: Buffer::Buffer<room>, byte: untrusted u8) = News",
+"Reads the next byte of the stream."
+],
+[
+"transmit(change client: Client, change line: Bounded<u8, room>) = bool ? room >= 80",
+"Adds a record that the client owes to a line with 80 free bytes, and says whether there was one. Call it after each news until it gives false. With the last record it erases the last keys."
+],
+[
+"send(change client: Client, message: [u8; ..16_384], change line: Bounded<u8, room>) = bool",
+"Adds a message to a line as one record, which has 22 bytes more. Gives false before the stream is open, while transmit has something, and without room."
+],
+[
+"end(change client: Client) = none",
+"Says that this end sends nothing more. transmit gives the record for that. A stream that ends without one from the server may have been cut by somebody else."
+]
+]
+},
+{
+"name": "Alph::TLS::Hello",
+"about": "Writes the first message of a client (RFC 8446, 4.1.2), as a whole record.",
+"entries": [
+[
+"type Wish: record {\n    name: Bounded<u8, 255>\n    protocol: Bounded<u8, 32>\n    secret_name: Bounded<u8, 64>\n    most: u16\n}",
+"name is that of the server, protocol what the stream carries, such as mqtt, and secret_name that of a shared secret. Each may be empty. most is the longest message that a record may bring."
+],
+[
+"front_size: usize = 5",
+"The bytes of a record before its content."
+],
+[
+"chacha_20_poly_1305: u16 = 0x1303",
+""
+],
+[
+"x_25519: u16 = 0x001D",
+""
+],
+[
+"ed_25519: u16 = 0x0807",
+""
+],
+[
+"ecdsa_p_256: u16 = 0x0403",
+""
+],
+[
+"write(change line: Bounded<u8, room>, wish: Wish, random: [u8; 32], share: [u8; 32]) = bool",
+"Writes the hello into a line. Gives false without room for all of it."
+],
+[
+"prove(change line: Bounded<u8, room>, root: HKDF::Root) = none",
+"Puts the proof of a shared secret in its place. It covers all that stands before the proofs (RFC 8446, 4.2.11.2)."
+]
+]
+},
+{
+"name": "Alph::TLS::Pipe",
+"about": "Stands between a stream and a client, so that no record is lost when the stream has no room.",
+"entries": [
+[
+"type Pipe<room: Buffer::Room, space: Space>: record {\n    coming: Bounded<u8, 256>\n    read: usize\n    buffer: Buffer::Buffer<room>\n    going: Bounded<u8, space>\n}",
+"The program reads the stream into coming, and writes all of going to it at once, so the stream needs as much room. A record of the server has up to room bytes, and one of the client space."
+],
+[
+"type Space: usize ? 600..20_000",
+""
+],
+[
+"clear(change pipe: Pipe<room, space>) = none",
+"Empties the pipe and erases the last message in it. Call it before and after each talk."
+],
+[
+"go_on(change client: TLS::Client, change pipe: Pipe<room, space>) = TLS::News",
+"Goes on with the bytes that have come, up to the next news. After Arrived read the message in pipe.buffer.body, and call this again until it gives NoNews."
+],
+[
+"send(\n    change client: TLS::Client,\n    change pipe: Pipe<room, space>,\n    message: [u8; ..16_384],\n) = bool",
+"Seals a message into going. Gives false, and changes nothing, before the stream is open, after its end, or when going has no room for the message until the stream has taken what waits there."
+]
+]
+},
+{
+"name": "Alph::TLS::Signature",
+"about": "How a server proves that it has the private half of a key (RFC 8446, 4.4.3).",
+"entries": [
+[
+"type Key: choice -> u8 {\n    OfEd25519: [u8; 32]\n    OfP256: P256Keys::PublicKey\n}",
+"The public key of a server."
+],
+[
+"is_right(key: Key, message: [u8; ..256], digest: SHA256::Digest) = bool",
+"Tells whether a message holds a signature of this key over the digest."
 ]
 ]
 },

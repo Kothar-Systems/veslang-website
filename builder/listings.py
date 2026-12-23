@@ -15,18 +15,13 @@ BUILD_NOTES = {
     "cpp": "<b>It builds.</b> G++ 14.2 gives no warning, even with <code>-Wall</code> "
     "<code>-Wextra</code> <code>-Wconversion</code> and <code>-Wstrict-overflow=5</code>.",
     "asm": "<b>It builds.</b> An assembler never looks at values.",
-    "ves": "<b>It won't build.</b><pre><code>"
-    '<span class="tl bad">error[V0501]: -limit may not fit in i32</span>'
-    '<span class="tl">-limit is -2147483647..2147483648</span>'
-    '<span class="tl">i32 holds -2147483648..2147483647</span></code></pre>',
 }
 
 
 def name_look(language, options):
     look = "code output" if language == "out" else "code"
-    is_refused = "stop" in options or options.get("said") == "ves"
 
-    return f"{look} stopped" if is_refused else look
+    return f"{look} stopped" if "stop" in options else look
 
 
 def list_marked_lines(options):

@@ -17,7 +17,8 @@ Boards lose bytes, get reset and go quiet. This part of the standard library dea
 | `MQTT` | Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable. |
 | `Net` | Opens TCP connections on Linux, in both directions. |
 | `TCP`, `UDP`, `IP` | Let a board talk to any computer, over a network card or a cable. |
-| `HTTP` | Reads what a browser asks and writes the answer. |
+| `HTTP` | Reads what a browser asks and writes the answer. `HTTP::WebServer` looks after several visitors at once. |
+| `TLS` | Asks a server over a sealed connection. |
 | `DNS` | Finds the address behind a name such as `example.com`. |
 | `DHCP` | Gets an address for a board, or gives them out. |
 | `SNTP` | Gets the time of day from a server. |
@@ -206,7 +207,9 @@ answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
 }
 ```
 
-`TCP` carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,744 bytes. We asked it for its page in the emulator QEMU, and it answered.
+`HTTP::WebServer` does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. `TCP` carries the bytes, and your program gives them to a network card, a serial line or a USB cable.
+
+One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 26,160 bytes. We asked it for its page in the emulator QEMU, and it answered.
 
 A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn't work yet either.
 

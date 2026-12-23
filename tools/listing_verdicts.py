@@ -5,6 +5,7 @@ import re
 from ves_projects import BOARD_BUILD, LINUX_BUILD, build_listings, choose_file
 
 DECLARATION = re.compile(r"^(?:type |module |reactor )?([A-Za-z_][\w:]*)(?=[(:<\s])", re.M)
+NOTE_LINE = re.compile(r"at [\w/.]+:\d+$|\d+ functions of")
 OPENING_WORDS = ("use", "check", "type", "module", "reactor")
 
 
@@ -16,11 +17,26 @@ def count_lines_above(sources):
     return sum(len(text.split("\n")) + 1 for text in texts)
 
 
+def drop_source_lines(lines):
+    """Leaves out the place and the source line below it, and keeps the code below a help line."""
+    kept_lines = []
+
+    for line in lines:
+        is_code = line.startswith(" ")
+        follows_help = kept_lines and kept_lines[-1].startswith(("help:", " "))
+
+        if NOTE_LINE.match(line) or is_code and not follows_help:
+            continue
+
+        kept_lines.append(line)
+
+    return kept_lines
+
+
 def read_message(output, code, lines_above):
     """The message with this code, without source lines, counted from the listing's top."""
     message = output[output.index(f"error[{code}]"):].split("\nerror[")[0]
-    echo = re.compile(r" |at [\w/.]+:\d+$|\d+ functions of")
-    lines = [line for line in message.split("\n") if line.strip() and not echo.match(line)]
+    lines = drop_source_lines([line for line in message.split("\n") if line.strip()])
 
     def count_from_listing(match):
         number = int(match.group(1))

@@ -1,7 +1,7 @@
 # Control and dates
-> Smooth a reading, hold a speed, and turn seconds into a date.
+> Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.
 
-None of these needs a `use` line.
+Only the satellite receiver needs a `use` line.
 
 ## Filters
 
@@ -105,4 +105,33 @@ check Date::from_seconds(1_613_681_700) == landing
 check Date::weekday(1_613_681_700) == Thursday
 ```
 
-`Date::to_seconds` goes the other way. A day that its month doesn't have, such as 30 February, gives `Nothing`. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.
+`Date::to_seconds` goes the other way. A day that its month doesn't have, such as 30 February, gives `Nothing`. A chip only counts from its start, so the first time has to come from a network, a satellite receiver, a clock chip or a person.
+
+## Satellite receivers
+
+A receiver for GPS, Galileo, GLONASS or BeiDou sends lines of text over a serial port. `NMEA` reads them byte by byte:
+
+```ves
+use NMEA
+use NMEA::Place
+
+read_place(sentence: [u8; ..120]) = Maybe<Place::Place> {
+    var receiver: NMEA::Receiver = NMEA::make_empty()
+    var last_place: Maybe<Place::Place> = Nothing
+
+    for byte in sentence {
+        when NMEA::receive(receiver, byte) {
+            Moved(track) if track.is_measured -> last_place = track.place
+            _ -> none
+        }
+    }
+
+    last_place
+}
+```
+
+A place is two whole numbers in ten millionths of a degree, which is about a centimetre. `481_173_000` is 48.1173 degrees north. The sentence also gives the time, the speed and the course, and another one the height.
+
+Receivers send places that they've only guessed as well, so ask `is_measured` first. A damaged sentence comes back as `Damaged`.
+
+So far a simulated Pico 2 has read such lines, and no receiver has been on the other end.

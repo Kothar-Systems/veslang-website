@@ -173,7 +173,8 @@ wait = "wait" expr "within" integer "cycles"
 ```grammar
 layout = "layout" "{" NL { lfield NL } "}" [ "states" "{" NL { TypeName "?" expr NL } "}" ]
 lfield = { doc_tag NL } name ":" Type [ "big" | "little" ] [ position ] { access }
-         [ "after" flag { "or" flag } ] [ "checksum" name ] [ "length" name ]
+         [ "after" flag { "or" flag } ] [ "checksum" name [ "from" name ] ]
+         [ "length" name [ "*" integer ] [ "+" integer ] [ "-" integer ] ]
 flag = [ "not" ] field_path
 position = "at" ( "byte" | "bit" ) integer [ "width" integer ]
 access = "read" | "write" | "acknowledge" | "consume"

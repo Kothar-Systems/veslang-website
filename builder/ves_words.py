@@ -74,6 +74,11 @@ def is_in_journal(word):
     return bool(re.search(r"\bjournal in\b|\bmigrate from\b", word.line.text))
 
 
+def is_before_origin(word):
+    """Whether from says where a journal migrates from or where a checksum begins."""
+    return is_in_journal(word) or bool(re.search(r"\bchecksum \w+ from\b", word.line.text))
+
+
 def is_in_extern(word):
     return "extern" in word.line.text
 
@@ -93,7 +98,7 @@ KEYWORD_PLACES = {
     "full": is_in_event,
     "version": is_in_journal,
     "migrate": is_in_journal,
-    "from": is_in_journal,
+    "from": is_before_origin,
     "c": is_in_extern,
 }
 

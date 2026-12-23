@@ -52,17 +52,20 @@ It works for programs on Linux and for the Feather in the emulator. It can't hol
 $ ves debug brake
 src/main.ves:7 in Main on start
             Linux::write(out, 0x30 + Pressure::step(200) / 26)
+At 57.315 us, 57.315 us after it went on.
 > stop step
 Holds at src/pressure.ves:5
             when pedal > 20 {
 > go
 src/pressure.ves:5 in Pressure::step
             when pedal > 20 {
+At 83.183 us, 25.868 us after it went on.
 > names
   pedal: u8 = 200
 > next
 src/pressure.ves:6 in Pressure::step
                 true -> min(pedal - 20, greatest)
+At 139.587 us, 56.404 us after it went on.
 > calls
 * Pressure::step at src/pressure.ves:6
   Main on start at src/main.ves:7
@@ -75,7 +78,7 @@ The program ended with 0.
 |---|---|
 | `go` | Goes on to a stop line, a fault or the end. |
 | `next` | Goes to the next statement. `into` goes into a call, and `out` leaves it. |
-| `stop 12` | Holds at line 12. `stop step` holds at a function. |
+| `stop 12` | Holds at line 12. `stop step` holds at a function, and `stop 12 when pedal > 100` only where that is true. |
 | `names` | Lists the names of the function with their values. |
 | `values` | Lists what the reactors keep between reactions. |
 | `calls` | Lists the calls that lead here. |
@@ -135,7 +138,7 @@ The output differs from the trace, first at 0.022963146 s, line 24:
   this time     "no speed"
 ```
 
-`ves replay turns --debug` goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.
+`ves replay turns --debug` goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a physical board.
 
 ## Logs
 
@@ -143,17 +146,20 @@ The output differs from the trace, first at 0.022963146 s, line 24:
 
 ## Reading an error
 
-An error gives its code, the place, the cause, and the range of each value it names with the line that range came from. Many give a fix in a `help` line, and `ves explain` has one for almost every code.
+An error gives its code, the place, the cause, and what each value it names can be. A `help` line says what the code could become, and the lines below it hold that code. Where there's a choice you get two opposites: one keeps the function as it is, and the other changes its type. `ves explain` has more on almost every code.
 
 ```out
 error[V0501]: later - earlier may not fit in u8
 at src/main.ves:8
     gap(earlier: u8, later: u8) = u8 -> later - earlier
                                         ^^^^^^^^^^^^^^^
-later - earlier is -255..255, from u8 minus u8 on line 8.
-The result of gap holds 0..255, from its type u8 on line 8.
-help: later -| earlier stops at 0
-help: split it with when later >= earlier, whose row true has no number below 0
+later - earlier can be anything from -255 to 255.
+The result of gap is a u8, which goes from 0 to 255.
+For example, later = 0 and earlier = 255 give -255.
+help: gap stays a u8, and stops at 0
+    later -| earlier
+help: gap gives a type that goes below 0
+    gap(earlier: u8, later: u8) = i16
 ```
 
 [Error codes](errors.html) lists all of them.

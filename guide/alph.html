@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -190,7 +190,11 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Module"><code class="s">HTTP</code></td>
-<td data-in="What it does">Reads what a browser asks and writes the answer.</td>
+<td data-in="What it does">Reads what a browser asks and writes the answer. <code class="s">HTTP::WebServer</code> looks after several visitors at once.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">TLS</code></td>
+<td data-in="What it does">Asks a server over a sealed connection.</td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">DNS</code></td>
@@ -380,7 +384,8 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    page
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">TCP</code> carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,744 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
+<p><code class="s">HTTP::WebServer</code> does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. <code class="s">TCP</code> carries the bytes, and your program gives them to a network card, a serial line or a USB cable.</p>
+<p>One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 26,160 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
 <p>A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
 <h2 id="ask-a-server-over-tls"><a href="#ask-a-server-over-tls">Ask a server over TLS</a></h2>
 <p><code class="s">TLS</code> is a client for TLS 1.3. Your program can ask a web server for a page or report to an MQTT broker with it. Nobody outside of this project has checked it yet, and it checks less than a browser does:</p>
@@ -519,7 +524,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

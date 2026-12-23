@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -146,7 +146,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648, from a sum on line 5.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -208,7 +208,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p>The build tries each <code class="s">check</code> line, and a false one <a href="build-time.html#checks">stops it</a>.</p>
 <p>Put the sum into a <code class="s">u8</code> and the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> first <span class="op">+</span> second
-</span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0501">V0501</a>]: first + second may not fit in u8</span><span class="tl">first + second is 0..510, from u8 plus u8 on line 1.</span><span class="tl">The result of add holds 0..255, from its type u8 on line 1.</span><span class="tl">help: first +| second stops at 255</span><span class="tl">help: a when that splits the range proves it in its rows</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0501">V0501</a>]: first + second may not fit in u8</span><span class="tl">first + second can be anything from 0 to 510.</span><span class="tl">The result of add is a u8, which goes from 0 to 255.</span><span class="tl">For example, first = 255 and second = 255 give 510.</span><span class="tl">help: add stays a u8, and stops at 255</span><span class="tl way">    first +| second</span><span class="tl">help: add gives a type with room for 510</span><span class="tl way">    add(first: u8, second: u8) = u16</span></code></pre></div></figure>
 <p>A plain <code class="s">+</code>, <code class="s">-</code> or <code class="s">*</code> therefore never overflows. The place where the result lands decides whether the program builds.</p>
 <h2 id="narrowing-with-a-branch"><a href="#narrowing-with-a-branch">Narrowing with a branch</a></h2>
 <p>Splitting on a condition narrows the range in each row. Inside the <code class="s">true</code> row below, the build knows that <code class="s">later</code> is at least <code class="s">earlier</code>, so the difference fits a <code class="s">u8</code>.</p>
@@ -303,7 +303,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

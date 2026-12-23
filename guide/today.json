@@ -1,4 +1,27 @@
 {
+ "260b8cae3a13": {
+  "chapter": "clamp6",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: -limit may not fit in i32",
+   "-limit can be anything from -2147483647 to 2147483648, from a difference on line 4.",
+   "The result of clamp is an i32, which goes from -2147483648 to 2147483647.",
+   "help: clamp stays an i32, and stops at 2147483647",
+   "    clamp(-limit, i32)",
+   "help: clamp gives a type with room for 2147483648",
+   "    clamp(value: i32, limit: i32) = i64"
+  ]
+ },
+ "6df7b5d8f634": {
+  "chapter": "crypto",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: nonce was moved away by take, so its name has ended",
+   "help: go on with what that call gave back, or make another one"
+  ]
+ },
  "694eb4803ffc": {
   "chapter": "alph",
   "verdict": "builds",
@@ -103,10 +126,13 @@
   "first": "",
   "says": [
    "error[V0501]: full * level may not fit in u16",
-   "full * level is 0..6553500, from u16 times Percent on line 3.",
-   "The result of scale holds 0..65535, from its type u16 on line 3.",
-   "help: full *| level stops at 65535",
-   "help: a when that splits the range proves it in its rows"
+   "full * level can be anything from 0 to 6553500.",
+   "The result of scale is a u16, which goes from 0 to 65535.",
+   "For example, full = 65535 and level = 100 give 6553500.",
+   "help: scale stays a u16, and stops at 65535",
+   "    full *| level",
+   "help: scale gives a type with room for 6553500",
+   "    scale(level: Percent, full: u16) = u32"
   ]
  },
  "1a14ae492836": {
@@ -288,6 +314,11 @@
   "verdict": "builds",
   "first": ""
  },
+ "a4fc59c5d0cf": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
  "b772cb489c1d": {
   "chapter": "cpu",
   "verdict": "builds",
@@ -325,15 +356,6 @@
   "chapter": "crypto",
   "verdict": "builds",
   "first": ""
- },
- "6df7b5d8f634": {
-  "chapter": "crypto",
-  "verdict": "stops",
-  "first": "",
-  "says": [
-   "error[V0521]: nonce was moved away by take, so its name has ended",
-   "help: go on with what that call gave back, or make another one"
-  ]
  },
  "98b6ab30b2c7": {
   "chapter": "crypto",
@@ -380,6 +402,11 @@
   "needs": [
    "Speed"
   ]
+ },
+ "387c2adf5ba5": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
  },
  "5d0b5c3bf416": {
   "chapter": "dma",
@@ -560,10 +587,13 @@
   "first": "",
   "says": [
    "error[V0501]: first + second may not fit in u8",
-   "first + second is 0..510, from u8 plus u8 on line 1.",
-   "The result of add holds 0..255, from its type u8 on line 1.",
-   "help: first +| second stops at 255",
-   "help: a when that splits the range proves it in its rows"
+   "first + second can be anything from 0 to 510.",
+   "The result of add is a u8, which goes from 0 to 255.",
+   "For example, first = 255 and second = 255 give 510.",
+   "help: add stays a u8, and stops at 255",
+   "    first +| second",
+   "help: add gives a type with room for 510",
+   "    add(first: u8, second: u8) = u16"
   ]
  },
  "4594a6cfc9e3": {
@@ -632,10 +662,19 @@
   "verdict": "builds",
   "first": ""
  },
- "19f297af9597": {
+ "96abc41b42d3": {
   "chapter": "outside-data",
   "verdict": "builds",
   "first": ""
+ },
+ "647ab71e85e9": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Packet",
+   "Frame"
+  ]
  },
  "87d072716517": {
   "chapter": "outside-data",
@@ -677,10 +716,12 @@
   "first": "",
   "says": [
    "error[V0501]: low + ((high - low) / 2) may not fit in u32",
-   "low + ((high - low) / 2) is -2147483647..6442450942, from a sum on line 1.",
-   "The result of middle holds 0..4294967295, from its type u32 on line 1.",
-   "help: low +| ((high - low) / 2) stops at 0..4294967295",
-   "help: a when that splits the range proves it in its rows"
+   "low + ((high - low) / 2) can be anything from -2147483647 to 6442450942, from a sum on line 1.",
+   "The result of middle is a u32, which goes from 0 to 4294967295.",
+   "help: middle stays a u32, and stops at 0 and at 4294967295",
+   "    low +| ((high - low) / 2)",
+   "help: middle gives a type with room for -2147483647 to 6442450942",
+   "    middle(low: u32, high: u32) = i64"
   ]
  },
  "8a1157416bdd": {
@@ -689,10 +730,12 @@
   "first": "",
   "says": [
    "error[V0501]: level + 10 may not fit in Percent",
-   "level + 10 is 10..110, from a sum on line 3.",
-   "The result of brighter holds 0..100, from its type Percent on line 3.",
-   "help: level +| 10 stops at 100",
-   "help: a when that splits the range proves it in its rows"
+   "level + 10 can be anything from 10 to 110, from a sum on line 3.",
+   "The result of brighter is a Percent, which goes from 0 to 100.",
+   "help: brighter stays a Percent, and stops at 100",
+   "    level +| 10",
+   "help: brighter gives a type with room for 110",
+   "    brighter(level: Percent) = u8"
   ]
  },
  "e785bb99fcfe": {
@@ -1074,7 +1117,7 @@
   "first": "",
   "says": [
    "error[V0412]: 5000 breaks the rule of Speed",
-   "too_fast holds 0..4000, from its type Speed on line 3."
+   "too_fast is a Speed, which goes from 0 to 4000."
   ]
  },
  "118c74c7fd97": {

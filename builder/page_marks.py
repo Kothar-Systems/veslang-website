@@ -24,6 +24,7 @@ from builder.exhibits import (
 from builder.job_times import (
     find_mean_behind_best,
     find_mean_time,
+    find_mean_time_without,
     make_time_pairs,
     make_time_table,
 )
@@ -50,7 +51,12 @@ from builder.tasks import make_task_list
 from builder.verdict_table import count_refused, make_verdict_table
 from builder.verdicts import find_verdict
 from builder.words import read_options
-from builder.work_tables import make_since_table, make_size_table, make_speed_table
+from builder.work_tables import (
+    describe_work_without,
+    make_since_table,
+    make_size_table,
+    make_speed_table,
+)
 from builder.works import count_parts, make_figure, make_jump_list, make_part_list, say_date
 
 MARK = re.compile(r"\{\{([^}]+)\}\}")
@@ -60,8 +66,6 @@ FILLERS = {
     "all-targets": targets.make_target_table,
     "angle-missed": count_missed_angles,
     "angle-work": make_angle_bars,
-    "build-gcc": lambda: format_build_time("C GCC -O2"),
-    "build-rust": lambda: format_build_time("Rust opt-level=3"),
     "build-time": make_build_time_bars,
     "build-ves": lambda: format_build_time("Ves"),
     "by": credit_picture,
@@ -103,8 +107,10 @@ FILLERS = {
     "time": make_time_table,
     "time-mean": find_mean_time,
     "time-mean-best": find_mean_behind_best,
+    "time-mean-without": find_mean_time_without,
     "time-pairs": make_time_pairs,
     "verdicts": make_verdict_table,
+    "work-without": describe_work_without,
     "works-count": count_parts,
     "works-count-gap": lambda: count_parts("gap"),
     "works-count-none": lambda: count_parts("none"),

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=9b842400">
+<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -92,7 +92,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <details open><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html" aria-current="page">Lists and text</a>
-<ul><li><a href="#queue">Queue</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#map">Map</a></li><li><a href="#set">Set</a></li><li><a href="#text">Text</a></li></ul></li>
+<ul><li><a href="#queue">Queue</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#map">Map</a></li><li><a href="#set">Set</a></li><li><a href="#text">Text</a></li><li><a href="#patterns-in-text">Patterns in text</a></li></ul></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
@@ -243,6 +243,21 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="kw">check</span> <span class="fn">answer</span><span class="op">(</span><span class="num">400</span><span class="op">,</span> <span class="num">3712</span><span class="op">)</span> <span class="op">==</span> <span class="str">"speed 400, battery 3.712 V"</span>
 </span></code></pre><p class="yet">This goes on from the listing of <code class="s">Speed</code> above.</p></figure>
 <p>What doesn’t fit into a line is cut. <code class="s">Text::is_full</code> says whether that can have happened. <code class="s">Text::receive</code> collects the bytes of a serial port and says when a line has ended.</p>
+<h2 id="patterns-in-text"><a href="#patterns-in-text">Patterns in text</a></h2>
+<p><code class="s">Pattern</code> takes a regular expression and says whether text has that form. This one knows the versions of a program:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Pattern</span>
+</span><span class="ln">
+</span><span class="ln">form<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">26</span><span class="op">]</span> <span class="op">=</span> <span class="str">"v[0-9]+\\.[0-9]+(-rc[0-9])?"</span>
+</span><span class="ln">
+</span><span class="ln">size<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="type">Pattern</span><span class="op">::</span><span class="fn">count_cells</span><span class="op">(</span>form<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln">version<span class="op">:</span> <span class="type">Pattern</span><span class="op">::</span><span class="type">Table</span><span class="op">&lt;</span>size<span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pattern</span><span class="op">::</span><span class="fn">make</span><span class="op">(</span>form<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Pattern</span><span class="op">::</span><span class="fn">fits</span><span class="op">(</span>version<span class="op">,</span> <span class="str">"v2.14-rc1"</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="type">Pattern</span><span class="op">::</span><span class="fn">fits</span><span class="op">(</span>version<span class="op">,</span> <span class="str">"v2."</span><span class="op">)</span>
+</span></code></pre></figure>
+<p>The build turns the expression into a table, so a wrong one stops the build, and the board holds no code that reads expressions. This table takes 201 bytes of flash. <code class="s">fits</code> reads each byte once, whatever the expression says.</p>
+<p><code class="s">Pattern::find</code> gives the first part of a text that fits. For bytes that come one at a time, <code class="s">Pattern::follow</code> needs one byte of memory and no buffer. An expression can’t hold a count such as <code class="s">a{3}</code>, and it needs no <code class="s">^</code> or <code class="s">$</code>, since <code class="s">fits</code> looks at the whole text.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="library.html"><span>Previous</span>The standard library</a>
 <a class="next" href="control.html"><span>Next</span>Control and dates</a>
@@ -251,7 +266,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1de1ad34" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

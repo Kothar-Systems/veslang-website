@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=9b842400">
+<link rel="stylesheet" href="web/style.css?v=d6de2f66">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -99,7 +99,7 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648, from a sum on line 5.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -447,7 +447,7 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 is 0..1099, from a difference on line 11.</span><span class="tl">The result of find_power holds 0..1000, from its type Power on line 8.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 can be anything from 0 to 1099, from a difference on line 11.</span><span class="tl">The result of find_power is a Power, which goes from 0 to 1000.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
@@ -533,11 +533,11 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1231 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div>
+</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div>
 <dl class="facts">
 <div><dt>4,001</dt><dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd></div>
 <div><dt>20 ms</dt><dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd></div>
-<div><dt>1,231</dt><dd>cycles at most from a new distance to the wheels, by the build’s own count. We
+<div><dt>1,229</dt><dd>cycles at most from a new distance to the wheels, by the build’s own count. We
 haven’t timed it on a chip.</dd></div>
 <div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,636 bytes of flash.</dd></div>
 </dl>
@@ -691,12 +691,14 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 <li><h3>Your C stays</h3>
 <p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p></li>
 <li><h3>One tool</h3>
-<p>5.7 MB with the whole library. There’s no LLVM, assembler, linker or libc.</p></li>
+<p>6.9 MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in
+0.22 s. <a href="benchmarks.html#build">Build times</a></p></li>
 <li><h3>The hard parts are written</h3>
 <p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact
 math</a> come with it.</p></li>
-<li><h3>Fast builds</h3>
-<p>Twelve programs in 0.22 s. GCC takes 0.36 s and Rust 1.17 s. <a href="benchmarks.html#build">All six</a></p></li>
+<li><h3>About as fast as C</h3>
+<p>On a PC, twelve firmware jobs take 0.91 times as long as with GCC at <code class="s">-O2</code>, on average.
+Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p></li>
 </ul>
 </div>
 </section>
@@ -765,7 +767,7 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </main>
 <script src="web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=1de1ad34" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=125c3bff" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=e829f870" defer></script>
 <script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
 <script src="web/scripts/stars.js?v=9c48cad7" defer></script>

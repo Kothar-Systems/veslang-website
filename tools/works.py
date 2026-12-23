@@ -18,8 +18,9 @@ TEAM_NOTE = re.compile(
 PART_NAMES = {
     "Programs that build and should be refused": "Refusing wrong programs",
     "Machine code that computes something wrong": "Right machine code",
-    "`ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`":
-        "`ves costs`, `ves import`, `ves export`",
+    "`ves trace`: records every answer of the system to a Linux program, and `ves debug` runs from "
+    "the file again, forwards and backwards":
+        "`ves trace` keeps what a program reads, and `ves replay` runs it again",
 }
 
 MEASURED = ("Size with", "Instructions run", "Vector loops against")

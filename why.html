@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=9b842400">
+<link rel="stylesheet" href="web/style.css?v=d6de2f66">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -414,7 +414,7 @@ GCC, G++ and the assembler said nothing.</p>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> value
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: -limit may not fit in i32</span><span class="tl">-limit is -2147483647..2147483648</span><span class="tl">i32 holds -2147483648..2147483647</span></code></pre></div></figure></div>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="guide/errors.html#V0501">V0501</a>]: -limit may not fit in i32</span><span class="tl">-limit can be anything from -2147483647 to 2147483648, from a difference on line 4.</span><span class="tl">The result of clamp is an i32, which goes from -2147483648 to 2147483647.</span><span class="tl">help: clamp stays an i32, and stops at 2147483647</span><span class="tl way">    clamp(-limit, i32)</span><span class="tl">help: clamp gives a type with room for 2147483648</span><span class="tl way">    clamp(value: i32, limit: i32) = i64</span></code></pre></div></figure></div>
 </div>
 </div>
 </div>
@@ -524,7 +524,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </main>
 <script src="web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=1de1ad34" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=125c3bff" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=e829f870" defer></script>
 <script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
 <script src="web/scripts/stars.js?v=9c48cad7" defer></script>

@@ -73,3 +73,53 @@ changed() = bool {
 }
 
 check changed()
+
+=== `481_173_000` is 48.1173 degrees north.
+builds
+use NMEA
+
+find_latitude(sentence: [u8; ..120]) = i32 {
+    var receiver: NMEA::Receiver = NMEA::make_empty()
+    var latitude: i32 = 0
+
+    for byte in sentence {
+        when NMEA::receive(receiver, byte) {
+            Moved(track) -> when track.place {
+                Some(place) if track.is_measured -> latitude = place.latitude
+                _ -> none
+            }
+            _ -> none
+        }
+    }
+
+    latitude
+}
+
+check find_latitude(
+    "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A\r\n",
+) == 481_173_000
+
+=== A damaged sentence comes back as `Damaged`.
+builds
+use NMEA
+
+is_damaged(sentence: [u8; ..120]) = bool {
+    var receiver: NMEA::Receiver = NMEA::make_empty()
+    var has_fault: bool = false
+
+    for byte in sentence {
+        when NMEA::receive(receiver, byte) {
+            Damaged -> has_fault = true
+            _ -> none
+        }
+    }
+
+    has_fault
+}
+
+check is_damaged(
+    "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6B\r\n",
+)
+check not is_damaged(
+    "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A\r\n",
+)

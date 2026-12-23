@@ -12,6 +12,8 @@ const PAGES = ["index.html", "why.html", "benchmarks.html", "guide/dma.html", "g
 /* A score of layout shift that a reader can't see. */
 const LARGEST_SHIFT = 0.01;
 
+const FONT_DELAY = 1000;
+
 const recordShifts = () => {
     window.shiftScore = 0;
 
@@ -20,6 +22,28 @@ const recordShifts = () => {
             window.shiftScore += entry.value;
         }
     }).observe({ type: "layout-shift", buffered: true });
+};
+
+const holdFonts = (page) =>
+    page.route("**/*.woff2", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, FONT_DELAY));
+        await route.continue();
+    });
+
+const measureLateFonts = async (name) => {
+    const page = await site.browser.newPage({ viewport: DESKTOP });
+
+    await holdFonts(page);
+    await page.addInitScript(recordShifts);
+    await page.goto(`${site.server.address}/${name}`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+
+    const score = await page.evaluate(() => window.shiftScore);
+
+    await page.close();
+
+    return score;
 };
 
 const measureShifts = async (name, viewport) => {
@@ -53,6 +77,20 @@ test("nothing jumps while a page loads and scrolls", async () => {
             if (score > LARGEST_SHIFT) {
                 faults.push(`${name} at ${viewport.width} shifts by ${score.toFixed(3)}`);
             }
+        }
+    }
+
+    assert.deepEqual(faults, []);
+});
+
+test("no text jumps when the fonts come late", async () => {
+    const faults = [];
+
+    for (const name of PAGES) {
+        const score = await measureLateFonts(name);
+
+        if (score > LARGEST_SHIFT) {
+            faults.push(`${name} shifts by ${score.toFixed(3)}`);
         }
     }
 

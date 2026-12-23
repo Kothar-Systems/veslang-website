@@ -144,3 +144,24 @@ check answer(400, 3712) == "speed 400, battery 3.712 V"
 ```
 
 What doesn't fit into a line is cut. `Text::is_full` says whether that can have happened. `Text::receive` collects the bytes of a serial port and says when a line has ended.
+
+## Patterns in text
+
+`Pattern` takes a regular expression and says whether text has that form. This one knows the versions of a program:
+
+```ves
+use Pattern
+
+form: [u8; 26] = "v[0-9]+\\.[0-9]+(-rc[0-9])?"
+
+size: usize = Pattern::count_cells(form)
+
+version: Pattern::Table<size> = Pattern::make(form)
+
+check Pattern::fits(version, "v2.14-rc1")
+check not Pattern::fits(version, "v2.")
+```
+
+The build turns the expression into a table, so a wrong one stops the build, and the board holds no code that reads expressions. This table takes 201 bytes of flash. `fits` reads each byte once, whatever the expression says.
+
+`Pattern::find` gives the first part of a text that fits. For bytes that come one at a time, `Pattern::follow` needs one byte of memory and no buffer. An expression can't hold a count such as `a{3}`, and it needs no `^` or `$`, since `fits` looks at the whole text.

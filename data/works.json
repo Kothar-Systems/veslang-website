@@ -1,10 +1,10 @@
 {
- "when": "23 December 2026",
+ "when": "24 December 2026",
  "rows": [
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "243 programs on x86-64 and 238 on each of the other four processors, 4,217 cases of the reference, 656 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "274 programs on x86-64 and 269 on each of the other four processors, 4,576 cases of the reference, 669 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover can't follow every test joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -130,8 +130,8 @@
   {
    "part": "Cryptography",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "82,713 of 82,713 known answers on each processor, and 71 of 71 wrong uses refused. 304 checks of the machine code on Thumb, RISC-V and Arm 64 take one path whatever the key is. 348 searches of registers and stack find no secret at the end of a reaction",
-   "missing": "Nothing has run on a chip, and nobody outside the project has audited it. While a reaction still runs, 55 searches find something"
+   "proven by": "82,765 of 82,765 known answers on each processor, and 71 of 71 wrong uses refused. 308 checks of the machine code on Thumb, RISC-V and Arm 64 take one path whatever the key is. 352 searches of registers and stack find no secret at the end of a reaction",
+   "missing": "Nothing has run on a chip, and nobody outside the project has audited it. While a reaction still runs, 52 searches find something"
   },
   {
    "part": "Secrets never decide a branch, an address or a division",
@@ -306,6 +306,12 @@
    "works on": "x86-64 Linux, the emulated boards and the simulated Pico 2",
    "proven by": "58 of 58 parts of its test, and 208 board programs and examples that build for it",
    "missing": "Nothing ran on a chip"
+  },
+  {
+   "part": "`ves trace` keeps what a program reads, and `ves replay` runs it again",
+   "works on": "x86-64 Linux",
+   "proven by": "its own tests",
+   "missing": ""
   },
   {
    "part": "`ves costs`, `ves import`, `ves export`",

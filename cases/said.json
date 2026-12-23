@@ -62,8 +62,8 @@
    "says": [
     "error[V0501]: ticks + 1 may not fit in ticks",
     "at src/main.ves:5",
-    "ticks + 1 is -2147483647..2147483648, from a sum on line 5.",
-    "ticks holds -2147483648..2147483647, from its type i32 on line 2."
+    "ticks + 1 can be anything from -2147483647 to 2147483648, from a sum on line 5.",
+    "ticks is an i32, which goes from -2147483648 to 2147483647."
    ]
   }
  },
@@ -419,8 +419,8 @@
    "says": [
     "error[V0501]: hours + 1 may not fit in hours",
     "at src/main.ves:5",
-    "hours + 1 is -32767..32768, from a sum on line 5.",
-    "hours holds -32768..32767, from its type i16 on line 2."
+    "hours + 1 can be anything from -32767 to 32768, from a sum on line 5.",
+    "hours is an i16, which goes from -32768 to 32767."
    ]
   }
  },
@@ -557,7 +557,7 @@
    "code": 0,
    "report": {
     "flash": 1636,
-    "longest": 1231,
+    "longest": 1229,
     "stack": 144
    },
    "says": []
@@ -567,14 +567,14 @@
    "says": [
     "error[V0501]: gap - 200 may not fit in Power",
     "at src/main.ves:11",
-    "gap - 200 is 0..1099, from a difference on line 11.",
-    "The result of find_power holds 0..1000, from its type Power on line 8."
+    "gap - 200 can be anything from 0 to 1099, from a difference on line 11.",
+    "The result of find_power is a Power, which goes from 0 to 1000."
    ]
   },
   "time": {
    "code": 1,
    "says": [
-    "error[V0427]: Rover on input gaps can end 1231 cycles after its trigger, and its deadline leaves 800",
+    "error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800",
     "at src/main.ves:29",
     "The longest wait is 77us at 16 MHz. It adds up from:"
    ]
@@ -649,8 +649,8 @@
    "says": [
     "error[V0501]: class3 + 1 may not fit in class3",
     "at src/main.ves:5",
-    "class3 + 1 is 1..256, from a sum on line 5.",
-    "class3 holds 0..255, from its type u8 on line 2."
+    "class3 + 1 can be anything from 1 to 256, from a sum on line 5.",
+    "class3 is a u8, which goes from 0 to 255."
    ]
   }
  },
@@ -715,8 +715,8 @@
    "says": [
     "error[V0501]: axles + 1 may not fit in axles",
     "at src/main.ves:5",
-    "axles + 1 is 1..256, from a sum on line 5.",
-    "axles holds 0..255, from its type u8 on line 2."
+    "axles + 1 can be anything from 1 to 256, from a sum on line 5.",
+    "axles is a u8, which goes from 0 to 255."
    ]
   }
  },

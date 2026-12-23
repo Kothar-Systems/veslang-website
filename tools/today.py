@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds each listing of the guide and writes guide/today.json."""
+"""Builds each listing of the guide and each program that a page shows as refused."""
 
 import hashlib
 import json
@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from guide_listings import find_chapters, read_listings, read_stop
 from listing_verdicts import judge_listing
+from page_programs import PROGRAMS, find_page_programs
 from ves_projects import (
     BOARD_BUILD,
     LINUX_BUILD,
@@ -21,7 +22,6 @@ from ves_projects import (
     write_project,
 )
 
-PROGRAMS = ROOT / "programs"
 MAIN_FILES = ("board.ves", "test.ves")
 
 
@@ -112,6 +112,10 @@ def judge_code(options, source, above):
     return entry
 
 
+def make_key(source):
+    return hashlib.sha1(source.encode()).hexdigest()[:12]
+
+
 def judge_chapter(chapter_path):
     """Tries the listings of one chapter in their order."""
     entries = {}
@@ -138,10 +142,17 @@ def judge_chapter(chapter_path):
         if "needs" in entry:
             print(f"{chapter_path.stem:16} goes on from {', '.join(entry['needs'])}")
 
-        key = hashlib.sha1(source.encode()).hexdigest()[:12]
-        entries[key] = {"chapter": chapter_path.stem, **entry}
+        entries[make_key(source)] = {"chapter": chapter_path.stem, **entry}
 
     return entries
+
+
+def judge_refused_programs():
+    return {
+        make_key(source): {"chapter": path.stem, **judge_code(options, source, [])}
+        for path, options, source in find_page_programs()
+        if options
+    }
 
 
 def print_summary(entries):
@@ -153,7 +164,7 @@ def print_summary(entries):
 
 
 def main():
-    entries = {}
+    entries = judge_refused_programs()
 
     with ThreadPoolExecutor(3) as pool:
         for chapter_entries in pool.map(judge_chapter, find_chapters()):
