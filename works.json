@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "215 programs on x86-64 and 210 on each of the other four processors, 3,970 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "215 programs on x86-64 and 210 on each of the other four processors, 3,974 cases of the reference, 619 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -312,6 +312,12 @@
    "works on": "x86-64",
    "proven by": "a Linux kernel with 3 GB in QEMU",
    "missing": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
+  },
+  {
+   "part": "`ves put`, `ves listen`, and `ves run` for the Pico 2",
+   "works on": "Linux on x86-64, with a Pico 2",
+   "proven by": "27 cases where a script plays the drive, the port and the button. In two of them our simulated Pico 2 runs the program that was copied",
+   "missing": "No physical Pico 2 and no physical drive has been part of a test"
   },
   {
    "part": "Refusing wrong programs",

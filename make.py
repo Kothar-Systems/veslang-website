@@ -302,7 +302,7 @@ WORKS_GROUPS = {
         "Energy", "Values the compiler",
     ],
     "The compiler and its tools": [
-        "`ves check`", "`ves run`", "`ves show`", "`ves explain`", "`ves new`", "`ves serve`",
+        "`ves check`", "`ves run`", "`ves put`", "`ves show`", "`ves explain`", "`ves new`", "`ves serve`",
         "Grammar", "The compiler", "Refusing wrong", "Right machine code",
     ],
 }

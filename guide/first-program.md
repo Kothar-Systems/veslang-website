@@ -1,9 +1,23 @@
 # A first program
-> Blinky line by line, then a program that echoes a serial port.
+> A light on a Pico 2, Blinky line by line, then a program that echoes a serial port.
+
+## A light on a Pico 2
+
+On a Linux PC, three commands take you to a blinking light on a Raspberry Pi Pico 2:
+
+```sh
+ves new blinky Pico2
+cd blinky
+ves run
+```
+
+`ves run` builds the program and asks you to hold BOOTSEL, plug the board in and let go. Then it copies the program over USB and shows what it writes to its log. A board that already runs a Ves program with a log needs no button.
+
+`ves put` only copies, and `ves listen` only shows the log. We've tried all of this with a simulated Pico 2. No physical board has seen it yet.
 
 ## Blinky
 
-Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
+The rest of this page uses the Adafruit Feather STM32F405. Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
 
 ```ves title=src/main.ves
 reactor Blinky {
@@ -47,7 +61,7 @@ build: Project = Project {
 }
 ```
 
-`ves build` in the folder `blinky` writes the image to `build/program`. When it works it prints one line, with a count of functions and operations. The image is an ELF file.
+`ves build` in the folder `blinky` writes the image to `build/program`. When it works it prints a count of functions and operations and the file it made. The image is an ELF file.
 
 With no board you can still start it: `ves run` runs it in the emulator QEMU. Blinky prints nothing there, and Ctrl+C ends it.
 

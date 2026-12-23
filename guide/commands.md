@@ -9,7 +9,9 @@ These work today. Leave the folder out to use the one you're in.
 |---|---|
 | `ves check blinky` | Finds types and proofs. Writes no code. |
 | `ves build blinky` | Writes the program to `blinky/build/program`. |
-| `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU. |
+| `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU, and one for the Pico 2 goes onto the board. |
+| `ves put blinky` | Copies a program to a Pico 2 over USB. |
+| `ves listen` | Shows the log of the program on a Pico 2, and sends it what you type. |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
 | `ves show hex hex_digit` | Prints the intermediate code of a function. |
 | `ves show rows hex --function hex_digit` | Prints each `when` of a function and the values its last row takes. |
