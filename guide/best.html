@@ -121,7 +121,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
-</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">Plan::worst_load(plan, 3, 1) is 110.</span></code></pre></div></figure>
 <p>At 50 percent it builds. You can cut the power to a board on the <a href="../ecosystem.html#alph">Ecosystem</a> page, and <a href="alph.html">Alph</a> has the rest.</p>
 <h2 id="a-command-that-must-not-run-twice"><a href="#a-command-that-must-not-run-twice">A command that must not run twice</a></h2>
 <p>A rover tells its arm to drop a sample. The answer gets lost, so the rover asks again. <code class="s">Once</code> keeps a ledger, and the arm looks up what became of the first request.</p>
