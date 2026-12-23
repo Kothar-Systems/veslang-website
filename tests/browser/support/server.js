@@ -19,6 +19,9 @@ const TYPES = {
     ".woff2": "font/woff2",
 };
 
+/* GitHub Pages lets a browser keep each file for this time. */
+const CACHE_RULE = "max-age=600";
+
 const findFile = async (address) => {
     const { pathname } = new URL(address, "http://site");
     const file = join(SITE_FOLDER, normalize(decodeURIComponent(pathname)));
@@ -37,6 +40,7 @@ const answerRequest = async (request, response) => {
     }
 
     response.setHeader("Content-Type", TYPES[extname(file)] ?? "application/octet-stream");
+    response.setHeader("Cache-Control", CACHE_RULE);
     createReadStream(file).pipe(response);
 };
 

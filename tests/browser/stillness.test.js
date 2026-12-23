@@ -46,8 +46,20 @@ const measureLateFonts = async (name) => {
     return score;
 };
 
-const measureShifts = async (name, viewport) => {
-    const page = await site.browser.newPage({ viewport });
+/* A visitor whose browser has the fonts from an earlier page. */
+const openVisit = async (viewport) => {
+    const visit = await site.browser.newContext({ viewport });
+    const page = await visit.newPage();
+
+    await page.goto(`${site.server.address}/index.html`);
+    await page.evaluate(() => document.fonts.ready);
+    await page.close();
+
+    return visit;
+};
+
+const measureShifts = async (visit, name) => {
+    const page = await visit.newPage();
 
     await page.addInitScript(recordShifts);
     await page.goto(`${site.server.address}/${name}`);
@@ -71,13 +83,17 @@ test("nothing jumps while a page loads and scrolls", async () => {
     const faults = [];
 
     for (const viewport of [PHONE, DESKTOP]) {
+        const visit = await openVisit(viewport);
+
         for (const name of PAGES) {
-            const score = await measureShifts(name, viewport);
+            const score = await measureShifts(visit, name);
 
             if (score > LARGEST_SHIFT) {
                 faults.push(`${name} at ${viewport.width} shifts by ${score.toFixed(3)}`);
             }
         }
+
+        await visit.close();
     }
 
     assert.deepEqual(faults, []);
