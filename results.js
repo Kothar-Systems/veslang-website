@@ -42,7 +42,7 @@
   });
   fill(selects.language, names.map(function (name) { return [name, name]; }));
 
-  var names = ["Program", "Platform", "Language", "Build", "Bytes", "Work", "Against the best"];
+  var names = ["Program", "Platform", "Language", "Build", "Bytes", "Work", "Vs the best"];
 
   function cell(row, text, kind) {
     var td = document.createElement("td");

@@ -162,7 +162,7 @@ def size_table():
 def since_table():
     return table_of(
         six_platforms(),
-        [("Our first compiler", "Ves", "release"), ("Version 6", "Ves", "version 6")],
+        [("First compiler", "Ves", "release"), ("Version 6", "Ves", "version 6")],
     )
 
 
@@ -329,24 +329,23 @@ def math_c_faster():
     return f"{sum(unit[title] < ves[title] for title in unit)} of the {len(unit)}"
 
 
-def math_functions():
-    """One row for each function on x86-64, with the wrong answers and inputs of each library."""
+def math_functions(titles=()):
+    """One row for each function on x86-64, with the inputs and the wrong answers of each library."""
     rows = math_judged()
-    kinds = sorted({math_kind(r) for r in rows}, key=lambda kind: (kind != "Ves", kind))
-    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
-    heads = [kind.split(",")[0] for kind in kinds]
-    out += [f'<th class="num">{head}, missed</th><th class="num">Inputs</th>' for head in heads]
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
+    out.append("<th>In C</th>")
+    out += [f'<th class="num">{head}</th>' for head in ("Inputs", "Ves, missed", "C, missed")]
     out.append("</tr>")
-    for title in dict.fromkeys(r["title"] for r in rows):
-        here = {math_kind(r): r for r in rows if r["title"] == title}
-        low = min(r["wrong"] / r["inputs"] for r in here.values())
-        call = next((r["call"] for r in here.values() if "call" in r), "")
-        out.append(f"<tr><td>{title}</td><td class='num call'>{call}</td>")
-        for kind in kinds:
-            r = here.get(kind)
-            mark = "num low" if r and r["wrong"] / r["inputs"] == low else "num"
-            wrong, inputs = (number(r["wrong"]), number(r["inputs"])) if r else ("", "")
-            out.append(f'<td class="{mark}">{wrong}</td><td class="num">{inputs}</td>')
+    for title in titles or dict.fromkeys(r["title"] for r in rows):
+        here = {r["language"]: r for r in rows if r["title"] == title}
+        wrong = {name: r["wrong"] for name, r in here.items()}
+        out.append(
+            f'<tr><td>{title}</td><td class="num call">{here["C"]["call"]}</td>'
+            f'<td class="num">{number(here["Ves"]["inputs"])}</td>'
+        )
+        for name in ("Ves", "C"):
+            low = " low" if wrong[name] == min(wrong.values()) else ""
+            out.append(f'<td class="num{low}">{number(wrong[name])}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
 
@@ -372,18 +371,7 @@ def math_work():
 
 def math_few():
     """Four functions with the inputs where Ves and C miss the closest number."""
-    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
-    out.append('<th class="num">Ves, missed</th><th class="num">C, missed</th>')
-    out.append('<th class="num">Inputs</th></tr>')
-    for title in ("Sine", "Cosine", "e to the power x", "Natural logarithm"):
-        rows = {r["language"]: r for r in math_judged() if r["title"] == title}
-        out.append(
-            f'<tr><td>{title}</td><td class="num call">{rows["C"]["call"]}</td>'
-            f'<td class="num low">{number(rows["Ves"]["wrong"])}</td>'
-            f'<td class="num">{number(rows["C"]["wrong"])}</td>'
-            f'<td class="num">{number(rows["Ves"]["inputs"])}</td></tr>'
-        )
-    return "".join(out) + "</table></div>"
+    return math_functions(("Sine", "Cosine", "e to the power x", "Natural logarithm"))
 
 
 CLUSTER = rows_of("cluster/cluster.json")

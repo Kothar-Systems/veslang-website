@@ -2440,6 +2440,15 @@ b.builds {
         border: 0;
     }
 
+    .figures tr:has(td:nth-child(3):last-child) td:not(:first-child),
+    .figures:not(.four) tr:has(td:nth-child(5):last-child) td:not(:first-child) {
+        flex-basis: calc((100% - 12px) / 2);
+    }
+
+    .figures tr:has(td:nth-child(8):last-child) td:not(:first-child) {
+        flex-basis: calc((100% - 36px) / 4);
+    }
+
     .figures td:first-child {
         flex-basis: 100%;
         width: auto;
