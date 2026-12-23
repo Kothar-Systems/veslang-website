@@ -45,7 +45,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preload" href="{up}fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}{style}">
 </head>
 <body class="page-{kind}">
 <a class="skip" href="#main">Skip to the text</a>
@@ -561,15 +561,23 @@ def labelled(body):
     return re.sub(r'<table(?: class="figures(?: four)?")?>.*?</table>', table, body, flags=re.S)
 
 
+def stamped(name):
+    """The file with a mark of its content, so a browser never pairs a page with an older copy."""
+    return f"{name}?v={hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]}"
+
+
 def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     head = HEAD.format(
         title=html.escape(title), kind=kind, nav=site_nav(current, up), up=up,
-        about=html.escape(about),
+        about=html.escape(about), style=stamped("style.css"),
     )
     foot = FOOT.format(up=up)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
-    tags = "".join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
+    index = f' data-index="{up}{stamped("search.js")}"' if "guide.js" in scripts else ""
+    tags = "".join(
+        f'<script src="{up}{stamped(name)}"{index} defer></script>\n' for name in scripts
+    )
     return head + labelled(body) + tags + foot
 
 
@@ -801,10 +809,10 @@ def write_benchmarks():
 
 def main():
     groups = contents()
-    write_guide(groups)
     write_search(groups)
-    write_pages(groups)
+    write_guide(groups)
     write_benchmarks()
+    write_pages(groups)
 
 
 if __name__ == "__main__":

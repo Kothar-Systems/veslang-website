@@ -4,6 +4,7 @@
   var toc = document.querySelector(".toc");
   var index = [];
   var asked = false;
+  var source = document.currentScript.dataset.index;
   var at = -1;
 
   if (window.matchMedia("(max-width: 800px)").matches) {
@@ -19,7 +20,7 @@
     if (asked) return;
     asked = true;
     var script = document.createElement("script");
-    script.src = "../search.js";
+    script.src = source;
     script.onload = function () {
       index = window.VES_INDEX;
       show();
