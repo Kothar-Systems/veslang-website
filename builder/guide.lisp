@@ -1,0 +1,84 @@
+;;;; The pages of the guide.
+
+(defpackage #:ves-website/builder/guide
+  (:use #:common-lisp)
+  (:import-from #:ves-website/builder/chapter
+                #:chapter-about #:chapter-body #:chapter-name #:chapter-sections #:chapter-title)
+  (:import-from #:ves-website/builder/files #:locate #:read-text #:write-text)
+  (:import-from #:ves-website/builder/frame #:frame-page)
+  (:import-from #:ves-website/builder/html #:element #:mark-code)
+  (:import-from #:ves-website/builder/texts #:fill-template #:join-lines)
+  (:export #:list-chapters #:write-guide))
+
+(in-package #:ves-website/builder/guide)
+
+(defparameter *scripts* '("guide_contents" "guide_tables" "copy"))
+(defparameter *page* (read-text (locate "builder/templates/guide_page.html")))
+
+(defun name-page (chapter)
+  (uiop:strcat (chapter-name chapter) ".html"))
+
+(defun list-section-links (chapter)
+  (list (string #\Newline)
+        (element "ul" nil
+                 (loop for (anchor . title) in (chapter-sections chapter)
+                       collect (element "li" nil
+                                        (element "a" (list :href (uiop:strcat "#" anchor))
+                                                 title))))))
+
+(defun make-contents-item (chapter current)
+  "The link to a chapter, with its sections under it where the reader is in it."
+  (let ((is-current (eq chapter current))
+        (has-sections (and (chapter-sections chapter)
+                           (string/= (chapter-name chapter) "errors"))))
+    (element "li" nil
+             (element "a"
+                      (list :href (name-page chapter) :aria-current (and is-current "page"))
+                      (chapter-title chapter))
+             (and is-current has-sections (list-section-links chapter)))))
+
+(defun make-contents (groups current)
+  "Every group of the guide, with only the one open that the reader is in."
+  (join-lines
+   (loop for (title . chapters) in groups
+         for items = (mapcar (lambda (chapter) (make-contents-item chapter current)) chapters)
+         collect (element "details" (list :open (and (member current chapters) t))
+                          (element "summary" nil title)
+                          (string #\Newline)
+                          (element "ul" nil (join-lines items))))))
+
+(defun make-turn-link (kind label chapter)
+  "The way to a chapter beside this one. The first and the last chapter lack one."
+  (if chapter
+      (element "a" (list :class kind :href (name-page chapter))
+               (element "span" nil label)
+               (chapter-title chapter))
+      "<span></span>"))
+
+(defun make-guide-body (groups chapter previous-chapter next-chapter)
+  (fill-template *page*
+                 (list :contents (make-contents groups chapter)
+                       :title (chapter-title chapter)
+                       :about (mark-code (chapter-about chapter))
+                       :body (chapter-body chapter)
+                       :previous-link (make-turn-link "prev" "Previous" previous-chapter)
+                       :next-link (make-turn-link "next" "Next" next-chapter))))
+
+(defun list-chapters (groups)
+  (loop for (nil . chapters) in groups
+        append chapters))
+
+(defun write-guide (groups)
+  (loop with chapters = (list-chapters groups)
+        for chapter in chapters
+        for previous-chapter in (cons nil chapters)
+        for next-chapter in (append (rest chapters) '(nil))
+        for body = (make-guide-body groups chapter previous-chapter next-chapter)
+        do (write-text (locate "guide/" (name-page chapter))
+                       (frame-page body
+                                   :title (format nil "~a, Ves guide" (chapter-title chapter))
+                                   :kind "guide"
+                                   :menu-name "guide"
+                                   :path-to-root "../"
+                                   :about (chapter-about chapter)
+                                   :scripts *scripts*))))

@@ -1,0 +1,62 @@
+[
+ {
+  "name": "crc32",
+  "title": "CRC-32",
+  "about": "Checks 256 bytes, four bits at a time. Zip files and Ethernet frames carry this check."
+ },
+ {
+  "name": "sha256",
+  "title": "SHA-256",
+  "about": "Hashes a 32 byte digest over and over. Secure boot uses it to check that nobody changed the firmware."
+ },
+ {
+  "name": "aes128",
+  "title": "AES-128",
+  "about": "Encrypts a 16 byte block, with the S-box as its only table. Bluetooth and Zigbee radios use it."
+ },
+ {
+  "name": "chacha20",
+  "title": "ChaCha20",
+  "about": "Makes a 64 byte block of key stream. It's the cipher you pick when the chip has no AES hardware."
+ },
+ {
+  "name": "fir",
+  "title": "FIR filter",
+  "about": "Runs 64 samples through 16 taps in 16 bit fixed point. It cleans up what a sensor reads."
+ },
+ {
+  "name": "matrix",
+  "title": "Matrix product",
+  "about": "Multiplies two 6 by 6 matrices in 16.16 fixed point, the size a Kalman filter needs to track position and speed."
+ },
+ {
+  "name": "heapsort",
+  "title": "Heapsort",
+  "about": "Sorts 128 numbers with no recursion and no extra memory, so the time it takes has a limit."
+ },
+ {
+  "name": "ipv4",
+  "title": "IPv4 headers",
+  "about": "Checks and forwards eight packet headers: version, length, checksum and time to live."
+ },
+ {
+  "name": "cobs",
+  "title": "COBS framing",
+  "about": "Packs 128 bytes so they can go down a serial line, then unpacks them. It trusts the frame, so it is no receiver for a line with noise."
+ },
+ {
+  "name": "ccsds",
+  "title": "Space packets",
+  "about": "Builds a CCSDS telemetry packet with a CRC-16 and checks it at the other end. Spacecraft send their data home in these."
+ },
+ {
+  "name": "pid",
+  "title": "PID loop",
+  "about": "Runs 100 steps of a loop that drives a motor to a position."
+ },
+ {
+  "name": "cordic",
+  "title": "CORDIC",
+  "about": "Works out 16 sines with shifts and adds, for chips with no floating point. Each is right to six digits."
+ }
+]

@@ -4,22 +4,20 @@ The site of the Ves language: https://kothar-systems.github.io/veslang-website/
 
 ## Install
 
-It needs Python 3.11 or later and one package:
-
-```sh
-pip install markdown==3.7
-```
+It needs [SBCL](https://www.sbcl.org/) and [Quicklisp](https://www.quicklisp.org/beta/). Quicklisp
+fetches the libraries that `ves-website.asd` names.
 
 ## Example
 
-Change a text in `pages/` or `guide/`, build the site and look at it:
+Change a text in `pages/` or `guide/`, build the site and open it:
 
 ```sh
-python3 make.py
-python3 -m http.server
+sbcl --script site.lisp
+xdg-open index.html
 ```
 
-A push to `main` goes live.
+`sbcl --script site.lisp tools/check` runs a check instead. Each file in `tools/`, `cases/` and
+`bench/` that has a function `main` runs this way. A push to `main` goes live.
 
 ## Licences
 

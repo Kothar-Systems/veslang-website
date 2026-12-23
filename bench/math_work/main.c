@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-/* CALL comes from measure.py and names its input x. */
+/* CALL comes from measure.lisp and names its input x. */
 __attribute__((noinline)) static float call_function(float x)
 {
     return CALL;

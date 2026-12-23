@@ -1,8 +1,8 @@
 # Styles, scripts, fonts and pictures
 
-`make.py` writes `style.css` from the files in `styles/`, and `search_data.js` and `results_data.js`
+`site.lisp` writes `style.css` from the files in `styles/`, and `search_data.js` and `results_data.js`
 in `scripts/`. The other scripts are written by hand. `fonts/` holds Geist Serif, Roboto and IBM Plex
-Mono with their licences, and `tools/logo.py` draws the marks in `logo/`.
+Mono with their licences, and `tools/logo.lisp` draws the marks in `logo/`.
 
 ## Pictures
 

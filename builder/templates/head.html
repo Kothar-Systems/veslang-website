@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="{about}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>{title}</title>
+<link rel="icon" href="{root}web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{root}web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="preload" href="{root}web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}{style}">
+</head>
+<body class="page-{kind}">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="{root}index.html"><img src="{root}web/logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
+{menu}
+</nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
+</div>
+</header>
+<dialog id="site-search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>

@@ -1,0 +1,8 @@
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        Linux::write_bytes(out, "Hello\n")
+        Linux::exit(0)
+    }
+}

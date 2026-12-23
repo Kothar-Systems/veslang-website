@@ -1,0 +1,8 @@
+reactor Printer {
+    owns out: Stdout = stdout
+
+    on start {
+        shown(out)
+        Linux::exit(0)
+    }
+}

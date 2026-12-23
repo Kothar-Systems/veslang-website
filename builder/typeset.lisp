@@ -1,0 +1,78 @@
+;;;; Curly quotes, and numbers that stay on one line with their unit, outside of code.
+
+(defpackage #:ves-website/builder/typeset
+  (:use #:common-lisp)
+  (:import-from #:cl-ppcre #:create-scanner #:regex-replace-all #:scan-to-strings)
+  (:import-from #:ves-website/builder/matches #:split-around)
+  (:import-from #:ves-website/builder/texts
+                #:ends-with #:join-texts #:replace-text #:split-words #:starts-with)
+  (:export #:typeset))
+
+(in-package #:ves-website/builder/typeset)
+
+(defparameter *code* '("pre" "code" "script" "style" "svg"))
+(defparameter *blocks* '("p" "li" "td" "th" "div" "dd" "dt" "h1" "h2" "h3"))
+(defparameter *units* "%|ns|µs|ms|s|min|bytes|KB|MB|GB|Hz|MHz|km|rpm|cycles|instr\\.")
+(defparameter *measure* (create-scanner (format nil "(\\d) (?=(?:~a)(?![\\w-]))" *units*)))
+(defparameter *joined-measure* (format nil "\\1~c" (code-char 160)))
+
+(defun is-quote-open (letter-before)
+  "NIL stands for the start of a block."
+  (or (null letter-before)
+      (find letter-before "([")
+      (null (split-words (string letter-before)))))
+
+(defun curl-quote (letter letter-before)
+  (let ((is-open (is-quote-open letter-before)))
+    (case letter
+      (#\' (if is-open #\‘ #\’))
+      (#\" (if is-open #\“ #\”))
+      (t letter))))
+
+(defun curl-quotes (text letter-before)
+  (let ((plain-text (replace-text (replace-text text "&#x27;" "'") "&quot;" "\"")))
+    (map 'string
+         (lambda (letter)
+           (setf letter-before (curl-quote letter letter-before)))
+         plain-text)))
+
+(defun join-measures (text)
+  (regex-replace-all *measure* text *joined-measure*))
+
+(defun read-tag-name (tag)
+  (string-downcase (aref (nth-value 1 (scan-to-strings "^</?\\s*([a-zA-Z0-9]*)" tag)) 0)))
+
+(defun is-one-of (names name)
+  (member name names :test #'string=))
+
+(defun update-open-code (open-code tag)
+  "Gives the elements with code that are open behind a tag, the innermost first."
+  (let ((name (read-tag-name tag)))
+    (cond ((not (is-one-of *code* name)) open-code)
+          ((starts-with "</" tag) (rest open-code))
+          ((ends-with "/>" tag) open-code)
+          (t (cons name open-code)))))
+
+(defun find-letter-before (tag letter-before)
+  "The letter that decides the way of a quote right behind the tag."
+  (let ((name (read-tag-name tag)))
+    (cond ((is-one-of *blocks* name) nil)
+          ((and (is-one-of *code* name) (starts-with "</" tag)) #\x)
+          (t letter-before))))
+
+(defun typeset (page)
+  (let ((open-code '())
+        (letter-before nil))
+    (flet ((typeset-piece (piece)
+             (cond ((starts-with "<" piece)
+                    (setf open-code (update-open-code open-code piece)
+                          letter-before (find-letter-before piece letter-before))
+                    piece)
+
+                   (open-code piece)
+
+                   (t
+                    (let ((text (join-measures (curl-quotes piece letter-before))))
+                      (setf letter-before (char text (1- (length text))))
+                      text)))))
+      (join-texts "" (mapcar #'typeset-piece (split-around "<[^>]+>" page))))))

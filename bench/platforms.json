@@ -1,0 +1,548 @@
+[
+ {
+  "name": "x86-64",
+  "ves": "x86_64-linux-pc",
+  "rust": "x86_64-unknown-linux-gnu",
+  "rust_cpu": "",
+  "clang": "x86_64-linux-gnu",
+  "c_tools": "",
+  "ada_tools": "",
+  "flags": [],
+  "machine": [],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "x86-32",
+  "ves": "x86_32-linux-pc",
+  "rust": "i686-unknown-linux-gnu",
+  "rust_cpu": "",
+  "clang": "i686-linux-gnu",
+  "c_tools": "",
+  "ada_tools": "",
+  "flags": [
+   "-m32",
+   "-march=i686"
+  ],
+  "machine": [],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "aarch64",
+  "ves": "aarch64-linux-qemu_virt",
+  "rust": "aarch64-unknown-linux-gnu",
+  "rust_cpu": "",
+  "clang": "aarch64-linux-gnu",
+  "c_tools": "aarch64-linux-gnu-",
+  "ada_tools": "aarch64-linux-gnu-",
+  "flags": [],
+  "machine": [
+   "qemu-aarch64"
+  ],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "arm",
+  "ves": "thumb-linux-qemu_virt",
+  "rust": "thumbv7a-none-eabi",
+  "rust_cpu": "",
+  "clang": "armv7a-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-march=armv7-a",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-arm"
+  ],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "riscv64",
+  "ves": "riscv64-linux-qemu_virt",
+  "rust": "riscv64gc-unknown-none-elf",
+  "rust_cpu": "",
+  "clang": "riscv64",
+  "c_tools": "riscv64-unknown-elf-",
+  "ada_tools": "GNAT/riscv64-elf/bin/riscv64-elf-",
+  "flags": [
+   "-march=rv64gc",
+   "-mabi=lp64d",
+   "-mcmodel=medany"
+  ],
+  "machine": [
+   "qemu-riscv64"
+  ],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "riscv32",
+  "ves": "riscv32-linux-qemu_virt",
+  "rust": "riscv32imac-unknown-none-elf",
+  "rust_cpu": "",
+  "clang": "riscv32",
+  "c_tools": "riscv64-unknown-elf-",
+  "ada_tools": "GNAT/riscv64-elf/bin/riscv64-elf-",
+  "flags": [
+   "-march=rv32imac_zicsr",
+   "-mabi=ilp32",
+   "-mcmodel=medany"
+  ],
+  "machine": [
+   "qemu-riscv32"
+  ],
+  "memory": null,
+  "defines": [
+   "LINUX"
+  ]
+ },
+ {
+  "name": "microbit",
+  "ves": "thumb-bare-microbit",
+  "rust": "thumbv6m-none-eabi",
+  "rust_cpu": "cortex-m0",
+  "clang": "thumbv6m-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-m0",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "microbit"
+  ],
+  "memory": [
+   0,
+   536870912,
+   536887296
+  ],
+  "defines": [
+   "NRF51"
+  ]
+ },
+ {
+  "name": "stm32f100",
+  "ves": "thumb-bare-stm32f100",
+  "rust": "thumbv7m-none-eabi",
+  "rust_cpu": "cortex-m3",
+  "clang": "thumbv7m-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-m3",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "stm32vldiscovery"
+  ],
+  "memory": [
+   134217728,
+   536870912,
+   536879104
+  ],
+  "defines": [
+   "STM32F1"
+  ]
+ },
+ {
+  "name": "stm32f405",
+  "ves": "thumb-bare-stm32f405",
+  "rust": "thumbv7em-none-eabi",
+  "rust_cpu": "cortex-m4",
+  "clang": "thumbv7em-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-m4",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "olimex-stm32-h405"
+  ],
+  "memory": [
+   134217728,
+   536870912,
+   537001984
+  ],
+  "defines": [
+   "STM32F4"
+  ]
+ },
+ {
+  "name": "an505",
+  "ves": "thumb-bare-mps2_an505",
+  "rust": "thumbv8m.main-none-eabi",
+  "rust_cpu": "cortex-m33",
+  "clang": "thumbv8m.main-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-m33",
+   "-mfloat-abi=soft",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "mps2-an505"
+  ],
+  "memory": [
+   268435456,
+   939524096,
+   941621248
+  ],
+  "defines": [
+   "CMSDK=0x50200000"
+  ]
+ },
+ {
+  "name": "an547",
+  "ves": "thumb-bare-mps3_an547",
+  "rust": "thumbv8m.main-none-eabi",
+  "rust_cpu": "cortex-m33",
+  "clang": "thumbv8m.main-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-m55+nomve",
+   "-mfloat-abi=soft",
+   "-mthumb"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "mps3-an547"
+  ],
+  "memory": [
+   268435456,
+   805306368,
+   805437440
+  ],
+  "defines": [
+   "CMSDK=0x59303000"
+  ]
+ },
+ {
+  "name": "an536",
+  "ves": "thumb-bare-mps3_an536",
+  "rust": "thumbv8r-none-eabihf",
+  "rust_cpu": "",
+  "clang": "thumbv8r-none-eabihf",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-r52",
+   "-mfloat-abi=hard",
+   "-mthumb",
+   "-mno-unaligned-access"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "mps3-an536"
+  ],
+  "memory": [
+   536870912,
+   541065216,
+   545259520
+  ],
+  "defines": [
+   "CMSDK=0xE7C00000",
+   "FPU"
+  ]
+ },
+ {
+  "name": "raspi2",
+  "ves": "thumb-bare-raspi2",
+  "rust": "thumbv7a-none-eabi",
+  "rust_cpu": "cortex-a7",
+  "clang": "thumbv7a-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-a7",
+   "-mfloat-abi=soft",
+   "-mthumb",
+   "-mno-unaligned-access"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "raspi2b"
+  ],
+  "memory": [
+   65536,
+   1048576,
+   134217728
+  ],
+  "defines": [
+   "PL011=0x3F201000",
+   "RASPI=0x3F200000"
+  ]
+ },
+ {
+  "name": "zynq",
+  "ves": "thumb-bare-zynq",
+  "rust": "thumbv7a-none-eabi",
+  "rust_cpu": "cortex-a9",
+  "clang": "thumbv7a-none-eabi",
+  "c_tools": "arm-none-eabi-",
+  "ada_tools": "GNAT/arm-elf/bin/arm-eabi-",
+  "flags": [
+   "-mcpu=cortex-a9",
+   "-mfloat-abi=soft",
+   "-mthumb",
+   "-mno-unaligned-access"
+  ],
+  "machine": [
+   "qemu-system-arm",
+   "-semihosting",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "xilinx-zynq-a9"
+  ],
+  "memory": [
+   1048576,
+   2097152,
+   134217728
+  ],
+  "defines": [
+   "CADENCE=0xE0000000"
+  ]
+ },
+ {
+  "name": "raspi4",
+  "ves": "aarch64-bare-raspi4",
+  "rust": "aarch64-unknown-none-softfloat",
+  "rust_cpu": "",
+  "clang": "aarch64-none-elf",
+  "c_tools": "aarch64-linux-gnu-",
+  "ada_tools": "aarch64-linux-gnu-",
+  "flags": [
+   "-mcpu=cortex-a72",
+   "-mstrict-align",
+   "-mgeneral-regs-only"
+  ],
+  "machine": [
+   "qemu-system-aarch64",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "raspi4b"
+  ],
+  "memory": [
+   524288,
+   1048576,
+   134217728
+  ],
+  "defines": [
+   "PL011=0xFE201000",
+   "RASPI=0xFE200000"
+  ]
+ },
+ {
+  "name": "sifive",
+  "ves": "riscv32-bare-sifive_e",
+  "rust": "riscv32imac-unknown-none-elf",
+  "rust_cpu": "",
+  "clang": "riscv32",
+  "c_tools": "riscv64-unknown-elf-",
+  "ada_tools": "GNAT/riscv64-elf/bin/riscv64-elf-",
+  "flags": [
+   "-march=rv32imac_zicsr",
+   "-mabi=ilp32",
+   "-mcmodel=medany"
+  ],
+  "machine": [
+   "qemu-system-riscv32",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "sifive_e"
+  ],
+  "memory": [
+   541065216,
+   2147483648,
+   2147500032
+  ],
+  "defines": [
+   "SIFIVE"
+  ]
+ },
+ {
+  "name": "rv64",
+  "ves": "riscv64-bare-qemu_virt",
+  "rust": "riscv64gc-unknown-none-elf",
+  "rust_cpu": "",
+  "clang": "riscv64",
+  "c_tools": "riscv64-unknown-elf-",
+  "ada_tools": "GNAT/riscv64-elf/bin/riscv64-elf-",
+  "flags": [
+   "-march=rv64gc",
+   "-mabi=lp64d",
+   "-mcmodel=medany"
+  ],
+  "machine": [
+   "qemu-system-riscv64",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-bios",
+   "none",
+   "-M",
+   "virt"
+  ],
+  "memory": [
+   2147483648,
+   2148532224,
+   2149580800
+  ],
+  "defines": [
+   "NS16550=0x10000000"
+  ]
+ },
+ {
+  "name": "uno",
+  "ves": "avr-bare-atmega328p",
+  "rust": "avr-none",
+  "rust_cpu": "atmega328p",
+  "clang": "",
+  "c_tools": "avr-",
+  "ada_tools": "GNAT/avr-elf/bin/avr-",
+  "flags": [
+   "-mmcu=atmega328p"
+  ],
+  "machine": [
+   "qemu-system-avr",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "uno"
+  ],
+  "memory": [
+   0,
+   8388864,
+   8390911
+  ],
+  "defines": []
+ },
+ {
+  "name": "mega",
+  "ves": "avr-bare-atmega2560",
+  "rust": "avr-none",
+  "rust_cpu": "atmega2560",
+  "clang": "",
+  "c_tools": "avr-",
+  "ada_tools": "GNAT/avr-elf/bin/avr-",
+  "flags": [
+   "-mmcu=atmega2560"
+  ],
+  "machine": [
+   "qemu-system-avr",
+   "-display",
+   "none",
+   "-monitor",
+   "none",
+   "-serial",
+   "stdio",
+   "-M",
+   "mega"
+  ],
+  "memory": [
+   0,
+   8389120,
+   8397311
+  ],
+  "defines": []
+ }
+]

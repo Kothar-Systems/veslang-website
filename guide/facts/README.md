@@ -1,6 +1,6 @@
 # Tried sentences
 
-Each file holds sentences of one chapter with a program for each. `tools/facts.py` runs them.
+Each file holds sentences of one chapter with a program for each. `tools/facts.lisp` runs them.
 
 ```text
 === The sentence, word for word.
