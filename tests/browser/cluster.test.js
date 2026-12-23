@@ -22,6 +22,7 @@ test("a second board takes over the motor", async () => {
         "Board 0 lost its power.",
         "after 450 ms Board 1 drives the motor now.",
     ]);
+
     assert.deepEqual(await readTexts(page, ".load"), [
         "no power",
         "busy 80 % of the time",

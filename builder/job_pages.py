@@ -16,6 +16,7 @@ SOURCES = [
     ("Ves", "six.ves", "ves"), ("C", "{job}.c", "c"), ("C++", "{job}.cpp", "cpp"),
     ("Rust", "{job}.rs", "rust"), ("Ada", "{job}.adb", "ada"),
 ]
+
 CHECKS = {
     "crc32": "Python's zlib gives the same answers.",
     "sha256": "Python's hashlib gives the same answers.",
@@ -24,6 +25,7 @@ CHECKS = {
     "no table.",
     "chacha20": "The first block is the test vector of RFC 8439.",
 }
+
 COMMON_CHECK = "A separate Python version gives the same answers."
 PAGE = """<main id="main" class="wrap plain">
 <p class="back"><a href="../benchmarks.html">Benchmarks</a></p>
@@ -78,6 +80,7 @@ def make_job_body(job):
         make_tab("code", number, label, is_open=(number == 1))
         for number, label in enumerate(labels, 1)
     ]
+
     panes = [make_source_pane(job, file_name, language) for _, file_name, language in SOURCES]
 
     return PAGE.format(
@@ -107,4 +110,5 @@ def write_job_pages():
             about,
             ("race", "copy"),
         )
+
         (ROOT / "results" / f"{job}.html").write_text(page)

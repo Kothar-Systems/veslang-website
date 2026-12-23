@@ -12,6 +12,7 @@ const PAGES = [...MAIN_PAGES, "guide/dma.html", "results/pid.html"];
 
 const findTabFaults = () => {
     const findHeight = () => document.documentElement.scrollHeight;
+
     const firstHeight = findHeight();
     const faults = [];
 

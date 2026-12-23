@@ -16,12 +16,14 @@ FOREIGN_LANGUAGES = {
     "rust": foreign_languages.RUST,
     "ada": foreign_languages.ADA,
 }
+
 LINE_RENDERERS = {
     "asm": assembly.render_line,
     "sh": render_command,
     "out": render_output,
     "grammar": render_rule_line,
 }
+
 MOST_OPEN_LINES = 28
 
 

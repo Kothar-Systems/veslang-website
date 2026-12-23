@@ -15,8 +15,10 @@ TITLES = {
     "works": "What works in Ves",
     "math": "The math library of Ves",
 }
+
 SKY = ("motion", "webgl", "stars")
 SCENES = ("films", "scenes")
+
 SCRIPTS = {
     "index": (*SKY, "globe", *SCENES, "readings", "renew"),
     "why": (*SKY, *SCENES, "renew", "copy"),

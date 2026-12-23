@@ -6,6 +6,7 @@ from builder.words import make_slug, mark_code
 from builder.works_groups import NOT_THERE, WORKS, group_parts
 
 PART_ANCHORS = {"Lost updates": "gap", "Journals": "journals"}
+
 PART_KINDS = {
     "all": lambda row: True,
     "whole": lambda row: not row["missing"],

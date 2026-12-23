@@ -14,6 +14,7 @@ from builder.words import make_slug
 
 OPENING = re.compile(r"# (.*)\n> (.*)\n")
 SECTION_HEADING = re.compile(r"<h2>(.*?)</h2>")
+
 INDEX_TABLE = re.compile(
     r"<table>(?=\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>(?:Chapter|Example)</th>\s*</tr>)",
     re.S,

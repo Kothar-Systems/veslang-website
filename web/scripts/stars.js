@@ -82,6 +82,7 @@
     const TALL_PLANET = [[0.524, 0.408, 0.2, 0.148], [0.524, 0.396, 0.464, 0.106]];
 
     const findUniform = (name) => gl.getUniformLocation(program, name);
+
     const uniforms = {
         turn: findUniform("turn"),
         lean: findUniform("lean"),
@@ -117,6 +118,7 @@
             Math.sin(up),
             Math.cos(up) * Math.sin(right),
         ];
+
         const size = Math.max(0.8, 3.4 - magnitude * 0.46);
         const light = Math.max(0.3, Math.min(1, 1.2 - magnitude * 0.15));
 

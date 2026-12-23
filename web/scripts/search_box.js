@@ -35,6 +35,7 @@
             makeElement("i", row.page),
             makeElement("span", cutText(row.text, words)),
         );
+
         item.append(link);
 
         return item;

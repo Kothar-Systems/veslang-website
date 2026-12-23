@@ -13,11 +13,13 @@ FAST_BUILDS = [
     ("Clang -O3", "C", "Clang -O3"), ("C++ -O2", "C++", "GCC -O2"),
     ("Rust", "Rust", "opt-level=3"), ("Ada", "Ada", "GNAT -O2"),
 ]
+
 SMALL_BUILDS = [
     ("Ves", "Ves", "version 6"), ("GCC -Os", "C", "GCC -Os"), ("GCC -O2", "C", "GCC -O2"),
     ("Clang -Oz", "C", "Clang -Oz"), ("C++ -Os", "C++", "GCC -Os"),
     ("Rust", "Rust", "opt-level=z"), ("Ada", "Ada", "GNAT -Os"),
 ]
+
 VES_BUILDS = [("First compiler", "Ves", "release"), ("Version 6", "Ves", "version 6")]
 
 
@@ -69,6 +71,7 @@ def make_size_cells(platform):
         sum(map(count_bytes, pick_rows(platform=platform, language=language, mode=mode)))
         for _, language, mode in SMALL_BUILDS
     ]
+
     least = min(totals)
 
     return "".join(make_figure_cell(format_bytes(total), total == least) for total in totals)

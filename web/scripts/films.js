@@ -73,6 +73,7 @@
     const nearWatcher = new IntersectionObserver(
         (entries) => entries.forEach(noteNear), { rootMargin: "25%" },
     );
+
     const coverWatcher = new IntersectionObserver(
         (entries) => entries.forEach(noteCover), { threshold: [0.9, 0.995, 1] },
     );

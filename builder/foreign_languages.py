@@ -8,21 +8,25 @@ C_KEYWORDS = set(
     "static const volatile unsigned int char void return if else while for struct switch case "
     "break default enum typedef long extern sizeof do".split()
 )
+
 CPP_KEYWORDS = set(
     "static const constexpr volatile unsigned int char bool void return if else while for "
     "struct class switch case break default enum typedef long extern sizeof template typename "
     "auto public private explicit operator static_cast reinterpret_cast static_assert true false "
     "this using namespace".split()
 )
+
 RUST_KEYWORDS = set(
     "fn let mut const pub extern for in if else while loop match return break impl struct "
     "enum use self Self as true false unsafe static type where move ref".split()
 )
+
 ADA_KEYWORDS = set(
     "package body is begin end procedure function return type array range of constant for "
     "loop in reverse while if then elsif else exit when and or xor not mod with use pragma others "
     "out new subtype".split()
 )
+
 C_COMMENT = r"//.*|/\*.*?\*/"
 C_NUMBER = r"\b0x[0-9A-Fa-f_]+u?\b|\b\d[\d_]*(?:[iu]\d+)?\b"
 C_DIRECTIVE = r"(?P<kw>^\s*#\w+)"
@@ -61,11 +65,13 @@ def is_ada_type(name):
 
 C = Language(C_KEYWORDS, compile_token_pattern(C_COMMENT, C_NUMBER), is_c_type)
 CPP = Language(CPP_KEYWORDS, compile_token_pattern(C_COMMENT, C_NUMBER), is_c_type)
+
 RUST = Language(
     RUST_KEYWORDS,
     compile_token_pattern(r"//.*", C_NUMBER, r"(?P<mark>#!?\[[^\]]*\])"),
     is_rust_type,
 )
+
 ADA = Language(
     ADA_KEYWORDS,
     compile_token_pattern(r"--.*", r"\b\d[\d_]*(?:#[0-9A-Fa-f_]+#)?\b"),

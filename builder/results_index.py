@@ -14,6 +14,7 @@ MODES = {
     "opt-level=3": "rustc opt-level=3",
     "opt-level=z": "rustc opt-level=z",
 }
+
 SCRIPT = """\
 /* Written by make.py from bench/results.json. A row holds the places of the program, the
 platform and the build in the lists below, then bytes, work and how many times the best. */
@@ -76,10 +77,12 @@ def write_results_index():
         "kinds": [[language, MODES.get(mode, mode)] for language, mode in builds],
         "cycles": [platforms.index("uno"), platforms.index("mega")],
     }
+
     rows = sorted(make_result_rows(jobs, platforms, builds))
 
     script = SCRIPT.format(
         lists=write_short_json(lists).removesuffix("}"),
         rows=",\n".join(map(write_short_json, rows)),
     )
+
     (WEB / "scripts" / "results_data.js").write_text(script)

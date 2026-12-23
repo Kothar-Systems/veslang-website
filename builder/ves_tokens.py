@@ -8,20 +8,26 @@ KEYWORDS = set(
     "ret none never true false and or not as if change take copy ref untrusted secret atomic dma "
     "asm quote of per".split()
 )
+
 CLAUSE_WORDS = {"cycles", "touches"}
+
 BUILT_IN_TYPES = set(
     "u8 u16 u32 u64 i8 i16 i32 i64 usize isize bool text addr f32 f64 fraction16 fraction32 "
     "fixed32 vector3 fresh name code".split()
 )
+
 LAYOUT_WORDS = set(
     "at byte bit width read write acknowledge consume after big little length checksum".split()
 )
+
 CLAIMS = set(
     "public vectorized kernel unroll tile decreases cycles stack bytes energy naked region phase "
     "consteval align linear release zeroed little big priority gap overrun deadline output input "
     "analog interrupt pins".split()
 )
+
 CLAIM_VALUES = set("drop latest fault rising falling both before_dram".split())
+
 TOKEN = re.compile(
     r'(?P<doc>""")'
     r'|(?P<text>"[^"\n]*")'

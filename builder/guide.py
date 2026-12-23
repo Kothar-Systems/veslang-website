@@ -83,6 +83,7 @@ def make_guide_page(groups, chapter, previous_chapter, next_chapter):
         previous_link=make_turn_link("prev", "Previous", previous_chapter),
         next_link=make_turn_link("next", "Next", next_chapter),
     )
+
     title = f'{chapter["title"]}, Ves guide'
 
     return frame_page(title, "guide", "guide", body, "../", chapter["about"], SCRIPTS)

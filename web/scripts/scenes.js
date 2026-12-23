@@ -20,6 +20,7 @@
         const isOnPicture = scenes.some(
             (scene) => isUnderHeader(scene) && !scene.classList.contains("deep"),
         );
+
         const isCreditHidden = credit.getBoundingClientRect().top < header.offsetHeight;
 
         header.classList.toggle("over", scrollY > 80 && !isOnPicture);

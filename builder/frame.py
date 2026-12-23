@@ -102,11 +102,14 @@ rel="noopener">Contact</a>
 </body>
 </html>
 """
+
 ABOUT = (
     "Ves is a language for firmware, from watches to spacecraft. "
     "Thirteen bugs that C lets through, and what Ves says about each one."
 )
+
 STAR_CREDIT = '<p class="source">Stars: Yale Bright Star Catalogue</p>\n'
+
 MENU = [
     ("why", "why.html", "Why Ves"),
     ("benchmarks", "benchmarks.html", "Benchmarks"),
@@ -136,6 +139,7 @@ def frame_page(title, kind, current, body, path_to_root="", about=ABOUT, scripts
         about=html.escape(about),
         style=stamp_file("style.css"),
     )
+
     star_credit = STAR_CREDIT if 'id="stars"' in body else ""
     foot = FOOT.format(root=path_to_root, star_credit=star_credit)
 

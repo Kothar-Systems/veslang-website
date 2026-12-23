@@ -183,6 +183,7 @@ def make_text_row(job, rows):
     cells = "".join(
         make_figure_cell(format_steps(count), count == least_count) for count in counts
     )
+
     call = re.sub(r"[fu]\d\d", r"<code>\g<0></code>", job).replace("text to", "Text to")
 
     return f"<tr><td>{call}</td>{cells}</tr>"

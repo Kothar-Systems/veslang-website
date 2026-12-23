@@ -25,6 +25,7 @@ def make_cost_row(row):
         format_duration(row["cycles"]),
         add_unit(row["stack"], "bytes"),
     ]
+
     cells = "".join(f'<td class="num">{figure}</td>' for figure in figures)
 
     return f'<tr><td><code>{row["call"]}</code></td><td>{row["about"]}</td>{cells}</tr>'

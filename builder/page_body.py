@@ -6,6 +6,7 @@ FOLDING_TABLE = re.compile(
     r'<table(?: class="figures(?: four| calls)?")?>.*?</table>',
     re.S,
 )
+
 HEADING_CELL = re.compile(r"<th\b[^>]*>(.*?)</th>", re.S)
 TABLE_ROW = re.compile(r"<tr\b.*?</tr>", re.S)
 OUTSIDE_LINK = re.compile(r'<a\b[^>]*href="https?://[^>]*>')

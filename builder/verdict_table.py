@@ -18,7 +18,9 @@ BUGS = [
     ("watch", "why", "A light left on"),
     ("flags", "why", "Two operators in the wrong order"),
 ]
+
 LANGUAGES = {"C": "c", "C++": "cpp", "Rust": "rs", "Ada": "adb"}
+
 COUNT_WORDS = (
     "no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
     "eleven", "twelve", "thirteen",
@@ -33,6 +35,7 @@ def list_verdicts(case):
     verdicts = {
         language: TOOL_RESULTS[case][ending]["verdict"] for language, ending in LANGUAGES.items()
     }
+
     verdicts["Ves"] = "Won't build" if is_refused(case) else "Cleans up"
 
     return verdicts
