@@ -7,6 +7,9 @@ const GLOBES = {
     moon: { start: 0.02, gamma: 2.0, gain: 1.5, rim: [0, 0, 0], glow: [0, 0, 0] },
 };
 
+const fast = { failIfMajorPerformanceCaveat: true };
+const hasChip = Boolean(document.createElement("canvas").getContext("webgl", fast));
+
 const showGlobe = (canvas) => {
     const look = GLOBES[canvas.id];
     const gl = canvas.getContext("webgl", { antialias: true, premultipliedAlpha: true });
@@ -119,26 +122,26 @@ const showGlobe = (canvas) => {
         }
     };
 
-    const load = () => {
-        const picture = new Image();
-        picture.onload = () => {
-            gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
-            gl.generateMipmap(gl.TEXTURE_2D);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-            ready = true;
-            fit();
-            paint(0);
-            canvas.classList.add("ready");
+    /* The picture is unpacked away from the page, so scrolling stays smooth. */
+    const load = async () => {
+        const isBig = canvas.clientWidth * (devicePixelRatio || 1) > 900;
+        const answer = await fetch(isBig ? canvas.dataset.big : canvas.dataset.small);
+        const picture = await createImageBitmap(await answer.blob());
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        picture.close();
+        ready = true;
+        fit();
+        paint(0);
+        canvas.classList.add("ready");
 
-            if (!still.matches) {
-                requestAnimationFrame(tick);
-            }
-        };
-        const big = canvas.clientWidth * (devicePixelRatio || 1) > 900;
-        picture.src = big ? canvas.dataset.big : canvas.dataset.small;
+        if (hasChip && !still.matches) {
+            requestAnimationFrame(tick);
+        }
     };
 
     new IntersectionObserver((seen) => {
@@ -147,7 +150,7 @@ const showGlobe = (canvas) => {
         if (near && !ready && !canvas.dataset.asked) {
             canvas.dataset.asked = "yes";
             load();
-        } else if (near && ready && !running && !still.matches) {
+        } else if (near && ready && !running && hasChip && !still.matches) {
             requestAnimationFrame(tick);
         }
     }, { rootMargin: "60%" }).observe(canvas);

@@ -318,7 +318,8 @@ def highlight(source, language, marked=()):
         hit = " hit" if number in marked else ""
         inset = len(line) - len(line.lstrip(" "))
         style = f' style="--in: {inset}"' if inset else ""
-        out.append(f'<span class="ln{hit}"{style}>{render(line, state)}\n</span>')
+        carets = " carets" if set(line.strip()) == {"^"} else ""
+        out.append(f'<span class="ln{hit}{carets}"{style}>{render(line, state)}\n</span>')
 
     return "".join(out)
 
