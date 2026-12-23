@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the word, the seal and the favicon of Ves into logo/, all from Geist Serif."""
+"""Writes the word, the seal and the favicon of Ves into web/logo/, all from Geist Serif."""
 
 import math
 import pathlib
@@ -8,7 +8,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FONT = TTFont(ROOT / "fonts" / "GeistSerifVF.woff2")
+FONT = TTFont(ROOT / "web" / "fonts" / "GeistSerifVF.woff2")
 GLYPHS = FONT.getGlyphSet()
 CODES = FONT.getBestCmap()
 INK, GROUND = "#f4f5f2", "#07080a"
@@ -78,7 +78,7 @@ def word(ink):
 def write(name, inner, box):
     view = " ".join(num(b) for b in box)
     text = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}">{inner}</svg>\n'
-    (ROOT / "logo" / name).write_text(text)
+    (ROOT / "web" / "logo" / name).write_text(text)
 
 
 def main():

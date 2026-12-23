@@ -46,7 +46,7 @@ def main():
     found = list(rows(pathlib.Path(sys.argv[1]).read_text()))
     if not found:
         sys.exit("no table with the heads Part, Works on, Proven by and Missing")
-    edits = json.loads((ROOT / "works_edits.json").read_text())
+    edits = json.loads((ROOT / "data" / "works_edits.json").read_text())
     found = [row for row in found if not row["part"].startswith(MEASURED)]
     for row in found:
         for edit in edits:
@@ -60,7 +60,7 @@ def main():
     if raw:
         sys.exit("these parts hold notes of the compiler's team: " + "; ".join(raw))
     held = {"when": sys.argv[2], "rows": found}
-    (ROOT / "works.json").write_text(json.dumps(held, indent=1) + "\n")
+    (ROOT / "data" / "works.json").write_text(json.dumps(held, indent=1) + "\n")
     stale = [edit for edit in edits if "used" not in edit]
     for edit in stale:
         print("the report changed:", edit["part"][:60], "/", edit["field"])

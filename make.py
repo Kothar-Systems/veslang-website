@@ -6,14 +6,18 @@ import html
 import json
 import pathlib
 import re
+import sys
 
 import markdown
 
-import benchmarks
-from highlight import highlight
-import targets
-
 ROOT = pathlib.Path(__file__).resolve().parent
+WEB = ROOT / "web"
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import benchmarks  # noqa: E402
+from highlight import highlight  # noqa: E402
+import targets  # noqa: E402
 
 PAGES = [
     ("index", "", "Ves, the language for embedded systems"),
@@ -24,7 +28,7 @@ PAGES = [
     ("sponsor", "Sponsor", "Sponsor Ves"),
     ("results", "", "Every benchmark result of Ves"),
 ]
-if (ROOT / "works.json").exists():
+if (DATA / "works.json").exists():
     PAGES.append(("works", "", "What works in Ves"))
 if (ROOT / "bench" / "math.json").exists():
     PAGES.append(("math", "", "The math library of Ves"))
@@ -39,11 +43,11 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{about}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{about}">
-<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>{title}</title>
-<link rel="icon" href="{up}logo/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{up}fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{up}fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+<link rel="icon" href="{up}web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{up}web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="stylesheet" href="{up}{style}">
 </head>
@@ -51,7 +55,7 @@ crossorigin>
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top">
 <div class="wrap">
-<a class="brand" href="{up}index.html"><img src="{up}logo/ves-word.svg" alt="Ves" width="88"
+<a class="brand" href="{up}index.html"><img src="{up}web/logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
 {nav}
@@ -63,7 +67,7 @@ height="40"></a>
 FOOT = """<footer class="foot">
 <div class="wrap">
 <div>
-<img src="{up}logo/ves-seal.svg" alt="" width="150" height="150">
+<img src="{up}web/logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
 <nav aria-label="Ves">
@@ -322,7 +326,7 @@ def works_cell(text):
 
 def works_groups():
     """The rows of works.json by subject, each group with the parts that lack nothing first."""
-    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    rows = json.loads((DATA / "works.json").read_text())["rows"]
     held = {name: [] for name in [*WORKS_GROUPS, "Other parts", "Not there yet"]}
     for row in rows:
         homes = [
@@ -383,7 +387,7 @@ def works_list():
 
 
 def works_count(kind="all"):
-    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    rows = json.loads((DATA / "works.json").read_text())["rows"]
     kinds = {
         "all": rows,
         "whole": [row for row in rows if not row["missing"]],
@@ -395,7 +399,7 @@ def works_count(kind="all"):
 
 def works_figure():
     """The count of simulated power cuts, if the row on journals still gives it with 0 wrong."""
-    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    rows = json.loads((DATA / "works.json").read_text())["rows"]
     text = " ".join(row["proven by"] for row in rows if row["part"].startswith("Journals"))
     found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", text)
     if not found:
@@ -407,7 +411,7 @@ def works_figure():
 
 
 def works_when():
-    return json.loads((ROOT / "works.json").read_text())["when"]
+    return json.loads((DATA / "works.json").read_text())["when"]
 
 
 def verdict_table(here):
@@ -427,7 +431,7 @@ def verdict_table(here):
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
 
-LIBRARY = json.loads((ROOT / "library.json").read_text())
+LIBRARY = json.loads((DATA / "library.json").read_text())
 
 
 def library_families():
@@ -480,7 +484,7 @@ def library_names():
     return f'<div class="directory">{"".join(out)}</div>'
 
 
-CREDITS = json.loads((ROOT / "film" / "credits.json").read_text())
+CREDITS = json.loads((WEB / "film" / "credits.json").read_text())
 
 
 def by(name):
@@ -503,9 +507,9 @@ def refused():
 def film(name, about):
     return (
         f'<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" '
-        f'data-wide="film/{name}.mp4" data-tall="film/{name}-tall.mp4"></video>'
-        f'<picture><source media="(max-width: 800px)" srcset="film/{name}-tall.webp">'
-        f'<img src="film/{name}.webp" alt="{about}" loading="lazy"></picture></div>'
+        f'data-wide="web/film/{name}.mp4" data-tall="web/film/{name}-tall.mp4"></video>'
+        f'<picture><source media="(max-width: 800px)" srcset="web/film/{name}-tall.webp">'
+        f'<img src="web/film/{name}.webp" alt="{about}" loading="lazy"></picture></div>'
     )
 
 
@@ -635,7 +639,7 @@ def labelled(body):
 
 def stamped(name):
     """The file with a mark of its content, so a browser never pairs a page with an older copy."""
-    return f"{name}?v={hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]}"
+    return f"web/{name}?v={hashlib.sha1((WEB / name).read_bytes()).hexdigest()[:8]}"
 
 
 def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
@@ -736,7 +740,7 @@ def write_search(groups):
     for code, text in ERRORS.items():
         index.append(["Error codes", code, f"errors.html#{code}", text.replace("`", "")])
     rows = ",\n".join(json.dumps(row, ensure_ascii=False) for row in index)
-    (ROOT / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
+    (WEB / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
 
 
 def guide_list(groups):
@@ -838,7 +842,7 @@ def macro(match, groups):
     if words[0] == "by":
         return by(words[1])
     if words[0] == "mark":
-        return (ROOT / "logo" / words[1]).read_text().strip()
+        return (WEB / "logo" / words[1]).read_text().strip()
     opts = options(match.group(1))
     source = program(words[1], opts.get("lines"))
     title = opts.get("title", "").replace("_", " ")

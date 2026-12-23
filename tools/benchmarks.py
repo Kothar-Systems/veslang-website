@@ -8,7 +8,7 @@ import re
 
 from highlight import highlight
 
-ROOT = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 BENCH = ROOT / "bench"
 RESULTS = json.loads((BENCH / "results.json").read_text())
 
@@ -278,7 +278,7 @@ def write_index():
     }
     text = json.dumps(data, separators=(",", ":"))[:-1]
     body = ",\n".join(json.dumps(row, separators=(",", ":")) for row in sorted(rows))
-    (ROOT / "results-data.js").write_text(
+    (ROOT / "web" / "results-data.js").write_text(
         f"window.VES_RESULTS = {text},\"rows\":[\n{body}\n]}};\n"
     )
 

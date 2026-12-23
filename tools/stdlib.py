@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Reads the plan of the standard library and writes library.json for the pages that list it.
+"""Reads the plan of the standard library and writes data/library.json for the pages that list it.
 
 usage: python3 tools/stdlib.py VESLANG_FOLDER [--check]
 
 The plan is reports/Stdlib modules.md, with a table of names under each family. A page names a
 module as the last commit has it: by its planned name once that builds, by its older name until
 then. A name the commit lacks is being written when the working folder has a file for it, and
-planned otherwise. library_words.json holds functions, links and plainer words. With --check
+planned otherwise. data/library_words.json holds functions, links and plainer words. With --check
 nothing is written, and a difference stops with 1.
 """
 
@@ -58,7 +58,7 @@ def families(plan):
 
 
 def gather(folder):
-    words = json.loads((ROOT / "library_words.json").read_text())
+    words = json.loads((ROOT / "data" / "library_words.json").read_text())
     there, begun = modules(folder), drafts(folder)
     known, faults = set(), []
     out = {"there": [], "coming": []}
@@ -102,7 +102,7 @@ def names(library):
 
 def main():
     library, faults = gather(pathlib.Path(sys.argv[1]))
-    path = ROOT / "library.json"
+    path = ROOT / "data" / "library.json"
     old = json.loads(path.read_text()) if path.exists() else {"there": [], "coming": []}
     print("new in the library:", ", ".join(sorted(names(library) - names(old))) or "nothing")
     print("gone or renamed:", ", ".join(sorted(names(old) - names(library))) or "nothing")

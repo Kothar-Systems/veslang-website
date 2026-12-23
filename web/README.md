@@ -1,0 +1,26 @@
+# Styles, scripts, fonts and pictures
+
+`search.js` and `results-data.js` are written by `make.py`. The other scripts and `style.css` are
+written by hand. `fonts/` holds Geist Serif and IBM Plex Mono with their licences, and
+`tools/logo.py` draws the marks in `logo/`.
+
+## Pictures
+
+The pictures of Saturn and Mars come from NASA's Jet Propulsion Laboratory, whose
+[policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) lets anyone use them with a credit line and
+no claim that NASA endorses anything.
+
+- `img/saturn-*.webp` and `img/card.jpg` are cut from
+  [PIA17172](https://photojournal.jpl.nasa.gov/catalog/PIA17172), NASA/JPL-Caltech/SSI. Earth is the
+  dot at 5525, 2529 of the original.
+- `img/mars-survey-*.webp` are cut from
+  [PIA25218](https://photojournal.jpl.nasa.gov/catalog/PIA25218), NASA/JPL-Caltech.
+- `img/mars-map-*.webp` is the
+  [Viking colour mosaic](https://trek.nasa.gov/mars/) of NASA, JPL and USGS, tinted from its
+  brightness.
+- `img/stars.bin` holds the 5,023 stars brighter than magnitude 6 in the
+  [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
+
+`film/` is cut from Pexels videos under the [Pexels licence](https://www.pexels.com/license/).
+`film/credits.json` names the maker and the page of each film and picture, and `{{by NAME}}` puts
+the credit into the corner of the picture.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Tries the sentences of the guide on a compiler: each has a program in facts/*.txt.
+"""Tries the sentences of the guide on a compiler: each has a program in guide/facts/*.txt.
 
 usage: VES=/path/to/ves python3 tools/facts.py [CHAPTER...]
 
 An entry starts with === and a sentence of the chapter, word for word. The line after it says what
-the program has to do: builds, stops V0302, says WORDS, or prints WORDS. A program may give its own proof level
+the program has to do: builds, stops V0302, says WORDS, or prints WORDS. A program may give its own
 proof level after a semicolon, and is tried for Linux and then for the board of cases/chip.
 """
 
@@ -77,7 +77,7 @@ def judge(one):
 
 def main():
     jobs = []
-    for path in sorted((ROOT / "facts").glob("*.txt")):
+    for path in sorted((ROOT / "guide" / "facts").glob("*.txt")):
         if not sys.argv[1:] or path.stem in sys.argv[1:]:
             jobs += [(path.stem, *one) for one in entries(path)]
     with ThreadPoolExecutor(3) as pool:
