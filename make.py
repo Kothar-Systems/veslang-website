@@ -85,7 +85,8 @@ FOOT = """<footer class="foot">
 <a href="{up}guide/index.html">Guide</a>
 <a href="{up}guide/start.html">The first ten minutes</a>
 <a href="{up}guide/best.html">Best features</a>
-<a href="{up}guide/library.html">Built in names</a>
+<a href="{up}guide/library.html">Standard library</a>
+<a href="{up}guide/recipes.html">Everyday code</a>
 <a href="{up}guide/errors.html">Error codes</a>
 </nav>
 </div>

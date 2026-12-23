@@ -1,7 +1,7 @@
 # Alph
-> Links between boards, commands that run once, shared work, sealed messages and restarts in order.
+> The suite of the standard library for boards that work together.
 
-Boards lose bytes, get reset and go quiet. Alph is the library for that. It's written in Ves, and a program holds only the parts it calls.
+Boards lose bytes, get reset and go quiet. Alph is the name for the ten modules that deal with it: links between boards, commands that run once, shared work, sealed messages and restarts in order. A program holds only the ones it calls.
 
 | Module | What it does |
 |---|---|

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="The types, functions and modules every program can reach.">
-<meta property="og:title" content="Built in names, Ves guide">
-<meta property="og:description" content="The types, functions and modules every program can reach.">
+<meta name="description" content="What comes with the compiler, and the names every program can reach.">
+<meta property="og:title" content="The standard library, Ves guide">
+<meta property="og:description" content="What comes with the compiler, and the names every program can reach.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
-<title>Built in names, Ves guide</title>
+<title>The standard library, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
@@ -75,11 +75,14 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
-<p id="in-core-libraries">Core libraries</p>
-<ul aria-labelledby="in-core-libraries">
-<li><a href="alph.html">Alph</a></li>
+<p id="in-standard-library">Standard library</p>
+<ul aria-labelledby="in-standard-library">
+<li><a href="library.html" aria-current="page">The standard library</a>
+<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li></ul></li>
+<li><a href="recipes.html">Everyday code</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="crypto.html">Crypto</a></li>
+<li><a href="alph.html">Alph</a></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -100,8 +103,6 @@ height="40"></a>
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
-<li><a href="library.html" aria-current="page">Built in names</a>
-<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#core-libraries">Core libraries</a></li></ul></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -109,8 +110,47 @@ height="40"></a>
 </details>
 </aside>
 <main id="main">
-<h1>Built in names</h1>
-<p class="about">The types, functions and modules every program can reach.</p>
+<h1>The standard library</h1>
+<p class="about">What comes with the compiler, and the names every program can reach.</p>
+<p>It's written in Ves, and a program holds only the parts it uses.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Part">Lists</td>
+<td data-in="What's in it"><code class="s">map</code>, <code class="s">reduce</code>, <code class="s">find</code>, <code class="s">zip</code> and more, with no module</td>
+</tr>
+<tr>
+<td data-in="Part"><a href="recipes.html">Everyday code</a></td>
+<td data-in="What's in it">Queues, sorting, text and dates to copy, until the library has them</td>
+</tr>
+<tr>
+<td data-in="Part"><a href="math.html">Math</a></td>
+<td data-in="What's in it">Floats, fixed point, angles, numbers as text, random numbers</td>
+</tr>
+<tr>
+<td data-in="Part"><a href="crypto.html">Crypto</a></td>
+<td data-in="What's in it">Sealed messages, signatures, keys, signed boot</td>
+</tr>
+<tr>
+<td data-in="Part"><a href="alph.html">Alph</a></td>
+<td data-in="What's in it">A suite for boards that work together</td>
+</tr>
+<tr>
+<td data-in="Part"><a href="journals.html">Journals</a> and <a href="memory.html#pools">pools</a></td>
+<td data-in="What's in it">Settings in flash, buffers for DMA</td>
+</tr>
+<tr>
+<td data-in="Part">Pins and devices</td>
+<td data-in="What's in it"><code class="s">GPIO</code>, <code class="s">UART</code>, <code class="s">I2C</code>, <code class="s">DMA</code>, <code class="s">USBSerial</code>, <code class="s">Button</code> and two sensors</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="types-with-no-module"><a href="#types-with-no-module">Types with no module</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -337,15 +377,13 @@ height="40"></a>
 </tbody>
 </table></div>
 <p>Some functions belong to a type: <code class="s">Clock::hertz</code>, <code class="s">Pool::get</code>, <code class="s">Pool::give</code>, <code class="s">Allocator::get</code>, <code class="s">Allocator::give</code>, <code class="s">Stack::carve</code>, <code class="s">SPI::transfer</code>, and <code class="s">view</code>, <code class="s">size</code>, <code class="s">recover</code> and <code class="s">commit</code> on layouts and journals.</p>
-<h2 id="core-libraries"><a href="#core-libraries">Core libraries</a></h2>
-<p><a href="alph.html">Alph</a>, <a href="math.html">Math</a> and <a href="crypto.html">Crypto</a> have chapters of their own.</p>
 <nav class="turn" aria-label="Chapters">
-<a class="prev" href="claims.html"><span>Previous</span>Claims</a>
-<a class="next" href="errors.html"><span>Next</span>Error codes</a>
+<a class="prev" href="cpu.html"><span>Previous</span>The CPU, C and the GPU</a>
+<a class="next" href="recipes.html"><span>Next</span>Everyday code</a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=f817394c" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=61c4d33b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
@@ -371,7 +409,8 @@ height="40"></a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>
-<a href="../guide/library.html">Built in names</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/recipes.html">Everyday code</a>
 <a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>

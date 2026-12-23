@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Queues, sorting, text, commands, control loops and dates, ready to copy.">
+<meta property="og:title" content="Everyday code, Ves guide">
+<meta property="og:description" content="Queues, sorting, text, commands, control loops and dates, ready to copy.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Everyday code, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css?v=fa0ff9b1">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-standard-library">Standard library</p>
+<ul aria-labelledby="in-standard-library">
+<li><a href="library.html">The standard library</a></li>
+<li><a href="recipes.html" aria-current="page">Everyday code</a>
+<ul><li><a href="#a-queue">A queue</a></li><li><a href="#sorting">Sorting</a></li><li><a href="#a-line-of-text-with-a-number-in-it">A line of text with a number in it</a></li><li><a href="#reading-a-command">Reading a command</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#smoothing-a-reading">Smoothing a reading</a></li><li><a href="#a-date-from-seconds">A date from seconds</a></li></ul></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+<li><a href="alph.html">Alph</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Everyday code</h1>
+<p class="about">Queues, sorting, text, commands, control loops and dates, ready to copy.</p>
+<p>The standard library doesn't have these yet, so here they are. Each one builds, and its <code class="s">check</code> lines test it every time you build.</p>
+<h2 id="a-queue"><a href="#a-queue">A queue</a></h2>
+<p>This one holds any type and any number of items. When it's full, <code class="s">push</code> gives <code class="s">false</code> and the queue stays as it was. The rule at the end of the type says that the numbers in it always fit, and the build proves it for every size.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Queue</span><span class="op">&lt;</span><span class="type">T</span><span class="op">,</span> size<span class="op">:</span> <span class="type">usize</span><span class="op">&gt;</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    items<span class="op">:</span> <span class="op">[</span><span class="type">T</span><span class="op">;</span> size<span class="op">]</span>
+</span><span class="ln" style="--in: 4">    first<span class="op">:</span> <span class="type">usize</span>
+</span><span class="ln" style="--in: 4">    count<span class="op">:</span> <span class="type">usize</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">?</span> first <span class="op">&lt;</span> size <span class="kw">and</span> count <span class="op">&lt;=</span> size
+</span><span class="ln">
+</span><span class="ln"><span class="fn">push</span><span class="op">(</span><span class="kw">change</span> queue<span class="op">:</span> <span class="type">Queue</span><span class="op">&lt;</span><span class="type">T</span><span class="op">,</span> size<span class="op">&gt;</span><span class="op">,</span> item<span class="op">:</span> <span class="type">T</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> queue<span class="op">.</span>count <span class="op">&lt;</span> size <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            queue<span class="op">.</span>items<span class="op">[</span><span class="op">(</span>queue<span class="op">.</span>first <span class="op">+</span> queue<span class="op">.</span>count<span class="op">)</span> <span class="op">%</span> size<span class="op">]</span> <span class="op">=</span> item
+</span><span class="ln" style="--in: 12">            queue<span class="op">.</span>count <span class="op">=</span> queue<span class="op">.</span>count <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">pop</span><span class="op">(</span><span class="kw">change</span> queue<span class="op">:</span> <span class="type">Queue</span><span class="op">&lt;</span><span class="type">T</span><span class="op">,</span> size<span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">T</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> queue<span class="op">.</span>count <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            item <span class="op">=</span> queue<span class="op">.</span>items<span class="op">[</span>queue<span class="op">.</span>first<span class="op">]</span>
+</span><span class="ln" style="--in: 12">            queue<span class="op">.</span>first <span class="op">=</span> <span class="op">(</span>queue<span class="op">.</span>first <span class="op">+</span> <span class="num">1</span><span class="op">)</span> <span class="op">%</span> size
+</span><span class="ln" style="--in: 12">            queue<span class="op">.</span>count <span class="op">=</span> queue<span class="op">.</span>count <span class="op">-</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>item<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">empty<span class="op">:</span> <span class="type">Queue</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Queue</span> <span class="op">{</span> items <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">7</span><span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> first <span class="op">=</span> <span class="num">0</span><span class="op">,</span> count <span class="op">=</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">works</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> queue <span class="op">=</span> empty
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="fn">push</span><span class="op">(</span>queue<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="fn">push</span><span class="op">(</span>queue<span class="op">,</span> <span class="num">6</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="fn">pop</span><span class="op">(</span>queue<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span><span class="num">5</span><span class="op">)</span> <span class="op">-&gt;</span> queue<span class="op">.</span>count <span class="op">==</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">works</span><span class="op">(</span><span class="op">)</span>
+</span></code></pre></figure>
+<h2 id="sorting"><a href="#sorting">Sorting</a></h2>
+<p>It sorts a list where it lies. That suits short lists, since the work grows with the square of the length.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">sort</span><span class="op">(</span><span class="kw">change</span> list<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> size<span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> end <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="op">(</span>size <span class="op">-</span> <span class="num">1</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> back <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>end <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            at<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> end <span class="op">-</span> back <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> list<span class="op">[</span>at<span class="op">]</span> <span class="op">&lt;</span> list<span class="op">[</span>at <span class="op">-</span> <span class="num">1</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    low <span class="op">=</span> list<span class="op">[</span>at<span class="op">]</span>
+</span><span class="ln" style="--in: 20">                    list<span class="op">[</span>at<span class="op">]</span> <span class="op">=</span> list<span class="op">[</span>at <span class="op">-</span> <span class="num">1</span><span class="op">]</span>
+</span><span class="ln" style="--in: 20">                    list<span class="op">[</span>at <span class="op">-</span> <span class="num">1</span><span class="op">]</span> <span class="op">=</span> low
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">sorted</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> list<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">5</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">9</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">7</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">8</span><span class="op">,</span> <span class="num">4</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">sort</span><span class="op">(</span>list<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    list <span class="op">==</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">7</span><span class="op">,</span> <span class="num">8</span><span class="op">,</span> <span class="num">9</span><span class="op">]</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">sorted</span><span class="op">(</span><span class="op">)</span>
+</span></code></pre></figure>
+<h2 id="a-line-of-text-with-a-number-in-it"><a href="#a-line-of-text-with-a-number-in-it">A line of text with a number in it</a></h2>
+<p><code class="s">Log</code> takes numbers in braces. For a serial port or a display, put the line together yourself. What doesn't fit is left out.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Text</span><span class="op">::</span><span class="type">NumberText</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">add</span><span class="op">(</span><span class="kw">change</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span><span class="op">,</span> <span class="type">text</span><span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> letter <span class="kw">in</span> <span class="type">text</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="fn">length</span><span class="op">(</span>line<span class="op">)</span> <span class="op">&lt;</span> <span class="num">64</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Bounded</span><span class="op">::</span><span class="fn">append</span><span class="op">(</span>line<span class="op">,</span> letter<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">speed_line</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">add</span><span class="op">(</span>line<span class="op">,</span> <span class="str">"speed "</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">add</span><span class="op">(</span>line<span class="op">,</span> <span class="type">NumberText</span><span class="op">::</span><span class="fn">from_u64</span><span class="op">(</span>speed<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    line
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">speed_line</span><span class="op">(</span><span class="num">120</span><span class="op">)</span> <span class="op">==</span> <span class="str">"speed 120"</span>
+</span></code></pre></figure>
+<p>Send it with <code>UART::send_text(uart, speed_line(speed))</code>.</p>
+<h2 id="reading-a-command"><a href="#reading-a-command">Reading a command</a></h2>
+<p><code class="s">last_number</code> starts again at every letter, so it gives the last number in the line. A number that's too large stops at the end of <code class="s">u32</code>.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">last_number</span><span class="op">(</span>line<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> letter <span class="kw">in</span> line<span class="op">,</span> <span class="kw">reduce</span> so_far<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> letter <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0x30</span><span class="op">..</span><span class="num">0x39</span> <span class="op">-&gt;</span> <span class="op">(</span>so_far <span class="op">*|</span> <span class="num">10</span><span class="op">)</span> <span class="op">+|</span> <span class="op">(</span>letter <span class="op">-</span> <span class="num">0x30</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">starts_with</span><span class="op">(</span>line<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span> head<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="fn">length</span><span class="op">(</span>line<span class="op">)</span> <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>head<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">all</span><span class="op">(</span><span class="fn">enumerate</span><span class="op">(</span>head<span class="op">)</span><span class="op">,</span> <span class="op">(</span><span class="op">(</span>at<span class="op">,</span> letter<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> line<span class="op">[</span>at<span class="op">]</span> <span class="op">==</span> letter<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">last_number</span><span class="op">(</span><span class="str">"set speed 40"</span><span class="op">)</span> <span class="op">==</span> <span class="num">40</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">starts_with</span><span class="op">(</span><span class="str">"set speed 40"</span><span class="op">,</span> <span class="str">"set speed "</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">starts_with</span><span class="op">(</span><span class="str">"set"</span><span class="op">,</span> <span class="str">"set speed "</span><span class="op">)</span>
+</span></code></pre></figure>
+<p>Bytes from a wire are <a href="outside-data.html#untrusted-values">untrusted</a>, so check them before you hand them over.</p>
+<h2 id="a-control-loop"><a href="#a-control-loop">A control loop</a></h2>
+<p>This is a PID controller in whole numbers. It takes the speed you want and the speed you measure, and gives the power. The check plays 200 rounds with a simple motor and asks that it ends within 5 percent.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Level</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">32_768</span><span class="op">..</span><span class="num">32_767</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Loop</span><span class="op">:</span> <span class="kw">record</span> <span class="kw">of</span> <span class="type">Level</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    sum
+</span><span class="ln" style="--in: 4">    before
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> loop<span class="op">:</span> <span class="type">Loop</span><span class="op">,</span> wanted<span class="op">:</span> <span class="type">Level</span><span class="op">,</span> measured<span class="op">:</span> <span class="type">Level</span><span class="op">)</span> <span class="op">=</span> <span class="type">Level</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    error<span class="op">:</span> <span class="type">Level</span> <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>wanted <span class="op">-</span> measured<span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    slope<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> error <span class="op">-</span> loop<span class="op">.</span>before
+</span><span class="ln" style="--in: 4">    loop<span class="op">.</span>sum <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>loop<span class="op">.</span>sum <span class="op">+</span> error<span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    loop<span class="op">.</span>before <span class="op">=</span> error
+</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span><span class="op">(</span>error <span class="op">*</span> <span class="num">40</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>loop<span class="op">.</span>sum <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>slope <span class="op">*</span> <span class="num">10</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="num">16</span><span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">settles</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> loop<span class="op">:</span> <span class="type">Loop</span> <span class="op">=</span> <span class="type">Loop</span> <span class="op">{</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">,</span> before <span class="op">=</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> speed<span class="op">:</span> <span class="type">Level</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">200</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        power <span class="op">=</span> <span class="fn">drive</span><span class="op">(</span>loop<span class="op">,</span> <span class="num">1000</span><span class="op">,</span> speed<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        speed <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>speed <span class="op">+</span> <span class="op">(</span><span class="op">(</span>power <span class="op">-</span> speed<span class="op">)</span> <span class="op">/</span> <span class="num">8</span><span class="op">)</span><span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    speed <span class="op">&gt;</span> <span class="num">950</span> <span class="kw">and</span> speed <span class="op">&lt;</span> <span class="num">1050</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">settles</span><span class="op">(</span><span class="op">)</span>
+</span></code></pre></figure>
+<p>The three factors 40, 3 and 10 are only an example. Yours depend on the motor. <a href="program-motor.html">A motor loop</a> has one with a ramp and a stall check.</p>
+<h2 id="smoothing-a-reading"><a href="#smoothing-a-reading">Smoothing a reading</a></h2>
+<p>Each new reading moves the value an eighth of the way:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Level</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">32_768</span><span class="op">..</span><span class="num">32_767</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">smooth</span><span class="op">(</span>before<span class="op">:</span> <span class="type">Level</span><span class="op">,</span> reading<span class="op">:</span> <span class="type">Level</span><span class="op">)</span> <span class="op">=</span> <span class="type">Level</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>before <span class="op">+</span> <span class="op">(</span><span class="op">(</span>reading <span class="op">-</span> before<span class="op">)</span> <span class="op">/</span> <span class="num">8</span><span class="op">)</span><span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">smooth</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> <span class="num">800</span><span class="op">)</span> <span class="op">==</span> <span class="num">100</span>
+</span></code></pre></figure>
+<h2 id="a-date-from-seconds"><a href="#a-date-from-seconds">A date from seconds</a></h2>
+<p>It takes the seconds since 1 January 1970, as many clocks count them. We compared the sum with Python's calendar for every day up to the end of 2099.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Month</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">1</span><span class="op">..</span><span class="num">12</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Day</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">1</span><span class="op">..</span><span class="num">31</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Date</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    year<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln" style="--in: 4">    month<span class="op">:</span> <span class="type">Month</span>
+</span><span class="ln" style="--in: 4">    day<span class="op">:</span> <span class="type">Day</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Seconds</span><span class="op">:</span> <span class="type">u64</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4_102_444_799</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">date_of</span><span class="op">(</span>seconds<span class="op">:</span> <span class="type">Seconds</span><span class="op">)</span> <span class="op">=</span> <span class="type">Date</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    days<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>seconds <span class="op">/</span> <span class="num">86_400</span><span class="op">)</span> <span class="op">+</span> <span class="num">719_468</span>
+</span><span class="ln" style="--in: 4">    era<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> days <span class="op">/</span> <span class="num">146_097</span>
+</span><span class="ln" style="--in: 4">    day<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> days <span class="op">%</span> <span class="num">146_097</span>
+</span><span class="ln" style="--in: 4">    year<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>day <span class="op">-</span> <span class="op">(</span>day <span class="op">/</span> <span class="num">1460</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>day <span class="op">/</span> <span class="num">36_524</span><span class="op">)</span> <span class="op">-</span> <span class="op">(</span>day <span class="op">/</span> <span class="num">146_096</span><span class="op">)</span><span class="op">)</span> <span class="op">/</span> <span class="num">365</span>
+</span><span class="ln" style="--in: 4">    in_year<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>day <span class="op">-</span> <span class="op">(</span><span class="op">(</span><span class="num">365</span> <span class="op">*</span> year<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>year <span class="op">/</span> <span class="num">4</span><span class="op">)</span> <span class="op">-</span> <span class="op">(</span>year <span class="op">/</span> <span class="num">100</span><span class="op">)</span><span class="op">)</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    turn<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="num">5</span> <span class="op">*</span> in_year<span class="op">)</span> <span class="op">+</span> <span class="num">2</span><span class="op">)</span> <span class="op">/</span> <span class="num">153</span>
+</span><span class="ln" style="--in: 4">    late<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> turn <span class="op">/</span> <span class="num">10</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Date</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        year <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>year <span class="op">+</span> <span class="op">(</span>era <span class="op">*</span> <span class="num">400</span><span class="op">)</span> <span class="op">+</span> late<span class="op">,</span> <span class="type">u16</span><span class="op">)</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        month <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span>turn <span class="op">+</span> <span class="num">2</span><span class="op">)</span> <span class="op">%</span> <span class="num">12</span> <span class="op">+</span> <span class="num">1</span><span class="op">,</span> <span class="type">Month</span><span class="op">)</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        day <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>in_year <span class="op">-</span> <span class="op">(</span><span class="op">(</span><span class="op">(</span><span class="num">153</span> <span class="op">*</span> turn<span class="op">)</span> <span class="op">+</span> <span class="num">2</span><span class="op">)</span> <span class="op">/</span> <span class="num">5</span><span class="op">)</span> <span class="op">+</span> <span class="num">1</span><span class="op">,</span> <span class="type">Day</span><span class="op">)</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">date_of</span><span class="op">(</span><span class="num">1_798_014_000</span><span class="op">)</span> <span class="op">==</span> <span class="type">Date</span> <span class="op">{</span> year <span class="op">=</span> <span class="num">2026</span><span class="op">,</span> month <span class="op">=</span> <span class="num">12</span><span class="op">,</span> day <span class="op">=</span> <span class="num">23</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">date_of</span><span class="op">(</span><span class="num">951_782_400</span><span class="op">)</span> <span class="op">==</span> <span class="type">Date</span> <span class="op">{</span> year <span class="op">=</span> <span class="num">2000</span><span class="op">,</span> month <span class="op">=</span> <span class="num">2</span><span class="op">,</span> day <span class="op">=</span> <span class="num">29</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">date_of</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="type">Date</span> <span class="op">{</span> year <span class="op">=</span> <span class="num">1970</span><span class="op">,</span> month <span class="op">=</span> <span class="num">1</span><span class="op">,</span> day <span class="op">=</span> <span class="num">1</span> <span class="op">}</span>
+</span></code></pre></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="library.html"><span>Previous</span>The standard library</a>
+<a class="next" href="math.html"><span>Next</span>Math</a>
+</nav>
+</main>
+</div>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=61c4d33b" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/recipes.html">Everyday code</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
