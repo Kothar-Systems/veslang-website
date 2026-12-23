@@ -23,13 +23,10 @@ item = { doc_tag NL } ( value_decl | placement | type_decl | function | reactor 
 name = lower { lower | digit | "_" }
 field_path = name { "." name }
 TypeName = upper { letter | digit }
-lower = "a" | "b" | "c" | "..." | "z"
-upper = "A" | "B" | "C" | "..." | "Z"
 letter = lower | upper
-digit = "0" | "1" | "2" | "..." | "9"
 ```
 
-A name is never one of the [keywords](keywords.html). Two digits in a `TypeName` may have `_` between them, as in `LinuxX86_64`.
+`lower` is a letter from a to z, `upper` one from A to Z, and `digit` one of 0 to 9. A name is never one of the [keywords](keywords.html). Two digits in a `TypeName` may have `_` between them, as in `LinuxX86_64`.
 
 ## Literals
 

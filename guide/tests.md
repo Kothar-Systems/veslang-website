@@ -60,12 +60,14 @@ Somebody forgets the limit and writes `true -> pedal - 20`. The test names a ped
 
 ```text
 WRONG  never goes over
-       | for pedal = 255
-       it gives false
-       at src/pressure/tests.ves:8
+       | for pedal = 202
+       it gives false: 182 <= 180
+       at src/pressure/tests.ves:6
+
+3 tests, 1 wrong, 3.6 s, seed 808025
 ```
 
-`ves test brake --seed 793591` tries the same values again. The seed stands in the last line of each run.
+`ves test brake --seed 808025` tries the same values again.
 
 ## Gaps in the tests
 

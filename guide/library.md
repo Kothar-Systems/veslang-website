@@ -1,7 +1,7 @@
 # The standard library
 > What comes with the compiler, and the names every program can reach.
 
-It's written in Ves, and a program holds only the parts it uses. The library is still growing, so names can change until the first release.
+It's written in Ves, and a program holds only the parts it uses. The library is still growing, so names can change until the first release. A name of a function leads to how you call it, and the pages under Every call in the contents have all of them.
 
 @@library@@
 

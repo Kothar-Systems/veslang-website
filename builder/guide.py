@@ -8,6 +8,7 @@ import markdown
 from builder.cases import make_case
 from builder.error_codes import make_error_tables
 from builder.frame import frame_page
+from builder.functions import make_call_chapters
 from builder.library import make_directory
 from builder.listings import TODAY, make_listing, read_program
 from builder.paths import ROOT
@@ -93,6 +94,9 @@ def read_contents():
 
     for group, names in zip(lines[::2], lines[1::2]):
         groups.append((group, [read_chapter(name) for name in names.split()]))
+
+        if group == "Standard library":
+            groups.append(("Every call", make_call_chapters()))
 
     return groups
 

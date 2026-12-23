@@ -150,7 +150,8 @@ def make_job_page(job):
 <p class="say after">{age}{checked}</p>
 
 <h2>Time for one round</h2>
-<p class="say">{describe_place(job)} A longer bar is faster.</p>
+<p class="say">A round is the whole job once, as the line at the top says.
+{describe_place(job)} A longer bar is faster.</p>
 <p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 90 turns, taken in
 six passes. Two halves of the passes lie within 7 % of each other.</p>
 {make_job_times(job)}

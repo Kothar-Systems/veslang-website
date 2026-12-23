@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -91,6 +91,15 @@ height="40"></a>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
 </ul>
+<p id="in-every-call">Every call</p>
+<ul aria-labelledby="in-every-call">
+<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li>
+</ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
@@ -156,7 +165,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </table></div>
 <p>A build that can’t reach its level stops. Start at <code class="s">Flow</code> while the program takes shape, and raise it.</p>
 <p>At <code class="s">Timing</code>, a program for the STM32F405 with a <code class="s">deadline</code> needs the line <code class="s">costs = STM32F405</code> in <code class="s">build.ves</code>. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.</p>
-<p>The build can’t follow every test joined by <code class="s">or</code>, so it refuses some programs that are right. Split the test into a <code class="s">when</code> with a row for each side, and it can.</p>
+<p>The build can’t always follow a rule that holds an <code class="s">or</code>, so it refuses some programs that are right. Split the test into a <code class="s">when</code> with a row for each side, and it can.</p>
 <h2 id="what-happens-below-a-level"><a href="#what-happens-below-a-level">What happens below a level</a></h2>
 <p>A rule the build does not have to prove is checked while the program runs. This program builds at <code class="s">Flow</code>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -290,7 +299,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=3b9c5913" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=2e98ed65" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

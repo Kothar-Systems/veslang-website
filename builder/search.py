@@ -12,6 +12,9 @@ SEARCH_WORDS = read_json(DATA / "search_words.json")
 
 def make_search_rows(chapter):
     """One row for each section: chapter, section, link, text and the words of other languages."""
+    if "rows" in chapter:
+        return chapter["rows"]
+
     parts = re.split(r'<h2 id="([^"]+)">.*?</h2>', chapter["body"])
     sections = [("", chapter["about"] + " " + parts[0]), *zip(parts[1::2], parts[2::2])]
     names = dict(chapter["parts"])

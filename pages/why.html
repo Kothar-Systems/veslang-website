@@ -42,7 +42,8 @@ The switch ignores it and the motor keeps its power.</p>
 </div>
 {{case hits}}
 <p class="note">Make it <code>atomic</code>, read it and then set it to 0, and Ves refuses that too:
-<code>V1513: a change by another reaction between is lost</code>.</p>
+<code>V1513: a change by another reaction between is lost</code>. A few other ways
+to lose a count still build, and <a href="works.html#gap">What works</a> lists them.</p>
 </div>
 </section>
 
@@ -162,8 +163,9 @@ href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitH
 {{verdicts why}}
 <p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
 <code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with
-<code>proof = Errors</code>, which <code>ves new</code> writes. We ran the compilers alone, with no separate analyser
-and no MISRA checker. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
+<code>proof = Errors</code>, which <code>ves new</code> writes. We also ran the C through three
+checkers: GCC's <code>-fanalyzer</code>, Clang's analyzer, and clang-tidy 19 with its bugprone, cert and misc checks.
+clang-tidy names the recursion, and they found none of the other twelve. We have no MISRA checker. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
 checks stop the Rust counter as it runs, and <code>-fhardened</code> stops the C++ length. SPARK can check
 more of the Ada, and we haven't run it. C can have a type for each unit too, with a struct. The light needs a
 guard type in all four languages that clean it up. You have to mark the key <code>secret</code>.</p>

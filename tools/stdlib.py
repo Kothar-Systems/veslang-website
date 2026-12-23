@@ -8,7 +8,9 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SUITES = {"Math", "Random", "Net", "Alph", "Crypto"}
+SUITES = {
+    "Math", "Random", "Net", "Alph", "Crypto", "Signal", "Telemetry", "Encoding", "Modbus",
+}
 
 
 def git(folder, *words):

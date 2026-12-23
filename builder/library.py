@@ -2,10 +2,12 @@
 
 import re
 
+from builder.functions import list_calls
 from builder.paths import DATA, read_json
 from builder.words import make_slug, mark_code
 
 LIBRARY = read_json(DATA / "library.json")
+CALLS = list_calls()
 
 
 def list_families():
@@ -20,9 +22,28 @@ def list_families():
 
 
 def link_module(row, up):
-    name = " ".join(f"<code>{one.replace('::', '::<wbr>')}</code>" for one in row["name"].split())
+    names = row["name"].split()
 
-    return f'<a href="{up}{row["link"]}">{name}</a>' if row.get("link") else name
+    if row.get("link"):
+        name = " ".join(f"<code>{one.replace('::', '::<wbr>')}</code>" for one in names)
+
+        return f'<a href="{up}{row["link"]}">{name}</a>'
+
+    return " ".join(
+        f'<a href="{up}{CALLS[(one, "")]}"><code>{one.replace("::", "::<wbr>")}</code></a>'
+        if (one, "") in CALLS else f"<code>{one.replace('::', '::<wbr>')}</code>"
+        for one in names
+    )
+
+
+def link_call(module, name):
+    """The name of a function, with a link to its entry where a page has one."""
+    place = next(
+        (CALLS[(one, name)] for one in module.split() if (one, name) in CALLS), None
+    )
+    code = f"<code>{name}</code>"
+
+    return f'<a href="{place}">{code}</a>' if place else code
 
 
 def make_directory():
@@ -33,7 +54,8 @@ def make_directory():
         rows = []
 
         for row in family["rows"]:
-            calls = " ".join(f"<code>{one}</code>" for one in row.get("functions", "").split())
+            names = row.get("functions", "").split()
+            calls = " ".join(link_call(row["name"], one) for one in names)
             calls = f'<span class="calls">{calls}</span>' if calls else ""
             rows.append(f'<div><dt>{link_module(row, "")}</dt>'
                         f'<dd>{mark_code(row["does"])}.{calls}</dd></div>')

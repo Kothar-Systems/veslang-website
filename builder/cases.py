@@ -139,4 +139,6 @@ def count_refused():
     others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
     words = "no one two three four five six seven eight nine ten eleven twelve thirteen".split()
 
-    return f"{words[len(BUGS) - others]} and cleans up after the other {words[others]}"
+    assert others == 1, "the text speaks of the light alone"
+
+    return f"{words[len(BUGS) - others]}, and in the last one it switches the light off by itself"

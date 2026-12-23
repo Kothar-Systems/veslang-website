@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-job">
 <a class="skip" href="#main">Skip to the text</a>
@@ -661,7 +661,8 @@ height="40"></a>
 <p class="say after">The first block is the test vector of FIPS 197. This AES looks up a table by bytes of the key, so its time can give the key away through a cache. The one in our library uses no table.</p>
 
 <h2>Time for one round</h2>
-<p class="say">Rust is the fastest. Ves comes fifth of seven, level with C from GCC <code class="s">-O2</code>, and takes 2.8 times as long. A longer bar is faster.</p>
+<p class="say">A round is the whole job once, as the line at the top says.
+Rust is the fastest. Ves comes fifth of seven, level with C from GCC <code class="s">-O2</code>, and takes 2.8 times as long. A longer bar is faster.</p>
 <p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 90 turns, taken in
 six passes. Two halves of the passes lie within 7 % of each other.</p>
 <div class="bars"><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 1.0000"></i><b>114 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>Clang -O3</span></p><div><i style="--n: 0.9500"></i><b>120 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>GCC -O3</span></p><div><i style="--n: 0.9344"></i><b>122 <span class="unit">ns</span></b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.3945"></i><b>289 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 0.3864"></i><b>295 <span class="unit">ns</span></b></div></div><div class="line ves"><p>Ves<span></span></p><div><i style="--n: 0.3631"></i><b>314 <span class="unit">ns</span></b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.3266"></i><b>349 <span class="unit">ns</span></b></div></div></div>

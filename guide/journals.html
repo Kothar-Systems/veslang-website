@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -91,6 +91,15 @@ height="40"></a>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-every-call">Every call</p>
+<ul aria-labelledby="in-every-call">
+<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -200,7 +209,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0429">V0429</a>]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors of 5460 records, each erased 10000 times.</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0429">V0429</a>]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors, each erased 10000 times, for 5456 commits each time.</span></code></pre></div></figure>
 <h2 id="the-time-it-takes"><a href="#the-time-it-takes">The time it takes</a></h2>
 <p>On the STM32F405 the program stands still while its flash works: up to 100 µs for a word, up to 500 ms to erase 16 KiB and up to 2 s for 128 KiB. On the Pico 2 it’s up to 2 ms for 16 bytes and 240 ms for a sector. A commit never erases. <code class="s">Journal::prepare</code> does, so call it at a moment that can wait.</p>
 <h2 id="tests"><a href="#tests">Tests</a></h2>
@@ -214,7 +223,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=3b9c5913" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=2e98ed65" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

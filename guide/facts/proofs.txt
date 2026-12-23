@@ -12,11 +12,18 @@ level_of(raw: u8) = u8 ! 0..100 {
 } $ {
     public
 }
-=== The build can't follow every test joined by `or`, so it refuses some programs that are right.
-stops V0502
-share(one: u8, two: u8) = u8 ? one != 0 or two != 0 -> 100 / (one | two)
+=== The build can't always follow a rule that holds an `or`, so it refuses some programs that are right.
+stops V0410
+is_known(first: u8, second: u8) = bool -> first == 3 or second == 3
 
-check share(0, 4) == 25
+take_known(first: u8, second: u8) = u8 ? is_known(first, second) -> first ^ second
+
+try_both(first: u8, second: u8) = u8 {
+    when is_known(first, second) {
+        true -> take_known(first, second)
+        false -> 0
+    }
+}
 === Split the test into a `when` with a row for each side, and it can.
 builds
 share(one: u8, two: u8) = u8 {

@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="web/style.css?v=0c18bf79">
 </head>
 <body class="page-benchmarks">
 <a class="skip" href="#main">Skip to the text</a>
@@ -111,10 +111,10 @@ href="https://github.com/Kothar-Systems/veslang-website/issues">tell us</a>.</p>
 <tr><td><a href="results/matrix.html">Matrix product</a></td><td>Multiplies two 6 by 6 matrices in 16.16 fixed point, the size a Kalman filter needs to track position and speed.</td></tr>
 <tr><td><a href="results/heapsort.html">Heapsort</a></td><td>Sorts 128 numbers with no recursion and no extra memory, so the time it takes has a limit.</td></tr>
 <tr><td><a href="results/ipv4.html">IPv4 headers</a></td><td>Checks and forwards eight packet headers: version, length, checksum and time to live.</td></tr>
-<tr><td><a href="results/cobs.html">COBS framing</a></td><td>Packs 128 bytes so they can go down a serial line, then unpacks them.</td></tr>
+<tr><td><a href="results/cobs.html">COBS framing</a></td><td>Packs 128 bytes so they can go down a serial line, then unpacks them. It trusts the frame, so it is no receiver for a line with noise.</td></tr>
 <tr><td><a href="results/ccsds.html">Space packets</a></td><td>Builds a CCSDS telemetry packet with a CRC-16 and checks it at the other end. Spacecraft send their data home in these.</td></tr>
 <tr><td><a href="results/pid.html">PID loop</a></td><td>Runs 100 steps of a loop that drives a motor to a position.</td></tr>
-<tr><td><a href="results/cordic.html">CORDIC</a></td><td>Works out 16 sines with shifts and adds, for chips with no floating point.</td></tr>
+<tr><td><a href="results/cordic.html">CORDIC</a></td><td>Works out 16 sines with shifts and adds, for chips with no floating point. Each is right to six digits.</td></tr>
 </table>
 
 <h2 id="math">The math library</h2>

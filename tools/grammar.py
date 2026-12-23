@@ -26,13 +26,14 @@ TOKENS = re.compile(
     r"|(?P<space>[ \t]+)"
 )
 KINDS = {
-    "text", "quantity", "decimal", "integer", "TypeName", "name", "NL", "doc_tag", "keyword", "line",
+    "text", "quantity", "decimal", "integer", "TypeName", "name", "NL", "doc_tag", "keyword",
+    "line",
 }
 ASSEMBLY = re.compile(r"(?P<head>\basm touches [^\n{]*\{\n)(?P<lines>.*?)(?P<foot>\n *\})", re.S)
 
 
 def read_rules(text):
-    """The alternatives of each rule as tuples of parts. Options and repeats get rules of their own."""
+    """The alternatives of each rule as tuples of parts. Options and repeats get their own rules."""
     rules = defaultdict(list)
 
     def add_choice(name, parts):

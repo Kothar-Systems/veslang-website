@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -90,6 +90,15 @@ height="40"></a>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-every-call">Every call</p>
+<ul aria-labelledby="in-every-call">
+<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -190,13 +199,15 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
+</span><span class="ln">divider_ratio<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln">
 </span><span class="ln"><span class="fn">show</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Level</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    millivolts<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span>level <span class="op">*</span> <span class="num">3300</span><span class="op">)</span> <span class="op">/</span> <span class="num">4095</span>
+</span><span class="ln" style="--in: 4">    millivolts<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span>level <span class="op">*</span> <span class="num">3300</span><span class="op">)</span> <span class="op">/</span> <span class="num">4095</span><span class="op">)</span> <span class="op">*</span> divider_ratio
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{millivolts}</span><span class="str"> mV"</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
-<p><code class="s">pa4</code> is A0 on the Feather, and it is channel 4 of the converter.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">pa4</code> is A0 on the Feather, and it is channel 4 of the converter. A battery may give more than the 3.3 V that the pin takes, so two resistors of the same size halve it on the way. <code class="s">divider_ratio</code> undoes that, and the log shows the voltage of the battery.</p>
 <p><code class="s">cycles 400</code> and <code class="s">stack 16</code> are <a href="proofs.html#limits">limits</a>. A change to <code class="s">convert</code> that takes longer stops the build.</p>
 <p>Nobody has run this on a physical board yet, and we haven’t seen a conversion in the emulator.</p>
 <nav class="turn" aria-label="Chapters">
@@ -207,7 +218,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=3b9c5913" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=2e98ed65" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -91,6 +91,15 @@ height="40"></a>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
 </ul>
+<p id="in-every-call">Every call</p>
+<ul aria-labelledby="in-every-call">
+<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li>
+</ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
@@ -140,12 +149,9 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">name</span> <span class="op">=</span> lower <span class="op">{</span> lower <span class="op">|</span> digit <span class="op">|</span> <span class="str">"_"</span> <span class="op">}</span>
 </span><span class="ln"><span class="fn">field_path</span> <span class="op">=</span> name <span class="op">{</span> <span class="str">"."</span> name <span class="op">}</span>
 </span><span class="ln"><span class="fn">TypeName</span> <span class="op">=</span> upper <span class="op">{</span> letter <span class="op">|</span> digit <span class="op">}</span>
-</span><span class="ln"><span class="fn">lower</span> <span class="op">=</span> <span class="str">"a"</span> <span class="op">|</span> <span class="str">"b"</span> <span class="op">|</span> <span class="str">"c"</span> <span class="op">|</span> <span class="str">"..."</span> <span class="op">|</span> <span class="str">"z"</span>
-</span><span class="ln"><span class="fn">upper</span> <span class="op">=</span> <span class="str">"A"</span> <span class="op">|</span> <span class="str">"B"</span> <span class="op">|</span> <span class="str">"C"</span> <span class="op">|</span> <span class="str">"..."</span> <span class="op">|</span> <span class="str">"Z"</span>
 </span><span class="ln"><span class="fn">letter</span> <span class="op">=</span> lower <span class="op">|</span> upper
-</span><span class="ln"><span class="fn">digit</span> <span class="op">=</span> <span class="str">"0"</span> <span class="op">|</span> <span class="str">"1"</span> <span class="op">|</span> <span class="str">"2"</span> <span class="op">|</span> <span class="str">"..."</span> <span class="op">|</span> <span class="str">"9"</span>
 </span></code></pre></figure>
-<p>A name is never one of the <a href="keywords.html">keywords</a>. Two digits in a <code class="s">TypeName</code> may have <code class="s">_</code> between them, as in <code class="s">LinuxX86_64</code>.</p>
+<p><code class="s">lower</code> is a letter from a to z, <code class="s">upper</code> one from A to Z, and <code class="s">digit</code> one of 0 to 9. A name is never one of the <a href="keywords.html">keywords</a>. Two digits in a <code class="s">TypeName</code> may have <code class="s">_</code> between them, as in <code class="s">LinuxX86_64</code>.</p>
 <h2 id="literals"><a href="#literals">Literals</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">literal</span> <span class="op">=</span> integer <span class="op">|</span> decimal <span class="op">|</span> quantity <span class="op">|</span> text <span class="op">|</span> <span class="str">"true"</span> <span class="op">|</span> <span class="str">"false"</span>
 </span><span class="ln"><span class="fn">number</span> <span class="op">=</span> <span class="op">[</span> <span class="str">"-"</span> <span class="op">]</span> <span class="op">(</span> integer <span class="op">|</span> decimal <span class="op">|</span> quantity <span class="op">)</span>
@@ -306,7 +312,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=3b9c5913" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=2e98ed65" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

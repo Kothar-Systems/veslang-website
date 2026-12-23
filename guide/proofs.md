@@ -18,7 +18,7 @@ A build that can't reach its level stops. Start at `Flow` while the program take
 
 At `Timing`, a program for the STM32F405 with a `deadline` needs the line `costs = STM32F405` in `build.ves`. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.
 
-The build can't follow every test joined by `or`, so it refuses some programs that are right. Split the test into a `when` with a row for each side, and it can.
+The build can't always follow a rule that holds an `or`, so it refuses some programs that are right. Split the test into a `when` with a row for each side, and it can.
 
 ## What happens below a level
 

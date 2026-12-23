@@ -95,4 +95,6 @@ A function with no hardware in its parameters and no `change` or `take` can have
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
 ```
 
+The `?` behind the result speaks of the parameters. A caller has to make `baud > 0` true, or its call stops the build.
+
 `Log` is the exception. It writes only to the debug trace, so the build counts a function that logs as pure.

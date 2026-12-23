@@ -97,4 +97,4 @@ roll(seed: u64, number: u64) = u32 {
 | `Random::Xoshiro` | Speed on 64 bit processors. |
 | `Random::Range` | Numbers in a range, picks and shuffles, with no division. |
 | `Random::Real` `Random::Normal` `Random::Exponential` | Draws from 0 to 1, around a mean, and between events. |
-| `Random::Keys` | Keys. Never use the others for those. |
+| `Random::Keys` | Keys. Never use the others for those. It starts from the noise of the kernel on Linux, and on a chip from a source that `Crypto::Random` has tested. |

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="../web/style.css?v=0c18bf79">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -91,6 +91,15 @@ height="40"></a>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-every-call">Every call</p>
+<ul aria-labelledby="in-every-call">
+<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -212,6 +221,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p>A function with no hardware in its parameters and no <code class="s">change</code> or <code class="s">take</code> can have no effect. The build marks it pure and may run it during the build. Pass a device, a pin or a region of memory as a parameter, so the signature names what the function uses.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span></code></pre></figure>
+<p>The <code class="s">?</code> behind the result speaks of the parameters. A caller has to make <code class="s">baud &gt; 0</code> true, or its call stops the build.</p>
 <p><code class="s">Log</code> is the exception. It writes only to the debug trace, so the build counts a function that logs as pure.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="types.html"><span>Previous</span>Types</a>
@@ -221,7 +231,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=3b9c5913" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=2e98ed65" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

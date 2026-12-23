@@ -20,7 +20,7 @@ A counter in C runs past the end of its type and comes out negative. Nothing war
 | `f32` `f64` | Floats, with the same bits on every processor. |
 | `bool` | `true` or `false`. |
 
-x86-64 and 64 bit RISC-V work out floats on their float unit. The Feather, the Pico 2 and 32 bit RISC-V do so for `f32`. The rest is worked out in whole numbers so far, which takes longer and gives the same bits.
+x86-64 and 64 bit RISC-V work out floats on their float unit. The STM32F405, the Pico 2 and 32 bit RISC-V do so for `f32`. The rest is worked out in whole numbers so far, which takes longer and gives the same bits.
 
 ## Every result has a range
 

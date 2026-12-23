@@ -29,7 +29,7 @@ supply: fixed32 of volt = 12
 mixed: fixed32 of rpm = target_speed + supply
 ```
 
-`m per s` divides one unit by another. Units exist only during the build and take no bytes.
+`m per s` divides one unit by another. A product works out its unit too, so `m per s` times `s` is `m`. Units exist only during the build and take no bytes.
 
 The items of a list need the right unit too. Here two plain numbers go into a velocity:
 

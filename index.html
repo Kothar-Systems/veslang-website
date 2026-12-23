@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="web/style.css?v=0c18bf79">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -341,7 +341,7 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. You asked for 10 years.</b><pre><code><span class="tl bad">error[V0429]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors of 5460 records, each erased 10000 times.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. You asked for 10 years.</b><pre><code><span class="tl bad">error[V0429]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors, each erased 10000 times, for 5456 commits each time.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    period <span class="num">5s</span>
@@ -538,7 +538,7 @@ href="guide/best.html">Best features</a> has fourteen more.</p>
 </div>
 <table class="rows two">
 <tr><td>Bugs that stop at the build</td><td>We wrote thirteen of these bugs in five languages. C built all thirteen.
-Ves refused twelve and cleans up after the other one. <a href="why.html#languages">The table</a> has every result.</td></tr>
+Ves refused twelve, and in the last one it switches the light off by itself. <a href="why.html#languages">The table</a> has every result.</td></tr>
 <tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
 in cycles on a Cortex-M4, and every place where somebody took outside data on trust.</td></tr>
 <tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a

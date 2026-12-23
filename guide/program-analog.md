@@ -39,14 +39,16 @@ reactor Gauge {
     }
 }
 
+divider_ratio: u16 = 2
+
 show(level: Level) = none {
-    millivolts: u16 = (level * 3300) / 4095
+    millivolts: u16 = ((level * 3300) / 4095) * divider_ratio
 
     Log::info("{millivolts} mV")
 }
 ```
 
-`pa4` is A0 on the Feather, and it is channel 4 of the converter.
+`pa4` is A0 on the Feather, and it is channel 4 of the converter. A battery may give more than the 3.3 V that the pin takes, so two resistors of the same size halve it on the way. `divider_ratio` undoes that, and the log shows the voltage of the battery.
 
 `cycles 400` and `stack 16` are [limits](proofs.html#limits). A change to `convert` that takes longer stops the build.
 

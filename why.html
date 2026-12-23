@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=23abe4a3">
+<link rel="stylesheet" href="web/style.css?v=0c18bf79">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -213,7 +213,8 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
 <p class="note">Make it <code class="s">atomic</code>, read it and then set it to 0, and Ves refuses that too:
-<code>V1513: a change by another reaction between is lost</code>.</p>
+<code>V1513: a change by another reaction between is lost</code>. A few other ways
+to lose a count still build, and <a href="works.html#gap">What works</a> lists them.</p>
 </div>
 </section>
 
@@ -485,8 +486,9 @@ href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitH
 <tr><td><a href="#flags">Two operators in the wrong order</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Gets it right</td><td class="got" data-in="Ada">Won’t build</td><td class="got" data-in="Ves">Won’t build</td></tr></table>
 <p class="note">GCC and G++ 14.2 with <code class="s">-Wall</code>, <code class="s">-Wextra</code> and
 <code class="s">-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with
-<code class="s">proof = Errors</code>, which <code class="s">ves new</code> writes. We ran the compilers alone, with no separate analyser
-and no MISRA checker. Stricter settings catch more. <code class="s">-Werror</code> stops the warned C and C++. Overflow
+<code class="s">proof = Errors</code>, which <code class="s">ves new</code> writes. We also ran the C through three
+checkers: GCC’s <code class="s">-fanalyzer</code>, Clang’s analyzer, and clang-tidy 19 with its bugprone, cert and misc checks.
+clang-tidy names the recursion, and they found none of the other twelve. We have no MISRA checker. Stricter settings catch more. <code class="s">-Werror</code> stops the warned C and C++. Overflow
 checks stop the Rust counter as it runs, and <code class="s">-fhardened</code> stops the C++ length. SPARK can check
 more of the Ada, and we haven’t run it. C can have a type for each unit too, with a struct. The light needs a
 guard type in all four languages that clean it up. You have to mark the key <code class="s">secret</code>.</p>

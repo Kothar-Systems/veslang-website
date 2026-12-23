@@ -1,51 +1,203 @@
 {
- "titles": {"Pins and buses, with the same names on every chip": "Pins and buses", "Things on the board": "Parts on the board"},
+ "titles": {
+  "Pins and buses, with the same names on every chip": "Pins and buses",
+  "Things on the board": "Parts on the board"
+ },
  "modules": {
-  "Log": {"link": "commands.html#logs", "functions": "info warn error"},
-  "Supervisor": {"link": "alph.html#restarts-in-order"},
-  "Heartbeat": {"link": "", "was": "tells which task, sensor or board has gone quiet", "does": "Tell which task, sensor or board has gone quiet"},
-  "SafeStart": {"link": "alph.html"},
-  "Boot": {"functions": "entry jump halt startup"},
-  "GPIO": {"link": "program-button.html", "functions": "high low toggle read take_interrupt"},
-  "UART": {"link": "first-program.html#echo", "functions": "start send send_text receive listen take_byte has_room trouble"},
-  "USBSerial": {"link": "start.html#add-a-line", "functions": "start is_open write read", "was": "a serial port over the USB cable", "does": "A serial port over the USB cable of the Pico 2"},
-  "I2C": {"link": "program-sensor.html", "functions": "start read write write_read"},
-  "SPI": {"functions": "transfer"},
-  "DMA": {"link": "dma.html", "functions": "start abort circular is_done left halt"},
-  "ADC": {"link": "program-analog.html", "functions": "start read"},
-  "Button": {"link": "program-button.html", "functions": "open step", "was": "a button that bounces", "does": "Reads a button, and leaves out the bounces"},
-  "BMP280": {"link": "program-sensor.html", "functions": "start read"},
-  "LIS3DH": {"functions": "start read"},
-  "Transform": {"link": "units.html"},
-  "Journal": {"link": "journals.html", "functions": "prepare"},
-  "Text": {"link": "data.html#text", "was": "a line with numbers in it, the words of a line, numbers from text", "does": "A line with numbers in it, the words of a line, and numbers from text"},
-  "Pool": {"link": "dma.html#buffers-from-a-pool", "functions": "get give"},
-  "Checksum": {"functions": "crc8 crc16 crc32"},
-  "Math": {"link": "math.html", "was": "`Float32`, `Float64`, `Fixed32`, `Whole`, `Bits`, `Turn` for angles", "does": "Floats that give the closest answer, fixed point, whole numbers and angles"},
-  "Random": {"link": "math.html#random-numbers", "was": "a number in a range, a shuffle, a normal draw, and `Random::Keys` for secrets", "does": "A number in a range, a shuffle, a normal draw, and keys"},
-  "Net": {"link": "alph.html", "was": "`Link` between two boards, `Cluster` of several, `Command`, `Once`, `Parcel`, `Frame`, `MQTT`, `TCP`", "does": "Links between boards, TCP, web pages, MQTT, a router with a firewall, commands that run once, and work shared by up to 8 boards"},
-  "Crypto": {"link": "crypto.html", "was": "every standard by its own name, such as `SHA256`, `Ed25519` and `GCM`, and `Secrets`", "does": "Sealed messages, signatures, keys, hashes and signed boot"},
-  "PWM": {"link": "program-motor.html", "functions": ""},
-  "Memory": {"link": "memory.html", "functions": "read read_at read_bytes read_array view write fill_after"},
-  "Atomic": {"link": "", "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"},
-  "Encoder": {"link": "program-motor.html", "functions": "start moved", "was": "counts the turns of a motor shaft, on chips that can", "does": "Counts the steps of a wheel, on the STM32F405"},
-  "CPU": {"link": "cpu.html", "functions": "on_stack", "was": "sleeps, waits a few cycles, changes the stack", "does": "Runs a function on another stack"},
-  "Linux": {"link": "", "functions": "write write_bytes read_input read_file argument time_now exit", "was": "files, arguments and processes, for programs on a computer", "does": "Files, arguments, time and the terminal, for programs on Linux"},
-  "CrashLog": {"functions": "send"},
-  "Allocator": {"link": "memory.html", "functions": "get give"},
-  "Arm": {"link": "cpu.html", "was": "one instruction each, for those who need it", "does": "One function for each instruction of the processor"},
-  "Readings": {"link": "alph.html"},
-  "Queue": {"link": "data.html#queue"},
-  "List": {"link": "data.html#sorting"},
-  "Map": {"link": "data.html#map"},
-  "Set": {"link": "data.html#set"},
-  "PID": {"link": "control.html#a-control-loop"},
-  "Filter": {"link": "control.html#filters"},
-  "Date": {"link": "control.html#dates"}
+  "Log": {
+   "link": "commands.html#logs",
+   "functions": "info warn error"
+  },
+  "Supervisor": {
+   "link": "alph.html#restarts-in-order"
+  },
+  "Heartbeat": {
+   "link": "",
+   "was": "tells which task, sensor or board has gone quiet",
+   "does": "Tell which task, sensor or board has gone quiet"
+  },
+  "SafeStart": {
+   "link": "alph.html"
+  },
+  "Boot": {
+   "functions": "entry jump halt startup"
+  },
+  "GPIO": {
+   "link": "program-button.html",
+   "functions": "high low toggle read take_interrupt"
+  },
+  "UART": {
+   "link": "first-program.html#echo",
+   "functions": "start send send_text receive listen take_byte has_room trouble"
+  },
+  "USBSerial": {
+   "link": "start.html#add-a-line",
+   "functions": "start is_open write read",
+   "was": "a serial port over the USB cable",
+   "does": "A serial port over the USB cable of the Pico 2"
+  },
+  "I2C": {
+   "link": "program-sensor.html",
+   "functions": "start read write write_read"
+  },
+  "SPI": {
+   "functions": "transfer"
+  },
+  "DMA": {
+   "link": "dma.html",
+   "functions": "start abort circular is_done left halt"
+  },
+  "ADC": {
+   "link": "program-analog.html",
+   "functions": "start read"
+  },
+  "Button": {
+   "link": "program-button.html",
+   "functions": "open step",
+   "was": "a button that bounces",
+   "does": "Reads a button, and leaves out the bounces"
+  },
+  "BMP280": {
+   "link": "program-sensor.html",
+   "functions": "start read"
+  },
+  "LIS3DH": {
+   "functions": "start read"
+  },
+  "Transform": {
+   "link": "units.html"
+  },
+  "Journal": {
+   "link": "journals.html",
+   "functions": "prepare"
+  },
+  "Text": {
+   "link": "data.html#text",
+   "was": "a line with numbers in it, the words of a line, numbers from text",
+   "does": "A line with numbers in it, the words of a line, and numbers from text"
+  },
+  "Pool": {
+   "link": "dma.html#buffers-from-a-pool",
+   "functions": "get give"
+  },
+  "Checksum": {
+   "functions": "crc8 crc16 crc32"
+  },
+  "Math": {
+   "link": "math.html",
+   "was": "`Float32`, `Float64`, `Fixed32`, `Whole`, `Bits`, `Turn` for angles",
+   "does": "Floats that give the closest answer, fixed point, whole numbers and angles"
+  },
+  "Random": {
+   "link": "math.html#random-numbers",
+   "was": "a number in a range, a shuffle, a normal draw, and `Random::Keys` for secrets",
+   "does": "A number in a range, a shuffle, a normal draw, and keys"
+  },
+  "Net": {
+   "link": "alph.html",
+   "was": "`Link` between two boards, `Cluster` of several, `Command`, `Once`, `Parcel`, `Frame`, `MQTT`, `TCP`",
+   "does": "Links between boards, TCP, web pages, MQTT, a router with a firewall, commands that run once, and work shared by up to 8 boards"
+  },
+  "Crypto": {
+   "link": "crypto.html",
+   "was": "every standard by its own name, such as `SHA256`, `Ed25519` and `GCM`, and `Secrets`",
+   "does": "Sealed messages, signatures, keys, hashes and signed boot"
+  },
+  "PWM": {
+   "link": "program-motor.html",
+   "functions": ""
+  },
+  "Memory": {
+   "link": "memory.html",
+   "functions": "read read_at read_bytes read_array view write fill_after"
+  },
+  "Atomic": {
+   "link": "",
+   "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"
+  },
+  "Encoder": {
+   "link": "program-motor.html",
+   "functions": "start moved",
+   "was": "counts the turns of a motor shaft, on chips that can",
+   "does": "Counts the steps of a wheel, on the STM32F405"
+  },
+  "CPU": {
+   "link": "cpu.html",
+   "functions": "on_stack",
+   "was": "sleeps, waits a few cycles, changes the stack",
+   "does": "Runs a function on another stack"
+  },
+  "Linux": {
+   "link": "",
+   "functions": "write write_bytes read_input read_file argument time_now exit",
+   "was": "files, arguments and processes, for programs on a computer",
+   "does": "Files, arguments, time and the terminal, for programs on Linux"
+  },
+  "CrashLog": {
+   "functions": "send"
+  },
+  "Allocator": {
+   "link": "memory.html",
+   "functions": "get give"
+  },
+  "Arm": {
+   "link": "cpu.html",
+   "was": "one instruction each, for those who need it",
+   "does": "One function for each instruction of the processor"
+  },
+  "Readings": {
+   "link": "alph.html"
+  },
+  "Queue": {
+   "link": "data.html#queue"
+  },
+  "List": {
+   "link": "data.html#sorting"
+  },
+  "Map": {
+   "link": "data.html#map"
+  },
+  "Set": {
+   "link": "data.html#set"
+  },
+  "PID": {
+   "link": "control.html#a-control-loop"
+  },
+  "Filter": {
+   "link": "control.html#filters"
+  },
+  "Date": {
+   "link": "control.html#dates"
+  }
  },
  "more": {
   "Text, lists and bytes": [
-   {"name": "map reduce find zip", "does": "Work over every list with a function you hand them. There are nine more, and none needs a module", "link": "repetition.html#library-functions", "functions": ""}
+   {
+    "name": "map reduce find zip",
+    "does": "Work over every list with a function you hand them. There are nine more, and none needs a module",
+    "link": "repetition.html#library-functions",
+    "functions": ""
+   }
+  ],
+  "Suites": [
+   {
+    "name": "Signal",
+    "does": "Levels, edges, filters, tones and spectra out of the samples of a converter",
+    "link": "calls-signals.html#signal-level",
+    "functions": ""
+   },
+   {
+    "name": "Telemetry",
+    "does": "Packs measurements into few bytes and says when each is worth sending. Reads and writes MAVLink and CCSDS too",
+    "link": "calls-signals.html#telemetry",
+    "functions": ""
+   },
+   {
+    "name": "Modbus",
+    "does": "Asks and answers industrial sensors, drives and meters, over a serial line or TCP",
+    "link": "calls-signals.html#modbus-device",
+    "functions": ""
+   }
   ]
  }
 }
