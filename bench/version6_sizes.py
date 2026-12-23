@@ -41,7 +41,7 @@ def main():
     beside = pathlib.Path(VES).resolve().parent.parent
     files = [
         f.stat().st_size
-        for name in ("library", "targets", "boards", "chips")
+        for name in ("core", "stdlib", "targets", "boards", "chips")
         for f in (beside / name).rglob("*.ves")
     ]
     found = {

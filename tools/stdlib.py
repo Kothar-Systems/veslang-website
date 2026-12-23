@@ -90,6 +90,10 @@ def gather(folder):
             out["there"].append({"title": title, "rows": rows})
         faults += [f"{row['name']} is not in the last commit" for row in rows
                    if row["name"][0].isupper() and row["name"] not in there]
+    for group in json.loads((ROOT / "data" / "tasks.json").read_text()):
+        for text, _, used in group["tasks"]:
+            faults += [f"{name}, for {text!r}, is not in the last commit"
+                       for name in used.split() if name[0].isupper() and name not in there]
     for row in words["coming"]:
         out["coming"].append({**row, "planned": row["name"] not in begun})
         if row["name"] in there:

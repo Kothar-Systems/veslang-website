@@ -1,0 +1,126 @@
+use Math::Float32
+
+type Power: u16 ? 0..1000
+
+gains: PID::Gains = PID::Gains { proportional = 0.5, integral = 5.0, derivative = 0.1 }
+
+push_one(change queue: Bounded<u16, 8>, item: u16) = bool {
+    Queue::push(queue, item)
+} $ {
+    LIMIT 1
+}
+
+pop_one(change queue: Bounded<u16, 8>) = Maybe<u16> {
+    Queue::pop(queue)
+} $ {
+    LIMIT 1
+}
+
+sort_16(change list: [u16; 16]) = none {
+    List::sort(list, (one, two) -> one < two)
+} $ {
+    LIMIT 1
+}
+
+find_in_16(map: Bounded<(u8, u16), 16>, key: u8) = Maybe<u16> {
+    Map::find(map, key)
+} $ {
+    LIMIT 1
+}
+
+has_in_16(set: Bounded<u32, 16>, item: u32) = bool {
+    Set::has(set, item)
+} $ {
+    LIMIT 1
+}
+
+pid_step(change loop: PID::Loop<Power>, wanted: i32, measured: i32) = u16 {
+    PID::step(loop, wanted, measured)
+} $ {
+    LIMIT 1
+}
+
+smooth_one(change filter: Filter::LowPass, reading: u16) = u16 {
+    Filter::smooth(filter, reading)
+} $ {
+    LIMIT 1
+}
+
+median_of_5(change last: Bounded<u16, 5>, reading: u16) = u16 {
+    Filter::median(last, reading)
+} $ {
+    LIMIT 1
+}
+
+date_of(seconds: Date::Seconds) = Date::Moment {
+    Date::from_seconds(seconds)
+} $ {
+    LIMIT 1
+}
+
+number_to_line(change line: Bounded<u8, 32>, value: i32) = none {
+    Text::add_number(line, value)
+} $ {
+    LIMIT 1
+}
+
+number_from_line(line: Bounded<u8, 32>) = Maybe<i64> {
+    Text::read_number(line, 0)
+} $ {
+    LIMIT 1
+}
+
+sine_of(angle: f32) = f32 {
+    Float32::sine(angle)
+} $ {
+    LIMIT 1
+}
+
+reactor Main {
+    owns led: Pin = Board::led
+    var queue: Bounded<u16, 8> = Bounded()
+    var list: [u16; 16] = map(0..15, (_) -> 0)
+    var map: Bounded<(u8, u16), 16> = Bounded()
+    var set: Bounded<u32, 16> = Bounded()
+    var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
+    var filter: Filter::LowPass = Filter::low_pass(0.25)
+    var last: Bounded<u16, 5> = Bounded()
+    var line: Bounded<u8, 32> = Bounded()
+    var tick: u32 = 0
+
+    on every 10ms {
+        tick = tick +% 1
+        small: u16 = wrap(tick, u16)
+        _ = push_one(queue, small)
+        got: u16 = when pop_one(queue) {
+            Some(item) -> item
+            Nothing -> 0
+        }
+
+        list[tick % 16] = small
+        sort_16(list)
+        _ = Map::put(map, wrap(tick, u8), small)
+        _ = Set::add(set, tick)
+        found: u16 = when find_in_16(map, wrap(tick, u8)) {
+            Some(item) -> item
+            Nothing -> 0
+        }
+
+        power = pid_step(loop, 400, got as i32)
+        calm = smooth_one(filter, small)
+        middle = median_of_5(last, small)
+        wave = sine_of(tick as f32)
+        day = date_of(clamp(tick, Date::Seconds))
+        number_to_line(line, wrap(tick, i32))
+        read: i64 = when number_from_line(line) {
+            Some(value) -> value
+            Nothing -> 0
+        }
+
+        when (has_in_16(set, tick) and wave > 0.5 and power > calm and middle > found and
+            day.second > 3 and read > 9) {
+            true -> GPIO::high(led)
+            false -> GPIO::low(led)
+        }
+    }
+}

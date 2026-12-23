@@ -117,7 +117,26 @@ def ratio(platform, language, mode, what=work, base="GCC -O2"):
 
 
 def times(n):
-    return f"{n:.1f}" if n < 10 else f"{n:.0f}"
+    return f"{n:.1f}×" if n < 10 else f"{n:.0f}×"
+
+
+def with_unit(text, unit):
+    """A figure with its unit in small print."""
+    return f'{text} <span class="unit">{unit}</span>'
+
+
+def amount(n):
+    """Bytes as a person reads them, with 1 KB as 1,000 bytes."""
+    if n < 1000:
+        return with_unit(number(n), "bytes")
+    if n < 1_000_000:
+        return with_unit(f"{n / 1000:.1f}" if n < 100_000 else f"{n / 1000:.0f}", "KB")
+    return with_unit(f"{n / 1_000_000:.1f}" if n < 100_000_000 else f"{n / 1_000_000:.0f}", "MB")
+
+
+def steps(n, platform=""):
+    """A count of instructions, or of cycles on the two Arduinos."""
+    return with_unit(number(n), "cycles" if platform in ("uno", "mega") else "instr.")
 
 
 def table_of(platforms, kinds, what=work, base="GCC -O2"):
@@ -156,7 +175,69 @@ def size_table():
         ("Clang -Oz", "C", "Clang -Oz"), ("C++ -Os", "C++", "GCC -Os"),
         ("Rust", "Rust", "opt-level=z"), ("Ada", "Ada", "GNAT -Os"),
     ]
-    return table_of(six_platforms(), kinds, lambda row: row["bytes"], "GCC -Os")
+    out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
+    out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
+    out.append("</tr>")
+    for platform in six_platforms():
+        sums = [
+            sum(r["bytes"] for r in pick(platform=platform, language=language, mode=mode))
+            for _, language, mode in kinds
+        ]
+        out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
+        for total in sums:
+            low = " low" if total == min(sums) else ""
+            out.append(f'<td class="num{low}">{amount(total)}</td>')
+        out.append("</tr>")
+    return "".join(out) + "</table></div>"
+
+
+TIMES = rows_of("time.json")
+TIMED = [
+    ("Ves", "Ves"), ("GCC -O2", "C GCC -O2"), ("GCC -O3", "C GCC -O3"),
+    ("Clang -O3", "C Clang -O3"), ("C++ -O2", "C++ GCC -O2"), ("Rust", "Rust opt-level=3"), ("Ada", "Ada GNAT -O2"),
+]
+
+
+def time_table():
+    """The time of one round of each job on this computer, in nanoseconds."""
+    out = ['<div class="scroll"><table class="figures"><tr><th>One round of</th>']
+    out += [f'<th class="num">{label}</th>' for label, _ in TIMED]
+    out.append("</tr>")
+    for job, held in TIMES.items():
+        out.append(f'<tr><td><a href="results/{job}.html">{JOBS[job][0]}</a></td>')
+        for _, name in TIMED:
+            low = " low" if held[name] == min(held.values()) else ""
+            out.append(f'<td class="num{low}">{with_unit(number(round(held[name])), "ns")}</td>')
+        out.append("</tr>")
+    return "".join(out) + "</table></div>"
+
+
+def time_mean():
+    """How much longer Ves takes than GCC at -O2, as the geometric mean over the jobs."""
+    logs = [math.log(held["Ves"] / held["C GCC -O2"]) for held in TIMES.values()]
+    return f"{math.exp(sum(logs) / len(logs)):.1f}"
+
+
+COSTS = rows_of("library_cost.json")
+HERTZ = 16_000_000
+
+
+def cost_table():
+    """What a call of the library costs at most on an STM32F405 at its first clock."""
+    heads = ("Cycles", "Time at 16 MHz", "Stack")
+    out = ['<div class="scroll"><table class="figures"><tr><th>Call</th><th>What it does</th>']
+    out += [f'<th class="num">{head}</th>' for head in heads]
+    out.append("</tr>")
+    for row in COSTS:
+        spent = row["cycles"] / HERTZ * 1_000_000
+        text = f"{spent:.1f}" if spent < 100 else f"{spent:.0f}"
+        out.append(
+            f'<tr><td><code>{row["call"]}</code></td><td>{row["about"]}</td>'
+            f'<td class="num">{with_unit(number(row["cycles"]), "cycles")}</td>'
+            f'<td class="num">{with_unit(text, "µs")}</td>'
+            f'<td class="num">{with_unit(row["stack"], "bytes")}</td></tr>'
+        )
+    return "".join(out) + "</table></div>"
 
 
 def since_table():
@@ -172,10 +253,13 @@ def bars(rows, unit):
     out = ['<div class="bars">']
     for label, note, value in rows:
         kind = " ves" if label == "Ves" else ""
-        text = number(value) if isinstance(value, int) else f"{value:.1f}"
+        if unit == "bytes":
+            text = amount(value)
+        else:
+            text = with_unit(number(value) if isinstance(value, int) else f"{value:.2f}", unit)
         out.append(
             f'<div class="line{kind}"><p>{label}<span>{note}</span></p>'
-            f'<div><i style="--n: {value / most:.4f}"></i><b>{f"{text} {unit}".strip()}</b></div></div>'
+            f'<div><i style="--n: {value / most:.4f}"></i><b>{text}</b></div></div>'
         )
     return "".join(out) + "</div>"
 
@@ -189,7 +273,7 @@ def best(job, platform, language, what, six=False):
     return min(values) if values else None
 
 
-def job_table(job, what):
+def job_table(job, what, say):
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     heads = [name for name, _, _ in LANGUAGES]
     if SIX:
@@ -206,7 +290,7 @@ def job_table(job, what):
         out.append(f"<tr><td>{label}</td>")
         for v in values:
             mark = ' class="num low"' if v == low else ' class="num"'
-            out.append(f"<td{mark}>{number(v) if v is not None else ''}</td>")
+            out.append(f"<td{mark}>{say(v, platform) if v is not None else ''}</td>")
         out.append("</tr>")
     return "".join(out) + "</table></div>"
 
@@ -218,6 +302,14 @@ def source(job, ending, language):
     text = path.read_text()
     body = highlight(text, language)
     return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
+
+
+def job_times(job):
+    held = []
+    for _, name in TIMED:
+        language, _, note = name.partition(" ")
+        held.append((language, note, round(TIMES[job][name])))
+    return bars(sorted(held, key=lambda bar: bar[2]), "ns")
 
 
 def job_page(job):
@@ -244,15 +336,19 @@ def job_page(job):
 </div>
 <p class="say after">{age}{checked}</p>
 
-<h2>Work for one round</h2>
-<p class="say">Instructions for the fastest build in each language. On the two Arduinos it's clock
-cycles, at 16 million a second. Less is better.</p>
-{job_table(job, work)}
+<h2>Time for one round</h2>
+<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns. Less is better.</p>
+{job_times(job)}
 
-<h2>Size of the image</h2>
-<p class="say">Bytes on the chip for the smallest build in each language, with the start-up code and
-the code that prints the answer.</p>
-{job_table(job, lambda row: row["bytes"])}
+<h2>Work for one round</h2>
+<p class="say">Instructions for the fastest build in each language, counted one by one. On the two Arduinos
+it's clock cycles, at 16 MHz. Less is better.</p>
+{job_table(job, work, steps)}
+
+<h2>Size on the chip</h2>
+<p class="say">The smallest build in each language, with the start-up code and the code that prints the
+answer. 1 KB is 1,000 bytes.</p>
+{job_table(job, lambda row: row["bytes"], lambda n, _: amount(n))}
 <p class="say after"><a href="../results.html?program={job}">Every build of this program</a></p>
 </main>
 """
@@ -334,7 +430,7 @@ def math_functions(titles=()):
     rows = math_judged()
     out = ['<div class="scroll"><table class="figures"><tr><th>Function</th>']
     out.append("<th>In C</th>")
-    out += [f'<th class="num">{head}</th>' for head in ("Inputs", "Ves, missed", "C, missed")]
+    out += [f'<th class="num">{head}</th>' for head in ("Inputs tried", "Inputs Ves missed", "Inputs C missed")]
     out.append("</tr>")
     for title in titles or dict.fromkeys(r["title"] for r in rows):
         here = {r["language"]: r for r in rows if r["title"] == title}
@@ -364,7 +460,8 @@ def math_work():
         for kind in kinds:
             r = here.get(kind)
             mark = "num low" if r and work(r) == low else "num"
-            out.append(f'<td class="{mark}">{round(work(r)) if r else "none"}</td>')
+            text = steps(round(work(r))) if r else "no such function"
+            out.append(f'<td class="{mark}">{text}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
 
@@ -375,7 +472,7 @@ def math_few():
 
 
 CLUSTER = rows_of("cluster/cluster.json")
-DUTIES = [("Motor", 30), ("Camera", 50), ("Map", 40)]
+DUTIES = [("drives the motor", 30), ("runs the camera", 50), ("draws the map", 40)]
 SWITCHED = 3000
 
 
@@ -383,27 +480,33 @@ def cluster():
     """Three boards that share their work, with what the program recorded for each loss and return."""
     first = next(row for row in CLUSTER if row["before"] == 7)["changes"][:3]
     has = {duty: boards for _, duty, boards in first}
-    out = ['<div class="cluster"><div class="boards">']
+    out = ['<div class="cluster"><p class="scale"><span>0 %</span>']
+    out.append("<span>all of its time, 100 %</span></p>")
     for board in range(3):
         held = [has[duty] >> board & 1 for duty in range(3)]
         load = sum(size for (_, size), on in zip(DUTIES, held) if on)
         out.append(
-            f'<div class="board"><p class="name">Board {board}</p>'
-            f'<p class="load"><span>{load}</span> percent busy</p><ul class="duties">'
+            f'<div class="board"><p class="name">Board {board}<span class="load">busy {load} % of '
+            f'the time</span></p><ul class="duties">'
         )
-        for (name, size), on in reversed(list(zip(DUTIES, held))):
-            out.append(f'<li class="{"on" if on else ""}" style="--load:{size}">{name}</li>')
-        out.append('</ul><button class="button" type="button" hidden>Cut the power</button></div>')
-    out.append('</div><p class="news" aria-live="polite">Each board does the work the plan gives it ')
-    out.append("first.</p>")
-    out.append('<table class="rows same"><tr><th>What happens</th><th>What moves</th><th>After</th></tr>')
+        for duty, ((name, size), on) in enumerate(zip(DUTIES, held)):
+            whose = "" if duty == board else f"<i>for board {duty}</i>"
+            out.append(
+                f'<li class="{"on" if on else ""}" style="--load:{size}">'
+                f"<b>{name}</b><span>{size} %</span>{whose}</li>"
+            )
+        out.append('</ul><button class="button" type="button" hidden>')
+        out.append(f"Switch board {board} off</button></div>")
+    out.append('<ol class="news" aria-live="polite"><li>All three boards are on, and each does ')
+    out.append("its own job.</li></ol>")
+    out.append('<table class="rows same">')
     for board in range(3):
         row = next(x for x in CLUSTER if x["before"] == 7 and x["board"] == board)
         at, duty, boards = row["changes"][-1]
-        name = DUTIES[duty][0]
         out.append(
-            f"<tr><td>Lose board {board}</td><td>{name} to board {boards.bit_length() - 1}</td>"
-            f"<td>{at - SWITCHED} ms</td></tr>"
+            f"<tr><td>Board {board} goes off</td>"
+            f"<td>Board {boards.bit_length() - 1} {DUTIES[duty][0]}</td>"
+            f"<td>after {at - SWITCHED} ms</td></tr>"
         )
     out.append("</table>")
     rows = json.dumps(CLUSTER, separators=(",", ":"))
@@ -421,7 +524,7 @@ def angle_missed():
 def angle_work():
     """The instructions of one call, for Ves and for C with and without a float unit."""
     held = [(*name.partition(", ")[::2], count) for name, count in ANGLE["instructions"].items()]
-    return bars(sorted(held, key=lambda bar: bar[2]), "")
+    return bars(sorted(held, key=lambda bar: bar[2]), "instr.")
 
 
 TEXTS = rows_of("number_text.json")
@@ -437,7 +540,7 @@ def text_work(numbers):
     for job in dict.fromkeys(r["job"] for r in rows):
         here = [r["instructions"] for r in rows if r["job"] == job]
         cells = "".join(
-            f'<td class="num{" low" if count == min(here) else ""}">{number(count)}</td>'
+            f'<td class="num{" low" if count == min(here) else ""}">{steps(count)}</td>'
             for count in here
         )
         name = re.sub(r"[fu]\d\d", lambda kind: f"<code>{kind.group()}</code>", job)

@@ -1,0 +1,34 @@
+use Job
+use Text
+
+rounds_in(change given: Arguments) = u32 {
+    var word: Bounded<u8, 16> = Bounded()
+    _ = Linux::argument(given, 1, word)
+    when Text::read_number(word, 0) {
+        Some(rounds) if rounds > 0 and rounds < 1_000_000_000 -> rounds
+        _ -> 1
+    }
+}
+
+reactor Main {
+    owns out: Stdout = stdout
+    owns given: Arguments = arguments
+    owns state: Job::State = Job::store
+
+    on start {
+        answer = Job::bench(state, rounds_in(given))
+        for index in 0..7 {
+            digit: u8 = wrap(answer >> (28 - (index * 4)), u8) & 15
+            Linux::write(
+                out,
+                when digit {
+                    0..9 -> digit + 0x30
+                    _ -> digit + 0x37
+                },
+            )
+        }
+
+        Linux::write(out, 10)
+        Linux::exit(0)
+    }
+}

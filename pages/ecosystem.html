@@ -1,32 +1,44 @@
 <canvas id="stars" data-src="web/img/stars.bin" aria-hidden="true"></canvas>
 <main id="main" class="wrap shelf">
 <h1>Ecosystem</h1>
-<p class="say">A standard library, the tools that come with the compiler, and what your editor needs.</p>
+<p class="say">What comes with Ves: a standard library, tools, and support for your editor. Start with what you want
+to do.</p>
+<ul class="jump">
+<li><a href="#do">What do you want to do?</a></li>
+<li><a href="#alph">Boards that share work</a></li>
+<li><a href="#math">Math</a></li>
+<li><a href="#crypto">Crypto</a></li>
+<li><a href="#editors">Editors</a></li>
+<li><a href="#missing">What's missing</a></li>
+</ul>
 
-<section id="library">
+<section id="do">
 <div class="lede">
-<h2>The standard library</h2>
-<p>It comes with the compiler and it's written in Ves. A program holds only the parts it uses.</p>
+<h2>What do you want to do?</h2>
+<p>Each link goes to the page that teaches it. Beside it are the modules and commands you'd use.</p>
 </div>
-{{library}}
-<p class="note"><a href="guide/library.html">What each one does</a></p>
+{{tasks}}
+<p class="note"><a href="guide/library.html">All {{library-count}} names in the library</a></p>
 </section>
 
 <section id="alph">
 <div class="lede">
-<h2>Boards and networks</h2>
-<p>This part is called Alph. It links boards, serves web pages, speaks MQTT, runs a command once, shares their work and brings
-a system back after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
+<h2>Boards that share work</h2>
+<p>Say a rover has three small computers. One drives the motor, one runs the camera and one draws the map. When one
+loses power, the other two notice and take over its job.</p>
+<p>Each bar is one board's time, and the filled part is its work. The rest is free. Switch a board off and watch.</p>
 </div>
 {{cluster}}
 <div class="split">
 <div>
-<h3>The plan behind it</h3>
-<p>Every board holds this plan and works out the rest from who it hears. No board leads. The last line
-runs in the build. It tries every way to lose one board, and it stops the build when some board
-would get more than it can do.</p>
-<p>Only one board may ever drive the motor, so that needs the votes of two boards. Cut the power to
-two, and the motor rests.</p>
+<h3>How they know</h3>
+<p>Every board has the same plan, shown here. For each job it lists the boards that can do it, the first choice first,
+and how much of a board's time it takes. The boards tell each other a few times a second that they're there. No board
+is the leader.</p>
+<p>The last line runs in the build. It tries every way to lose one board, and it stops the build when another would
+get more than 100 % to do.</p>
+<p>Two boards must never drive the motor at once. So that job needs two boards that agree, and with only one left, the
+motor stops.</p>
 <p><a href="guide/alph.html">Boards and networks in the guide</a></p>
 </div>
 {{ves plan.ves mark=9}}
@@ -72,28 +84,13 @@ right answer on five processors, four of them in an emulator.</p>
 </div>
 </section>
 
-<section id="tools">
+<section id="editors">
 <div class="lede">
-<h2>Tools</h2>
+<h2>Editors</h2>
+<p>Any editor with a language server can use <code>ves serve</code>. You get errors as you type, names and types on
+hover, and a name changed through a whole project. Move a file, and its module gets the new name everywhere.</p>
+<p>There are colours for VS Code, Emacs and everything that uses tree-sitter.</p>
 </div>
-<table class="rows two">
-<tr><td><code>ves build</code>, <code>ves run</code></td><td>Build a program and start it: on Linux, in an emulator for the
-Feather, or on a <a href="guide/start.html">Pico 2 over USB</a>. The last one has only met a
-simulated board so far.</td></tr>
-<tr><td><code>ves test</code></td><td>Tries your <a href="guide/tests.html">tests</a> with millions of values, and names
-each change to your code that no test would notice.</td></tr>
-<tr><td><code>ves debug</code></td><td>Goes through a program one statement at a time, on Linux or in the emulator for the
-Feather.</td></tr>
-<tr><td><code>ves report</code></td><td>Memory, stack and cycles of each function, and each place where data was
-taken on trust.</td></tr>
-<tr><td><code>ves explain</code></td><td>What an error means, with a program that has it and the same one put
-right.</td></tr>
-<tr><td><code>ves fmt</code></td><td>The one layout that Ves has.</td></tr>
-<tr><td><code>ves serve</code></td><td>Errors as you type, names and types on hover, and a name changed through a
-whole project, in any editor with a language server. Move a file, and its module gets the new name everywhere.</td></tr>
-<tr><td>Editors</td><td>Colours for VS Code, Emacs and everything that uses tree-sitter.</td></tr>
-</table>
-<p class="note"><a href="guide/commands.html">All commands</a></p>
 </section>
 
 <section id="missing">

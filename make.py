@@ -464,24 +464,18 @@ def library_directory():
     return f'<div class="directory">{"".join(out)}</div>'
 
 
-def library_names():
-    """The same families with names only, and a line for each suite, for the ecosystem page."""
+def task_list():
+    """What a reader wants to do, with the page that teaches it and the names it takes."""
     out = []
-    for family in library_families():
-        title, rows = family["title"], family["rows"]
-        if title == "Suites":
-            held = "".join(
-                f'<div><dt>{module_name(row, "guide/")}</dt><dd>{inline(row["does"])}.</dd></div>'
-                for row in rows
-            )
-            held = f"<dl>{held}</dl>"
-        else:
-            names = " ".join(row["name"] for row in rows).split()
-            held = "".join(f"<li>{module_name({'name': name}, '')}</li>" for name in names)
-            held = f"<ul>{held}</ul>"
-        head = f'<h3><a href="guide/library.html#{slug(title)}">{title}</a></h3>'
-        out.append(f'<div class="family">{head}{held}</div>')
-    return f'<div class="directory">{"".join(out)}</div>'
+    for group in json.loads((DATA / "tasks.json").read_text()):
+        rows = []
+        for text, link, names in group["tasks"]:
+            used = re.findall(r"\$ves \w+|[\w:]+", names)
+            used = "".join(f"<li><code>{one.lstrip('$')}</code></li>" for one in used)
+            rows.append(f'<div><dt><a href="{link}">{text}</a></dt><dd><ul>{used}</ul></dd></div>')
+        title = group["title"]
+        out.append(f'<div class="family"><h3>{title}</h3><dl>{"".join(rows)}</dl></div>')
+    return f'<div class="directory tasks">{"".join(out)}</div>'
 
 
 CREDITS = json.loads((WEB / "film" / "credits.json").read_text())
@@ -776,6 +770,9 @@ PARTS = {
         "s",
     ),
     "since": benchmarks.since_table,
+    "time": benchmarks.time_table,
+    "time-mean": benchmarks.time_mean,
+    "library-cost": benchmarks.cost_table,
     "program-size": benchmarks.size_table,
     "all-targets": targets.target_table,
     "planned-targets": targets.planned_lists,
@@ -790,7 +787,10 @@ PARTS = {
     "works-count-none": lambda: works_count("none"),
     "works-when": works_when,
     "refused": refused,
-    "library": library_names,
+    "tasks": task_list,
+    "library-count": lambda: str(sum(
+        len(row["name"].split()) for family in LIBRARY["there"] for row in family["rows"]
+    )),
     "cluster": benchmarks.cluster,
     "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,

@@ -42,7 +42,7 @@
   });
   fill(selects.language, names.map(function (name) { return [name, name]; }));
 
-  var names = ["Program", "Platform", "Language", "Build", "Bytes", "Work", "Vs the best"];
+  var names = ["Program", "Platform", "Language", "Build", "Size", "Work", "Vs the best"];
 
   function cell(row, text, kind) {
     var td = document.createElement("td");
@@ -87,10 +87,10 @@
       cell(tr, row.platform[1]);
       cell(tr, row.language);
       cell(tr, row.mode, "mode");
-      cell(tr, row.bytes.toLocaleString("en"), "num");
-      var unit = row.cycles ? " cycles" : "";
+      cell(tr, row.bytes.toLocaleString("en") + " bytes", "num");
+      var unit = row.cycles ? " cycles" : " instr.";
       cell(tr, row.work ? row.work.toLocaleString("en") + unit : "", "num");
-      cell(tr, row.times ? row.times.toFixed(row.times < 10 ? 2 : 0) : "", "num");
+      cell(tr, row.times ? row.times.toFixed(row.times < 10 ? 2 : 0) + "×" : "", "num");
       body.appendChild(tr);
     });
     var noun = hits.length === 1 ? " result" : " results";
