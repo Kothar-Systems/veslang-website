@@ -95,7 +95,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html" aria-current="page">Boards and networks</a>
-<ul><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<ul><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#ask-a-server-over-tls">Ask a server over TLS</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details><summary>Every call</summary>
 <ul><li><a href="calls-basics.html">Basic calls</a></li>
@@ -381,7 +381,15 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">TCP</code> carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,744 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
-<p>There’s no TLS yet, so a page that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
+<p>A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
+<h2 id="ask-a-server-over-tls"><a href="#ask-a-server-over-tls">Ask a server over TLS</a></h2>
+<p><code class="s">TLS</code> is a client for TLS 1.3. Your program can ask a web server for a page or report to an MQTT broker with it. Nobody outside of this project has checked it yet, and it checks less than a browser does:</p>
+<ul>
+<li>It knows a server by its public key, which your program holds. When the server gets another key, your program needs the new one.</li>
+<li>It reads no certificate, so it can’t tell you that a certificate is over or belongs to another name.</li>
+<li>It has no part for a server, so a board can’t offer a page over TLS.</li>
+</ul>
+<p>It takes 808 bytes of memory beside its buffer. In our tests it talked to OpenSSL and GnuTLS, with a million bytes in each direction.</p>
 <h2 id="firewall-rules"><a href="#firewall-rules">Firewall rules</a></h2>
 <p><code class="s">Router</code> asks a function of yours about each new conversation. This one lets the home call out and nobody call in:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Router</span>
@@ -511,7 +519,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=51b9f4cf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=ee6c9416" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

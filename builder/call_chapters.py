@@ -29,9 +29,10 @@ def make_entries(module):
 def make_module(module):
     title = name_module(module)
     anchor = make_slug(title)
+    breakable_title = title.replace("::", "::<wbr>")
 
     return (
-        f'<h2 id="{anchor}"><a href="#{anchor}">{title}</a></h2>'
+        f'<h2 id="{anchor}"><a href="#{anchor}">{breakable_title}</a></h2>'
         f'<p>{mark_code(module["about"])}</p><dl class="entries">{make_entries(module)}</dl>'
     )
 

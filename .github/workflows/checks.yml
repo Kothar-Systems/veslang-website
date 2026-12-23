@@ -25,3 +25,17 @@ jobs:
       - name: search for keys
         run: |
           ! git grep -nE 'gh[pousr]_[A-Za-z0-9]{36}|github_pat_|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{32}|BEGIN [A-Z ]*PRIVATE KEY' -- ':!.github/workflows'
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests/browser
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm test
