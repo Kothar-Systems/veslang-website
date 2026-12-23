@@ -361,10 +361,10 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">from_outside</span><span class="op">(</span>to_side<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> port<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">from_outside</span><span class="op">(</span>port<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        from_side <span class="op">=</span> outside<span class="op">,</span>
-</span><span class="ln" style="--in: 8">        to_side <span class="op">=</span> to_side<span class="op">,</span>
+</span><span class="ln" style="--in: 8">        to_side <span class="op">=</span> inside<span class="op">,</span>
 </span><span class="ln" style="--in: 8">        protocol <span class="op">=</span> <span class="num">6</span><span class="op">,</span>
 </span><span class="ln" style="--in: 8">        from <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln" style="--in: 8">        to <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span>
@@ -372,9 +372,9 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> to_side<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> port<span class="op">:</span> <span class="type">u16</span> <span class="op">{</span> <span class="fn">rules</span><span class="op">(</span><span class="fn">from_outside</span><span class="op">(</span>to_side<span class="op">,</span> port<span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="type">Pass</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> port<span class="op">:</span> <span class="type">u16</span> <span class="op">{</span> <span class="fn">rules</span><span class="op">(</span><span class="fn">from_outside</span><span class="op">(</span>port<span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="type">Pass</span> <span class="op">}</span>
 </span></code></pre></figure>
-<p>The last line covers every TCP port on every side. Let one of them in, and the build stops.</p>
+<p>The last line tries all 65,536 TCP ports. Let one of them in, and the build stops.</p>
 <h2 id="commands-that-run-once"><a href="#commands-that-run-once">Commands that run once</a></h2>
 <p>A command carries a ticket. The board that acts looks it up in its ledger first, and the ledger knows seven answers:</p>
 <div class="scroll"><table>
@@ -473,7 +473,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=b0bd4f76" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=63e0dc2f" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

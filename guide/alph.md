@@ -218,10 +218,10 @@ rules(wish: Router::Wish) = Router::Verdict {
     }
 }
 
-from_outside(to_side: u8, port: u16) = Router::Wish {
+from_outside(port: u16) = Router::Wish {
     Router::Wish {
         from_side = outside,
-        to_side = to_side,
+        to_side = inside,
         protocol = 6,
         from = [0, 0, 0, 0],
         to = [0, 0, 0, 0],
@@ -229,10 +229,10 @@ from_outside(to_side: u8, port: u16) = Router::Wish {
     }
 }
 
-check for every to_side: u8, port: u16 { rules(from_outside(to_side, port)) != Pass }
+check for every port: u16 { rules(from_outside(port)) != Pass }
 ```
 
-The last line covers every TCP port on every side. Let one of them in, and the build stops.
+The last line tries all 65,536 TCP ports. Let one of them in, and the build stops.
 
 ## Commands that run once
 
