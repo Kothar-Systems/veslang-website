@@ -81,7 +81,8 @@
     }
 
     .hero > .by {
-        top: 98vw;
+        top: 88vw;
+        bottom: auto;
     }
 
     /* The text fills a phone, so the stars behind it are dimmer. */
@@ -151,10 +152,6 @@
         transform: translate(-50%, -50%);
     }
 
-    .last img {
-        height: max(78vh, 32.5rem);
-    }
-
     .rows,
     .rows tbody,
     .rows tr,
@@ -213,8 +210,19 @@
         grid-row: 3;
     }
 
-    .facts {
+    .facts,
+    .points,
+    .thirds {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .points,
+    .thirds {
+        row-gap: 2.25rem;
+    }
+
+    .slips {
+        padding: 0 1rem 0.25rem;
     }
 
     .tabs .notes {

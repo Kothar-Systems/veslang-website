@@ -64,7 +64,7 @@ FOOT = """<footer class="foot">
 <p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
 rel="noopener">Kothar Systems</a>. It's closed source
 and there's no release yet.</p>
-</div>
+{stars}</div>
 <nav aria-label="Ves">
 <p>Ves</p>
 <a href="{up}index.html">Front page</a>
@@ -147,7 +147,12 @@ def stamp_file(name):
 
 def open_beside(page):
     """Links to other sites get a tab of their own, and links inside this one keep the way back."""
-    return re.sub(r'<a (?=href="https?://)', '<a target="_blank" rel="noopener" ', page)
+    page = re.sub(r'<a\s+(?=href="https?://)', '<a target="_blank" rel="noopener" ', page)
+    left = [link for link in re.findall(r'<a\b[^>]*href="https?://[^>]*>', page)
+            if 'target="_blank"' not in link]
+    assert not left, f"links to other sites without a new tab: {left}"
+
+    return page
 
 
 def make_script_tag(name, up):
@@ -161,7 +166,8 @@ def frame_page(title, kind, current, body, up="", about=ABOUT, scripts=()):
         title=html.escape(title), kind=kind, nav=make_menu(current, up), up=up,
         about=html.escape(about), style=stamp_file("style.css"),
     )
-    foot = FOOT.format(up=up)
+    stars = '<p class="source">Stars: Yale Bright Star Catalogue</p>\n' if 'id="stars"' in body else ""
+    foot = FOOT.format(up=up, stars=stars)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
     tags = "".join(make_script_tag(name, up) for name in ("menu.js", *scripts))

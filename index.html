@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=0c18bf79">
+<link rel="stylesheet" href="web/style.css?v=dce08798">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -60,10 +60,10 @@ it. Here are six of them, and what Ves does about each one. There’s no release
 <div class="wrap ask">
 <div>
 <h2>A counter that runs out</h2>
-<p>In 2015 the <a
-href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
+<p>In 2015 the <a target="_blank" rel="noopener" href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
 warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our
 sum, that’s a signed 32 bit count of hundredths of a second.</p>
+<p class="learn"><a href="guide/numbers.html">Numbers in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="ticks" aria-hidden="true">2,147,483,647</b><span><span
 class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
@@ -92,7 +92,6 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
 </span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div>
-<p class="note">Write <code class="s">+%</code> and it builds, because then you’ve said the number may wrap.</p>
 </div>
 </section>
 
@@ -104,9 +103,9 @@ data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning
 <div>
 <h2>A wait with no end</h2>
 <p>This program opens a thruster and waits for a sensor that never answers. The Moon probe Clementine lost its
-fuel in 1994 because its computer froze and its thrusters <a
-href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is
+fuel in 1994 because its computer froze and its thrusters <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is
 Clementine’s own.</p>
+<p class="learn"><a href="guide/repetition.html#waiting-on-hardware">Waiting in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="thrust">11:00</b><span>minutes with the thrusters on</span></p>
 </div>
@@ -143,6 +142,7 @@ Clementine’s own.</p>
 <h2>A buffer read too soon</h2>
 <p>DMA fills a buffer while the processor does something else. This C reads the last byte long before it has
 arrived, at 115,200 baud on a 168 MHz chip.</p>
+<p class="learn"><a href="guide/dma.html">DMA in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="cycles">933,000</b><span>cycles too early</span></p>
 </div>
@@ -197,7 +197,6 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it’s done. If it’s late, you don’t.</b></div></figure></div></div></div>
-<p class="note"><a href="guide/dma.html">DMA in the guide</a></p>
 </div>
 </section>
 
@@ -208,9 +207,9 @@ data-small="web/img/mars-map-2048.avif" role="img" aria-label="Mars, turning"></
 <div class="wrap ask">
 <div>
 <h2>One file, two units</h2>
-<p>One program wrote pound seconds. The next one read newton seconds. That’s how <a
-href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
+<p>One program wrote pound seconds. The next one read newton seconds. That’s how <a target="_blank" rel="noopener" href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
 Orbiter</a>.</p>
+<p class="learn"><a href="guide/units.html">Units in the guide</a></p>
 </div>
 <p class="reading"><b>57 km</b><span>above Mars, NASA’s estimate. The plan was 226 km</span></p>
 </div>
@@ -255,9 +254,7 @@ Orbiter</a>.</p>
 </span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>total<span class="op">:</span> <span class="type">Total</span><span class="op">,</span> file<span class="op">:</span> <span class="type">Firing</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">Push</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The rules on Burn and Total keep the sum inside its type.</b></div></figure></div></div></div>
-<p class="note">Both programs have to share this one description of the file. Ves can’t see a wrong unit
-in the file itself.</p>
+</span></code></pre><div class="said"><b>It builds. Both programs have to use this one description of the file.</b></div></figure></div></div></div>
 </div>
 </section>
 
@@ -268,7 +265,9 @@ in the file itself.</p>
 <h2>A length nobody checked</h2>
 <p>You send 4 letters and say you sent 32. The server uses your 32 and sends back whatever came next
 in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.com/">Heartbleed</a>.</p>
+<p class="learn"><a href="guide/outside-data.html">Outside data in the guide</a></p>
 </div>
+<p class="reading"><b>64 KB</b><span>of the server’s memory in one answer</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>out<span class="op">)</span>
@@ -297,8 +296,6 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div>
-<p class="note">Our own first fix sent one byte too many. Ves refused that too:
-<code>V0504: message[0..size] may end past the list</code>.</p>
 </div>
 </section>
 
@@ -307,9 +304,9 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 <div class="wrap ask">
 <div>
 <h2>A memory that wears out</h2>
-<p>Each write wears flash down a little. In 2021 Tesla <a
-href="https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF">recalled these cars</a>, because the flash in them
+<p>Each write wears flash down a little. In 2021 Tesla <a target="_blank" rel="noopener" href="https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF">recalled these cars</a>, because the flash in them
 wears out and takes the screen and the rear camera with it. Ves does the sum before the program runs.</p>
+<p class="learn"><a href="guide/journals.html">Journals in the guide</a></p>
 </div>
 <p class="reading"><b data-reading="cars">134,951</b><span>cars recalled</span></p>
 </div>
@@ -362,7 +359,6 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. One write in 5 seconds lasts longer than 10 years.</b></div></figure></div></div></div>
-<p class="note"><a href="guide/journals.html">Journals in the guide</a></p>
 </div>
 </section>
 
@@ -371,7 +367,7 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 <div class="intro">
 <h2>What the build knows</h2>
 <p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
-runs. Pick a tab to break the program, and read what the build says.</p>
+runs. Pick a tab to break the program.</p>
 </div>
 <div class="knows">
 <div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">50 µs</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -525,33 +521,162 @@ haven’t timed it on a chip.</dd></div>
 <div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,636 bytes of flash.</dd></div>
 </dl>
 </div>
-<p class="note">The same facts for your own program are one command away: <code class="s">ves report</code>. <a
-href="guide/best.html">Best features</a> has fourteen more.</p>
+</div>
+</section>
+
+<section class="room" id="language">
+<div class="wrap">
+<div class="intro">
+<h2>The language</h2>
+<p>You branch on <a href="guide/branching.html">patterns</a>, a <a href="guide/registers.html">register</a> is a type, and
+an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
+</div>
+<div class="tabs" role="group" aria-label="Three programs">
+<input type="radio" name="language" id="language-1" checked>
+<label for="language-1">Patterns</label>
+<input type="radio" name="language" id="language-2">
+<label for="language-2">Registers</label>
+<input type="radio" name="language" id="language-3">
+<label for="language-3">Instructions</label>
+<div class="pane pair beside">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Mode</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Cruise</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Descent</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Landed</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Safe</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Event</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Radar</span><span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Touchdown</span>
+</span><span class="ln" style="--in: 4">    <span class="type">LowPower</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">next</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">,</span> event<span class="op">:</span> <span class="type">Event</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>mode<span class="op">,</span> event<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span>height<span class="op">)</span><span class="op">)</span> <span class="kw">if</span> height <span class="op">&lt;</span> <span class="num">2100</span> <span class="op">-&gt;</span> <span class="type">Descent</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Descent</span><span class="op">,</span> <span class="type">Touchdown</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Landed</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span>_<span class="op">,</span> <span class="type">LowPower</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Safe</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span>same<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> same
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">next</span><span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span><span class="num">2000</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="type">Descent</span>
+</span></code></pre></figure>
+<dl class="slips">
+<dt>Leave out the last row</dt>
+<dd><pre><code><span class="tl bad">error[V0302]: no row matches (Cruise, Radar)</span></code></pre></dd>
+<dt>Match the same thing twice</dt>
+<dd><pre><code><span class="tl bad">error[V0301]: rows overlap, both match (Descent, Touchdown)</span></code></pre></dd>
+</dl>
+</div>
+<div class="pane pair beside">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">RandomControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    calls<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">RandomStatus</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    ready<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span> <span class="lay">read</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Random</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    control<span class="op">:</span> <span class="type">RandomControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">RandomStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 4">    number<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>ready
+</span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">random<span class="op">:</span> <span class="type">Random</span> <span class="kw">at</span> <span class="num">0x5006_0800</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">start_random</span><span class="op">(</span><span class="kw">take</span> device<span class="op">:</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">)</span> <span class="op">=</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    device<span class="op">.</span>control <span class="op">=</span> <span class="type">RandomControl</span> <span class="op">{</span> enable <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> calls <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    device
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl class="slips">
+<dt>Read the number too early</dt>
+<dd><pre><code><span class="tl bad">error[V0901]: device.number is read before a wait on status.ready</span></code></pre></dd>
+<dt>Switch it on twice</dt>
+<dd><pre><code><span class="tl bad">error[V0905]: start_random needs Random in Off, and device is in On</span></code></pre></dd>
+<dt>Write a bit that’s only for reading</dt>
+<dd><pre><code><span class="tl bad">error[V0907]: ready can only be read</span></code></pre></dd>
+</dl>
+</div>
+<div class="pane pair beside">
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_fault</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">clz</span><span class="op">(</span><span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>flags<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">limit_torque</span><span class="op">(</span>torque<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">ssat</span><span class="op">(</span>torque<span class="op">,</span> <span class="num">12</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">weigh</span><span class="op">(</span>samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> weights<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>sample<span class="op">,</span> weight<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>samples<span class="op">,</span> weights<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Arm</span><span class="op">::</span><span class="fn">smlad</span><span class="op">(</span>sample<span class="op">,</span> weight<span class="op">,</span> total<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">taps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">(</span>place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span> <span class="op">*%</span> <span class="num">0x0001_0002</span><span class="op">)</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">region</span> flash
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Joint</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> flags<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> torque<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        flags <span class="op">=</span> flags <span class="op">+%</span> <span class="fn">first_fault</span><span class="op">(</span>flags<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">weigh</span><span class="op">(</span>samples<span class="op">,</span> taps<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        samples<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> flags
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<dl class="slips">
+<dt>What the chip gets for <code class="s">on every 1ms</code></dt>
+<dd><pre class="machine"><code><span class="ln"><span class="kw">rbit</span>   <span class="type">r1</span>, <span class="type">r0</span>
+</span><span class="ln"><span class="kw">clz</span>    <span class="type">r1</span>, <span class="type">r1</span>
+</span><span class="ln"><span class="kw">adds</span>   <span class="type">r0</span>, <span class="type">r0</span>, <span class="type">r1</span>
+</span><span class="ln"><span class="kw">movs</span>   <span class="type">r1</span>, <span class="num">#0</span>
+</span><span class="ln"><span class="kw">movs</span>   <span class="type">r2</span>, <span class="num">#0</span>
+</span><span class="ln"><span class="fn">loop</span>:
+</span><span class="ln"><span class="kw">lsls</span>   <span class="type">r3</span>, <span class="type">r2</span>, <span class="num">#2</span>
+</span><span class="ln"><span class="kw">ldr</span>    sl, [<span class="type">r7</span>, <span class="type">r3</span>]
+</span><span class="ln"><span class="kw">ldr</span>    <span class="type">r3</span>, [<span class="type">r8</span>, <span class="type">r3</span>]
+</span><span class="ln"><span class="kw">smlad</span>  <span class="type">r1</span>, sl, <span class="type">r3</span>, <span class="type">r1</span>
+</span><span class="ln"><span class="kw">adds</span>   <span class="type">r2</span>, <span class="type">r2</span>, <span class="num">#1</span>
+</span><span class="ln"><span class="kw">cmp</span>    <span class="type">r2</span>, <span class="num">#16</span>
+</span><span class="ln"><span class="kw">bcc</span>    loop
+</span><span class="ln"><span class="kw">ssat</span>   <span class="type">r1</span>, <span class="num">#12</span>, <span class="type">r1</span>
+</span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r7</span>, <span class="num">#0</span>]
+</span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r6</span>, <span class="num">#0</span>]
+</span><span class="ln"><span class="kw">str</span>    <span class="type">r1</span>, [<span class="type">r9</span>]
+</span></code></pre></dd>
+</dl>
+</div>
+</div>
 </div>
 </section>
 
 <section class="room" id="get">
 <div class="wrap">
-<div class="intro">
 <h2>What you get</h2>
-<p>For a company that ships anything with a chip in it.</p>
-</div>
-<table class="rows two">
-<tr><td>Bugs that stop at the build</td><td>We wrote thirteen of these bugs in five languages. C built all thirteen.
-Ves refused twelve, and in the last one it switches the light off by itself. <a href="why.html#languages">The table</a> has every result.</td></tr>
-<tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
-in cycles on a Cortex-M4, and every place where somebody took outside data on trust.</td></tr>
-<tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a
-product at a time. Floats and records passed by value can’t
-cross over yet, and we haven’t tried the archive of a chip maker.</td></tr>
-<tr><td>One tool to look after</td><td>The compiler and its libraries take 5.7 MB. There’s no LLVM,
-assembler, linker or libc to keep in step.</td></tr>
-<tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> hands
-the work of a dead board to another one. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
-firmware you signed. <a href="ecosystem.html#math">Math</a> gives the closest answer every time.</td></tr>
-<tr><td>Fast builds</td><td>Twelve test programs take 0.22 s. GCC needs 0.36 s and Rust 1.17 s. <a
-href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
-</table>
+<ul class="points">
+<li><h3>Bugs stop at the build</h3>
+<p>C builds all thirteen of our test bugs. Ves refuses twelve. <a href="why.html#languages">See the table</a></p></li>
+<li><h3>A report with every build</h3>
+<p>The size, the deepest stack and the longest time of every function. <a href="guide/proofs.html#the-report">Read one</a></p></li>
+<li><h3>Your C stays</h3>
+<p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p></li>
+<li><h3>One tool</h3>
+<p>5.7 MB with the whole library. There’s no LLVM, assembler, linker or libc.</p></li>
+<li><h3>The hard parts are written</h3>
+<p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact
+math</a> come with it.</p></li>
+<li><h3>Fast builds</h3>
+<p>Twelve programs in 0.22 s. GCC takes 0.36 s and Rust 1.17 s. <a href="benchmarks.html#build">All six</a></p></li>
+</ul>
 </div>
 </section>
 
@@ -559,21 +684,37 @@ href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
 <div class="wrap">
 <div class="intro">
 <h2>Where it’s at</h2>
-<p><a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. There’s no release and no date for one, and it’s closed source for now. We need boards and time, and <a
-href="sponsor.html">sponsoring</a> isn’t open yet. If you have a
-question, <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">ask us on GitHub</a>.</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. <a href="works.html">What works</a> has every
+part and how we checked it, and you can <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">ask us on GitHub</a>.</p>
 </div>
-<table class="rows two">
-<tr><td>Works now</td><td>Version 6 builds itself, byte for byte. It builds programs for Linux on x86-64,
-Arm and RISC-V, for the Feather STM32F405 and for the Raspberry Pi Pico 2. <a href="works.html">What
-works</a> lists each part of the compiler and how we checked it.</td></tr>
-<tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has audited the crypto or certified
-the compiler for a standard such as ISO 26262. We still find faults in the compiler, and What works names them. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
-STM32F405 runs at 16 MHz so far, and it can do 168. The debugger works on Linux and in the emulator, and not yet on a
-board.</td></tr>
-<tr><td>Next</td><td>Our first program on a physical board, then drivers. After that the rest of the <a
-href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
-</table>
+<div class="thirds">
+<div>
+<h3>Works now</h3>
+<ul>
+<li>The compiler, written in Ves, builds itself</li>
+<li>Linux on x86-64, Arm and RISC-V</li>
+<li>Feather STM32F405 and Pico 2, in simulators</li>
+<li>Tests, a debugger and an editor server</li>
+</ul>
+</div>
+<div>
+<h3>Not yet</h3>
+<ul>
+<li>A release. It’s closed source for now</li>
+<li>A run on a physical board</li>
+<li>An audit or a certificate from outside</li>
+<li><a href="benchmarks.html">Speed and size</a> like C</li>
+</ul>
+</div>
+<div>
+<h3>Next</h3>
+<ul>
+<li>A physical Pico 2, then a Feather</li>
+<li>More drivers</li>
+<li>The rest of our <a href="targets.html">32 targets</a></li>
+</ul>
+</div>
+</div>
 </div>
 </section>
 
@@ -600,29 +741,6 @@ href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
 </div>
 </section>
 
-<section class="last">
-<picture>
-<source media="(max-width: 800px)" type="image/avif" srcset="web/img/mars-survey-narrow.avif" width="800" height="1161">
-<source media="(max-width: 800px)" srcset="web/img/mars-survey-narrow.webp" width="800" height="1161">
-<source type="image/avif" srcset="web/img/mars-survey-1830.avif 1830w, web/img/mars-survey-3660.avif 3660w"
-sizes="max(100vw, 272vh)">
-<img src="web/img/mars-survey-1830.webp" width="1830" height="580" loading="lazy" alt="Orange
-ground on Mars from the air, with a broken white cone, scattered parts and a striped parachute.">
-</picture>
-<div class="wrap">
-<h2>We want to write the firmware for the next drone on Mars</h2>
-<p class="go"><a class="button" href="guide/index.html">Read the guide</a></p>
-</div>
-<p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA25218">NASA/JPL-Caltech</a></p>
-</section>
-
-<section class="credits">
-<div class="wrap">
-<p>Stars: Yale Bright Star Catalogue. The code for every case, and the script that recorded what each
-compiler said, are <a target="_blank" rel="noopener" href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
-</div>
-</section>
-
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
@@ -635,6 +753,7 @@ compiler said, are <a target="_blank" rel="noopener" href="https://github.com/ko
 <p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
 rel="noopener">Kothar Systems</a>. It’s closed source
 and there’s no release yet.</p>
+<p class="source">Stars: Yale Bright Star Catalogue</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

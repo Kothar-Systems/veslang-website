@@ -1,0 +1,24 @@
+type Mode: choice -> u8 {
+    Cruise
+    Descent
+    Landed
+    Safe
+}
+
+type Event: choice -> u8 {
+    Radar: u16
+    Touchdown
+    LowPower
+}
+
+next(mode: Mode, event: Event) = Mode {
+    when (mode, event) {
+        (Cruise, Radar(height)) if height < 2100 -> Descent
+        (Descent, Touchdown) -> Landed
+        (Descent, _) -> Safe
+        (_, LowPower) -> Safe
+        (same, _) -> same
+    }
+}
+
+check next(Cruise, Radar(2000)) == Descent

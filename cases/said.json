@@ -184,6 +184,76 @@
    ]
   }
  },
+ "close": {
+  "again": {
+   "code": 1,
+   "says": [
+    "error[V0905]: start_random needs Random in Off, and device is in On",
+    "at src/main.ves:32",
+    "Off needs control.enable == false on line 15."
+   ]
+  },
+  "early": {
+   "code": 1,
+   "says": [
+    "error[V0901]: device.number is read before a wait on status.ready",
+    "at src/main.ves:35"
+   ]
+  },
+  "instructions": {
+   "code": 0,
+   "machine": [
+    "rbit   r1, r0",
+    "clz    r1, r1",
+    "adds   r0, r0, r1",
+    "movs   r1, #0",
+    "movs   r2, #0",
+    "loop:",
+    "lsls   r3, r2, #2",
+    "ldr    sl, [r7, r3]",
+    "ldr    r3, [r8, r3]",
+    "smlad  r1, sl, r3, r1",
+    "adds   r2, r2, #1",
+    "cmp    r2, #16",
+    "bcc    loop",
+    "ssat   r1, #12, r1",
+    "str    r0, [r7, #0]",
+    "str    r0, [r6, #0]",
+    "str    r1, [r9]"
+   ],
+   "says": []
+  },
+  "missing": {
+   "code": 1,
+   "says": [
+    "error[V0302]: no row matches (Cruise, Radar)",
+    "at src/main.ves:15"
+   ]
+  },
+  "patterns": {
+   "code": 0,
+   "says": []
+  },
+  "registers": {
+   "code": 0,
+   "says": []
+  },
+  "twice": {
+   "code": 1,
+   "says": [
+    "error[V0301]: rows overlap, both match (Descent, Touchdown)",
+    "at src/main.ves:18",
+    "The other row is (Descent, Touchdown) on line 17."
+   ]
+  },
+  "write": {
+   "code": 1,
+   "says": [
+    "error[V0907]: ready can only be read",
+    "at src/main.ves:35"
+   ]
+  }
+ },
  "crowdstrike": {
   "bug": {
    "code": -11,

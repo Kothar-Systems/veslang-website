@@ -113,6 +113,34 @@ def read_report(folder):
     return {name: int(re.search(pattern, text).group(1)) for name, pattern in REPORT.items()}
 
 
+RIGHT = {"fix", "patterns", "registers", "instructions"}
+
+
+def read_machine_code(program, first, last):
+    """The instructions of a program from the first one of a name to the next one of another."""
+    dump = run(["arm-none-eabi-objdump", "-b", "binary", "-m", "arm", "-M", "force-thumb", "-D",
+                program])[0]
+    lines = [line.split("\t") for line in dump.split("\n") if line.count("\t") >= 2]
+    names = [line[2].strip() for line in lines]
+    start = names.index(first)
+    end = names.index(last, start)
+    addresses = {line[0].strip(" :"): place for place, line in enumerate(lines[start:end])}
+    out = []
+    dump_text = " ".join(line[3] for line in lines[start:end] if len(line) > 3)
+    targets = {name for name in addresses if re.search(rf"0x{name}\b", dump_text)}
+
+    for line in lines[start:end]:
+        if line[0].strip(" :") in targets:
+            out.append("loop:")
+
+        operands = line[3].split("@")[0].strip() if len(line) > 3 else ""
+        operands = re.sub(r"0x([0-9a-f]+)$", lambda to: "loop" if to[1] in addresses else to[0],
+                          operands)
+        out.append(f"{line[2].strip().removesuffix('.w').removesuffix('.n'):6} {operands}".rstrip())
+
+    return out
+
+
 def ves(source, work):
     folder = work / source.stem
     (folder / "src").mkdir(parents=True)
@@ -122,8 +150,11 @@ def ves(source, work):
     says, code = run([VES, "build", folder])
     echo = re.compile(r"\s|help:|\d+ functions of|Made ")
     lines = [line for line in says.split("\n") if line and not echo.match(line)]
-    assert (code == 0) == (source.stem == "fix"), f"{source}: {says}"
+    assert (code == 0) == (source.stem in RIGHT), f"{source}: {says}"
     result = {"says": lines, "code": code}
+
+    if source.stem == "instructions":
+        result["machine"] = read_machine_code(folder / "build" / "program", "rbit", "b.n")
 
     if source.stem == "fix" and "deadline" in source.read_text():
         result["report"] = read_report(folder)

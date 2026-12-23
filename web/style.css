@@ -615,8 +615,7 @@ figcaption,
 }
 
 .hero > .by,
-.film > .by,
-.last > .by {
+.film > .by {
     position: absolute;
     right: 1.25rem;
     bottom: 1rem;
@@ -627,13 +626,6 @@ figcaption,
     color: var(--dim);
     font: 0.9375rem/1.5 var(--small);
     transition: opacity 0.4s;
-}
-
-/* The picture of Saturn ends above the end of the hero on a wide page. */
-.hero > .by {
-    top: min(62.5vw, 100%);
-    bottom: auto;
-    transform: translateY(calc(-100% - 1rem));
 }
 
 .hero > .by.gone,
@@ -775,57 +767,6 @@ figcaption,
 
 .moves .proof.seen .ln.hit::before {
     transform: none;
-}
-
-.last {
-    position: relative;
-    display: grid;
-    overflow: hidden;
-    background: var(--ground);
-}
-
-.last picture,
-.last .wrap {
-    grid-area: 1 / 1;
-}
-
-.last img {
-    width: 100%;
-    height: clamp(32.5rem, 86vh, 56.25rem);
-    object-fit: cover;
-    mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        #000000 30%,
-        #000000 calc(100% - 23.75rem),
-        rgb(0 0 0 / 68%) calc(100% - 16.875rem),
-        rgb(0 0 0 / 52%) calc(100% - 8.75rem),
-        transparent
-    );
-}
-
-.last .wrap {
-    position: relative;
-    align-self: end;
-    padding-bottom: 4.5rem;
-}
-
-.last h2 {
-    max-width: 14em;
-    margin-bottom: 1.75rem;
-    font-size: clamp(2.25rem, 4.6vw, 4rem);
-}
-
-.credits {
-    padding: 0 0 2.5rem;
-    background: var(--ground);
-    color: var(--dim);
-}
-
-.credits p {
-    max-width: 62em;
-    margin: 0;
-    font: 0.9375rem/1.6 var(--small);
 }
 
 .room.first {
@@ -1106,6 +1047,100 @@ td:last-child {
 .facts dd {
     margin: 0.4rem 0 0;
     color: var(--soft);
+}
+
+.points,
+.thirds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem var(--gap);
+    margin: 2.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.intro + .thirds {
+    margin-top: 0;
+}
+
+.points h3,
+.thirds h3 {
+    margin: 0;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.points p {
+    margin: 0.625rem 0 0;
+    color: var(--soft);
+}
+
+.thirds ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.125rem 0 0;
+    padding: 0;
+    color: var(--soft);
+    list-style: none;
+}
+
+/* Code and what the build says to it stand in one box. */
+.pane.pair.beside {
+    align-self: start;
+    padding-bottom: 0.25rem;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    border-radius: 0 0 0.875rem 0.875rem;
+    background: var(--panel);
+}
+
+.beside .code {
+    background: none;
+}
+
+.slips {
+    margin: 0;
+    padding: 1.375rem 1.5rem 0 0;
+}
+
+.slips dt {
+    color: var(--soft);
+    font: 1rem/1.5 var(--small);
+}
+
+.slips dd {
+    margin: 0.375rem 0 1.75rem;
+}
+
+.slips pre {
+    margin: 0;
+    padding: 0;
+}
+
+.machine {
+    color: var(--soft);
+}
+
+.machine .ln {
+    --pad: 0rem;
+}
+
+/* The way into the guide stands under the text it belongs to. */
+.learn {
+    margin: 0;
+    font: 1.0625rem/1.5 var(--small);
+}
+
+.ask .learn {
+    margin-top: 1.125rem;
+    font: 1.0625rem/1.5 var(--small);
+}
+
+.intro .learn {
+    grid-column: 2;
+    margin: 0;
 }
 
 .code {
@@ -2251,6 +2286,11 @@ b.builds {
     margin: 0;
 }
 
+.foot .source {
+    margin-top: 0.75rem;
+    color: var(--dim);
+}
+
 .foot nav {
     display: grid;
     gap: 0.375rem;
@@ -2315,6 +2355,24 @@ b.builds {
     }
 
     .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .intro .learn {
+        grid-column: 1;
+    }
+
+    .pane.pair.beside {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .slips {
+        padding: 0 1.5rem 0.25rem;
+    }
+
+    .points,
+    .thirds {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -2593,7 +2651,8 @@ b.builds {
     }
 
     .hero > .by {
-        top: 98vw;
+        top: 88vw;
+        bottom: auto;
     }
 
     /* The text fills a phone, so the stars behind it are dimmer. */
@@ -2663,10 +2722,6 @@ b.builds {
         transform: translate(-50%, -50%);
     }
 
-    .last img {
-        height: max(78vh, 32.5rem);
-    }
-
     .rows,
     .rows tbody,
     .rows tr,
@@ -2725,8 +2780,19 @@ b.builds {
         grid-row: 3;
     }
 
-    .facts {
+    .facts,
+    .points,
+    .thirds {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .points,
+    .thirds {
+        row-gap: 2.25rem;
+    }
+
+    .slips {
+        padding: 0 1rem 0.25rem;
     }
 
     .tabs .notes {

@@ -1,0 +1,25 @@
+first_fault(flags: u32) = u32 -> Arm::clz(Arm::rbit(flags))
+
+limit_torque(torque: i32) = i32 -> Arm::ssat(torque, 12)
+
+weigh(samples: [u32; 16], weights: [u32; 16]) = i32 {
+    for (sample, weight) in zip(samples, weights), reduce total: i32 = 0 {
+        Arm::smlad(sample, weight, total)
+    }
+}
+
+taps: [u32; 16] = map(1..16, (place) -> (place as u32) *% 0x0001_0002) $ {
+    region flash
+}
+
+reactor Joint {
+    var flags: u32 = 0
+    var torque: i32 = 0
+    var samples: [u32; 16] = map(1..16, (place) -> place as u32)
+
+    on every 1ms {
+        flags = flags +% first_fault(flags)
+        torque = limit_torque(weigh(samples, taps))
+        samples[0] = flags
+    }
+}

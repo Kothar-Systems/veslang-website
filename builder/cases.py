@@ -93,6 +93,26 @@ def make_exhibit(name):
     )
 
 
+def show_program(name, kind, lines=None):
+    """A program of a case that has no verdict under it."""
+    source = read_program(f"cases/{name}/{kind}.ves", lines)
+    body = highlight(source, "ves", set())
+
+    return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
+
+
+def show_slip(name, kind):
+    """What the build says to a program with a mistake."""
+    return make_tool_lines(SPOKEN[name][kind]["says"][:1])
+
+
+def show_machine_code(name, kind):
+    """The instructions that the build made of a part of a program."""
+    lines = "\n".join(SPOKEN[name][kind]["machine"])
+
+    return f'<pre class="machine"><code>{highlight(lines, "asm", set())}</code></pre>'
+
+
 def read_report(name, fact):
     """A number that the build worked out for the program of an exhibit."""
     return f'{SPOKEN[name]["fix"]["report"][fact]:,}'
@@ -135,10 +155,7 @@ def make_verdict_table(here):
 
 
 def count_refused():
-    """How many of the bugs Ves refuses, and what it does with the others."""
-    others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
-    words = "no one two three four five six seven eight nine ten eleven twelve thirteen".split()
+    """How many of the bugs Ves refuses."""
+    count = sum("stop" in SPOKEN[name] for name, _, _ in BUGS)
 
-    assert others == 1, "the text speaks of the light alone"
-
-    return f"{words[len(BUGS) - others]}, and in the last one it switches the light off by itself"
+    return "no one two three four five six seven eight nine ten eleven twelve thirteen".split()[count]

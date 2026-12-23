@@ -10,6 +10,9 @@ from builder.cases import (
     make_exhibit,
     make_verdict_table,
     read_report,
+    show_machine_code,
+    show_program,
+    show_slip,
 )
 from builder.cluster import make_cluster
 from builder.figures import make_bars
@@ -91,7 +94,7 @@ PARTS = {
     "works-count-gap": lambda: count_parts("gap"),
     "works-count-none": lambda: count_parts("none"),
     "works-when": say_date,
-    "refused": count_refused,
+    "refused-count": count_refused,
     "tasks": make_task_list,
     "library-count": lambda: str(sum(
         len(row["name"].split()) for family in LIBRARY["there"] for row in family["rows"]
@@ -135,6 +138,9 @@ PARTS = {
 }
 
 
+SHOWN = {"shown": show_program, "slip": show_slip, "machine": show_machine_code}
+
+
 def fill_mark(match):
     words = match.group(1).split(" ", 2)
 
@@ -146,6 +152,9 @@ def fill_mark(match):
 
     if words[0] == "exhibit":
         return make_exhibit(words[1])
+
+    if words[0] in SHOWN:
+        return SHOWN[words[0]](words[1], *words[2].split())
 
     if words[0] == "report":
         return read_report(*words[1:])

@@ -13,8 +13,6 @@ no claim that NASA endorses anything.
 - `img/saturn-*` and `img/card.jpg` are cut from
   [PIA17172](https://photojournal.jpl.nasa.gov/catalog/PIA17172), NASA/JPL-Caltech/SSI. Earth is the
   dot at 5525, 2529 of the original.
-- `img/mars-survey-*` are cut from
-  [PIA25218](https://photojournal.jpl.nasa.gov/catalog/PIA25218), NASA/JPL-Caltech.
 - `img/mars-map-*.avif` is the
   [Viking colour mosaic](https://trek.nasa.gov/mars/) of NASA, JPL and USGS, tinted from its
   brightness.
