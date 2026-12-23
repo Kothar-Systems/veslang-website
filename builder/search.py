@@ -83,7 +83,7 @@ def write_search(groups, pages):
         for code, text in ERRORS.items()
     ]
     rows = ",\n".join(json.dumps(row, ensure_ascii=False) for row in index)
-    (WEB / "search.js").write_text(
+    (WEB / "scripts" / "search_data.js").write_text(
         "/* Written by make.py. A row holds kind, page, title, link, text and other words for it. */\n"
         f"window.VES_INDEX = [\n{rows}\n];\n"
     )

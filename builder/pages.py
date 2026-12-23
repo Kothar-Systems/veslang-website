@@ -182,16 +182,18 @@ def fill_mark(match):
     )
 
 
+SKY = ("motion", "webgl", "stars")
+SCENES = ("films", "scenes")
 SCRIPTS = {
-    "index": ("stars.js", "globe.js", "front.js"),
-    "why": ("stars.js", "front.js", "copy.js"),
-    "ecosystem": ("stars.js", "ecosystem.js", "copy.js"),
-    "targets": ("front.js",),
-    "benchmarks": ("stars.js", "race.js"),
-    "sponsor": ("stars.js", "globe.js", "front.js"),
-    "works": ("stars.js", "works.js"),
-    "math": ("stars.js", "race.js"),
-    "results": ("results-data.js", "results.js"),
+    "index": (*SKY, "globe", *SCENES, "readings", "renew"),
+    "why": (*SKY, *SCENES, "renew", "copy"),
+    "ecosystem": (*SKY, "ecosystem", "copy"),
+    "targets": ("motion", *SCENES),
+    "benchmarks": (*SKY, "race"),
+    "sponsor": (*SKY, "globe", *SCENES),
+    "works": (*SKY, "works"),
+    "math": (*SKY, "race"),
+    "results": ("results_data", "results"),
 }
 
 

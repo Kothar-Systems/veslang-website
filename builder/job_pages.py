@@ -27,7 +27,7 @@ def write_benchmarks():
     for job, (title, about) in JOBS.items():
         page = frame_page(
             f"{title}, Ves benchmarks", "job", "benchmarks", make_job_page(job), "../", about,
-            ("race.js", "copy.js"),
+            ("race", "copy"),
         )
         (ROOT / "results" / f"{job}.html").write_text(page)
 

@@ -172,10 +172,18 @@ def open_beside(page):
     return page
 
 
-def make_script_tag(name, up):
-    index = f' data-index="{up}{stamp_file("search.js")}" data-up="{up}"' if name == "find.js" else ""
+SCRIPTS_OF_ALL_PAGES = ("menu", "search_index", "search_box")
 
-    return f'<script src="{up}{stamp_file(name)}"{index} defer></script>\n'
+
+def make_script_tag(name, up):
+    address = up + stamp_file(f"scripts/{name}.js")
+    data = ""
+
+    if name == "search_box":
+        index = up + stamp_file("scripts/search_data.js")
+        data = f' data-index="{index}" data-up="{up}"'
+
+    return f'<script src="{address}"{data} defer></script>\n'
 
 
 def frame_page(title, kind, current, body, up="", about=ABOUT, scripts=()):
@@ -187,6 +195,6 @@ def frame_page(title, kind, current, body, up="", about=ABOUT, scripts=()):
     foot = FOOT.format(up=up, stars=stars)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
-    tags = "".join(make_script_tag(name, up) for name in ("menu.js", "find.js", *scripts))
+    tags = "".join(make_script_tag(name, up) for name in (*SCRIPTS_OF_ALL_PAGES, *scripts))
 
     return head + typeset(open_beside(label_cells(body))) + tags + typeset(foot)

@@ -156,7 +156,7 @@ def write_index():
     }
     text = json.dumps(data, separators=(",", ":"))[:-1]
     body = ",\n".join(json.dumps(row, separators=(",", ":")) for row in sorted(rows))
-    (ROOT / "web" / "results-data.js").write_text(
+    (ROOT / "web" / "scripts" / "results_data.js").write_text(
         "/* Written by make.py from bench/results.json. A row holds the places of the program, the\n"
         "platform and the build in the lists below, then bytes, work and how many times the best. */\n"
         f"window.VES_RESULTS = {text},\"rows\":[\n{body}\n]}};\n"

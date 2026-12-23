@@ -1,6 +1,6 @@
 # Styles, scripts, fonts and pictures
 
-`make.py` writes `search.js`, `results-data.js` and `style.css`, the last one from the files in
+`make.py` writes `scripts/search_data.js`, `scripts/results_data.js` and `style.css`, the last one from the files in
 `styles/`. The other scripts are written by hand. `fonts/` holds Geist Serif, Roboto and IBM Plex
 Mono with their licences, and `tools/logo.py` draws the marks in `logo/`.
 

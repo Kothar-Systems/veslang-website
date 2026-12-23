@@ -155,7 +155,7 @@ def make_turn(kind, one):
     )
 
 
-GUIDE_SCRIPTS = ("guide.js", "copy.js")
+GUIDE_SCRIPTS = ("guide_contents", "guide_tables", "copy")
 
 
 def write_guide(groups):
