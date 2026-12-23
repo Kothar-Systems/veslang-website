@@ -55,7 +55,7 @@ check for every a: u32, b: u32 { (a +% b) -% b == a }
 
 ## Generators
 
-A generator writes declarations. It is a pure function that takes names, types and values and returns code.
+Generators do the job of macros. A generator writes declarations. It is a pure function that takes names, types and values and returns code.
 
 ```ves
 type Packet: record {

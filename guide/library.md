@@ -3,15 +3,7 @@
 
 It's written in Ves, and a program holds only the parts it uses.
 
-| Part | What's in it |
-|---|---|
-| Lists | `map`, `reduce`, `find`, `zip` and more, with no module |
-| [Everyday code](recipes.html) | Queues, sorting, text and dates to copy, until the library has them |
-| [Math](math.html) | Floats, fixed point, angles, numbers as text, random numbers |
-| [Crypto](crypto.html) | Sealed messages, signatures, keys, signed boot |
-| [Alph](alph.html) | A suite for boards that work together |
-| [Journals](journals.html) and [pools](memory.html#pools) | Settings in flash, buffers for DMA |
-| Pins and devices | `GPIO`, `UART`, `I2C`, `DMA`, `USBSerial`, `Button` and two sensors |
+@@library@@
 
 ## Types with no module
 

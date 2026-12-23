@@ -8,31 +8,15 @@
 <h2>The standard library</h2>
 <p>It comes with the compiler and it's written in Ves. A program holds only the parts it uses.</p>
 </div>
-<table class="rows two">
-<tr><td>Lists</td><td><code>map</code>, <code>reduce</code>, <code>find</code>, <code>zip</code> and nine more. The build
-proves that each index is right.</td></tr>
-<tr><td><a href="#math">Math</a></td><td>Floats that give the closest answer, fixed point, angles, numbers as text and
-random numbers.</td></tr>
-<tr><td><a href="#crypto">Crypto</a></td><td>Sealed messages, signatures, keys and signed boot.</td></tr>
-<tr><td><a href="#alph">Alph</a></td><td>A suite for boards that work together: links, commands that run once, shared work
-and restarts in order.</td></tr>
-<tr><td>Storage and memory</td><td><a href="guide/journals.html">Journals</a> keep settings through a power cut, and the
-build works out how many years the flash lasts. Pools hand out buffers for DMA.</td></tr>
-<tr><td>Pins and devices</td><td>GPIO, UART, I2C, DMA and USB on two boards, a button that doesn't bounce, and
-drivers for the BMP280 and the LIS3DH, tried in our simulator.</td></tr>
-<tr><td>Frames</td><td><a href="guide/units.html#frames"><code>Transform</code></a> turns a vector from one frame into
-another, and the wrong order won't build.</td></tr>
-<tr><td>Not in it yet</td><td>Queues, sorting, building and reading text, dates and control loops. The guide has them as
-<a href="guide/recipes.html">code to copy</a>.</td></tr>
-</table>
+{{library}}
 <p class="note"><a href="guide/library.html">Every name in the library</a></p>
 </section>
 
 <section id="alph">
 <div class="lede">
-<h2>Alph</h2>
-<p>Alph is the suite for boards that work together. It links them, runs a command once, shares their work and
-brings a system back after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
+<h2>Boards and networks</h2>
+<p>This part is called Alph. It links boards, runs a command once, shares their work and brings a system back
+after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
 </div>
 {{cluster}}
 <div class="split">
@@ -43,7 +27,7 @@ runs in the build. It tries every way to lose one board, and it stops the build 
 would get more than it can do.</p>
 <p>Only one board may ever drive the motor, so that needs the votes of two boards. Cut the power to
 two, and the motor rests.</p>
-<p><a href="guide/alph.html">Alph in the guide</a></p>
+<p><a href="guide/alph.html">Boards and networks in the guide</a></p>
 </div>
 {{ves plan.ves mark=9}}
 </div>
@@ -111,7 +95,7 @@ whole project, in any editor with a language server.</td></tr>
 <section id="missing">
 <div class="lede">
 <h2>What's missing</h2>
-<p>No part of the library has run on a physical board yet. Alph can't reach a network. Nobody outside the project has
+<p>The library has no queues, no sorting and no maps yet. No part of it has run on a physical board. MQTT and TCP are in their tests. Nobody outside the project has
 audited Crypto.</p>
 </div>
 </section>

@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="style.css?v=fa0ff9b1">
+<link rel="stylesheet" href="style.css?v=a6be83cb">
 </head>
 <body class="page-ecosystem">
 <a class="skip" href="#main">Skip to the text</a>
@@ -42,31 +42,15 @@ height="40"></a>
 <h2>The standard library</h2>
 <p>It comes with the compiler and it's written in Ves. A program holds only the parts it uses.</p>
 </div>
-<table class="rows two">
-<tr><td>Lists</td><td><code class="s">map</code>, <code class="s">reduce</code>, <code class="s">find</code>, <code class="s">zip</code> and nine more. The build
-proves that each index is right.</td></tr>
-<tr><td><a href="#math">Math</a></td><td>Floats that give the closest answer, fixed point, angles, numbers as text and
-random numbers.</td></tr>
-<tr><td><a href="#crypto">Crypto</a></td><td>Sealed messages, signatures, keys and signed boot.</td></tr>
-<tr><td><a href="#alph">Alph</a></td><td>A suite for boards that work together: links, commands that run once, shared work
-and restarts in order.</td></tr>
-<tr><td>Storage and memory</td><td><a href="guide/journals.html">Journals</a> keep settings through a power cut, and the
-build works out how many years the flash lasts. Pools hand out buffers for DMA.</td></tr>
-<tr><td>Pins and devices</td><td>GPIO, UART, I2C, DMA and USB on two boards, a button that doesn't bounce, and
-drivers for the BMP280 and the LIS3DH, tried in our simulator.</td></tr>
-<tr><td>Frames</td><td><a href="guide/units.html#frames"><code class="s">Transform</code></a> turns a vector from one frame into
-another, and the wrong order won't build.</td></tr>
-<tr><td>Not in it yet</td><td>Queues, sorting, building and reading text, dates and control loops. The guide has them as
-<a href="guide/recipes.html">code to copy</a>.</td></tr>
-</table>
+<table class="rows two"><tr><td><a href="guide/repetition.html#library-functions">Lists</a></td><td><code class="s">map</code>, <code class="s">reduce</code>, <code class="s">find</code>, <code class="s">zip</code> and nine more. Hand them a function, and the build proves each index.</td></tr><tr><td><a href="guide/math.html#numbers-and-text">Text</a></td><td>Numbers to text and back, with no heap.</td></tr><tr><td><a href="guide/math.html">Math</a></td><td>Floats that give the closest answer, fixed point, angles, frames and random numbers.</td></tr><tr><td><a href="guide/journals.html">Storage and memory</a></td><td>Settings that survive a power cut, buffers for DMA, and memory with a size you set.</td></tr><tr><td><a href="guide/library.html#modules">Pins and devices</a></td><td>GPIO, UART, I2C, DMA, USB, buttons and two sensors.</td></tr><tr><td><a href="guide/alph.html">Boards and networks</a></td><td>Links between boards, commands that run once, shared work and restarts in order. MQTT and TCP are written and in their tests. This part is called Alph.</td></tr><tr><td><a href="guide/crypto.html">Crypto</a></td><td>Sealed messages, signatures, keys and signed boot.</td></tr></table>
 <p class="note"><a href="guide/library.html">Every name in the library</a></p>
 </section>
 
 <section id="alph">
 <div class="lede">
-<h2>Alph</h2>
-<p>Alph is the suite for boards that work together. It links them, runs a command once, shares their work and
-brings a system back after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
+<h2>Boards and networks</h2>
+<p>This part is called Alph. It links boards, runs a command once, shares their work and brings a system back
+after a fault. Here three boards share a motor, a camera and a map. Cut the power to one.</p>
 </div>
 <div class="cluster"><div class="boards"><div class="board"><p class="name">Board 0</p><p class="load"><span>30</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="on" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 1</p><p class="load"><span>50</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="on" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 2</p><p class="load"><span>40</span> percent busy</p><ul class="duties"><li class="on" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div></div><p class="news" aria-live="polite">Each board does the work the plan gives it first.</p><table class="rows same"><tr><th>What happens</th><th>What moves</th><th>After</th></tr><tr><td>Lose board 0</td><td>Motor to board 1</td><td>450 ms</td></tr><tr><td>Lose board 1</td><td>Camera to board 2</td><td>150 ms</td></tr><tr><td>Lose board 2</td><td>Map to board 0</td><td>150 ms</td></tr></table><script type="application/json">[{"before":0,"board":0,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,1],[3250,2,1]]},{"before":0,"board":1,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,2],[3250,2,2]]},{"before":0,"board":2,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,4],[3250,2,4]]},{"before":1,"board":0,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3000,1,0],[3000,2,0]]},{"before":1,"board":1,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,3],[3250,2,3],[3300,2,1],[3350,0,1],[3450,1,2]]},{"before":1,"board":2,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,5],[3250,2,5],[3350,0,1],[3450,1,4],[3450,2,4]]},{"before":2,"board":0,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,2,3],[3450,2,1],[3750,0,1]]},{"before":2,"board":1,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3000,1,0],[3000,2,0]]},{"before":2,"board":2,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,1,6],[3250,2,6],[3300,1,2],[3350,0,2],[3450,2,4]]},{"before":3,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,0,0],[3000,2,0],[3150,2,2]]},{"before":3,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,1,0],[3150,1,1],[3250,0,0]]},{"before":3,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3250,1,6],[3250,2,5],[3300,1,2],[3450,2,4]]},{"before":4,"board":0,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3750,0,1]]},{"before":4,"board":1,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2],[3750,0,2]]},{"before":4,"board":2,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0]]},{"before":5,"board":0,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,0,0]]},{"before":5,"board":1,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2]]},{"before":5,"board":2,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0],[3150,1,1],[3150,2,1],[3250,0,0]]},{"before":6,"board":0,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3700,0,0],[3750,0,1]]},{"before":6,"board":1,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,0,0],[3000,1,0],[3150,1,4]]},{"before":6,"board":2,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,2],[3250,0,0]]},{"before":7,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,0,0],[3450,0,2]]},{"before":7,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,1,0],[3150,1,4]]},{"before":7,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,1]]}]</script></div>
 <div class="split">
@@ -77,7 +61,7 @@ runs in the build. It tries every way to lose one board, and it stops the build 
 would get more than it can do.</p>
 <p>Only one board may ever drive the motor, so that needs the votes of two boards. Cut the power to
 two, and the motor rests.</p>
-<p><a href="guide/alph.html">Alph in the guide</a></p>
+<p><a href="guide/alph.html">Boards and networks in the guide</a></p>
 </div>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
 </span><span class="ln">
@@ -176,7 +160,7 @@ whole project, in any editor with a language server.</td></tr>
 <section id="missing">
 <div class="lede">
 <h2>What's missing</h2>
-<p>No part of the library has run on a physical board yet. Alph can't reach a network. Nobody outside the project has
+<p>The library has no queues, no sorting and no maps yet. No part of it has run on a physical board. MQTT and TCP are in their tests. Nobody outside the project has
 audited Crypto.</p>
 </div>
 </section>
@@ -209,7 +193,6 @@ audited Crypto.</p>
 <a href="guide/start.html">The first ten minutes</a>
 <a href="guide/best.html">Best features</a>
 <a href="guide/library.html">Standard library</a>
-<a href="guide/recipes.html">Everyday code</a>
 <a href="guide/errors.html">Error codes</a>
 </nav>
 </div>

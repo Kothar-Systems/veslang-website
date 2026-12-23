@@ -86,7 +86,6 @@ FOOT = """<footer class="foot">
 <a href="{up}guide/start.html">The first ten minutes</a>
 <a href="{up}guide/best.html">Best features</a>
 <a href="{up}guide/library.html">Standard library</a>
-<a href="{up}guide/recipes.html">Everyday code</a>
 <a href="{up}guide/errors.html">Error codes</a>
 </nav>
 </div>
@@ -428,6 +427,34 @@ def verdict_table(here):
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
 
+LIBRARY = [
+    ("Lists", "guide/repetition.html#library-functions",
+     "`map`, `reduce`, `find`, `zip` and nine more. Hand them a function, and the build proves each "
+     "index."),
+    ("Text", "guide/math.html#numbers-and-text",
+     "Numbers to text and back, with no heap."),
+    ("Math", "guide/math.html",
+     "Floats that give the closest answer, fixed point, angles, frames and random numbers."),
+    ("Storage and memory", "guide/journals.html",
+     "Settings that survive a power cut, buffers for DMA, and memory with a size you set."),
+    ("Pins and devices", "guide/library.html#modules",
+     "GPIO, UART, I2C, DMA, USB, buttons and two sensors."),
+    ("Boards and networks", "guide/alph.html",
+     "Links between boards, commands that run once, shared work and restarts in order. MQTT and TCP "
+     "are written and in their tests. This part is called Alph."),
+    ("Crypto", "guide/crypto.html", "Sealed messages, signatures, keys and signed boot."),
+]
+
+
+def library_map(up, kind):
+    """The parts of the standard library, the same on each page that lists them."""
+    rows = "".join(
+        f'<tr><td><a href="{up}{link}">{name}</a></td><td>{inline(text)}</td></tr>'
+        for name, link, text in LIBRARY
+    )
+    return f'<table class="{kind}">{rows}</table>'
+
+
 CREDITS = json.loads((ROOT / "film" / "credits.json").read_text())
 
 
@@ -529,6 +556,7 @@ def chapter(name):
     )
     body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)
     body = body.replace("<p>@@errors@@</p>", error_tables())
+    body = body.replace("<p>@@library@@</p>", library_map("../", "rows two"))
     parts = []
 
     def head(match):
@@ -733,6 +761,7 @@ PARTS = {
     "works-count-none": lambda: works_count("none"),
     "works-when": works_when,
     "refused": refused,
+    "library": lambda: library_map("", "rows two"),
     "cluster": benchmarks.cluster,
     "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,

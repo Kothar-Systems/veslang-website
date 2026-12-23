@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="The suite of the standard library for boards that work together.">
-<meta property="og:title" content="Alph, Ves guide">
-<meta property="og:description" content="The suite of the standard library for boards that work together.">
+<meta name="description" content="Links between boards, commands that run once, shared work and restarts in order.">
+<meta property="og:title" content="Boards and networks, Ves guide">
+<meta property="og:description" content="Links between boards, commands that run once, shared work and restarts in order.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
-<title>Alph, Ves guide</title>
+<title>Boards and networks, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../style.css?v=fa0ff9b1">
+<link rel="stylesheet" href="../style.css?v=a6be83cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -78,11 +78,10 @@ height="40"></a>
 <p id="in-standard-library">Standard library</p>
 <ul aria-labelledby="in-standard-library">
 <li><a href="library.html">The standard library</a></li>
-<li><a href="recipes.html">Everyday code</a></li>
 <li><a href="math.html">Math</a></li>
+<li><a href="alph.html" aria-current="page">Boards and networks</a>
+<ul><li><a href="#networks">Networks</a></li><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="crypto.html">Crypto</a></li>
-<li><a href="alph.html" aria-current="page">Alph</a>
-<ul><li><a href="#two-boards">Two boards</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -110,9 +109,9 @@ height="40"></a>
 </details>
 </aside>
 <main id="main">
-<h1>Alph</h1>
-<p class="about">The suite of the standard library for boards that work together.</p>
-<p>Boards lose bytes, get reset and go quiet. Alph is the name for the ten modules that deal with it: links between boards, commands that run once, shared work, sealed messages and restarts in order. A program holds only the ones it calls.</p>
+<h1>Boards and networks</h1>
+<p class="about">Links between boards, commands that run once, shared work and restarts in order.</p>
+<p>Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It's called Alph, so its modules start with <code class="s">Alph::</code>, and a program holds only the ones it calls.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -163,6 +162,27 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
+<h2 id="networks"><a href="#networks">Networks</a></h2>
+<p>Two more modules are written and in their tests. They come into the library when those pass.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it will do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Module"><code class="s">Alph::MQTT</code></td>
+<td data-in="What it will do">Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Alph::Net</code></td>
+<td data-in="What it will do">Opens TCP connections on Linux, in both directions.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-a-program-uses-it"><a href="#how-a-program-uses-it">How a program uses it</a></h2>
 <p>No part of Alph touches a device or a clock. Your reactor gives it bytes and the time. So the same code runs on a board and in a test on your computer.</p>
 <h2 id="two-boards"><a href="#two-boards">Two boards</a></h2>
 <p>A rover gives its arm two orders. Here both ends run in one program, and <code class="s">carry</code> stands for the wire.</p>
@@ -313,14 +333,14 @@ height="40"></a>
 <li>Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.</li>
 <li>We played 118,168 old messages at <code class="s">Seal</code>. It took none of them.</li>
 </ul>
-<p>None of it has run on a physical board. Alph has no networking yet.</p>
+<p>None of it has run on a physical board.</p>
 <nav class="turn" aria-label="Chapters">
-<a class="prev" href="crypto.html"><span>Previous</span>Crypto</a>
-<a class="next" href="build-time.html"><span>Next</span>Build time</a>
+<a class="prev" href="math.html"><span>Previous</span>Math</a>
+<a class="next" href="crypto.html"><span>Next</span>Crypto</a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=61c4d33b" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=482c65c2" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
@@ -347,7 +367,6 @@ height="40"></a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>
 <a href="../guide/library.html">Standard library</a>
-<a href="../guide/recipes.html">Everyday code</a>
 <a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>

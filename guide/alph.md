@@ -1,7 +1,7 @@
-# Alph
-> The suite of the standard library for boards that work together.
+# Boards and networks
+> Links between boards, commands that run once, shared work and restarts in order.
 
-Boards lose bytes, get reset and go quiet. Alph is the name for the ten modules that deal with it: links between boards, commands that run once, shared work, sealed messages and restarts in order. A program holds only the ones it calls.
+Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It's called Alph, so its modules start with `Alph::`, and a program holds only the ones it calls.
 
 | Module | What it does |
 |---|---|
@@ -15,6 +15,17 @@ Boards lose bytes, get reset and go quiet. Alph is the name for the ten modules 
 | `Startup` | Counts starts, and says when to start in a safe way after too many. |
 | `Recovery` | Stops and starts the parts of a system in order. |
 | `Frame` | Makes one message into bytes with a check. It finds up to 5 wrong bits. |
+
+## Networks
+
+Two more modules are written and in their tests. They come into the library when those pass.
+
+| Module | What it will do |
+|---|---|
+| `Alph::MQTT` | Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable. |
+| `Alph::Net` | Opens TCP connections on Linux, in both directions. |
+
+## How a program uses it
 
 No part of Alph touches a device or a clock. Your reactor gives it bytes and the time. So the same code runs on a board and in a test on your computer.
 
@@ -165,4 +176,4 @@ start part 2
 - Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.
 - We played 118,168 old messages at `Seal`. It took none of them.
 
-None of it has run on a physical board. Alph has no networking yet.
+None of it has run on a physical board.

@@ -14,7 +14,7 @@
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../style.css?v=fa0ff9b1">
+<link rel="stylesheet" href="../style.css?v=a6be83cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -78,10 +78,9 @@ height="40"></a>
 <p id="in-standard-library">Standard library</p>
 <ul aria-labelledby="in-standard-library">
 <li><a href="library.html">The standard library</a></li>
-<li><a href="recipes.html">Everyday code</a></li>
 <li><a href="math.html">Math</a></li>
+<li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html">Crypto</a></li>
-<li><a href="alph.html">Alph</a></li>
 </ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
@@ -152,7 +151,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">check for every</code> tries values of the types it names. A <code class="s">Percent</code> has 101 values, so the build tries them all. Two <code class="s">u32</code> values have too many, so it tries a sample. A sample that passes doesn't settle the line.</p>
 <h2 id="generators"><a href="#generators">Generators</a></h2>
-<p>A generator writes declarations. It is a pure function that takes names, types and values and returns code.</p>
+<p>Generators do the job of macros. A generator writes declarations. It is a pure function that takes names, types and values and returns code.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Packet</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    kind<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln" style="--in: 4">    length<span class="op">:</span> <span class="type">u16</span>
@@ -172,12 +171,12 @@ height="40"></a>
 <p><a href="reading.html#code-that-writes-code">Reading Ves</a> goes through one sign by sign and has the code that it writes.</p>
 <p>Every name a generator declares comes from its caller, so a search for <code class="s">dump_packet</code> finds the line that made it. Each expansion is written to <code class="s">build/gen</code> as a source file you can read and step through.</p>
 <nav class="turn" aria-label="Chapters">
-<a class="prev" href="alph.html"><span>Previous</span>Alph</a>
+<a class="prev" href="crypto.html"><span>Previous</span>Crypto</a>
 <a class="next" href="proofs.html"><span>Next</span>Proof levels</a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=61c4d33b" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=482c65c2" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
@@ -204,7 +203,6 @@ height="40"></a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>
 <a href="../guide/library.html">Standard library</a>
-<a href="../guide/recipes.html">Everyday code</a>
 <a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>

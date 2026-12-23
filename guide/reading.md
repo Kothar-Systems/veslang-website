@@ -208,7 +208,7 @@ A function that changes what you hand it says `change` before the name, and you 
 
 ## Code that writes code
 
-A generator is a function that gives back code. This one writes a function that logs every field of a record:
+Ves has no macros that paste text, as `#define` does in C. A generator does that job. It is a function that gives back code, and the build checks what it wrote like any other code. This one writes a function that logs every field of a record:
 
 ```ves
 type Reading: record {
@@ -249,6 +249,7 @@ Add a field to `Reading`, and the next build logs it too. [Build time](build-tim
 |---|---|
 | `if` and `else` | `when`, with a row for `true` and one for `false`. |
 | `while` | `for` with a limit, or `wait` for hardware. |
+| `#define` and macros | A named value, a function, or a [generator](#code-that-writes-code). |
 | `null` | `Maybe<T>`, which is `Some(value)` or `Nothing`. |
 | `//` comments | A [documentation block](modules.html) above the item. |
 | `0b1010` | `0xA` |
