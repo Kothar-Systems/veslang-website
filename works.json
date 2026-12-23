@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "203 programs on x86-64 and 198 on each of the other four processors, 3,542 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "215 programs on x86-64 and 210 on each of the other four processors, 3,850 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -14,10 +14,10 @@
    "missing": "Arithmetic on secret floats is refused. The 668,230 cases have no run on Arm 64"
   },
   {
-   "part": "Units and frames of reference",
+   "part": "Units and frames of reference, `Transform` between frames",
    "works on": "every target",
-   "proven by": "the cases of the reference",
-   "missing": "`Transform` and frames as type arguments. A list literal or a `map` puts plain numbers into a vector that has a unit, and the build does not stop. One item of a vector has no frame"
+   "proven by": "the cases of the reference. More than 17,000 numbers of `Transform` are equal to exact fractions, through chains of 1,000 joins. Of 1,800 random lines of joined turns the build stopped all 816 wrong ones and no right one",
+   "missing": "One item of a vector has no frame. Each join rounds, so a long chain drifts away from a rotation. `Transform::straightened` brings it back, in at most 1,330 cycles on the STM32F405, and 62,000 random chains of up to 400 joins gave 0 wrong"
   },
   {
    "part": "Single owner values, release, lists of them",
@@ -32,10 +32,10 @@
    "missing": "Of the random programs with reactors and with late reactions the build refused 3, and 4 were skipped"
   },
   {
-   "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
+   "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run, goes through a port or a C function, or makes a mask",
    "works on": "every target",
-   "proven by": "126 cases",
-   "missing": "Five wrong forms still build. One reaction reads the value, keeps it and adds to it, and another reaction of the same reactor writes the kept number back. A mask clears half of the bits. A mask is worked out while the program runs. One test holds a kept number and a fresh read, as in `last > 5 and Atomic::read(hits) > 5`. The number that `Atomic::read_and_add` gives decides whether a write runs. A lock that is kept in a `var`, tried in a loop or taken in a helper is not looked at"
+   "proven by": "the cases of the reference. Of our 462 projects it stops only the one that is meant to stop",
+   "missing": "These wrong forms still build. One reaction reads the value, keeps it and adds to it, and the kept number is written back. The number that `Atomic::read_and_add` gives decides whether a write runs. An old number only picks an item out of a fixed list. A mask is made by a shift, or in a helper. A lock that is kept in a `var`, tried in a loop or taken in a helper is not looked at"
   },
   {
    "part": "Deadlines: the build proves that a reaction ends in time after its trigger",
@@ -64,8 +64,8 @@
   {
    "part": "Journals that survive a power cut",
    "works on": "STM32F405 and Pico 2, both in simulators, and a model of flash on Linux",
-   "proven by": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn: 1,052,140 cuts and 25,032 histories, 0 wrong. 30 planted mistakes are all found",
-   "missing": "No physical flash was written. Two starts can give different values, each the last kept one or one begun after it. It takes many cuts in a row, and either a region that can't be erased any more (1 of 2,412 histories) or two versions of a program in turn (1 of 69,710). A journal keeps a secret field as it is, until its sector is erased"
+   "proven by": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn: 4,172,580 cuts, most of them with a second cut behind the first, and 37,547 histories with many cuts in a row, 0 wrong. 30 planted mistakes are all found",
+   "missing": "No physical flash was written. Two starts can give different values, each the last kept one or one begun after it. It takes many cuts in a row, and either a region that can't be erased any more (1 of 2,412 histories) or two versions of a program in turn (1 of 105,728). A journal keeps a secret field as it is, until its sector is erased"
   },
   {
    "part": "`asm` blocks and naked functions",
@@ -86,10 +86,10 @@
    "missing": ""
   },
   {
-   "part": "Calls of C functions",
-   "works on": "",
-   "proven by": "",
-   "missing": "The build stops, since C archives can't be linked yet"
+   "part": "Calls of C functions out of an archive",
+   "works on": "Linux on x86-64 and Thumb, Cortex-M boards",
+   "proven by": "93 of 93 tests on x86-64 and 85 of 85 on Thumb, most compared with the same calls from C. 706 random programs with many values around a call, 358 random records and 660 programs of shared names beside GNU ld gave the numbers of C. 1,800 spoiled archives made no fault. newlib, newlib nano, libm and libgcc link",
+   "missing": "RISC-V, Arm 64. Floats, records by value and 64 bit numbers on Thumb can't cross. Code that runs before the start is refused, `operator new` of libstdc++ among it. No archive of a chip vendor was tried. The build can't read what C does, so its stack figure is checked and its cycles are unknown"
   },
   {
    "part": "Vector loops",
@@ -106,20 +106,26 @@
   {
    "part": "Math functions for `f32` and `f64`",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 200,000 random inputs for each function, 0 wrong",
-   "missing": "`f64` functions and functions of two numbers can't be tried on every input"
+   "proven by": "39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 200,000 random inputs each, 0 wrong. The `f64` functions `e^x`, `2^x` and `10^x` had 20 million random inputs each and the 4,184 hardest known ones on x86-64, 0 wrong",
+   "missing": "`f64` functions and functions of two numbers can't be tried on every input. Every processor but x86-64 ran in an emulator"
   },
   {
    "part": "Whole number and fixed point math",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "1,470 runs with every input up to 16 bits, edges and 100,000 random inputs for each function, 0 wrong",
-   "missing": "The 1,176 runs with 2 million random inputs left out Arm 64"
+   "proven by": "1,470 runs with 100,000 random inputs each, 0 wrong, and the worst inputs of 45 functions on x86-64 and Thumb, 0 wrong",
+   "missing": ""
+  },
+  {
+   "part": "Numbers to text and text to numbers",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "every `f32` written and read back on x86-64, 0 wrong, and 140 runs of random and hard numbers over the five processors against C++ and exact arithmetic, 0 wrong",
+   "missing": ""
   },
   {
    "part": "Random numbers",
    "works on": "x86-64, RISC-V 64, RISC-V 32, Thumb",
-   "proven by": "16 of 16 groups of tests over the four",
-   "missing": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run"
+   "proven by": "50,000 draws of each of five kinds, 0 wrong, and 16 of 16 tests of the three generators and the fills",
+   "missing": "Arm 64 was not in these runs"
   },
   {
    "part": "Cryptography",
@@ -311,13 +317,13 @@
    "part": "Refusing wrong programs",
    "works on": "every target",
    "proven by": "two readers wrote programs against each rule, and each case they found is a test",
-   "missing": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, a wait whose condition reads a field that a read clears, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
+   "missing": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
   },
   {
    "part": "Values the compiler works out itself",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended, and random programs since then found nothing wrong",
-   "missing": "The last of the 11 was mended on 23 December, and we kept no count of the random programs that have run since"
+   "proven by": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong",
+   "missing": "Of the refused ones most index or divide with a number that is always wrong. Some are right programs"
   },
   {
    "part": "Right machine code",

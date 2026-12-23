@@ -1,0 +1,56 @@
+use Math::Float32
+use Text::NumberText
+
+type Size: u32 ? 0x3C00_0000..0x43FF_FFFF
+
+next_state(state: u64) = u64 {
+    (state *% 6_364_136_223_846_793_005) +% 1_442_695_040_888_963_407
+}
+
+number_of(state: u64) = f32 {
+    size: Size = 0x3C00_0000 + (wrap(state >> 32, u32) & 0x07FF_FFFF)
+    value = bits(size, f32)
+    when state >> 63 {
+        0 -> value
+        _ -> -value
+    }
+}
+
+angle_bits(up: f32, across: f32) = u32 {
+    when Float32::angle_of(up, across) {
+        Some(angle) -> bits(angle, u32)
+        Nothing -> 0
+    }
+}
+
+write_line(change out: Stdout, line: [u8; ..32]) = none {
+    each(line, (byte) -> Linux::write(out, byte))
+    Linux::write(out, 0x0A)
+}
+
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        var state: u64 = 0x1234_5678_9ABC_DEF1
+        var total: u32 = 0
+        for _ in 1..COUNT {
+            state = next_state(state)
+            up = number_of(state)
+            state = next_state(state)
+            across = number_of(state)
+            found = CALL
+            total = total ^ found
+            when SHOWN {
+                true -> write_line(out, NumberText::from_u64(found))
+                false -> none
+            }
+        }
+
+        when SHOWN {
+            true -> none
+            false -> write_line(out, NumberText::from_u64(total))
+        }
+        Linux::exit(0)
+    }
+}

@@ -16,7 +16,8 @@
 | `Core`, `Clock`, `IOPorts` | Parts of the processor. |
 | `Pin`, `SPI`, `PWM` | Devices. |
 | `DMAChannel`, `DMAToken` | A DMA channel, and a transfer in flight. |
-| `Transform<a, b>`, `vector3` | A change of frame, and a vector in one. |
+| `Transform<a, b>` | A rotation from the frame `a` to the frame `b`. |
+| `vector3` | Three `fixed32`, with a unit and a frame if you name them. |
 
 ## Functions with no module
 
@@ -49,6 +50,7 @@
 | `SoftwareWatchdog` | `watch` `report` `end_period` |
 | `Atomic` | `add` `swap` |
 | `DMA` | `start` `abort` `circular` |
+| `Transform` | `from_rows` `from_tested_rows` `from_quaternion` `around_first` `around_second` `around_third` `turn` `join` `inverse` `straightened` |
 | `Memory` | `read` `read_at` `read_bytes` `read_array` `view` `write` `fill_after` |
 | `Boot` | `entry` `jump` `halt` `startup` |
 | `CPU` | `on_stack` |
@@ -69,7 +71,45 @@ check Float32::square_root(16.0) == 4.0
 height(angle: f32) = f32 -> Float32::sine(angle)
 ```
 
+`angle_of` gives the angle of a vector in all four quarters, like `atan2f` in C. A boat that stands still has no course, so the build makes you write that row:
+
+```ves
+use Math::Float32
+
+course(north: f32, east: f32, last: f32) = f32 {
+    when Float32::angle_of(east, north) {
+        Some(angle) -> angle
+        Nothing -> last
+    }
+}
+```
+
 A function says which inputs it takes, as `exponential(x)` does with `x <= 88.72283`, and the build proves it at each call. `Math::Float64` has e to the power x, 2 to the power x and 10 to the power x so far. `Math::Whole`, `Math::Fixed32`, `Math::Fraction16`, `Math::Fraction32` and `Math::Turn` work on whole numbers and fixed point.
+
+## Numbers and text
+
+`Text::NumberText` turns numbers into text and text into numbers, with no heap.
+
+```ves
+use Text::NumberText
+
+gain_of(line: [u8; ..32]) = fixed32 {
+    when NumberText::to_fixed32(line) {
+        Some(gain) -> gain
+        Nothing -> 1.0
+    }
+}
+```
+
+| Function | What it does |
+|---|---|
+| `from_f32` `from_f64` `from_fixed32` `from_fraction16` `from_fraction32` | The shortest decimal that reads back as the same number. |
+| `from_u64` `from_i64` | A whole number in base 10. |
+| `hexadecimal(value, least)` `binary(value, least)` | Base 16 or 2, with zeros in front up to `least` digits. |
+| `to_f32` `to_f64` `to_fixed32` `to_fraction16` `to_fraction32` | The number nearest to a decimal such as `-12`, `.5` or `2.5e-7`. |
+| `to_u64` `to_i64` `to_hexadecimal` `to_binary` | A whole number from its digits. |
+
+A text that is no number gives `Nothing`, and so does a number outside the type. [The tests and the speed](../math.html#text) are beside those of C, C++ and Rust.
 
 ## Cryptography
 

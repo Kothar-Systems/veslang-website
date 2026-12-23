@@ -11,14 +11,15 @@ module_decl = "module" module_path "{" NL { use_decl NL } { item } "}" NL
 module_path = TypeName { "::" TypeName }
 use_decl = "use" module_path
 item = { doc_tag NL } ( value_decl | placement | type_decl | function | reactor | raw_interrupt
-       | connect | extern_c | reserve | unit_decl | frame_decl | check | generator_call
-       | use_decl | pattern_bind ) NL
+       | connect | extern_c | reserve | unit_decl | frame_decl | check | generator
+       | generator_call | use_decl | pattern_bind ) NL
 ```
 
 ## Names
 
 ```grammar
 name = lower { lower | digit | "_" }
+field_path = name { "." name }
 TypeName = upper { letter | digit }
 ```
 
@@ -27,10 +28,11 @@ TypeName = upper { letter | digit }
 ```grammar
 integer = digits | "0x" hexdigits
 digits = digit { digit | "_" digit }
-decimal = digits "." digits
+decimal = digits "." digits [ power ] | digits power
+power = "e" [ "-" ] digits
 quantity = ( integer | decimal ) suffix
 suffix = "s" | "ms" | "us" | "KiB" | "MiB" | "uJ"
-text = '"' { character | "{" field_path "}" } '"'
+text = '"' { character | "{" [ module_path "::" ] field_path "}" } '"'
 ```
 
 ## Values
@@ -42,20 +44,25 @@ pattern_bind = pattern "=" expr
 placement = name ":" Type "at" integer [ claims ]
 ```
 
+Outside a function a `pattern_bind` takes a tuple, record or array pattern only.
+
 ## Types
 
 ```grammar
 type_decl = "type" TypeName [ type_params ] ":" type_base [ "?" expr ] [ claims ]
-type_params = "<" TypeName { "," ( TypeName | name ":" Type ) } ">"
+type_params = "<" type_param { "," type_param } ">"
+type_param = TypeName [ ":" ( "frame" | "unit" ) ] | name ":" Type
 type_base = Type | choice | record | layout | journal
 Type = [ "untrusted" | "secret" | "atomic" ] core_type
 core_type = [ module_path "::" ] TypeName [ "<" type_arg { "," type_arg } ">" ] [ "in" TypeName ]
           | number_type [ "of" unit_expr ] [ "in" name ]
-          | "[" Type ";" integer "]" | "[" Type ";" ".." integer "]"
-          | "dma" "[" Type ";" integer "]"
+          | "[" Type ";" length "]" | "[" Type ";" ".." length "]"
+          | "dma" "[" Type ";" length "]"
           | "(" Type "," Type { "," Type } ")"
           | "(" [ Type { "," Type } ] ")" "->" Type
           | "bool" | "text" | "addr" | "none" | "never"
+type_arg = Type | integer | quantity | name | unit_expr
+length = integer | name
 unit_expr = name { "per" name }
 ```
 
@@ -63,13 +70,13 @@ unit_expr = name { "per" name }
 
 ```grammar
 choice = "choice" [ "?" expr ] "->" Type "{" NL { case NL } "}"
-case = TypeName [ "=" integer ] | TypeName ":" Type | TypeName "?" range
+case = TypeName [ "=" integer ] | TypeName ":" Type [ "?" expr ] | TypeName "?" range
 ```
 
 ## Records
 
 ```grammar
-record = "record" "{" NL { name ":" Type NL } "}"
+record = "record" [ "of" Type ] "{" NL { name [ ":" Type ] [ "?" expr ] NL } "}"
 record_value = TypeName "{" field_init { "," field_init } [ "," ] "}"
 field_init = name "=" expr
 ```
@@ -90,7 +97,7 @@ params = param { "," param } [ "," ]
 param = [ "change" | "take" | "copy" ] name ":" Type
 body = "->" expr | block [ claims ]
 block = "{" NL { statement NL } "}"
-statement = local | pattern_bind | assignment | expr | when | for | "ret" expr
+statement = local | pattern_bind | assignment | expr | when | for | "ret" [ expr ]
 ```
 
 ## Claims
@@ -140,7 +147,8 @@ wait = "wait" expr "within" integer "cycles"
 ```grammar
 layout = "layout" "{" NL { lfield NL } "}" [ "states" "{" NL { TypeName "?" expr NL } "}" ]
 lfield = { doc_tag NL } name ":" Type [ "big" | "little" ] [ position ] { access }
-         [ "after" field_path ] [ "checksum" name ] [ "length" name ]
+         [ "after" flag { "or" flag } ] [ "checksum" name ] [ "length" name ]
+flag = [ "not" ] field_path
 position = "at" ( "byte" | "bit" ) integer [ "width" integer ]
 access = "read" | "write" | "acknowledge" | "consume"
 ```
@@ -165,14 +173,15 @@ connect = "connect" TypeName "." name "->" TypeName "." name
 ```grammar
 journal = "journal" "in" name "version" integer "{" NL { jfield NL } { migration NL } "}"
 jfield = name ":" Type "=" expr
-migration = "migrate" "from" integer "{" NL { assignment NL } "}"
+migration = "migrate" "from" integer "{" NL { "old" name ":" Type NL } { assignment NL } "}"
 ```
 
 ## Registers and assembly
 
 ```grammar
 reserve = "reserve" register [ "as" name ":" Type ]
-asm = "asm" "touches" register { "," register } "{" NL { asm_line NL } "}"
+asm = "asm" "touches" touched { "," touched } "{" NL { asm_line NL } "}"
+touched = register | "memory"
 ```
 
 ## Generators
@@ -199,5 +208,5 @@ c_function = name "(" [ params ] ")" "=" Type claims
 ## Documentation
 
 ```grammar
-doc_tag = ( "@module" | "@type" | "@function" | "@doc" ) NL '"""' NL { line NL } '"""'
+doc_tag = ( "@module" | "@type" | "@function" | "@doc" ) [ NL ] '"""' [ NL ] { line NL } '"""'
 ```

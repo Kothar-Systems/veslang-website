@@ -1,0 +1,41 @@
+use Inputs
+use Text::NumberText
+
+or_zero(found: Maybe<T>) = T {
+    when found {
+        Some(value) -> value
+        Nothing -> clamp(0, T)
+    }
+}
+
+write_line(change out: Stdout, line: [u8; ..32]) = none {
+    each(line, (byte) -> Linux::write(out, byte))
+    Linux::write(out, 0x0A)
+}
+
+all_six(index: Inputs::Place) = u64 {
+    single = NumberText::from_f32(bits(Inputs::singles[index], f32))
+    double = NumberText::from_f64(bits(Inputs::doubles[index], f64))
+    whole = NumberText::from_u64(Inputs::wholes[index])
+    first: u64 = bits(or_zero(NumberText::to_f32(single)), u32)
+    second = bits(or_zero(NumberText::to_f64(double)), u64)
+    first +% second +% or_zero(NumberText::to_u64(whole))
+}
+
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        total = for index in 0..Inputs::last, reduce sum: u32 = 0 {
+            value = CALL
+            when Inputs::shown {
+                true -> write_line(out, LINE)
+                false -> none
+            }
+            sum +% USED
+        }
+
+        write_line(out, NumberText::from_u64(total))
+        Linux::exit(0)
+    }
+}

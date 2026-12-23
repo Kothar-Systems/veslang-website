@@ -42,6 +42,16 @@ def file_of(source):
     return "/".join(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", x).lower() for x in parts) + ".ves"
 
 
+def add_archives(folder, sources):
+    """Packs programs/NAME.c into the archive libNAME.a that a listing asks for."""
+    for name in set(re.findall(r'^extern c "lib(\w+)\.a"', "\n".join(sources), re.M)):
+        code = ROOT / "programs" / f"{name}.c"
+        if code.exists():
+            part = folder / f"{name}.o"
+            subprocess.run(["gcc", "-O2", "-c", code, "-o", part], check=True)
+            subprocess.run(["ar", "rcs", folder / f"lib{name}.a", part], check=True)
+
+
 def check(sources, build):
     """Builds the listings as one project and gives each error with its file and line."""
     files = {}
@@ -51,6 +61,7 @@ def check(sources, build):
     with tempfile.TemporaryDirectory() as temporary:
         folder = pathlib.Path(temporary)
         (folder / "build.ves").write_text(build)
+        add_archives(folder, sources)
         for name, texts in files.items():
             (folder / "src" / name).parent.mkdir(parents=True, exist_ok=True)
             (folder / "src" / name).write_text("\n\n".join(texts) + "\n")

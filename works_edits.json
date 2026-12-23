@@ -1,11 +1,5 @@
 [
  {
-  "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
-  "field": "proven by",
-  "was": "126 cases in the files `37_atomic_steps` and `56_locks_and_turned_bits` of tests/reference",
-  "now": "126 cases"
- },
- {
   "part": "`ves show` with five forms: ir, ast, rows, stack and layout",
   "field": "proven by",
   "was": "62 of 62 tests in tests/tools/show",
@@ -66,12 +60,6 @@
   "now": "Arithmetic on secret floats is refused. The 668,230 cases have no run on Arm 64"
  },
  {
-  "part": "Journals that survive a power cut",
-  "field": "proven by",
-  "was": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn. The search found that in a region of three or more sectors, with two versions in turn, an older value could come back after a cut. Since that is mended, 721,242 cuts in rollbacks, in failing supplies and at the last erases of a region, 330,898 cuts on regions of four and five sectors, and 25,032 histories with one version gave 0 wrong. 30 planted mistakes are all found",
-  "now": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn: 1,052,140 cuts and 25,032 histories, 0 wrong. 30 planted mistakes are all found"
- },
- {
   "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
   "field": "proven by",
   "was": "46 board programs name the board QemuVirt, and all of them passed in the full test at 32 bits. The same programs can be built for QemuVirt64, and 1,639 random programs with interrupts ran like the model",
@@ -96,34 +84,10 @@
   "now": "A newer parser differs in 8 of 3,145, and it is not in yet"
  },
  {
-  "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run or goes through a port",
-  "field": "missing",
-  "was": "Five wrong forms still build. One reaction reads the value, keeps it and adds to it, and another reaction of the same reactor writes the kept number back. A mask clears half of the bits. A mask is worked out while the program runs. One test holds a kept number and a fresh read, as in `last > 5 and Atomic::read(hits) > 5`. The number that `Atomic::read_and_add` gives decides whether a write runs, which the reference allows. A lock that is kept in a var, tried in a loop or taken in a helper is not looked at",
-  "now": "Five wrong forms still build. One reaction reads the value, keeps it and adds to it, and another reaction of the same reactor writes the kept number back. A mask clears half of the bits. A mask is worked out while the program runs. One test holds a kept number and a fresh read, as in `last > 5 and Atomic::read(hits) > 5`. The number that `Atomic::read_and_add` gives decides whether a write runs. A lock that is kept in a `var`, tried in a loop or taken in a helper is not looked at"
- },
- {
-  "part": "Programs that build and should be refused",
-  "field": "proven by",
-  "was": "two readers wrote programs against each rule. The first numbered its findings up to 84, and number 38 was no fault. The second found 32 between 06:01 and 07:40, and 31 of them are cured. Both wrote a case for each",
-  "now": "two readers wrote programs against each rule, and each case they found is a test"
- },
- {
-  "part": "Programs that build and should be refused",
-  "field": "missing",
-  "was": "These wrong programs still build: a loop over the counted list of a layout that changes the count, a wait whose condition reads a field that a read clears (B32), and the lost updates above. A number that does not fit its type is not refused in a loop that never runs (64). A row may name a number outside the rule of its type (44), and the report calls a stack proven that rests on `depth N`, where the reference says checked (60)",
-  "now": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, a wait whose condition reads a field that a read clears, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
- },
- {
   "part": "`reserve`, a register the compiler leaves free",
   "field": "missing",
   "was": "No report gives the result of the last run",
   "now": "We have no record of the last run"
- },
- {
-  "part": "Random numbers",
-  "field": "missing",
-  "was": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run",
-  "now": "On Arm 64 the draws ran with aimed inputs, 0 wrong, and these groups did not run"
  },
  {
   "part": "Tail recursion in constant stack",
@@ -166,12 +130,6 @@
   "field": "missing",
   "was": "No report holds this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction",
   "now": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
- },
- {
-  "part": "Types with rules, proofs, `when`, loops, promises",
-  "field": "proven by",
-  "was": "in the full test 203 of 203 programs on x86-64 and 198 of 198 on each of the other four processors, 3,542 of 3,542 cases of the reference, 592 of 592 programs that have to be refused, 326 of 326 documented cases and 21 of 21 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
-  "now": "203 programs on x86-64 and 198 on each of the other four processors, 3,542 cases of the reference, 592 programs that have to be refused, 326 documented cases and 21 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
  },
  {
   "part": "Types with rules, proofs, `when`, loops, promises",
@@ -222,15 +180,81 @@
   "now": "3,420 random programs in functions and in the state of reactors: 1,216 were accepted, and each of them ended every value exactly once. All of 136 more that follow the rules were accepted. Of 1,088 with a random change the build refused 813, and the other 275 ended every value once"
  },
  {
+  "part": "Units and frames of reference, `Transform` between frames",
+  "field": "proven by",
+  "was": "the cases of the reference. More than 17,000 numbers of `Transform` are equal to exact fractions, through chains of 1,000 joins. In 1,800 random lines of joined turns all 816 wrong ones stopped and no right one",
+  "now": "the cases of the reference. More than 17,000 numbers of `Transform` are equal to exact fractions, through chains of 1,000 joins. Of 1,800 random lines of joined turns the build stopped all 816 wrong ones and no right one"
+ },
+ {
+  "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run, goes through a port or a C function, or makes a mask",
+  "field": "proven by",
+  "was": "the cases in the files `37_atomic_steps`, `56_locks_and_turned_bits`, `78_masks_worked_out` and `79_tests_on_two_reads` of tests/reference. Of 462 projects in the tree it stops only the one that is meant to stop",
+  "now": "the cases of the reference. Of our 462 projects it stops only the one that is meant to stop"
+ },
+ {
+  "part": "Lost updates: an atomic value that is read, changed by another reaction and then written stops the build with V1513, also when the number is kept for a later run, goes through a port or a C function, or makes a mask",
+  "field": "missing",
+  "was": "These wrong forms still build. One reaction reads the value, keeps it and adds to it, and the kept number is written back. The number that `Atomic::read_and_add` gives decides whether a write runs, which the reference allows. An old number only picks an item out of a fixed list. A mask made by a shift, or in a helper. A lock that is kept in a var, tried in a loop or taken in a helper is not looked at",
+  "now": "These wrong forms still build. One reaction reads the value, keeps it and adds to it, and the kept number is written back. The number that `Atomic::read_and_add` gives decides whether a write runs. An old number only picks an item out of a fixed list. A mask is made by a shift, or in a helper. A lock that is kept in a `var`, tried in a loop or taken in a helper is not looked at"
+ },
+ {
+  "part": "Journals that survive a power cut",
+  "field": "proven by",
+  "was": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn. The search found that in a region of three or more sectors, with two versions in turn, an older value could come back after a cut. Since that is mended, 4,172,580 cuts, most of them with a second cut behind the first, and 37,547 histories with many cuts in a row gave 0 wrong. 30 planted mistakes are all found",
+  "now": "cuts at each step of a write and an erase, with one cut and with two, on ten shapes of flash with two to five sectors, also with two versions of a program in turn: 4,172,580 cuts, most of them with a second cut behind the first, and 37,547 histories with many cuts in a row, 0 wrong. 30 planted mistakes are all found"
+ },
+ {
+  "part": "Math functions for `f32` and `f64`",
+  "field": "proven by",
+  "was": "with the compiler of 07:40, 39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 200,000 random inputs each, 0 wrong. The `f64` functions `e^x`, `2^x` and `10^x` had 20 million random inputs each and the 4,184 hardest known ones on x86-64, 0 wrong",
+  "now": "39 functions of one `f32` number give the right result for each of the 2^32 inputs on x86-64. On all five processors 215 runs against MPFR with hard inputs, edges and 200,000 random inputs each, 0 wrong. The `f64` functions `e^x`, `2^x` and `10^x` had 20 million random inputs each and the 4,184 hardest known ones on x86-64, 0 wrong"
+ },
+ {
+  "part": "Programs that build and should be refused",
+  "field": "proven by",
+  "was": "two readers wrote programs against each rule. The first numbered its findings up to 84, and number 38 was no fault. The second found 32 between 06:01 and 07:40, and all of them are cured. Both wrote a case for each",
+  "now": "two readers wrote programs against each rule, and each case they found is a test"
+ },
+ {
+  "part": "Programs that build and should be refused",
+  "field": "missing",
+  "was": "These wrong programs still build: a loop over the counted list of a layout that changes the count, and the lost updates above. A number that does not fit its type is not refused in a loop that never runs (64). A row may name a number outside the rule of its type (44), and the report calls a stack proven that rests on `depth N`, where the reference says checked (60)",
+  "now": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
+ },
+ {
   "part": "Values the compiler works out itself",
   "field": "proven by",
-  "was": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. `tests/programs/random/values.py` makes such programs, and in the run of 07:41 on x86-64 it found nothing wrong",
-  "now": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended, and random programs since then found nothing wrong"
+  "was": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. Two generators of its own then made 14,096 programs over the five processors with the compiler of 07:50: 13,464 were right, 632 refused and 0 wrong",
+  "now": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong"
  },
  {
   "part": "Values the compiler works out itself",
   "field": "missing",
-  "was": "The last of them, a value moved in front of a loop with the range of one row, was cured by 07:30. Short batches of the test on all five processors until 07:38 found nothing wrong. Neither these nor the log of 07:41 say how many programs ran",
-  "now": "The last of the 11 was mended on 23 December, and we kept no count of the random programs that have run since"
+  "was": "Of the refused ones most index or divide with a number that is always wrong. Some are right programs, and `reports/agents/reader_values.md` lists the four kinds",
+  "now": "Of the refused ones most index or divide with a number that is always wrong. Some are right programs"
+ },
+ {
+  "part": "Calls of C functions out of an archive",
+  "field": "works on",
+  "was": "LinuxX86_64, LinuxThumb, bare Cortex-M",
+  "now": "Linux on x86-64 and Thumb, Cortex-M boards"
+ },
+ {
+  "part": "Types with rules, proofs, `when`, loops, promises",
+  "field": "proven by",
+  "was": "in the full test 215 of 215 programs on x86-64 and 210 of 210 on each of the other four processors, 3,850 of 3,850 cases of the reference, 606 of 606 programs that have to be refused, 326 of 326 documented cases and 24 of 24 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
+  "now": "215 programs on x86-64 and 210 on each of the other four processors, 3,850 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
+ },
+ {
+  "part": "Units and frames of reference, `Transform` between frames",
+  "field": "missing",
+  "was": "One item of a vector has no frame. Each join rounds, so the rows drift away from a rotation. Joining the same small turn again and again, 62 to 126 joins were too many for `from_tested_rows`, and with a new random turn each time 964 to 3,656. `Transform::straightened` brings them back, in at most 1,330 cycles on the STM32F405, and 62,000 random chains of up to 400 joins gave 0 wrong",
+  "now": "One item of a vector has no frame. Each join rounds, so a long chain drifts away from a rotation. `Transform::straightened` brings it back, in at most 1,330 cycles on the STM32F405, and 62,000 random chains of up to 400 joins gave 0 wrong"
+ },
+ {
+  "part": "Numbers to text and text to numbers",
+  "field": "proven by",
+  "was": "140 of 140 runs against C++ and exact arithmetic with 0 wrong, and every `f32` written and read back on x86-64 with 0 wrong. The old and the new text agree on 21 million `f32` and 1.6 million `f64`",
+  "now": "every `f32` written and read back on x86-64, 0 wrong, and 140 runs of random and hard numbers over the five processors against C++ and exact arithmetic, 0 wrong"
  }
 ]

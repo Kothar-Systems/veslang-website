@@ -75,8 +75,8 @@ V0521 a name used after `take` moved it
 V0522 a `change` parameter that holds no value when the function ends
 V0523 a value passed as `change` and used again in the same call, or a list whose count changes in a loop over it
 ## Units, frames and age
-V0610 values of different units added or compared
-V0611 values of different frames mixed without a transform
+V0610 values of different units added, compared or passed on
+V0611 values of different frames mixed without a transform, or a transform between other frames
 V0620 a `fresh` value that may be too old
 ## Things that must be given back
 V0701 a linear value still held when its path ends
@@ -88,9 +88,9 @@ V0801 recursion with no `decreases`
 V0802 a C function with no stack figure
 V0803 a function argument stored, returned or called through a variable
 V0804 a recursive call that is not the last step
-V0805 a C function on a chip with no MPU that `build.ves` does not list
+V0805 a C function that `unprotected` in `build.ves` does not list
 V0806 a view kept in a name or given back
-V0807 a call to a C function whose library the build can't link
+V0807 a call to a C function whose archive the build can't link, or whose types do not all cross
 ## Hardware
 V0901 a field read before a wait on the flag it names with `after`
 V0902 an `acknowledge` field read, changed and written

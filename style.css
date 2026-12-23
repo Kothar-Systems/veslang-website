@@ -1083,6 +1083,11 @@ pre code {
 
 .say.after {
     margin: 28px 0 0;
+    padding: 0;
+}
+
+.say.after:has(+ .scroll, + .bars) {
+    margin-bottom: 30px;
 }
 
 .plain > ul,
@@ -1504,6 +1509,11 @@ b.builds {
 
 .figures td.call {
     text-align: left;
+}
+
+.figures.four td.num,
+.figures.four th.num {
+    width: 17%;
 }
 
 .figures td.low {
@@ -2187,6 +2197,14 @@ b.builds {
         gap: 6px 12px;
         padding: 14px 0;
         border-bottom: 1px solid var(--line);
+    }
+
+    .figures.four tr {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .figures.four td.num {
+        width: auto;
     }
 
     .figures tr:has(th) {
