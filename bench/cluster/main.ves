@@ -8,7 +8,7 @@ plan: [Plan::Duty<3>; 3] = [
     Plan::Duty { boards = [2, 0, 1], kind = Shared, load = 40 },
 ]
 
-check Plan::worst_load(plan, 3, 1) <= 100
+check Plan::find_worst_load(plan, 3, 1) <= 100
 
 pace: Cluster::Pace = Cluster::Pace { beat = 50, silence = 200, settle = 250, lease = 300 }
 
@@ -20,12 +20,13 @@ var stores: [Cluster::Cluster<3, 3>; 3] $ {
     zeroed
 }
 
-runs_at(board: Place, now: u32) = bool {
-    set: u8 = when now < change_at {
+has_power(board: Place, now: u32) = bool {
+    running: u8 = when now < change_at {
         true -> BEFORE
         false -> AFTER
     }
-    ((set >> board) & 1) == 1
+
+    ((running >> board) & 1) == 1
 }
 
 write_number(change out: Stdout, value: u32) = none {
@@ -33,53 +34,70 @@ write_number(change out: Stdout, value: u32) = none {
     Linux::write(out, 0x20)
 }
 
+pass_on(
+    change boards: [Cluster::Cluster<3, 3>; 3],
+    packet: Bounded<u8, 32>,
+    sender: Place,
+    now: u32,
+) = none {
+    for board in 0..2 {
+        when board != sender and has_power(board, now) {
+            true -> {
+                _ = Cluster::hear(boards[board], packet, now)
+            }
+            false -> none
+        }
+    }
+}
+
+run_board(change boards: [Cluster::Cluster<3, 3>; 3], board: Place, now: u32) = none {
+    when now == change_at and has_power(board, now) and not has_power(board, now - 1) {
+        true -> Cluster::begin(boards[board], plan, board as u8, 2, pace, now)
+        false -> none
+    }
+
+    when has_power(board, now) {
+        true -> none
+        false -> ret
+    }
+
+    var packet: Bounded<u8, 32> = Bounded()
+
+    when Cluster::transmit(boards[board], plan, now, packet) {
+        true -> pass_on(boards, packet, board, now)
+        false -> none
+    }
+}
+
+find_holders(boards: [Cluster::Cluster<3, 3>; 3], duty: Place, now: u32) = u8 {
+    for board in 0..2, reduce holders: u8 = 0 {
+        when has_power(board, now) and Cluster::holds(boards[board], plan, duty, now) {
+            true -> holders | (1 << board)
+            false -> holders
+        }
+    }
+}
+
 reactor Main {
     owns out: Stdout = stdout
     owns boards: [Cluster::Cluster<3, 3>; 3] = stores
 
     on start {
-        for me in 0..2 {
-            Cluster::begin(boards[me], plan, me as u8, 1, pace, 0)
-        }
+        each(0..2, (board) -> Cluster::begin(boards[board], plan, board as u8, 1, pace, 0))
+        var last_holders: [u8; 3] = [255, 255, 255]
 
-        var last: [u8; 3] = [255, 255, 255]
-        for count in 1..6000 {
-            now = count as u32
-            for me in 0..2 {
-                when now == change_at and runs_at(me, now) and not runs_at(me, now - 1) {
-                    true -> Cluster::begin(boards[me], plan, me as u8, 2, pace, now)
-                    false -> none
-                }
-                when runs_at(me, now) {
-                    true -> {
-                        var packet: Bounded<u8, 32> = Bounded()
-                        when Cluster::next(boards[me], plan, now, packet) {
-                            true -> for other in 0..2 {
-                                when other != me and runs_at(other, now) {
-                                    true -> {
-                                        _ = Cluster::hear(boards[other], packet, now)
-                                    }
-                                    false -> none
-                                }
-                            }
-                            false -> none
-                        }
-                    }
-                    false -> none
-                }
-            }
+        for time in 1..6000 {
+            now = time as u32
+
+            each(0..2, (board) -> run_board(boards, board, now))
 
             for duty in 0..2 {
-                holders: u8 = for board in 0..2, reduce so_far: u8 = 0 {
-                    is_held = runs_at(board, now) and Cluster::holds(boards[board], plan, duty, now)
-                    when is_held {
-                        true -> so_far | (1 << board)
-                        false -> so_far
-                    }
-                }
-                when holders != last[duty] and now >= change_at - 1 {
+                holders = find_holders(boards, duty, now)
+
+                when holders != last_holders[duty] and now >= change_at - 1 {
                     true -> {
-                        last[duty] = holders
+                        last_holders[duty] = holders
+
                         write_number(out, now)
                         write_number(out, duty as u32)
                         write_number(out, holders)
