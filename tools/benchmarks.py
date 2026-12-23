@@ -199,14 +199,17 @@ TIMED = [
 
 
 def time_table():
-    """The time of one round of each job on this computer, in nanoseconds."""
+    """The time of one round of each job on this computer, in nanoseconds.
+
+    Every build within 5 percent of the fastest is marked, since two runs differ by more than that.
+    """
     out = ['<div class="scroll"><table class="figures"><tr><th>One round of</th>']
     out += [f'<th class="num">{label}</th>' for label, _ in TIMED]
     out.append("</tr>")
     for job, held in TIMES.items():
         out.append(f'<tr><td><a href="results/{job}.html">{JOBS[job][0]}</a></td>')
         for _, name in TIMED:
-            low = " low" if held[name] == min(held.values()) else ""
+            low = " low" if held[name] <= min(held.values()) * 1.05 else ""
             out.append(f'<td class="num{low}">{with_unit(number(round(held[name])), "ns")}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
@@ -337,7 +340,8 @@ def job_page(job):
 <p class="say after">{age}{checked}</p>
 
 <h2>Time for one round</h2>
-<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns. Less is better.</p>
+<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns, with other programs running. A second run
+gave times up to 44 % longer, so compare them with each other. Less is better.</p>
 {job_times(job)}
 
 <h2>Work for one round</h2>
