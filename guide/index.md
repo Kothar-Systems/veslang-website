@@ -37,7 +37,7 @@ A Ves build works out facts about the program and stops when one does not hold.
 
 ## Learn it in this order
 
-Ten steps teach the language, and each uses only what stands before it. We gave this guide, and nothing else, to two AI readers. They wrote seven small programs each, and 13 of the 14 built at the first try.
+Ten steps teach the language, and each uses only what stands before it.
 
 | Chapter | After it you can |
 |---|---|
