@@ -75,8 +75,8 @@ reactor Main {
     }
 }
 
-=== Behind that line the build knows that `count` isn't 0, so the division is safe.
-stops V0502
+=== Without that line, a call whose `count` may be 0 stops the build with [V0410](errors.html#V0410).
+stops V0410
 average(total: u32, count: u32) = u32 {
     total / count
 }
