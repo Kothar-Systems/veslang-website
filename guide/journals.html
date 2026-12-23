@@ -126,7 +126,29 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>Each new record goes behind the last one in flash, with a CRC. It never touches an earlier one, so a write cut short by a power loss leaves the record before it whole.</p>
-<p><code class="s">migrate from 1</code> runs at boot when the stored record was written by version 1. <code class="s">old</code> is that record. Here version 1 kept the limit in units of 40.</p>
+<p><code class="s">migrate from 1</code> runs at boot when the stored record was written by version 1. <code class="s">old</code> is that record. Here version 1 kept the limit in units of 40. <code class="s">gain</code> has no line, so it keeps the value it had.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Line"><code class="s">limit = old.limit * 40</code></td>
+<td data-in="What it says">The field gets its value from the old record.</td>
+</tr>
+<tr>
+<td data-in="Line"><code class="s">fan = 20</code></td>
+<td data-in="What it says">The field <code class="s">fan</code> is new.</td>
+</tr>
+<tr>
+<td data-in="Line"><code class="s">old limit: u8</code></td>
+<td data-in="What it says">The field had another type then, or it's gone now.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="reading-and-writing"><a href="#reading-and-writing">Reading and writing</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Governor</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
@@ -176,7 +198,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=63e0dc2f" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=3ebe2e16" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

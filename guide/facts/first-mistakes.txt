@@ -106,3 +106,15 @@ next(a: u8) = u8 {
 === Led starts with a capital letter, and this name takes a small one
 says Led starts with a capital letter, and this name takes a small one
 Led(a: u8) = u8 -> a
+
+=== | `count >= 0` for a `u8`, or `level > 100` for a range of 0..100 | count is always >= 0 |
+stops V0501
+is_right(count: u8) = bool {
+    count >= 0
+}
+
+=== | `count % 256` for a `u8` | count % 256 changes nothing |
+stops V0501
+part(count: u8) = u8 {
+    count % 256
+}

@@ -132,6 +132,9 @@ def main():
         fresh = [x for x in source.split("\n") if x.strip() and x.strip() not in known]
         if fresh:
             print(f"{name}: {len(fresh)} lines of its own, first {fresh[0].strip()[:70]!r}")
+    for code in sorted(set(re.findall(r"^- (V\d{4}) ", docs, re.M)) - CODES):
+        bad += 1
+        print(f"errors.txt: {code} is missing")
     for fault in grammar_faults(docs) if docs else []:
         bad += 1
         print(f"grammar.md: {fault}")

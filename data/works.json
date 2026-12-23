@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "236 programs on x86-64 and 231 on each of the other four processors, 4,111 cases of the reference, 656 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "239 programs on x86-64 and 234 on each of the other four processors, 4,197 cases of the reference, 656 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover can't follow every test joined by `or`, so it refuses some right programs. Of 1,096 random programs this morning it refused 48 that are right. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -296,10 +296,22 @@
    "missing": "A newer parser differs in 8 of 3,145, and it is not in yet"
   },
   {
+   "part": "`ves test`: finds the tests of a project, draws their values and changes the program to see what no test notices",
+   "works on": "x86-64 Linux",
+   "proven by": "196 of 196 cases",
+   "missing": ""
+  },
+  {
+   "part": "`ves debug`, and `ves live` with stop lines, steps, watches, writes and a new build in a running program",
+   "works on": "x86-64 Linux, the emulated boards and the simulated Pico 2",
+   "proven by": "58 of 58 parts of its test, and 208 board programs and examples that build for it",
+   "missing": "Nothing ran on a chip"
+  },
+  {
    "part": "`ves trace`, `ves replay`, `ves costs`, `ves import`, `ves export`",
    "works on": "",
    "proven by": "",
-   "missing": "Not written"
+   "missing": "Not there yet"
   },
   {
    "part": "The compiler builds itself to equal bytes",

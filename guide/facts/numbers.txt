@@ -65,3 +65,12 @@ whole: fraction16 = 1.0
 === `fixed32` | 16 bits before the point and 16 after.
 builds
 check bits(1.0 as fixed32, i32) == 65_536
+
+=== Write `count + 200` to keep every bit, or `(count +% 200) as u16` if you want the wrap at 8 bits.
+builds
+wide(count: u8) = u16 -> count + 200
+
+narrow(count: u8) = u16 -> (count +% 200) as u16
+
+check wide(255) == 455
+check narrow(255) == 199

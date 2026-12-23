@@ -1,0 +1,23 @@
+=== | `fan = 20` | The field `fan` is new. |
+builds
+type Speed: u16 ? 0..4000
+
+type Settings: journal in flash version 2 {
+    gain: fraction16 = 0.5
+    limit: Speed = 2000
+    fan: u8 = 20
+    migrate from 1 {
+        limit = clamp(old.limit * 40, Speed)
+        fan = 20
+    }
+}
+
+reactor Governor {
+    owns storage: Region = flash
+    var settings: Settings
+
+    on start {
+        settings = Settings::recover(storage)
+        _ = Settings::commit(settings, storage)
+    }
+}

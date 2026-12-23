@@ -50,10 +50,10 @@ A test with no parameters runs once. A parameter gets a new value in each try, a
 ```text
 $ ves test brake
 right  rests without a foot
-right  never goes over, in 82248256 tries
-right  more foot never brakes less, in 29629504 tries
+right  never goes over, in 52098944 tries
+right  more foot never brakes less, in 23076928 tries
 
-3 tests, none wrong, 2.0 s, seed 108181
+3 tests, none wrong, 2.0 s, seed 793591
 ```
 
 `ves build` leaves these modules out, so tests take no room on the chip.
@@ -69,7 +69,7 @@ WRONG  never goes over
        at src/pressure/tests.ves:8
 ```
 
-`ves test brake --seed 891798` tries the same values again. The seed stands in the last line of each run.
+`ves test brake --seed 793551` tries the same values again. The seed stands in the last line of each run.
 
 ## What your tests miss
 
@@ -81,7 +81,8 @@ missed  20 became 21, at src/pressure.ves:5
 missed  > became >=, at src/pressure.ves:5
 missed  20 became 21, at src/pressure.ves:6
 missed  - became +, at src/pressure.ves:6
-7 changes, 1 noticed by a test, 2 stopped by the build, 4 missed, 1 s
+missed  min(pedal - 20, greatest) became 0, at src/pressure.ves:6
+8 changes, 1 noticed by a test, 2 stopped by the build, 5 missed, 2 s
 ```
 
 Below each it prints the line of code, which we left out here. All three tests are right, and still nothing says how hard the brake should pull. This one does:
@@ -92,7 +93,9 @@ starts_softly() = bool {
 }
 ```
 
-Now one of the seven is missed: `>` became `>=`. For a pedal of 20 both give 0, so no test can notice it.
+Now one of the eight is missed: `>` became `>=`. For a pedal of 20 both give 0, so no test can notice it.
+
+The command ends with 1 when a change was missed or a test is wrong, so a build server can stop there.
 
 ## Limits
 

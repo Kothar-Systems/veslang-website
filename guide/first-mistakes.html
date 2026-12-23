@@ -206,6 +206,16 @@ height="40"></a>
 <td data-in="It says">held + 60 may not fit in u8</td>
 <td data-in="Write"><code class="s">held &lt; 196</code>. The message gives the range: 199 + 60 is 259, and a <code class="s">u8</code> stops at 255.</td>
 </tr>
+<tr>
+<td data-in="You wrote"><code class="s">count &gt;= 0</code> for a <code class="s">u8</code>, or <code class="s">level &gt; 100</code> for a range of 0..100</td>
+<td data-in="It says">count is always &gt;= 0</td>
+<td data-in="Write">Leave it out. The type says it already.</td>
+</tr>
+<tr>
+<td data-in="You wrote"><code class="s">count % 256</code> for a <code class="s">u8</code></td>
+<td data-in="It says">count % 256 changes nothing</td>
+<td data-in="Write">Leave it out, or use a wider <code class="s">count</code>.</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="values-and-names"><a href="#values-and-names">Values and names</a></h2>
@@ -248,7 +258,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=63e0dc2f" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=3ebe2e16" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

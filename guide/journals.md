@@ -17,7 +17,13 @@ type Settings: journal in flash version 2 {
 
 Each new record goes behind the last one in flash, with a CRC. It never touches an earlier one, so a write cut short by a power loss leaves the record before it whole.
 
-`migrate from 1` runs at boot when the stored record was written by version 1. `old` is that record. Here version 1 kept the limit in units of 40.
+`migrate from 1` runs at boot when the stored record was written by version 1. `old` is that record. Here version 1 kept the limit in units of 40. `gain` has no line, so it keeps the value it had.
+
+| Line | What it says |
+|---|---|
+| `limit = old.limit * 40` | The field gets its value from the old record. |
+| `fan = 20` | The field `fan` is new. |
+| `old limit: u8` | The field had another type then, or it's gone now. |
 
 ## Reading and writing
 

@@ -24,6 +24,8 @@
 | `later - earlier` with two counters that wrap | later - earlier may not fit in i16 | `bits(later -% earlier, i16)`, or `wrap(later - earlier, i16)` from the help lines. `clamp` stands there too, and it gives the wrong answer here. |
 | `error = wanted - speed` with two ranged types | wanted - speed has no type of its own | `error: i16 = wanted - speed` |
 | `held + 60` in a `u8`, after `held < 200` | held + 60 may not fit in u8 | `held < 196`. The message gives the range: 199 + 60 is 259, and a `u8` stops at 255. |
+| `count >= 0` for a `u8`, or `level > 100` for a range of 0..100 | count is always >= 0 | Leave it out. The type says it already. |
+| `count % 256` for a `u8` | count % 256 changes nothing | Leave it out, or use a wider `count`. |
 
 ## Values and names
 

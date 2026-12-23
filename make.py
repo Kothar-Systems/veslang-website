@@ -803,6 +803,7 @@ PARTS = {
     "text-size": benchmarks.text_size,
     "math-c-right": benchmarks.math_c_right,
     "math-c-faster": benchmarks.math_c_faster,
+    "compiler-mb": lambda: f'{(SIZES["compiler"] + SIZES["library"]) / 1_000_000:.1f}',
     "compiler-size": lambda: benchmarks.bars(
         [
             (

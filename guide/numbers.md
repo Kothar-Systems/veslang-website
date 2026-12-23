@@ -102,6 +102,16 @@ held: u8 = tally +| 10
 
 `rolled` is 4 and `held` is 255. `+%` `-%` `*%` wrap around. `+|` `-|` `*|` stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.
 
+A result that may wrap can't go into a wider type, because the wrap would come too early:
+
+```ves stop=V0507:2
+total(count: u8) = u16 {
+    count +% 200
+}
+```
+
+Write `count + 200` to keep every bit, or `(count +% 200) as u16` if you want the wrap at 8 bits.
+
 The difference of two counters that wrap can go either way, as it does for an encoder on a motor. `bits` reads it as a signed number:
 
 ```ves
