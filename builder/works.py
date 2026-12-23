@@ -2,143 +2,108 @@
 
 import re
 
-from builder.paths import DATA, read_json
 from builder.words import make_slug, mark_code
+from builder.works_groups import NOT_THERE, WORKS, group_parts
 
-WORKS_GROUPS = {
-    "Rules and proofs": [
-        "Types with rules", "Units and frames", "Single owner", "Generators", "Data from outside",
-        "Bits from raw memory",
-    ],
-    "Reactors and faults": [
-        "Reactors", "Lost updates", "Deadlines", "Faults and restarts", "Journals",
-        "Pins and devices", "Watchdog",
-    ],
-    "Boards and devices": [
-        "Startup", "Bare RISC-V", "UART", "DMA with", "Log over USB", "Wheel encoder",
-        "Sensor drivers",
-    ],
-    "Secrets": [
-        "Cryptography", "Secrets never", "Secrets are cleared", "`Boot::jump`", "A secret becomes",
-        "A raw read",
-    ],
-    "Numbers": [
-        "Floats", "Math functions", "Whole number", "Numbers to text", "Random numbers",
-        "Vector loops",
-    ],
-    "Machine code and limits": [
-        "Tail recursion", "Calls of C", "`asm` blocks", "`reserve`", "Regions for", "Stack",
-        "Cycles", "Bytes",
-        "Energy", "Values the compiler",
-    ],
-    "The compiler and its tools": [
-        "`ves check`", "`ves run`", "`ves put`", "`ves show`", "`ves explain`", "`ves new`",
-        "`ves serve`",
-        "Grammar", "The compiler", "Refusing wrong", "Right machine code",
-    ],
+PART_ANCHORS = {"Lost updates": "gap", "Journals": "journals"}
+PART_KINDS = {
+    "all": lambda row: True,
+    "whole": lambda row: not row["missing"],
+    "gap": lambda row: row["missing"] and row["works on"],
+    "none": lambda row: not row["works on"],
 }
-WORKS_ANCHORS = {"Lost updates": "gap", "Journals": "journals"}
-
-
-WORKS = read_json(DATA / "works.json")
 
 
 def keep_names_whole(text):
+    """Keeps the name of a processor on one line."""
     return re.sub(r"\b(RISC-V|Arm) (32|64)\b", r'<span class="s">\1 \2</span>', mark_code(text))
 
 
 def make_cell_text(text):
-    """A cell of the report with a capital at its start and each processor's name on one line."""
     text = keep_names_whole(text)
 
-    return text if text.startswith(("<", "x86")) else text[:1].upper() + text[1:]
+    if text.startswith(("<", "x86")):
+        return text
+
+    return text[:1].upper() + text[1:]
 
 
-def group_parts():
-    """The rows of works.json by subject, each group with the parts that lack nothing first."""
-    rows = WORKS["rows"]
-    held = {name: [] for name in [*WORKS_GROUPS, "Other parts", "Not there yet"]}
+def tally_parts(rows):
+    if not any(row["works on"] for row in rows):
+        return f"{len(rows)} parts"
 
-    for row in rows:
-        homes = [
-            name for name, starts in WORKS_GROUPS.items() if row["part"].startswith(tuple(starts))
-        ]
-        home = homes[0] if homes else "Other parts"
-        held[home if row["works on"] else "Not there yet"].append(row)
+    whole_count = sum(not row["missing"] for row in rows)
+    gap_count = len(rows) - whole_count
+    tallies = []
 
-    return {
-        name: sorted(parts, key=lambda row: bool(row["missing"]))
-        for name, parts in held.items()
-        if parts
-    }
+    if whole_count:
+        tallies.append(f"{whole_count} complete")
+
+    if gap_count:
+        tallies.append(f"{gap_count} with a gap")
+
+    return ", ".join(tallies)
 
 
-def tally_parts(parts):
-    whole = sum(not row["missing"] for row in parts)
-    gaps = len(parts) - whole
-
-    if not any(row["works on"] for row in parts):
-        return f"{len(parts)} parts"
-
-    return ", ".join(
-        filter(None, [whole and f"{whole} complete", gaps and f"{gaps} with a gap"])
-    )
-
-
-def make_anchor(name):
-    return "missing" if name == "Not there yet" else make_slug(name)
+def make_anchor(group):
+    return "missing" if group == NOT_THERE else make_slug(group)
 
 
 def make_jump_list():
     items = "".join(
-        f'<li><a href="#{make_anchor(name)}">{name}</a><span>{tally_parts(parts)}</span></li>'
-        for name, parts in group_parts().items()
+        f'<li><a href="#{make_anchor(group)}">{group}</a><span>{tally_parts(rows)}</span></li>'
+        for group, rows in group_parts().items()
     )
 
     return f'<ul class="jump">{items}</ul>'
 
 
+def make_id(part):
+    anchors = (anchor for start, anchor in PART_ANCHORS.items() if part.startswith(start))
+    anchor = next(anchors, None)
+
+    return f' id="{anchor}"' if anchor else ""
+
+
 def make_part(row):
-    anchor = next((f' id="{name}"' for start, name in WORKS_ANCHORS.items()
-                   if row["part"].startswith(start)), "")
-    on = f"<p class=\"on\">For {keep_names_whole(row['works on'])}</p>" if row["works on"] else ""
-    test = f"<p>{make_cell_text(row['proven by'])}</p>" if row["proven by"] else ""
-    lacks = f"<b>Missing</b>{make_cell_text(row['missing'])}" if row["missing"] else ""
-    lacks = f'<p class="lacks">{lacks}</p>' if lacks else ""
+    works_on = row["works on"]
+    proof = row["proven by"]
+    gap = row["missing"]
+
+    target_line = f'<p class="on">For {keep_names_whole(works_on)}</p>' if works_on else ""
+    proof_line = f"<p>{make_cell_text(proof)}</p>" if proof else ""
+    gap_line = f'<p class="lacks"><b>Missing</b>{make_cell_text(gap)}</p>' if gap else ""
 
     return (
-        f'<div class="part"{anchor}><div><h3>{make_cell_text(row["part"])}</h3>{on}</div>'
-        f"<div>{test}{lacks}</div></div>"
+        f'<div class="part"{make_id(row["part"])}>'
+        f'<div><h3>{make_cell_text(row["part"])}</h3>{target_line}</div>'
+        f"<div>{proof_line}{gap_line}</div></div>"
+    )
+
+
+def make_group(group, rows):
+    parts = "\n".join(map(make_part, rows))
+
+    return (
+        f'<details class="group" id="{make_anchor(group)}" open><summary><h2>{group}</h2>'
+        f"<span>{tally_parts(rows)}</span></summary>{parts}</details>"
     )
 
 
 def make_part_list():
-    return "\n".join(
-        f'<details class="group" id="{make_anchor(name)}" open><summary><h2>{name}</h2>'
-        f"<span>{tally_parts(parts)}</span></summary>"
-        + "\n".join(map(make_part, parts))
-        + "</details>"
-        for name, parts in group_parts().items()
-    )
+    return "\n".join(make_group(group, rows) for group, rows in group_parts().items())
 
 
 def count_parts(kind="all"):
-    rows = WORKS["rows"]
-    kinds = {
-        "all": rows,
-        "whole": [row for row in rows if not row["missing"]],
-        "gap": [row for row in rows if row["missing"] and row["works on"]],
-        "none": [row for row in rows if not row["works on"]],
-    }
+    is_kind = PART_KINDS[kind]
 
-    return str(len(kinds[kind]))
+    return str(sum(1 for row in WORKS["rows"] if is_kind(row)))
 
 
 def make_figure():
-    """The count of simulated power cuts, if the row on journals still gives it with 0 wrong."""
-    rows = WORKS["rows"]
-    text = " ".join(row["proven by"] for row in rows if row["part"].startswith("Journals"))
-    found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", text)
+    """The count of simulated power cuts, if the row on journals gives it with 0 wrong."""
+    proofs = [row["proven by"] for row in WORKS["rows"] if row["part"].startswith("Journals")]
+    found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", " ".join(proofs))
 
     if not found:
         return ""

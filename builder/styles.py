@@ -2,6 +2,7 @@
 
 from builder.paths import ROOT, WEB
 
+# A later file may change what an earlier one says.
 ORDER = (
     "fonts",
     "base",
@@ -39,12 +40,11 @@ ORDER = (
 
 
 def write_styles():
-    """A later file may change what an earlier one says, so the order counts."""
     folder = ROOT / "styles"
-    files = {path.stem for path in folder.glob("*.css")}
+    names = {path.stem for path in folder.glob("*.css")}
 
-    if files != set(ORDER):
-        raise SystemExit(f"styles/ and ORDER differ in {sorted(files ^ set(ORDER))}")
+    if names != set(ORDER):
+        raise SystemExit(f"styles/ and ORDER differ in {sorted(names ^ set(ORDER))}")
 
-    parts = [(folder / f"{name}.css").read_text() for name in ORDER]
-    (WEB / "style.css").write_text("\n".join(parts))
+    sheets = [(folder / f"{name}.css").read_text() for name in ORDER]
+    (WEB / "style.css").write_text("\n".join(sheets))
