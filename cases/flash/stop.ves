@@ -1,0 +1,20 @@
+type Totals: journal in flash version 1 {
+    seconds: u32 = 0
+} $ {
+    period 1s
+    lifetime 10
+}
+
+reactor Meter {
+    owns storage: Region = flash
+    var totals: Totals
+
+    on start {
+        totals = Totals::recover(storage)
+    }
+
+    on every 1s {
+        totals.seconds = totals.seconds +| 1
+        _ = Totals::commit(totals, storage)
+    }
+}

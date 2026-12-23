@@ -13,6 +13,7 @@ ORDER = (
     "rooms",
     "tables",
     "tabs",
+    "facts",
     "listings",
     "plain",
     "lead",

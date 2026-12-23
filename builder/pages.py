@@ -4,7 +4,13 @@ import hashlib
 import re
 
 from builder import targets
-from builder.cases import count_refused, make_case, make_verdict_table
+from builder.cases import (
+    count_refused,
+    make_case,
+    make_exhibit,
+    make_verdict_table,
+    read_report,
+)
 from builder.cluster import make_cluster
 from builder.figures import make_bars
 from builder.frame import PAGES, frame_page
@@ -26,7 +32,7 @@ from builder.math_results import (
     make_text_table,
 )
 from builder.paths import BENCH, ROOT, WEB, read_json
-from builder.pictures import credit_picture, show_film
+from builder.pictures import credit_picture, show_film, show_picture
 from builder.results import count_results
 from builder.speed import (
     find_mean_time,
@@ -62,6 +68,9 @@ PARTS = {
         "s",
         is_speed=True,
     ),
+    "build-ves": lambda: f'{BUILD_TIMES["Ves"]:.2f}',
+    "build-gcc": lambda: f'{BUILD_TIMES["C GCC -O2"]:.2f}',
+    "build-rust": lambda: f'{BUILD_TIMES["Rust opt-level=3"]:.2f}',
     "since": make_since_table,
     "time": make_time_table,
     "time-pairs": make_time_pairs,
@@ -133,11 +142,20 @@ def fill_mark(match):
     if words[0] == "verdicts":
         return make_verdict_table(words[1])
 
+    if words[0] == "exhibit":
+        return make_exhibit(words[1])
+
+    if words[0] == "report":
+        return read_report(*words[1:])
+
     if words[0] == "case":
         return make_case(words[1])
 
     if words[0] == "film":
         return show_film(words[1], words[2])
+
+    if words[0] == "picture":
+        return show_picture(words[1], words[2])
 
     if words[0] == "by":
         return credit_picture(words[1])

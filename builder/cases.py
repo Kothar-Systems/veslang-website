@@ -11,9 +11,9 @@ CASES = read_json(ROOT / "cases" / "cases.json")
 SPOKEN = read_json(ROOT / "cases" / "said.json")
 
 
-def make_case_listing(name, kind, part):
+def make_case_listing(name, kind, part, spoken=None):
     """One program of a case with what the tools said about it."""
-    spoken = SPOKEN[name].get(kind, {})
+    spoken = spoken or SPOKEN[name].get(kind, {})
     source = read_program(f"cases/{name}/{part['file']}", part.get("lines"))
 
     if kind == "bug":
@@ -72,6 +72,32 @@ def make_case(name):
     return f'<div class="pair proof">{left}{right}</div>'
 
 
+def make_exhibit(name):
+    """One program and the ways to break it, each on a tab with what the build says."""
+    tabs = []
+    panes = []
+
+    for kind, part in CASES[name].items():
+        checked = " checked" if kind == "fix" else ""
+        tabs.append(
+            f'<input type="radio" name="{name}" id="{name}-{kind}"{checked}>'
+            f'<label for="{name}-{kind}">{part["tab"]}</label>'
+        )
+        look = "fix" if kind == "fix" else "stop"
+        listing = make_case_listing(name, look, part, SPOKEN[name][kind])
+        panes.append(f'<div class="pane">{listing}</div>')
+
+    return (
+        '<div class="tabs many" role="group" aria-label="The program">'
+        f'{"".join(tabs + panes)}</div>'
+    )
+
+
+def read_report(name, fact):
+    """A number that the build worked out for the program of an exhibit."""
+    return f'{SPOKEN[name]["fix"]["report"][fact]:,}'
+
+
 BUGS = [
     ("key", "why", "A compare that leaks the key"),
     ("boeing787", "index", "A counter that runs out"),
@@ -83,13 +109,14 @@ BUGS = [
     ("brake", "why", "A command nobody handled"),
     ("hits", "why", "A plain variable shared with an interrupt"),
     ("brackets", "why", "Recursion with no limit"),
-    ("watch", "index", "A light left on"),
+    ("flash", "index", "A memory that wears out"),
+    ("watch", "why", "A light left on"),
     ("flags", "why", "Two operators in the wrong order"),
 ]
 
 
 def make_verdict_table(here):
-    """What five languages do with the same twelve bugs, as cases/run.py found it."""
+    """What five languages do with the same bugs, as cases/run.py found it."""
     heads = ["C", "C++", "Rust", "Ada", "Ves"]
     out = ["<tr><th>Bug</th>" + "".join(f"<th>{one}</th>" for one in heads) + "</tr>"]
 
@@ -108,8 +135,8 @@ def make_verdict_table(here):
 
 
 def count_refused():
-    """How many of the twelve bugs Ves refuses, and what it does with the others."""
+    """How many of the bugs Ves refuses, and what it does with the others."""
     others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
-    words = "no one two three four five six seven eight nine ten eleven twelve".split()
+    words = "no one two three four five six seven eight nine ten eleven twelve thirteen".split()
 
     return f"{words[len(BUGS) - others]} and cleans up after the other {words[others]}"

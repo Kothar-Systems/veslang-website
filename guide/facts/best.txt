@@ -69,7 +69,7 @@ plan: [Plan::Duty<3>; 3] = [
     Plan::Duty { boards = [2, 0, 1], kind = Shared, load = 40 },
 ]
 
-check Plan::worst_load(plan, 3, 1) == 90
+check Plan::find_worst_load(plan, 3, 1) == 90
 === `total = total +% Atomic::swap(pulses, 0)` does both in one step.
 builds
 pulses: atomic u32 = 0

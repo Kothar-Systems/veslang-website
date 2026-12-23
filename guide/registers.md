@@ -31,7 +31,7 @@ type USART: layout {
 }
 ```
 
-The chip module of the Feather has a `USART` already, and a second type of that name stops the build with [V0202](errors.html#V0202). To try this listing and the two under Access, write `target = CortexM4` in place of `board = FeatherF405` in `build.ves`. The listings under States use the `USART` of the chip module, so they need the board.
+The chip module of the Feather has a `USART` already, and a second type of that name stops the build with [V0202](errors.html#V0202). To try this listing, write `target = CortexM4` in place of `board = FeatherF405` in `build.ves`. The last listing under Access and those under States use the `USART` of the chip module, so they need the board.
 
 Fields may not overlap. A field to read and a field to write may share a position, as `data` and `outgoing` do for a register that gives the byte received and takes the byte to send.
 
@@ -51,11 +51,17 @@ Every access happens once, in the order written, at the width of the register. R
 
 `uart.control.enable = true` is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:
 
-```ves stop=V0902:2
-flip_overrun(change usart: USART) = none {
-    usart.status.overrun = not usart.status.overrun
+```ves stop=V0902:6
+type LineStatus: layout {
+    overrun: bool at bit 3 acknowledge
+}
+
+clear_overrun(change status: LineStatus) = none {
+    status.overrun = not status.overrun
 }
 ```
+
+`status.overrun = true` clears it.
 
 Writing a device needs the right to change it. A plain parameter only reads:
 

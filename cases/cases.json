@@ -53,8 +53,8 @@
   },
   "fix": {
    "file": "fix.ves",
-   "mark": "14",
-   "note": "It builds. Past 32,767 both the conversion and the sum stop there, with no message."
+   "mark": "15",
+   "note": "It builds. The rules on Burn and Total keep the sum inside its type."
   }
  },
  "server": {
@@ -214,6 +214,61 @@
    "file": "fix.ves",
    "mark": "5,9",
    "note": "It builds. +% says the count wraps, and a time taken with -% stays right when it does."
+  }
+ },
+ "flash": {
+  "bug": {
+   "file": "bug.c",
+   "lines": "21-27",
+   "mark": "6",
+   "note": "It builds. Two sectors of an STM32F405 stand 10,000 erases each:"
+  },
+  "stop": {
+   "file": "stop.ves",
+   "mark": "5",
+   "note": "It won't build. You asked for 10 years."
+  },
+  "fix": {
+   "file": "fix.ves",
+   "mark": "4,16",
+   "note": "It builds. One write in 5 seconds lasts longer than 10 years."
+  }
+ },
+ "rover": {
+  "fix": {
+   "file": "fix.ves",
+   "lines": "1-2,8-32",
+   "mark": "",
+   "tab": "It builds",
+   "note": "It builds."
+  },
+  "range": {
+   "file": "range.ves",
+   "lines": "1-2,8-32",
+   "mark": "7",
+   "tab": "Stop later",
+   "note": "It won't build. 1,099 is more than full power."
+  },
+  "value": {
+   "file": "value.ves",
+   "lines": "1-2,8-32",
+   "mark": "6,12",
+   "tab": "Miss a value",
+   "note": "It won't build. At 299 mm it would drive on."
+  },
+  "age": {
+   "file": "age.ves",
+   "lines": "1-2,8-34",
+   "mark": "24",
+   "tab": "Old reading",
+   "note": "It won't build. That distance came with the reading before."
+  },
+  "time": {
+   "file": "time.ves",
+   "lines": "1-2,8-32",
+   "mark": "25",
+   "tab": "50 µs",
+   "note": "It won't build. The longest way takes more cycles."
   }
  }
 }

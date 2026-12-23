@@ -1,0 +1,44 @@
+type Millimetres: u16 ? 0..4000
+type Power: u16 ? 0..1000
+
+wheels: PWM = pwm1 $ {
+    pins pa8
+}
+
+power_at(gap: Millimetres) = Power {
+    when gap {
+        0..298 -> 0
+        300..1299 -> gap - 300
+        _ -> 1000
+    }
+}
+
+check for every gap: Millimetres { gap >= 300 or power_at(gap) == 0 }
+
+drive(change motor: PWM, gap: fresh<Millimetres, 20ms>) = none {
+    motor.compare = power_at(gap)
+}
+
+reactor Rover {
+    owns motor: PWM = wheels
+    input gaps: Millimetres
+
+    on input gaps(gap) {
+        drive(motor, gap)
+    } $ {
+        deadline 500us
+        overrun latest
+    }
+}
+
+reactor Eye {
+    output gaps: Millimetres
+    var gap: Millimetres = 4000
+
+    on every 10ms {
+        gap = gap -| 1
+        send(gaps, gap)
+    }
+}
+
+connect Eye.gaps -> Rover.gaps

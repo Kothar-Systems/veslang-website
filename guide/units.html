@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fba05863">
+<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -151,21 +151,20 @@ height="40"></a>
 </span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Burn</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">500.0</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Push</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">2_300.0</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Total</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">30_000.0</span>
+</span><span class="ln">
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Firing</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">Burn</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>
-</span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
-</span><span class="ln" style="--in: 4">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
-</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
+</span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>total<span class="op">:</span> <span class="type">Total</span><span class="op">,</span> file<span class="op">:</span> <span class="type">Firing</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">Push</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. The rules on Burn and Total keep the sum inside its type.</b></div></figure></div></div></div>
 <h2 id="units"><a href="#units">Units</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> rpm
 </span><span class="ln"><span class="kw">unit</span> m
@@ -269,7 +268,7 @@ height="40"></a>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=a6818d4a" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

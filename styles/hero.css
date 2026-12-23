@@ -13,10 +13,19 @@
     inset: 0 0 auto;
     aspect-ratio: 7200 / 4500;
     background: url("img/saturn-1920.webp") center top / 100% 100% no-repeat;
-    background-image: image-set(url("img/saturn-1920.webp") 1x, url("img/saturn-2880.webp") 2x);
+    background-image: image-set(
+        url("img/saturn-1920.avif") type("image/avif") 1x,
+        url("img/saturn-3840.avif") type("image/avif") 2x
+    );
     mix-blend-mode: screen;
     transform-origin: 62% 42%;
     animation: arrive 9s cubic-bezier(0.16, 0.7, 0.3, 1) both;
+}
+
+@media (min-width: 1921px) {
+    .sky {
+        background-image: url("img/saturn-3840.avif");
+    }
 }
 
 @keyframes arrive {

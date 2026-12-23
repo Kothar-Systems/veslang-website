@@ -129,7 +129,7 @@ reactor Main {
     }
 
     on every 1s {
-        when Net::stage_of(stream) {
+        when Net::update_stage(stream) {
             Closed -> {
                 is_greeted = false
                 Net::open(stream, broker)
@@ -141,7 +141,7 @@ reactor Main {
     }
 
     on every 1ms {
-        when Net::stage_of(stream) {
+        when Net::update_stage(stream) {
             Open -> none
             _ -> ret
         }
@@ -150,7 +150,7 @@ reactor Main {
 
         when is_greeted {
             true -> none
-            false -> is_greeted = MQTT::begin(client, MQTT::card("rover"), now)
+            false -> is_greeted = MQTT::begin(client, MQTT::make_card("rover"), now)
         }
 
         var bytes: Bounded<u8, 512> = Bounded()
@@ -274,7 +274,7 @@ plan: [Plan::Duty<3>; 3] = [
     Plan::Duty { boards = [2, 0, 1], kind = Shared, load = 40 },
 ]
 
-check Plan::worst_load(plan, 3, 1) <= 100
+check Plan::find_worst_load(plan, 3, 1) <= 100
 
 pace: Cluster::Pace = Cluster::Pace { beat = 50, silence = 200, settle = 250, lease = 300 }
 

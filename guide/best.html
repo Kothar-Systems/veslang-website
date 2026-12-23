@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fba05863">
+<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -200,8 +200,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
-</span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
-</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">Plan::worst_load(plan, 3, 1) is 110.</span></code></pre></div></figure>
+</span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">find_worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
+</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">Plan::find_worst_load(plan, 3, 1) is 110.</span></code></pre></div></figure>
 <p>At 50 percent it builds. You can cut the power to a board on the <a href="../ecosystem.html#alph">Ecosystem</a> page, and <a href="alph.html">Alph</a> has the rest.</p>
 <h2 id="commands-that-run-once"><a href="#commands-that-run-once">Commands that run once</a></h2>
 <p>A rover tells its arm to drop a sample. The answer gets lost, so the rover asks again. <code class="s">Once</code> keeps a ledger, and the arm looks up what became of the first request.</p>
@@ -389,7 +389,7 @@ height="40"></a>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=a6818d4a" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

@@ -81,7 +81,7 @@ def tally_parts(parts):
         return f"{len(parts)} parts"
 
     return ", ".join(
-        filter(None, [whole and f"{whole} with no gap", gaps and f"{gaps} with a gap"])
+        filter(None, [whole and f"{whole} complete", gaps and f"{gaps} with a gap"])
     )
 
 

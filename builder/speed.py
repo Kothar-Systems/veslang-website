@@ -12,7 +12,7 @@ from builder.figures import (
 )
 from builder.results import (
     JOBS,
-    PLATFORMS,
+    INSTRUCTION_SETS,
     SIX,
     count_work,
     find_mean_ratio,
@@ -24,12 +24,12 @@ from builder.results import (
 
 def make_platform_table(platforms, kinds, what=count_work, base="GCC -O2", mark_best=True):
     """Rows of platforms with the work or the bytes of each build against one build of the C."""
-    out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
+    out = ['<div class="scroll"><table class="figures"><tr><th>Instruction set</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
 
     for platform in platforms:
-        out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
+        out.append(f"<tr><td>{INSTRUCTION_SETS[platform]}</td>")
 
         factors = [
             find_mean_ratio(platform, language, mode, what, base)
@@ -67,7 +67,7 @@ def make_size_table():
         ("Clang -Oz", "C", "Clang -Oz"), ("C++ -Os", "C++", "GCC -Os"),
         ("Rust", "Rust", "opt-level=z"), ("Ada", "Ada", "GNAT -Os"),
     ]
-    out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
+    out = ['<div class="scroll"><table class="figures"><tr><th>Instruction set</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
     out.append("</tr>")
 
@@ -76,7 +76,7 @@ def make_size_table():
             sum(row["bytes"] for row in pick_rows(platform=platform, language=language, mode=mode))
             for _, language, mode in kinds
         ]
-        out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
+        out.append(f"<tr><td>{INSTRUCTION_SETS[platform]}</td>")
 
         for total in sums:
             out.append(make_figure_cell(format_bytes(total), total == min(sums)))

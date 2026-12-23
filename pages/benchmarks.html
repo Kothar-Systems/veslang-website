@@ -20,8 +20,9 @@ faster, and the number is the time of one round. Over all twelve, Ves takes {{ti
 each other.</p>
 
 <h2 id="work">Speed on other processors</h2>
-<p class="say">We have no chips to time yet, so this counts instructions in an emulator. 1.1× means 1.1 times as many as
-GCC at <code>-O2</code>, over all twelve jobs. Less is better, and the best in each row is marked.</p>
+<p class="say">We have no chips to time yet, so this counts instructions in an emulator. The Ves programs run on Linux there,
+and the others on a simulated board with the same instruction set. 1.1× means 1.1 times as many as GCC at
+<code>-O2</code>, over all twelve jobs. Less is better, and the best in each row is marked.</p>
 {{speed}}
 
 <h2 id="size">Size</h2>
@@ -75,8 +76,7 @@ December 2026.</li>
 only counts when they match after one round and again after several.</li>
 <li>Times in ns are the best of 90 turns in six passes. All builds ran the same number of rounds on the same core, one after the
 other, and the time to start a program is taken off.</li>
-<li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's clock
-cycles. The start-up code and the printing are left out. Flash wait states and caches aren't
+<li>Work is the number of instructions in one round, counted one by one.  The start-up code and the printing are left out. Flash wait states and caches aren't
 counted.</li>
 <li>Version 6 runs these as Linux programs on all five instruction sets. C, C++, Rust and Ada run on a
 simulated board with the same instruction set, except on x86-64.</li>

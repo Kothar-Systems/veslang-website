@@ -91,7 +91,7 @@ FOOT = """<footer class="foot">
 </html>
 """
 ABOUT = (
-    "Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, "
+    "Ves is a language for firmware, from watches to spacecraft. Thirteen bugs that C lets through, "
     "and what Ves says about each one."
 )
 

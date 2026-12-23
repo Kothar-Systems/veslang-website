@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Thirteen bugs that C lets through, and what Ves says about each one.">
 <meta property="og:title" content="Why Ves">
-<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Thirteen bugs that C lets through, and what Ves says about each one.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Why Ves</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=fba05863">
+<link rel="stylesheet" href="web/style.css?v=de2acfb0">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,14 +43,11 @@ height="40"></a>
 <main id="main">
 
 <section class="lead scene">
-<div class="film"><picture><source media="(max-width: 800px)" srcset="web/img/abell-narrow.webp"><img
-src="web/img/abell-1600.webp" srcset="web/img/abell-1600.webp 1600w, web/img/abell-2880.webp 2880w"
-sizes="100vw" alt="Hundreds of galaxies around the bright core of the cluster Abell S1063"></picture>
-<p class="by"><a target="_blank" rel="noopener" href="https://esawebb.org/images/weic2610c/">NASA, ESA, CSA, V. Kokorev (University of Texas at Austin), A. Pagan (STScI)</a></p></div>
+<div class="film"><picture><source type="image/avif" media="(max-width: 800px)" srcset="web/img/terzan-narrow.avif"><source type="image/avif" srcset="web/img/terzan-1920.avif 1920w, web/img/terzan-3840.avif 3840w" sizes="100vw"><img src="web/img/terzan-1920.webp" alt="Tens of thousands of stars crowd together in the star cluster Terzan 5"></picture><p class="by"><a target="_blank" rel="noopener" href="https://esawebb.org/images/weic2611a/">NASA, ESA, CSA, STScI, G. Zullo (University of Bologna), F. R. Ferraro (University of Bologna). Image Processing: A. Pagan (STScI)</a></p></div>
 <div class="wrap">
-<h1>Seven more bugs Ves won’t build</h1>
+<h1>Eight more bugs</h1>
 <p>The <a href="index.html">front page</a> has the first six. <a href="#languages">A table</a> below has
-what C, C++, Rust and Ada do with twelve of the thirteen.</p>
+what C, C++, Rust and Ada do with thirteen of the fourteen.</p>
 </div>
 </section>
 
@@ -398,6 +395,41 @@ GCC, G++ and the assembler said nothing.</p>
 </div>
 </section>
 
+<section class="room" id="watch">
+<div class="wrap">
+<div class="intro">
+<h2>A light left on</h2>
+<p>One early return, and the light stays on and empties the battery. C++, Rust and Ada can clean up too, with a guard
+type. In Ves the type itself says how it’s given back.</p>
+</div>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. When there’s no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Port</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
+</span><span class="ln hit" style="--in: 4">    <span class="claim">release</span> turn_off
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> sample <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> sample
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. Same early return, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
+</div>
+</section>
+
 <section class="room" id="elsewhere">
 <div class="wrap">
 <div class="intro">
@@ -434,7 +466,7 @@ bit number ends at 32,767.</td>
 <section class="room" id="languages">
 <div class="wrap">
 <div class="intro">
-<h2>Twelve bugs in five languages</h2>
+<h2>Thirteen bugs in five languages</h2>
 <p>We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
 “Builds” means nothing stopped it and nothing warned us. The code and the script are <a
 href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
@@ -450,7 +482,8 @@ href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitH
 <tr><td><a href="#brake">A command nobody handled</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Won’t build</td><td class="got" data-in="Ada">Won’t build</td><td class="got" data-in="Ves">Won’t build</td></tr>
 <tr><td><a href="#hits">A plain variable shared with an interrupt</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="got" data-in="Rust">Won’t build</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won’t build</td></tr>
 <tr><td><a href="#brackets">Recursion with no limit</a></td><td class="got" data-in="C">Crashes</td><td class="got" data-in="C++">Crashes</td><td class="got" data-in="Rust">Crashes</td><td class="got" data-in="Ada">Stops as it runs</td><td class="got" data-in="Ves">Won’t build</td></tr>
-<tr><td><a href="index.html#watch">A light left on</a></td><td class="let" data-in="C">Builds</td><td class="got" data-in="C++">Cleans up</td><td class="got" data-in="Rust">Cleans up</td><td class="got" data-in="Ada">Cleans up</td><td class="got" data-in="Ves">Cleans up</td></tr>
+<tr><td><a href="index.html#flash">A memory that wears out</a></td><td class="let" data-in="C">Builds</td><td class="let" data-in="C++">Builds</td><td class="let" data-in="Rust">Builds</td><td class="let" data-in="Ada">Builds</td><td class="got" data-in="Ves">Won’t build</td></tr>
+<tr><td><a href="#watch">A light left on</a></td><td class="let" data-in="C">Builds</td><td class="got" data-in="C++">Cleans up</td><td class="got" data-in="Rust">Cleans up</td><td class="got" data-in="Ada">Cleans up</td><td class="got" data-in="Ves">Cleans up</td></tr>
 <tr><td><a href="#flags">Two operators in the wrong order</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Gets it right</td><td class="got" data-in="Ada">Won’t build</td><td class="got" data-in="Ves">Won’t build</td></tr></table>
 <p class="note">GCC and G++ 14.2 with <code class="s">-Wall</code>, <code class="s">-Wextra</code> and
 <code class="s">-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 at
@@ -461,122 +494,10 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </div>
 </section>
 
-<section class="room">
-<div class="wrap">
-<div class="intro">
-<h2>What it looks like</h2>
-<p>An LED, a serial port and the registers of a random number generator. Nobody has run these on a physical board yet.</p>
-</div>
-<div class="tabs">
-<input type="radio" name="tab" id="tab-1" checked>
-<label for="tab-1">LED</label>
-<input type="radio" name="tab" id="tab-2">
-<label for="tab-2">UART</label>
-<input type="radio" name="tab" id="tab-3">
-<label for="tab-3">Registers</label>
-
-<div class="pane pair">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="kw">when</span> lit <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        <span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 8">        lit <span class="op">=</span> <span class="kw">not</span> lit
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl class="notes">
-<dt><code class="s">owns</code></dt>
-<dd>The reactor takes the pin. Another reactor that touches it won’t build.</dd>
-<dt><code class="s">on every 500ms</code></dt>
-<dd>The build makes the timer from this line.</dd>
-<dt><code class="s">when</code></dt>
-<dd>The only branch in Ves. Miss a case and it won’t build.</dd>
-</dl>
-</div>
-
-<div class="pane pair">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
-</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
-</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
-</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> ring<span class="op">:</span> <span class="type">Ring</span> <span class="op">=</span> stream_ring
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> receive<span class="op">:</span> <span class="type">DMAToken</span><span class="op">&lt;</span><span class="type">Ring</span><span class="op">&gt;</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">output</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
-</span><span class="ln hit" style="--in: 8">        receive <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">circular</span><span class="op">(</span>channel<span class="op">,</span> ring<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">)</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln hit" style="--in: 4">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">half</span> <span class="fn">receive</span><span class="op">(</span>lower<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">each</span><span class="op">(</span>lower<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln hit" style="--in: 4">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">full</span> <span class="fn">receive</span><span class="op">(</span>upper<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl class="notes">
-<dt><code class="s">DMA::circular</code></dt>
-<dd>Starts a transfer that never stops, and holds the ring while it runs.</dd>
-<dt><code class="s">on dma half</code></dt>
-<dd>Runs when DMA has filled the first 16 bytes, and lends you those bytes.</dd>
-<dt><code class="s">untrusted u8</code></dt>
-<dd>A received byte can’t be an index or a size until you check it or accept it with
-<code class="s">validate</code>.</dd>
-</dl>
-</div>
-
-<div class="pane pair">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">RandomControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">RandomStatus</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    ready<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span> <span class="lay">read</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">Random</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    control<span class="op">:</span> <span class="type">RandomControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">RandomStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
-</span><span class="ln hit" style="--in: 4">    number<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>ready
-</span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
-</span><span class="ln" style="--in: 4">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln">random<span class="op">:</span> <span class="type">Random</span> <span class="kw">at</span> <span class="num">0x5006_0800</span>
-</span><span class="ln">
-</span><span class="ln hit"><span class="fn">start_random</span><span class="op">(</span><span class="kw">take</span> device<span class="op">:</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">)</span> <span class="op">=</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    device<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 4">    device
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<dl class="notes">
-<dt><code class="s">read after status.ready</code></dt>
-<dd>You have to see that flag set before you read the register.</dd>
-<dt><code class="s">Random in Off</code></dt>
-<dd>The type says the device is off. Hand in one that’s running and it won’t build.</dd>
-<dt><code class="s">take</code></dt>
-<dd>Moves the device in. You get it back running.</dd>
-</dl>
-</div>
-</div>
-</div>
-</section>
-
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
-<script src="web/front.js?v=91eccdae" defer></script>
+<script src="web/front.js?v=09f7445d" defer></script>
 <script src="web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

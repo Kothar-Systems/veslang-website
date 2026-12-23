@@ -18,6 +18,26 @@ def credit_picture(name):
     return f'<p class="by"><a href="{held["page"]}">{who}</a></p>'
 
 
+def list_widths(name):
+    """The widths in pixels that a picture was cut at, smallest first."""
+    found = [cut.stem.rpartition("-")[2] for cut in (WEB / "img").glob(f"{name}-*.avif")]
+
+    return sorted(int(width) for width in found if width.isdigit())
+
+
+def show_picture(name, about):
+    image = f"web/img/{name}"
+    wide = ", ".join(f"{image}-{width}.avif {width}w" for width in list_widths(name))
+
+    return (
+        '<div class="film"><picture>'
+        f'<source type="image/avif" media="(max-width: 800px)" srcset="{image}-narrow.avif">'
+        f'<source type="image/avif" srcset="{wide}" sizes="100vw">'
+        f'<img src="{image}-1920.webp" alt="{about}"></picture>'
+        f"{credit_picture(name)}</div>"
+    )
+
+
 def show_film(name, about):
     return (
         f'<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" '

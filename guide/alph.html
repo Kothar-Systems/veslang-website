@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fba05863">
+<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -301,7 +301,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">stage_of</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">update_stage</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Closed</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                is_greeted <span class="op">=</span> <span class="kw">false</span>
 </span><span class="ln" style="--in: 16">                <span class="type">Net</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>stream<span class="op">,</span> broker<span class="op">)</span>
@@ -313,7 +313,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">stage_of</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">update_stage</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Open</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">ret</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
@@ -322,7 +322,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> is_greeted <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> is_greeted <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">begin</span><span class="op">(</span>client<span class="op">,</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">card</span><span class="op">(</span><span class="str">"rover"</span><span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> is_greeted <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">begin</span><span class="op">(</span>client<span class="op">,</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">make_card</span><span class="op">(</span><span class="str">"rover"</span><span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">var</span> bytes<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">512</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
@@ -454,7 +454,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
+</span><span class="ln"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">find_worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
 </span><span class="ln">
 </span><span class="ln">pace<span class="op">:</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">=</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">{</span> beat <span class="op">=</span> <span class="num">50</span><span class="op">,</span> silence <span class="op">=</span> <span class="num">200</span><span class="op">,</span> settle <span class="op">=</span> <span class="num">250</span><span class="op">,</span> lease <span class="op">=</span> <span class="num">300</span> <span class="op">}</span>
 </span><span class="ln">
@@ -502,7 +502,7 @@ height="40"></a>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=a6818d4a" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

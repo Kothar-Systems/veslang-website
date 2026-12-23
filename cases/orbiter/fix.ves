@@ -1,17 +1,16 @@
 unit newton_second
 unit pound_second
 
+type Burn: fixed32 of pound_second ? 0.0..500.0
+type Push: fixed32 of newton_second ? 0.0..2_300.0
+type Total: fixed32 of newton_second ? 0.0..30_000.0
+
 ratio: fixed32 of newton_second per pound_second = 4.448
 
 type Firing: layout {
-    impulse: fixed32 of pound_second at byte 0
+    impulse: Burn at byte 0
 }
 
-add_firing(
-    total: fixed32 of newton_second,
-    file: Firing,
-) = fixed32 of newton_second {
-    impulse = clamp(file.impulse * ratio, fixed32 of newton_second)
-
-    clamp(total + impulse, fixed32 of newton_second)
+add_firing(total: Total, file: Firing) = fixed32 of newton_second {
+    total + clamp(file.impulse * ratio, Push)
 }

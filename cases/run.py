@@ -99,17 +99,34 @@ def other(source, work):
     return result
 
 
+REPORT = {
+    "flash": r"(\d+) of \d+ bytes of flash",
+    "stack": r"(\d+) bytes in all",
+    "longest": r"on input \w+: (\d+) cycles",
+}
+
+
+def read_report(folder):
+    """What the build knows about the size, the stack and the longest wait of a program."""
+    text = run([VES, "report", folder])[0]
+
+    return {name: int(re.search(pattern, text).group(1)) for name, pattern in REPORT.items()}
+
+
 def ves(source, work):
     folder = work / source.stem
     (folder / "src").mkdir(parents=True)
     own = source.parent / "build.ves"
     (folder / "build.ves").write_text(own.read_text() if own.exists() else BUILD)
     shutil.copy(source, folder / "src" / "main.ves")
-    says, code = run([VES, "build" if source.stem == "fix" else "check", folder])
+    says, code = run([VES, "build", folder])
     echo = re.compile(r"\s|help:|\d+ functions of|Made ")
     lines = [line for line in says.split("\n") if line and not echo.match(line)]
     assert (code == 0) == (source.stem == "fix"), f"{source}: {says}"
     result = {"says": lines, "code": code}
+
+    if source.stem == "fix" and "deadline" in source.read_text():
+        result["report"] = read_report(folder)
 
     if source.stem == "fix" and "Linux::exit" in source.read_text():
         built = [file for file in folder.rglob("*") if file.is_file() and os.access(file, os.X_OK)]
@@ -139,7 +156,9 @@ def main():
                 if source.suffix == ".ves" and source.name != "build.ves":
                     found[source.stem] = ves(source, work)
 
-        found["bug"] = found["c"] if "c" in found else found["adb"]
+        if "c" in found or "adb" in found:
+            found["bug"] = found.get("c") or found["adb"]
+
         said[name] = found
 
     store.write_text(json.dumps(said, indent=1, sort_keys=True) + "\n")

@@ -10,7 +10,7 @@ The pictures of Saturn and Mars come from NASA's Jet Propulsion Laboratory, whos
 [policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) lets anyone use them with a credit line and
 no claim that NASA endorses anything.
 
-- `img/saturn-*.webp` and `img/card.jpg` are cut from
+- `img/saturn-*` and `img/card.jpg` are cut from
   [PIA17172](https://photojournal.jpl.nasa.gov/catalog/PIA17172), NASA/JPL-Caltech/SSI. Earth is the
   dot at 5525, 2529 of the original.
 - `img/mars-survey-*` are cut from
@@ -21,8 +21,11 @@ no claim that NASA endorses anything.
 - `img/moon-map-*.avif` is the
   [Clementine mosaic](https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m)
   of the USGS, in the public domain. The gaps in it are filled from the ground around them.
-- `img/abell-*.webp` are cut from [weic2610c](https://esawebb.org/images/weic2610c/), which ESA/Webb
+- `img/terzan-*` are cut from [weic2611a](https://esawebb.org/images/weic2611a/), which ESA/Webb
   shares under CC BY 4.0. The full credit has to stand on the page.
+- `img/peacoq-*` are cut from
+  [PIA25260](https://photojournal.jpl.nasa.gov/catalog/PIA25260),
+  NASA/JPL-Caltech. The white ground is taken out.
 - `img/stars.bin` holds the 5,023 stars brighter than magnitude 6 in the
   [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
 

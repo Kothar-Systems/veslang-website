@@ -94,7 +94,7 @@ plan: [Plan::Duty<3>; 3] = [
     Plan::Duty { boards = [2, 0, 1], kind = Shared, load = 40 },
 ]
 
-check Plan::worst_load(plan, 3, 1) <= 100
+check Plan::find_worst_load(plan, 3, 1) <= 100
 ```
 
 At 50 percent it builds. You can cut the power to a board on the [Ecosystem](../ecosystem.html#alph) page, and [Alph](alph.html) has the rest.

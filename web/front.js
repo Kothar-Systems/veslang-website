@@ -86,6 +86,12 @@
 
     const slowDown = (share) => 1 - (1 - Math.min(1, share)) ** EASE;
 
+    const countTo = (place, seconds, last) => {
+        writeCount(place, Math.round(slowDown(seconds / 3) * last), last);
+
+        return seconds < 3;
+    };
+
     const readings = {
         ticks(place, seconds) {
             const at = seconds % 9;
@@ -96,11 +102,8 @@
 
             return true;
         },
-        cycles(place, seconds) {
-            writeCount(place, Math.round(slowDown(seconds / 3) * 933000), 933000);
-
-            return seconds < 3;
-        },
+        cycles: (place, seconds) => countTo(place, seconds, 933000),
+        cars: (place, seconds) => countTo(place, seconds, 134951),
         thrust(place, seconds) {
             writeTime(place, Math.round(slowDown(seconds / 4) * 660));
 

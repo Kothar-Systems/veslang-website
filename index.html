@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Thirteen bugs that C lets through, and what Ves says about each one.">
 <meta property="og:title" content="Ves, the language for embedded systems">
-<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Thirteen bugs that C lets through, and what Ves says about each one.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Ves, the language for embedded systems</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=fba05863">
+<link rel="stylesheet" href="web/style.css?v=de2acfb0">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -103,10 +103,10 @@ data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning
 <div class="wrap ask">
 <div>
 <h2>A wait with no end</h2>
-<p>This program opens a thruster and waits for a sensor that never answers. GCC gives no warning. In 1994
-the computer of the Moon probe Clementine froze, and its thrusters <a
-href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired until the fuel was
-gone</a>. The map on this Moon is Clementine’s own.</p>
+<p>This program opens a thruster and waits for a sensor that never answers. The Moon probe Clementine lost its
+fuel in 1994 because its computer froze and its thrusters <a
+href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is
+Clementine’s own.</p>
 </div>
 <p class="reading"><b data-reading="thrust">11:00</b><span>minutes with the thrusters on</span></p>
 </div>
@@ -141,8 +141,8 @@ gone</a>. The map on this Moon is Clementine’s own.</p>
 <div class="wrap ask">
 <div>
 <h2>A buffer read too soon</h2>
-<p>DMA was still filling the buffer, and C let you read it anyway. The last byte was this far off, at
-115,200 baud on a 168 MHz chip.</p>
+<p>DMA fills a buffer while the processor does something else. This C reads the last byte long before it has
+arrived, at 115,200 baud on a 168 MHz chip.</p>
 </div>
 <p class="reading"><b data-reading="cycles">933,000</b><span>cycles too early</span></p>
 </div>
@@ -242,21 +242,20 @@ Orbiter</a>.</p>
 </span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Burn</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">500.0</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Push</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">2_300.0</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Total</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="mark">?</span> <span class="num">0.0</span><span class="op">..</span><span class="num">30_000.0</span>
+</span><span class="ln">
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Firing</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">Burn</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>
-</span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
-</span><span class="ln" style="--in: 4">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
-</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
-</span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
+</span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>total<span class="op">:</span> <span class="type">Total</span><span class="op">,</span> file<span class="op">:</span> <span class="type">Firing</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">Push</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. The rules on Burn and Total keep the sum inside its type.</b></div></figure></div></div></div>
 <p class="note">Both programs have to share this one description of the file. Ves can’t see a wrong unit
 in the file itself.</p>
 </div>
@@ -303,54 +302,243 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 </div>
 </section>
 
-<section class="scene" id="watch">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/watch.mp4" data-tall="web/film/watch-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/watch-tall.webp"><img src="web/film/watch.webp" alt="A smartwatch on a table as its screen goes dark" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/17213788/">Pexels video 17213788</a></p></div>
+<section class="scene" id="flash">
+<div class="film"><picture><source type="image/avif" media="(max-width: 800px)" srcset="web/img/peacoq-narrow.avif"><source type="image/avif" srcset="web/img/peacoq-1920.avif 1920w, web/img/peacoq-2880.avif 2880w" sizes="100vw"><img src="web/img/peacoq-1920.webp" alt="A black chip from JPL with bright lines that fan out from its middle"></picture><p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA25260">NASA/JPL-Caltech, background removed</a></p></div>
 <div class="wrap ask">
 <div>
-<h2>A light left on</h2>
-<p>One early return, and the light on your wrist runs the battery down. Garmin had <a
-href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">a blood oxygen sensor</a> that came on
-after you used an app. They don’t say why.</p>
+<h2>A memory that wears out</h2>
+<p>Each write wears flash down a little. In 2021 Tesla <a
+href="https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V035-4682.PDF">recalled these cars</a>, because the flash in them
+wears out and takes the screen and the rear camera with it. Ves does the sum before the program runs.</p>
 </div>
+<p class="reading"><b data-reading="cars">134,951</b><span>cars recalled</span></p>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> total<span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    total<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="fn">flash_save</span><span class="op">(</span>total<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. When there’s no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Port</span>
+</span></code></pre><div class="said"><b>It builds. Two sectors of an STM32F405 stand 10,000 erases each:</b><pre><code><span class="tl">day 474: the flash is worn out</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flash" id="flash-stop" checked><label for="flash-stop">Ves</label><input type="radio" name="flash" id="flash-fix"><label for="flash-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
-</span><span class="ln hit" style="--in: 4">    <span class="claim">release</span> turn_off
+</span><span class="ln" style="--in: 4">    period <span class="num">1s</span>
+</span><span class="ln hit" style="--in: 4">    lifetime <span class="num">10</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Meter</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> totals<span class="op">:</span> <span class="type">Totals</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> sample <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> sample
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">recover</span><span class="op">(</span>storage<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals<span class="op">.</span>seconds <span class="op">=</span> totals<span class="op">.</span>seconds <span class="op">+|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Same early return, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It won’t build. You asked for 10 years.</b><pre><code><span class="tl bad">error[V0429]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors of 5460 records, each erased 10000 times.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    period <span class="num">5s</span>
+</span><span class="ln" style="--in: 4">    lifetime <span class="num">10</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Meter</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> totals<span class="op">:</span> <span class="type">Totals</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">recover</span><span class="op">(</span>storage<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">5s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals<span class="op">.</span>seconds <span class="op">=</span> totals<span class="op">.</span>seconds <span class="op">+|</span> <span class="num">5</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds. One write in 5 seconds lasts longer than 10 years.</b></div></figure></div></div></div>
+<p class="note"><a href="guide/journals.html">Journals in the guide</a></p>
 </div>
 </section>
 
-<section class="room first" id="get">
+<section class="room first" id="knows">
+<div class="wrap">
+<div class="intro">
+<h2>What the build knows</h2>
+<p>This rover slows down in front of a wall and stops 30 cm away. The numbers beside it come from the build, before
+anything runs. Pick a tab to break the program, and read what the build says.</p>
+</div>
+<div class="knows">
+<div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">50 µs</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It builds.</b></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">199</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln hit" style="--in: 8">        <span class="num">200</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">200</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 is 0..1099, from a difference on line 11.</span><span class="tl">The result of power_at holds 0..1000, from its type Power on line 8.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">298</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won’t build. At 299 mm it would drive on.</b><pre><code><span class="tl bad">error[V1703]: this check is false for gap = 299</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> last<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        last <span class="op">=</span> gap
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won’t build. That distance came with the reading before.</b><pre><code><span class="tl bad">error[V0620]: last may be older than 20ms, the age this place allows</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="claim">deadline</span> <span class="num">50us</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1231 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div>
+<dl class="facts">
+<div><dt>4,001</dt><dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd></div>
+<div><dt>20 ms</dt><dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd></div>
+<div><dt>1,231</dt><dd>cycles at most from a new distance to the wheels, by the build’s own count. We
+haven’t timed it on a chip.</dd></div>
+<div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,636 bytes of flash.</dd></div>
+</dl>
+</div>
+<p class="note">The same facts for your own program are one command away: <code class="s">ves report</code>. <a
+href="guide/best.html">Best features</a> has fourteen more.</p>
+</div>
+</section>
+
+<section class="room" id="get">
 <div class="wrap">
 <div class="intro">
 <h2>What you get</h2>
 <p>For a company that ships anything with a chip in it.</p>
 </div>
 <table class="rows two">
-<tr><td>Bugs that stop at the build</td><td>We wrote twelve of these bugs in five languages. C built all twelve.
-Ves refused eleven and cleans up after the other one. <a href="why.html#languages">The table</a> has every result.</td></tr>
+<tr><td>Bugs that stop at the build</td><td>We wrote thirteen of these bugs in five languages. C built all thirteen.
+Ves refused twelve and cleans up after the other one. <a href="why.html#languages">The table</a> has every result.</td></tr>
 <tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
 in cycles, and every place where somebody took outside data on trust.</td></tr>
 <tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a
@@ -360,8 +548,8 @@ assembler, linker or libc to keep in step.</td></tr>
 <tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> keeps the motor
 turning when a board dies. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
 firmware you signed. <a href="ecosystem.html#math">Math</a> gives the closest answer every time.</td></tr>
-<tr><td>Short waits</td><td>Ves <a href="benchmarks.html#build">builds our twelve test programs</a> faster
-than GCC, Clang, Rust and Ada do.</td></tr>
+<tr><td>Fast builds</td><td>Twelve test programs take 0.22 s. GCC needs 0.36 s and Rust 1.17 s. <a
+href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
 </table>
 </div>
 </section>
@@ -378,7 +566,9 @@ href="sponsor.html">Sponsoring</a> isn’t open yet.</p>
 Arm and RISC-V, for the Feather STM32F405 and for the Raspberry Pi Pico 2. <a href="works.html">What
 works</a> lists each part and how we checked it.</td></tr>
 <tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has certified the compiler or audited
-the crypto. C is still <a href="benchmarks.html">faster</a> on most jobs.</td></tr>
+the crypto. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
+STM32F405 runs at 16 MHz so far, and it can do 168. The debugger works on Linux and in the emulator, and not yet on a
+board.</td></tr>
 <tr><td>Next</td><td>Our first program on a physical board, then drivers. After that the rest of the <a
 href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
 </table>
@@ -402,7 +592,7 @@ href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
 <li><a href="guide/index.html">Guide</a><span>From a first LED to a proven deadline</span></li>
 <li><a href="guide/best.html">Best features</a><span>The code, and what the build says</span></li>
 <li><a href="guide/start.html">The first ten minutes</a><span>From an empty folder to a light on a board</span></li>
-<li><a href="why.html">Why Ves</a><span>Seven more bugs, in five languages</span></li>
+<li><a href="why.html">Why Ves</a><span>Eight more bugs, in five languages</span></li>
 </ul>
 </div>
 </div>
@@ -410,10 +600,10 @@ href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
 
 <section class="last">
 <picture>
-<source media="(max-width: 800px)" type="image/avif" srcset="web/img/mars-survey-narrow.avif" width="1000" height="701">
-<source media="(max-width: 800px)" srcset="web/img/mars-survey-narrow.webp" width="1000" height="701">
+<source media="(max-width: 800px)" type="image/avif" srcset="web/img/mars-survey-narrow.avif" width="800" height="1161">
+<source media="(max-width: 800px)" srcset="web/img/mars-survey-narrow.webp" width="800" height="1161">
 <source type="image/avif" srcset="web/img/mars-survey-1830.avif 1830w, web/img/mars-survey-3660.avif 3660w"
-sizes="100vw">
+sizes="max(100vw, 272vh)">
 <img src="web/img/mars-survey-1830.webp" width="1830" height="580" loading="lazy" alt="Orange
 ground on Mars from the air, with a broken white cone, scattered parts and a striped parachute.">
 </picture>
@@ -435,7 +625,7 @@ compiler said, are <a target="_blank" rel="noopener" href="https://github.com/ko
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
 <script src="web/globe.js?v=1dac15c6" defer></script>
-<script src="web/front.js?v=91eccdae" defer></script>
+<script src="web/front.js?v=09f7445d" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

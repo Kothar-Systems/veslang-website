@@ -69,6 +69,14 @@ PLATFORMS = {
     "uno": "Arduino Uno, ATmega328P",
     "mega": "Arduino Mega, ATmega2560",
 }
+INSTRUCTION_SETS = {
+    "x86-64": "x86-64",
+    "raspi4": "Arm, 64 bit",
+    "stm32f405": "Arm, 32 bit Thumb",
+    "rv64": "RISC-V, 64 bit",
+    "sifive": "RISC-V, 32 bit",
+}
+
 LANGUAGES = [
     ("Ves", "ves", "today"), ("C", "c", "c"), ("C++", "cpp", "cpp"), ("Rust", "rs", "rust"),
     ("Ada", "adb", "ada"),
