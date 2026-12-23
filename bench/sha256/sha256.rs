@@ -2,7 +2,7 @@
 
 use core::panic::PanicInfo;
 
-const K: [u32; 64] = [
+const ROUND_CONSTANTS: [u32; 64] = [
     0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
     0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
     0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
@@ -13,57 +13,68 @@ const K: [u32; 64] = [
     0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2,
 ];
 
-const START: [u32; 8] = [
+const FIRST_HASH: [u32; 8] = [
     0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19,
 ];
 
-fn compress(w: &mut [u32; 64]) -> [u32; 8] {
-    for i in 16..64 {
-        let a = w[i - 15];
-        let b = w[i - 2];
-        let s0 = a.rotate_right(7) ^ a.rotate_right(18) ^ a >> 3;
-        let s1 = b.rotate_right(17) ^ b.rotate_right(19) ^ b >> 10;
-        w[i] = w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1);
+fn compress_block(schedule: &mut [u32; 64]) -> [u32; 8] {
+    for place in 16..64 {
+        let early = schedule[place - 15];
+        let late = schedule[place - 2];
+        let sigma0 = early.rotate_right(7) ^ early.rotate_right(18) ^ early >> 3;
+        let sigma1 = late.rotate_right(17) ^ late.rotate_right(19) ^ late >> 10;
+
+        schedule[place] = schedule[place - 16]
+            .wrapping_add(sigma0)
+            .wrapping_add(schedule[place - 7])
+            .wrapping_add(sigma1);
     }
 
-    let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut h] = START;
+    let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut h] = FIRST_HASH;
 
-    for (&k, &w) in K.iter().zip(w.iter()) {
-        let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
-        let choose = e & f ^ !e & g;
-        let t = h.wrapping_add(s1).wrapping_add(choose).wrapping_add(k).wrapping_add(w);
-        let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
-        let major = a & b ^ a & c ^ b & c;
+    for (&constant, &word) in ROUND_CONSTANTS.iter().zip(schedule.iter()) {
+        let sigma1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+        let choice = e & f ^ !e & g;
+        let t1 = h
+            .wrapping_add(sigma1)
+            .wrapping_add(choice)
+            .wrapping_add(constant)
+            .wrapping_add(word);
+
+        let sigma0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+        let majority = a & b ^ a & c ^ b & c;
+
         h = g;
         g = f;
         f = e;
-        e = d.wrapping_add(t);
+        e = d.wrapping_add(t1);
         d = c;
         c = b;
         b = a;
-        a = t.wrapping_add(s0).wrapping_add(major);
+        a = t1.wrapping_add(sigma0).wrapping_add(majority);
     }
 
-    let mut out = [a, b, c, d, e, f, g, h];
+    let mut hash = [a, b, c, d, e, f, g, h];
 
-    for (v, start) in out.iter_mut().zip(START) {
-        *v = v.wrapping_add(start);
+    for (word, first_word) in hash.iter_mut().zip(FIRST_HASH) {
+        *word = word.wrapping_add(first_word);
     }
 
-    out
+    hash
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
+pub extern "C" fn bench(rounds: u32) -> u32 {
     let mut digest = [0; 8];
-    let mut w = [0; 64];
+    let mut schedule = [0; 64];
 
-    for _ in 0..reps {
-        w[..8].copy_from_slice(&digest);
-        w[8] = 0x8000_0000;
-        w[9..15].fill(0);
-        w[15] = 256;
-        digest = compress(&mut w);
+    for _ in 0..rounds {
+        schedule[..8].copy_from_slice(&digest);
+        schedule[8] = 0x8000_0000;
+        schedule[9..15].fill(0);
+        schedule[15] = 256;
+
+        digest = compress_block(&mut schedule);
     }
 
     digest[0]

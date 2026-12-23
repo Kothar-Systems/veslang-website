@@ -10,7 +10,7 @@ package body Crc32 is
 
    Data : Bytes (0 .. 255);
 
-   function Sum (Data : Bytes) return Unsigned_32 is
+   function Compute_Crc32 (Data : Bytes) return Unsigned_32 is
       Crc : Unsigned_32 := 16#FFFF_FFFF#;
    begin
       for Byte of Data loop
@@ -22,18 +22,18 @@ package body Crc32 is
       end loop;
 
       return not Crc;
-   end Sum;
+   end Compute_Crc32;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
       Crc : Unsigned_32 := 0;
    begin
       for I in Data'Range loop
          Data (I) := I * 7 + 3;
       end loop;
 
-      for R in 1 .. Reps loop
+      for Round in 1 .. Rounds loop
          Data (0) := Unsigned_8 (Crc and 16#FF#);
-         Crc := Sum (Data);
+         Crc := Compute_Crc32 (Data);
       end loop;
 
       return Crc;

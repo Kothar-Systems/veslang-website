@@ -1,4 +1,4 @@
-reply(
+write_reply(
     change out: Stdout,
     message: [u8; ..16384],
     claimed: untrusted u16,
@@ -15,10 +15,10 @@ reactor Server {
     owns out: Stdout = stdout
 
     on start {
-        reply(out, "bird", 32)
-        reply(out, "bird", 4)
+        write_reply(out, "bird", 32)
+        write_reply(out, "bird", 4)
         Linux::write(out, 0x0A)
-        reply(out, "bird", 0)
+        write_reply(out, "bird", 0)
         Linux::exit(0)
     }
 }

@@ -46,90 +46,95 @@ module Job {
         zeroed
     }
 
-    twice(value: u8) = u8 -> (value << 1) ^ wrap((value >> 7) * 0x1B, u8)
+    double_in_field(value: u8) = u8 -> (value << 1) ^ wrap((value >> 7) * 0x1B, u8)
 
-    expand(change work: State) = none {
+    expand_key(change cipher: State) = none {
         for index in 0..15 {
-            work.keys[index] = index
+            cipher.keys[index] = index
         }
 
-        _ = for word in 4..43, reduce constant: u8 = 1 {
-            at: u32 = word * 4
-            var t: [u8; 4] = map(0..3, (index) -> work.keys[(at - 4) + index])
-            is_first = word % 4 == 0
+        _ = for word_number in 4..43, reduce round_constant: u8 = 1 {
+            place: u32 = word_number * 4
+            var word: [u8; 4] = map(0..3, (index) -> cipher.keys[(place - 4) + index])
+            is_first = word_number % 4 == 0
+
             when is_first {
                 true -> {
-                    held = t[0]
-                    t[0] = sbox[t[1]] ^ constant
-                    t[1] = sbox[t[2]]
-                    t[2] = sbox[t[3]]
-                    t[3] = sbox[held]
+                    first_byte = word[0]
+                    word[0] = sbox[word[1]] ^ round_constant
+                    word[1] = sbox[word[2]]
+                    word[2] = sbox[word[3]]
+                    word[3] = sbox[first_byte]
                 }
                 false -> none
             }
 
             for index in 0..3 {
-                work.keys[at + index] = work.keys[(at - 16) + index] ^ t[index]
+                cipher.keys[place + index] = cipher.keys[(place - 16) + index] ^ word[index]
             }
 
             when is_first {
-                true -> twice(constant)
-                false -> constant
+                true -> double_in_field(round_constant)
+                false -> round_constant
             }
         }
     }
 
     type Round: u32 ? 0..10
 
-    add_key(change work: State, round: Round) = none {
+    add_round_key(change cipher: State, round: Round) = none {
         for index in 0..15 {
-            work.state[index] = work.state[index] ^ work.keys[(round * 16) + index]
+            cipher.state[index] = cipher.state[index] ^ cipher.keys[(round * 16) + index]
         }
     }
 
-    shift_and_substitute(change work: State) = none {
-        moved: [u8; 16] = map(0..15, (index) -> sbox[work.state[(index * 5) % 16]])
-        work.state = moved
+    shift_and_substitute(change cipher: State) = none {
+        moved: [u8; 16] = map(0..15, (index) -> sbox[cipher.state[(index * 5) % 16]])
+        cipher.state = moved
     }
 
-    mix_columns(change work: State) = none {
+    mix_columns(change cipher: State) = none {
         for column in 0..3 {
-            at: u32 = column * 4
-            a = work.state[at]
-            b = work.state[at + 1]
-            d = work.state[at + 2]
-            e = work.state[at + 3]
-            all_of = a ^ b ^ d ^ e
-            work.state[at] = a ^ all_of ^ twice(a ^ b)
-            work.state[at + 1] = b ^ all_of ^ twice(b ^ d)
-            work.state[at + 2] = d ^ all_of ^ twice(d ^ e)
-            work.state[at + 3] = e ^ all_of ^ twice(e ^ a)
+            place: u32 = column * 4
+            first = cipher.state[place]
+            second = cipher.state[place + 1]
+            third = cipher.state[place + 2]
+            fourth = cipher.state[place + 3]
+            parity = first ^ second ^ third ^ fourth
+
+            cipher.state[place] = first ^ parity ^ double_in_field(first ^ second)
+            cipher.state[place + 1] = second ^ parity ^ double_in_field(second ^ third)
+            cipher.state[place + 2] = third ^ parity ^ double_in_field(third ^ fourth)
+            cipher.state[place + 3] = fourth ^ parity ^ double_in_field(fourth ^ first)
         }
     }
 
-    encrypt(change work: State) = none {
-        add_key(work, 0)
+    encrypt_state(change cipher: State) = none {
+        add_round_key(cipher, 0)
+
         for round in 1..9 {
-            shift_and_substitute(work)
-            mix_columns(work)
-            add_key(work, round)
+            shift_and_substitute(cipher)
+            mix_columns(cipher)
+            add_round_key(cipher, round)
         }
 
-        shift_and_substitute(work)
-        add_key(work, 10)
+        shift_and_substitute(cipher)
+        add_round_key(cipher, 10)
     }
 
-    bench(change work: State, rounds: u32) = u32 {
-        expand(work)
+    bench(change cipher: State, rounds: u32) = u32 {
+        expand_key(cipher)
+
         for index in 0..15 {
-            work.state[index] = index * 17
+            cipher.state[index] = index * 17
         }
 
-        each(1..rounds, (_) -> encrypt(work))
-        a: u32 = work.state[0]
-        b: u32 = work.state[1]
-        c: u32 = work.state[2]
-        (a << 24) | (b << 16) | (c << 8) | work.state[3]
+        each(1..rounds, (_) -> encrypt_state(cipher))
+        first: u32 = cipher.state[0]
+        second: u32 = cipher.state[1]
+        third: u32 = cipher.state[2]
+
+        (first << 24) | (second << 16) | (third << 8) | cipher.state[3]
     } $ {
         public
     }

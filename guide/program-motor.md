@@ -8,7 +8,7 @@ The loop runs every millisecond. It reads how far the wheel turned, moves the wa
 ```ves project=motor file=programs/motor/drive.ves title=src/drive.ves
 ```
 
-`Speed`, `Duty` and `Sum` carry their limits in the type, so the sum of the errors can't wind up past 64,000.
+`Speed`, `Duty` and `ErrorSum` carry their limits in the type, so the sum of the errors can't wind up past 64,000.
 
 `bits(count -% state.count, i16)` is how far the wheel turned. The counter wraps at 65,536 and the wheel turns both ways, and this line is right for both.
 

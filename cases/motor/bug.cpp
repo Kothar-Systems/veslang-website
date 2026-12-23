@@ -2,9 +2,19 @@
 
 class Pin {
 public:
-    explicit Pin(int& level) : level_{level} {}
-    void high() { level_ = 1; }
-    void low() { level_ = 0; }
+    explicit Pin(int& level) : level_{level}
+    {
+    }
+
+    void set_high()
+    {
+        level_ = 1;
+    }
+
+    void set_low()
+    {
+        level_ = 0;
+    }
 
 private:
     int& level_;
@@ -17,7 +27,7 @@ int main()
     Pin motor{pa5};
     Pin lamp{pa5};
 
-    motor.high();
-    lamp.low();
+    motor.set_high();
+    lamp.set_low();
     std::cout << "motor pin: " << pa5 << '\n';
 }

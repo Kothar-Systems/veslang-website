@@ -1,10 +1,10 @@
 static mut HITS: u32 = 0;
 
-extern "C" fn on_interrupt() {
+extern "C" fn handle_interrupt() {
     HITS += 1;
 }
 
 fn main() {
-    on_interrupt();
+    handle_interrupt();
     println!("counted {}", HITS);
 }

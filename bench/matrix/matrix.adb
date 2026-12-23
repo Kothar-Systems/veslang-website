@@ -8,46 +8,48 @@ package body Matrix is
 
    One : constant Fixed := 2 ** 16;
 
-   A, B, C : Square;
+   Left    : Square;
+   Right   : Square;
+   Product : Square;
 
-   procedure Multiply is
-      Sum : Int64;
+   procedure Multiply_Matrices is
+      Dot_Product : Int64;
    begin
       for I in Index loop
          for J in Index loop
-            Sum := 0;
+            Dot_Product := 0;
 
             for K in Index loop
-               Sum := Sum + Int64 (A (I, K)) * Int64 (B (K, J));
+               Dot_Product := Dot_Product + Int64 (Left (I, K)) * Int64 (Right (K, J));
             end loop;
 
-            C (I, J) := Fixed (Shift_Right_Arithmetic (Sum, 16));
+            Product (I, J) := Fixed (Shift_Right_Arithmetic (Dot_Product, 16));
          end loop;
       end loop;
-   end Multiply;
+   end Multiply_Matrices;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
-      Sum : Unsigned_32 := 0;
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
+      Answer : Unsigned_32 := 0;
    begin
       for I in Index loop
          for J in Index loop
-            A (I, J) := ((Fixed (I) * 5 + Fixed (J) * 3) mod 11 - 5) * 1800;
-            B (I, J) := (if I = J then One else 0);
+            Left (I, J) := ((Fixed (I) * 5 + Fixed (J) * 3) mod 11 - 5) * 1800;
+            Right (I, J) := (if I = J then One else 0);
          end loop;
       end loop;
 
-      for R in 1 .. Reps loop
-         Multiply;
+      for Round in 1 .. Rounds loop
+         Multiply_Matrices;
 
          for I in Index loop
             for J in Index loop
-               B (I, J) := C (I, J) + (if I = J then One else 0);
-               Sum := Sum * 31 + Unsigned_32'Mod (C (I, J));
+               Right (I, J) := Product (I, J) + (if I = J then One else 0);
+               Answer := Answer * 31 + Unsigned_32'Mod (Product (I, J));
             end loop;
          end loop;
       end loop;
 
-      return Sum;
+      return Answer;
    end Bench;
 
 end Matrix;

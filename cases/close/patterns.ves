@@ -11,7 +11,7 @@ type Event: choice -> u8 {
     LowPower
 }
 
-next(mode: Mode, event: Event) = Mode {
+find_next_mode(mode: Mode, event: Event) = Mode {
     when (mode, event) {
         (Cruise, Radar(height)) if height < 2100 -> Descent
         (Descent, Touchdown) -> Landed
@@ -20,4 +20,4 @@ next(mode: Mode, event: Event) = Mode {
     }
 }
 
-check next(Cruise, Radar(2000)) == Descent
+check find_next_mode(Cruise, Radar(2000)) == Descent

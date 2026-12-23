@@ -1,96 +1,96 @@
 #include <stdint.h>
 
-template <uint8_t N>
+template <uint8_t Size>
 class Writer {
 public:
-    explicit Writer(uint8_t (&to)[N]) : start(to), next(to)
+    explicit Writer(uint8_t (&bytes)[Size]) : first(bytes), next(bytes)
     {
     }
 
-    void put(uint8_t byte)
+    void put_byte(uint8_t byte)
     {
         *next++ = byte;
     }
 
-    uint8_t *skip()
+    uint8_t *skip_byte()
     {
         return next++;
     }
 
-    uint8_t size() const
+    uint8_t count_bytes() const
     {
-        return static_cast<uint8_t>(next - start);
+        return static_cast<uint8_t>(next - first);
     }
 
 private:
-    uint8_t *start;
+    uint8_t *first;
     uint8_t *next;
 };
 
 static uint8_t data[128];
 static uint8_t coded[130];
-static uint8_t back[128];
+static uint8_t decoded[128];
 
-static uint8_t encode()
+static uint8_t encode_data()
 {
-    Writer<130> out(coded);
-    uint8_t *mark = out.skip();
-    uint8_t run = 1;
+    Writer<130> writer(coded);
+    uint8_t *count_place = writer.skip_byte();
+    uint8_t count = 1;
 
     for (uint8_t byte : data) {
         if (byte == 0) {
-            *mark = run;
-            mark = out.skip();
-            run = 1;
+            *count_place = count;
+            count_place = writer.skip_byte();
+            count = 1;
         } else {
-            out.put(byte);
-            run++;
+            writer.put_byte(byte);
+            count++;
         }
     }
 
-    *mark = run;
-    out.put(0);
+    *count_place = count;
+    writer.put_byte(0);
 
-    return static_cast<uint8_t>(out.size() - 1);
+    return static_cast<uint8_t>(writer.count_bytes() - 1);
 }
 
-static uint8_t decode()
+static uint8_t decode_data()
 {
-    Writer<128> out(back);
-    const uint8_t *from = coded;
+    Writer<128> writer(decoded);
+    const uint8_t *next = coded;
 
-    while (uint8_t run = *from++) {
-        while (--run) {
-            out.put(*from++);
+    while (uint8_t count = *next++) {
+        while (--count) {
+            writer.put_byte(*next++);
         }
 
-        if (*from != 0) {
-            out.put(0);
+        if (*next != 0) {
+            writer.put_byte(0);
         }
     }
 
-    return out.size();
+    return writer.count_bytes();
 }
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        uint8_t next = static_cast<uint8_t>(sum);
+    for (uint32_t round = 0; round < rounds; round++) {
+        uint8_t next = static_cast<uint8_t>(answer);
 
         for (uint8_t &byte : data) {
             byte = next & 0x1F;
             next += 37;
         }
 
-        sum = sum * 31 + encode();
-        sum = sum * 31 + decode();
+        answer = answer * 31 + encode_data();
+        answer = answer * 31 + decode_data();
 
         for (uint8_t i = 0; i < 128; i++) {
-            sum += static_cast<uint8_t>(coded[i] ^ back[i]);
+            answer += static_cast<uint8_t>(coded[i] ^ decoded[i]);
         }
     }
 
-    return sum;
+    return answer;
 }

@@ -3,7 +3,7 @@
 
 static uint8_t axles;
 
-void axle_passed(void)
+void count_axle(void)
 {
     axles++;
 }
@@ -11,7 +11,7 @@ void axle_passed(void)
 int main(void)
 {
     for (int i = 1; i <= 256; i++) {
-        axle_passed();
+        count_axle();
     }
 
     printf("axles: %d\n", axles);

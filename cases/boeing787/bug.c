@@ -3,7 +3,7 @@
 
 static int32_t ticks;
 
-void every_10ms(void)
+void count_tick_every_10ms(void)
 {
     ticks++;
 }
@@ -13,7 +13,7 @@ int main(void)
     const uint32_t calls = 2147483648u;
 
     for (uint32_t call = 0; call < calls; call++) {
-        every_10ms();
+        count_tick_every_10ms();
     }
 
     printf("day %u: ticks is %d\n", calls / 8640000u, ticks);

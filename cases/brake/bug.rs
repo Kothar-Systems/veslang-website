@@ -5,7 +5,7 @@ enum Command {
     Brake,
 }
 
-fn power_for(command: Command) -> u8 {
+fn find_power(command: Command) -> u8 {
     match command {
         Command::Stop => 0,
         Command::Forward => 200,
@@ -13,5 +13,5 @@ fn power_for(command: Command) -> u8 {
 }
 
 fn main() {
-    println!("power: {}", power_for(Command::Brake));
+    println!("power: {}", find_power(Command::Brake));
 }

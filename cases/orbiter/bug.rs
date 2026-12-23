@@ -19,6 +19,7 @@ struct Firing {
 fn main() {
     let firing = Firing { impulse: PoundSeconds(100.0) };
     let mut total = NewtonSeconds::default();
+
     total += firing.impulse;
     println!("counted {}", total.0);
 }

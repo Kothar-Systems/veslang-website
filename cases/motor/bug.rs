@@ -18,6 +18,7 @@ fn main() {
     let pins = Pins { pa5: Pin { high: false } };
     let mut motor = Motor { pin: pins.pa5 };
     let mut lamp = Lamp { pin: pins.pa5 };
+
     motor.pin.high = true;
     lamp.pin.high = false;
     println!("motor pin: {}", motor.pin.high);

@@ -5,51 +5,55 @@ static uint32_t input[16] = {
     0x13121110, 0x17161514, 0x1B1A1918, 0x1F1E1D1C, 0x00000001, 0x09000000, 0x4A000000, 0x00000000,
 };
 
-static uint32_t x[16];
+static uint32_t block[16];
 
-static uint32_t rotl(uint32_t v, uint8_t n)
+static uint32_t rotate_left(uint32_t value, uint8_t amount)
 {
-    return (v << n) | (v >> (32 - n));
+    return (value << amount) | (value >> (32 - amount));
 }
 
-static void quarter(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
+static void run_quarter_round(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 {
-    x[a] += x[b];
-    x[d] = rotl(x[d] ^ x[a], 16);
-    x[c] += x[d];
-    x[b] = rotl(x[b] ^ x[c], 12);
-    x[a] += x[b];
-    x[d] = rotl(x[d] ^ x[a], 8);
-    x[c] += x[d];
-    x[b] = rotl(x[b] ^ x[c], 7);
+    block[a] += block[b];
+    block[d] = rotate_left(block[d] ^ block[a], 16);
+
+    block[c] += block[d];
+    block[b] = rotate_left(block[b] ^ block[c], 12);
+
+    block[a] += block[b];
+    block[d] = rotate_left(block[d] ^ block[a], 8);
+
+    block[c] += block[d];
+    block[b] = rotate_left(block[b] ^ block[c], 7);
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
-    for (uint32_t r = 0; r < reps; r++) {
+    for (uint32_t round = 0; round < rounds; round++) {
         for (uint8_t i = 0; i < 16; i++) {
-            x[i] = input[i];
+            block[i] = input[i];
         }
 
         for (uint8_t i = 0; i < 10; i++) {
-            quarter(0, 4, 8, 12);
-            quarter(1, 5, 9, 13);
-            quarter(2, 6, 10, 14);
-            quarter(3, 7, 11, 15);
-            quarter(0, 5, 10, 15);
-            quarter(1, 6, 11, 12);
-            quarter(2, 7, 8, 13);
-            quarter(3, 4, 9, 14);
+            run_quarter_round(0, 4, 8, 12);
+            run_quarter_round(1, 5, 9, 13);
+            run_quarter_round(2, 6, 10, 14);
+            run_quarter_round(3, 7, 11, 15);
+
+            run_quarter_round(0, 5, 10, 15);
+            run_quarter_round(1, 6, 11, 12);
+            run_quarter_round(2, 7, 8, 13);
+            run_quarter_round(3, 4, 9, 14);
         }
 
         for (uint8_t i = 0; i < 16; i++) {
-            x[i] += input[i];
+            block[i] += input[i];
         }
 
         for (uint8_t i = 0; i < 8; i++) {
-            input[i + 4] = x[i];
+            input[i + 4] = block[i];
         }
     }
 
-    return x[0];
+    return block[0];
 }

@@ -2,7 +2,7 @@
 
 enum class Command { Stop, Forward, Brake };
 
-int power_for(Command command, int power)
+int find_power(Command command, int power)
 {
     switch (command) {
     case Command::Stop:
@@ -16,5 +16,5 @@ int power_for(Command command, int power)
 
 int main()
 {
-    std::cout << "power: " << power_for(Command::Brake, 200) << '\n';
+    std::cout << "power: " << find_power(Command::Brake, 200) << '\n';
 }

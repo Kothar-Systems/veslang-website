@@ -1,71 +1,79 @@
 package body Ipv4 is
 
-   type Packet is array (Unsigned_8 range 0 .. 19) of Unsigned_8;
+   type Packet_Bytes is array (Unsigned_8 range 0 .. 19) of Unsigned_8;
 
-   Packets : array (Unsigned_8 range 0 .. 7) of Packet;
+   Packets : array (Unsigned_8 range 0 .. 7) of Packet_Bytes;
 
-   function Get (P : Packet; I : Unsigned_8) return Unsigned_16 is
-     (Shift_Left (Unsigned_16 (P (I)), 8) or Unsigned_16 (P (I + 1)));
+   function Read_Word (Packet : Packet_Bytes; Place : Unsigned_8) return Unsigned_16 is
+     (Shift_Left (Unsigned_16 (Packet (Place)), 8) or Unsigned_16 (Packet (Place + 1)));
 
-   procedure Put (P : in out Packet; I : Unsigned_8; V : Unsigned_16) is
+   procedure Write_Word
+     (Packet : in out Packet_Bytes;
+      Place  : Unsigned_8;
+      Value  : Unsigned_16)
+   is
    begin
-      P (I) := Unsigned_8 (Shift_Right (V, 8));
-      P (I + 1) := Unsigned_8 (V and 16#FF#);
-   end Put;
+      Packet (Place) := Unsigned_8 (Shift_Right (Value, 8));
+      Packet (Place + 1) := Unsigned_8 (Value and 16#FF#);
+   end Write_Word;
 
-   function Checksum (P : Packet) return Unsigned_16 is
-      Sum : Unsigned_32 := 0;
+   function Compute_Checksum (Packet : Packet_Bytes) return Unsigned_16 is
+      Sum_Of_Words : Unsigned_32 := 0;
    begin
       for I in Unsigned_8 range 0 .. 9 loop
-         Sum := Sum + Unsigned_32 (Get (P, I * 2));
+         Sum_Of_Words := Sum_Of_Words + Unsigned_32 (Read_Word (Packet, I * 2));
       end loop;
 
-      Sum := (Sum and 16#FFFF#) + Shift_Right (Sum, 16);
-      Sum := (Sum and 16#FFFF#) + Shift_Right (Sum, 16);
+      Sum_Of_Words := (Sum_Of_Words and 16#FFFF#) + Shift_Right (Sum_Of_Words, 16);
+      Sum_Of_Words := (Sum_Of_Words and 16#FFFF#) + Shift_Right (Sum_Of_Words, 16);
 
-      return not Unsigned_16 (Sum);
-   end Checksum;
+      return not Unsigned_16 (Sum_Of_Words);
+   end Compute_Checksum;
 
-   procedure Seal (P : in out Packet) is
+   procedure Seal_Header (Packet : in out Packet_Bytes) is
    begin
-      Put (P, 10, 0);
-      Put (P, 10, Checksum (P));
-   end Seal;
+      Write_Word (Packet, 10, 0);
+      Write_Word (Packet, 10, Compute_Checksum (Packet));
+   end Seal_Header;
 
-   procedure Forward (P : in out Packet; Sent : out Boolean) is
+   procedure Forward_Packet (Packet : in out Packet_Bytes; Is_Sent : out Boolean) is
    begin
-      Sent := P (0) = 16#45# and then Get (P, 2) >= 20 and then Checksum (P) = 0
-        and then P (8) >= 2;
-      if Sent then
-         P (8) := P (8) - 1;
-         Seal (P);
+      Is_Sent := Packet (0) = 16#45#
+        and then Read_Word (Packet, 2) >= 20
+        and then Compute_Checksum (Packet) = 0
+        and then Packet (8) >= 2;
+
+      if Is_Sent then
+         Packet (8) := Packet (8) - 1;
+         Seal_Header (Packet);
       end if;
-   end Forward;
+   end Forward_Packet;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
-      Sum  : Unsigned_32 := 0;
-      Sent : Boolean;
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
+      Answer  : Unsigned_32 := 0;
+      Is_Sent : Boolean;
    begin
-      for R in 1 .. Reps loop
+      for Round in 1 .. Rounds loop
          for I in Packets'Range loop
-            for J in Packet'Range loop
+            for J in Packet_Bytes'Range loop
                Packets (I) (J) := J * 13 + I;
             end loop;
 
             Packets (I) (0) := 16#45#;
-            Put (Packets (I), 4, Unsigned_16 (Sum and 16#FFFF#));
+            Write_Word (Packets (I), 4, Unsigned_16 (Answer and 16#FFFF#));
             Packets (I) (8) := (if I = 5 then 1 else 64);
-            Seal (Packets (I));
+
+            Seal_Header (Packets (I));
          end loop;
 
-         for P of Packets loop
-            Forward (P, Sent);
-            Sum := Sum * 31 + (if Sent then 1 else 0);
-            Sum := Sum + Unsigned_32 (Get (P, 10));
+         for Packet of Packets loop
+            Forward_Packet (Packet, Is_Sent);
+            Answer := Answer * 31 + (if Is_Sent then 1 else 0);
+            Answer := Answer + Unsigned_32 (Read_Word (Packet, 10));
          end loop;
       end loop;
 
-      return Sum;
+      return Answer;
    end Bench;
 
 end Ipv4;

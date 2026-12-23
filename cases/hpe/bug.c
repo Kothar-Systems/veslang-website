@@ -3,7 +3,7 @@
 
 static int16_t hours;
 
-void an_hour_passed(void)
+void count_hour(void)
 {
     hours++;
 }
@@ -11,7 +11,7 @@ void an_hour_passed(void)
 int main(void)
 {
     for (int i = 0; i < 32768; i++) {
-        an_hour_passed();
+        count_hour();
     }
 
     printf("hours: %d\n", hours);

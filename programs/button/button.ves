@@ -27,7 +27,7 @@ module Button {
     @function """
     A button that nobody has touched.
     """
-    released() = State {
+    make_released() = State {
         State { steady = 0, down = false, held = 0 }
     } $ {
         public
@@ -43,14 +43,14 @@ module Button {
         }
 
         when button.steady {
-            4 -> turn(button)
-            _ -> hold(button)
+            4 -> change_level(button)
+            _ -> count_hold(button)
         }
     } $ {
         public
     }
 
-    turn(change button: State) = Event {
+    change_level(change button: State) = Event {
         was_down = button.down
         was_short = button.held < 200
         button.down = not was_down
@@ -63,7 +63,7 @@ module Button {
         }
     }
 
-    hold(change button: State) = Event {
+    count_hold(change button: State) = Event {
         when (button.down, button.held) {
             (true, 0..198) -> {
                 button.held = button.held + 1

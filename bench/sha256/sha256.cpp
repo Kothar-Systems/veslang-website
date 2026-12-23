@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-static constexpr uint32_t k[64] = {
+static constexpr uint32_t round_constants[64] = {
     0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
     0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
     0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
@@ -11,90 +11,92 @@ static constexpr uint32_t k[64] = {
     0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2,
 };
 
-template <int N>
-static constexpr uint32_t rotr(uint32_t x)
+template <int Amount>
+static constexpr uint32_t rotate_right(uint32_t value)
 {
-    return x >> N | x << (32 - N);
+    return value >> Amount | value << (32 - Amount);
 }
 
 class Sha256 {
 public:
-    uint32_t w[64];
+    uint32_t schedule[64];
 
-    const uint32_t (&digest() const)[8]
+    const uint32_t (&get_digest() const)[8]
     {
-        return h;
+        return hash;
     }
 
-    void block()
+    void compress_block()
     {
         for (uint8_t i = 16; i < 64; i++) {
-            w[i] = w[i - 16] + mix<7, 18, 3>(w[i - 15]) + w[i - 7] + mix<17, 19, 10>(w[i - 2]);
+            schedule[i] = schedule[i - 16] + mix_word<7, 18, 3>(schedule[i - 15])
+                + schedule[i - 7] + mix_word<17, 19, 10>(schedule[i - 2]);
         }
 
-        uint32_t v[8];
+        uint32_t working[8];
 
         for (uint8_t i = 0; i < 8; i++) {
-            v[i] = start[i];
+            working[i] = first_hash[i];
         }
 
-        auto &[a, b, c, d, e, f, g, last] = v;
+        auto &[a, b, c, d, e, f, g, h] = working;
 
         for (uint8_t i = 0; i < 64; i++) {
-            uint32_t choose = (e & f) ^ (~e & g);
-            uint32_t t = last + turn<6, 11, 25>(e) + choose + k[i] + w[i];
-            uint32_t major = (a & b) ^ (a & c) ^ (b & c);
+            uint32_t choice = (e & f) ^ (~e & g);
+            uint32_t t1 = h + turn_word<6, 11, 25>(e) + choice + round_constants[i] + schedule[i];
+            uint32_t majority = (a & b) ^ (a & c) ^ (b & c);
 
-            last = g;
+            h = g;
             g = f;
             f = e;
-            e = d + t;
+            e = d + t1;
             d = c;
             c = b;
             b = a;
-            a = t + turn<2, 13, 22>(b) + major;
+            a = t1 + turn_word<2, 13, 22>(b) + majority;
         }
 
         for (uint8_t i = 0; i < 8; i++) {
-            h[i] = start[i] + v[i];
+            hash[i] = first_hash[i] + working[i];
         }
     }
 
 private:
-    static constexpr uint32_t start[8] = {
+    static constexpr uint32_t first_hash[8] = {
         0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
         0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19,
     };
 
-    uint32_t h[8];
+    uint32_t hash[8];
 
-    template <int A, int B, int C>
-    static uint32_t turn(uint32_t x)
+    template <int First, int Second, int Third>
+    static uint32_t turn_word(uint32_t word)
     {
-        return rotr<A>(x) ^ rotr<B>(x) ^ rotr<C>(x);
+        return rotate_right<First>(word) ^ rotate_right<Second>(word) ^ rotate_right<Third>(word);
     }
 
-    template <int A, int B, int C>
-    static uint32_t mix(uint32_t x)
+    template <int First, int Second, int Shift>
+    static uint32_t mix_word(uint32_t word)
     {
-        return rotr<A>(x) ^ rotr<B>(x) ^ x >> C;
+        return rotate_right<First>(word) ^ rotate_right<Second>(word) ^ word >> Shift;
     }
 };
 
-static Sha256 sha;
+static Sha256 sha256;
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
-    for (uint32_t r = 0; r < reps; r++) {
+    for (uint32_t round = 0; round < rounds; round++) {
         for (uint8_t i = 0; i < 8; i++) {
-            sha.w[i] = sha.digest()[i];
-            sha.w[i + 8] = 0;
+            sha256.schedule[i] = sha256.get_digest()[i];
+            sha256.schedule[i + 8] = 0;
         }
 
-        sha.w[8] = 0x80000000;
-        sha.w[15] = 256;
-        sha.block();
+        sha256.schedule[8] = 0x80000000;
+        sha256.schedule[15] = 256;
+
+        sha256.compress_block();
     }
 
-    return sha.digest()[0];
+    return sha256.get_digest()[0];
 }

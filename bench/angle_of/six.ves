@@ -3,13 +3,14 @@ use Text::NumberText
 
 type Size: u32 ? 0x3C00_0000..0x43FF_FFFF
 
-next_state(state: u64) = u64 {
+advance_state(state: u64) = u64 {
     (state *% 6_364_136_223_846_793_005) +% 1_442_695_040_888_963_407
 }
 
-number_of(state: u64) = f32 {
+make_number(state: u64) = f32 {
     size: Size = 0x3C00_0000 + (wrap(state >> 32, u32) & 0x07FF_FFFF)
     value = bits(size, f32)
+
     when state >> 63 {
         0 -> value
         _ -> -value
@@ -33,24 +34,27 @@ reactor Main {
 
     on start {
         var state: u64 = 0x1234_5678_9ABC_DEF1
-        var total: u32 = 0
+        var mixed_bits: u32 = 0
+
         for _ in 1..COUNT {
-            state = next_state(state)
-            up = number_of(state)
-            state = next_state(state)
-            across = number_of(state)
-            found = CALL
-            total = total ^ found
+            state = advance_state(state)
+            up = make_number(state)
+            state = advance_state(state)
+            across = make_number(state)
+            answer_bits = CALL
+            mixed_bits = mixed_bits ^ answer_bits
+
             when SHOWN {
-                true -> write_line(out, NumberText::from_u64(found))
+                true -> write_line(out, NumberText::from_u64(answer_bits))
                 false -> none
             }
         }
 
         when SHOWN {
             true -> none
-            false -> write_line(out, NumberText::from_u64(total))
+            false -> write_line(out, NumberText::from_u64(mixed_bits))
         }
+
         Linux::exit(0)
     }
 }

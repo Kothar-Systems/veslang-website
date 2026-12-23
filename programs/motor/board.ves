@@ -17,13 +17,13 @@ reactor Motor {
     owns direction: Pin = backwards
     owns encoder: Encoder = wheel
     input targets: Drive::Speed
-    var state: Drive::State = Drive::at_rest(0)
+    var state: Drive::State = Drive::make_state_at_rest(0)
     var target: Drive::Speed = 0
 
     on start {
         pwm.compare = 0
         encoder = Encoder::start(encoder)
-        state = Drive::at_rest(encoder.steps)
+        state = Drive::make_state_at_rest(encoder.steps)
     }
 
     on input targets(speed) {
@@ -31,7 +31,7 @@ reactor Motor {
     }
 
     on every 1ms {
-        duty = Drive::step(state, target, encoder.steps)
+        duty = Drive::run_period(state, target, encoder.steps)
 
         when duty {
             -1000..-1 -> {
@@ -54,10 +54,14 @@ reactor Commander {
 
     on every 500ms {
         tick = tick +% 1
-        send(speeds, when tick % 2 {
-            0 -> 0
-            _ -> 200
-        })
+
+        send(
+            speeds,
+            when tick % 2 {
+                0 -> 0
+                _ -> 200
+            },
+        )
     }
 }
 

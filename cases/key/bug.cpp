@@ -4,12 +4,12 @@
 
 static int steps = 0;
 
-bool opens(std::string_view guess, std::string_view key)
+bool opens_lock(std::string_view guess, std::string_view key)
 {
-    return std::ranges::equal(guess, key, [](char one, char two) {
+    return std::ranges::equal(guess, key, [](char tried, char right) {
         ++steps;
 
-        return one == two;
+        return tried == right;
     });
 }
 
@@ -19,7 +19,7 @@ int main(int argc, char** argv)
 
     for (const std::string_view guess : {"aaaaaaa", "taaaaaa", "tulaaaa"}) {
         steps = 0;
-        opens(guess, key);
+        opens_lock(guess, key);
         std::cout << guess << ' ' << steps << " steps\n";
     }
 }

@@ -1,7 +1,7 @@
 #include <cstdint>
 
-template <typename T>
-constexpr T clamp(T value, T limit)
+template <typename Number>
+constexpr Number clamp(Number value, Number limit)
 {
     return value > limit ? limit : value < -limit ? -limit : value;
 }

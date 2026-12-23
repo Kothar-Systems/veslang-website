@@ -2,7 +2,7 @@
 
 use core::panic::PanicInfo;
 
-fn sift(heap: &mut [u16], mut root: usize) {
+fn sift_down(heap: &mut [u16], mut root: usize) {
     let value = heap[root];
 
     loop {
@@ -27,37 +27,37 @@ fn sift(heap: &mut [u16], mut root: usize) {
     heap[root] = value;
 }
 
-fn sort(heap: &mut [u16]) {
-    for i in (0..heap.len() / 2).rev() {
-        sift(heap, i);
+fn sort_heap(heap: &mut [u16]) {
+    for root in (0..heap.len() / 2).rev() {
+        sift_down(heap, root);
     }
 
-    for end in (1..heap.len()).rev() {
-        heap.swap(0, end);
-        sift(&mut heap[..end], 0);
+    for last in (1..heap.len()).rev() {
+        heap.swap(0, last);
+        sift_down(&mut heap[..last], 0);
     }
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
+pub extern "C" fn bench(rounds: u32) -> u32 {
     let mut data = [0u16; 128];
     let mut seed = 1u32;
-    let mut sum = 0u32;
+    let mut answer = 0u32;
 
-    for _ in 0..reps {
-        for v in &mut data {
+    for _ in 0..rounds {
+        for item in &mut data {
             seed = seed.wrapping_mul(1103515245).wrapping_add(12345);
-            *v = (seed >> 16) as u16;
+            *item = (seed >> 16) as u16;
         }
 
-        sort(&mut data);
+        sort_heap(&mut data);
 
-        for &v in data.iter().step_by(16) {
-            sum = sum.wrapping_mul(31).wrapping_add(u32::from(v));
+        for &item in data.iter().step_by(16) {
+            answer = answer.wrapping_mul(31).wrapping_add(u32::from(item));
         }
     }
 
-    sum
+    answer
 }
 
 #[panic_handler]

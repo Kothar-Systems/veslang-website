@@ -2,44 +2,49 @@
 
 use core::panic::PanicInfo;
 
-const N: usize = 6;
+const SIDE: usize = 6;
 const ONE: i32 = 1 << 16;
 
-type Matrix = [[i32; N]; N];
+type Matrix = [[i32; SIDE]; SIDE];
 
-fn product(a: &Matrix, b: &Matrix) -> Matrix {
-    core::array::from_fn(|i| {
-        core::array::from_fn(|j| {
-            let sum: i64 = (0..N).map(|k| i64::from(a[i][k]) * i64::from(b[k][j])).sum();
-            (sum >> 16) as i32
+fn multiply_matrices(left: &Matrix, right: &Matrix) -> Matrix {
+    core::array::from_fn(|row| {
+        core::array::from_fn(|column| {
+            let dot_product: i64 = (0..SIDE)
+                .map(|index| i64::from(left[row][index]) * i64::from(right[index][column]))
+                .sum();
+
+            (dot_product >> 16) as i32
         })
     })
 }
 
-fn identity(i: usize, j: usize) -> i32 {
-    if i == j { ONE } else { 0 }
+fn find_identity_cell(row: usize, column: usize) -> i32 {
+    if row == column { ONE } else { 0 }
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
-    let a: Matrix = core::array::from_fn(|i| {
-        core::array::from_fn(|j| ((i * 5 + j * 3) as i32 % 11 - 5) * 1800)
+pub extern "C" fn bench(rounds: u32) -> u32 {
+    let left: Matrix = core::array::from_fn(|row| {
+        core::array::from_fn(|column| ((row * 5 + column * 3) as i32 % 11 - 5) * 1800)
     });
-    let mut b: Matrix = core::array::from_fn(|i| core::array::from_fn(|j| identity(i, j)));
-    let mut sum = 0u32;
+    let mut right: Matrix = core::array::from_fn(|row| {
+        core::array::from_fn(|column| find_identity_cell(row, column))
+    });
+    let mut answer = 0u32;
 
-    for _ in 0..reps {
-        let c = product(&a, &b);
+    for _ in 0..rounds {
+        let product = multiply_matrices(&left, &right);
 
-        for i in 0..N {
-            for j in 0..N {
-                b[i][j] = c[i][j] + identity(i, j);
-                sum = sum.wrapping_mul(31).wrapping_add(c[i][j] as u32);
+        for i in 0..SIDE {
+            for j in 0..SIDE {
+                right[i][j] = product[i][j] + find_identity_cell(i, j);
+                answer = answer.wrapping_mul(31).wrapping_add(product[i][j] as u32);
             }
         }
     }
 
-    sum
+    answer
 }
 
 #[panic_handler]

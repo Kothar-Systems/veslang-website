@@ -22,42 +22,44 @@ static const uint8_t sbox[256] = {
 static uint8_t round_keys[176];
 static uint8_t state[16];
 
-static uint8_t twice(uint8_t x)
+static uint8_t double_in_field(uint8_t value)
 {
-    return (uint8_t)((x << 1) ^ ((x >> 7) * 0x1B));
+    return (uint8_t)((value << 1) ^ ((value >> 7) * 0x1B));
 }
 
-static void expand(void)
+static void expand_key(void)
 {
-    uint8_t rcon = 1;
+    uint8_t round_constant = 1;
 
     for (uint8_t i = 0; i < 16; i++) {
         round_keys[i] = i;
     }
 
-    for (uint8_t i = 16; i < 176; i += 4) {
-        uint8_t t[4];
+    for (uint8_t place = 16; place < 176; place += 4) {
+        uint8_t word[4];
 
-        for (uint8_t j = 0; j < 4; j++) {
-            t[j] = round_keys[i - 4 + j];
+        for (uint8_t i = 0; i < 4; i++) {
+            word[i] = round_keys[place - 4 + i];
         }
 
-        if (i % 16 == 0) {
-            uint8_t first = t[0];
-            t[0] = sbox[t[1]] ^ rcon;
-            t[1] = sbox[t[2]];
-            t[2] = sbox[t[3]];
-            t[3] = sbox[first];
-            rcon = twice(rcon);
+        if (place % 16 == 0) {
+            uint8_t first_byte = word[0];
+
+            word[0] = sbox[word[1]] ^ round_constant;
+            word[1] = sbox[word[2]];
+            word[2] = sbox[word[3]];
+            word[3] = sbox[first_byte];
+
+            round_constant = double_in_field(round_constant);
         }
 
-        for (uint8_t j = 0; j < 4; j++) {
-            round_keys[i + j] = round_keys[i - 16 + j] ^ t[j];
+        for (uint8_t i = 0; i < 4; i++) {
+            round_keys[place + i] = round_keys[place - 16 + i] ^ word[i];
         }
     }
 }
 
-static void add_key(uint8_t round)
+static void add_round_key(uint8_t round)
 {
     for (uint8_t i = 0; i < 16; i++) {
         state[i] ^= round_keys[round * 16 + i];
@@ -66,56 +68,57 @@ static void add_key(uint8_t round)
 
 static void shift_and_substitute(void)
 {
-    uint8_t t[16];
+    uint8_t moved[16];
 
     for (uint8_t i = 0; i < 16; i++) {
-        t[i] = sbox[state[(i * 5) % 16]];
+        moved[i] = sbox[state[(i * 5) % 16]];
     }
 
     for (uint8_t i = 0; i < 16; i++) {
-        state[i] = t[i];
+        state[i] = moved[i];
     }
 }
 
 static void mix_columns(void)
 {
-    for (uint8_t c = 0; c < 16; c += 4) {
-        uint8_t a = state[c];
-        uint8_t b = state[c + 1];
-        uint8_t d = state[c + 2];
-        uint8_t e = state[c + 3];
-        uint8_t all = a ^ b ^ d ^ e;
-        state[c] = a ^ all ^ twice(a ^ b);
-        state[c + 1] = b ^ all ^ twice(b ^ d);
-        state[c + 2] = d ^ all ^ twice(d ^ e);
-        state[c + 3] = e ^ all ^ twice(e ^ a);
+    for (uint8_t column = 0; column < 16; column += 4) {
+        uint8_t first = state[column];
+        uint8_t second = state[column + 1];
+        uint8_t third = state[column + 2];
+        uint8_t fourth = state[column + 3];
+        uint8_t parity = first ^ second ^ third ^ fourth;
+
+        state[column] = first ^ parity ^ double_in_field(first ^ second);
+        state[column + 1] = second ^ parity ^ double_in_field(second ^ third);
+        state[column + 2] = third ^ parity ^ double_in_field(third ^ fourth);
+        state[column + 3] = fourth ^ parity ^ double_in_field(fourth ^ first);
     }
 }
 
-static void encrypt(void)
+static void encrypt_state(void)
 {
-    add_key(0);
+    add_round_key(0);
 
     for (uint8_t round = 1; round < 10; round++) {
         shift_and_substitute();
         mix_columns();
-        add_key(round);
+        add_round_key(round);
     }
 
     shift_and_substitute();
-    add_key(10);
+    add_round_key(10);
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
-    expand();
+    expand_key();
 
     for (uint8_t i = 0; i < 16; i++) {
         state[i] = (uint8_t)(i * 17);
     }
 
-    for (uint32_t r = 0; r < reps; r++) {
-        encrypt();
+    for (uint32_t round = 0; round < rounds; round++) {
+        encrypt_state();
     }
 
     return ((uint32_t)state[0] << 24) | ((uint32_t)state[1] << 16) | ((uint32_t)state[2] << 8)

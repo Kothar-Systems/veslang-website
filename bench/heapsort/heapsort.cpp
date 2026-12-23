@@ -1,17 +1,18 @@
 #include <stdint.h>
 
-template <typename T>
-static void swap(T &a, T &b)
+template <typename Item>
+static void swap_items(Item &first, Item &second)
 {
-    T t = a;
-    a = b;
-    b = t;
+    Item kept = first;
+
+    first = second;
+    second = kept;
 }
 
-template <typename T>
-static void sift(T *heap, uint8_t root, uint8_t count)
+template <typename Item>
+static void sift_down(Item *heap, uint8_t root, uint8_t count)
 {
-    T value = heap[root];
+    Item value = heap[root];
 
     for (;;) {
         uint8_t child = static_cast<uint8_t>(root * 2 + 1);
@@ -35,38 +36,38 @@ static void sift(T *heap, uint8_t root, uint8_t count)
     heap[root] = value;
 }
 
-template <typename T, uint8_t N>
-static void sort(T (&heap)[N])
+template <typename Item, uint8_t Count>
+static void sort_heap(Item (&heap)[Count])
 {
-    for (uint8_t i = N / 2; i-- > 0;) {
-        sift(heap, i, N);
+    for (uint8_t i = Count / 2; i-- > 0;) {
+        sift_down(heap, i, Count);
     }
 
-    for (uint8_t end = N; --end > 0;) {
-        swap(heap[0], heap[end]);
-        sift(heap, 0, end);
+    for (uint8_t last = Count; --last > 0;) {
+        swap_items(heap[0], heap[last]);
+        sift_down(heap, 0, last);
     }
 }
 
 static uint16_t data[128];
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
     uint32_t seed = 1;
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        for (uint16_t &v : data) {
+    for (uint32_t round = 0; round < rounds; round++) {
+        for (uint16_t &item : data) {
             seed = seed * 1103515245 + 12345;
-            v = static_cast<uint16_t>(seed >> 16);
+            item = static_cast<uint16_t>(seed >> 16);
         }
 
-        sort(data);
+        sort_heap(data);
 
         for (uint8_t i = 0; i < 128; i += 16) {
-            sum = sum * 31 + data[i];
+            answer = answer * 31 + data[i];
         }
     }
 
-    return sum;
+    return answer;
 }

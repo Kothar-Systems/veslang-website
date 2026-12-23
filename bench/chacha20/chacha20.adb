@@ -8,46 +8,50 @@ package body Chacha20 is
       16#1312_1110#, 16#1716_1514#, 16#1B1A_1918#, 16#1F1E_1D1C#,
       16#0000_0001#, 16#0900_0000#, 16#4A00_0000#, 16#0000_0000#];
 
-   X : Words;
+   Block : Words;
 
-   procedure Quarter (A, B, C, D : in out Unsigned_32) with Inline is
+   procedure Run_Quarter_Round (A, B, C, D : in out Unsigned_32) with Inline is
    begin
       A := A + B;
       D := Rotate_Left (D xor A, 16);
+
       C := C + D;
       B := Rotate_Left (B xor C, 12);
+
       A := A + B;
       D := Rotate_Left (D xor A, 8);
+
       C := C + D;
       B := Rotate_Left (B xor C, 7);
-   end Quarter;
+   end Run_Quarter_Round;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
    begin
-      for R in 1 .. Reps loop
-         X := Input;
+      for Round in 1 .. Rounds loop
+         Block := Input;
 
          for Double_Round in 1 .. 10 loop
-            Quarter (X (0), X (4), X (8), X (12));
-            Quarter (X (1), X (5), X (9), X (13));
-            Quarter (X (2), X (6), X (10), X (14));
-            Quarter (X (3), X (7), X (11), X (15));
-            Quarter (X (0), X (5), X (10), X (15));
-            Quarter (X (1), X (6), X (11), X (12));
-            Quarter (X (2), X (7), X (8), X (13));
-            Quarter (X (3), X (4), X (9), X (14));
+            Run_Quarter_Round (Block (0), Block (4), Block (8), Block (12));
+            Run_Quarter_Round (Block (1), Block (5), Block (9), Block (13));
+            Run_Quarter_Round (Block (2), Block (6), Block (10), Block (14));
+            Run_Quarter_Round (Block (3), Block (7), Block (11), Block (15));
+
+            Run_Quarter_Round (Block (0), Block (5), Block (10), Block (15));
+            Run_Quarter_Round (Block (1), Block (6), Block (11), Block (12));
+            Run_Quarter_Round (Block (2), Block (7), Block (8), Block (13));
+            Run_Quarter_Round (Block (3), Block (4), Block (9), Block (14));
          end loop;
 
-         for I in X'Range loop
-            X (I) := X (I) + Input (I);
+         for I in Block'Range loop
+            Block (I) := Block (I) + Input (I);
          end loop;
 
          for I in Unsigned_8 range 0 .. 7 loop
-            Input (I + 4) := X (I);
+            Input (I + 4) := Block (I);
          end loop;
       end loop;
 
-      return X (0);
+      return Block (0);
    end Bench;
 
 end Chacha20;

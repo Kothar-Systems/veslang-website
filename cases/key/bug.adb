@@ -5,7 +5,7 @@ procedure Bug is
    Key   : constant String := (if Argument_Count > 0 then Argument (1) else "tulip42");
    Steps : Natural := 0;
 
-   function Opens (Guess : String) return Boolean is
+   function Opens_Lock (Guess : String) return Boolean is
    begin
       for Place in Guess'Range loop
          Steps := Steps + 1;
@@ -16,16 +16,16 @@ procedure Bug is
       end loop;
 
       return True;
-   end Opens;
+   end Opens_Lock;
 
-   procedure Try (Guess : String) is
-      Open : constant Boolean := Opens (Guess);
+   procedure Try_Guess (Guess : String) is
+      Is_Open : constant Boolean := Opens_Lock (Guess);
    begin
-      Ada.Text_IO.Put_Line (Guess & Steps'Image & " steps" & (if Open then ", open" else ""));
+      Ada.Text_IO.Put_Line (Guess & Steps'Image & " steps" & (if Is_Open then ", open" else ""));
       Steps := 0;
-   end Try;
+   end Try_Guess;
 begin
-   Try ("aaaaaaa");
-   Try ("taaaaaa");
-   Try ("tulaaaa");
+   Try_Guess ("aaaaaaa");
+   Try_Guess ("taaaaaa");
+   Try_Guess ("tulaaaa");
 end Bug;

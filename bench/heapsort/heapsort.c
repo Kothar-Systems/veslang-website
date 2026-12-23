@@ -1,10 +1,10 @@
 #include <stdint.h>
 
-#define N 128
+#define ITEM_COUNT 128
 
-static uint16_t data[N];
+static uint16_t data[ITEM_COUNT];
 
-static void sift(uint8_t root, uint8_t count)
+static void sift_down(uint8_t root, uint8_t count)
 {
     uint16_t value = data[root];
 
@@ -26,37 +26,39 @@ static void sift(uint8_t root, uint8_t count)
     data[root] = value;
 }
 
-static void sort(void)
+static void sort_data(void)
 {
-    for (uint8_t i = N / 2; i > 0; i--) {
-        sift((uint8_t)(i - 1), N);
+    for (uint8_t i = ITEM_COUNT / 2; i > 0; i--) {
+        sift_down((uint8_t)(i - 1), ITEM_COUNT);
     }
 
-    for (uint8_t end = N - 1; end > 0; end--) {
-        uint16_t top = data[0];
-        data[0] = data[end];
-        data[end] = top;
-        sift(0, end);
+    for (uint8_t last = ITEM_COUNT - 1; last > 0; last--) {
+        uint16_t largest = data[0];
+
+        data[0] = data[last];
+        data[last] = largest;
+
+        sift_down(0, last);
     }
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
     uint32_t seed = 1;
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        for (uint8_t i = 0; i < N; i++) {
+    for (uint32_t round = 0; round < rounds; round++) {
+        for (uint8_t i = 0; i < ITEM_COUNT; i++) {
             seed = seed * 1103515245 + 12345;
             data[i] = (uint16_t)(seed >> 16);
         }
 
-        sort();
+        sort_data();
 
-        for (uint8_t i = 0; i < N; i += 16) {
-            sum = sum * 31 + data[i];
+        for (uint8_t i = 0; i < ITEM_COUNT; i += 16) {
+            answer = answer * 31 + data[i];
         }
     }
 
-    return sum;
+    return answer;
 }

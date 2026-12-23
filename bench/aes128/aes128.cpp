@@ -19,90 +19,100 @@ static constexpr uint8_t sbox[256] = {
     0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68, 0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16,
 };
 
-static constexpr uint8_t twice(uint8_t x)
+static constexpr uint8_t double_in_field(uint8_t value)
 {
-    return static_cast<uint8_t>(x << 1 ^ (x >> 7) * 0x1B);
+    return static_cast<uint8_t>(value << 1 ^ (value >> 7) * 0x1B);
 }
 
 class Aes128 {
 public:
     uint8_t state[16];
 
-    void key(const uint8_t (&from)[16])
+    void expand_key(const uint8_t (&key)[16])
     {
-        uint8_t rcon = 1;
+        uint8_t round_constant = 1;
 
         for (uint8_t i = 0; i < 16; i++) {
-            keys[i] = from[i];
+            round_keys[i] = key[i];
         }
 
-        for (uint8_t i = 16; i < 176; i += 4) {
-            uint8_t t[4] = { keys[i - 4], keys[i - 3], keys[i - 2], keys[i - 1] };
+        for (uint8_t place = 16; place < 176; place += 4) {
+            uint8_t word[4] = {
+                round_keys[place - 4],
+                round_keys[place - 3],
+                round_keys[place - 2],
+                round_keys[place - 1],
+            };
 
-            if (i % 16 == 0) {
-                uint8_t first = t[0];
-                t[0] = sbox[t[1]] ^ rcon;
-                t[1] = sbox[t[2]];
-                t[2] = sbox[t[3]];
-                t[3] = sbox[first];
-                rcon = twice(rcon);
+            if (place % 16 == 0) {
+                uint8_t first_byte = word[0];
+
+                word[0] = sbox[word[1]] ^ round_constant;
+                word[1] = sbox[word[2]];
+                word[2] = sbox[word[3]];
+                word[3] = sbox[first_byte];
+
+                round_constant = double_in_field(round_constant);
             }
 
-            for (uint8_t j = 0; j < 4; j++) {
-                keys[i + j] = keys[i + j - 16] ^ t[j];
+            for (uint8_t i = 0; i < 4; i++) {
+                round_keys[place + i] = round_keys[place + i - 16] ^ word[i];
             }
         }
     }
 
-    void encrypt()
+    void encrypt_state()
     {
-        add_key(0);
+        add_round_key(0);
 
         for (uint8_t round = 1; round < 10; round++) {
             shift_and_substitute();
             mix_columns();
-            add_key(round);
+            add_round_key(round);
         }
 
         shift_and_substitute();
-        add_key(10);
+        add_round_key(10);
     }
 
 private:
-    uint8_t keys[176];
+    uint8_t round_keys[176];
 
-    void add_key(uint8_t round)
+    void add_round_key(uint8_t round)
     {
-        const uint8_t *key = &keys[round * 16];
+        const uint8_t *key_byte = &round_keys[round * 16];
 
         for (uint8_t &byte : state) {
-            byte ^= *key++;
+            byte ^= *key_byte++;
         }
     }
 
     void shift_and_substitute()
     {
-        uint8_t t[16];
+        uint8_t moved[16];
 
         for (uint8_t i = 0; i < 16; i++) {
-            t[i] = sbox[state[i * 5 % 16]];
+            moved[i] = sbox[state[i * 5 % 16]];
         }
 
         for (uint8_t i = 0; i < 16; i++) {
-            state[i] = t[i];
+            state[i] = moved[i];
         }
     }
 
     void mix_columns()
     {
-        for (uint8_t c = 0; c < 16; c += 4) {
-            uint8_t *s = &state[c];
-            uint8_t first = s[0];
-            uint8_t all = s[0] ^ s[1] ^ s[2] ^ s[3];
+        for (uint8_t place = 0; place < 16; place += 4) {
+            uint8_t *column = &state[place];
+            uint8_t first = column[0];
+            uint8_t parity = column[0] ^ column[1] ^ column[2] ^ column[3];
 
             for (uint8_t i = 0; i < 4; i++) {
-                uint8_t next = i == 3 ? first : s[i + 1];
-                s[i] = static_cast<uint8_t>(s[i] ^ all ^ twice(s[i] ^ next));
+                uint8_t next = i == 3 ? first : column[i + 1];
+
+                column[i] = static_cast<uint8_t>(
+                    column[i] ^ parity ^ double_in_field(column[i] ^ next)
+                );
             }
         }
     }
@@ -110,7 +120,7 @@ private:
 
 static Aes128 aes;
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
     uint8_t key[16];
 
@@ -119,17 +129,17 @@ extern "C" uint32_t bench(uint32_t reps)
         aes.state[i] = static_cast<uint8_t>(i * 17);
     }
 
-    aes.key(key);
+    aes.expand_key(key);
 
-    for (uint32_t r = 0; r < reps; r++) {
-        aes.encrypt();
+    for (uint32_t round = 0; round < rounds; round++) {
+        aes.encrypt_state();
     }
 
-    uint32_t out = 0;
+    uint32_t answer = 0;
 
     for (uint8_t i = 0; i < 4; i++) {
-        out = out << 8 | aes.state[i];
+        answer = answer << 8 | aes.state[i];
     }
 
-    return out;
+    return answer;
 }

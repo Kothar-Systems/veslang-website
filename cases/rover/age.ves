@@ -5,7 +5,7 @@ wheels: PWM = pwm1 $ {
     pins pa8
 }
 
-power_at(gap: Millimetres) = Power {
+find_power(gap: Millimetres) = Power {
     when gap {
         0..299 -> 0
         300..1299 -> gap - 300
@@ -13,20 +13,20 @@ power_at(gap: Millimetres) = Power {
     }
 }
 
-check for every gap: Millimetres { gap >= 300 or power_at(gap) == 0 }
+check for every gap: Millimetres { gap >= 300 or find_power(gap) == 0 }
 
-drive(change motor: PWM, gap: fresh<Millimetres, 20ms>) = none {
-    motor.compare = power_at(gap)
+drive_motor(change motor: PWM, gap: fresh<Millimetres, 20ms>) = none {
+    motor.compare = find_power(gap)
 }
 
 reactor Rover {
     owns motor: PWM = wheels
     input gaps: Millimetres
-    var last: Millimetres = 0
+    var last_gap: Millimetres = 0
 
     on input gaps(gap) {
-        drive(motor, last)
-        last = gap
+        drive_motor(motor, last_gap)
+        last_gap = gap
     } $ {
         deadline 500us
         overrun latest

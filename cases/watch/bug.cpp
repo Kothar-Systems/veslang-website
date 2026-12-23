@@ -2,8 +2,16 @@
 
 class Light {
 public:
-    Light() { std::cout << "light on\n"; }
-    ~Light() { std::cout << "light off\n"; }
+    Light()
+    {
+        std::cout << "light on\n";
+    }
+
+    ~Light()
+    {
+        std::cout << "light off\n";
+    }
+
     Light(const Light&) = delete;
     Light& operator=(const Light&) = delete;
 };

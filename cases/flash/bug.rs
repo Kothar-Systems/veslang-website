@@ -5,18 +5,18 @@ const RECORD_BYTES: u32 = 8;
 struct Flash {
     erases: [u32; 2],
     sector: usize,
-    used: u32,
+    used_bytes: u32,
 }
 
 impl Flash {
     fn save(&mut self, _value: u32) {
-        if self.used + RECORD_BYTES > SECTOR_BYTES {
+        if self.used_bytes + RECORD_BYTES > SECTOR_BYTES {
             self.sector ^= 1;
             self.erases[self.sector] += 1;
-            self.used = 0;
+            self.used_bytes = 0;
         }
 
-        self.used += RECORD_BYTES;
+        self.used_bytes += RECORD_BYTES;
     }
 
     fn is_worn(&self) -> bool {

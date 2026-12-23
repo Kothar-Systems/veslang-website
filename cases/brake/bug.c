@@ -4,7 +4,7 @@ enum command { STOP, FORWARD, BRAKE };
 
 static int power = 200;
 
-void apply(enum command command)
+void apply_command(enum command command)
 {
     switch (command) {
     case STOP:
@@ -18,7 +18,7 @@ void apply(enum command command)
 
 int main(void)
 {
-    apply(BRAKE);
+    apply_command(BRAKE);
     printf("power: %d\n", power);
 
     return 0;

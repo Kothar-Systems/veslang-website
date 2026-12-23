@@ -11,7 +11,7 @@
 int main(int argc, char **argv)
 {
     unsigned long long count = 0;
-    long before = 0;
+    long last_address = 0;
     int status;
     pid_t child = fork();
 
@@ -24,10 +24,10 @@ int main(int argc, char **argv)
     waitpid(child, &status, 0);
 
     while (WIFSTOPPED(status)) {
-        long at = ptrace(PTRACE_PEEKUSER, child, offsetof(struct user_regs_struct, rip), 0);
+        long address = ptrace(PTRACE_PEEKUSER, child, offsetof(struct user_regs_struct, rip), 0);
 
-        count += at != before;
-        before = at;
+        count += address != last_address;
+        last_address = address;
 
         if (ptrace(PTRACE_SINGLESTEP, child, 0, 0) < 0) {
             break;

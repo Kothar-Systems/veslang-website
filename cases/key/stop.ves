@@ -1,6 +1,6 @@
-opens(guess: [u8; 8], key: secret [u8; 8]) = bool {
-    for (one, two) in zip(guess, key) {
-        when one == two {
+opens_lock(guess: [u8; 8], key: secret [u8; 8]) = bool {
+    for (tried, right) in zip(guess, key) {
+        when tried == right {
             true -> none
             false -> ret false
         }

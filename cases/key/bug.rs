@@ -1,7 +1,8 @@
-fn opens(guess: &str, key: &str, steps: &mut u32) -> bool {
-    guess.bytes().zip(key.bytes()).all(|(one, two)| {
+fn opens_lock(guess: &str, key: &str, steps: &mut u32) -> bool {
+    guess.bytes().zip(key.bytes()).all(|(tried, right)| {
         *steps += 1;
-        one == two
+
+        tried == right
     })
 }
 
@@ -10,7 +11,8 @@ fn main() {
 
     for guess in ["aaaaaaa", "taaaaaa", "tulaaaa"] {
         let mut steps = 0;
-        opens(guess, &key, &mut steps);
+
+        opens_lock(guess, &key, &mut steps);
         println!("{guess} {steps} steps");
     }
 }

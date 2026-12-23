@@ -30,109 +30,116 @@ package body Aes128 is
       16#8C#, 16#A1#, 16#89#, 16#0D#, 16#BF#, 16#E6#, 16#42#, 16#68#, 16#41#, 16#99#,
       16#2D#, 16#0F#, 16#B0#, 16#54#, 16#BB#, 16#16#];
 
-   Keys  : Bytes (0 .. 175);
-   State : Bytes (0 .. 15);
+   Round_Keys : Bytes (0 .. 175);
+   State      : Bytes (0 .. 15);
 
-   function Twice (X : Unsigned_8) return Unsigned_8 is
-     (Shift_Left (X, 1) xor Shift_Right (X, 7) * 16#1B#);
+   function Double_In_Field (Value : Unsigned_8) return Unsigned_8 is
+     (Shift_Left (Value, 1) xor Shift_Right (Value, 7) * 16#1B#);
 
-   procedure Expand is
-      Rcon  : Unsigned_8 := 1;
-      T     : Bytes (0 .. 3);
-      First : Unsigned_8;
-      Place : Unsigned_8 := 16;
+   procedure Expand_Key is
+      Round_Constant : Unsigned_8 := 1;
+      Word           : Bytes (0 .. 3);
+      First_Byte     : Unsigned_8;
+      Place          : Unsigned_8 := 16;
    begin
       for I in Unsigned_8 range 0 .. 15 loop
-         Keys (I) := I;
+         Round_Keys (I) := I;
       end loop;
 
       while Place < 176 loop
-         for J in T'Range loop
-            T (J) := Keys (Place - 4 + J);
+         for I in Word'Range loop
+            Word (I) := Round_Keys (Place - 4 + I);
          end loop;
 
          if Place mod 16 = 0 then
-            First := T (0);
-            T (0) := Sbox (T (1)) xor Rcon;
-            T (1) := Sbox (T (2));
-            T (2) := Sbox (T (3));
-            T (3) := Sbox (First);
-            Rcon := Twice (Rcon);
+            First_Byte := Word (0);
+            Word (0) := Sbox (Word (1)) xor Round_Constant;
+            Word (1) := Sbox (Word (2));
+            Word (2) := Sbox (Word (3));
+            Word (3) := Sbox (First_Byte);
+
+            Round_Constant := Double_In_Field (Round_Constant);
          end if;
 
-         for J in T'Range loop
-            Keys (Place + J) := Keys (Place + J - 16) xor T (J);
+         for I in Word'Range loop
+            Round_Keys (Place + I) := Round_Keys (Place + I - 16) xor Word (I);
          end loop;
 
          Place := Place + 4;
       end loop;
-   end Expand;
+   end Expand_Key;
 
-   procedure Add_Key (Round : Unsigned_8) is
+   procedure Add_Round_Key (Round : Unsigned_8) is
    begin
       for I in State'Range loop
-         State (I) := State (I) xor Keys (Round * 16 + I);
+         State (I) := State (I) xor Round_Keys (Round * 16 + I);
       end loop;
-   end Add_Key;
+   end Add_Round_Key;
 
    procedure Shift_And_Substitute is
-      From : constant Bytes (0 .. 15) := State;
+      Before : constant Bytes (0 .. 15) := State;
    begin
       for I in State'Range loop
-         State (I) := Sbox (From (I * 5 mod 16));
+         State (I) := Sbox (Before (I * 5 mod 16));
       end loop;
    end Shift_And_Substitute;
 
    procedure Mix_Columns is
-      A, B, D, E, Whole : Unsigned_8;
-      C : Unsigned_8 := 0;
+      First  : Unsigned_8;
+      Second : Unsigned_8;
+      Third  : Unsigned_8;
+      Fourth : Unsigned_8;
+      Parity : Unsigned_8;
+      Column : Unsigned_8 := 0;
    begin
-      while C < 16 loop
-         A := State (C);
-         B := State (C + 1);
-         D := State (C + 2);
-         E := State (C + 3);
-         Whole := A xor B xor D xor E;
-         State (C) := A xor Whole xor Twice (A xor B);
-         State (C + 1) := B xor Whole xor Twice (B xor D);
-         State (C + 2) := D xor Whole xor Twice (D xor E);
-         State (C + 3) := E xor Whole xor Twice (E xor A);
-         C := C + 4;
+      while Column < 16 loop
+         First := State (Column);
+         Second := State (Column + 1);
+         Third := State (Column + 2);
+         Fourth := State (Column + 3);
+         Parity := First xor Second xor Third xor Fourth;
+
+         State (Column) := First xor Parity xor Double_In_Field (First xor Second);
+         State (Column + 1) := Second xor Parity xor Double_In_Field (Second xor Third);
+         State (Column + 2) := Third xor Parity xor Double_In_Field (Third xor Fourth);
+         State (Column + 3) := Fourth xor Parity xor Double_In_Field (Fourth xor First);
+
+         Column := Column + 4;
       end loop;
    end Mix_Columns;
 
-   procedure Encrypt is
+   procedure Encrypt_State is
    begin
-      Add_Key (0);
+      Add_Round_Key (0);
 
       for Round in Unsigned_8 range 1 .. 9 loop
          Shift_And_Substitute;
          Mix_Columns;
-         Add_Key (Round);
+         Add_Round_Key (Round);
       end loop;
 
       Shift_And_Substitute;
-      Add_Key (10);
-   end Encrypt;
+      Add_Round_Key (10);
+   end Encrypt_State;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
-      Result : Unsigned_32 := 0;
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
+      Answer : Unsigned_32 := 0;
    begin
-      Expand;
+      Expand_Key;
 
       for I in State'Range loop
          State (I) := I * 17;
       end loop;
 
-      for R in 1 .. Reps loop
-         Encrypt;
+      for Round in 1 .. Rounds loop
+         Encrypt_State;
       end loop;
 
       for I in Unsigned_8 range 0 .. 3 loop
-         Result := Shift_Left (Result, 8) or Unsigned_32 (State (I));
+         Answer := Shift_Left (Answer, 8) or Unsigned_32 (State (I));
       end loop;
 
-      return Result;
+      return Answer;
    end Bench;
 
 end Aes128;

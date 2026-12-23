@@ -36,10 +36,10 @@ A function says which inputs it takes, as `exponential(x)` does with `x <= 88.72
 ```ves
 use Math::Float32
 
-course(north: f32, east: f32, last: f32) = f32 {
+find_course(north: f32, east: f32, last_course: f32) = f32 {
     when Float32::angle_of(east, north) {
         Some(angle) -> angle
-        Nothing -> last
+        Nothing -> last_course
     }
 }
 ```

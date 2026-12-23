@@ -2,14 +2,14 @@
 
 use core::panic::PanicInfo;
 
-const PAYLOAD: usize = 48;
-const SIZE: usize = 6 + PAYLOAD + 2;
+const PAYLOAD_SIZE: usize = 48;
+const PACKET_SIZE: usize = 6 + PAYLOAD_SIZE + 2;
 const APID: u16 = 0x123;
 
-fn crc16(data: &[u8]) -> u16 {
+fn compute_crc16(bytes: &[u8]) -> u16 {
     let mut crc = 0xFFFF;
 
-    for &byte in data {
+    for &byte in bytes {
         crc ^= u16::from(byte) << 8;
 
         for _ in 0..8 {
@@ -20,51 +20,53 @@ fn crc16(data: &[u8]) -> u16 {
     crc
 }
 
-struct SpacePacket([u8; SIZE]);
+struct SpacePacket([u8; PACKET_SIZE]);
 
 impl SpacePacket {
-    fn put(&mut self, at: usize, v: u16) {
-        self.0[at..at + 2].copy_from_slice(&v.to_be_bytes());
+    fn write_word(&mut self, place: usize, value: u16) {
+        self.0[place..place + 2].copy_from_slice(&value.to_be_bytes());
     }
 
-    fn get(&self, at: usize) -> u16 {
-        u16::from_be_bytes([self.0[at], self.0[at + 1]])
+    fn read_word(&self, place: usize) -> u16 {
+        u16::from_be_bytes([self.0[place], self.0[place + 1]])
     }
 
     fn build(&mut self, sequence: u16, seed: u8) {
-        self.put(0, 0x0800 | APID);
-        self.put(2, 0xC000 | sequence & 0x3FFF);
-        self.put(4, PAYLOAD as u16 + 1);
+        self.write_word(0, 0x0800 | APID);
+        self.write_word(2, 0xC000 | sequence & 0x3FFF);
+        self.write_word(4, PAYLOAD_SIZE as u16 + 1);
 
-        for (i, byte) in self.0[6..6 + PAYLOAD].iter_mut().enumerate() {
-            *byte = (i as u8 * 5).wrapping_add(seed);
+        for (place, byte) in self.0[6..6 + PAYLOAD_SIZE].iter_mut().enumerate() {
+            *byte = (place as u8 * 5).wrapping_add(seed);
         }
 
-        self.put(6 + PAYLOAD, crc16(&self.0[..6 + PAYLOAD]));
+        self.write_word(6 + PAYLOAD_SIZE, compute_crc16(&self.0[..6 + PAYLOAD_SIZE]));
     }
 
     fn accept(&self, sequence: u16) -> Option<u16> {
-        let good = crc16(&self.0) == 0
+        let is_good = compute_crc16(&self.0) == 0
             && self.0[0] >> 5 == 0
-            && self.get(0) & 0x7FF == APID
-            && self.get(2) & 0x3FFF == sequence & 0x3FFF
-            && self.get(4) == PAYLOAD as u16 + 1;
-        good.then(|| self.get(6 + PAYLOAD))
+            && self.read_word(0) & 0x7FF == APID
+            && self.read_word(2) & 0x3FFF == sequence & 0x3FFF
+            && self.read_word(4) == PAYLOAD_SIZE as u16 + 1;
+
+        is_good.then(|| self.read_word(6 + PAYLOAD_SIZE))
     }
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
-    let mut packet = SpacePacket([0; SIZE]);
-    let mut sum = 0u32;
+pub extern "C" fn bench(rounds: u32) -> u32 {
+    let mut packet = SpacePacket([0; PACKET_SIZE]);
+    let mut answer = 0u32;
 
-    for r in 0..reps {
-        packet.build(r as u16, sum as u8);
-        let crc = packet.accept(r as u16).unwrap_or(0);
-        sum = sum.wrapping_mul(31).wrapping_add(u32::from(crc));
+    for round in 0..rounds {
+        packet.build(round as u16, answer as u8);
+
+        let crc = packet.accept(round as u16).unwrap_or(0);
+        answer = answer.wrapping_mul(31).wrapping_add(u32::from(crc));
     }
 
-    sum
+    answer
 }
 
 #[panic_handler]

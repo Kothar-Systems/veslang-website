@@ -3,6 +3,6 @@ type Rule: record {
     first: u8
 }
 
-matches(inputs: [u8; 20], rule: Rule) = bool {
+matches_rule(inputs: [u8; 20], rule: Rule) = bool {
     inputs[rule.field] == rule.first
 }

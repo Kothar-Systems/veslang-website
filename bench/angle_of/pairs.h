@@ -1,7 +1,7 @@
 #define FIRST_STATE 0x123456789ABCDEF1u
 
 /* A float of either sign with a size from 2^-7 up to 2^9. */
-static float next_number(uint64_t *state)
+static float make_next_number(uint64_t *state)
 {
     uint32_t bits;
     float value;

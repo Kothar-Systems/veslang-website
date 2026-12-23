@@ -1,12 +1,12 @@
 module Job {
-    type Place: u8 ? 0..129
-    type Spot: u8 ? 0..127
-    type Size: u8 ? 0..128
+    type CodedPlace: u8 ? 0..129
+    type DataPlace: u8 ? 0..127
+    type DataSize: u8 ? 0..128
 
     type State: record {
         data: [u8; 128]
         coded: [u8; 130]
-        back: [u8; 128]
+        decoded: [u8; 128]
     } $ {
         public
     }
@@ -16,48 +16,53 @@ module Job {
         zeroed
     }
 
-    encode(change state: State) = u8 {
-        (last, count) = for index in 0..127, reduce at: (Place, u8) = (0, 1) {
-            (mark, run) = at
+    encode_data(change state: State) = u8 {
+        (last_place, last_count) = for index in 0..127, reduce run: (CodedPlace, u8) = (0, 1) {
+            (count_place, count) = run
             byte = state.data[index]
-            to: Place = index + 1
+            write_place: CodedPlace = index + 1
+
             when byte {
                 0 -> {
-                    state.coded[mark] = run
-                    (to, 1)
+                    state.coded[count_place] = count
+                    (write_place, 1)
                 }
                 _ -> {
-                    state.coded[to] = byte
-                    (mark, run +% 1)
+                    state.coded[write_place] = byte
+                    (count_place, count +% 1)
                 }
             }
         }
 
-        state.coded[last] = count
+        state.coded[last_place] = last_count
         state.coded[129] = 0
+
         129
     }
 
-    decode(change state: State) = u8 {
-        (_, size) = for _ in 1..130, reduce at: (Place, Size) = (0, 0) {
-            (from, to) = at
-            run = state.coded[from]
-            when run {
-                0 -> ret to
+    decode_data(change state: State) = u8 {
+        (_, size) = for _ in 1..130, reduce places: (CodedPlace, DataSize) = (0, 0) {
+            (read_place, write_place) = places
+            count = state.coded[read_place]
+
+            when count {
+                0 -> ret write_place
                 _ -> none
             }
 
-            for step in 1..(run - 1) {
-                state.back[clamp(to + (step - 1), Spot)] = state.coded[clamp(from + step, Place)]
+            for step in 1..(count - 1) {
+                target = clamp(write_place + (step - 1), DataPlace)
+                state.decoded[target] = state.coded[clamp(read_place + step, CodedPlace)]
             }
 
-            next = clamp(from + run, Place)
-            end = clamp(to + (run - 1), Size)
-            when state.coded[next] {
-                0 -> (next, end)
+            next_count = clamp(read_place + count, CodedPlace)
+            run_end = clamp(write_place + (count - 1), DataSize)
+
+            when state.coded[next_count] {
+                0 -> (next_count, run_end)
                 _ -> {
-                    state.back[clamp(end, Spot)] = 0
-                    (next, clamp(end + 1, Size))
+                    state.decoded[clamp(run_end, DataPlace)] = 0
+                    (next_count, clamp(run_end + 1, DataSize))
                 }
             }
         }
@@ -66,16 +71,18 @@ module Job {
     }
 
     bench(change state: State, rounds: u32) = u32 {
-        for _ in 1..rounds, reduce total: u32 = 0 {
-            seed: u32 = total & 0xFF
+        for _ in 1..rounds, reduce answer: u32 = 0 {
+            seed: u32 = answer & 0xFF
+
             for index in 0..127 {
                 state.data[index] = wrap((index * 37) + seed, u8) & 0x1F
             }
 
-            first: u32 = (total *% 31) +% encode(state)
-            second: u32 = (first *% 31) +% decode(state)
-            for index in 0..127, reduce sum: u32 = second {
-                sum +% (state.coded[index] ^ state.back[index])
+            with_coded_size: u32 = (answer *% 31) +% encode_data(state)
+            with_both_sizes: u32 = (with_coded_size *% 31) +% decode_data(state)
+
+            for index in 0..127, reduce next_answer: u32 = with_both_sizes {
+                next_answer +% (state.coded[index] ^ state.decoded[index])
             }
         }
     } $ {

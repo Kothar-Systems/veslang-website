@@ -1,19 +1,19 @@
 #include <stdio.h>
 
-static void light(int on)
+static void switch_light(int is_on)
 {
-    puts(on ? "light on" : "light off");
+    puts(is_on ? "light on" : "light off");
 }
 
 int read_pulse(int sample)
 {
-    light(1);
+    switch_light(1);
 
     if (sample == 0) {
         return 0;
     }
 
-    light(0);
+    switch_light(0);
 
     return sample;
 }

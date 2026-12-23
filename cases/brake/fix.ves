@@ -4,7 +4,7 @@ type Command: choice -> u8 {
     Brake = 2
 }
 
-power(command: Command) = u8 {
+find_power(command: Command) = u8 {
     when command {
         Stop -> 0
         Forward -> 200

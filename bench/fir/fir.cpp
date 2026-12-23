@@ -4,55 +4,55 @@ static constexpr int16_t taps[16] = {
     -120, -310, -280, 410, 1890, 3950, 5870, 6970, 6970, 5870, 3950, 1890, 410, -280, -310, -120,
 };
 
-template <typename To, int32_t Low, int32_t High>
-static To saturate(int32_t v)
+template <typename Narrow, int32_t Low, int32_t High>
+static Narrow saturate_value(int32_t value)
 {
-    return static_cast<To>(v < Low ? Low : v > High ? High : v);
+    return static_cast<Narrow>(value < Low ? Low : value > High ? High : value);
 }
 
-template <uint8_t Taps, uint8_t Samples>
-static void filter(
-    const int16_t (&weights)[Taps],
-    const int16_t (&in)[Samples + Taps],
-    int16_t (&out)[Samples]
+template <uint8_t TapCount, uint8_t SampleCount>
+static void filter_samples(
+    const int16_t (&weights)[TapCount],
+    const int16_t (&samples)[SampleCount + TapCount],
+    int16_t (&filtered)[SampleCount]
 )
 {
-    const int16_t *from = in;
+    const int16_t *first = samples;
 
-    for (int16_t &to : out) {
-        const int16_t *sample = from++;
-        int32_t sum = 1 << 14;
+    for (int16_t &result : filtered) {
+        const int16_t *sample = first++;
+        int32_t weighted_sum = 1 << 14;
 
         for (int16_t weight : weights) {
-            sum += static_cast<int32_t>(weight) * *sample++;
+            weighted_sum += static_cast<int32_t>(weight) * *sample++;
         }
 
-        to = saturate<int16_t, -32768, 32767>(sum >> 15);
+        result = saturate_value<int16_t, -32768, 32767>(weighted_sum >> 15);
     }
 }
 
-static int16_t in[80];
-static int16_t out[64];
+static int16_t samples[80];
+static int16_t filtered[64];
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
     uint32_t seed = 1;
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (int16_t &sample : in) {
+    for (int16_t &sample : samples) {
         seed = seed * 1103515245 + 12345;
         sample = static_cast<int16_t>(static_cast<int32_t>(seed >> 16 & 0x7FFF) - 16384);
     }
 
-    for (uint32_t r = 0; r < reps; r++) {
-        filter<16, 64>(taps, in, out);
+    for (uint32_t round = 0; round < rounds; round++) {
+        filter_samples<16, 64>(taps, samples, filtered);
 
-        for (int16_t v : out) {
-            sum = sum * 31 + static_cast<uint16_t>(v);
+        for (int16_t sample : filtered) {
+            answer = answer * 31 + static_cast<uint16_t>(sample);
         }
 
-        in[r % 64] = out[(r + 7) % 64];
+        samples[round % 64] = filtered[(round + 7) % 64];
     }
 
-    return sum;
+    return answer;
 }

@@ -16,31 +16,34 @@ module Job {
         zeroed
     }
 
-    filter(change state: State) = none {
-        for first in 0..63 {
-            whole = for index in 0..15, reduce sum: i32 = 16384 {
-                sum +% (taps[index] * state.samples[first + index])
+    filter_samples(change state: State) = none {
+        for place in 0..63 {
+            weighted_sum = for index in 0..15, reduce partial_sum: i32 = 16384 {
+                partial_sum +% (taps[index] * state.samples[place + index])
             }
 
-            state.filtered[first] = clamp(whole >> 15, i16)
+            state.filtered[place] = clamp(weighted_sum >> 15, i16)
         }
     }
 
     bench(change state: State, rounds: u32) = u32 {
         _ = for index in 0..79, reduce seed: u32 = 1 {
-            next: u32 = (seed *% 1_103_515_245) +% 12_345
-            state.samples[index] = ((next >> 16) & 0x7FFF) - 16_384
-            next
+            next_seed: u32 = (seed *% 1_103_515_245) +% 12_345
+            state.samples[index] = ((next_seed >> 16) & 0x7FFF) - 16_384
+
+            next_seed
         }
 
-        for round in 0..(rounds - 1), reduce total: u32 = 0 {
-            filter(state)
-            sum = for value in state.filtered, reduce sum: u32 = total {
-                (sum *% 31) +% wrap(value, u16)
+        for round in 0..(rounds - 1), reduce answer: u32 = 0 {
+            filter_samples(state)
+
+            next_answer = for sample in state.filtered, reduce partial_answer: u32 = answer {
+                (partial_answer *% 31) +% wrap(sample, u16)
             }
 
             state.samples[round % 64] = state.filtered[(round +% 7) % 64]
-            sum
+
+            next_answer
         }
     } $ {
         public

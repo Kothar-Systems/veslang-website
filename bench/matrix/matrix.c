@@ -1,47 +1,47 @@
 #include <stdint.h>
 
-#define N 6
+#define SIDE 6
 
-static int32_t a[N][N];
-static int32_t b[N][N];
-static int32_t c[N][N];
+static int32_t left[SIDE][SIDE];
+static int32_t right[SIDE][SIDE];
+static int32_t product[SIDE][SIDE];
 
-static void multiply(void)
+static void multiply_matrices(void)
 {
-    for (uint8_t i = 0; i < N; i++) {
-        for (uint8_t j = 0; j < N; j++) {
-            int64_t sum = 0;
+    for (uint8_t i = 0; i < SIDE; i++) {
+        for (uint8_t j = 0; j < SIDE; j++) {
+            int64_t dot_product = 0;
 
-            for (uint8_t k = 0; k < N; k++) {
-                sum += (int64_t)a[i][k] * b[k][j];
+            for (uint8_t k = 0; k < SIDE; k++) {
+                dot_product += (int64_t)left[i][k] * right[k][j];
             }
 
-            c[i][j] = (int32_t)(sum >> 16);
+            product[i][j] = (int32_t)(dot_product >> 16);
         }
     }
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint8_t i = 0; i < N; i++) {
-        for (uint8_t j = 0; j < N; j++) {
-            a[i][j] = ((int32_t)(i * 5 + j * 3) % 11 - 5) * 1800;
-            b[i][j] = i == j ? 65536 : 0;
+    for (uint8_t i = 0; i < SIDE; i++) {
+        for (uint8_t j = 0; j < SIDE; j++) {
+            left[i][j] = ((int32_t)(i * 5 + j * 3) % 11 - 5) * 1800;
+            right[i][j] = i == j ? 65536 : 0;
         }
     }
 
-    for (uint32_t r = 0; r < reps; r++) {
-        multiply();
+    for (uint32_t round = 0; round < rounds; round++) {
+        multiply_matrices();
 
-        for (uint8_t i = 0; i < N; i++) {
-            for (uint8_t j = 0; j < N; j++) {
-                b[i][j] = c[i][j] + (i == j ? 65536 : 0);
-                sum = sum * 31 + (uint32_t)c[i][j];
+        for (uint8_t i = 0; i < SIDE; i++) {
+            for (uint8_t j = 0; j < SIDE; j++) {
+                right[i][j] = product[i][j] + (i == j ? 65536 : 0);
+                answer = answer * 31 + (uint32_t)product[i][j];
             }
         }
     }
 
-    return sum;
+    return answer;
 }

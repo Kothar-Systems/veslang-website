@@ -2,7 +2,7 @@ use Drive
 
 type Velocity: i32 ? -200_000..200_000
 
-target_at(time: u32) = Drive::Speed {
+find_target(time: u32) = Drive::Speed {
     when time {
         0..1199 -> 300
         1200..2399 -> -250
@@ -10,7 +10,7 @@ target_at(time: u32) = Drive::Speed {
     }
 }
 
-pushed(velocity: Velocity, duty: Drive::Duty, time: u32) = Velocity {
+push_motor(velocity: Velocity, duty: Drive::Duty, time: u32) = Velocity {
     force: i32 = (duty * 128) - velocity
 
     when time {
@@ -20,15 +20,15 @@ pushed(velocity: Velocity, duty: Drive::Duty, time: u32) = Velocity {
 }
 
 reactor Bench {
-    var state: Drive::State = Drive::at_rest(65_000)
+    var state: Drive::State = Drive::make_state_at_rest(65_000)
     var position: i32 = 16_640_000
     var velocity: Velocity = 0
 
     on start {
         for time in 0..3999 {
             now = wrap(time, u32)
-            duty = Drive::step(state, target_at(now), wrap(position / 256, u16))
-            velocity = pushed(velocity, duty, now)
+            duty = Drive::run_period(state, find_target(now), wrap(position / 256, u16))
+            velocity = push_motor(velocity, duty, now)
             position = position +% velocity
             speed: i32 = velocity / 256
 

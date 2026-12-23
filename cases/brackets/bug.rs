@@ -1,18 +1,19 @@
-fn skip(text: &[u8], start: usize) -> usize {
-    let mut at = start + 1;
+fn skip_pair(text: &[u8], start: usize) -> usize {
+    let mut place = start + 1;
 
     if text[start] != b'[' {
-        return at;
+        return place;
     }
 
-    while at < text.len() && text[at] != b']' {
-        at = skip(text, at);
+    while place < text.len() && text[place] != b']' {
+        place = skip_pair(text, place);
     }
 
-    (at + 1).min(text.len())
+    (place + 1).min(text.len())
 }
 
 fn main() {
     let text = vec![b'['; 10_000_000];
-    println!("read {}", skip(&text, 0));
+
+    println!("read {}", skip_pair(&text, 0));
 }

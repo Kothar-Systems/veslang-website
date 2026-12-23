@@ -1,8 +1,9 @@
 struct Light;
 
 impl Light {
-    fn on() -> Self {
+    fn switch_on() -> Self {
         println!("light on");
+
         Light
     }
 }
@@ -14,7 +15,7 @@ impl Drop for Light {
 }
 
 fn read_pulse(sample: u8) -> u8 {
-    let _light = Light::on();
+    let _light = Light::switch_on();
 
     if sample == 0 {
         return 0;

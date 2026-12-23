@@ -1,14 +1,14 @@
-skip(message: [u8; ..65535]) = usize {
-    _ = for (at, byte) in enumerate(message), reduce open: u32 = 0 {
-        now = when byte {
-            0x5B -> open +| 1
-            0x5D -> open -| 1
-            _ -> open
+skip_pair(message: [u8; ..65535]) = usize {
+    _ = for (place, byte) in enumerate(message), reduce depth: u32 = 0 {
+        next_depth = when byte {
+            0x5B -> depth +| 1
+            0x5D -> depth -| 1
+            _ -> depth
         }
 
-        when now {
-            0 -> ret at + 1
-            _ -> now
+        when next_depth {
+            0 -> ret place + 1
+            _ -> next_depth
         }
     }
 

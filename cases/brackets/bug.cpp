@@ -3,22 +3,22 @@
 #include <string>
 #include <string_view>
 
-std::size_t skip(std::string_view text, std::size_t at)
+std::size_t skip_pair(std::string_view text, std::size_t place)
 {
-    if (text[at++] != '[') {
-        return at;
+    if (text[place++] != '[') {
+        return place;
     }
 
-    while (at < text.size() && text[at] != ']') {
-        at = skip(text, at);
+    while (place < text.size() && text[place] != ']') {
+        place = skip_pair(text, place);
     }
 
-    return at < text.size() ? at + 1 : at;
+    return place < text.size() ? place + 1 : place;
 }
 
 int main()
 {
     const std::string text(10000000, '[');
 
-    std::cout << "read " << skip(text, 0) << '\n';
+    std::cout << "read " << skip_pair(text, 0) << '\n';
 }

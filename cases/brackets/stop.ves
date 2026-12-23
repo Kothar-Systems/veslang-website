@@ -1,7 +1,7 @@
-skip(message: [u8; ..65535], start: usize) = usize {
+skip_pair(message: [u8; ..65535], start: usize) = usize {
     when start < length(message) {
         true -> when message[start] {
-            0x5B -> skip(message, skip(message, start + 1))
+            0x5B -> skip_pair(message, skip_pair(message, start + 1))
             _ -> start + 1
         }
         false -> start

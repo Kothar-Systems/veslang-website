@@ -9,44 +9,44 @@ package body Fir is
      [-120, -310, -280, 410, 1890, 3950, 5870, 6970,
       6970, 5870, 3950, 1890, 410, -280, -310, -120];
 
-   Input  : Samples (0 .. 79);
-   Output : Samples (0 .. 63);
+   Input    : Samples (0 .. 79);
+   Filtered : Samples (0 .. 63);
 
-   procedure Filter is
-      Sum : Int32;
+   procedure Filter_Samples is
+      Weighted_Sum : Int32;
    begin
-      for N in Output'Range loop
-         Sum := 2 ** 14;
+      for I in Filtered'Range loop
+         Weighted_Sum := 2 ** 14;
 
-         for T in Taps'Range loop
-            Sum := Sum + Int32 (Taps (T)) * Int32 (Input (N + T));
+         for J in Taps'Range loop
+            Weighted_Sum := Weighted_Sum + Int32 (Taps (J)) * Int32 (Input (I + J));
          end loop;
 
-         Sum := Shift_Right_Arithmetic (Sum, 15);
-         Output (N) := Int16 (Int32'Max (-32768, Int32'Min (32767, Sum)));
+         Weighted_Sum := Shift_Right_Arithmetic (Weighted_Sum, 15);
+         Filtered (I) := Int16 (Int32'Max (-32768, Int32'Min (32767, Weighted_Sum)));
       end loop;
-   end Filter;
+   end Filter_Samples;
 
-   function Bench (Reps : Unsigned_32) return Unsigned_32 is
-      Seed : Unsigned_32 := 1;
-      Sum  : Unsigned_32 := 0;
+   function Bench (Rounds : Unsigned_32) return Unsigned_32 is
+      Seed   : Unsigned_32 := 1;
+      Answer : Unsigned_32 := 0;
    begin
-      for S of Input loop
+      for Sample of Input loop
          Seed := Seed * 1_103_515_245 + 12_345;
-         S := Int16 (Int32 (Shift_Right (Seed, 16) and 16#7FFF#) - 16_384);
+         Sample := Int16 (Int32 (Shift_Right (Seed, 16) and 16#7FFF#) - 16_384);
       end loop;
 
-      for R in 1 .. Reps loop
-         Filter;
+      for Round in 1 .. Rounds loop
+         Filter_Samples;
 
-         for V of Output loop
-            Sum := Sum * 31 + Unsigned_32 (Unsigned_16'Mod (V));
+         for Sample of Filtered loop
+            Answer := Answer * 31 + Unsigned_32 (Unsigned_16'Mod (Sample));
          end loop;
 
-         Input (Unsigned_8 ((R - 1) mod 64)) := Output (Unsigned_8 ((R + 6) mod 64));
+         Input (Unsigned_8 ((Round - 1) mod 64)) := Filtered (Unsigned_8 ((Round + 6) mod 64));
       end loop;
 
-      return Sum;
+      return Answer;
    end Bench;
 
 end Fir;

@@ -2,72 +2,75 @@
 
 use core::panic::PanicInfo;
 
-const N: usize = 128;
+const DATA_SIZE: usize = 128;
 
-fn encode(data: &[u8; N], coded: &mut [u8; N + 2]) -> usize {
-    let mut mark = 0;
-    let mut to = 1;
-    let mut run = 1;
+fn encode_data(data: &[u8; DATA_SIZE], coded: &mut [u8; DATA_SIZE + 2]) -> usize {
+    let mut count_place = 0;
+    let mut write_place = 1;
+    let mut count = 1;
 
     for &byte in data {
         if byte == 0 {
-            coded[mark] = run;
-            mark = to;
-            run = 1;
+            coded[count_place] = count;
+            count_place = write_place;
+            count = 1;
         } else {
-            coded[to] = byte;
-            run += 1;
+            coded[write_place] = byte;
+            count += 1;
         }
 
-        to += 1;
+        write_place += 1;
     }
 
-    coded[mark] = run;
-    coded[to] = 0;
-    to
+    coded[count_place] = count;
+    coded[write_place] = 0;
+
+    write_place
 }
 
-fn decode(coded: &[u8; N + 2], back: &mut [u8; N]) -> usize {
-    let mut from = 0;
-    let mut to = 0;
+fn decode_data(coded: &[u8; DATA_SIZE + 2], decoded: &mut [u8; DATA_SIZE]) -> usize {
+    let mut read_place = 0;
+    let mut write_place = 0;
 
-    while coded[from] != 0 {
-        let run = usize::from(coded[from]) - 1;
-        from += 1;
-        back[to..to + run].copy_from_slice(&coded[from..from + run]);
-        from += run;
-        to += run;
+    while coded[read_place] != 0 {
+        let run = usize::from(coded[read_place]) - 1;
 
-        if coded[from] != 0 {
-            back[to] = 0;
-            to += 1;
+        read_place += 1;
+        decoded[write_place..write_place + run]
+            .copy_from_slice(&coded[read_place..read_place + run]);
+        read_place += run;
+        write_place += run;
+
+        if coded[read_place] != 0 {
+            decoded[write_place] = 0;
+            write_place += 1;
         }
     }
 
-    to
+    write_place
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
-    let mut data = [0; N];
-    let mut coded = [0; N + 2];
-    let mut back = [0; N];
-    let mut sum = 0u32;
+pub extern "C" fn bench(rounds: u32) -> u32 {
+    let mut data = [0; DATA_SIZE];
+    let mut coded = [0; DATA_SIZE + 2];
+    let mut decoded = [0; DATA_SIZE];
+    let mut answer = 0u32;
 
-    for _ in 0..reps {
-        for (i, byte) in data.iter_mut().enumerate() {
-            *byte = (i as u8).wrapping_mul(37).wrapping_add(sum as u8) & 0x1F;
+    for _ in 0..rounds {
+        for (place, byte) in data.iter_mut().enumerate() {
+            *byte = (place as u8).wrapping_mul(37).wrapping_add(answer as u8) & 0x1F;
         }
 
-        sum = sum.wrapping_mul(31).wrapping_add(encode(&data, &mut coded) as u32);
-        sum = sum.wrapping_mul(31).wrapping_add(decode(&coded, &mut back) as u32);
+        answer = answer.wrapping_mul(31).wrapping_add(encode_data(&data, &mut coded) as u32);
+        answer = answer.wrapping_mul(31).wrapping_add(decode_data(&coded, &mut decoded) as u32);
 
-        for (a, b) in coded.iter().zip(&back) {
-            sum = sum.wrapping_add(u32::from(a ^ b));
+        for (coded_byte, decoded_byte) in coded.iter().zip(&decoded) {
+            answer = answer.wrapping_add(u32::from(coded_byte ^ decoded_byte));
         }
     }
 
-    sum
+    answer
 }
 
 #[panic_handler]

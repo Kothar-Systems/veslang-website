@@ -16,18 +16,18 @@ module Drive {
         public
     }
 
-    type Sum: i32 ? -64_000..64_000
+    type ErrorSum: i32 ? -64_000..64_000
 
-    type Slow: u16 ? 0..500
+    type StuckPeriods: u16 ? 0..500
 
     @type """
     What the loop keeps between two periods.
     """
     type State: record {
         wanted: Speed
-        sum: Sum
+        error_sum: ErrorSum
         count: u16
-        slow: Slow
+        stuck_periods: StuckPeriods
         stalled: bool
     } $ {
         public
@@ -36,21 +36,21 @@ module Drive {
     @function """
     A loop at rest whose encoder stands at count.
     """
-    at_rest(count: u16) = State {
-        State { wanted = 0, sum = 0, count = count, slow = 0, stalled = false }
+    make_state_at_rest(count: u16) = State {
+        State { wanted = 0, error_sum = 0, count = count, stuck_periods = 0, stalled = false }
     } $ {
         public
     }
 
-    ramp(from: Speed, to: Speed) = Speed {
-        step = clamp(to - from, Step)
+    ramp_speed(speed: Speed, target: Speed) = Speed {
+        step = clamp(target - speed, Step)
 
-        clamp(from + step, Speed)
+        clamp(speed + step, Speed)
     }
 
     type Step: i32 ? -2..2
 
-    size(number: Duty) = i32 {
+    find_size(number: Duty) = i32 {
         when number {
             -1000..-1 -> -number
             _ -> number
@@ -60,14 +60,16 @@ module Drive {
     @function """
     Runs one period: takes the target and the encoder's count, and gives the duty.
     """
-    step(change state: State, target: Speed, count: u16) = Duty {
+    run_period(change state: State, target: Speed, count: u16) = Duty {
         moved = bits(count -% state.count, i16)
         speed = clamp(moved, Speed)
         state.count = count
-        state.wanted = ramp(state.wanted, target)
+
+        state.wanted = ramp_speed(state.wanted, target)
         error: i32 = state.wanted - speed
-        state.sum = clamp(state.sum + (error * 4), Sum)
-        duty = clamp((error * 3) + (state.sum / 64), Duty)
+        state.error_sum = clamp(state.error_sum + (error * 4), ErrorSum)
+        duty = clamp((error * 3) + (state.error_sum / 64), Duty)
+
         note_stall(state, duty, speed)
 
         when state.stalled {
@@ -79,15 +81,15 @@ module Drive {
     }
 
     note_stall(change state: State, duty: Duty, speed: Speed) = none {
-        is_stuck = size(duty) > 600 and speed == 0
+        is_stuck = find_size(duty) > 600 and speed == 0
 
-        when (is_stuck, state.slow) {
-            (true, 0..499) -> state.slow = state.slow + 1
+        when (is_stuck, state.stuck_periods) {
+            (true, 0..499) -> state.stuck_periods = state.stuck_periods + 1
             (true, 500) -> {
                 state.stalled = true
-                state.sum = 0
+                state.error_sum = 0
             }
-            (false, _) -> state.slow = 0
+            (false, _) -> state.stuck_periods = 0
         }
     }
 }

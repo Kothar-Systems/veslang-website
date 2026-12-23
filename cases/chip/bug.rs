@@ -9,16 +9,18 @@ fn start_receive(frame: Frame) -> Transfer {
 }
 
 impl Transfer {
-    fn wait(self) -> Frame {
+    fn wait_for_frame(self) -> Frame {
         self.frame
     }
 }
 
-pub fn receive(frame: Frame) -> u8 {
+pub fn receive_byte(frame: Frame) -> u8 {
     let transfer = start_receive(frame);
-    let last = frame[63];
-    transfer.wait();
-    last
+    let last_byte = frame[63];
+
+    transfer.wait_for_frame();
+
+    last_byte
 }
 
 fn main() {}

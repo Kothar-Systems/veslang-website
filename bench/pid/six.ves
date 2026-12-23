@@ -14,11 +14,11 @@ module Job {
         position: i32
         velocity: i32
         integral: i32
-        last: i32
-        sum: u32
+        last_error: i32
+        answer: u32
     }
 
-    held(value: i32, limit: i32) = i32 {
+    limit_value(value: i32, limit: i32) = i32 {
         when value > limit {
             true -> ret limit
             false -> none
@@ -32,7 +32,15 @@ module Job {
 
     bench(change state: State, rounds: u32) = u32 {
         _ = state
-        var now: Loop = Loop { position = 0, velocity = 0, integral = 0, last = 0, sum = 0 }
+
+        var loop: Loop = Loop {
+            position = 0,
+            velocity = 0,
+            integral = 0,
+            last_error = 0,
+            answer = 0,
+        }
+
         for round in 0..(rounds - 1) {
             target: i32 = when round & 1 {
                 0 -> 8000
@@ -40,19 +48,21 @@ module Job {
             }
 
             for _ in 1..100 {
-                error: i32 = target -% now.position
-                now.integral = held(now.integral +% error, 200_000)
-                change_of: i32 = (900 as i32) *% (error -% now.last)
-                whole: i32 = ((600 as i32) *% error) +% ((10 as i32) *% now.integral) +% change_of
-                drive = held(whole >> 10, 4000)
-                now.last = error
-                now.velocity = now.velocity +% ((drive -% now.velocity) >> 3)
-                now.position = held(now.position +% (now.velocity >> 4), 20_000)
-                now.sum = (now.sum *% 31) +% wrap(now.position, u32)
+                error: i32 = target -% loop.position
+                loop.integral = limit_value(loop.integral +% error, 200_000)
+                damping: i32 = (900 as i32) *% (error -% loop.last_error)
+                push: i32 = ((600 as i32) *% error) +% ((10 as i32) *% loop.integral) +% damping
+                drive = limit_value(push >> 10, 4000)
+                loop.last_error = error
+
+                loop.velocity = loop.velocity +% ((drive -% loop.velocity) >> 3)
+                loop.position = limit_value(loop.position +% (loop.velocity >> 4), 20_000)
+
+                loop.answer = (loop.answer *% 31) +% wrap(loop.position, u32)
             }
         }
 
-        now.sum
+        loop.answer
     } $ {
         public
     }

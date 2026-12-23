@@ -21,87 +21,97 @@ const SBOX: [u8; 256] = [
     0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68, 0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16,
 ];
 
-fn sub(byte: u8) -> u8 {
+fn substitute_byte(byte: u8) -> u8 {
     SBOX[usize::from(byte)]
 }
 
-fn twice(x: u8) -> u8 {
-    x << 1 ^ (x >> 7) * 0x1B
+fn double_in_field(value: u8) -> u8 {
+    value << 1 ^ (value >> 7) * 0x1B
 }
 
 struct Aes128 {
-    keys: [u8; 176],
+    round_keys: [u8; 176],
 }
 
 impl Aes128 {
     fn new(key: [u8; 16]) -> Self {
-        let mut keys = [0; 176];
-        let mut rcon = 1;
+        let mut round_keys = [0; 176];
+        let mut round_constant = 1;
 
-        keys[..16].copy_from_slice(&key);
+        round_keys[..16].copy_from_slice(&key);
 
-        for i in (16..176).step_by(4) {
-            let mut t = [keys[i - 4], keys[i - 3], keys[i - 2], keys[i - 1]];
+        for place in (16..176).step_by(4) {
+            let mut word = [
+                round_keys[place - 4],
+                round_keys[place - 3],
+                round_keys[place - 2],
+                round_keys[place - 1],
+            ];
 
-            if i % 16 == 0 {
-                t = [sub(t[1]) ^ rcon, sub(t[2]), sub(t[3]), sub(t[0])];
-                rcon = twice(rcon);
+            if place % 16 == 0 {
+                word = [
+                    substitute_byte(word[1]) ^ round_constant,
+                    substitute_byte(word[2]),
+                    substitute_byte(word[3]),
+                    substitute_byte(word[0]),
+                ];
+                round_constant = double_in_field(round_constant);
             }
 
-            for (j, byte) in t.into_iter().enumerate() {
-                keys[i + j] = keys[i + j - 16] ^ byte;
+            for (offset, byte) in word.into_iter().enumerate() {
+                round_keys[place + offset] = round_keys[place + offset - 16] ^ byte;
             }
         }
 
-        Self { keys }
+        Self { round_keys }
     }
 
-    fn add_key(&self, state: &mut [u8; 16], round: usize) {
-        for (byte, key) in state.iter_mut().zip(&self.keys[round * 16..]) {
-            *byte ^= key;
+    fn add_round_key(&self, state: &mut [u8; 16], round: usize) {
+        for (byte, key_byte) in state.iter_mut().zip(&self.round_keys[round * 16..]) {
+            *byte ^= key_byte;
         }
     }
 
-    fn encrypt(&self, state: &mut [u8; 16]) {
-        self.add_key(state, 0);
+    fn encrypt_state(&self, state: &mut [u8; 16]) {
+        self.add_round_key(state, 0);
 
         for round in 1..10 {
             shift_and_substitute(state);
             mix_columns(state);
-            self.add_key(state, round);
+            self.add_round_key(state, round);
         }
 
         shift_and_substitute(state);
-        self.add_key(state, 10);
+        self.add_round_key(state, 10);
     }
 }
 
 fn shift_and_substitute(state: &mut [u8; 16]) {
-    let from = *state;
+    let before = *state;
 
-    for (i, byte) in state.iter_mut().enumerate() {
-        *byte = sub(from[i * 5 % 16]);
+    for (place, byte) in state.iter_mut().enumerate() {
+        *byte = substitute_byte(before[place * 5 % 16]);
     }
 }
 
 fn mix_columns(state: &mut [u8; 16]) {
     for column in state.chunks_exact_mut(4) {
-        let s = [column[0], column[1], column[2], column[3]];
-        let all = s[0] ^ s[1] ^ s[2] ^ s[3];
+        let before = [column[0], column[1], column[2], column[3]];
+        let parity = before[0] ^ before[1] ^ before[2] ^ before[3];
 
-        for (i, byte) in column.iter_mut().enumerate() {
-            *byte = s[i] ^ all ^ twice(s[i] ^ s[(i + 1) % 4]);
+        for (row, byte) in column.iter_mut().enumerate() {
+            *byte = before[row] ^ parity ^ double_in_field(before[row] ^ before[(row + 1) % 4]);
         }
     }
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
-    let aes = Aes128::new(core::array::from_fn(|i| i as u8));
-    let mut state = core::array::from_fn(|i| i as u8 * 17);
+pub extern "C" fn bench(rounds: u32) -> u32 {
+    let aes = Aes128::new(core::array::from_fn(|place| place as u8));
+    let mut state = core::array::from_fn(|place| place as u8 * 17);
 
-    for _ in 0..reps {
-        aes.encrypt(&mut state);
+    for _ in 0..rounds {
+        aes.encrypt_state(&mut state);
     }
 
     u32::from_be_bytes([state[0], state[1], state[2], state[3]])

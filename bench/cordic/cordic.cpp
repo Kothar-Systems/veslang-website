@@ -13,40 +13,40 @@ struct Vector {
     int32_t y;
 };
 
-static Vector rotate(int32_t angle)
+static Vector rotate_vector(int32_t angle)
 {
-    Vector v = { gain, 0 };
-    uint8_t i = 0;
+    Vector vector = { gain, 0 };
+    uint8_t shift = 0;
 
     for (int32_t step : angles) {
-        Vector d = { v.y >> i, v.x >> i };
+        Vector change = { vector.y >> shift, vector.x >> shift };
 
         if (angle >= 0) {
-            v = { v.x - d.x, v.y + d.y };
+            vector = { vector.x - change.x, vector.y + change.y };
             angle -= step;
         } else {
-            v = { v.x + d.x, v.y - d.y };
+            vector = { vector.x + change.x, vector.y - change.y };
             angle += step;
         }
 
-        i++;
+        shift++;
     }
 
-    return v;
+    return vector;
 }
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        int32_t angle = -400000000 + static_cast<int32_t>(sum & 0xFFFF);
+    for (uint32_t round = 0; round < rounds; round++) {
+        int32_t angle = -400000000 + static_cast<int32_t>(answer & 0xFFFF);
 
         for (uint8_t i = 0; i < 16; i++) {
-            sum = sum * 31 + static_cast<uint32_t>(rotate(angle).y);
+            answer = answer * 31 + static_cast<uint32_t>(rotate_vector(angle).y);
             angle += 50000000;
         }
     }
 
-    return sum;
+    return answer;
 }

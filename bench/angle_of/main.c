@@ -6,7 +6,7 @@
 
 #include "pairs.h"
 
-static uint32_t bits_of(float value)
+static uint32_t read_bits(float value)
 {
     uint32_t bits;
 
@@ -17,15 +17,15 @@ static uint32_t bits_of(float value)
 
 int main(void)
 {
-    static volatile uint32_t sink;
+    static volatile uint32_t last_bits;
     uint64_t state = FIRST_STATE;
 
     for (int i = 0; i < COUNT; i++) {
-        float up = next_number(&state);
-        float across = next_number(&state);
-        uint32_t bits = CALLS ? bits_of(atan2f(up, across)) : bits_of(up) ^ bits_of(across);
+        float up = make_next_number(&state);
+        float across = make_next_number(&state);
+        uint32_t bits = CALLS ? read_bits(atan2f(up, across)) : read_bits(up) ^ read_bits(across);
 
-        sink = bits;
+        last_bits = bits;
 #ifdef SHOW
         printf("%lu\n", (unsigned long)bits);
 #endif

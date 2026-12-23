@@ -7,7 +7,7 @@ struct rule {
     char first;
 };
 
-static int matches(const char **inputs, struct rule rule)
+static int matches_rule(const char **inputs, struct rule rule)
 {
     return inputs[rule.field][0] == rule.first;
 }
@@ -21,7 +21,7 @@ int main(void)
         inputs[i] = "input";
     }
 
-    printf("match: %d\n", matches(inputs, downloaded));
+    printf("match: %d\n", matches_rule(inputs, downloaded));
 
     return 0;
 }

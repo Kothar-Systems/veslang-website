@@ -7,7 +7,7 @@ package Counters is
    procedure Start;
 
    protected Handler is
-      procedure On_Interrupt with
+      procedure Handle_Interrupt with
         Interrupt_Handler,
         Attach_Handler => Ada.Interrupts.Names.SIGALRM;
    end Handler;

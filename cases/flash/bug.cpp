@@ -6,21 +6,27 @@ class Flash {
 public:
     void save(std::uint32_t)
     {
-        if (used + record_bytes > sector_bytes) {
+        if (used_bytes + record_bytes > sector_bytes) {
             sector ^= 1;
             ++erases[sector];
-            used = 0;
+            used_bytes = 0;
         }
 
-        used += record_bytes;
+        used_bytes += record_bytes;
     }
 
-    bool is_worn() const { return erases[sector] >= 10000; }
+    bool is_worn() const
+    {
+        return erases[sector] >= 10000;
+    }
 
 private:
-    static constexpr std::uint32_t sector_bytes = 16384, record_bytes = 8;
+    static constexpr std::uint32_t sector_bytes = 16384;
+    static constexpr std::uint32_t record_bytes = 8;
+
     std::array<std::uint32_t, 2> erases{};
-    std::uint32_t sector = 0, used = 0;
+    std::uint32_t sector = 0;
+    std::uint32_t used_bytes = 0;
 };
 
 int main()

@@ -3,7 +3,7 @@
 
 static uint8_t class3;
 
-static int position_is_checked(void)
+static int is_position_checked(void)
 {
     class3++;
 
@@ -13,7 +13,7 @@ static int position_is_checked(void)
 int main(void)
 {
     for (int pass = 1; pass <= 600; pass++) {
-        if (!position_is_checked()) {
+        if (!is_position_checked()) {
             printf("pass %d: check skipped\n", pass);
         }
     }

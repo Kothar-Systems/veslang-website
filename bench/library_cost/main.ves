@@ -17,7 +17,7 @@ pop_one(change queue: Bounded<u16, 8>) = Maybe<u16> {
 }
 
 sort_16(change list: [u16; 16]) = none {
-    List::sort(list, (one, two) -> one < two)
+    List::sort(list, (first, second) -> first < second)
 } $ {
     LIMIT 1
 }
@@ -46,8 +46,8 @@ smooth_one(change filter: Filter::LowPass, reading: u16) = u16 {
     LIMIT 1
 }
 
-median_of_5(change last: Bounded<u16, 5>, reading: u16) = u16 {
-    Filter::median(last, reading)
+median_of_5(change last_readings: Bounded<u16, 5>, reading: u16) = u16 {
+    Filter::median(last_readings, reading)
 } $ {
     LIMIT 1
 }
@@ -90,7 +90,7 @@ reactor Main {
     var set: Bounded<u32, 16> = Bounded()
     var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
     var filter: Filter::LowPass = Filter::low_pass(0.25)
-    var last: Bounded<u16, 5> = Bounded()
+    var last_readings: Bounded<u16, 5> = Bounded()
     var line: Bounded<u8, 32> = Bounded()
     var bytes: [u8; 64] = map(0..63, (_) -> 0)
     var tick: u32 = 0
@@ -99,7 +99,8 @@ reactor Main {
         tick = tick +% 1
         small: u16 = wrap(tick, u16)
         _ = push_one(queue, small)
-        got: u16 = when pop_one(queue) {
+
+        taken: u16 = when pop_one(queue) {
             Some(item) -> item
             Nothing -> 0
         }
@@ -108,26 +109,28 @@ reactor Main {
         sort_16(list)
         _ = Map::put(map, wrap(tick, u8), small)
         _ = Set::add(set, tick)
+
         found: u16 = when find_in_16(map, wrap(tick, u8)) {
             Some(item) -> item
             Nothing -> 0
         }
 
-        power = pid_step(loop, 400, got as i32)
+        power = pid_step(loop, 400, taken as i32)
         calm = smooth_one(filter, small)
-        middle = median_of_5(last, small)
+        middle = median_of_5(last_readings, small)
         wave = sine_of(tick as f32)
         bytes[tick % 64] = wrap(tick, u8)
-        sum = crc32_of_64(bytes)
+        checksum = crc32_of_64(bytes)
         day = date_of(clamp(tick, Date::Seconds))
         number_to_line(line, wrap(tick, i32))
-        read: i64 = when number_from_line(line) {
+
+        line_number: i64 = when number_from_line(line) {
             Some(value) -> value
             Nothing -> 0
         }
 
         when (has_in_16(set, tick) and wave > 0.5 and power > calm and middle > found and
-            day.second > 3 and read > 9 and sum > 5) {
+            day.second > 3 and line_number > 9 and checksum > 5) {
             true -> GPIO::high(led)
             false -> GPIO::low(led)
         }

@@ -3,9 +3,9 @@
 struct Fixed {
     int32_t raw;
 
-    static constexpr Fixed whole(int32_t n)
+    static constexpr Fixed from_whole(int32_t number)
     {
-        return { n * 65536 };
+        return { number * 65536 };
     }
 
     Fixed operator+(Fixed other) const
@@ -14,51 +14,52 @@ struct Fixed {
     }
 };
 
-template <uint8_t N>
+template <uint8_t Side>
 struct Matrix {
-    Fixed at[N][N];
+    Fixed cells[Side][Side];
 
-    void product(const Matrix &a, const Matrix &b)
+    void set_product(const Matrix &left, const Matrix &right)
     {
-        for (uint8_t i = 0; i < N; i++) {
-            for (uint8_t j = 0; j < N; j++) {
-                int64_t sum = 0;
+        for (uint8_t i = 0; i < Side; i++) {
+            for (uint8_t j = 0; j < Side; j++) {
+                int64_t dot_product = 0;
 
-                for (uint8_t k = 0; k < N; k++) {
-                    sum += static_cast<int64_t>(a.at[i][k].raw) * b.at[k][j].raw;
+                for (uint8_t k = 0; k < Side; k++) {
+                    dot_product += static_cast<int64_t>(left.cells[i][k].raw)
+                        * right.cells[k][j].raw;
                 }
 
-                at[i][j] = { static_cast<int32_t>(sum >> 16) };
+                cells[i][j] = { static_cast<int32_t>(dot_product >> 16) };
             }
         }
     }
 };
 
-static Matrix<6> a;
-static Matrix<6> b;
-static Matrix<6> c;
+static Matrix<6> left;
+static Matrix<6> right;
+static Matrix<6> product;
 
-extern "C" uint32_t bench(uint32_t reps)
+extern "C" uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
     for (uint8_t i = 0; i < 6; i++) {
         for (uint8_t j = 0; j < 6; j++) {
-            a.at[i][j] = { ((i * 5 + j * 3) % 11 - 5) * 1800 };
-            b.at[i][j] = Fixed::whole(i == j);
+            left.cells[i][j] = { ((i * 5 + j * 3) % 11 - 5) * 1800 };
+            right.cells[i][j] = Fixed::from_whole(i == j);
         }
     }
 
-    for (uint32_t r = 0; r < reps; r++) {
-        c.product(a, b);
+    for (uint32_t round = 0; round < rounds; round++) {
+        product.set_product(left, right);
 
         for (uint8_t i = 0; i < 6; i++) {
             for (uint8_t j = 0; j < 6; j++) {
-                b.at[i][j] = c.at[i][j] + Fixed::whole(i == j);
-                sum = sum * 31 + static_cast<uint32_t>(c.at[i][j].raw);
+                right.cells[i][j] = product.cells[i][j] + Fixed::from_whole(i == j);
+                answer = answer * 31 + static_cast<uint32_t>(product.cells[i][j].raw);
             }
         }
     }
 
-    return sum;
+    return answer;
 }

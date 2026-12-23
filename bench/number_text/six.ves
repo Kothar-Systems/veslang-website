@@ -1,8 +1,8 @@
 use Inputs
 use Text::NumberText
 
-or_zero(found: Maybe<T>) = T {
-    when found {
+or_zero(number: Maybe<T>) = T {
+    when number {
         Some(value) -> value
         Nothing -> clamp(0, T)
     }
@@ -19,6 +19,7 @@ all_six(index: Inputs::Place) = u64 {
     whole = NumberText::from_u64(Inputs::wholes[index])
     first: u64 = bits(or_zero(NumberText::to_f32(single)), u32)
     second = bits(or_zero(NumberText::to_f64(double)), u64)
+
     first +% second +% or_zero(NumberText::to_u64(whole))
 }
 
@@ -26,13 +27,15 @@ reactor Main {
     owns out: Stdout = stdout
 
     on start {
-        total = for index in 0..Inputs::last, reduce sum: u32 = 0 {
+        total = for index in 0..Inputs::last, reduce partial_sum: u32 = 0 {
             value = CALL
+
             when Inputs::shown {
                 true -> write_line(out, LINE)
                 false -> none
             }
-            sum +% USED
+
+            partial_sum +% USED
         }
 
         write_line(out, NumberText::from_u64(total))

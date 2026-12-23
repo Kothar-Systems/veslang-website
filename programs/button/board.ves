@@ -10,7 +10,7 @@ type Mode: choice -> u8 {
     Fast
 }
 
-next(mode: Mode) = Mode {
+find_next_mode(mode: Mode) = Mode {
     when mode {
         Off -> Slow
         Slow -> Fast
@@ -31,7 +31,7 @@ is_lit(mode: Mode, phase: Phase) = bool {
 reactor Light {
     owns led: Pin = Board::led
     owns contact: Pin = user_button
-    var button: Button::State = Button::released()
+    var button: Button::State = Button::make_released()
     var mode: Mode = Off
     var phase: Phase = 0
 
@@ -40,7 +40,7 @@ reactor Light {
 
         mode = when event {
             Button::Quiet -> mode
-            Button::Short -> next(mode)
+            Button::Short -> find_next_mode(mode)
             Button::Long -> Off
         }
 

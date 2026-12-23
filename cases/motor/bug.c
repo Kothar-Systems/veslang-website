@@ -7,7 +7,7 @@ void run_motor(void)
     pin = 1;
 }
 
-void lamp_off(void)
+void switch_lamp_off(void)
 {
     pin = 0;
 }
@@ -15,7 +15,7 @@ void lamp_off(void)
 int main(void)
 {
     run_motor();
-    lamp_off();
+    switch_lamp_off();
     printf("motor pin: %d\n", pin);
 
     return 0;

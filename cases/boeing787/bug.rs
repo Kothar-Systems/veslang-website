@@ -3,7 +3,7 @@ struct Generator {
 }
 
 impl Generator {
-    fn every_10ms(&mut self) {
+    fn count_tick_every_10ms(&mut self) {
         self.ticks += 1;
     }
 }
@@ -13,7 +13,7 @@ fn main() {
     let mut generator = Generator { ticks: 0 };
 
     for _ in 0..calls {
-        generator.every_10ms();
+        generator.count_tick_every_10ms();
     }
 
     println!("day {}: ticks is {}", calls / 8_640_000, generator.ticks);

@@ -3,7 +3,7 @@
 
 static int steps;
 
-bool opens(const char *guess, const char *key)
+bool opens_lock(const char *guess, const char *key)
 {
     for (int i = 0; i < 7; i++) {
         steps++;
@@ -23,7 +23,7 @@ int main(int argc, char **argv)
 
     for (int i = 0; i < 3; i++) {
         steps = 0;
-        opens(guesses[i], key);
+        opens_lock(guesses[i], key);
         printf("%s %d steps\n", guesses[i], steps);
     }
 

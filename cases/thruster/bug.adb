@@ -1,11 +1,11 @@
 with Ada.Text_IO;
 
 procedure Bug is
-   Done : Boolean := False with Volatile, Export;
+   Is_Done : Boolean := False with Volatile, Export;
 begin
    Ada.Text_IO.Put_Line ("thruster on");
 
-   while not Done loop
+   while not Is_Done loop
       null;
    end loop;
 

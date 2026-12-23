@@ -5,8 +5,7 @@ procedure Bug is
       High : Boolean := False;
    end record;
 
-   PA5 : aliased Pin;
-
+   PA5   : aliased Pin;
    Motor : constant access Pin := PA5'Access;
    Lamp  : constant access Pin := PA5'Access;
 begin

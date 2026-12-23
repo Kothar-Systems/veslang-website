@@ -1,19 +1,19 @@
 #include <stdint.h>
 
-#define PAYLOAD 48
-#define SIZE (6 + PAYLOAD + 2)
+#define PAYLOAD_SIZE 48
+#define PACKET_SIZE (6 + PAYLOAD_SIZE + 2)
 #define APID 0x123
 
-static uint8_t packet[SIZE];
+static uint8_t packet[PACKET_SIZE];
 
-static uint16_t crc16(const uint8_t *p, uint8_t n)
+static uint16_t compute_crc16(const uint8_t *bytes, uint8_t size)
 {
     uint16_t crc = 0xFFFF;
 
-    for (uint8_t i = 0; i < n; i++) {
-        crc ^= (uint16_t)(p[i] << 8);
+    for (uint8_t i = 0; i < size; i++) {
+        crc ^= (uint16_t)(bytes[i] << 8);
 
-        for (uint8_t k = 0; k < 8; k++) {
+        for (uint8_t bit = 0; bit < 8; bit++) {
             if (crc & 0x8000) {
                 crc = (uint16_t)((crc << 1) ^ 0x1021);
             } else {
@@ -25,55 +25,55 @@ static uint16_t crc16(const uint8_t *p, uint8_t n)
     return crc;
 }
 
-static void put16(uint8_t at, uint16_t v)
+static void write_word(uint8_t place, uint16_t value)
 {
-    packet[at] = (uint8_t)(v >> 8);
-    packet[at + 1] = (uint8_t)v;
+    packet[place] = (uint8_t)(value >> 8);
+    packet[place + 1] = (uint8_t)value;
 }
 
-static uint16_t get16(uint8_t at)
+static uint16_t read_word(uint8_t place)
 {
-    return (uint16_t)((packet[at] << 8) | packet[at + 1]);
+    return (uint16_t)((packet[place] << 8) | packet[place + 1]);
 }
 
-static void build(uint16_t sequence, uint8_t seed)
+static void build_packet(uint16_t sequence, uint8_t seed)
 {
-    put16(0, 0x0800 | APID);
-    put16(2, 0xC000 | (sequence & 0x3FFF));
-    put16(4, PAYLOAD + 2 - 1);
+    write_word(0, 0x0800 | APID);
+    write_word(2, 0xC000 | (sequence & 0x3FFF));
+    write_word(4, PAYLOAD_SIZE + 2 - 1);
 
-    for (uint8_t i = 0; i < PAYLOAD; i++) {
+    for (uint8_t i = 0; i < PAYLOAD_SIZE; i++) {
         packet[6 + i] = (uint8_t)(i * 5 + seed);
     }
 
-    put16(6 + PAYLOAD, crc16(packet, 6 + PAYLOAD));
+    write_word(6 + PAYLOAD_SIZE, compute_crc16(packet, 6 + PAYLOAD_SIZE));
 }
 
-static uint16_t accept(uint16_t sequence)
+static uint16_t accept_packet(uint16_t sequence)
 {
-    if (crc16(packet, SIZE) != 0) {
+    if (compute_crc16(packet, PACKET_SIZE) != 0) {
         return 0;
     }
 
-    if (packet[0] >> 5 != 0 || (get16(0) & 0x7FF) != APID) {
+    if (packet[0] >> 5 != 0 || (read_word(0) & 0x7FF) != APID) {
         return 0;
     }
 
-    if ((get16(2) & 0x3FFF) != (sequence & 0x3FFF) || get16(4) != PAYLOAD + 1) {
+    if ((read_word(2) & 0x3FFF) != (sequence & 0x3FFF) || read_word(4) != PAYLOAD_SIZE + 1) {
         return 0;
     }
 
-    return get16(6 + PAYLOAD);
+    return read_word(6 + PAYLOAD_SIZE);
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        build((uint16_t)r, (uint8_t)sum);
-        sum = sum * 31 + accept((uint16_t)r);
+    for (uint32_t round = 0; round < rounds; round++) {
+        build_packet((uint16_t)round, (uint8_t)answer);
+        answer = answer * 31 + accept_packet((uint16_t)round);
     }
 
-    return sum;
+    return answer;
 }

@@ -1,20 +1,20 @@
 use Math::Float32
 use Text::NumberText
 
-low: u32 = LOW
-high: u32 = HIGH
-signs: u32 = SIGNS
+smallest: u32 = LOW
+largest: u32 = HIGH
+sign_bit: u32 = SIGNS
 
-one(x: f32) = u32 {
+find_bits(x: f32) = u32 {
     when RULE {
         true -> bits(CALL, u32)
         false -> 0
     }
 }
 
-function(raw: u32) = u32 {
+call_function(raw: u32) = u32 {
     when raw & 0x7F80_0000 {
-        0..0x7F7F_FFFF -> one(bits(raw, f32))
+        0..0x7F7F_FFFF -> find_bits(bits(raw, f32))
         _ -> 0
     }
 }
@@ -24,14 +24,15 @@ reactor Main {
 
     on start {
         var state: u32 = 5_150_137
-        var total: u32 = 0
+        var mixed_bits: u32 = 0
+
         for _ in 1..COUNT {
             state = (state *% 1_664_525) +% 1_013_904_223
-            size = low +% wrap(((high -% low) * state) >> 32, u32)
-            total = total ^ function(size | ((state << 31) & signs))
+            size = smallest +% wrap(((largest -% smallest) * state) >> 32, u32)
+            mixed_bits = mixed_bits ^ call_function(size | ((state << 31) & sign_bit))
         }
 
-        each(NumberText::from_u64(total), (byte) -> Linux::write(out, byte))
+        each(NumberText::from_u64(mixed_bits), (byte) -> Linux::write(out, byte))
         Linux::write(out, 0x0A)
         Linux::exit(0)
     }

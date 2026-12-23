@@ -1,77 +1,77 @@
 #include <stdint.h>
 
-#define N 128
+#define DATA_SIZE 128
 
-static uint8_t data[N];
-static uint8_t coded[N + 2];
-static uint8_t back[N];
+static uint8_t data[DATA_SIZE];
+static uint8_t coded[DATA_SIZE + 2];
+static uint8_t decoded[DATA_SIZE];
 
-static uint8_t encode(void)
+static uint8_t encode_data(void)
 {
-    uint8_t mark = 0;
-    uint8_t to = 1;
-    uint8_t run = 1;
+    uint8_t count_place = 0;
+    uint8_t write_place = 1;
+    uint8_t count = 1;
 
-    for (uint8_t i = 0; i < N; i++) {
+    for (uint8_t i = 0; i < DATA_SIZE; i++) {
         if (data[i] == 0) {
-            coded[mark] = run;
-            mark = to;
-            to++;
-            run = 1;
+            coded[count_place] = count;
+            count_place = write_place;
+            write_place++;
+            count = 1;
         } else {
-            coded[to] = data[i];
-            to++;
-            run++;
+            coded[write_place] = data[i];
+            write_place++;
+            count++;
         }
     }
 
-    coded[mark] = run;
-    coded[to] = 0;
+    coded[count_place] = count;
+    coded[write_place] = 0;
 
-    return to;
+    return write_place;
 }
 
-static uint8_t decode(void)
+static uint8_t decode_data(void)
 {
-    uint8_t from = 0;
-    uint8_t to = 0;
+    uint8_t read_place = 0;
+    uint8_t write_place = 0;
 
-    while (coded[from] != 0) {
-        uint8_t run = coded[from];
+    while (coded[read_place] != 0) {
+        uint8_t count = coded[read_place];
 
-        from++;
+        read_place++;
 
-        for (uint8_t i = 1; i < run; i++) {
-            back[to] = coded[from];
-            to++;
-            from++;
+        for (uint8_t i = 1; i < count; i++) {
+            decoded[write_place] = coded[read_place];
+            write_place++;
+            read_place++;
         }
 
-        if (coded[from] != 0) {
-            back[to] = 0;
-            to++;
+        if (coded[read_place] != 0) {
+            decoded[write_place] = 0;
+            write_place++;
         }
     }
 
-    return to;
+    return write_place;
 }
 
-uint32_t bench(uint32_t reps)
+uint32_t bench(uint32_t rounds)
 {
-    uint32_t sum = 0;
+    uint32_t answer = 0;
 
-    for (uint32_t r = 0; r < reps; r++) {
-        for (uint8_t i = 0; i < N; i++) {
-            data[i] = (uint8_t)((i * 37 + (sum & 0xFF)) & 0x1F);
+    for (uint32_t round = 0; round < rounds; round++) {
+        for (uint8_t i = 0; i < DATA_SIZE; i++) {
+            data[i] = (uint8_t)((i * 37 + (answer & 0xFF)) & 0x1F);
         }
 
-        sum = sum * 31 + encode();
-        sum = sum * 31 + decode();
+        answer = answer * 31 + encode_data();
+        answer = answer * 31 + decode_data();
 
-        for (uint8_t i = 0; i < N; i++) {
-            sum += (uint8_t)(coded[i] ^ back[i]);
+        for (uint8_t i = 0; i < DATA_SIZE; i++) {
+            answer += (uint8_t)(coded[i] ^ decoded[i]);
         }
     }
 
-    return sum;
+    return answer;
 }

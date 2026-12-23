@@ -10,17 +10,21 @@ const ANGLES: [i32; 24] = [
     4096, 2048, 1024, 512, 256, 128, 64, 32,
 ];
 
-fn sine(mut angle: i32) -> i32 {
-    let (mut x, mut y) = (GAIN, 0);
+fn compute_sine(mut angle: i32) -> i32 {
+    let mut x = GAIN;
+    let mut y = 0;
 
-    for (i, step) in ANGLES.iter().enumerate() {
-        let (dx, dy) = (y >> i, x >> i);
+    for (shift, step) in ANGLES.iter().enumerate() {
+        let x_change = y >> shift;
+        let y_change = x >> shift;
 
         if angle >= 0 {
-            (x, y) = (x - dx, y + dy);
+            x -= x_change;
+            y += y_change;
             angle -= step;
         } else {
-            (x, y) = (x + dx, y - dy);
+            x += x_change;
+            y -= y_change;
             angle += step;
         }
     }
@@ -29,19 +33,19 @@ fn sine(mut angle: i32) -> i32 {
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
-    let mut sum = 0u32;
+pub extern "C" fn bench(rounds: u32) -> u32 {
+    let mut answer = 0u32;
 
-    for _ in 0..reps {
-        let mut angle = -400_000_000 + (sum & 0xFFFF) as i32;
+    for _ in 0..rounds {
+        let mut angle = -400_000_000 + (answer & 0xFFFF) as i32;
 
         for _ in 0..16 {
-            sum = sum.wrapping_mul(31).wrapping_add(sine(angle) as u32);
+            answer = answer.wrapping_mul(31).wrapping_add(compute_sine(angle) as u32);
             angle += 50_000_000;
         }
     }
 
-    sum
+    answer
 }
 
 #[panic_handler]

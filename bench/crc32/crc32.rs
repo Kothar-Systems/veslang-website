@@ -2,45 +2,46 @@
 
 use core::panic::PanicInfo;
 
-const TABLE: [u32; 16] = table();
+const TABLE: [u32; 16] = make_table();
 
-const fn table() -> [u32; 16] {
-    let mut out = [0; 16];
-    let mut i = 0;
+const fn make_table() -> [u32; 16] {
+    let mut table = [0; 16];
+    let mut place = 0;
 
-    while i < 16 {
-        let mut v = i as u32;
-        let mut k = 0;
+    while place < 16 {
+        let mut entry = place as u32;
+        let mut bit = 0;
 
-        while k < 4 {
-            v = if v & 1 == 1 { v >> 1 ^ 0xEDB8_8320 } else { v >> 1 };
-            k += 1;
+        while bit < 4 {
+            entry = if entry & 1 == 1 { entry >> 1 ^ 0xEDB8_8320 } else { entry >> 1 };
+            bit += 1;
         }
 
-        out[i] = v;
-        i += 1;
+        table[place] = entry;
+        place += 1;
     }
 
-    out
+    table
 }
 
-fn crc32(data: &[u8]) -> u32 {
-    let step = |crc: u32| crc >> 4 ^ TABLE[(crc & 15) as usize];
-    !data.iter().fold(!0, |crc, &byte| step(step(crc ^ u32::from(byte))))
+fn compute_crc32(bytes: &[u8]) -> u32 {
+    let take_half = |crc: u32| crc >> 4 ^ TABLE[(crc & 15) as usize];
+
+    !bytes.iter().fold(!0, |crc, &byte| take_half(take_half(crc ^ u32::from(byte))))
 }
 
 #[no_mangle]
-pub extern "C" fn bench(reps: u32) -> u32 {
+pub extern "C" fn bench(rounds: u32) -> u32 {
     let mut data = [0u8; 256];
     let mut crc = 0;
 
-    for (i, byte) in data.iter_mut().enumerate() {
-        *byte = (i as u8).wrapping_mul(7).wrapping_add(3);
+    for (place, byte) in data.iter_mut().enumerate() {
+        *byte = (place as u8).wrapping_mul(7).wrapping_add(3);
     }
 
-    for _ in 0..reps {
+    for _ in 0..rounds {
         data[0] = crc as u8;
-        crc = crc32(&data);
+        crc = compute_crc32(&data);
     }
 
     crc
