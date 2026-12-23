@@ -63,7 +63,7 @@ Types
 
 ## Reading an error
 
-An error gives its code, the place, the cause, the range of each value it names and where that range came from, and at least one fix.
+An error gives its code, the place, the cause, and the range of each value it names with the line that range came from. Many give a fix in a `help` line, and `ves explain` has one for almost every code.
 
 ```out
 error[V0501]: later - earlier may not fit in u8

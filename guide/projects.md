@@ -46,7 +46,7 @@ build: Project = Project {
 | `regions` | The memory code may use. Two regions that overlap stop the build. |
 | `proof` | How far the build must check. See [Proof levels](proofs.html). |
 | `faults` | What happens when a reactor breaks a rule. |
-| `cores` | Which core runs each reactor. With no line here every reactor runs on core 0. |
+| `cores` | Which core runs each reactor. It takes only core 0 so far, so the second core of the Pico 2 stays idle. |
 
 `watchdog = Watchdog { period = 1s, requires = [Blinky] }` resets the board when a reactor stops running. The reactor needs an `on every` with a shorter period, or the build stops with [V1606](errors.html#V1606). `energy` and `power` set a power budget and need the energy file of your board. `silicon` picks the errata of a chip revision, and it stops the build until a chip module has some.
 

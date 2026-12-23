@@ -21,8 +21,8 @@
 | You wrote | It says | Write |
 |---|---|---|
 | `f(a: u16) = u8 -> a` | a may not fit in u8 | `clamp(a, u8)` to stop at the end, `wrap(a, u8)` to keep the low bits, or a `when` that splits the range. |
-| `later - earlier` with two counters that wrap | later - earlier may not fit in i16 | `bits(later -% earlier, i16)`. The help line offers `clamp`, and that gives the wrong answer here. |
-| `error = wanted - speed` with two ranged types | wanted - speed has no type of its own | `error: i32 = wanted - speed` |
+| `later - earlier` with two counters that wrap | later - earlier may not fit in i16 | `bits(later -% earlier, i16)`, or `wrap(later - earlier, i16)` from the help lines. `clamp` stands there too, and it gives the wrong answer here. |
+| `error = wanted - speed` with two ranged types | wanted - speed has no type of its own | `error: i16 = wanted - speed` |
 | `held + 60` in a `u8`, after `held < 200` | held + 60 may not fit in u8 | `held < 196`. The message gives the range: 199 + 60 is 259, and a `u8` stops at 255. |
 
 ## Values and names

@@ -1,0 +1,108 @@
+=== expected a comma or ), found ?
+says expected a comma or ), found ?
+keep(count: u8 ? 0..4) = u8 -> count
+=== expected a value, found if
+says expected a value, found if
+half(level: u8) = u8 {
+    if level > 4 {
+        1
+    }
+}
+=== expected the end of the line, found a
+says expected the end of the line, found a
+same(a: u8) = u8 {
+    return a
+}
+=== Ves has no notes that start with // or /*
+says Ves has no notes that start with // or /*
+// a level
+level: u8 = 1
+=== expected a comma or ], found ;
+says expected a comma or ], found ;
+zeros: [u8; 64] = [0; 64]
+=== `map(0..63, (_) -> 0)`
+builds
+zeros: [u8; 64] = map(0..63, (_) -> 0)
+=== collect is a keyword and can't be a name
+says collect is a keyword and can't be a name
+collect(a: u8) = u8 -> a
+=== a row that drops a result needs braces
+says a row that drops a result needs braces
+put(byte: u8) = bool -> byte > 4
+
+run(order: Maybe<u8>) = none {
+    when order {
+        Some(byte) -> _ = put(byte)
+        Nothing -> none
+    }
+}
+=== expected a comma or ), found =
+says expected a comma or ), found =
+fill() = none {
+    var words: [u8; 4] = [1, 2, 3, 4]
+    each(0..3, (place) -> words[place] = 0)
+}
+=== expected a value, found the end of the line
+says expected a value, found the end of the line
+between(a: u8) = bool {
+    a > 1 and
+        a < 9
+}
+=== expected a declaration, found $
+says expected a declaration, found $
+same(a: u8) = u8 {
+    a
+}
+$ {
+    public
+}
+=== a may not fit in u8
+says a may not fit in u8
+narrow(a: u16) = u8 -> a
+=== `bits(later -% earlier, i16)`, or `wrap(later - earlier, i16)` from the help lines.
+builds
+moved(earlier: u16, later: u16) = i16 -> bits(later -% earlier, i16)
+
+moved_too(earlier: u16, later: u16) = i16 -> wrap(later - earlier, i16)
+
+check moved(65_530, 4) == 10 and moved_too(65_530, 4) == 10
+check moved(4, 65_530) == -10 and moved_too(4, 65_530) == -10
+=== `clamp` stands there too, and it gives the wrong answer here.
+builds
+moved(earlier: u16, later: u16) = i16 -> clamp(later - earlier, i16)
+
+check moved(65_530, 4) == -32_768
+=== `error: i16 = wanted - speed`
+builds
+type Speed: u16 ? 0..4000
+
+off_by(wanted: Speed, speed: Speed) = i16 {
+    error: i16 = wanted - speed
+    error
+}
+=== held + 60 may not fit in u8
+says held + 60 may not fit in u8
+more(held: u8) = u8 {
+    when held < 200 {
+        true -> held + 60
+        false -> held
+    }
+}
+=== `held < 196`
+builds
+more(held: u8) = u8 {
+    when held < 196 {
+        true -> held + 60
+        false -> held
+    }
+}
+=== x is fixed, so it can't be assigned
+says x is fixed, so it can't be assigned
+next(a: u8) = u8 {
+    x = a
+    x = x +% 1
+    x
+}
+=== Led starts with a capital letter, and this name takes a small one
+says Led starts with a capital letter, and this name takes a small one
+Led(a: u8) = u8 -> a

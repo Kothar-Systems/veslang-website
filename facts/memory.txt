@@ -1,0 +1,19 @@
+=== A pool holds a fixed number of buffers for [DMA](dma.html).
+stops V0510
+type Frame: [u8; 16]
+
+frames: Pool<Frame, 2> $ {
+    zeroed
+}
+=== and you do no arithmetic on it.
+stops V0912
+next(place: addr) = addr -> place + 4
+=== They can't be copied.
+stops V0521
+type Guard: record {
+    number: u8
+} $ {
+    linear
+}
+
+twice(take guard: Guard) = (Guard, Guard) -> (guard, guard)

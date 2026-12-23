@@ -1,0 +1,46 @@
+=== 350 degrees and 20 more is 10 degrees with no test
+builds
+use Math::Turn
+
+check Turn::to_degrees_32(Turn::from_degrees_32(350.0) +% Turn::from_degrees_32(20.0)) == 10.0
+=== A text that is no number gives `Nothing`, and so does a number outside the type.
+builds
+use Text::NumberText
+
+is_number(line: [u8; ..32]) = bool {
+    when NumberText::to_fixed32(line) {
+        Some(_) -> true
+        Nothing -> false
+    }
+}
+
+check is_number("12.5") and not is_number("twelve") and not is_number("99999999")
+=== The number nearest to a decimal such as `-12`, `.5` or `2.5e-7`.
+builds
+use Text::NumberText
+
+is_near(line: [u8; ..32], wanted: f32) = bool {
+    when NumberText::to_f32(line) {
+        Some(found) -> found == wanted
+        Nothing -> false
+    }
+}
+
+check is_near("-12", -12.0) and is_near(".5", 0.5) and is_near("2.5e-7", 2.5e-7)
+=== and the build proves it at each call.
+stops V0413
+use Math::Float32
+
+check Float32::exponential(100.0) > 0.0
+=== A boat that stands still has no course
+builds
+use Math::Float32
+
+stands_still(north: f32, east: f32) = bool {
+    when Float32::angle_of(east, north) {
+        Some(_) -> false
+        Nothing -> true
+    }
+}
+
+check stands_still(0.0, 0.0) and not stands_still(1.0, 0.0)

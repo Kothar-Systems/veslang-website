@@ -1,0 +1,21 @@
+=== A comparison never chains.
+stops V0110
+between(level: u8) = bool -> 1 < level < 5
+=== Ves has no `++`, `--` or `+=`.
+stops V0110
+grow(change level: u8) = none {
+    level++
+}
+=== | `/` `%` | Quotient and remainder. The divisor must not be zero. |
+builds
+check 7 / 2 == 3 and -7 / 2 == -3 and -7 % 2 == -1
+=== | `^name` | In a pattern, the value that `name` already holds. |
+builds
+same(level: u8, last: u8) = bool {
+    when level {
+        ^last -> true
+        _ -> false
+    }
+}
+
+check same(3, 3)

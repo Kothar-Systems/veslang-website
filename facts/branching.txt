@@ -1,0 +1,60 @@
+=== `when` is the only branch.
+stops V0110
+half(level: u8) = u8 {
+    if level > 4 {
+        2
+    }
+}
+=== Its rows must cover every value and must not overlap, so their order means nothing.
+stops V0301
+part(level: u8) = u8 {
+    when level {
+        0..9 -> 1
+        5..20 -> 2
+        _ -> 3
+    }
+}
+=== `_` covers whatever no other row covers.
+builds
+part(level: u8) = u8 {
+    when level {
+        _ -> 3
+        0..9 -> 1
+    }
+}
+
+check part(5) == 1
+=== `1..9` | A range, both ends included.
+builds
+part(level: u8) = u8 {
+    when level {
+        1..9 -> 1
+        _ -> 0
+    }
+}
+
+check part(9) == 1 and part(10) == 0
+=== `^last` | The value that `last` already holds.
+builds
+same(level: u8, last: u8) = bool {
+    when level {
+        ^last -> true
+        _ -> false
+    }
+}
+
+check same(4, 4) and not same(4, 5)
+=== A guard counts toward coverage when the build can prove its range.
+builds
+part(level: u8) = u8 {
+    when level {
+        low if low < 10 -> 1
+        high if high >= 10 -> 2
+    }
+}
+=== Where it can't, it asks for a `when`.
+stops V0306
+first_of(message: [u8; ..8]) = u8 {
+    [first, ..] = message
+    first
+}

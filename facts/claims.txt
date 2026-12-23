@@ -1,0 +1,30 @@
+=== The build checks every entry, and stops at one that fails, has no effect or stands in the wrong place.
+stops V0423
+level: u8 = 4 $ {
+    cycles 40
+}
+=== | `unroll 4` `tile 8` | The shape of its loops. No target acts on them yet, so they stop the build. |
+stops V0422
+total(list: [u8; 8]) = u32 {
+    for item in list, reduce so_far: u32 = 0 {
+        so_far +| item
+    }
+} $ {
+    unroll 4
+}
+=== | `sealed` | Only the module that declares it builds a value of it. |
+stops V0218
+use Crypto::Ed25519
+
+forged: Ed25519::SigningKey = Ed25519::SigningKey { seed = map(0..31, (_) -> 0) }
+=== | `linear` | Its values can't be copied and must be handed on. |
+stops V0701
+type Guard: record {
+    number: u8
+} $ {
+    linear
+}
+
+lose(take guard: Guard) = none {
+    Log::info("lost")
+}

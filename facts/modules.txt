@@ -1,0 +1,25 @@
+=== `use` names a module and never a single item.
+stops V0204
+use Math::Float32::sine
+
+height(angle: f32) = f32 -> sine(angle)
+=== The library is modules too, such as `DMA`, `Memory`, `Log` and `GPIO`.
+builds
+reactor Lamp {
+    owns led: Pin = Board::led
+
+    on start {
+        GPIO::high(led)
+        Log::info("on")
+    }
+}
+=== A tag above the wrong kind of thing stops the build.
+stops V1301
+@module """
+A number.
+"""
+level: u8 = 4
+=== Ves has no comments.
+stops V0110
+// a level
+level: u8 = 4

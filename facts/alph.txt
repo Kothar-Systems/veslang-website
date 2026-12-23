@@ -1,0 +1,15 @@
+=== The build checks that the list has no circle:
+stops V1703
+use Alph::Recovery
+
+parts: [Recovery::Part; 2] = [
+    Recovery::Part { needs = 2, limit = 3, steady = 10_000, pause = 50, patience = 200 },
+    Recovery::Part { needs = 1, limit = 3, steady = 10_000, pause = 50, patience = 200 },
+]
+
+check Recovery::is_ordered(parts)
+=== Lets 2 to 8 boards share their work with no leader.
+builds
+use Alph::Cluster
+
+check Cluster::size_of(8, 4) > 0

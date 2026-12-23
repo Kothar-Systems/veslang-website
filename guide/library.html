@@ -14,7 +14,7 @@
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../style.css?v=af6aeb5d">
+<link rel="stylesheet" href="../style.css?v=6df3019b">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -46,6 +46,7 @@ height="40"></a>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -132,7 +133,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Type"><code class="s">Pool&lt;T, n&gt;</code></td>
-<td data-in="What it is">A fixed store of <code class="s">n</code> items.</td>
+<td data-in="What it is">A fixed store of <code class="s">n</code> DMA buffers.</td>
 </tr>
 <tr>
 <td data-in="Type"><code class="s">Bounded&lt;T, n&gt;</code></td>
@@ -219,7 +220,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">zip</code> <code class="s">enumerate</code></td>
-<td data-in="What it does">Pair items with another list, or with their index.</td>
+<td data-in="What it does">Pair items with another list, or with their index. They stand after <code class="s">in</code> or inside another call.</td>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">send(port, value)</code></td>
@@ -254,7 +255,19 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">GPIO</code></td>
-<td data-in="Members"><code class="s">high</code> <code class="s">low</code> <code class="s">toggle</code> <code class="s">read</code></td>
+<td data-in="Members"><code class="s">high</code> <code class="s">low</code> <code class="s">toggle</code> <code class="s">read</code> <code class="s">take_interrupt</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">UART</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">send</code> <code class="s">send_text</code> <code class="s">receive</code> <code class="s">listen</code> <code class="s">take_byte</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">I2C</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">read</code> <code class="s">write</code> <code class="s">write_read</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">USBSerial</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">is_open</code> <code class="s">write</code> <code class="s">read</code> on the Pico 2</td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">ADC</code></td>
@@ -274,11 +287,11 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Atomic</code></td>
-<td data-in="Members"><code class="s">add</code> <code class="s">swap</code></td>
+<td data-in="Members"><code class="s">add</code> <code class="s">read_and_add</code> <code class="s">swap</code> <code class="s">read</code> <code class="s">write</code> <code class="s">set_bits</code> <code class="s">keep_bits</code> <code class="s">turn_bits</code></td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">DMA</code></td>
-<td data-in="Members"><code class="s">start</code> <code class="s">abort</code> <code class="s">circular</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">abort</code> <code class="s">circular</code> <code class="s">is_done</code> <code class="s">left</code> <code class="s">halt</code></td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Transform</code></td>
@@ -293,12 +306,28 @@ height="40"></a>
 <td data-in="Members"><code class="s">entry</code> <code class="s">jump</code> <code class="s">halt</code> <code class="s">startup</code></td>
 </tr>
 <tr>
+<td data-in="Module"><code class="s">Checksum</code></td>
+<td data-in="Members"><code class="s">crc8</code> <code class="s">crc16</code> <code class="s">crc32</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Crashlog</code></td>
+<td data-in="Members"><code class="s">send</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Journal</code></td>
+<td data-in="Members"><code class="s">prepare</code></td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">BMP280</code> <code class="s">LIS3DH</code></td>
+<td data-in="Members"><code class="s">start</code> <code class="s">read</code> for a pressure and a motion sensor</td>
+</tr>
+<tr>
 <td data-in="Module"><code class="s">CPU</code></td>
 <td data-in="Members"><code class="s">on_stack</code></td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Linux</code></td>
-<td data-in="Members"><code class="s">write</code> <code class="s">exit</code></td>
+<td data-in="Members"><code class="s">write</code> <code class="s">write_bytes</code> <code class="s">read_input</code> <code class="s">read_file</code> <code class="s">argument</code> <code class="s">time_now</code> <code class="s">exit</code></td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Arm</code>, <code class="s">X86</code></td>
@@ -315,7 +344,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=439135e8" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=a911c76c" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

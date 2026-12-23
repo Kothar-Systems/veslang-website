@@ -1,0 +1,74 @@
+=== A value outside a function always writes its type
+stops V0207
+limit = 1000
+=== `banner` is `limit 1000` in the image.
+prints limit 1000
+limit: u16 = 1000
+banner: text = "limit {limit}"
+
+shown(change out: Stdout) = none -> Linux::write_bytes(out, banner)
+=== `+%` adds and wraps to 0 at the end of the type.
+builds
+next(hits: u32) = u32 -> hits +% 1
+
+check next(4_294_967_295) == 0
+=== Inside a body a name may leave its type off when the value already has one.
+builds
+half(level: u16) = u16 {
+    kept = level
+    kept / 2
+}
+=== `-|` subtracts and stops at the ends of the type
+builds
+less(level: u8) = u8 -> level -| 10
+
+check less(3) == 0
+=== Where nothing gives it a type the build stops with [V0506](errors.html#V0506).
+stops V0506
+one() = u8 {
+    kept = 5
+    kept
+}
+=== `60s` is 60,000,000,000 and no `u32` holds that, so `ticks > 60s` stops the build when `ticks` is a `u32`.
+stops V0501
+is_late(ticks: u32) = bool -> ticks > 60s
+=== Keep a time in a `u64`.
+builds
+is_late(ticks: u64) = bool -> ticks > 60s
+
+check not is_late(60_000_000_000)
+=== A value may leave off `=` when its `$` block says where its bytes come from.
+builds
+var counts: [u32; 8] $ {
+    zeroed
+}
+
+reactor Counter {
+    owns held: [u32; 8] = counts
+
+    on every 1s {
+        held[0] = held[0] +% 1
+    }
+}
+=== A reactor's `var` may also leave off `=` when `on start` sets it.
+builds
+reactor Counter {
+    var count: u32
+
+    on start {
+        count = 5
+    }
+
+    on every 1s {
+        count = count +% 1
+    }
+}
+=== The build checks that nothing reads it first.
+stops V0209
+reactor Counter {
+    var count: u32
+
+    on every 1s {
+        count = count +% 1
+    }
+}

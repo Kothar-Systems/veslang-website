@@ -1,0 +1,71 @@
+=== A reactor can't read the state of another one.
+stops V0510
+reactor One {
+    var count: u8 = 0
+
+    on every 1s {
+        count = count +% 1
+    }
+}
+
+reactor Two {
+    on every 1s {
+        Log::info("{One.count}")
+    }
+}
+=== or you get [V1501](errors.html#V1501).
+stops V1501
+var count: u8 = 0
+
+reactor Counter {
+    on every 1s {
+        count = count +% 1
+    }
+}
+=== `connect` joins an output to an input of the same type.
+stops V1504
+reactor Source {
+    output levels: u8
+
+    on every 10ms {
+        send(levels, 5)
+    }
+}
+
+reactor Sink {
+    var latest: u16 = 0
+    input levels: u16
+
+    on input levels(level) {
+        latest = level
+    }
+}
+
+connect Source.levels -> Sink.levels
+=== A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).
+stops V1502
+var count: u8 = 0
+
+interrupt timer2 {
+    count = count +% 1
+}
+=== A program that writes its flash can't have one yet.
+stops V0427
+type Settings: journal in flash version 1 {
+    limit: u16 = 2000
+}
+
+reactor Governor {
+    owns storage: Region = flash
+    var settings: Settings
+
+    on start {
+        settings = Settings::recover(storage)
+    }
+
+    on every 1s {
+        _ = Settings::commit(settings, storage)
+    } $ {
+        deadline 900ms
+    }
+}

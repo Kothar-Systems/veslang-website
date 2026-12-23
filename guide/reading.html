@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="The brackets, the signs and the rules that surprise people who know other languages.">
+<meta property="og:title" content="Reading Ves, Ves guide">
+<meta property="og:description" content="The brackets, the signs and the rules that surprise people who know other languages.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Reading Ves, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css?v=6df3019b">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="reading.html" aria-current="page">Reading Ves</a>
+<ul><li><a href="#brackets">Brackets</a></li><li><a href="#taking-a-value-apart">Taking a value apart</a></li><li><a href="#signs">Signs</a></li><li><a href="#the-last-line-is-the-result">The last line is the result</a></li><li><a href="#a-small-letter-in-a-row-takes-anything">A small letter in a row takes anything</a></li><li><a href="#rows-have-no-order">Rows have no order</a></li><li><a href="#both-ends-belong-to-a-range">Both ends belong to a range</a></li><li><a href="#a-sum-has-a-range-and-no-type">A sum has a range and no type</a></li><li><a href="#nothing-gets-lost-in-silence">Nothing gets lost in silence</a></li><li><a href="#a-list-is-a-value">A list is a value</a></li><li><a href="#code-that-writes-code">Code that writes code</a></li><li><a href="#what-isn-t-there">What isn't there</a></li></ul></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Built in names</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Reading Ves</h1>
+<p class="about">The brackets, the signs and the rules that surprise people who know other languages.</p>
+<h2 id="brackets"><a href="#brackets">Brackets</a></h2>
+<div class="scroll"><table class="index">
+<thead>
+<tr>
+<th>Bracket</th>
+<th>What it holds</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="s">( )</code></td>
+<td>A fixed group. Each part has a type of its own.</td>
+<td><code class="s">(1, true)</code></td>
+</tr>
+<tr>
+<td><code class="s">[ ]</code></td>
+<td>A list. All items have one type.</td>
+<td><code class="s">[1, 2, 3]</code></td>
+</tr>
+<tr>
+<td><code class="s">{ }</code></td>
+<td>A record, by the names of its fields. It also holds a body.</td>
+<td><code class="s">Point { x = 3, y = 4 }</code></td>
+</tr>
+<tr>
+<td><code class="s">&lt; &gt;</code></td>
+<td>Types and sizes, and nothing else.</td>
+<td><code class="s">Bounded&lt;u8, 16&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">{ }</code> stands for a body when it follows a function, a <code class="s">when</code>, a <code class="s">for</code> or a reaction. After the name of a type it makes a record.</p>
+<h2 id="taking-a-value-apart"><a href="#taking-a-value-apart">Taking a value apart</a></h2>
+<p>Put the same brackets on the left of <code class="s">=</code>, and the parts get names:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Point</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    x<span class="op">:</span> <span class="type">i16</span>
+</span><span class="ln" style="--in: 4">    y<span class="op">:</span> <span class="type">i16</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">sum_of</span><span class="op">(</span>pair<span class="op">:</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">,</span> list<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span><span class="op">,</span> point<span class="op">:</span> <span class="type">Point</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="op">(</span>first<span class="op">,</span> second<span class="op">)</span> <span class="op">=</span> pair
+</span><span class="ln" style="--in: 4">    <span class="op">[</span>head<span class="op">,</span> <span class="op">..</span>rest<span class="op">]</span> <span class="op">=</span> list
+</span><span class="ln" style="--in: 4">    <span class="type">Point</span> <span class="op">{</span> x<span class="op">,</span> y <span class="op">}</span> <span class="op">=</span> point
+</span><span class="ln" style="--in: 4">    first <span class="op">+</span> second <span class="op">+</span> head <span class="op">+</span> <span class="fn">length</span><span class="op">(</span>rest<span class="op">)</span> <span class="op">+</span> x <span class="op">+</span> y
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">sum_of</span><span class="op">(</span><span class="op">(</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">)</span><span class="op">,</span> <span class="op">[</span><span class="num">3</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> <span class="type">Point</span> <span class="op">{</span> x <span class="op">=</span> <span class="num">10</span><span class="op">,</span> y <span class="op">=</span> <span class="num">20</span> <span class="op">}</span><span class="op">)</span> <span class="op">==</span> <span class="num">38</span>
+</span></code></pre></figure>
+<p>This works only when the pattern always fits. A number in it may not fit, so the build stops:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">second_of</span><span class="op">(</span>pair<span class="op">:</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    <span class="op">(</span><span class="num">1</span><span class="op">,</span> x<span class="op">)</span> <span class="op">=</span> pair
+</span><span class="ln" style="--in: 4">    x
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0306">V0306</a>]: this pattern is not proven to match</span></code></pre></div></figure>
+<p>A pattern that may not fit belongs in a <code class="s">when</code>, which says what happens otherwise:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">second_or_zero</span><span class="op">(</span>pair<span class="op">:</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> pair <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">1</span><span class="op">,</span> x<span class="op">)</span> <span class="op">-&gt;</span> x
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">second_or_zero</span><span class="op">(</span><span class="op">(</span><span class="num">1</span><span class="op">,</span> <span class="num">9</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="num">9</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">second_or_zero</span><span class="op">(</span><span class="op">(</span><span class="num">2</span><span class="op">,</span> <span class="num">9</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
+</span></code></pre></figure>
+<p><code class="s">&lt; &gt;</code> never stands in a pattern. A pattern looks at values, and types are settled before the program runs.</p>
+<h2 id="signs"><a href="#signs">Signs</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="You see"><code class="s">f(x: u8) = u16</code></td>
+<td data-in="It means">A function. There's no keyword for one. The type after <code class="s">=</code> is its result.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">-&gt;</code></td>
+<td data-in="It means">A body of one line, or the result of a row in a <code class="s">when</code>.</td>
+</tr>
+<tr>
+<td data-in="You see"><code>type Speed: u16 ? 0..4000</code></td>
+<td data-in="It means"><code class="s">?</code> starts a rule that must hold.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">= u16 ! 0..100</code></td>
+<td data-in="It means"><code class="s">!</code> starts a promise about the result.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">$ { ... }</code></td>
+<td data-in="It means">How the thing above is built and placed, such as its region, its priority or its limits.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">+%</code></td>
+<td data-in="It means">Adds and wraps around at the end of the type.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">+|</code></td>
+<td data-in="It means">Adds and stops at the end of the type.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">_ = f()</code></td>
+<td data-in="It means">Runs <code class="s">f</code> and drops its result on purpose.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">_ -&gt;</code></td>
+<td data-in="It means">The row for everything else.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">^limit</code></td>
+<td data-in="It means">In a row, the value that <code class="s">limit</code> already has.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">..rest</code></td>
+<td data-in="It means">The rest of a list.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">Board::led</code></td>
+<td data-in="It means"><code class="s">led</code> from the module <code class="s">Board</code>.</td>
+</tr>
+<tr>
+<td data-in="You see"><code class="s">~name</code></td>
+<td data-in="It means">In a generator, the code or name that <code class="s">name</code> holds.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-last-line-is-the-result"><a href="#the-last-line-is-the-result">The last line is the result</a></h2>
+<p>A function has no <code class="s">return</code>. Its last line is what it gives back. <code class="s">ret</code> leaves early:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">level_of</span><span class="op">(</span>raw<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> raw <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">5</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    raw
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">level_of</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="num">5</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">level_of</span><span class="op">(</span><span class="num">3</span><span class="op">)</span> <span class="op">==</span> <span class="num">3</span>
+</span></code></pre></figure>
+<p><code class="s">none</code> means "no value". As a type it says that a function gives nothing back, and in a row it says that nothing happens.</p>
+<h2 id="a-small-letter-in-a-row-takes-anything"><a href="#a-small-letter-in-a-row-takes-anything">A small letter in a row takes anything</a></h2>
+<p>A name with a small letter gives a name to whatever comes. To compare with a value you have, put <code class="s">^</code> in front:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">limit<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">10</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">is_limit</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> level <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        ^limit <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">is_limit</span><span class="op">(</span><span class="num">10</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_limit</span><span class="op">(</span><span class="num">3</span><span class="op">)</span>
+</span></code></pre></figure>
+<p>Leave out the <code class="s">^</code> and the build stops with <a href="errors.html#V0202">V0202</a>, since <code class="s">limit</code> is taken. Types and cases start with a capital letter, so <code class="s">Idle -&gt;</code> always means the case.</p>
+<h2 id="rows-have-no-order"><a href="#rows-have-no-order">Rows have no order</a></h2>
+<p>A <code class="s">switch</code> in C or a <code class="s">match</code> in Rust goes from top to bottom, and the first row that fits wins. In Ves two rows that fit the same value stop the build:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">is_known</span><span class="op">(</span>steps<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> code<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>steps<span class="op">,</span> code<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">20</span><span class="op">,</span> <span class="num">4034</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln hit" style="--in: 8">        <span class="op">(</span><span class="num">20</span><span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0301">V0301</a>]: rows overlap, both match (20, 4034)</span><span class="tl">The other row is (20, 4034) on line 3.</span><span class="tl">help: a row made only of names or _ covers the rest</span></code></pre></div></figure>
+<p>Only a row made of <code class="s">_</code> or of names alone takes what the others leave. So look at one thing first, and then at the next:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">is_expected</span><span class="op">(</span>steps<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> code<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> steps <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">20</span> <span class="op">-&gt;</span> <span class="kw">when</span> code <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">4034</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">is_expected</span><span class="op">(</span><span class="num">20</span><span class="op">,</span> <span class="num">4034</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_expected</span><span class="op">(</span><span class="num">20</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span></code></pre></figure>
+<p>You can move the rows around and the program stays the same.</p>
+<h2 id="both-ends-belong-to-a-range"><a href="#both-ends-belong-to-a-range">Both ends belong to a range</a></h2>
+<p><code class="s">0..9</code> is ten numbers, and 9 is one of them. In Rust and Python the end is left out.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">is_digit</span><span class="op">(</span>value<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> value <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">9</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">is_digit</span><span class="op">(</span><span class="num">9</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_digit</span><span class="op">(</span><span class="num">10</span><span class="op">)</span>
+</span></code></pre></figure>
+<h2 id="a-sum-has-a-range-and-no-type"><a href="#a-sum-has-a-range-and-no-type">A sum has a range and no type</a></h2>
+<p>The build works out how large a sum can get. It doesn't guess where you want to keep it, so you say so:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    total <span class="op">=</span> first <span class="op">+</span> second
+</span><span class="ln" style="--in: 4">    total
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0506">V0506</a>]: first + second has no type of its own, so it needs one written</span><span class="tl">first + second is 0..510, from a sum on line 2.</span><span class="tl">help: write total: u16 = first + second</span></code></pre></div></figure>
+<p>With <code class="s">total: u16</code> it builds, and <code class="s">add(200, 100)</code> is 300.</p>
+<h2 id="nothing-gets-lost-in-silence"><a href="#nothing-gets-lost-in-silence">Nothing gets lost in silence</a></h2>
+<p>A result that nobody uses stops the build, and so does a name that nobody reads (<a href="errors.html#V0214">V0214</a>):</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">twice</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> level <span class="op">*</span> <span class="num">2</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">run</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    <span class="fn">twice</span><span class="op">(</span><span class="num">4</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: _ = drops a result on purpose</span></code></pre></div></figure>
+<h2 id="a-list-is-a-value"><a href="#a-list-is-a-value">A list is a value</a></h2>
+<p><code class="s">=</code> copies a list. A change to the copy leaves the first one alone:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    first<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> second <span class="op">=</span> first
+</span><span class="ln" style="--in: 4">    second<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">9</span>
+</span><span class="ln" style="--in: 4">    first<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">==</span> <span class="num">1</span>
+</span></code></pre></figure>
+<p>A function that changes what you hand it says <code class="s">change</code> before the name, and you see it in its first line.</p>
+<h2 id="code-that-writes-code"><a href="#code-that-writes-code">Code that writes code</a></h2>
+<p>A generator is a function that gives back code. This one writes a function that logs every field of a record:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Reading</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    warmth<span class="op">:</span> <span class="type">i32</span>
+</span><span class="ln" style="--in: 4">    pressure<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">make_dump</span><span class="op">(</span>function_name<span class="op">:</span> <span class="type">name</span><span class="op">,</span> shape<span class="op">:</span> <span class="kw">type</span><span class="op">)</span> <span class="op">=</span> <span class="type">code</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">quote</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">~</span><span class="fn">function_name</span><span class="op">(</span>value<span class="op">:</span> <span class="op">~</span>shape<span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="op">~</span><span class="op">(</span><span class="fn">map</span><span class="op">(</span><span class="fn">fields</span><span class="op">(</span>shape<span class="op">)</span><span class="op">,</span> <span class="op">(</span>field<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">quote</span> <span class="op">{</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"~field = </span><span class="hole">{value.~field}</span><span class="str">"</span><span class="op">)</span> <span class="op">}</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="op">~</span><span class="fn">make_dump</span><span class="op">(</span>dump_reading<span class="op">,</span> <span class="type">Reading</span><span class="op">)</span>
+</span></code></pre></figure>
+<ul>
+<li><code class="s">quote { }</code> holds code and doesn't run it.</li>
+<li><code class="s">~</code> puts something into that code: the name <code class="s">dump_reading</code>, the type <code class="s">Reading</code>, or a field.</li>
+<li><code class="s">fields(shape)</code> is the list of the record's fields, so <code class="s">map</code> writes one line for each.</li>
+<li>The last line runs the generator during the build.</li>
+</ul>
+<p>This is what it writes. You find it in <code class="s">build/gen</code>:</p>
+<figure class="code"><figcaption>build/gen/part_1.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">dump_reading</span><span class="op">(</span>value<span class="op">:</span> <span class="type">Reading</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"warmth = </span><span class="hole">{value.warmth}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"pressure = </span><span class="hole">{value.pressure}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Add a field to <code class="s">Reading</code>, and the next build logs it too. <a href="build-time.html">Build time</a> has more.</p>
+<h2 id="what-isn-t-there"><a href="#what-isn-t-there">What isn't there</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You may look for</th>
+<th>In Ves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="You may look for"><code class="s">if</code> and <code class="s">else</code></td>
+<td data-in="In Ves"><code class="s">when</code>, with a row for <code class="s">true</code> and one for <code class="s">false</code>.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">while</code></td>
+<td data-in="In Ves"><code class="s">for</code> with a limit, or <code class="s">wait</code> for hardware.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">null</code></td>
+<td data-in="In Ves"><code class="s">Maybe&lt;T&gt;</code>, which is <code class="s">Some(value)</code> or <code class="s">Nothing</code>.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">//</code> comments</td>
+<td data-in="In Ves">A <a href="modules.html">documentation block</a> above the item.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">0b1010</code></td>
+<td data-in="In Ves"><code class="s">0xA</code></td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">x += 1</code></td>
+<td data-in="In Ves"><code class="s">x = x +% 1</code> or <code class="s">x = x +| 1</code>, so the reader sees what happens at the end.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">pair.0</code></td>
+<td data-in="In Ves"><code class="s">(first, second) = pair</code></td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">1 &lt; x &lt; 5</code></td>
+<td data-in="In Ves"><code class="s">1 &lt; x and x &lt; 5</code></td>
+</tr>
+</tbody>
+</table></div>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="best.html"><span>Previous</span>Best features</a>
+<a class="next" href="first-program.html"><span>Next</span>A first program</a>
+</nav>
+</main>
+</div>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=a911c76c" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

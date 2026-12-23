@@ -1,0 +1,18 @@
+=== Until something checks them they can't be an index, a size or the subject of a branch.
+stops V1104
+is_zero(byte: untrusted u8) = bool {
+    when byte {
+        0 -> true
+        _ -> false
+    }
+}
+=== A `secret` value never decides a branch, an index or an early exit
+stops V1102
+table: [u8; 4] = [1, 2, 3, 4]
+
+type Slot: usize ? 0..3
+
+lookup(slot: secret Slot) = u8 -> table[slot]
+=== `declassify` is the one way out of `secret`
+stops V1102
+leak(key: secret u8) = u8 -> key

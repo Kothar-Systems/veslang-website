@@ -1,0 +1,70 @@
+=== `1..7` is the list of numbers from 1 to 7, both ends included.
+builds
+check sum(map(1..7, (item) -> item as u8)) == 28
+=== The library has `map`, `each`, `reduce`, `keep`, `find`, `any`, `all`, `count`, `sum`, `min`, `max`, `zip` and `enumerate`.
+builds
+list: [u8; 4] = [4, 1, 3, 2]
+
+all_of_them() = u32 {
+    each(list, (item) -> Log::info("{item}"))
+    doubled: [u8; 4] = map(list, (item) -> item / 2)
+    total: u32 = reduce(list, 0 as u32, (so_far, item) -> so_far +| item)
+    large: Bounded<u8, 4> = keep(list, (item) -> item > 2)
+    found: bool = any(list, (item) -> item == 3) and all(list, (item) -> item > 0)
+    when find(list, (item) -> item == 9) {
+        Some(_) -> ret 0
+        Nothing -> none
+    }
+
+    when found {
+        true -> none
+        false -> ret 0
+    }
+
+    size: u32 = length(large) + count(zip(list, doubled), ((item, half)) -> item >= half) + count(enumerate(list), ((at, _)) -> at < 9)
+    ends: u32 = min(list) + max(list) + count(list, (item) -> item > 1) + clamp(sum(list), u8)
+    total +| size +| ends
+}
+
+check all_of_them() == 38
+=== `for item in list, collect { }` | An array of the values of the body.
+builds
+doubled(list: [u8; 3]) = [u16; 3] {
+    for item in list, collect {
+        item * 2
+    }
+}
+
+check doubled([1, 2, 3])[2] == 6
+=== The call must be the last thing the function does
+stops V0804
+sum_to(left: u32) = u32 {
+    when left {
+        0 -> 0
+        _ -> 1 +% sum_to(left - 1)
+    }
+} $ {
+    decreases left
+}
+=== Without `decreases` the build stops with [V0801](errors.html#V0801).
+stops V0801
+count_down(left: u32) = u32 {
+    when left {
+        0 -> 0
+        _ -> count_down(left - 1)
+    }
+}
+=== `wait` polls a condition for at most a given number of cycles.
+builds
+read(change usart: USART in On) = u8 {
+    when wait usart.status.received within 1000 cycles {
+        Done -> validate(usart.data)
+        Late -> 0
+    }
+}
+=== `zip` and `enumerate` stand only where a list goes: after `in`, or inside the call of another one.
+stops V0201
+pairs_of(one: [u8; 3], two: [u8; 3]) = usize {
+    pairs: [(u8, u8); 3] = zip(one, two)
+    length(pairs)
+}

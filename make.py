@@ -510,7 +510,7 @@ def chapter(name):
         "</table>", "</table></div>"
     )
     body = re.sub(
-        r"<table>(?=\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>Chapter</th>\s*</tr>)",
+        r"<table>(?=\s*<thead>\s*<tr>(?:(?!</tr>).)*<th>(?:Chapter|Example)</th>\s*</tr>)",
         '<table class="index">', body, flags=re.S,
     )
     body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)

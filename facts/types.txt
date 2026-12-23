@@ -1,0 +1,82 @@
+=== Types start with a capital letter.
+stops V0112
+type speed: u16
+=== A bare range means the value lies in it, and any other rule calls the value `value`.
+stops V0412
+type Even: u16 ? value % 2 == 0
+
+odd: Even = 3
+=== `Speed::low` and `Speed::high` give the ends of the range.
+builds
+type Speed: u16 ? 5..4000
+
+check Speed::low == 5 and Speed::high == 4000
+=== A field of a record can carry a rule in place, as `count: u8 ? 0..4`.
+builds
+type Shelf: record {
+    count: u8 ? 0..4
+}
+=== A `var` and a parameter can't, so give their type a name first.
+stops V0110
+keep(count: u8 ? 0..4) = u8 -> count
+=== A case carries at most one value, and a case that needs several carries a record.
+stops V0110
+type Command: choice -> u8 {
+    Move: u8, u8
+}
+=== The build checks that the ranges do not overlap and that together they cover the rule.
+stops V0303
+type Celsius: choice ? -40..125 -> i16 {
+    Cold ? -40..-22
+    Normal ? -20..85
+    Hot ? 86..125
+}
+=== A record is built with its name and every field.
+stops V0210
+type Point: record {
+    x: i16
+    y: i16
+}
+
+here: Point = Point { x = 3 }
+=== Its rule may tie the fields together.
+stops V0412
+type Window: record {
+    low: u8
+    high: u8
+} ? low <= high
+
+turned: Window = Window { low = 9, high = 3 }
+=== A field may still name a type of its own.
+builds
+type Pixel: record of u8 {
+    red
+    depth: u16
+}
+
+deep: Pixel = Pixel { red = 1, depth = 60_000 }
+=== `[T; ..n]` is a view of at most `n` items, which a function can take and `length` can count.
+builds
+count_of(list: [u8; ..8]) = usize -> length(list)
+
+check count_of([1, 2, 3]) == 3
+=== A view is lent for one call and never stored.
+stops V0806
+type Kept: record {
+    list: [u8; ..8]
+}
+=== A pattern takes it apart.
+stops V0110
+second(pair: (u8, u8)) = u8 -> pair.1
+=== An array of zeros is `map(0..63, (_) -> 0)`.
+builds
+zeros: [u8; 64] = map(0..63, (_) -> 0)
+
+check zeros[63] == 0
+=== and the caller's `when` must answer `Nothing`.
+stops V0302
+place_of(list: [u8; 4]) = u8 {
+    when find(list, (item) -> item == 3) {
+        Some(item) -> item
+    }
+}

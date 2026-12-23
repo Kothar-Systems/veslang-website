@@ -1,0 +1,28 @@
+=== `m per s` divides one unit by another.
+builds
+unit m
+unit s
+
+pace(way: fixed32 of m, time: fixed32 of s) = fixed32 of m per s ? time > 0 {
+    clamp(way / time, fixed32 of m per s)
+}
+=== `from_rows` takes only a rotation.
+stops V0410
+frame sensor
+frame body
+
+mount: Transform<sensor, body> = Transform::from_rows([
+    [0.0, 1.0, 0.0],
+    [1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0],
+])
+=== NaN and infinity lie outside every range, so an `Angle` is always a number.
+stops V0508
+type Angle: f32 ? -180.0..180.0
+
+angle_of(raw: u32) = Angle -> bits(raw, f32)
+=== A sum of fractions gives a `fixed32`, and `clamp` brings it back.
+builds
+both(one: fraction16, two: fraction16) = fraction16 -> clamp(one + two, fraction16)
+
+check both(0.75, 0.5) > 0.99

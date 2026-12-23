@@ -1,0 +1,14 @@
+=== From that line the name `frame` is gone.
+stops V1001
+type Frame: dma [u8; 64] $ {
+    region sram
+}
+
+fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
+    token = DMA::start(channel, frame, ref usart.data, 5)
+    size = length(frame)
+    when wait token within 2000 cycles {
+        Done(bytes) -> bytes
+        Late -> DMA::abort(token)
+    }
+}

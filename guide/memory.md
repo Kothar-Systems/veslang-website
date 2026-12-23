@@ -12,7 +12,7 @@ One early `return` in C and the light stays on.
 
 ## Pools
 
-A pool holds a fixed number of items.
+A pool holds a fixed number of buffers for [DMA](dma.html).
 
 ```ves
 type Frame: dma [u8; 64] $ {

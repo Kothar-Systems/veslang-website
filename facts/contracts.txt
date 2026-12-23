@@ -1,0 +1,68 @@
+=== `?` on a function is a rule on its parameters. It holds at every call.
+stops V0413
+gap(low: u8, high: u8) = u8 ? low <= high -> high - low
+
+check gap(5, 3) == 0
+=== A call the build can't prove stops too.
+stops V0414
+gap(low: u8, high: u8) = u8 ? low <= high -> high - low
+
+any_gap(low: u8, high: u8) = u8 {
+    gap(low, high)
+} $ {
+    public
+}
+=== A function without `public` passes the rule on to its own callers
+builds
+gap(low: u8, high: u8) = u8 ? low <= high -> high - low
+
+any_gap(low: u8, high: u8) = u8 -> gap(low, high)
+
+check any_gap(3, 5) == 2
+=== Splitting on the value supplies the proof:
+builds
+gap(low: u8, high: u8) = u8 ? low <= high -> high - low
+
+any_gap(low: u8, high: u8) = u8 {
+    when low <= high {
+        true -> gap(low, high)
+        false -> 0
+    }
+} $ {
+    public
+}
+=== Callers may rely on it, and the build checks it against the body.
+stops V0411; Contracts
+level_of(raw: u8) = u8 ! 0..100 {
+    raw
+} $ {
+    public
+}
+=== An entry with no effect is an error.
+stops V0423
+half(level: u8) = u8 {
+    level / 2
+} $ {
+    priority 2
+}
+=== and the build stops when the function goes over one.
+stops V0420; Timing
+share(total: u32, parts: u32) = u32 ? parts > 0 {
+    total / parts
+} $ {
+    public
+    cycles 2
+}
+=== The build checks it at the `Contracts` [level](proofs.html) and above.
+builds; Errors
+type Speed: u16 ? 0..4000
+
+reactor Motor {
+    var target: Speed = 0
+    input requests: u16
+    ? target <= 3000
+
+    on input requests(request) {
+        target = clamp(request, Speed)
+    }
+}

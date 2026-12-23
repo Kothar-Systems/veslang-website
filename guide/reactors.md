@@ -124,7 +124,7 @@ reactor Sink {
 connect Source.levels -> Sink.levels
 ```
 
-`connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508). Reading another reactor's state directly stops the build with [V1501](errors.html#V1501).
+`connect` joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with [V1508](errors.html#V1508). A reactor can't read the state of another one. Its name is no value outside, so that stops the build too. A `var` outside every reactor belongs to the one that `owns` it, or you get [V1501](errors.html#V1501).
 
 An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with [V1508](errors.html#V1508) until the reader says what happens to a value that finds the port full. `overrun latest` keeps the newest, `overrun drop` keeps the oldest, and `overrun fault` restarts the reader:
 
@@ -192,7 +192,7 @@ Deadlines, from the trigger to the end
     73  the interrupt of the clock
 ```
 
-Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. In a program that writes its flash, an interrupt or an urgent timer can't have one. The time a failed check takes isn't counted.
+Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 

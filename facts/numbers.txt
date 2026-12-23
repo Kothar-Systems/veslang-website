@@ -1,0 +1,67 @@
+=== A `u8` plus a `u8` is 0..510.
+builds
+add(first: u8, second: u8) = u16 ! 0..510 -> first + second
+=== A `u8` minus a `u8` is -255..255.
+builds
+gap(first: u8, second: u8) = i16 ! -255..255 -> first - second
+=== with `200..1000` it turns 100 into 901.
+builds
+type Slot: u16 ? 200..1000
+
+check wrap(100, Slot) == 901
+=== `clamp(x, T)` | Limits `x` to the range of `T`.
+builds
+type Slot: u16 ? 200..1000
+
+check clamp(100, Slot) == 200
+check clamp(5000, Slot) == 1000
+=== `bits(x, T)` | Reads the same bits as a type of the same width.
+stops V0510
+half(level: u16) = u8 -> bits(level, u8)
+=== A `Speed` goes into an `i16` as it is, because 0..4000 fits.
+builds
+type Speed: u16 ? 0..4000
+
+plain(speed: Speed) = i16 -> speed
+=== or at the ends of its range rule when it has one.
+builds
+type Percent: u8 ? 0..100
+
+more(level: Percent) = Percent -> level +| 30
+
+check more(90) == 100
+=== The result has the type of the left side, and both sides must have the same sign.
+stops V0509
+mixed(first: u8, second: i8) = u8 -> first +% second
+=== At the `Errors` [proof level](proofs.html) and above, a divisor that may be zero stops the build.
+stops V0414
+share(total: u32, parts: u32) = u32 {
+    total / parts
+} $ {
+    public
+}
+=== `>>` on a signed value keeps the sign.
+builds
+quarter(level: i16) = i16 -> level >> 2
+
+check quarter(-8) == -2
+=== `<<` drops the bits it shifts out.
+builds
+up(level: u8) = u8 -> level << 1
+
+check up(0x81) == 2
+=== `and` and `or` also need parentheses when they meet.
+stops V0505
+any_of(first: bool, second: bool, third: bool) = bool -> first or second and third
+=== `x as T` | Checks that `x` fits. At the `Errors` [proof level](proofs.html) and above, the build stops when it can't prove that.
+stops V0508
+small(level: u16) = u8 -> level as u8
+=== At `Flow` the program checks it as it runs, and faults if it doesn't fit.
+builds; Flow
+small(level: u16) = u8 -> level as u8
+=== `fraction16` `fraction32` | From -1 up to 1.
+stops V0501
+whole: fraction16 = 1.0
+=== `fixed32` | 16 bits before the point and 16 after.
+builds
+check bits(1.0 as fixed32, i32) == 65_536

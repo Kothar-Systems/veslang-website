@@ -14,7 +14,7 @@
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../style.css?v=af6aeb5d">
+<link rel="stylesheet" href="../style.css?v=6df3019b">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -46,6 +46,7 @@ height="40"></a>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -165,7 +166,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Type"><code class="s">f32</code> <code class="s">f64</code></td>
-<td data-in="Holds">Floats, run on the chip's FPU.</td>
+<td data-in="Holds">Floats, with the same bits on every processor.</td>
 </tr>
 <tr>
 <td data-in="Type"><code class="s">bool</code></td>
@@ -173,6 +174,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
+<p>x86-64 and 64 bit RISC-V work out floats on their float unit. The Feather, the Pico 2 and 32 bit RISC-V do so for <code class="s">f32</code>. The rest is worked out in whole numbers so far, which takes longer and gives the same bits.</p>
 <h2 id="every-result-has-a-range"><a href="#every-result-has-a-range">Every result has a range</a></h2>
 <p>The build knows the lowest and highest value of every expression. A <code class="s">u8</code> plus a <code class="s">u8</code> is 0..510. A <code class="s">u8</code> minus a <code class="s">u8</code> is -255..255. A value must fit where it goes.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> first <span class="op">+</span> second
@@ -274,7 +276,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=439135e8" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=a911c76c" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

@@ -1,0 +1,30 @@
+=== No division by zero, no index out of range, no conversion that may fail, and every `?` rule at a call.
+stops V0413
+third(list: [u8; ..8]) = u8 {
+    list[2]
+}
+
+check third([1, 2]) == 0
+=== Every `!` promise and every rule on the state of a reactor.
+builds; Errors
+level_of(raw: u8) = u8 ! 0..100 {
+    raw
+} $ {
+    public
+}
+=== The build can't follow every test joined by `or`, so it refuses some programs that are right.
+stops V0502
+share(one: u8, two: u8) = u8 ? one != 0 or two != 0 -> 100 / (one | two)
+
+check share(0, 4) == 25
+=== Split the test into a `when` with a row for each side, and it can.
+builds
+share(one: u8, two: u8) = u8 {
+    when one {
+        0 -> when two {
+            0 -> 0
+            _ -> 100 / two
+        }
+        _ -> 100 / one
+    }
+}

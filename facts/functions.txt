@@ -1,0 +1,79 @@
+=== `ret` leaves early.
+builds
+level_of(raw: u8) = u8 {
+    when raw {
+        0 -> ret 5
+        _ -> none
+    }
+
+    raw
+}
+
+check level_of(0) == 5
+=== `never` means it does not return.
+builds
+halt() = never {
+    for _ in 1..3 {
+        Log::info("stop")
+    }
+
+    Linux::exit(1)
+}
+=== Gets its own copy, which it may change.
+builds
+grow(copy level: u8) = u8 {
+    level = level +| 1
+    level
+}
+
+kept() = u8 {
+    start: u8 = 4
+    _ = grow(start)
+    start
+}
+
+check kept() == 4
+=== Updates the caller's value in place.
+builds
+grow(change level: u8) = none {
+    level = level +| 1
+}
+
+grown() = u8 {
+    var start: u8 = 4
+    grow(start)
+    start
+}
+
+check grown() == 5
+=== There are no default arguments, no named arguments and no overloading.
+stops V0202
+half(level: u8) = u8 -> level / 2
+
+half(level: u16) = u16 -> level / 2
+=== A dot only reads a field, so Ves has no methods.
+stops V0114
+half(level: u8) = u8 -> level / 2
+
+run(level: u8) = u8 -> level.half()
+=== It can't be stored, returned or called through a variable
+stops V0510
+half(level: u8) = u8 -> level / 2
+
+run(level: u8) = u8 {
+    held = half
+    held(level)
+}
+=== A function argument is always inlined.
+builds
+apply(level: u8, change_it: (u8) -> u8) = u8 -> change_it(level)
+
+check apply(4, (level) -> level / 2) == 2
+=== so a function that logs is still pure.
+builds
+half(level: u8) = u8 {
+    Log::info("level {level}")
+    level / 2
+}
+
+check half(8) == 4

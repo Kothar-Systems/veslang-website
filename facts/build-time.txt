@@ -1,0 +1,32 @@
+=== A false one stops it.
+stops V1703
+check 1 + 1 == 3
+=== `top_limit` is 3600 in the image.
+builds
+type Percent: u8 ? 0..100
+
+limit_for(percent: Percent) = u16 {
+    percent * 40
+} $ {
+    consteval
+}
+
+top_limit: u16 = limit_for(90)
+
+check top_limit == 3600
+=== a call with a value known only at run time stops the build.
+stops V1704
+type Percent: u8 ? 0..100
+
+limit_for(percent: Percent) = u16 {
+    percent * 40
+} $ {
+    consteval
+}
+
+later(percent: Percent) = u16 -> limit_for(percent)
+=== A `Percent` has 101 values, so the build tries them all.
+stops V1703
+type Percent: u8 ? 0..100
+
+check for every level: Percent { level != 77 }

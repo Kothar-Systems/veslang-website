@@ -14,7 +14,7 @@
 <link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../style.css?v=af6aeb5d">
+<link rel="stylesheet" href="../style.css?v=6df3019b">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -46,6 +46,7 @@ height="40"></a>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -298,7 +299,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
-<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
+<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. A reactor can't read the state of another one. Its name is no value outside, so that stops the build too. A <code class="s">var</code> outside every reactor belongs to the one that <code class="s">owns</code> it, or you get <a href="errors.html#V1501">V1501</a>.</p>
 <p>An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with <a href="errors.html#V1508">V1508</a> until the reader says what happens to a value that finds the port full. <code class="s">overrun latest</code> keeps the newest, <code class="s">overrun drop</code> keeps the oldest, and <code class="s">overrun fault</code> restarts the reader:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
@@ -354,7 +355,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    168  a round of the schedule that moves the time on
 </span><span class="ln" style="--in: 4">    73  the interrupt of the clock
 </span></code></pre></figure>
-<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. In a program that writes its flash, an interrupt or an urgent timer can't have one. The time a failed check takes isn't counted.</p>
+<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
@@ -411,7 +412,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=439135e8" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=a911c76c" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

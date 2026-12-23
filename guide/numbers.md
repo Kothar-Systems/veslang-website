@@ -17,8 +17,10 @@ A counter in C runs past the end of its type and comes out negative. Nothing war
 | `usize` `isize` | As wide as an address of the chip. Sizes, counts and indexes are `usize`. |
 | `fraction16` `fraction32` | From -1 up to 1. |
 | `fixed32` | 16 bits before the point and 16 after. |
-| `f32` `f64` | Floats, run on the chip's FPU. |
+| `f32` `f64` | Floats, with the same bits on every processor. |
 | `bool` | `true` or `false`. |
+
+x86-64 and 64 bit RISC-V work out floats on their float unit. The Feather, the Pico 2 and 32 bit RISC-V do so for `f32`. The rest is worked out in whole numbers so far, which takes longer and gives the same bits.
 
 ## Every result has a range
 

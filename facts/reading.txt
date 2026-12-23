@@ -1,0 +1,55 @@
+=== `< >` never stands in a pattern.
+stops V0110
+size_of(list: Bounded<u8, 4>) = u8 {
+    <u8, 4> = list
+    4
+}
+=== Leave out the `^` and the build stops with [V0202](errors.html#V0202), since `limit` is taken.
+stops V0202
+limit: u8 = 10
+
+is_limit(level: u8) = bool {
+    when level {
+        limit -> true
+        _ -> false
+    }
+}
+=== and so does a name that nobody reads ([V0214](errors.html#V0214)):
+stops V0214
+three(level: u8) = u8 {
+    kept = level
+    3
+}
+=== You can move the rows around and the program stays the same.
+builds
+part(level: u8) = u8 {
+    when level {
+        _ -> 3
+        10..20 -> 2
+        0..9 -> 1
+    }
+}
+
+check part(5) == 1 and part(15) == 2 and part(99) == 3
+=== and `add(200, 100)` is 300.
+builds
+add(first: u8, second: u8) = u16 {
+    total: u16 = first + second
+    total
+}
+
+check add(200, 100) == 300
+=== | `0b1010` | `0xA` |
+stops V0102
+mask: u8 = 0b1010
+=== | `pair.0` | `(first, second) = pair` |
+stops V0110
+first_of(pair: (u8, u8)) = u8 -> pair.0
+=== | `1 < x < 5` | `1 < x and x < 5` |
+stops V0110
+between(x: u8) = bool -> 1 < x < 5
+=== | `x += 1` |
+stops V0110
+grow(change x: u8) = none {
+    x += 1
+}

@@ -167,7 +167,7 @@ def chapter(path):
             place = named.group(1)
             source = (ROOT / place if "/" in place else ROOT / "programs" / place).read_text()
             source = source.rstrip("\n")
-        if not source.strip():
+        if not source.strip() or " shown" in options:
             continue
         if "title=build.ves" in options:
             sample = "hex.ves" if "LinuxX86_64" in source else "blinky.ves"
