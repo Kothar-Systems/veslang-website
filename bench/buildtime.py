@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Times the build of the twelve jobs for x86-64 with six compilers and writes buildtime.json.
-
-usage: VES=/path/to/ves python3 bench/buildtime.py EMPTY_FOLDER
-
-The compilers take turns, so other programs on the computer slow each of them alike. Each time is
-processor time, the best of three rounds.
-"""
+"""VES=ves python3 bench/buildtime.py EMPTY_FOLDER times six compilers, in processor seconds."""
 
 import json
 import pathlib
@@ -22,6 +16,7 @@ MODES = ("GCC -O2", "Clang -O2", "opt-level=3", "GNAT -O2")
 
 def spent():
     use = resource.getrusage(resource.RUSAGE_CHILDREN)
+
     return use.ru_utime + use.ru_stime
 
 
@@ -48,6 +43,7 @@ def main():
     ]
     kinds = [kind for kind in run.KINDS if kind[1] in MODES]
     times = {}
+
     for turn in range(3):
         work = base / f"round-{turn}"
         work.mkdir(parents=True)
@@ -56,10 +52,12 @@ def main():
         before = spent()
         build_ves(folders)
         times.setdefault("Ves", []).append(spent() - before)
+
         for kind in kinds:
             before = spent()
             build_others(work, kind)
             times.setdefault(f"{kind[0]} {kind[1]}", []).append(spent() - before)
+
     found = {name: round(min(held), 3) for name, held in times.items()}
     (HERE / "buildtime.json").write_text(json.dumps(found) + "\n")
     print(found)

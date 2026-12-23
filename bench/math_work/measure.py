@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Counts the instructions of each f32 function on an emulated Cortex-M4 and fills math.json.
-
-usage: VES=/path/to/ves python3 bench/math_work/measure.py EMPTY_FOLDER
-
-Ves and newlib get the same 1,000 random inputs. The cost of the same loop without the function is
-taken off.
-"""
+"""VES=ves python3 bench/math_work/measure.py EMPTY_FOLDER counts the f32 functions."""
 
 import json
 import os
@@ -63,24 +57,30 @@ FUNCTIONS = {
 
 
 def run(command):
-    done = subprocess.run([str(x) for x in command], capture_output=True, text=True)
+    done = subprocess.run([str(part) for part in command], capture_output=True, text=True)
+
     if done.returncode:
         sys.exit(f"{command[0]}: {(done.stdout + done.stderr)[:1500]}")
+
     return done.stdout
 
 
 def spent(program):
     note = program.with_suffix(".trace")
     run([*EMULATOR, note, program])
+
     with open(note) as lines:
         count = sum(1 for line in lines if line.startswith("Trace"))
+
     note.unlink()
+
     return count
 
 
 def mean(build):
     """The mean instructions of a call, without those of the loop."""
     of_loop, of_all = (spent(build(MANY, on)) - spent(build(FEW, on)) for on in (False, True))
+
     return round((of_all - of_loop) / (MANY - FEW), 2)
 
 
@@ -92,13 +92,16 @@ def ves(folder, name):
         (place / "src").mkdir(parents=True)
         (place / "build.ves").write_text(BUILD)
         text = (HERE / "main.ves").read_text()
+
         for mark, value in {
             "LOW": SMALL, "HIGH": high, "SIGNS": "0x80000000" if both else "0",
             "COUNT": str(count), "RULE": rule, "CALL": f"Float32::{name}(x)" if called else "x",
         }.items():
             text = text.replace(mark, value)
+
         (place / "src" / "main.ves").write_text(text)
         run([VES, "build", place])
+
         return place / "build" / "program"
 
     return mean(build)
@@ -113,6 +116,7 @@ def newlib(folder, name, call, mode):
         body = call.replace("sqrtf", "sqrtf(x)") if call.startswith("1/") else f"{call}(x)"
         given.append(f"-DCALL={body.replace('1/', '1.0f / ') if called else 'x'}")
         run([*ARM, *UNITS[mode], *given, HERE / "main.c", *LINK, "-o", out])
+
         return out
 
     return mean(build)
@@ -126,15 +130,19 @@ def main():
 
     def count(row):
         name = row["job"].removesuffix("-f32").replace("-", "_")
+
         if row["language"] == "Ves":
             return ves(folder, name)
+
         return newlib(folder, name, row["call"], row["mode"])
 
     counted = [row for row in rows if "instructions" in row]
+
     with ThreadPoolExecutor(2) as pool:
         for row, found in zip(counted, pool.map(count, counted)):
             print(f"{row['job']:28}{row['mode'][-14:]:16}{row['instructions']:9}{found:9}")
             row["instructions"] = found
+
     page.write_text(json.dumps(rows, indent=1) + "\n")
 
 

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Measures the size of the version 6 compiler, of its library and of a hello program.
-
-usage: VES=/path/to/ves python3 bench/version6_sizes.py WORK
-"""
+"""VES=ves python3 bench/version6_sizes.py WORK measures the compiler and a hello program."""
 
 import json
 import os
@@ -27,8 +24,10 @@ def folder_for(work, name, files):
     folder = work / name
     (folder / "src").mkdir(parents=True, exist_ok=True)
     (folder / "build.ves").write_text(BUILD % "LinuxX86_64")
+
     for file, text in files.items():
         (folder / "src" / file).write_text(text)
+
     return folder
 
 
@@ -40,9 +39,9 @@ def main():
     assert said == "Hello\n", said
     beside = pathlib.Path(VES).resolve().parent.parent
     files = [
-        f.stat().st_size
+        source.stat().st_size
         for name in ("core", "stdlib", "targets", "boards", "chips")
-        for f in (beside / name).rglob("*.ves")
+        for source in (beside / name).rglob("*.ves")
     ]
     found = {
         "compiler": pathlib.Path(VES).stat().st_size,

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Asks the build what library calls cost at most on an STM32F405 and writes library_cost.json.
-
-usage: VES=/path/to/ves python3 bench/library_cost/measure.py EMPTY_FOLDER
-
-Each call stands in a function whose limit is too low. The build then names the true one. The
-program is built once for cycles and once for bytes of stack.
-"""
+"""VES=ves python3 bench/library_cost/measure.py EMPTY_FOLDER writes library_cost.json."""
 
 import json
 import os
@@ -42,11 +36,15 @@ def ask(base, limit):
     done = subprocess.run([VES, "build", folder, "all"], capture_output=True, text=True)
     said = done.stdout + done.stderr
     found = {name: int(count.replace(",", "")) for name, count in SAID.findall(said)}
+
     if limit == "stack":
         found = {name: found.get(name, 0) for name in NAMES}
+
     missing = [name for name in NAMES if name not in found]
+
     if missing:
         sys.exit(f"{limit}: nothing said about {', '.join(missing)}\n{said[:1500]}")
+
     return found
 
 
@@ -58,6 +56,7 @@ def main():
         for name, (call, about) in NAMES.items()
     ]
     (HERE.parent / "library_cost.json").write_text(json.dumps(rows, indent=1) + "\n")
+
     for row in rows:
         print(row)
 

@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Judges angle_of and atan2f with MPFR, counts their instructions and writes angle_of.json.
-
-usage: VES=/path/to/ves python3 bench/angle_of/measure.py EMPTY_FOLDER
-
-The same million pairs go to Ves and glibc on x86-64, and to Ves and newlib on an emulated
-Cortex-M4. The cost of the loop around the call is taken off.
-"""
+"""VES=ves python3 bench/angle_of/measure.py EMPTY_FOLDER judges and counts angle_of."""
 
 import json
 import os
@@ -29,9 +23,16 @@ BUILD = """build: Project = Project {
 
 
 def run(command, given=None):
-    done = subprocess.run([str(x) for x in command], input=given, capture_output=True, text=True)
+    done = subprocess.run(
+        [str(part) for part in command],
+        input=given,
+        capture_output=True,
+        text=True,
+    )
+
     if done.returncode:
         sys.exit(f"{command[0]}: {(done.stdout + done.stderr)[:1500]}")
+
     return done.stdout
 
 
@@ -43,6 +44,7 @@ def build_ves(folder, target, calls, count, shown):
     text = (HERE / "six.ves").read_text().replace("COUNT", str(count)).replace("CALL", call)
     (place / "src" / "main.ves").write_text(text.replace("SHOWN", str(shown).lower()))
     run([VES, "build", place])
+
     return place / "build" / "program"
 
 
@@ -50,15 +52,19 @@ def build_c(folder, flags, calls, count, shown):
     out = folder / f"c-{len(flags)}-{calls}-{count}-{shown}"
     given = [f"-DCOUNT={count}", f"-DCALLS={int(calls)}", *(["-DSHOW"] if shown else [])]
     run([*ARM, *flags, *given, HERE / "main.c", *LINK, "-o", out])
+
     return out
 
 
 def spent(program, folder):
     note = folder / "trace"
     run([*EMULATOR, "-one-insn-per-tb", "-d", "nochain,exec", "-D", note, program])
+
     with open(note) as lines:
         count = sum(1 for line in lines if line.startswith("Trace"))
+
     note.unlink()
+
     return count
 
 
@@ -69,6 +75,7 @@ def cost(folder, build, kind):
         - spent(build(folder, kind, calls, FEW, False), folder)
         for calls in (False, True)
     )
+
     return round((of_all - of_loop) / (MANY - FEW))
 
 
@@ -83,12 +90,16 @@ def main():
         "C, newlib": run([*EMULATOR, build_c(folder, UNIT, True, ALL, True)]),
     }
     found = {"pairs": ALL, "missed": {}, "instructions": {}}
+
     for name, given in answers.items():
         lines, wrong, wrong_here = map(int, run([judge], given).split())
+
         if lines != ALL:
             sys.exit(f"{name} gave {lines} answers")
+
         found["missed"][name] = wrong
         found["missed"]["C, glibc"] = wrong_here
+
     found["instructions"] = {
         "Ves": cost(folder, build_ves, "LinuxThumb"),
         "C, float unit": cost(folder, build_c, UNIT),

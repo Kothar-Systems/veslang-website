@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Builds and runs every case and writes what the tools said to cases/said.json.
-
-VES names the compiler: VES=/path/to/ves python3 cases/run.py [case ...]
-"""
+"""VES=ves python3 cases/run.py [case ...] builds and runs each bug and writes said.json."""
 
 import json
 import os
@@ -31,6 +28,7 @@ BUILD = """build: Project = Project {
 
 def run(command, seconds=30, where=None):
     """Gives the output and the exit code, or None as the code when time ran out."""
+
     try:
         done = subprocess.run(
             command,
@@ -41,6 +39,7 @@ def run(command, seconds=30, where=None):
             stdin=subprocess.DEVNULL,
         )
         said = done.stdout + done.stderr
+
         return said.replace(str(HERE), "cases").strip(), done.returncode
     except subprocess.TimeoutExpired as late:
         return (late.stdout or b"").decode().strip(), None
@@ -48,6 +47,7 @@ def run(command, seconds=30, where=None):
 
 def compiler(source, program):
     board = "usart.h" in source.read_text()
+
     return {
         ".c": ["arm-none-eabi-gcc", *ARM, "-O2", *WARN] if board else ["gcc", "-O2", *WARN],
         ".cpp": ["g++", "-std=c++20", "-O2", *WARN],
@@ -59,14 +59,19 @@ def compiler(source, program):
 def verdict(built, warnings, code, output):
     if not built:
         return "Won't build"
+
     if "light off" in output:
         return "Cleans up"
+
     if "ready: yes" in output:
         return "Gets it right"
+
     if code in CRASHES:
         return "Crashes"
+
     if code not in (0, None):
         return "Stops as it runs"
+
     return "Warns" if warnings else "Builds"
 
 
@@ -76,16 +81,21 @@ def other(source, work):
     command = compiler(source, program)
     chip = source.parent.name == "chip" and source.suffix == ".cpp"
     says, code = run([*command[:-3], "-c", *command[-3:]] if chip else command, where=work)
+
     if code != 0:
         return {"warnings": says, "verdict": "Won't build"}
+
     if chip or "-c" in command:
         return {"warnings": says, "verdict": verdict(True, says, 0, "")}
+
     late = 5 if source.parent.name == "kettle" else 30
     output, code = run(["stdbuf", "-oL", program], late)
     result = {"warnings": says, "output": output, "code": code}
     result["verdict"] = verdict(True, says, code, output)
+
     if code == -signal.SIGSEGV:
         result["output"] = "Segmentation fault"
+
     return result
 
 
@@ -100,29 +110,40 @@ def ves(source, work):
     lines = [line for line in says.split("\n") if line and not echo.match(line)]
     assert (code == 0) == (source.stem == "fix"), f"{source}: {says}"
     result = {"says": lines, "code": code}
+
     if source.stem == "fix" and "Linux::exit" in source.read_text():
-        built = [f for f in folder.rglob("*") if f.is_file() and os.access(f, os.X_OK)]
+        built = [file for file in folder.rglob("*") if file.is_file() and os.access(file, os.X_OK)]
         result["output"] = run([built[0]])[0]
+
     return result
 
 
 def main():
     store = HERE / "said.json"
     said = json.loads(store.read_text()) if store.exists() else {}
-    chosen = sys.argv[1:] or sorted(p.name for p in HERE.iterdir() if p.is_dir())
+    chosen = sys.argv[1:] or sorted(
+        case_folder.name for case_folder in HERE.iterdir() if any(case_folder.glob("*.ves"))
+    )
+
     for name in chosen:
         case = HERE / name
+
         with tempfile.TemporaryDirectory() as temporary:
             work = pathlib.Path(temporary)
             found = {}
+
             for source in sorted(case.iterdir()):
                 if source.stem == "bug" and source.suffix in (".c", ".cpp", ".rs", ".adb"):
                     found[source.suffix[1:]] = other(source, work)
+
                 if source.suffix == ".ves" and source.name != "build.ves":
                     found[source.stem] = ves(source, work)
+
         found["bug"] = found["c"] if "c" in found else found["adb"]
         said[name] = found
+
     store.write_text(json.dumps(said, indent=1, sort_keys=True) + "\n")
+
     for name in chosen:
         row = [said[name].get(kind, {}).get("verdict", "") for kind in ("c", "cpp", "rs", "adb")]
         print(f"{name:12}", " | ".join(f"{one:16}" for one in row))

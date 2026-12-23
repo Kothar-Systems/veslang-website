@@ -53,7 +53,7 @@ A64 = ("aarch64-linux-gnu-", "aarch64-linux-gnu-")
 HOST = ("", "")
 RV32 = ["-march=rv32imac_zicsr", "-mabi=ilp32", "-mcmodel=medany"]
 RV64 = ["-march=rv64gc", "-mabi=lp64d", "-mcmodel=medany"]
-M = ["qemu-system-arm", "-semihosting", *SMC, "-M"]
+ARM_MACHINE = ["qemu-system-arm", "-semihosting", *SMC, "-M"]
 
 PLATFORMS = {
     "x86-64": linux("x86_64-linux-pc", "x86-64 Linux", HOST, [], "x86_64-unknown-linux-gnu", [],
@@ -69,36 +69,39 @@ PLATFORMS = {
     "riscv32": linux("riscv32-linux-qemu_virt", "RISC-V 32 bit Linux", RISCV, RV32,
                      "riscv32imac-unknown-none-elf", ["qemu-riscv32"], clang="riscv32"),
     "microbit": board("thumb-bare-microbit", "micro:bit, Cortex-M0", ARM,
-                      ["-mcpu=cortex-m0", "-mthumb"], "thumbv6m-none-eabi", [*M, "microbit"],
+                      ["-mcpu=cortex-m0", "-mthumb"], "thumbv6m-none-eabi",
+                      [*ARM_MACHINE, "microbit"],
                       (0, 0x20000000, 0x20004000), ["NRF51"], "cortex-m0", "thumbv6m-none-eabi"),
     "stm32f100": board("thumb-bare-stm32f100", "STM32F100, Cortex-M3", ARM,
                        ["-mcpu=cortex-m3", "-mthumb"], "thumbv7m-none-eabi",
-                       [*M, "stm32vldiscovery"], (0x08000000, 0x20000000, 0x20002000),
+                       [*ARM_MACHINE, "stm32vldiscovery"], (0x08000000, 0x20000000, 0x20002000),
                        ["STM32F1"], "cortex-m3", "thumbv7m-none-eabi"),
     "stm32f405": board("thumb-bare-stm32f405", "STM32F405, Cortex-M4F", ARM,
                        ["-mcpu=cortex-m4", "-mthumb"], "thumbv7em-none-eabi",
-                       [*M, "olimex-stm32-h405"], (0x08000000, 0x20000000, 0x20020000),
+                       [*ARM_MACHINE, "olimex-stm32-h405"], (0x08000000, 0x20000000, 0x20020000),
                        ["STM32F4"], "cortex-m4", "thumbv7em-none-eabi"),
     "an505": board("thumb-bare-mps2_an505", "MPS2 AN505, Cortex-M33", ARM,
                    ["-mcpu=cortex-m33", "-mfloat-abi=soft", "-mthumb"], "thumbv8m.main-none-eabi",
-                   [*M, "mps2-an505"], (0x10000000, 0x38000000, 0x38200000),
+                   [*ARM_MACHINE, "mps2-an505"], (0x10000000, 0x38000000, 0x38200000),
                    ["CMSDK=0x50200000"], "cortex-m33", "thumbv8m.main-none-eabi"),
     "an547": board("thumb-bare-mps3_an547", "MPS3 AN547, Cortex-M55", ARM,
                    ["-mcpu=cortex-m55+nomve", "-mfloat-abi=soft", "-mthumb"],
-                   "thumbv8m.main-none-eabi", [*M, "mps3-an547"],
+                   "thumbv8m.main-none-eabi", [*ARM_MACHINE, "mps3-an547"],
                    (0x10000000, 0x30000000, 0x30020000), ["CMSDK=0x59303000"], "cortex-m33",
                    "thumbv8m.main-none-eabi"),
     "an536": board("thumb-bare-mps3_an536", "MPS3 AN536, Cortex-R52", ARM,
                    ["-mcpu=cortex-r52", "-mfloat-abi=hard", "-mthumb", "-mno-unaligned-access"],
-                   "thumbv8r-none-eabihf", [*M, "mps3-an536"], (0x20000000, 0x20400000, 0x20800000),
+                   "thumbv8r-none-eabihf", [*ARM_MACHINE, "mps3-an536"],
+                   (0x20000000, 0x20400000, 0x20800000),
                    ["CMSDK=0xE7C00000", "FPU"], "", "thumbv8r-none-eabihf"),
     "raspi2": board("thumb-bare-raspi2", "Raspberry Pi 2, Cortex-A7", ARM,
                     ["-mcpu=cortex-a7", "-mfloat-abi=soft", "-mthumb", "-mno-unaligned-access"],
-                    "thumbv7a-none-eabi", [*M, "raspi2b"], (0x10000, 0x100000, 0x8000000),
+                    "thumbv7a-none-eabi", [*ARM_MACHINE, "raspi2b"], (0x10000, 0x100000, 0x8000000),
                     ["PL011=0x3F201000", "RASPI=0x3F200000"], "cortex-a7", "thumbv7a-none-eabi"),
     "zynq": board("thumb-bare-zynq", "Zynq-7000, Cortex-A9", ARM,
                   ["-mcpu=cortex-a9", "-mfloat-abi=soft", "-mthumb", "-mno-unaligned-access"],
-                  "thumbv7a-none-eabi", [*M, "xilinx-zynq-a9"], (0x100000, 0x200000, 0x8000000),
+                  "thumbv7a-none-eabi", [*ARM_MACHINE, "xilinx-zynq-a9"],
+                  (0x100000, 0x200000, 0x8000000),
                   ["CADENCE=0xE0000000"], "cortex-a9", "thumbv7a-none-eabi"),
     "raspi4": board("aarch64-bare-raspi4", "Raspberry Pi 4, Cortex-A72", A64,
                     ["-mcpu=cortex-a72", "-mstrict-align", "-mgeneral-regs-only"],
@@ -145,13 +148,15 @@ class Failed(Exception):
 
 def sh(command, **more):
     done = subprocess.run(
-        [str(c) for c in command], capture_output=True, text=True, stdin=subprocess.DEVNULL,
+        [str(part) for part in command], capture_output=True, text=True, stdin=subprocess.DEVNULL,
         timeout=600, **more,
     )
+
     if done.returncode:
         text = (done.stderr + done.stdout).strip().split("\n")
         hit = [line for line in text if re.search("error|undefined|fault|overflow", line)]
         raise Failed((hit or text)[0][:300])
+
     return done.stdout
 
 
@@ -168,8 +173,10 @@ SECTIONS {
     /DISCARD/ : { *(.comment .note.* .eh_frame* .ARM.* .gcc_except_table*) }
 }
 """
+
     code, data, top = memory
     constants = "*(.rodata .rodata.* .srodata .srodata.*)"
+
     return f"""ENTRY(_start)
 SECTIONS {{
     . = {code:#x};
@@ -199,24 +206,31 @@ def ada_runtime(work):
     """The three package specs every program needs, from the runtime of the Cortex-M0."""
     into = work / "rts"
     source = GNAT / "arm-elf/arm-eabi/lib/gnat/light-cortex-m0/gnat"
+
     for part, size in (("rts", None), ("rts-avr", "2 ** 16")):
         into = work / part
         (into / "adainclude").mkdir(parents=True, exist_ok=True)
         (into / "adalib").mkdir(exist_ok=True)
+
         for name in ("system.ads", "interfac.ads", "ada.ads"):
             text = (source / name).read_text(encoding="latin-1")
+
             if size and name == "system.ads":
                 text = text.replace("2 ** Word_Size;", f"{size};")
+
             (into / "adainclude" / name).write_text(text, encoding="latin-1")
 
 
 def rust_core_for_avr(work):
     """Rust ships no core library for AVR, so build it from the sources of the toolchain."""
+
     for cpu in ("atmega328p", "atmega2560"):
         root = work / f"sysroot-{cpu}"
         into = root / "lib/rustlib/avr-none/lib"
+
         if into.exists():
             continue
+
         crate = work / f"core-{cpu}"
         (crate / "src").mkdir(parents=True, exist_ok=True)
         (crate / "Cargo.toml").write_text(
@@ -229,8 +243,10 @@ def rust_core_for_avr(work):
            cwd=crate, env=env)
         part = root / "part"
         part.mkdir(parents=True)
+
         for one in (crate / "target/avr-none/release").rglob("lib*.r*"):
             shutil.copy(one, part)
+
         into.parent.mkdir(parents=True)
         part.rename(into)
 
@@ -240,18 +256,23 @@ def key(kind):
 
 
 def compiler(platform, kind):
-    p = PLATFORMS[platform]
+    chip = PLATFORMS[platform]
     language, mode, _ = kind
+
     if "Clang" in mode:
-        return ["clang", f"--target={p['clang']}", *p["flags"]]
-    front, ada = p["tools"]
+        return ["clang", f"--target={chip['clang']}", *chip["flags"]]
+
+    front, ada = chip["tools"]
+
     if language == "Ada":
-        return [f"{ada}gcc", *p["flags"]] if ada != "aarch64-linux-gnu-" else [
-            "aarch64-linux-gnu-gcc-14", *p["flags"]
+        return [f"{ada}gcc", *chip["flags"]] if ada != "aarch64-linux-gnu-" else [
+            "aarch64-linux-gnu-gcc-14", *chip["flags"]
         ]
+
     if language == "C++" and not shutil.which(f"{front}g++"):
-        return [f"{front}gcc", "-B", os.environ["CC1PLUS"], *p["flags"]]
-    return [f"{front}g++" if language == "C++" else f"{front}gcc", *p["flags"]]
+        return [f"{front}gcc", "-B", os.environ["CC1PLUS"], *chip["flags"]]
+
+    return [f"{front}g++" if language == "C++" else f"{front}gcc", *chip["flags"]]
 
 
 def ves_build(work, platform, kind, job, reps, out):
@@ -261,136 +282,172 @@ def ves_build(work, platform, kind, job, reps, out):
     extra = ["--keep-rules"] if "keep" in kind[1] else []
     image = out / "image"
     sh([VES, "release", *extra, "--target", PLATFORMS[platform]["ves"], source, "-o", image])
+
     return image
 
 
 def rust_build(work, platform, kind, job, out):
-    p = PLATFORMS[platform]
+    chip = PLATFORMS[platform]
     level = kind[1].split("=")[1]
     flags = [
         "--edition", "2021", "--crate-type", "staticlib", "-C", "panic=abort", "-C",
         "codegen-units=1", "-C", "lto=fat", "-C", f"opt-level={level}", "-C",
-        "relocation-model=static", "--target", p["rust"],
+        "relocation-model=static", "--target", chip["rust"],
     ]
-    if p["rust_cpu"]:
-        flags += ["-C", f"target-cpu={p['rust_cpu']}"]
+
+    if chip["rust_cpu"]:
+        flags += ["-C", f"target-cpu={chip['rust_cpu']}"]
+
     env = dict(os.environ)
-    if p["rust"] == "avr-none":
+
+    if chip["rust"] == "avr-none":
         env["RUSTC_BOOTSTRAP"] = "1"
-        flags += ["-Z", "unstable-options", "--sysroot", work / f"sysroot-{p['rust_cpu']}"]
+        flags += ["-Z", "unstable-options", "--sysroot", work / f"sysroot-{chip['rust_cpu']}"]
+
     library = out / "bench.a"
     sh(["rustc", *flags, ROOT / job / f"{job}.rs", "-o", library], env=env)
+
     return library
 
 
 def object_build(work, platform, kind, job, out):
     language, mode, ending = kind
+
     if language == "Rust":
         return rust_build(work, platform, kind, job, out)
+
     source = ROOT / job / f"{job}.{ending}"
     made = out / f"{job}.o"
     level = mode.split()[-1]
+
     if language == "Ada":
         rts = work / ("rts-avr" if platform in ("uno", "mega") else "rts")
         sh([*compiler(platform, kind), "-c", level, "-gnat2022", *LEAN, f"--RTS={rts}",
             f"-I{source.parent}", source, "-o", made], cwd=out)
+
         return made
+
     extra = CPP if language == "C++" else ["-std=c17"]
     sh([*compiler(platform, kind), "-c", level, *LEAN, *extra, source, "-o", made])
+
     return made
 
 
 def object_file(work, platform, kind, job):
     out = work / platform / key(kind) / job
     held = out / ("bench.a" if kind[0] == "Rust" else f"{job}.o")
+
     if not held.exists():
         out.mkdir(parents=True, exist_ok=True)
         object_build(work, platform, kind, job, out)
+
     return held
 
 
 def start_build(work, platform, reps):
-    p = PLATFORMS[platform]
+    chip = PLATFORMS[platform]
     made = work / "start" / f"{platform}-{reps}.o"
+
     if not made.exists():
         made.parent.mkdir(exist_ok=True)
-        (work / "start" / f"{platform}.ld").write_text(script(p["memory"], "avr" in p["rust"]))
-        defines = [f"-D{d}" for d in [*p["defines"], f"REPS={reps}"]]
-        c = compiler(platform, ("C", "GCC -Os", "c"))
+        layout = script(chip["memory"], "avr" in chip["rust"])
+        (work / "start" / f"{platform}.ld").write_text(layout)
+        defines = [f"-D{define}" for define in [*chip["defines"], f"REPS={reps}"]]
+        front = compiler(platform, ("C", "GCC -Os", "c"))
         part = made.with_suffix(f".{os.getpid()}.o")
-        sh([*c, "-c", "-Os", *LEAN, "-fno-builtin", "-fno-tree-loop-distribute-patterns",
+        sh([*front, "-c", "-Os", *LEAN, "-fno-builtin", "-fno-tree-loop-distribute-patterns",
             *defines, START / "start.c", "-o", part])
         part.rename(made)
+
     return made
 
 
 def build(work, platform, kind, job, reps=1):
     out = work / platform / key(kind) / f"{job}-{reps}"
     out.mkdir(parents=True, exist_ok=True)
+
     if kind[0] == "Ves":
         return ves_build(work, platform, kind, job, reps, out)
+
     made = object_file(work, platform, kind, job)
-    c = compiler(platform, ("C", "GCC -Os", "c"))
+    front = compiler(platform, ("C", "GCC -Os", "c"))
     image = out / "image"
-    sh([*c, *LINK, "-T", work / "start" / f"{platform}.ld", start_build(work, platform, reps), made,
-        *([] if platform == "x86-32" else ["-lgcc"]), "-o", image])
+    layout = work / "start" / f"{platform}.ld"
+    start = start_build(work, platform, reps)
+    helpers = [] if platform == "x86-32" else ["-lgcc"]
+    sh([*front, *LINK, "-T", layout, start, made, *helpers, "-o", image])
+
     return image
 
 
 def size(path):
     """The bytes a loader copies: every loaded segment of an ELF file, or the whole flat file."""
     data = path.read_bytes()
+
     if data[:4] != b"\x7fELF":
         return len(data)
+
     wide = data[4] == 2
     table = struct.unpack_from("<Q" if wide else "<I", data, 32 if wide else 28)[0]
     step, count = struct.unpack_from("<HH", data, 54 if wide else 42)
     total = 0
+
     for i in range(count):
         at = table + i * step
+
         if struct.unpack_from("<I", data, at)[0] == 1:
             place = at + 32 if wide else at + 16
             total += struct.unpack_from("<Q" if wide else "<I", data, place)[0]
+
     return total
 
 
 def command(platform, image, count=None):
-    p = PLATFORMS[platform]
-    run = list(p["machine"])
+    chip = PLATFORMS[platform]
+    run = list(chip["machine"])
+
     if not run or run[0].startswith("qemu-") and "system" not in run[0]:
         return [*run, image]
-    flat = "avr" in p["ves"]
+
+    flat = "avr" in chip["ves"]
+
     if count:
         run += ["-plugin", f"{COUNTER},out={count}"]
+
     return [*run, "-bios" if flat else "-kernel", image]
 
 
 def answer(platform, image, count=None):
     """Runs an image and gives the eight digits it prints."""
     machine = subprocess.Popen(
-        [str(c) for c in command(platform, image, count)], stdout=subprocess.PIPE,
+        [str(part) for part in command(platform, image, count)], stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
     )
     guard = threading.Timer(LIMIT, machine.kill)
     guard.start()
     text = machine.stdout.read(9)
+
     while count and machine.poll() is None and not count.exists():
         time.sleep(0.01)
+
     guard.cancel()
     machine.kill()
     machine.wait()
+
     return text.decode(errors="replace").strip()
 
 
 def avr_answer(platform, image):
     """Runs an AVR image in a simulator that keeps the chip's own cycle count."""
     text = sh([CYCLES, PLATFORMS[platform]["rust_cpu"], image]).split()
+
     return text[0], int(text[1])
 
 
 def x86_answer(image):
     """Runs a program of this machine one instruction at a time."""
     done = subprocess.run([STEP, str(image)], capture_output=True, text=True, timeout=900)
+
     return done.stdout.strip(), int(done.stderr)
 
 
@@ -401,29 +458,37 @@ def measure(work, platform, kind, job, wanted):
     bare = PLATFORMS[platform]["memory"] is not None
     here = not PLATFORMS[platform]["machine"]
     most = 3 if here else 9
+
     for reps in (1, most):
         image = build(work, platform, kind, job, reps)
         note = image.parent / "count" if bare and not avr else None
+
         if avr or here:
             got, spent = x86_answer(image) if here else avr_answer(platform, image)
             counts.append(spent)
         else:
             if note:
                 note.unlink(missing_ok=True)
+
             got = answer(platform, image, note)
+
         if got != wanted[job, reps]:
             raise Failed(f"{reps} rounds gave {got[:80]!r}, wanted {wanted[job, reps]}")
+
         if note:
             counts.append(int(note.read_text()))
+
         if reps == 1:
             row["bytes"] = size(image)
+
     if counts:
         row["cycles" if avr else "instructions"] = round((counts[1] - counts[0]) / (most - 1))
+
     return row
 
 
 def pick(names, text):
-    return [n for n in names if not text or n in text.split(",")]
+    return [name for name in names if not text or name in text.split(",")]
 
 
 def main():
@@ -437,42 +502,57 @@ def main():
     args = ask.parse_args()
     args.work.mkdir(parents=True, exist_ok=True)
     ada_runtime(args.work)
-    if any("avr" in PLATFORMS[p]["rust"] for p in pick(PLATFORMS, args.platforms)):
+
+    if any("avr" in PLATFORMS[chip_name]["rust"] for chip_name in pick(PLATFORMS, args.platforms)):
         rust_core_for_avr(args.work)
+
     jobs = pick(JOBS, args.jobs)
     platforms = pick(PLATFORMS, args.platforms)
-    kinds = [k for k in KINDS if not args.languages or k[0] in args.languages.split(",")]
+    kinds = [kind for kind in KINDS if not args.languages or kind[0] in args.languages.split(",")]
     wanted = {
         (job.__name__, reps): f"{job(reps):08X}" for job in expect.ALL for reps in (1, 3, 9)
     }
+
     for platform in platforms:
         for reps in (1, 3, 9):
             start_build(args.work, platform, reps)
+
     todo = [
-        (p, k, j) for p, k, j in itertools.product(platforms, kinds, jobs)
-        if PLATFORMS[p]["clang"] or "Clang" not in k[1]
+        (chip_name, kind, job_name)
+        for chip_name, kind, job_name in itertools.product(platforms, kinds, jobs)
+        if PLATFORMS[chip_name]["clang"] or "Clang" not in kind[1]
     ]
     rows, faults = [], []
+
     if args.out and args.out.exists():
         rows = json.loads(args.out.read_text())
-        held = {(r["platform"], r["language"], r["mode"], r["job"]) for r in rows}
-        todo = [(p, k, j) for p, k, j in todo if (p, k[0], k[1], j) not in held]
+        held = {(row["platform"], row["language"], row["mode"], row["job"]) for row in rows}
+        todo = [
+            (chip_name, kind, job_name) for chip_name, kind, job_name in todo
+            if (chip_name, kind[0], kind[1], job_name) not in held
+        ]
+
     before = len(rows)
     began = time.time()
+
     with concurrent.futures.ThreadPoolExecutor(args.parallel) as pool:
-        held = {pool.submit(measure, args.work, p, k, j, wanted): (p, k, j) for p, k, j in todo}
+        held = {pool.submit(measure, args.work, *one, wanted): one for one in todo}
+
         for one in concurrent.futures.as_completed(held):
             try:
                 rows.append(one.result())
+
                 if len(rows) % 100 == 0:
                     print(len(rows), "done", flush=True)
             except (Failed, OSError, ValueError, subprocess.TimeoutExpired) as fault:
-                p, k, j = held[one]
-                faults.append(f"{p} | {k[0]} {k[1]} | {j} | {fault}")
+                chip_name, kind, job_name = held[one]
+                faults.append(f"{chip_name} | {kind[0]} {kind[1]} | {job_name} | {fault}")
                 print(faults[-1][:200], flush=True)
+
     print(f"{len(rows) - before} of {len(todo)} right in {time.time() - began:.0f} s")
+
     if args.out:
-        rows.sort(key=lambda r: (r["job"], r["platform"], r["language"], r["mode"]))
+        rows.sort(key=lambda row: (row["job"], row["platform"], row["language"], row["mode"]))
         args.out.write_text(json.dumps(rows, indent=0) + "\n")
 
 
