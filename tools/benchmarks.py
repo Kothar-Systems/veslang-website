@@ -253,8 +253,9 @@ HERTZ = 16_000_000
 
 def cost_table():
     """What a call of the library costs at most on an STM32F405 at its first clock."""
-    heads = ("Cycles", "Time at 16 MHz", "Stack")
-    out = ['<div class="scroll"><table class="figures"><tr><th>Call</th><th>What it does</th>']
+    heads = ("Cycles", "At 16 MHz", "Stack")
+    out = ['<div class="scroll"><table class="figures calls">']
+    out.append("<tr><th>Call</th><th>What it does</th>")
     out += [f'<th class="num">{head}</th>' for head in heads]
     out.append("</tr>")
 

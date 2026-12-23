@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=c9abe034">
+<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -22,7 +22,13 @@ crossorigin>
 <div class="wrap">
 <a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
-<nav aria-label="Site">
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
 <a href="../why.html">Why Ves</a>
 <a href="../benchmarks.html">Benchmarks</a>
 <a href="../ecosystem.html">Ecosystem</a>
@@ -219,7 +225,8 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=3a3db9c4" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/menu.js?v=564e2da2" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

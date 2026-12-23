@@ -46,8 +46,8 @@
 
     const fit = () => {
         const dots = Math.min(devicePixelRatio || 1, 2);
-        width = innerWidth;
-        height = innerHeight;
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
         canvas.width = Math.round(width * dots);
         canvas.height = Math.round(height * dots);
         draw.setTransform(dots, 0, 0, dots, 0, 0);
@@ -121,7 +121,7 @@
     const tick = (now) => {
         if (now - last > 30 && !document.body.classList.contains("covered") && !halted()) {
             last = now;
-            shift = -(scrollY / innerHeight) * 1.4 * DEGREE;
+            shift = -(scrollY / height) * 1.4 * DEGREE;
             paint(now / 1000);
         }
 

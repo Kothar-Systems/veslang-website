@@ -35,7 +35,7 @@
             const above = target.getBoundingClientRect().top < 0;
             target.closest(".scene").classList.toggle("deep", isIntersecting || above);
         }
-    }, { rootMargin: "0px 0px 4% 0px" });
+    }, { rootMargin: "0px 0px -6% 0px" });
 
     const proof = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
@@ -48,11 +48,10 @@
 
     const counters = {
         ticks(place, seconds) {
-            const at = seconds % 9;
-            const over = at > 6;
             const top = 2147483647;
-            const count = over ? -top - 1 : Math.min(top, Math.floor((at / 5.6) ** 2.2 * top));
-            place.textContent = count.toLocaleString("en-US");
+            const count = top - 400 + Math.floor(seconds * 100);
+            const over = count > top;
+            place.textContent = (over ? 2 * (top + 1) - count : count).toLocaleString("en-US");
             place.parentElement.classList.toggle("wrong", over);
         },
         waiting(place, seconds) {
@@ -68,7 +67,7 @@
             clearInterval(target.timer);
 
             if (isIntersecting && !still && !halted()) {
-                target.from ??= performance.now();
+                target.from = performance.now();
                 const step = () => run(target, (performance.now() - target.from) / 1000);
                 target.timer = setInterval(step, 40);
             }
@@ -116,21 +115,22 @@
     }
 
     const top = document.querySelector(".page-index .top");
-    let before = scrollY;
 
     if (top) {
-        addEventListener("scroll", () => {
-            const down = scrollY > before + 4;
-            const up = scrollY < before - 4;
-
-            if (down || up) {
-                top.classList.toggle("away", down && scrollY > 200);
-                before = scrollY;
-            }
-
-            top.classList.toggle("over", scrollY > 200);
-        }, { passive: true });
+        const colour = () => top.classList.toggle("over", scrollY > 80);
+        addEventListener("scroll", colour, { passive: true });
+        colour();
     }
+
+    narrow.addEventListener("change", () => {
+        for (const video of document.querySelectorAll(".film video[src]")) {
+            video.src = narrow.matches ? video.dataset.tall : video.dataset.wide;
+
+            if (video.near && !halted()) {
+                video.play().catch(() => {});
+            }
+        }
+    });
 
     scenes.forEach((scene) => film.observe(scene));
     document.querySelectorAll(".scene .proof").forEach((one) => depth.observe(one));

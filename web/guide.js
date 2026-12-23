@@ -7,15 +7,23 @@
   var source = document.currentScript.dataset.index;
   var at = -1;
 
-  if (window.matchMedia("(max-width: 800px)").matches) {
-    toc.open = false;
-  }
-
+  var narrow = window.matchMedia("(max-width: 800px)");
+  var side = document.querySelector(".side");
   var here = document.querySelector('.toc a[aria-current="page"]');
 
-  if (here) {
-    var side = document.querySelector(".side");
-    side.scrollTop = here.offsetTop - side.clientHeight / 3;
+  function fold() {
+    toc.open = !narrow.matches;
+
+    if (here && toc.open) {
+      side.scrollTop = here.offsetTop - side.clientHeight / 3;
+    }
+  }
+
+  fold();
+  narrow.addEventListener("change", fold);
+
+  if (window.matchMedia("(hover: none)").matches) {
+    input.placeholder = "Search the guide";
   }
 
   function load() {
@@ -30,7 +38,6 @@
     document.head.appendChild(script);
   }
 
-  var narrow = window.matchMedia("(max-width: 800px)");
   toc.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && narrow.matches && toc.open) {
       toc.open = false;

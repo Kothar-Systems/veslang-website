@@ -57,7 +57,13 @@ crossorigin>
 <div class="wrap">
 <a class="brand" href="{up}index.html"><img src="{up}web/logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
-<nav aria-label="Site">
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
 {nav}
 </nav>
 </div>
@@ -557,7 +563,7 @@ def film(name, about):
         f'<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" '
         f'data-wide="web/film/{name}.mp4" data-tall="web/film/{name}-tall.mp4"></video>'
         f'<picture><source media="(max-width: 800px)" srcset="web/film/{name}-tall.webp">'
-        f'<img src="web/film/{name}.webp" alt="{about}" loading="lazy"></picture></div>'
+        f'<img src="web/film/{name}.webp" alt="{about}" loading="lazy"></picture>{by(name)}</div>'
     )
 
 
@@ -706,12 +712,20 @@ def labelled(body):
 
         return re.sub(r"<tr\b.*?</tr>", row, match.group(0), flags=re.S)
 
-    return re.sub(r'<table(?: class="figures(?: four)?")?>.*?</table>', table, body, flags=re.S)
+    tables = r'<table(?: class="figures(?: four| calls)?")?>.*?</table>'
+
+    return re.sub(tables, table, body, flags=re.S)
 
 
 def stamped(name):
     """The file with a mark of its content, so a browser never pairs a page with an older copy."""
     return f"web/{name}?v={hashlib.sha1((WEB / name).read_bytes()).hexdigest()[:8]}"
+
+
+def script_tag(name, up):
+    index = f' data-index="{up}{stamped("search.js")}"' if name == "guide.js" else ""
+
+    return f'<script src="{up}{stamped(name)}"{index} defer></script>\n'
 
 
 def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
@@ -722,10 +736,7 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     foot = FOOT.format(up=up)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
-    index = f' data-index="{up}{stamped("search.js")}"' if "guide.js" in scripts else ""
-    tags = "".join(
-        f'<script src="{up}{stamped(name)}"{index} defer></script>\n' for name in scripts
-    )
+    tags = "".join(script_tag(name, up) for name in ("menu.js", *scripts))
 
     return head + labelled(body) + tags + foot
 
@@ -982,6 +993,13 @@ def write_pages(groups):
         (ROOT / f"{name}.html").write_text(page)
 
 
+def write_missing():
+    """GitHub serves this page at any depth, so its links start at the root of the site."""
+    body = (ROOT / "pages" / "404.html").read_text()
+    page = frame("No such page, Ves", "missing", "", body, "/veslang-website/")
+    (ROOT / "404.html").write_text(page)
+
+
 def write_benchmarks():
     benchmarks.write_index()
     (ROOT / "results").mkdir(exist_ok=True)
@@ -999,6 +1017,7 @@ def main():
     write_guide(groups)
     write_benchmarks()
     write_pages(groups)
+    write_missing()
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=c9abe034">
+<link rel="stylesheet" href="web/style.css?v=bdd0a683">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -22,7 +22,13 @@ crossorigin>
 <div class="wrap">
 <a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
-<nav aria-label="Site">
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
 <a href="why.html" aria-current="page">Why Ves</a>
 <a href="benchmarks.html">Benchmarks</a>
 <a href="ecosystem.html">Ecosystem</a>
@@ -421,11 +427,11 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </div>
 <div class="tabs">
 <input type="radio" name="tab" id="tab-1" checked>
-<label for="tab-1">Blink an LED</label>
+<label for="tab-1">LED</label>
 <input type="radio" name="tab" id="tab-2">
-<label for="tab-2">Read a UART</label>
+<label for="tab-2">UART</label>
 <input type="radio" name="tab" id="tab-3">
-<label for="tab-3">Describe registers</label>
+<label for="tab-3">Registers</label>
 
 <div class="pane pair">
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
@@ -532,8 +538,9 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </section>
 
 </main>
-<script src="web/stars.js?v=ab94d2d1" defer></script>
-<script src="web/front.js?v=2a948210" defer></script>
+<script src="web/menu.js?v=564e2da2" defer></script>
+<script src="web/stars.js?v=c6d579e1" defer></script>
+<script src="web/front.js?v=13275de2" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
