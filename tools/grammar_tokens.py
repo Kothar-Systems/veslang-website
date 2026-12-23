@@ -60,6 +60,11 @@ def read_plain_tokens(source):
     return tokens
 
 
+def closes_two_types(source, match):
+    """A shift stands between spaces, and the end of a type inside another one does not."""
+    return match.group() == ">>" and source[match.start() - 1] != " "
+
+
 def match_tokens(source):
     place = 0
 
@@ -71,5 +76,8 @@ def match_tokens(source):
 
         place = match.end()
 
-        if match.lastgroup != "space":
+        if closes_two_types(source, match):
+            yield "sign", ">"
+            yield "sign", ">"
+        elif match.lastgroup != "space":
             yield match.lastgroup, match.group()

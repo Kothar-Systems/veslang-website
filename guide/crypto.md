@@ -1,5 +1,5 @@
 # Crypto
-> Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.
+> Sealed messages, signatures, key exchange, encrypted drives and signed boot, from one source for every target.
 
 The crypto library is written in Ves alone. The types carry most of the rules, so many mistakes with keys don't build.
 
@@ -12,9 +12,11 @@ The crypto library is written in Ves alone. The types carry most of the rules, s
 | Signed messages between devices | `Ed25519`, or `ECDSA` when a partner uses P-256 |
 | A key shared with a device you haven't met | `X25519`, or `MLKEM` against a quantum computer |
 | Keys from one secret | `HKDF` |
-| A link with a standard | `OSCORE`, `MAVLinkSigning`, `SDLSCommands`, `SDLSTelemetry` |
+| A link with a standard | `OSCORE`, `MAVLinkSigning`, `SDLSCommands`, `SDLSTelemetry`, or `MACsec` for Ethernet frames |
 | Only signed images to start | `BootManifest` |
+| To prove which firmware runs | `DICE` |
 | Files and logs sealed in pieces | `SealedFile` |
+| Encrypted sectors of a drive | `XTS`, and `KeyWrap` for its key |
 
 ## Sealing a message
 
@@ -53,6 +55,44 @@ seal_next(
 ```
 
 After a reset, `Counters::resume` goes on from the limit in the journal. When nothing could be kept, `take_next` gives `Nothing`, and no message goes out. The text `station 1` is sealed with the message, so nobody can pass it on to station 2.
+
+## Encrypted drives
+
+`XTS` encrypts the sectors of a drive in place, so a sector stays as long as it was. Its key lies in flash, wrapped under a key of the device:
+
+```ves
+use Crypto::KeyWrap
+use Crypto::XTS
+
+unlock(device_key: KeyWrap::Key<32>, wrapped_key: [u8; 72]) = Maybe<XTS::Key<32>> {
+    when KeyWrap::unwrap_secret(device_key, wrapped_key) {
+        Some(media_key) -> XTS::make_key(media_key.items[0..31], media_key.items[32..63])
+        Nothing -> Nothing
+    }
+}
+
+read_sector(key: XTS::Key<32>, number: u64, change sector: secret [u8; 512]) = none {
+    XTS::decrypt(key, number, sector)
+}
+```
+
+Erase every copy of the 72 wrapped bytes, and the whole drive is lost at once. A sector has no room for a tag, so `XTS` can't tell that somebody changed one. Sign or seal what must not change, such as firmware.
+
+## What each kind of firmware takes
+
+These are whole programs for boards with no operating system. The stack is the most that each one can use, and both columns come from `ves report`.
+
+| Firmware | Modules | Flash | Stack |
+|---|---|---|---|
+| An oven that takes sealed commands from a phone | `AsconAEAD128` `Counters` `Replay` | 4,296 bytes | 814 bytes |
+| A loader with two slots that starts only signed images | `BootManifest` | 23,336 bytes | 3,054 bytes |
+| A boot stage that gives the kernel an identity | `DICE` | 22,152 bytes | 4,814 bytes |
+| A network card that seals each frame | `MACsec` | 11,096 bytes | 2,174 bytes |
+| A drive that encrypts its sectors | `XTS` `KeyWrap` | 13,120 bytes | 3,133 bytes |
+| Two devices that pair | `X25519` `HKDF` | 11,608 bytes | 1,583 bytes |
+| A Pico 2 that seals its readings and keeps count in flash | `ChaCha20Poly1305` `Counters` | 17,688 bytes | 1,580 bytes |
+
+The oven checks a command in at most 25,615 cycles of a Cortex-M4. Its code says `cycles 30_000`, and a change that takes longer stops the build.
 
 ## What the build refuses
 
@@ -95,7 +135,7 @@ seal_wrong(
 - `open` changes nothing when the tag is wrong.
 - A secret can't reach a branch, an index or a division. So the library works out AES with no table, and its time doesn't depend on the key. [Outside data and secrets](outside-data.html#secrets) says what that rests on.
 
-We tried 71 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.
+We tried 82 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.
 
 ## All modules
 
@@ -111,19 +151,20 @@ check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
 |---|---|
 | Hashes | `SHA256` `SHA384` `SHA512` `SHA3` `AsconHash256` |
 | Hashes of any length | `SHAKE128` `SHAKE256` `CSHAKE128` `AsconXOF128` `AsconCXOF128` |
-| Codes and keys | `HMAC` `HKDF` `CMAC` `HMACGenerator` |
+| Codes and keys | `HMAC` `HKDF` `CMAC` `KeyWrap` `HMACGenerator` |
 | Sealed messages | `ChaCha20Poly1305` `CCM` `GCM` `AsconAEAD128` |
 | Curves | `X25519` `Ed25519` `ECDH` `ECDSA` |
 | Signatures that outlast a quantum computer | `LMS` `HSS` `MLDSA` `SLHDSA`, for checking only |
 | Key exchange that outlasts a quantum computer | `MLKEM` |
-| Links | `OSCORE` `MAVLinkSigning` `SDLSCommands` `SDLSTelemetry` |
-| Firmware | `BootManifest` `SealedFile` |
+| Links | `OSCORE` `MACsec` `MAVLinkSigning` `SDLSCommands` `SDLSTelemetry` |
+| Drives | `XTS` |
+| Firmware | `BootManifest` `DICE` `SealedFile` |
 | Random numbers on a chip | `Random`, and `Noise` for the tests of its source |
 | Formats | `CBOR`, for writing only, and `DER` for ECDSA signatures |
 
 ## Tests
 
-All 82,765 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.
+All 84,467 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.
 
 Know this before you use it:
 

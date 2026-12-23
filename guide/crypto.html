@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.">
+<meta name="description" content="Sealed messages, signatures, key exchange, encrypted drives and signed boot, from one source for every target.">
 <meta property="og:title" content="Crypto, Ves guide">
-<meta property="og:description" content="Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.">
+<meta property="og:description" content="Sealed messages, signatures, key exchange, encrypted drives and signed boot, from one source for every target.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Crypto, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -96,7 +96,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
 <li><a href="crypto.html" aria-current="page">Crypto</a>
-<ul><li><a href="#choosing-a-module">Choosing a module</a></li><li><a href="#sealing-a-message">Sealing a message</a></li><li><a href="#what-the-build-refuses">What the build refuses</a></li><li><a href="#all-modules">All modules</a></li><li><a href="#tests">Tests</a></li></ul></li></ul></details>
+<ul><li><a href="#choosing-a-module">Choosing a module</a></li><li><a href="#sealing-a-message">Sealing a message</a></li><li><a href="#encrypted-drives">Encrypted drives</a></li><li><a href="#what-each-kind-of-firmware-takes">What each kind of firmware takes</a></li><li><a href="#what-the-build-refuses">What the build refuses</a></li><li><a href="#all-modules">All modules</a></li><li><a href="#tests">Tests</a></li></ul></li></ul></details>
 <details><summary>Every call</summary>
 <ul><li><a href="calls-basics.html">Basic calls</a></li>
 <li><a href="calls-math.html">Math calls</a></li>
@@ -130,7 +130,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </aside>
 <main id="main">
 <h1>Crypto</h1>
-<p class="about">Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.</p>
+<p class="about">Sealed messages, signatures, key exchange, encrypted drives and signed boot, from one source for every target.</p>
 <p>The crypto library is written in Ves alone. The types carry most of the rules, so many mistakes with keys don’t build.</p>
 <h2 id="choosing-a-module"><a href="#choosing-a-module">Choosing a module</a></h2>
 <div class="scroll"><table>
@@ -163,15 +163,23 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="You need">A link with a standard</td>
-<td data-in="Take"><code class="s">OSCORE</code>, <code class="s">MAVLinkSigning</code>, <code class="s">SDLSCommands</code>, <code class="s">SDLSTelemetry</code></td>
+<td data-in="Take"><code class="s">OSCORE</code>, <code class="s">MAVLinkSigning</code>, <code class="s">SDLSCommands</code>, <code class="s">SDLSTelemetry</code>, or <code class="s">MACsec</code> for Ethernet frames</td>
 </tr>
 <tr>
 <td data-in="You need">Only signed images to start</td>
 <td data-in="Take"><code class="s">BootManifest</code></td>
 </tr>
 <tr>
+<td data-in="You need">To prove which firmware runs</td>
+<td data-in="Take"><code class="s">DICE</code></td>
+</tr>
+<tr>
 <td data-in="You need">Files and logs sealed in pieces</td>
 <td data-in="Take"><code class="s">SealedFile</code></td>
+</tr>
+<tr>
+<td data-in="You need">Encrypted sectors of a drive</td>
+<td data-in="Take"><code class="s">XTS</code>, and <code class="s">KeyWrap</code> for its key</td>
 </tr>
 </tbody>
 </table></div>
@@ -208,6 +216,80 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p>After a reset, <code class="s">Counters::resume</code> goes on from the limit in the journal. When nothing could be kept, <code class="s">take_next</code> gives <code class="s">Nothing</code>, and no message goes out. The text <code class="s">station 1</code> is sealed with the message, so nobody can pass it on to station 2.</p>
+<h2 id="encrypted-drives"><a href="#encrypted-drives">Encrypted drives</a></h2>
+<p><code class="s">XTS</code> encrypts the sectors of a drive in place, so a sector stays as long as it was. Its key lies in flash, wrapped under a key of the device:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">KeyWrap</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">XTS</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">unlock</span><span class="op">(</span>device_key<span class="op">:</span> <span class="type">KeyWrap</span><span class="op">::</span><span class="type">Key</span><span class="op">&lt;</span><span class="num">32</span><span class="op">&gt;</span><span class="op">,</span> wrapped_key<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">72</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">XTS</span><span class="op">::</span><span class="type">Key</span><span class="op">&lt;</span><span class="num">32</span><span class="op">&gt;&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">KeyWrap</span><span class="op">::</span><span class="fn">unwrap_secret</span><span class="op">(</span>device_key<span class="op">,</span> wrapped_key<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>media_key<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">XTS</span><span class="op">::</span><span class="fn">make_key</span><span class="op">(</span>media_key<span class="op">.</span>items<span class="op">[</span><span class="num">0</span><span class="op">..</span><span class="num">31</span><span class="op">]</span><span class="op">,</span> media_key<span class="op">.</span>items<span class="op">[</span><span class="num">32</span><span class="op">..</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">read_sector</span><span class="op">(</span>key<span class="op">:</span> <span class="type">XTS</span><span class="op">::</span><span class="type">Key</span><span class="op">&lt;</span><span class="num">32</span><span class="op">&gt;</span><span class="op">,</span> number<span class="op">:</span> <span class="type">u64</span><span class="op">,</span> <span class="kw">change</span> sector<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">512</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">XTS</span><span class="op">::</span><span class="fn">decrypt</span><span class="op">(</span>key<span class="op">,</span> number<span class="op">,</span> sector<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Erase every copy of the 72 wrapped bytes, and the whole drive is lost at once. A sector has no room for a tag, so <code class="s">XTS</code> can’t tell that somebody changed one. Sign or seal what must not change, such as firmware.</p>
+<h2 id="what-each-kind-of-firmware-takes"><a href="#what-each-kind-of-firmware-takes">What each kind of firmware takes</a></h2>
+<p>These are whole programs for boards with no operating system. The stack is the most that each one can use, and both columns come from <code class="s">ves report</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Firmware</th>
+<th>Modules</th>
+<th>Flash</th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Firmware">An oven that takes sealed commands from a phone</td>
+<td data-in="Modules"><code class="s">AsconAEAD128</code> <code class="s">Counters</code> <code class="s">Replay</code></td>
+<td data-in="Flash">4,296 bytes</td>
+<td data-in="Stack">814 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">A loader with two slots that starts only signed images</td>
+<td data-in="Modules"><code class="s">BootManifest</code></td>
+<td data-in="Flash">23,336 bytes</td>
+<td data-in="Stack">3,054 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">A boot stage that gives the kernel an identity</td>
+<td data-in="Modules"><code class="s">DICE</code></td>
+<td data-in="Flash">22,152 bytes</td>
+<td data-in="Stack">4,814 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">A network card that seals each frame</td>
+<td data-in="Modules"><code class="s">MACsec</code></td>
+<td data-in="Flash">11,096 bytes</td>
+<td data-in="Stack">2,174 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">A drive that encrypts its sectors</td>
+<td data-in="Modules"><code class="s">XTS</code> <code class="s">KeyWrap</code></td>
+<td data-in="Flash">13,120 bytes</td>
+<td data-in="Stack">3,133 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">Two devices that pair</td>
+<td data-in="Modules"><code class="s">X25519</code> <code class="s">HKDF</code></td>
+<td data-in="Flash">11,608 bytes</td>
+<td data-in="Stack">1,583 bytes</td>
+</tr>
+<tr>
+<td data-in="Firmware">A Pico 2 that seals its readings and keeps count in flash</td>
+<td data-in="Modules"><code class="s">ChaCha20Poly1305</code> <code class="s">Counters</code></td>
+<td data-in="Flash">17,688 bytes</td>
+<td data-in="Stack">1,580 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The oven checks a command in at most 25,615 cycles of a Cortex-M4. Its code says <code class="s">cycles 30_000</code>, and a change that takes longer stops the build.</p>
 <h2 id="what-the-build-refuses"><a href="#what-the-build-refuses">What the build refuses</a></h2>
 <p>Two messages under one nonce break the seal of both. <code class="s">seal</code> takes the nonce, so its name is gone after one use:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
@@ -243,7 +325,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <li><code class="s">open</code> changes nothing when the tag is wrong.</li>
 <li>A secret can’t reach a branch, an index or a division. So the library works out AES with no table, and its time doesn’t depend on the key. <a href="outside-data.html#secrets">Outside data and secrets</a> says what that rests on.</li>
 </ul>
-<p>We tried 71 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.</p>
+<p>We tried 82 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.</p>
 <h2 id="all-modules"><a href="#all-modules">All modules</a></h2>
 <p>A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>
@@ -268,7 +350,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Part">Codes and keys</td>
-<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">HMACGenerator</code></td>
+<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">KeyWrap</code> <code class="s">HMACGenerator</code></td>
 </tr>
 <tr>
 <td data-in="Part">Sealed messages</td>
@@ -288,11 +370,15 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Part">Links</td>
-<td data-in="Modules"><code class="s">OSCORE</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
+<td data-in="Modules"><code class="s">OSCORE</code> <code class="s">MACsec</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
+</tr>
+<tr>
+<td data-in="Part">Drives</td>
+<td data-in="Modules"><code class="s">XTS</code></td>
 </tr>
 <tr>
 <td data-in="Part">Firmware</td>
-<td data-in="Modules"><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
+<td data-in="Modules"><code class="s">BootManifest</code> <code class="s">DICE</code> <code class="s">SealedFile</code></td>
 </tr>
 <tr>
 <td data-in="Part">Random numbers on a chip</td>
@@ -305,7 +391,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tbody>
 </table></div>
 <h2 id="tests"><a href="#tests">Tests</a></h2>
-<p>All 82,765 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.</p>
+<p>All 84,467 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.</p>
 <p>Know this before you use it:</p>
 <ul>
 <li>The tests live with the compiler, so you can’t run them yet.</li>
@@ -320,7 +406,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=125c3bff" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=1d5f558c" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

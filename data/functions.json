@@ -4486,19 +4486,27 @@
 "A list of bytes that a message is written into."
 ],
 [
-"add_number(change sheet: Bounded<u8, 128>, value: u16) = none",
+"add_number(change sheet: Bounded<u8, room>, value: u32) = none",
 "Adds a whole number."
 ],
 [
-"add_list(change sheet: Bounded<u8, 128>, count: u16) = none",
+"add_negative(change sheet: Bounded<u8, room>, distance: u32) = none ? distance > 0",
+"Adds the negative number that lies distance below 0."
+],
+[
+"add_list(change sheet: Bounded<u8, room>, count: u16) = none",
 "Starts a list of count items, which follow one by one."
 ],
 [
-"add_bytes(change sheet: Bounded<u8, 128>, bytes: [u8; ..128]) = none",
+"add_map(change sheet: Bounded<u8, room>, count: u16) = none",
+"Starts a map of count pairs."
+],
+[
+"add_bytes(change sheet: Bounded<u8, room>, bytes: [u8; ..1024]) = none",
 "Adds a string of bytes."
 ],
 [
-"add_text(change sheet: Bounded<u8, 128>, letters: [u8; ..128]) = none",
+"add_text(change sheet: Bounded<u8, room>, letters: [u8; ..1024]) = none",
 "Adds a text."
 ],
 [
@@ -4580,7 +4588,7 @@
 "about": "The message code AES-CMAC of NIST SP 800-38B for keys of 16 and 32 bytes.",
 "entries": [
 [
-"type TagSize: usize ? 4..16",
+"type TagSize: usize ? 3..16",
 "How many bytes of a code are sent."
 ],
 [
@@ -4708,6 +4716,72 @@
 [
 "read(bytes: [u8; ..1_073_741_824]) = Maybe<[u8; 64]>",
 "Reads a DER signature as 64 bytes, r and s."
+]
+]
+},
+{
+"name": "Crypto::DICE",
+"about": "Measured boot after the Open Profile for DICE.",
+"entries": [
+[
+"type Mode: choice -> u8",
+"How a stage was started."
+],
+[
+"type Measured: record",
+"What one stage finds out about the next before it runs, and what its certificate says."
+],
+[
+"type Stage: record",
+"The two secrets of a running stage."
+],
+[
+"certificate_size: usize",
+"How many bytes a certificate has."
+],
+[
+"type Certificate: [u8; certificate_size]",
+"A certificate in CBOR, for a public key and the measurements behind it."
+],
+[
+"nothing_hidden: [u8; 64]",
+"The bytes of hidden for a device that has nothing to hide."
+],
+[
+"start(device_secret: secret [u8; 32]) = Stage",
+"Starts the first stage from the secret that only this device has, such as one in its fuses."
+],
+[
+"forget(take stage: Stage) = none",
+"Erases the secrets of a stage."
+],
+[
+"hand_over(take stage: Stage) = Secrets::Held<u8, 64>",
+"Ends a stage and gives its secrets, identity first, for the memory where the next image looks for them."
+],
+[
+"take_over(secrets: secret [u8; 64]) = Stage",
+"Goes on in the next image from the secrets that were handed over."
+],
+[
+"enter(take stage: Stage, measured: Measured, hidden: secret [u8; 64]) = Stage",
+"Ends a stage and gives the next one."
+],
+[
+"make_key(stage: Stage) = Ed25519::SigningKey",
+"Makes the signing key of a stage."
+],
+[
+"make_storage_root(stage: Stage) = HKDF::Root",
+"Makes a root for the keys of stored data, such as those of SealedFile."
+],
+[
+"make_name(public_key: [u8; 32]) = [u8; 40]",
+"Gives the name of a public key as 40 letters, the way certificates write it."
+],
+[
+"enter_with_certificate(take stage: Stage, measured: Measured, hidden: secret [u8; 64], change certificate: Certificate) = Maybe<Stage>",
+"Does what enter does, and signs a certificate for the next stage with the key of this one."
 ]
 ]
 },
@@ -5028,6 +5102,32 @@
 ]
 },
 {
+"name": "Crypto::KeyWrap",
+"about": "The key wrap AES-KW of RFC 3394 and NIST SP 800-38F, for keys that lie in flash under another key.",
+"entries": [
+[
+"type Key<key_size: usize>: record",
+"A key of 16 or 32 bytes that wraps other keys and does nothing else."
+],
+[
+"make_key(bytes: secret [u8; key_size]) = Key<key_size> ? length(bytes) == 16 or length(bytes) == 32",
+"Makes a wrapping key from 16 or 32 secret bytes."
+],
+[
+"forget(take key: Key<key_size>) = none",
+"Erases a wrapping key that is not wanted any more."
+],
+[
+"wrap_secret(key: Key<key_size>, bytes: secret [u8; size]) = [u8; size + 8] ? size >= 16 and size <= 512 and size % 8 == 0",
+"Wraps a secret of 16 to 512 bytes, a multiple of 8."
+],
+[
+"unwrap_secret(key: Key<key_size>, wrapped: [u8; size]) = Maybe<Secrets::Held<u8, size - 8> > ? size >= 24 and size <= 520 and size % 8 == 0",
+"Unwraps a secret."
+]
+]
+},
+{
 "name": "Crypto::LMS",
 "about": "The check of LMS signatures of RFC 8554 and NIST SP 800-208, with SHA-256.",
 "entries": [
@@ -5062,6 +5162,80 @@
 [
 "verify(key: [u8; ..1_073_741_824], message: [u8; ..1_073_741_824], signature: [u8; ..1_073_741_824]) = bool",
 "Checks the signature of a whole message."
+]
+]
+},
+{
+"name": "Crypto::MACsec",
+"about": "Sealed Ethernet frames of IEEE 802.1AE, with AES-GCM and packet numbers of 32 bits.",
+"entries": [
+[
+"added: usize",
+"How many bytes a frame grows by: 16 after its two addresses and 16 at its end."
+],
+[
+"type Frame: [u8; ..16_384]",
+"An Ethernet frame from its first address on, without the check sum of the wire."
+],
+[
+"type Channel: [u8; 8]",
+"The name of a sender: the 6 bytes of its address and the 2 bytes of its port."
+],
+[
+"type Association: u8 ? 0..3",
+"Which of the four keys of a channel a frame is under."
+],
+[
+"type Sender<key_size: usize>: record",
+"The side that sends under one key."
+],
+[
+"type Receiver<key_size: usize>: record",
+"The side that takes frames of one sender under one key."
+],
+[
+"type Data: record",
+"Where the data of an opened frame lies."
+],
+[
+"open_sender(channel: Channel, association: Association, key: secret [u8; key_size], step: Counters::Step) = Sender<key_size> ? length(key) == 16 or length(key) == 32",
+"Opens the sending side for a key that was never used before."
+],
+[
+"reopen_sender(channel: Channel, association: Association, key: secret [u8; key_size], step: Counters::Step, stored: u64) = Maybe<Sender<key_size>> ? length(key) == 16 or length(key) == 32",
+"Opens the sending side again after a reset, from the limit that was stored last."
+],
+[
+"open_receiver(channel: Channel, association: Association, key: secret [u8; key_size], last: u32) = Receiver<key_size> ? length(key) == 16 or length(key) == 32",
+"Opens the receiving side."
+],
+[
+"close_sender(take sender: Sender<key_size>) = none",
+"Ends the sending side and erases its key."
+],
+[
+"close_receiver(take receiver: Receiver<key_size>) = none",
+"Ends the receiving side and erases its key."
+],
+[
+"prepare(change sender: Sender<key_size>, store: (u64) -> bool) = bool",
+"Makes numbers ready for the next frames."
+],
+[
+"seal(change sender: Sender<key_size>, change frame: [u8; ..16_384]) = bool",
+"Encrypts and signs a frame in place."
+],
+[
+"sign(change sender: Sender<key_size>, change frame: [u8; ..16_384]) = bool",
+"Signs a frame in place and leaves its data readable."
+],
+[
+"read_association(frame: [u8; ..16_384]) = Maybe<Association>",
+"Tells which key a frame is under, so that the old and the next key both work during a change."
+],
+[
+"open(change receiver: Receiver<key_size>, change frame: [u8; ..16_384]) = Maybe<Data>",
+"Checks a frame and decrypts its data in place."
 ]
 ]
 },
@@ -6226,6 +6400,36 @@
 [
 "extract_root(take shared: SharedSecret, salt: [u8; ..1_073_741_824]) = HKDF::Root",
 "Ends a shared secret and gives the root that HKDF::expand makes keys from."
+]
+]
+},
+{
+"name": "Crypto::XTS",
+"about": "The sector encryption XTS-AES of IEEE 1619 and NIST SP 800-38E, for whole blocks of 16 bytes.",
+"entries": [
+[
+"type Key<key_size: usize>: record",
+"A pair of keys for sectors and no other use."
+],
+[
+"type Sector: [u8; ..16_777_216]",
+"A sector, with the 2^20 blocks that both standards allow at most."
+],
+[
+"make_key(data: secret [u8; key_size], place: secret [u8; key_size]) = Maybe<Key<key_size>> ? length(data) == 16 or length(data) == 32",
+"Makes a key from two secrets of 16 or 32 bytes."
+],
+[
+"forget(take key: Key<key_size>) = none",
+"Erases a key that is not wanted any more."
+],
+[
+"encrypt(key: Key<key_size>, number: u64, change sector: secret [u8; ..16_777_216]) = none ? length(sector) % 16 == 0 and length(sector) >= 16",
+"Encrypts a sector in place."
+],
+[
+"decrypt(key: Key<key_size>, number: u64, change sector: secret [u8; ..16_777_216]) = none ? length(sector) % 16 == 0 and length(sector) >= 16",
+"Decrypts a sector in place."
 ]
 ]
 },
