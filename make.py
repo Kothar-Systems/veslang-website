@@ -574,6 +574,8 @@ PARTS = {
     "math-functions": benchmarks.math_functions,
     "math-work": benchmarks.math_work,
     "math-count": benchmarks.math_count,
+    "angle-missed": benchmarks.angle_missed,
+    "angle-work": benchmarks.angle_work,
     "text-any": lambda: benchmarks.text_work("any"),
     "text-short": lambda: benchmarks.text_work("short"),
     "text-size": benchmarks.text_size,

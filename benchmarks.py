@@ -175,7 +175,7 @@ def bars(rows, unit):
         text = number(value) if isinstance(value, int) else f"{value:.1f}"
         out.append(
             f'<div class="line{kind}"><p>{label}<span>{note}</span></p>'
-            f'<div><i style="--n: {value / most:.4f}"></i><b>{text} {unit}</b></div></div>'
+            f'<div><i style="--n: {value / most:.4f}"></i><b>{f"{text} {unit}".strip()}</b></div></div>'
         )
     return "".join(out) + "</div>"
 
@@ -368,6 +368,20 @@ def math_work():
             out.append(f'<td class="{mark}">{round(work(r)) if r else "none"}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
+
+
+ANGLE = rows_of("angle_of.json")
+
+
+def angle_missed():
+    """How often newlib gives another f32 than the closest one."""
+    return f"{ANGLE['missed']['C, newlib'] / ANGLE['pairs'] * 100:.0f} percent"
+
+
+def angle_work():
+    """The instructions of one call, for Ves and for C with and without a float unit."""
+    held = [(*name.partition(", ")[::2], count) for name, count in ANGLE["instructions"].items()]
+    return bars(sorted(held, key=lambda bar: bar[2]), "")
 
 
 TEXTS = rows_of("number_text.json")

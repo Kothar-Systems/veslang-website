@@ -27,6 +27,16 @@ float unit. Without one, Ves takes the fewest instructions on every function bot
 <p class="say">Ves is slower than glibc here on 22 of 24 functions when many calls run side by side, and on 7
 of 24 when each call waits for the last one. Other programs were running when we timed it, so we don't print the times.</p>
 
+<h2 id="angle">The angle of a vector</h2>
+<p class="say"><code>angle_of(up, across)</code> gives the angle of a vector in all four quarters, like
+<code>atan2f</code> in C. A vector of length 0 has no angle. C gives 0 there, and Ves gives <code>Nothing</code>, so the
+program has to say what happens.</p>
+<p class="say">We compared a million random pairs with MPFR. Ves gave the closest <code>f32</code> every time, on x86-64
+and on an emulated Cortex-M4. So did glibc. newlib missed it on {{angle-missed}} of them.</p>
+<p class="say">Instructions for one call on the emulated Cortex-M4, with C from newlib:</p>
+{{angle-work}}
+<p class="say after">On x86-64 glibc was about three times as fast as Ves.</p>
+
 <h2 id="text">Numbers to text and back</h2>
 <p class="say">A float becomes the shortest decimal that reads back as the same number. We wrote every <code>f32</code>
 as text and read every one back on x86-64, and none came out wrong. It needs no heap.</p>
@@ -38,13 +48,15 @@ the others write the shortest text. GCC built C and C++ at <code>-O2</code>, and
 {{text-any}}
 <p class="say after">The same calls with numbers like 23.47, and whole numbers below 100,000:</p>
 {{text-short}}
-<p class="say after">Ves takes the fewest instructions on whole numbers. C++ and Rust read floats faster, and C reads
-short ones faster too. C++ also writes most floats faster. A program that makes all six calls grows by:</p>
+<p class="say after">Ves takes fewer instructions than C on every call, and the fewest of all on whole numbers. Rust
+reads floats faster, and C++ reads and writes most of them faster. A program that makes all six calls grows by:</p>
 {{text-size}}
 
 <h2 id="how">The data</h2>
 <p class="say">All {{math-count}} results are in <a
 href="https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json">one file</a>, with what each
-was judged on. The test of numbers and text is in <a
-href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/number_text">its own folder</a>.</p>
+was judged on. The tests of <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/angle_of">angles</a> and of <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/number_text">numbers and text</a> have their
+own folders.</p>
 </main>

@@ -71,6 +71,19 @@ check Float32::square_root(16.0) == 4.0
 height(angle: f32) = f32 -> Float32::sine(angle)
 ```
 
+`angle_of` gives the angle of a vector in all four quarters, like `atan2f` in C. A boat that stands still has no course, so the build makes you write that row:
+
+```ves
+use Math::Float32
+
+course(north: f32, east: f32, last: f32) = f32 {
+    when Float32::angle_of(east, north) {
+        Some(angle) -> angle
+        Nothing -> last
+    }
+}
+```
+
 A function says which inputs it takes, as `exponential(x)` does with `x <= 88.72283`, and the build proves it at each call. `Math::Float64` has e to the power x, 2 to the power x and 10 to the power x so far. `Math::Whole`, `Math::Fixed32`, `Math::Fraction16`, `Math::Fraction32` and `Math::Turn` work on whole numbers and fixed point.
 
 ## Numbers and text

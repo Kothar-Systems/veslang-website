@@ -307,6 +307,16 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">height</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">-&gt;</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">sine</span><span class="op">(</span>angle<span class="op">)</span>
 </span></code></pre></figure>
+<p><code class="s">angle_of</code> gives the angle of a vector in all four quarters, like <code class="s">atan2f</code> in C. A boat that stands still has no course, so the build makes you write that row:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
+</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
 <p>A function says which inputs it takes, as <code class="s">exponential(x)</code> does with <code class="s">x &lt;= 88.72283</code>, and the build proves it at each call. <code class="s">Math::Float64</code> has e to the power x, 2 to the power x and 10 to the power x so far. <code class="s">Math::Whole</code>, <code class="s">Math::Fixed32</code>, <code class="s">Math::Fraction16</code>, <code class="s">Math::Fraction32</code> and <code class="s">Math::Turn</code> work on whole numbers and fixed point.</p>
 <h2 id="numbers-and-text"><a href="#numbers-and-text">Numbers and text</a></h2>
 <p><code class="s">Text::NumberText</code> turns numbers into text and text into numbers, with no heap.</p>
