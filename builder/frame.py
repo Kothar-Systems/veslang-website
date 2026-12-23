@@ -61,7 +61,7 @@ height="40"></a>
 </button>
 </div>
 </header>
-<dialog id="search" aria-label="Search the site">
+<dialog id="site-search" aria-label="Search the site">
 <div class="asking">
 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
 6.5 6.5 0 0 1 0 13z"/></svg>

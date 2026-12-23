@@ -149,7 +149,7 @@
     /* Where Saturn and its rings sit in the wide and the tall picture, as shares of its size. */
     const sky = document.querySelector(".sky");
     const narrow = matchMedia("(max-width: 800px)");
-    const WIDE = [[0.626, 0.434, 0.142, 0.227], [0.626, 0.421, 0.326, 0.152]];
+    const WIDE = [[0.501, 0.434, 0.114, 0.227], [0.501, 0.421, 0.261, 0.152]];
     const TALL = [[0.524, 0.408, 0.2, 0.148], [0.524, 0.396, 0.464, 0.106]];
 
     const place = (box) =>

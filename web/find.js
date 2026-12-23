@@ -2,7 +2,7 @@
 
 (() => {
     const { index: source, up } = document.currentScript.dataset;
-    const box = document.getElementById("search");
+    const box = document.getElementById("site-search");
     const button = document.querySelector(".search-button");
     const input = document.getElementById("find");
     const found = document.getElementById("found");
