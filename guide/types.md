@@ -69,6 +69,19 @@ gains: Gains = Gains { proportional = 0.5, integral = 0.25 }
 
 A record is built with its name and every field. Its rule may tie the fields together.
 
+`record of` names the type of the fields once. A field may still name a type of its own.
+
+```ves
+type Pixel: record of u8 {
+    red
+    green
+    blue
+    depth: u16
+}
+
+white: Pixel = Pixel { red = 255, green = 255, blue = 255, depth = 0 }
+```
+
 ## Arrays and tuples
 
 `[T; n]` holds `n` items. `[T; ..n]` is a view of at most `n` items, which a function can take and `length` can count. A view is lent for one call and never stored.

@@ -18,14 +18,15 @@ rounds twice.</p>
 100,000 random inputs for each function in an emulator. None missed. No chip has run them yet.</p>
 
 <h2 id="work">Speed on a Cortex-M4</h2>
-<p class="say">Instructions for one call, counted in an emulator. C is newlib, built with GCC. Ves uses whole numbers only, so it needs no
-float unit. Without one, Ves takes the fewest instructions on every function both have. With one, C takes fewer on
+<p class="say">Instructions for one call, averaged over 1,000 random inputs in an emulator. C is newlib, built with GCC. Ves uses whole
+numbers only, so it needs no float unit. Without one, Ves takes the fewest instructions on every function both have. With one, C takes fewer on
 {{math-c-faster}}.</p>
 {{math-work}}
 
 <h2 id="desktop">Speed on x86-64</h2>
-<p class="say">Ves is slower than glibc here on 22 of 24 functions when many calls run side by side, and on 7
-of 24 when each call waits for the last one. Other programs were running when we timed it, so we don't print the times.</p>
+<p class="say">Ves is slower than glibc here on 21 of 24 functions when many calls run side by side, and on 13
+of 24 when each call waits for the last one. One more was too close to call. Other programs were running when we timed
+it, so we don't print the times.</p>
 
 <h2 id="angle">The angle of a vector</h2>
 <p class="say"><code>angle_of(up, across)</code> gives the angle of a vector in all four quarters, like
@@ -55,7 +56,8 @@ reads floats faster, and C++ reads and writes most of them faster. A program tha
 <h2 id="how">The data</h2>
 <p class="say">All {{math-count}} results are in <a
 href="https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json">one file</a>, with what each
-was judged on. The tests of <a
+was judged on. The count of <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/math_work">instructions</a> and the tests of <a
 href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/angle_of">angles</a> and of <a
 href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/number_text">numbers and text</a> have their
 own folders.</p>

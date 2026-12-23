@@ -147,6 +147,16 @@ height="40"></a>
 </span><span class="ln">gains<span class="op">:</span> <span class="type">Gains</span> <span class="op">=</span> <span class="type">Gains</span> <span class="op">{</span> proportional <span class="op">=</span> <span class="num">0.5</span><span class="op">,</span> integral <span class="op">=</span> <span class="num">0.25</span> <span class="op">}</span>
 </span></code></pre></figure>
 <p>A record is built with its name and every field. Its rule may tie the fields together.</p>
+<p><code class="s">record of</code> names the type of the fields once. A field may still name a type of its own.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Pixel</span><span class="op">:</span> <span class="kw">record</span> <span class="kw">of</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln">    red
+</span><span class="ln">    green
+</span><span class="ln">    blue
+</span><span class="ln">    depth<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">white<span class="op">:</span> <span class="type">Pixel</span> <span class="op">=</span> <span class="type">Pixel</span> <span class="op">{</span> red <span class="op">=</span> <span class="num">255</span><span class="op">,</span> green <span class="op">=</span> <span class="num">255</span><span class="op">,</span> blue <span class="op">=</span> <span class="num">255</span><span class="op">,</span> depth <span class="op">=</span> <span class="num">0</span> <span class="op">}</span>
+</span></code></pre></figure>
 <h2 id="arrays-and-tuples"><a href="#arrays-and-tuples">Arrays and tuples</a></h2>
 <p><code class="s">[T; n]</code> holds <code class="s">n</code> items. <code class="s">[T; ..n]</code> is a view of at most <code class="s">n</code> items, which a function can take and <code class="s">length</code> can count. A view is lent for one call and never stored.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">stamps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">100</span><span class="op">,</span> <span class="num">180</span><span class="op">,</span> <span class="num">260</span><span class="op">,</span> <span class="num">400</span><span class="op">,</span> <span class="num">410</span><span class="op">,</span> <span class="num">900</span><span class="op">,</span> <span class="num">950</span><span class="op">,</span> <span class="num">990</span><span class="op">]</span>

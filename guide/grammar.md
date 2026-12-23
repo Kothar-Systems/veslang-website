@@ -76,7 +76,7 @@ case = TypeName [ "=" integer ] | TypeName ":" Type [ "?" expr ] | TypeName "?" 
 ## Records
 
 ```grammar
-record = "record" "{" NL { name ":" Type [ "?" expr ] NL } "}"
+record = "record" [ "of" Type ] "{" NL { name [ ":" Type ] [ "?" expr ] NL } "}"
 record_value = TypeName "{" field_init { "," field_init } [ "," ] "}"
 field_init = name "=" expr
 ```
