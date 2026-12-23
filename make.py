@@ -16,7 +16,8 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "tools"))
 
 import benchmarks  # noqa: E402
-from highlight import highlight  # noqa: E402
+from highlight import highlight, whole_switch  # noqa: E402
+from typeset import typeset  # noqa: E402
 import targets  # noqa: E402
 
 PAGES = [
@@ -49,6 +50,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preload" href="{up}web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{up}web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
+<link rel="preload" href="{up}web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}{style}">
 </head>
 <body class="page-{kind}">
@@ -105,7 +107,7 @@ FOOT = """<footer class="foot">
 """
 
 ABOUT = (
-    "Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, "
+    "Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, "
     "and what Ves says about each one."
 )
 
@@ -212,6 +214,8 @@ def listing(language, source, title="", mark="", stop="", up="", said="", today=
     head = f"<figcaption>{html.escape(title)}</figcaption>" if title else ""
     body = highlight(source, language, marked)
 
+    foot = whole_switch(body) + foot
+
     return (
         f'<figure class="{kind}">{head}<pre tabindex="0"><code>{body}</code></pre>{foot}</figure>'
     )
@@ -299,7 +303,7 @@ def case(name):
 BUGS = [
     ("key", "why", "A compare that leaks the key"),
     ("boeing787", "index", "A counter that runs out"),
-    ("kettle", "index", "A wait with no end"),
+    ("thruster", "index", "A wait with no end"),
     ("chip", "index", "A buffer read during DMA"),
     ("orbiter", "index", "Two units mixed"),
     ("server", "index", "A length from outside"),
@@ -738,7 +742,7 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
     tags = "".join(script_tag(name, up) for name in ("menu.js", *scripts))
 
-    return head + labelled(body) + tags + foot
+    return head + typeset(labelled(body)) + tags + typeset(foot)
 
 
 def side(groups, current):
@@ -973,14 +977,14 @@ def macro(match, groups):
 
 
 SCRIPTS = {
-    "index": ("stars.js", "mars.js", "front.js"),
+    "index": ("stars.js", "globe.js", "front.js"),
     "why": ("stars.js", "front.js"),
     "ecosystem": ("stars.js", "ecosystem.js"),
     "targets": ("front.js",),
-    "benchmarks": ("stars.js",),
-    "sponsor": ("stars.js",),
+    "benchmarks": ("stars.js", "race.js"),
+    "sponsor": ("stars.js", "globe.js", "front.js"),
     "works": ("stars.js", "works.js"),
-    "math": ("stars.js",),
+    "math": ("stars.js", "race.js"),
     "results": ("results-data.js", "results.js"),
 }
 
@@ -1008,7 +1012,8 @@ def write_benchmarks():
 
     for job, (title, about) in benchmarks.JOBS.items():
         page = frame(
-            f"{title}, Ves benchmarks", "job", "benchmarks", benchmarks.job_page(job), "../", about
+            f"{title}, Ves benchmarks", "job", "benchmarks", benchmarks.job_page(job), "../", about,
+            ("race.js",),
         )
         (ROOT / "results" / f"{job}.html").write_text(page)
 

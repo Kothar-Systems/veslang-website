@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:title" content="Sponsor Ves">
-<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Sponsor Ves</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=fae64251">
+<link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/style.css?v=5dd16381">
 </head>
 <body class="page-sponsor">
 <a class="skip" href="#main">Skip to the text</a>
@@ -39,12 +40,21 @@ height="40"></a>
 </div>
 </header>
 <canvas id="stars" data-src="web/img/stars.bin" aria-hidden="true"></canvas>
-<main id="main" class="wrap plain">
+<main id="main">
+<section class="lead scene">
+<div class="film globe"><canvas id="mars" data-big="web/img/mars-map-4096.webp"
+data-small="web/img/mars-map-2048.webp" role="img" aria-label="Mars, turning"></canvas>
+<p class="by"><a href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
+<div class="wrap">
 <h1>Sponsor Ves</h1>
-<p class="about">Ves is for everything with a chip in it, from a kettle to a drone on Mars. We need
-boards to test on, and time to work on the compiler.</p>
+<p>Ves is for everything with a chip in it, from a watch to a drone on Mars. We need boards to test on,
+and time to work on the compiler.</p>
+<button class="halt" type="button" hidden>Stop the motion</button>
+</div>
+</section>
 
-<p>You'll be able to sponsor us on GitHub. It isn't open yet. We'll put the link here when it is.</p>
+<div class="wrap plain">
+<p>You’ll be able to sponsor us on GitHub. It isn’t open yet. We’ll put the link here when it is.</p>
 
 <h2 id="boards">Boards</h2>
 <p>Version 6 builds for two boards: the Raspberry Pi Pico 2 and the Adafruit Feather STM32F405 Express. We
@@ -64,21 +74,24 @@ those either.</p>
 
 <h2 id="done">What works today</h2>
 <ul>
-<li>The version 6 compiler. It's written in Ves and builds itself, byte for byte. <a
+<li>The version 6 compiler. It’s written in Ves and builds itself, byte for byte. <a
 href="works.html">What works</a> lists each part and how we checked it.</li>
 <li>Programs for Linux on x86-64, Arm and RISC-V, with no LLVM, assembler, linker or libc.</li>
 <li>Our first compiler, with images for <a href="targets.html">32 targets</a>.</li>
 <li><a href="benchmarks.html">Benchmarks</a> against C, C++, Rust and Ada, including the ones we
 lose.</li>
 </ul>
+</div>
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=c6d579e1" defer></script>
+<script src="web/globe.js?v=30dbecc1" defer></script>
+<script src="web/front.js?v=9f1c58f1" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

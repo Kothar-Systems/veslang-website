@@ -7,7 +7,7 @@ Ves has no `while`. Every loop has a bound the build can see.
 
 This C waits for a sensor that never answers. It waits forever.
 
-```case kettle
+```case thruster
 ```
 
 ## Library functions

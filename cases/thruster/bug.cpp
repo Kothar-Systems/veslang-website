@@ -6,8 +6,8 @@ static std::atomic<std::uint32_t> sensor{0};
 
 int main()
 {
-    std::cout << "heater on" << std::endl;
+    std::cout << "thruster on" << std::endl;
     while (!(sensor.load() & 1u)) {
     }
-    std::cout << "heater off" << std::endl;
+    std::cout << "thruster off" << std::endl;
 }

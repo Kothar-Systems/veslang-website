@@ -6,7 +6,7 @@ import math
 import pathlib
 import re
 
-from highlight import highlight
+from highlight import highlight, whole_switch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BENCH = ROOT / "bench"
@@ -372,7 +372,10 @@ def source(job, ending, language):
     text = path.read_text()
     body = highlight(text, language)
 
-    return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
+    return (
+        f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre>'
+        f"{whole_switch(body)}</figure>"
+    )
 
 
 def name_build(name):

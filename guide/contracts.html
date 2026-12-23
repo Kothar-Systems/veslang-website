@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -131,7 +132,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln hit">middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span><span class="num">40</span><span class="op">,</span> <span class="num">20</span><span class="op">)</span>
 </span></code></pre><div class="said"><b>The build stops on line 3.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0413">V0413</a>]: midpoint(40, 20) breaks ? low &lt;= high on line 1</span></code></pre></div></figure>
-<p>A call the build can't prove stops too. A function without <code class="s">public</code> passes the rule on to its own callers, so the build stops where the value comes from. Splitting on the value supplies the proof:</p>
+<p>A call the build can’t prove stops too. A function without <code class="s">public</code> passes the rule on to its own callers, so the build stops where the value comes from. Splitting on the value supplies the proof:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Halfway</span> <span class="op">{</span>
@@ -190,12 +191,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

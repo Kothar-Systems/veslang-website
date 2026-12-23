@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -120,7 +121,7 @@ height="40"></a>
 <main id="main">
 <h1>Boards and networks</h1>
 <p class="about">Links between boards, MQTT, web pages, a firewall, commands that run once, shared work and restarts in order.</p>
-<p>Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It's called Alph, so its modules start with <code class="s">Alph::</code>, and a program holds only the ones it calls.</p>
+<p>Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It’s called Alph, so its modules start with <code class="s">Alph::</code>, and a program holds only the ones it calls.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -264,7 +265,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 53 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <figure class="code"><pre tabindex="0"><code><span class="ln">opened
 </span><span class="ln">opened
 </span><span class="ln">raise the arm
@@ -351,8 +352,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn't confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 78 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn’t confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
 <p><code class="s">Net</code> is for Linux. On a board, give <code class="s">MQTT</code> the bytes of a serial port or the USB cable. The topic is in <code class="s">client.reader.topic</code>. MQTT keeps nothing secret, so seal what others may not read.</p>
 <h2 id="a-web-server-on-a-board"><a href="#a-web-server-on-a-board">A web server on a board</a></h2>
 <p><code class="s">HTTP</code> turns a question from a browser into an answer:</p>
@@ -369,8 +370,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    page
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">TCP</code> carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,744 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
-<p>There's no TLS yet, so a page that switches something belongs on a line you trust. WiFi doesn't work yet either.</p>
+<p><code class="s">TCP</code> carries it, and your program gives the bytes to a network card, a serial line or a USB cable. One of our examples is a web server for a RISC-V machine with no operating system. It drives the network card itself and takes 22,744 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
+<p>There’s no TLS yet, so a page that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
 <h2 id="firewall-rules"><a href="#firewall-rules">Firewall rules</a></h2>
 <p><code class="s">Router</code> asks a function of yours about each new conversation. This one lets the home call out and nobody call in:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Router</span>
@@ -412,11 +413,11 @@ height="40"></a>
 <tbody>
 <tr>
 <td data-in="Answer"><code class="s">Run</code></td>
-<td data-in="What it means">It's new. Do it, then call <code class="s">finish</code>.</td>
+<td data-in="What it means">It’s new. Do it, then call <code class="s">finish</code>.</td>
 </tr>
 <tr>
 <td data-in="Answer"><code class="s">Answered</code></td>
-<td data-in="What it means">It's done, and here is the answer again.</td>
+<td data-in="What it means">It’s done, and here is the answer again.</td>
 </tr>
 <tr>
 <td data-in="Answer"><code class="s">Running</code></td>
@@ -432,7 +433,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Answer"><code class="s">Busy</code></td>
-<td data-in="What it means">There's no room now.</td>
+<td data-in="What it means">There’s no room now.</td>
 </tr>
 <tr>
 <td data-in="Answer"><code class="s">Elsewhere</code></td>
@@ -460,11 +461,11 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="type">Cluster</span><span class="op">::</span><span class="fn">holds</span><span class="op">(</span>board<span class="op">,</span> plan<span class="op">,</span> <span class="num">0</span><span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>Each board says a few times a second that it's there, and works out from what it hears who does what. Two boards may do a <code class="s">Shared</code> duty for a moment. An <code class="s">Exclusive</code> duty needs the votes of more than half of all boards, so two never drive one motor. When too few boards are left, nobody does.</p>
+<p>Each board says a few times a second that it’s there, and works out from what it hears who does what. Two boards may do a <code class="s">Shared</code> duty for a moment. An <code class="s">Exclusive</code> duty needs the votes of more than half of all boards, so two never drive one motor. When too few boards are left, nobody does.</p>
 <p>Ask <code class="s">holds</code> each time before you act. The answer ends by itself when a board is cut off.</p>
-<p>The boards' clocks have to agree within 5 percent, and no two boards may have the same number.</p>
+<p>The boards’ clocks have to agree within 5 percent, and no two boards may have the same number.</p>
 <h2 id="sealed-messages"><a href="#sealed-messages">Sealed messages</a></h2>
-<p><code class="s">Link</code> finds damage. It doesn't stop somebody who sends on your line. <code class="s">Seal</code> does, with ChaCha20-Poly1305 and a new key at each start. The same message played back later is refused. <code class="s">Cluster::Ring</code> does it for a whole cluster.</p>
+<p><code class="s">Link</code> finds damage. It doesn’t stop somebody who sends on your line. <code class="s">Seal</code> does, with ChaCha20-Poly1305 and a new key at each start. The same message played back later is refused. <code class="s">Cluster::Ring</code> does it for a whole cluster.</p>
 <h2 id="restarts-in-order"><a href="#restarts-in-order">Restarts in order</a></h2>
 <p><code class="s">needs</code> has one bit for each earlier part. The build checks that the list has no circle:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Recovery</span>
@@ -488,7 +489,7 @@ height="40"></a>
 <li>We reset an emulated Feather 268 times at random moments while a computer gave it commands. 908 commands ran, and none ran twice.</li>
 <li>Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.</li>
 <li>We played 118,168 old messages at <code class="s">Seal</code>. It took none of them.</li>
-<li><code class="s">MQTT</code> sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven't tried Mosquitto yet.</li>
+<li><code class="s">MQTT</code> sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven’t tried Mosquitto yet.</li>
 <li><code class="s">TCP</code> moved 2,100 streams between two boards over a line that damaged, lost, doubled or swapped a fifth of the packets. All of them arrived whole.</li>
 </ul>
 <p>None of it has run on a physical board.</p>
@@ -499,12 +500,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

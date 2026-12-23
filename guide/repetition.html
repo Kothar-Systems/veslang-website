@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -125,20 +126,20 @@ height="40"></a>
 <p>This C waits for a sensor that never answers. It waits forever.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater on"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster on"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater off"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster off"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">heater on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="kettle" id="kettle-stop" checked><label for="kettle-stop">Ves</label><input type="radio" name="kettle" id="kettle-fix"><label for="kettle-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">thruster on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="thruster" id="thruster-stop" checked><label for="thruster-stop">Ves</label><input type="radio" name="thruster" id="thruster-fix"><label for="thruster-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
@@ -221,7 +222,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> start
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>at<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
@@ -261,7 +262,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>A device that never answers costs 1000 cycles here, and the caller has to say what happens then.</p>
+<p>A device that never answers costs 1000 cycles here, and the caller has to say what happens then.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="branching.html"><span>Previous</span>Branching and patterns</a>
 <a class="next" href="modules.html"><span>Next</span>Modules</a>
@@ -269,12 +270,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

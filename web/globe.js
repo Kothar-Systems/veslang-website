@@ -1,8 +1,15 @@
-/* Mars turning, from NASA's Viking colour map. */
+/* Mars and the Moon turning, from the maps their probes made. */
 
-(() => {
-    const canvas = document.getElementById("mars");
-    const gl = canvas && canvas.getContext("webgl", { antialias: true, premultipliedAlpha: true });
+const GLOBES = {
+    mars: {
+        start: 0.28, gamma: 1.9, gain: 2.3, rim: [0.34, 0.23, 0.165], glow: [0.26, 0.196, 0.158],
+    },
+    moon: { start: 0.02, gamma: 1.6, gain: 3.2, rim: [0, 0, 0], glow: [0, 0, 0] },
+};
+
+const showGlobe = (canvas) => {
+    const look = GLOBES[canvas.id];
+    const gl = canvas.getContext("webgl", { antialias: true, premultipliedAlpha: true });
 
     if (!gl) {
         return;
@@ -23,6 +30,10 @@
         uniform sampler2D map;
         uniform float turn;
         uniform float pixel;
+        uniform float gamma;
+        uniform float gain;
+        uniform vec3 rimColour;
+        uniform vec3 glowColour;
         const float PI = 3.14159265;
         const float LEAN = 0.32;
 
@@ -35,17 +46,18 @@
             vec3 n = vec3(p, z);
             float up = n.y * cos(LEAN) + n.z * sin(LEAN);
             vec3 q = vec3(n.x, up, n.z * cos(LEAN) - n.y * sin(LEAN));
-            float u = fract(atan(q.x, q.z) / (2.0 * PI) + turn);
+            float u = atan(q.x, q.z) / (2.0 * PI) + turn;
             float v = 0.5 - asin(clamp(q.y, -1.0, 1.0)) / PI;
-            vec3 ground = pow(texture2D(map, vec2(u, v), -0.6).rgb, vec3(1.9));
+            vec3 ground = pow(texture2D(map, vec2(u, v), -0.6).rgb, vec3(gamma));
             float light = smoothstep(-0.12, 0.9, dot(n, sun));
-            vec3 colour = ground * light * 2.3;
+            vec3 colour = ground * light * gain;
             float rim = pow(1.0 - z, 3.0) * max(0.0, dot(n, sun) + 0.25);
-            colour += vec3(0.62, 0.42, 0.3) * rim * 0.55;
+            colour += rimColour * rim;
             colour = pow(colour, vec3(1.0 / 2.1));
             float glow = (1.0 - edge) * exp(-max(far - 1.0, 0.0) * 90.0)
-                * max(0.0, dot(normalize(vec3(p, 0.15)), sun)) * 0.35;
-            gl_FragColor = vec4(colour * edge + vec3(0.75, 0.56, 0.45) * glow, max(edge, glow));
+                * max(0.0, dot(normalize(vec3(p, 0.15)), sun));
+            vec3 air = glowColour * glow;
+            gl_FragColor = vec4(colour * edge + air, max(edge, max(air.r, max(air.g, air.b))));
         }`;
 
     const compile = (kind, text) => {
@@ -73,6 +85,11 @@
 
     const turn = gl.getUniformLocation(program, "turn");
     const pixel = gl.getUniformLocation(program, "pixel");
+    gl.uniform1f(gl.getUniformLocation(program, "gamma"), look.gamma);
+    gl.uniform1f(gl.getUniformLocation(program, "gain"), look.gain);
+    gl.uniform3fv(gl.getUniformLocation(program, "rimColour"), look.rim);
+    gl.uniform3fv(gl.getUniformLocation(program, "glowColour"), look.glow);
+
     let near = false;
     let ready = false;
     let running = false;
@@ -86,7 +103,7 @@
     };
 
     const paint = (seconds) => {
-        gl.uniform1f(turn, 0.28 + seconds / 170);
+        gl.uniform1f(turn, look.start + seconds / 170);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
@@ -141,4 +158,6 @@
             paint(performance.now() / 1000);
         }
     });
-})();
+};
+
+document.querySelectorAll(".globe canvas").forEach(showGlobe);

@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -157,16 +158,16 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="claim">stack</span> <span class="num">16</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<p><code class="s">Channel</code> can't be more than 15, so <code class="s">convert</code> never asks the chip for a channel it lacks.</p>
-<p><code class="s">convert</code> gives <code class="s">Late</code> when the conversion takes more than 200 cycles. The caller has to answer that row, so a broken ADC becomes a value the program handles.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 36 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">Channel</code> can’t be more than 15, so <code class="s">convert</code> never asks the chip for a channel it lacks.</p>
+<p><code class="s">convert</code> gives <code class="s">Late</code> when the conversion takes more than 200 cycles. The caller has to answer that row, so a broken ADC becomes a value the program handles.</p>
 <p>The result is <code class="s">untrusted</code>, since it comes from outside the program. A caller can turn it into a type with a range:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Level</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4095</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">level_of</span><span class="op">(</span>raw<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Level</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="fn">validate</span><span class="op">(</span>raw<span class="op">)</span><span class="op">,</span> <span class="type">Level</span><span class="op">)</span>
 </span></code></pre></figure>
 <p><code class="s">cycles 400</code> and <code class="s">stack 16</code> are <a href="proofs.html#limits">limits</a>. A change to <code class="s">convert</code> that takes longer stops the build.</p>
-<p>Nobody has run this on a physical board yet, and we haven't seen a conversion in the emulator.</p>
+<p>Nobody has run this on a physical board yet, and we haven’t seen a conversion in the emulator.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="program-console.html"><span>Previous</span>A serial receiver by DMA</a>
 <a class="next" href="program-hex.html"><span>Next</span>A Linux program</a>
@@ -174,12 +175,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

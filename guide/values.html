@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -214,13 +215,13 @@ height="40"></a>
 </table></div>
 <p>A time is a whole count of nanoseconds. <code class="s">60s</code> is 60,000,000,000 and no <code class="s">u32</code> holds that, so <code class="s">ticks &gt; 60s</code> stops the build when <code class="s">ticks</code> is a <code class="s">u32</code>. Keep a time in a <code class="s">u64</code>.</p>
 <h2 id="values-with-no-first-value"><a href="#values-with-no-first-value">Values with no first value</a></h2>
-<p>A value may leave off <code class="s">=</code> when its <code class="s">$</code> block says where its bytes come from. <code class="s">zeroed</code> puts it in zero filled RAM at no cost in flash. <code class="s">region noinit</code> keeps what was there before the reset, and it needs a region named <code class="s">noinit</code> in <a href="projects.html#the-project-file">build.ves</a>. <code class="s">linear</code> means that the value <a href="memory.html#values-that-must-be-given-back">can't be copied</a>.</p>
+<p>A value may leave off <code class="s">=</code> when its <code class="s">$</code> block says where its bytes come from. <code class="s">zeroed</code> puts it in zero filled RAM at no cost in flash. <code class="s">region noinit</code> keeps what was there before the reset, and it needs a region named <code class="s">noinit</code> in <a href="projects.html#the-project-file">build.ves</a>. <code class="s">linear</code> means that the value <a href="memory.html#values-that-must-be-given-back">can’t be copied</a>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>A reactor's <code class="s">var</code> may also leave off <code class="s">=</code> when <code class="s">on start</code> sets it. The build checks that nothing reads it first.</p>
+<p>A reactor’s <code class="s">var</code> may also leave off <code class="s">=</code> when <code class="s">on start</code> sets it. The build checks that nothing reads it first.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="first-mistakes.html"><span>Previous</span>First mistakes</a>
 <a class="next" href="numbers.html"><span>Next</span>Numbers</a>
@@ -228,12 +229,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

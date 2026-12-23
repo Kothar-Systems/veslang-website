@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -146,10 +147,10 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has the boards <code class="s">FeatherF405</code> and <code class="s">Pico2</code>, and the machine <code class="s">virt</code> of QEMU as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>. A project can't bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as <a href="#your-own-wiring">below</a>.</p>
+<p>The library has the boards <code class="s">FeatherF405</code> and <code class="s">Pico2</code>, and the machine <code class="s">virt</code> of QEMU as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>. A project can’t bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as <a href="#your-own-wiring">below</a>.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
-<p>The code uses the names of the chip, and the board has other names printed on it. This is <a href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit's list</a>:</p>
+<p>The code uses the names of the chip, and the board has other names printed on it. This is <a href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit’s list</a>:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -208,7 +209,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. There's no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.</p>
+<p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. There’s no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.</p>
 <h2 id="a-chip-with-no-chip-module"><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></h2>
 <p>A project for a chip with no SVD file names a core in <code class="s">build.ves</code> in place of a board, as <code class="s">target = CortexM4</code>. It writes its own layouts, places them, and turns on its own clocks and pins. This is Blinky written that way, for the red LED of the Feather on pin 1 of port C.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ahb1Clocks</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -247,7 +248,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        port<span class="op">.</span>output_levels <span class="op">=</span> port<span class="op">.</span>output_levels <span class="op">^</span> <span class="num">0x0002</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 36 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code>clocks: Clocks at 0x4002_3800</code> is a placement. It puts a layout at an address and makes the one name that can reach it.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="registers.html"><span>Previous</span>Registers</a>
@@ -256,12 +257,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

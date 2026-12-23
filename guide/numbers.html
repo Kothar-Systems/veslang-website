@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -135,7 +136,7 @@ height="40"></a>
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -227,7 +228,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td data-in="Form"><code class="s">x as T</code></td>
-<td data-in="What it does">Checks that <code class="s">x</code> fits. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, the build stops when it can't prove that. At <code class="s">Flow</code> the program checks it as it runs, and faults if it doesn't fit.</td>
+<td data-in="What it does">Checks that <code class="s">x</code> fits. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, the build stops when it can’t prove that. At <code class="s">Flow</code> the program checks it as it runs, and faults if it doesn’t fit.</td>
 </tr>
 <tr>
 <td data-in="Form"><code class="s">wrap(x, T)</code></td>
@@ -259,7 +260,7 @@ height="40"></a>
 </span><span class="ln">held<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> tally <span class="op">+|</span> <span class="num">10</span>
 </span></code></pre></figure>
 <p><code class="s">rolled</code> is 4 and <code class="s">held</code> is 255. <code class="s">+%</code> <code class="s">-%</code> <code class="s">*%</code> wrap around. <code class="s">+|</code> <code class="s">-|</code> <code class="s">*|</code> stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.</p>
-<p>A result that may wrap can't go into a wider type, because the wrap would come too early:</p>
+<p>A result that may wrap can’t go into a wider type, because the wrap would come too early:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">total</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> count <span class="op">+%</span> <span class="num">200</span>
 </span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: count + 200 keeps every bit</span><span class="tl">help: (count as u16) +% 200 wraps at the end of u16</span><span class="tl">help: (count +% 200) as u16 keeps the wrap at 8 bits</span></code></pre></div></figure>
 <p>Write <code class="s">count + 200</code> to keep every bit, or <code class="s">(count +% 200) as u16</code> if you want the wrap at 8 bits.</p>
@@ -291,12 +292,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

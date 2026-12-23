@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -207,7 +208,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        motor<span class="op">.</span>compare <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>loop<span class="op">,</span> wanted<span class="op">,</span> speed<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 49 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">check settles()</code> runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.</p>
 <p>The output never leaves 0 to 1000, the rule of <code class="s">Power</code>. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call <code class="s">PID::restart</code> after a pause, and <code class="s">PID::tune</code> to change the gains while it runs.</p>
 <h2 id="dates"><a href="#dates">Dates</a></h2>
@@ -224,7 +225,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">from_seconds</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> landing
 </span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">weekday</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> <span class="type">Thursday</span>
 </span></code></pre></figure>
-<p><code class="s">Date::to_seconds</code> goes the other way. A day that its month doesn't have, such as 30 February, gives <code class="s">Nothing</code>. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.</p>
+<p><code class="s">Date::to_seconds</code> goes the other way. A day that its month doesn’t have, such as 30 February, gives <code class="s">Nothing</code>. A chip only counts from its start, so the first time has to come from a network, a clock chip or a person.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="data.html"><span>Previous</span>Lists and text</a>
 <a class="next" href="math.html"><span>Next</span>Math</a>
@@ -232,12 +233,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

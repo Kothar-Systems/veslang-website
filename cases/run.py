@@ -88,7 +88,7 @@ def other(source, work):
     if chip or "-c" in command:
         return {"warnings": says, "verdict": verdict(True, says, 0, "")}
 
-    late = 5 if source.parent.name == "kettle" else 30
+    late = 5 if source.parent.name == "thruster" else 30
     output, code = run(["stdbuf", "-oL", program], late)
     result = {"warnings": says, "output": output, "code": code}
     result["verdict"] = verdict(True, says, code, output)

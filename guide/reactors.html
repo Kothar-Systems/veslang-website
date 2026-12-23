@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -139,14 +140,14 @@ height="40"></a>
 </span><span class="ln hit" style="--in: 4">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  18732</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  18645</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It won’t build. An interrupt can’t touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
@@ -204,7 +205,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="claim">stack</span> <span class="num">256</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 41 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -309,8 +310,8 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
 </span></code></pre></figure>
-<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. A reactor can't read the state of another one. Its name is no value outside, so that stops the build too. A <code class="s">var</code> outside every reactor belongs to the one that <code class="s">owns</code> it, or you get <a href="errors.html#V1501">V1501</a>.</p>
-<p>An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with <a href="errors.html#V1508">V1508</a> until the reader says what happens to a value that finds the port full. <code class="s">overrun latest</code> keeps the newest, <code class="s">overrun drop</code> keeps the oldest, and <code class="s">overrun fault</code> restarts the reader:</p>
+<p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. A reactor can’t read the state of another one. Its name is no value outside, so that stops the build too. A <code class="s">var</code> outside every reactor belongs to the one that <code class="s">owns</code> it, or you get <a href="errors.html#V1501">V1501</a>.</p>
+<p>An interrupt or a DMA channel can send while the reader is still held up, and the build can’t tell for how long. It stops with <a href="errors.html#V1508">V1508</a> until the reader says what happens to a value that finds the port full. <code class="s">overrun latest</code> keeps the newest, <code class="s">overrun drop</code> keeps the oldest, and <code class="s">overrun fault</code> restarts the reader:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
 </span><span class="ln" style="--in: 4">    <span class="kw">output</span> reports<span class="op">:</span> <span class="type">u32</span>
@@ -342,7 +343,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.</p>
 <p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
@@ -365,18 +366,18 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    168  a round of the schedule that moves the time on
 </span><span class="ln" style="--in: 4">    73  the interrupt of the clock
 </span></code></pre></figure>
-<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.</p>
+<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven’t measured one on a chip. A program that writes its flash can’t have one yet. The time a failed check takes isn’t counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
-<p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. <code class="s">output high</code> sets that level, and <code class="s">fault high</code> or <code class="s">fault low</code> names another one for after a fault:</p>
+<p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn’t take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. <code class="s">output high</code> sets that level, and <code class="s">fault high</code> or <code class="s">fault low</code> names another one for after a fault:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">power_latch<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">output</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">fault</span> high
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
-<p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>. Two regions can't overlap, so its 1 KiB comes from the end of <code class="s">sram</code>:</p>
+<p>A crash record keeps what went wrong through the reset, so a reactor can send it on the next boot. It needs a region named <code class="s">noinit</code> in <code class="s">build.ves</code>. Two regions can’t overlap, so its 1 KiB comes from the end of <code class="s">sram</code>:</p>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">111KiB</span> <span class="op">}</span>
 </span><span class="ln">noinit<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2001_BC00</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1KiB</span> <span class="op">}</span>
@@ -423,12 +424,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

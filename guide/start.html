@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -52,7 +53,7 @@ height="40"></a>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
 <li><a href="start.html" aria-current="page">The first ten minutes</a>
-<ul><li><a href="#make-a-project">Make a project</a></li><li><a href="#add-a-line">Add a line</a></li><li><a href="#run-it">Run it</a></li><li><a href="#change-it">Change it</a></li><li><a href="#get-it-wrong">Get it wrong</a></li><li><a href="#if-it-doesn-t-go-through">If it doesn't go through</a></li><li><a href="#with-no-board">With no board</a></li><li><a href="#in-the-editor">In the editor</a></li><li><a href="#next">Next</a></li></ul></li>
+<ul><li><a href="#make-a-project">Make a project</a></li><li><a href="#add-a-line">Add a line</a></li><li><a href="#run-it">Run it</a></li><li><a href="#change-it">Change it</a></li><li><a href="#get-it-wrong">Get it wrong</a></li><li><a href="#if-it-doesn-t-go-through">If it doesn’t go through</a></li><li><a href="#with-no-board">With no board</a></li><li><a href="#in-the-editor">In the editor</a></li><li><a href="#next">Next</a></li></ul></li>
 <li><a href="best.html">Best features</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
@@ -120,12 +121,12 @@ height="40"></a>
 <main id="main">
 <h1>The first ten minutes</h1>
 <p class="about">From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.</p>
-<p>You need a Linux PC, a Pico 2 and a USB cable. There's no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.</p>
+<p>You need a Linux PC, a Pico 2 and a USB cable. There’s no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.</p>
 <h2 id="make-a-project"><a href="#make-a-project">Make a project</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">blinky</span> <span class="arg">Pico2</span>
 </span><span class="ln">cd blinky
 </span></code></pre></figure>
-<p>The folder holds two files. <code class="s">build.ves</code> says which board it is for, and <code class="s">src/main.ves</code> is the program. It turns the light over every 500 ms:</p>
+<p>The folder holds two files. <code class="s">build.ves</code> says which board it is for, and <code class="s">src/main.ves</code> is the program. It turns the light over every 500 ms:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln">
@@ -161,7 +162,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>The light blinks, and each line comes from the board over the USB cable. Ctrl+C stops listening. The program goes on.</p>
 <h2 id="change-it"><a href="#change-it">Change it</a></h2>
-<p>Write <code class="s">100ms</code> in place of <code class="s">500ms</code>, and type <code class="s">ves run</code> again. This time you don't need the button:</p>
+<p>Write <code class="s">100ms</code> in place of <code class="s">500ms</code>, and type <code class="s">ves run</code> again. This time you don’t need the button:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">The board runs a Ves program and goes into BOOTSEL by itself.
 </span><span class="ln">Copying the program to /media/you/RP2350.
 </span><span class="ln">The board took the program and started it.
@@ -187,7 +188,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0201">V0201</a>]: togle is declared nowhere</span><span class="tl">help: did you mean toggle</span></code></pre></div></figure>
 <p>Nothing goes onto the board until the program is right. <code class="s">ves explain V0201</code> says more about a code, with a program that has the mistake and the same one put right.</p>
-<h2 id="if-it-doesn-t-go-through"><a href="#if-it-doesn-t-go-through">If it doesn't go through</a></h2>
+<h2 id="if-it-doesn-t-go-through"><a href="#if-it-doesn-t-go-through">If it doesn’t go through</a></h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -223,7 +224,7 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Hello from Ves.
 </span></code></pre></figure>
 <h2 id="in-the-editor"><a href="#in-the-editor">In the editor</a></h2>
-<p>The Ves editor does the same with one key. Make a project on the start screen, type, and press F5. It asks for the button the first time, and what the board prints stands below your code. The editor isn't out yet either.</p>
+<p>The Ves editor does the same with one key. Make a project on the start screen, type, and press F5. It asks for the button the first time, and what the board prints stands below your code. The editor isn’t out yet either.</p>
 <h2 id="next"><a href="#next">Next</a></h2>
 <p><a href="reading.html">Reading Ves</a> explains the signs. <a href="first-program.html">A first program</a> goes through a program line by line and then talks to a serial port. <a href="best.html">Best features</a> has what the build finds for you.</p>
 <nav class="turn" aria-label="Chapters">
@@ -233,12 +234,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

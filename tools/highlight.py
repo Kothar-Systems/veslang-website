@@ -321,3 +321,17 @@ def highlight(source, language, marked=()):
         out.append(f'<span class="ln{hit}"{style}>{render(line, state)}\n</span>')
 
     return "".join(out)
+
+
+def whole_switch(body):
+    """The switch under a listing that would fill a screen, which opens all of its lines."""
+    lines = body.count('<span class="ln')
+
+    if lines <= 28:
+        return ""
+
+    return (
+        '<label class="whole"><input type="checkbox">'
+        f'<span class="more-lines">Show all {lines} lines</span>'
+        '<span class="fewer-lines">Show fewer lines</span></label>'
+    )

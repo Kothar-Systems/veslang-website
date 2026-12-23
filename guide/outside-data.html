@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -119,7 +120,7 @@ height="40"></a>
 </aside>
 <main id="main">
 <h1>Outside data and secrets</h1>
-<p class="about">Packets, bytes that can't be trusted yet, and keys that must not leak through timing.</p>
+<p class="about">Packets, bytes that can’t be trusted yet, and keys that must not leak through timing.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>C lets whoever sent the message decide how much of your memory goes back.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>out<span class="op">)</span>
@@ -135,7 +136,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It won’t build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
@@ -175,14 +176,14 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="untrusted-values"><a href="#untrusted-values">Untrusted values</a></h2>
-<p>Bytes from a register, a wire, raw memory or C are <code class="s">untrusted</code>. Until something checks them they can't be an index, a size or the subject of a branch.</p>
+<p>Bytes from a register, a wire, raw memory or C are <code class="s">untrusted</code>. Until something checks them they can’t be an index, a size or the subject of a branch.</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Slot</span><span class="op">:</span> <span class="type">usize</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">3</span>
 </span><span class="ln">
 </span><span class="ln">table<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">4</span><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">lookup</span><span class="op">(</span>slot<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">Slot</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> table<span class="op">[</span>slot<span class="op">]</span>
 </span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1101">V1101</a>]: table is indexed by slot, which is untrusted</span><span class="tl">help: validate(slot) accepts it, and the list still checks the index</span></code></pre></div></figure>
-<p>Two things turn an untrusted value into a plain one. A layout's <code class="s">view</code> checks a whole message. <code class="s">validate</code> accepts a single value as it is, and the report lists every place that calls it.</p>
+<p>Two things turn an untrusted value into a plain one. A layout’s <code class="s">view</code> checks a whole message. <code class="s">validate</code> accepts a single value as it is, and the report lists every place that calls it.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">classify</span><span class="op">(</span>byte<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="fn">validate</span><span class="op">(</span>byte<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
@@ -216,7 +217,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The time would give the key away.</b><pre><code><span class="tl bad">error[V1102]: this branches on a secret</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. The time would give the key away.</b><pre><code><span class="tl bad">error[V1102]: this branches on a secret</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    wrong <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> found<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        found <span class="op">|</span> <span class="op">(</span>one <span class="op">^</span> two<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
@@ -232,7 +233,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::equal compares two secret lists and does not branch, and declassify makes a value plain</span></code></pre></div></figure>
-<p>Comparing two tags byte by byte and stopping at the first difference tells an attacker where the difference is. This version always reads all 16 bytes:</p>
+<p>Comparing two tags byte by byte and stopping at the first difference tells an attacker where the difference is. This version always reads all 16 bytes:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">tags_match</span><span class="op">(</span>expected<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> given<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">secret</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    difference <span class="op">=</span> <span class="fn">reduce</span><span class="op">(</span><span class="fn">zip</span><span class="op">(</span>expected<span class="op">,</span> given<span class="op">)</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="op">(</span>total<span class="op">,</span> <span class="op">(</span>wanted<span class="op">,</span> got<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> total <span class="op">|</span> <span class="op">(</span>wanted <span class="op">^</span> got<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">
@@ -245,7 +246,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="claim">public</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">declassify</code> is the one way out of <code class="s">secret</code>, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data. On x86-64 equal times also need a mode that only the kernel can turn on, and on RISC-V a core with Zkt. The build checks neither. We took the times from the makers' documents and haven't measured them.</p>
+<p><code class="s">declassify</code> is the one way out of <code class="s">secret</code>, and the report lists each use. The check runs on the final machine code, against the instructions of each core whose time does not depend on their data. On x86-64 equal times also need a mode that only the kernel can turn on, and on RISC-V a core with Zkt. The build checks neither. We took the times from the makers’ documents and haven’t measured them.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="memory.html"><span>Previous</span>Memory</a>
 <a class="next" href="units.html"><span>Next</span>Units, frames and age</a>
@@ -253,12 +254,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

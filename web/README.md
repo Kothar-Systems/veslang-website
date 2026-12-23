@@ -1,7 +1,7 @@
 # Styles, scripts, fonts and pictures
 
 `search.js` and `results-data.js` are written by `make.py`. The other scripts and `style.css` are
-written by hand. `fonts/` holds Geist Serif and IBM Plex Mono with their licences, and
+written by hand. `fonts/` holds Geist Serif, Roboto and IBM Plex Mono with their licences, and
 `tools/logo.py` draws the marks in `logo/`.
 
 ## Pictures
@@ -18,6 +18,9 @@ no claim that NASA endorses anything.
 - `img/mars-map-*.webp` is the
   [Viking colour mosaic](https://trek.nasa.gov/mars/) of NASA, JPL and USGS, tinted from its
   brightness.
+- `img/moon-map-*.webp` is the
+  [Clementine mosaic](https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m)
+  of the USGS, in the public domain. The gaps in it are filled from the ground around them.
 - `img/stars.bin` holds the 5,023 stars brighter than magnitude 6 in the
   [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
 

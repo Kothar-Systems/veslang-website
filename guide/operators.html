@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -129,10 +130,10 @@ height="40"></a>
 </span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Now you've said which goes first.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. Now you’ve said which goes first.</b></div></figure></div></div></div>
 <h2 id="arithmetic"><a href="#arithmetic">Arithmetic</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -283,12 +284,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

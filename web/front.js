@@ -54,11 +54,6 @@
             place.textContent = (over ? 2 * (top + 1) - count : count).toLocaleString("en-US");
             place.parentElement.classList.toggle("wrong", over);
         },
-        waiting(place, seconds) {
-            const whole = Math.floor(seconds);
-            const pair = (value) => String(value).padStart(2, "0");
-            place.textContent = `${pair(Math.floor(whole / 60))}:${pair(whole % 60)}`;
-        },
     };
 
     const count = new IntersectionObserver((seen) => {

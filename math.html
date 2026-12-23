@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:title" content="The math library of Ves">
-<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>The math library of Ves</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=fae64251">
+<link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/style.css?v=5dd16381">
 </head>
 <body class="page-math">
 <a class="skip" href="#main">Skip to the text</a>
@@ -47,8 +48,8 @@ height="40"></a>
 
 <h2 id="right">Answers that miss the closest number</h2>
 <p class="say">A function misses when another <code class="s">f32</code> is closer to the true answer. The true answers come
-from MPFR, and all of this ran on x86-64. C is glibc 2.41, and the C standard doesn't ask for the closest number. Both
-ran on every input. C misses none on 14 of the 24, and on the others it's off by one or two places.</p>
+from MPFR, and all of this ran on x86-64. C is glibc 2.41, and the C standard doesn’t ask for the closest number. Both
+ran on every input. C misses none on 14 of the 24, and on the others it’s off by one or two places.</p>
 <div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th><th class="num">Inputs tried</th><th class="num">Inputs Ves missed</th><th class="num">Inputs C missed</th></tr><tr><td data-in="Function">Arc cosine</td><td data-in="In C" class="num call">acosf</td><td data-in="Inputs tried" class="num">2,130,706,434</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Arc sine</td><td data-in="In C" class="num call">asinf</td><td data-in="Inputs tried" class="num">2,130,706,434</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Arc tangent</td><td data-in="In C" class="num call">atanf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Cosine</td><td data-in="In C" class="num call">cosf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">28,209,642</td></tr><tr><td data-in="Function">Cosine of an angle in half turns</td><td data-in="In C" class="num call">cospif</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">90,897,242</td></tr><tr><td data-in="Function">Cube root</td><td data-in="In C" class="num call">cbrtf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">e to the power x</td><td data-in="In C" class="num call">expf</td><td data-in="Inputs tried" class="num">3,258,020,376</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">170,648</td></tr><tr><td data-in="Function">e to the power x, less 1</td><td data-in="In C" class="num call">expm1f</td><td data-in="Inputs tried" class="num">3,258,020,376</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">10 to the power x</td><td data-in="In C" class="num call">exp10f</td><td data-in="Inputs tried" class="num">3,248,103,579</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">169,838</td></tr><tr><td data-in="Function">10 to the power x, less 1</td><td data-in="In C" class="num call">exp10m1f</td><td data-in="Inputs tried" class="num">3,248,103,579</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">2 to the power x</td><td data-in="In C" class="num call">exp2f</td><td data-in="Inputs tried" class="num">3,263,168,512</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">168,362</td></tr><tr><td data-in="Function">2 to the power x, less 1</td><td data-in="In C" class="num call">exp2m1f</td><td data-in="Inputs tried" class="num">3,263,168,512</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Hyperbolic cosine</td><td data-in="In C" class="num call">coshf</td><td data-in="Inputs tried" class="num">2,238,032,378</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Hyperbolic sine</td><td data-in="In C" class="num call">sinhf</td><td data-in="Inputs tried" class="num">2,238,032,378</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Hyperbolic tangent</td><td data-in="In C" class="num call">tanhf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">1 over the square root</td><td data-in="In C" class="num call">1/sqrtf</td><td data-in="Inputs tried" class="num">2,139,095,039</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">556,013,448</td></tr><tr><td data-in="Function">Natural logarithm</td><td data-in="In C" class="num call">logf</td><td data-in="Inputs tried" class="num">2,139,095,039</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">416,908</td></tr><tr><td data-in="Function">Natural logarithm of 1 + x</td><td data-in="In C" class="num call">log1pf</td><td data-in="Inputs tried" class="num">3,204,448,256</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Logarithm to base 10</td><td data-in="In C" class="num call">log10f</td><td data-in="Inputs tried" class="num">2,139,095,039</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Logarithm to base 2</td><td data-in="In C" class="num call">log2f</td><td data-in="Inputs tried" class="num">2,139,095,039</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">313,550</td></tr><tr><td data-in="Function">Sine</td><td data-in="In C" class="num call">sinf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">29,362,812</td></tr><tr><td data-in="Function">Sine of an angle in half turns</td><td data-in="In C" class="num call">sinpif</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num">787,652,352</td></tr><tr><td data-in="Function">Square root</td><td data-in="In C" class="num call">sqrtf</td><td data-in="Inputs tried" class="num">2,139,095,041</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr><tr><td data-in="Function">Tangent</td><td data-in="In C" class="num call">tanf</td><td data-in="Inputs tried" class="num">4,278,190,080</td><td data-in="Inputs Ves missed" class="num"><span class="best">0</span></td><td data-in="Inputs C missed" class="num"><span class="best">0</span></td></tr></table></div>
 <p class="say after">C has no function for 1 over the square root, so that row is <code class="s">1/sqrtf</code>, which
 rounds twice.</p>
@@ -66,8 +67,8 @@ numbers only, so it needs no float unit. Without one, Ves takes the fewest instr
 <h2 id="desktop">Speed on x86-64</h2>
 <p class="say">Ves is slower than glibc here on 21 of 24 functions when many calls run side by side, and on 13
 of 24 when each call waits for the last one. One more was too close to call. That was the compiler of 13:17 on
-23 December. Sine, cosine, tangent and six more have changed since, to run faster, and we'll time them again. Other
-programs were running, so we don't print the times.</p>
+23 December. Sine, cosine, tangent and six more have changed since, to run faster, and we’ll time them again. Other
+programs were running, so we don’t print the times.</p>
 
 <h2 id="angle">The angle of a vector</h2>
 <p class="say"><code class="s">angle_of(up, across)</code> gives the angle of a vector in all four quarters, like
@@ -105,11 +106,12 @@ own folders.</p>
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=c6d579e1" defer></script>
+<script src="web/race.js?v=592b46af" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

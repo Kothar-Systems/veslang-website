@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -120,7 +121,7 @@ height="40"></a>
 <main id="main">
 <h1>Crypto</h1>
 <p class="about">Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.</p>
-<p>The crypto library is written in Ves alone. The types carry most of the rules, so many mistakes with keys don't build.</p>
+<p>The crypto library is written in Ves alone. The types carry most of the rules, so many mistakes with keys don’t build.</p>
 <h2 id="choosing-a-module"><a href="#choosing-a-module">Choosing a module</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -143,7 +144,7 @@ height="40"></a>
 <td data-in="Take"><code class="s">Ed25519</code>, or <code class="s">ECDSA</code> when a partner uses P-256</td>
 </tr>
 <tr>
-<td data-in="You need">A key shared with a device you haven't met</td>
+<td data-in="You need">A key shared with a device you haven’t met</td>
 <td data-in="Take"><code class="s">X25519</code>, or <code class="s">MLKEM</code> against a quantum computer</td>
 </tr>
 <tr>
@@ -216,9 +217,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0510">V0510</a>]: key is SigningKey, and Key goes here</span></code></pre></div></figure>
 <ul>
-<li>A key is erased where its owner's path ends, on every path.</li>
+<li>A key is erased where its owner’s path ends, on every path.</li>
 <li><code class="s">open</code> changes nothing when the tag is wrong.</li>
-<li>A secret can't reach a branch, an index or a division.</li>
+<li>A secret can’t reach a branch, an index or a division.</li>
 </ul>
 <p>We tried 71 kinds of misuse, and the build refused all of them.</p>
 <h2 id="all-modules"><a href="#all-modules">All modules</a></h2>
@@ -285,9 +286,9 @@ height="40"></a>
 <p>All 82,713 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.</p>
 <p>Know this before you use it:</p>
 <ul>
-<li>The tests live with the compiler, so you can't run them yet.</li>
+<li>The tests live with the compiler, so you can’t run them yet.</li>
 <li>Nobody outside the project has audited it.</li>
-<li>It hasn't run on a physical chip.</li>
+<li>It hasn’t run on a physical chip.</li>
 </ul>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="alph.html"><span>Previous</span>Boards and networks</a>
@@ -296,12 +297,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

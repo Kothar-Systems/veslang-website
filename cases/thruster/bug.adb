@@ -3,9 +3,9 @@ with Ada.Text_IO;
 procedure Bug is
    Done : Boolean := False with Volatile, Export;
 begin
-   Ada.Text_IO.Put_Line ("heater on");
+   Ada.Text_IO.Put_Line ("thruster on");
    while not Done loop
       null;
    end loop;
-   Ada.Text_IO.Put_Line ("heater off");
+   Ada.Text_IO.Put_Line ("thruster off");
 end Bug;

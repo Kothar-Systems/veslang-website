@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -200,7 +201,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td data-in="You see"><code class="s">f(x: u8) = u16</code></td>
-<td data-in="It means">A function. There's no keyword for one. The type after <code class="s">=</code> is its result.</td>
+<td data-in="It means">A function. There’s no keyword for one. The type after <code class="s">=</code> is its result.</td>
 </tr>
 <tr>
 <td data-in="You see"><code class="s">-&gt;</code></td>
@@ -266,7 +267,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">level_of</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="num">5</span>
 </span><span class="ln"><span class="kw">check</span> <span class="fn">level_of</span><span class="op">(</span><span class="num">3</span><span class="op">)</span> <span class="op">==</span> <span class="num">3</span>
 </span></code></pre></figure>
-<p><code class="s">none</code> means "no value". As a type it says that a function gives nothing back, and in a row it says that nothing happens.</p>
+<p><code class="s">none</code> means “no value”. As a type it says that a function gives nothing back, and in a row it says that nothing happens.</p>
 <h2 id="names-in-patterns"><a href="#names-in-patterns">Names in patterns</a></h2>
 <p>A name with a small letter gives a name to whatever comes. To compare with a value you have, put <code class="s">^</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">limit<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">10</span>
@@ -320,7 +321,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="kw">not</span> <span class="fn">is_digit</span><span class="op">(</span><span class="num">10</span><span class="op">)</span>
 </span></code></pre></figure>
 <h2 id="types-of-sums"><a href="#types-of-sums">Types of sums</a></h2>
-<p>The build works out how large a sum can get. It doesn't guess where you want to keep it, so you say so:</p>
+<p>The build works out how large a sum can get. It doesn’t guess where you want to keep it, so you say so:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">=</span> first <span class="op">+</span> second
 </span><span class="ln">
@@ -365,9 +366,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">~</span><span class="fn">make_dump</span><span class="op">(</span>dump_reading<span class="op">,</span> <span class="type">Reading</span><span class="op">)</span>
 </span></code></pre></figure>
 <ul>
-<li><code class="s">quote { }</code> holds code and doesn't run it.</li>
+<li><code class="s">quote { }</code> holds code and doesn’t run it.</li>
 <li><code class="s">~</code> puts something into that code: the name <code class="s">dump_reading</code>, the type <code class="s">Reading</code>, or a field.</li>
-<li><code class="s">fields(shape)</code> is the list of the record's fields, so <code class="s">map</code> writes one line for each.</li>
+<li><code class="s">fields(shape)</code> is the list of the record’s fields, so <code class="s">map</code> writes one line for each.</li>
 <li>The last line runs the generator during the build.</li>
 </ul>
 <p>This is what it writes. You find it in <code class="s">build/gen</code>:</p>
@@ -431,12 +432,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

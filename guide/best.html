@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -121,7 +122,7 @@ height="40"></a>
 <h1>Best features</h1>
 <p class="about">What Ves checks and does for you, with the code and what the build says.</p>
 <h2 id="safety-rules-for-every-case"><a href="#safety-rules-for-every-case">Safety rules for every case</a></h2>
-<p>A washing machine heats only when there's water in it. The drum turns only behind a locked door, and the door opens only when the water is gone. <code class="s">is_safe</code> says so in three lines, and <code class="s">! is_safe(result, now)</code> promises it for whatever <code class="s">drive</code> gives back.</p>
+<p>A washing machine heats only when there’s water in it. The drum turns only behind a locked door, and the door opens only when the water is gone. <code class="s">is_safe</code> says so in three lines, and <code class="s">! is_safe(result, now)</code> promises it for whatever <code class="s">drive</code> gives back.</p>
 <p>This version turns the heater on in every wash:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Phase</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Idle</span>
@@ -152,7 +153,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Draining</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="type">Outputs</span> <span class="op">{</span> lock <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> heater <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> motor <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div></figure>
 <p>If the water runs out halfway, that heater burns dry. With <code class="s">heater = now.is_full</code> it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. <a href="contracts.html">Contracts</a> has more on promises.</p>
 <h2 id="a-simulated-motor-move"><a href="#a-simulated-motor-move">A simulated motor move</a></h2>
 <p>A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. <code class="s">too_far</code> plays a whole move, and the <code class="s">check</code> lines do that each time you build:</p>
@@ -185,8 +186,8 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3200</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
 </span><span class="ln hit"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3199</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
-</span></code></pre><div class="said"><b>The build stops on line 29.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
-<p>An even move is right, and an odd one goes a step too far. The mistake is <code class="s">left &gt; speed</code>, and <code class="s">left &gt; speed + 1</code> cures it. On a machine you'd find this weeks later. None of the <code class="s">check</code> lines take up room on the chip.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 29.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
+<p>An even move is right, and an odd one goes a step too far. The mistake is <code class="s">left &gt; speed</code>, and <code class="s">left &gt; speed + 1</code> cures it. On a machine you’d find this weeks later. None of the <code class="s">check</code> lines take up room on the chip.</p>
 <h2 id="shared-work-between-boards"><a href="#shared-work-between-boards">Shared work between boards</a></h2>
 <p>Three boards share a motor, a camera and a map. The plan says who does what and who takes over. The <code class="s">check</code> line tries every way to lose one board, and the build stops when a board would get more than it can do.</p>
 <p>Here the camera takes 70 percent of a board. Lose board 1, and board 2 has the map and the camera, which is 110:</p>
@@ -326,7 +327,7 @@ height="40"></a>
 </span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: mount is Transform&lt;sensor, body&gt;, and Transform&lt;world, body&gt; goes here</span></code></pre></div></figure>
 <p>Units work the same way, and neither takes a byte in the image. <a href="units.html">Units, frames and age</a> has both.</p>
 <h2 id="secrets"><a href="#secrets">Secrets</a></h2>
-<p>The time a branch takes gives away what it looked at. So a <code class="s">secret</code> can't decide one:</p>
+<p>The time a branch takes gives away what it looked at. So a <code class="s">secret</code> can’t decide one:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">check_key</span><span class="op">(</span>key<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> key <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
@@ -386,12 +387,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

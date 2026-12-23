@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -127,7 +128,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Even</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> value <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span>
 </span></code></pre></figure>
 <p>The rule holds for every value of the type. A bare range means the value lies in it, and any other rule calls the value <code class="s">value</code>. <code class="s">Speed::low</code> and <code class="s">Speed::high</code> give the ends of the range.</p>
-<p>A field of a record can carry a rule in place, as <code class="s">count: u8 ? 0..4</code>. A <code class="s">var</code> and a parameter can't, so give their type a name first.</p>
+<p>A field of a record can carry a rule in place, as <code class="s">count: u8 ? 0..4</code>. A <code class="s">var</code> and a parameter can’t, so give their type a name first.</p>
 <p>A value known during the build is checked during the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
@@ -211,7 +212,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>Ves has no null. A function that may have no answer gives a <code class="s">Maybe</code>, and the caller's <code class="s">when</code> must answer <code class="s">Nothing</code>.</p>
+<p>Ves has no null. A function that may have no answer gives a <code class="s">Maybe</code>, and the caller’s <code class="s">when</code> must answer <code class="s">Nothing</code>.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="numbers.html"><span>Previous</span>Numbers</a>
 <a class="next" href="functions.html"><span>Next</span>Functions</a>
@@ -219,12 +220,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

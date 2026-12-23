@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -215,8 +216,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<p><code class="s">Speed</code>, <code class="s">Duty</code> and <code class="s">Sum</code> carry their limits in the type, so the sum of the errors can't wind up past 64,000.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 93 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">Speed</code>, <code class="s">Duty</code> and <code class="s">Sum</code> carry their limits in the type, so the sum of the errors can’t wind up past 64,000.</p>
 <p><code>bits(count -% state.count, i16)</code> is how far the wheel turned. The counter wraps at 65,536 and the wheel turns both ways, and this line is right for both.</p>
 <h2 id="the-board"><a href="#the-board">The board</a></h2>
 <p>Make the project with <code>ves new motor FeatherF405</code>, and put <code class="s">drive.ves</code> beside <code class="s">main.ves</code> in <code class="s">src</code>.</p>
@@ -284,9 +285,9 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Commander</span><span class="op">.</span>speeds <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>targets
-</span></code></pre></figure>
-<p><code class="s">encoder3</code> is timer 3 of the chip, counting the steps of a wheel from two signals. <code class="s">wheel</code> gives it the pins for them, and the build stops with <a href="errors.html#V0915">V0915</a> when a pin can't carry its signal. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
-<p>The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 64 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">encoder3</code> is timer 3 of the chip, counting the steps of a wheel from two signals. <code class="s">wheel</code> gives it the pins for them, and the build stops with <a href="errors.html#V0915">V0915</a> when a pin can’t carry its signal. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
+<p>The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can’t take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
 <p>This runs the same <code class="s">drive.ves</code> on Linux against a simulated motor. Type <code class="s">ves new motor_test</code>, copy <code class="s">drive.ves</code> into its <code class="s">src</code>, and put this in its <code class="s">src/main.ves</code>. After three seconds the motor jams.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Drive</span>
@@ -333,7 +334,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 44 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <figure class="code"><pre tabindex="0"><code><span class="ln">499 ms, duty 600, speed 300
 </span><span class="ln">999 ms, duty 603, speed 300
 </span><span class="ln">1499 ms, duty -580, speed -224
@@ -352,12 +353,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

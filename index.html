@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta name="description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:title" content="Ves, the language for embedded systems">
-<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:description" content="Ves is a language for firmware, from watches to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Ves, the language for embedded systems</title>
 <link rel="icon" href="web/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=fae64251">
+<link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/style.css?v=5dd16381">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -45,7 +46,7 @@ height="40"></a>
 <div class="sky" aria-hidden="true"></div>
 <div class="wrap">
 <h1>The language for embedded systems</h1>
-<p>Planes, trains, watches, laptops and even kettles run firmware, and C lets the same bugs into all of
+<p>Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of
 it. Here are six of them, and what Ves does about each one.</p>
 <p class="go"><a class="button" href="#get">What you get</a>
 <a href="guide/index.html">Read the guide</a></p>
@@ -62,7 +63,7 @@ it. Here are six of them, and what Ves does about each one.</p>
 <p>In 2015 the <a
 href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes">FAA
 warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our
-sum, that's a signed 32 bit count of hundredths of a second.</p>
+sum, that’s a signed 32 bit count of hundredths of a second.</p>
 </div>
 <p class="reading"><b data-count="ticks" aria-hidden="true">2,147,483,647</b><span><span
 class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
@@ -81,7 +82,7 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -96,50 +97,55 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 <tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
 the check that its beam parts were in place (<a
 href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and Turner</a>).</td>
-<td>Won't build</td></tr>
+<td>Won’t build</td></tr>
 <tr><td>Swiss railways</td><td>Axle counters could go back to 0 and report an empty line, so a rule barred
 trains with 256 axles (<a
 href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
 community</a>).</td>
-<td>A one byte count won't build</td></tr>
+<td>A one byte count won’t build</td></tr>
 <tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
-href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A signed 16
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don’t say why. A signed 16
 bit number ends at 32,767.</td>
-<td>A 16 bit count won't build</td></tr>
+<td>A 16 bit count won’t build</td></tr>
 <tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
 href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
-<td>Won't build</td></tr>
+<td>Won’t build</td></tr>
 </table>
-<p class="note">Write <code class="s">+%</code> and it builds, because then you've said the number may wrap.</p>
+<p class="note">Write <code class="s">+%</code> and it builds, because then you’ve said the number may wrap.</p>
 </div>
 </section>
 
-<section class="scene" id="kettle">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/kettle.mp4" data-tall="web/film/kettle-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/kettle-tall.webp"><img src="web/film/kettle.webp" alt="Water coming to the boil in a glass electric kettle" loading="lazy"></picture><p class="by"><a href="https://www.pexels.com/video/10974794/">by Engin Akyurt, Pexels</a></p></div>
+<section class="scene" id="thruster">
+<div class="film globe"><canvas id="moon" data-big="web/img/moon-map-4096.webp"
+data-small="web/img/moon-map-2048.webp" role="img" aria-label="The Moon, turning"></canvas>
+<p class="by"><a href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A wait with no end</h2>
-<p>The sensor never answers, so the kettle stays on. GCC gives no warning.</p>
+<p>This program opens a thruster and waits for a sensor that never answers. GCC gives no warning. In 1994
+the computer of the Moon probe Clementine froze, and its thrusters <a
+href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired until the fuel was
+gone</a>. The map on this Moon is Clementine’s own.</p>
 </div>
-<p class="reading" aria-hidden="true"><b data-count="waiting">00:05</b><span>waiting for the sensor</span></p>
+<p class="reading"><b>11 min</b><span>with the thrusters on</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater on"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster on"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater off"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster off"</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">heater on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="kettle" id="kettle-stop" checked><label for="kettle-stop">Ves</label><input type="radio" name="kettle" id="kettle-fix"><label for="kettle-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">thruster on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="thruster" id="thruster-stop" checked><label for="thruster-stop">Ves</label><input type="radio" name="thruster" id="thruster-fix"><label for="thruster-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
@@ -155,7 +161,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 <div>
 <h2>A buffer read too soon</h2>
 <p>DMA was still filling the buffer, and C let you read it anyway. The last byte was this far off, at
-115,200 baud on a 168 MHz chip.</p>
+115,200 baud on a 168 MHz chip.</p>
 </div>
 <p class="reading"><b>933,000</b><span>cycles too early</span></p>
 </div>
@@ -171,7 +177,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> last<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
@@ -189,7 +195,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. DMA still has the buffer.</b><pre><code><span class="tl bad">error[V1001]: frame is held by a DMA transfer, and its token gives it back</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
@@ -209,7 +215,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it's done. If it's late, you don't.</b></div></figure></div></div></div>
+</span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it’s done. If it’s late, you don’t.</b></div></figure></div></div></div>
 <p class="note"><a href="guide/dma.html">DMA in the guide</a></p>
 </div>
 </section>
@@ -221,11 +227,11 @@ data-small="web/img/mars-map-2048.webp" role="img" aria-label="Mars, turning"></
 <div class="wrap ask">
 <div>
 <h2>One file, two units</h2>
-<p>One program wrote pound seconds. The next one read newton seconds. That's how <a
+<p>One program wrote pound seconds. The next one read newton seconds. That’s how <a
 href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate
 Orbiter</a>.</p>
 </div>
-<p class="reading"><b>57 km</b><span>above Mars, NASA's estimate. The plan was 226 km</span></p>
+<p class="reading"><b>57 km</b><span>above Mars, NASA’s estimate. The plan was 226 km</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
@@ -252,7 +258,7 @@ Orbiter</a>.</p>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> file<span class="op">.</span>impulse
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>
@@ -270,7 +276,7 @@ Orbiter</a>.</p>
 </span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
-<p class="note">Both programs have to share this one description of the file. Ves can't see a wrong unit
+<p class="note">Both programs have to share this one description of the file. Ves can’t see a wrong unit
 in the file itself.</p>
 </div>
 </section>
@@ -298,7 +304,7 @@ in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won't build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It won’t build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
@@ -317,7 +323,7 @@ in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
 report</a>). About 8.5 million Windows computers went down (<a
 href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
-<td>Won't build</td></tr>
+<td>Won’t build</td></tr>
 </table>
 <p class="note">Our own first fix sent one byte too many. Ves refused that too, at the Errors level:
 <code>V0504: message[0..size] may end past the list</code>.</p>
@@ -331,7 +337,7 @@ href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-
 <h2>A light left on</h2>
 <p>One early return, and the light on your wrist runs the battery down. Garmin had <a
 href="https://support.garmin.com/en-US/?faq=PJ2c0SXmXc8cbBUagrSNT8">a blood oxygen sensor</a> that came on
-after you used an app. They don't say why.</p>
+after you used an app. They don’t say why.</p>
 </div>
 </div>
 <div class="wrap after">
@@ -344,7 +350,7 @@ after you used an app. They don't say why.</p>
 </span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. When there’s no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Port</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
@@ -375,8 +381,8 @@ Ves refused eleven and cleans up after the other one. <a href="why.html#language
 <tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
 in cycles, and every place where somebody took outside data on trust.</td></tr>
 <tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a
-product at a time. Floats don't cross over yet.</td></tr>
-<tr><td>One tool to look after</td><td>The compiler and its libraries take 5.7 MB. There's no LLVM,
+product at a time. Floats don’t cross over yet.</td></tr>
+<tr><td>One tool to look after</td><td>The compiler and its libraries take 5.7 MB. There’s no LLVM,
 assembler, linker or libc to keep in step.</td></tr>
 <tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> keeps the motor
 turning when a board dies. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
@@ -390,9 +396,9 @@ than GCC, Clang, Rust and Ada do.</td></tr>
 <section class="room" id="state">
 <div class="wrap">
 <div class="intro">
-<h2>Where it's at</h2>
-<p>There's no release yet. We need boards and time. <a
-href="sponsor.html">Sponsoring</a> isn't open yet.</p>
+<h2>Where it’s at</h2>
+<p>There’s no release yet. We need boards and time. <a
+href="sponsor.html">Sponsoring</a> isn’t open yet.</p>
 </div>
 <table class="rows two">
 <tr><td>Works now</td><td>Version 6 builds itself, byte for byte. It builds programs for Linux on x86-64,
@@ -414,7 +420,7 @@ href="targets.html">32 targets</a> that our first compiler built for.</td></tr>
 <li><a href="benchmarks.html">Benchmarks</a><span>Speed and size beside C, C++, Rust and Ada</span></li>
 <li><a href="ecosystem.html">Ecosystem</a><span>The standard library and the tools</span></li>
 <li><a href="targets.html">Targets</a><span>The chips and boards, and what ran on each</span></li>
-<li><a href="works.html">What works</a><span>Every part, its test and what's missing</span></li>
+<li><a href="works.html">What works</a><span>Every part, its test and what’s missing</span></li>
 </ul>
 </div>
 <div>
@@ -453,13 +459,13 @@ compiler said, are <a href="https://github.com/kothar-systems/veslang-website/tr
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=c6d579e1" defer></script>
-<script src="web/mars.js?v=e72fc6f5" defer></script>
-<script src="web/front.js?v=13275de2" defer></script>
+<script src="web/globe.js?v=30dbecc1" defer></script>
+<script src="web/front.js?v=9f1c58f1" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

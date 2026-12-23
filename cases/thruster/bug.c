@@ -5,9 +5,9 @@ static volatile uint32_t sensor;
 
 int main(void)
 {
-    puts("heater on");
+    puts("thruster on");
     while (!(sensor & 1)) {
     }
-    puts("heater off");
+    puts("thruster off");
     return 0;
 }

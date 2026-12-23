@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -121,7 +122,7 @@ height="40"></a>
 <h1>The CPU, C and the GPU</h1>
 <p class="about">Single instructions as functions, reserved registers, assembly, C libraries and kernels.</p>
 <h2 id="instructions"><a href="#instructions">Instructions</a></h2>
-<p>Many of the target's instructions are typed functions. The compiler emits that instruction.</p>
+<p>Many of the target’s instructions are typed functions. The compiler emits that instruction.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">reverse_bits</span><span class="op">(</span>word<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>word<span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">narrow</span><span class="op">(</span>total<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">ssat</span><span class="op">(</span>total<span class="op">,</span> <span class="num">16</span><span class="op">)</span>
@@ -195,9 +196,9 @@ height="40"></a>
 <p>C can write to any memory, so <code class="s">build.ves</code> has to name each C function the program calls, as <code>unprotected = [vendor_crc]</code>. Without that line the build stops with <a href="errors.html#V0805">V0805</a>. With it the program prints:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">crc 3421780262
 </span></code></pre></figure>
-<p>Python's <code class="s">zlib</code> gives the same number.</p>
-<p>A C function needs a stack figure, since the build can't see inside it. What it returns is untrusted until <code class="s">validate</code> takes it in.</p>
-<p>Names in Ves start with a small letter. When the name in C doesn't, <code class="s">name</code> gives it:</p>
+<p>Python’s <code class="s">zlib</code> gives the same number.</p>
+<p>A C function needs a stack figure, since the build can’t see inside it. What it returns is untrusted until <code class="s">validate</code> takes it in.</p>
+<p>Names in Ves start with a small letter. When the name in C doesn’t, <code class="s">name</code> gives it:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">extern</span> <span class="kw">c</span> <span class="str">"libhal.a"</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">hal_delay</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        name <span class="str">"HAL_Delay"</span>
@@ -205,7 +206,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>C archives link on x86-64 and on Cortex-M. A whole number, a <code class="s">bool</code> and an address cross as they are. A list or a record crosses as its address. Floats don't cross yet, and neither do 64 bit numbers on a Cortex-M. The build stops there with <a href="errors.html#V0807">V0807</a>, and also at C++ that has to run before the program starts.</p>
+<p>C archives link on x86-64 and on Cortex-M. A whole number, a <code class="s">bool</code> and an address cross as they are. A list or a record crosses as its address. Floats don’t cross yet, and neither do 64 bit numbers on a Cortex-M. The build stops there with <a href="errors.html#V0807">V0807</a>, and also at C++ that has to run before the program starts.</p>
 <p>We linked newlib, with its math library, and libgcc. Nobody has tried an archive from a chip vendor yet.</p>
 <h2 id="the-gpu"><a href="#the-gpu">The GPU</a></h2>
 <p><code class="s">kernel</code> will build a function for a GPU that Ves drives with no operating system. Each item of the <code class="s">map</code> runs as one GPU thread.</p>
@@ -235,12 +236,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>

@@ -14,7 +14,8 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=fae64251">
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=5dd16381">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -120,7 +121,7 @@ height="40"></a>
 <main id="main">
 <h1>Memory</h1>
 <p class="about">Static values, pools, one bounded allocator, things that must be given back, and raw addresses.</p>
-<p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. <code class="s">ves report</code> adds up the flash, the RAM and the worst stack, and it says <code class="s">unknown</code> for a stack it can't work out.</p>
+<p>Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. <code class="s">ves report</code> adds up the flash, the RAM and the worst stack, and it says <code class="s">unknown</code> for a stack it can’t work out.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>One early <code class="s">return</code> in C and the light stays on.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
@@ -132,7 +133,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. When there’s no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Port</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
@@ -182,7 +183,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0701">V0701</a>]: frame is still held when this path ends</span></code></pre></div></figure>
 <h2 id="values-that-must-be-given-back"><a href="#values-that-must-be-given-back">Values that must be given back</a></h2>
-<p>Frames, devices, pins and DMA channels are linear. They can't be copied. Each path through the code must hand them on or give them back.</p>
+<p>Frames, devices, pins and DMA channels are linear. They can’t be copied. Each path through the code must hand them on or give them back.</p>
 <p>Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, on every path the code can take.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Selected</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    chip_select<span class="op">:</span> <span class="type">Pin</span>
@@ -233,7 +234,7 @@ height="40"></a>
 <h2 id="raw-memory"><a href="#raw-memory">Raw memory</a></h2>
 <p>An address has the type <code class="s">addr</code>. It has no type of what it points at, and you do no arithmetic on it. <code class="s">ref x</code> gives the address of a value or a field.</p>
 <p>Raw memory is read through a region that the function was handed, and what comes back is <a href="outside-data.html">untrusted</a>.</p>
-<p>This loader checks an image in flash before it starts it. The header holds a magic number, the size and a checksum, and the image follows 512 bytes later.</p>
+<p>This loader checks an image in flash before it starts it. The header holds a magic number, the size and a checksum, and the image follows 512 bytes later.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">ImageHeader</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    magic<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 4">    size<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
@@ -289,11 +290,11 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 55 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">Boot::entry</code> gives <code class="s">Nothing</code> when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. <code class="s">Boot::jump</code> takes only an entry that it has tested. <code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
 <p>An address outside every region in <code class="s">build.ves</code> and every device of the chip stops the build with <a href="errors.html#V0906">V0906</a>.</p>
 <h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
-<p>Page table entries are layouts, as below. Mapping a page isn't built yet.</p>
+<p>Page table entries are layouts, as below. Mapping a page isn’t built yet.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">PageEntry</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    present<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 4">    writable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">1</span>
@@ -313,12 +314,12 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
 <img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is closed source and there’s no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>
