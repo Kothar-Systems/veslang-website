@@ -1,0 +1,27 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install --quiet --break-system-packages markdown==3.7
+      - name: the built pages match their sources
+        run: |
+          python3 make.py
+          git add -A
+          git diff --cached --stat --exit-code
+      - name: every listing follows the grammar
+        run: python3 tools/check.py
+      - name: search for keys
+        run: |
+          ! git grep -nE 'gh[pousr]_[A-Za-z0-9]{36}|github_pat_|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{32}|BEGIN [A-Z ]*PRIVATE KEY' -- ':!.github/workflows'
