@@ -33,7 +33,7 @@ module Boards::FeatherF405 {
 
 `build.ves` picks the board with `board = FeatherF405`, and code reaches it as `Board`. A program that uses `Board::led` builds for every board that names a `led`.
 
-The library has the boards `FeatherF405` and `Pico2`, and the machine `virt` of QEMU as `QemuVirt` and `QemuVirt64`. A project can't bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as [below](#your-own-wiring).
+The library has the boards `FeatherF405` and `Pico2`, and the machine `virt` of QEMU as `QemuVirt` and `QemuVirt64`.
 
 At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
 
@@ -74,6 +74,18 @@ tach_pin: Pin = pa0 $ {
 ```
 
 Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. A register block that the chip module leaves out gets a [layout](registers.html) and an address of your own. The build turns on no clock for it, so your program has to. There's no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.
+
+## A board of your own
+
+Describe your board once, and every program for it uses the same names. Write `board = Rover` in `build.ves`, and put the module in `src/boards/rover.ves`:
+
+```ves project=rover file=programs/rover/boards/rover.ves title=src/boards/rover.ves
+```
+
+`use Chips::RP2350` picks the chip. `last_pin` is the last pin that its package has, and the build refuses a higher one. `fault low` turns the motor off when a program fails.
+
+```ves project=rover file=programs/rover/main.ves title=src/main.ves
+```
 
 ## A chip with no chip module
 

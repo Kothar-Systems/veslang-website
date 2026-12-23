@@ -5,7 +5,7 @@
   "first": "",
   "says": [
    "error[V0501]: -limit may not fit in i32",
-   "-limit can be anything from -2147483647 to 2147483648, from a minus sign on line 4.",
+   "-limit can be anything from -2147483647 to 2147483648.",
    "The result of clamp is an i32, which goes from -2147483648 to 2147483647.",
    "help: clamp stays an i32, and stops at 2147483647",
    "    clamp(-limit, i32)",
@@ -19,7 +19,8 @@
   "first": "",
   "says": [
    "error[V0521]: nonce was moved away by take, so its name has ended",
-   "help: go on with what that call gave back, or make another one"
+   "nonce goes into seal on line 12, and that call keeps it.",
+   "help: the lines before line 12 can still use nonce"
   ]
  },
  "206ba20db055": {
@@ -37,12 +38,29 @@
   "verdict": "builds",
   "first": ""
  },
+ "5e83335bc970": {
+  "chapter": "appliance",
+  "verdict": "builds",
+  "first": ""
+ },
+ "ae9bdd715a7a": {
+  "chapter": "appliance",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: shut was moved away by take, so its name has ended",
+   "shut goes into keep_on on line 5, and that call keeps it.",
+   "help: the lines before line 5 can still use shut"
+  ]
+ },
  "755aa1a97830": {
   "chapter": "best",
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V0411]: ! is_safe(result, now) is not proven for drive"
+   "error[V0411]: ! is_safe(result, now) is not proven for drive",
+   "help: drive promises nothing",
+   "    drive(phase: Phase, now: Inputs) = Outputs"
   ]
  },
  "e7f96085fbef": {
@@ -69,7 +87,8 @@
   "first": "",
   "says": [
    "error[V0302]: no row matches InDoubt",
-   "help: add the row InDoubt -> none"
+   "help: one more row takes what is left",
+   "    InDoubt -> none"
   ]
  },
  "c843dfa4e39c": {
@@ -87,7 +106,15 @@
   "first": "",
   "says": [
    "error[V1001]: frame is held by a DMA transfer, and its token gives it back",
-   "help: the row Done(value) of a wait on the token has it, and DMA::abort(token) ends the transfer at once"
+   "help: the wait gives frame back when the transfer is done",
+   "    frame = when wait token within 20_000 cycles {",
+   "        Done(bytes) -> bytes",
+   "        Late -> DMA::abort(token)",
+   "    }",
+   "    head: u8 = frame[0]",
+   "help: the transfer ends at once, and gives frame back",
+   "    frame = DMA::abort(token)",
+   "    head: u8 = frame[0]"
   ]
  },
  "f43c55d21b4e": {
@@ -96,8 +123,7 @@
   "first": "",
   "says": [
    "error[V1513]: pulses is read on line 7 and written here, and a change by another reaction between is lost",
-   "help: before = Atomic::swap(pulses, next) reads and writes in one step",
-   "help: Atomic::add(pulses, amount) adds in one step"
+   "help: Atomic::add and Atomic::swap read and write in one step"
   ]
  },
  "ed7a2e8e3664": {
@@ -131,10 +157,10 @@
   "first": "",
   "says": [
    "error[V0504]: at may be outside the list",
-   "at is 1..8, from the paths that meet on line 4.",
-   "The list holds 8 items, and the first is item 0.",
-   "help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7",
-   "help: a when with a row for each range proves the index in that row"
+   "at can be anything from 1 to 8 after some rounds of the loop on line 4.",
+   "levels has 8 items, and the last one is item 7.",
+   "help: loudest_of gives 0 when at is outside levels",
+   "    _ = at < length(levels) or ret 0"
   ]
  },
  "bea186cdc07b": {
@@ -151,7 +177,9 @@
   "first": "",
   "says": [
    "error[V1102]: this branches on a secret",
-   "help: Secrets::is_equal compares two secret lists and does not branch, and declassify makes a value plain"
+   "help: Secrets::is_equal compares two secret lists without a branch",
+   "help: the value is no secret from here on, and ves report lists this line",
+   "    declassify(0)"
   ]
  },
  "f88208b3894d": {
@@ -183,6 +211,16 @@
   "verdict": "builds",
   "first": ""
  },
+ "1ae39b9bc133": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "915b65fc20f1": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
  "267707cd7718": {
   "chapter": "boards",
   "verdict": "builds",
@@ -199,7 +237,8 @@
   "first": "",
   "says": [
    "error[V0302]: no row matches Ready",
-   "help: add the row Ready ->"
+   "help: one more row takes what is left",
+   "    Ready -> 0"
   ]
  },
  "739ed51ff5b0": {
@@ -242,6 +281,11 @@
   "verdict": "builds",
   "first": ""
  },
+ "0c69dc3972da": {
+  "chapter": "cards",
+  "verdict": "builds",
+  "first": ""
+ },
  "db7545054509": {
   "chapter": "commands",
   "verdict": "builds",
@@ -281,7 +325,7 @@
   "first": "",
   "says": [
    "error[V1505]: target <= 3000 on line 7 is not proven when this reaction ends",
-   "target is 0..4000, from clamp on line 11."
+   "target can be anything from 0 to 4000, worked out on line 11."
   ]
  },
  "d2444f40ada8": {
@@ -290,6 +334,11 @@
   "first": ""
  },
  "8f178105107c": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8f078d7db3a6": {
   "chapter": "control",
   "verdict": "builds",
   "first": ""
@@ -439,7 +488,13 @@
   "first": "",
   "says": [
    "error[V0901]: usart.data is read before a wait on status.received or status.overrun",
-   "help: when wait usart.status.received within N cycles gives a Done row where it may be read"
+   "help: read_now gives 0 when the wait takes too long",
+   "    read_now(change usart: USART in On) = untrusted u8 {",
+   "        when wait usart.status.received within 1000 cycles {",
+   "            Done(_) -> usart.data",
+   "            Late -> 0",
+   "        }",
+   "    }"
   ]
  },
  "7a8c63fccdba": {
@@ -457,7 +512,10 @@
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V0523]: total is passed as change and again as another argument"
+   "error[V0523]: total is passed as change and again as another argument",
+   "help: a name keeps the value that total has before the call",
+   "    earlier: u32 = total",
+   "    add_to(total, earlier)"
   ]
  },
  "2d9161868b7c": {
@@ -523,7 +581,9 @@
   "verdict": "stops",
   "first": "",
   "says": [
-   "error[V0701]: frame is still held when this path ends"
+   "error[V0701]: frame is still held when this path ends",
+   "help: Pool::give takes frame before the end",
+   "    Pool::give(frames, frame)"
   ]
  },
  "d457ae4d02d7": {
@@ -637,9 +697,10 @@
   "first": "",
   "says": [
    "error[V0507]: count +% 200 wraps at 8 bits before it goes into u16",
-   "help: count + 200 keeps every bit",
-   "help: (count as u16) +% 200 wraps at the end of u16",
-   "help: (count +% 200) as u16 keeps the wrap at 8 bits"
+   "help: the wrap stays at 8 bits, and the result is a u16",
+   "    (count +% 200) as u16",
+   "help: nothing wraps, and every bit stays",
+   "    count + 200"
   ]
  },
  "74103d3c2e6b": {
@@ -653,8 +714,12 @@
   "first": "",
   "says": [
    "error[V0502]: count may be zero, and nothing divides by zero",
-   "count is 0..65535, from its type u16.",
-   "help: a when with a row for 0 divides in its other row"
+   "count can be anything from 0 to 65535, from its type u16.",
+   "help: share is 0 when count is 0",
+   "    share = when count > 0 {",
+   "        true -> 1000 / count",
+   "        false -> 0",
+   "    }"
   ]
  },
  "2f00407c281a": {
@@ -668,8 +733,10 @@
   "first": "",
   "says": [
    "error[V0505]: != and & are mixed without parentheses",
-   "help: (flags & 0x80) != 0 does & first",
-   "help: flags & (0x80 != 0) does != first"
+   "help: & is worked out first",
+   "    (flags & 0x80) != 0",
+   "help: != is worked out first",
+   "    flags & (0x80 != 0)"
   ]
  },
  "199834612d2f": {
@@ -697,7 +764,8 @@
   "first": "",
   "says": [
    "error[V1101]: table is indexed by slot, which is untrusted",
-   "help: validate(slot) accepts it, and the list still checks the index"
+   "help: slot is trusted from here on",
+   "    validate(slot)"
   ]
  },
  "86319a8d4f11": {
@@ -716,8 +784,10 @@
   "first": "",
   "says": [
    "error[V0213]: speed is fixed, so it can't be assigned",
-   "help: write change before its name on line 1",
-   "help: write copy before its name on line 1"
+   "help: speed_up changes a copy of its own, and the speed of the caller stays",
+   "    speed_up(copy speed: u16) = u16",
+   "help: speed_up changes the speed of the caller",
+   "    speed_up(change speed: u16) = u16"
   ]
  },
  "5cb7db9a8ee4": {
@@ -731,7 +801,7 @@
   "first": "",
   "says": [
    "error[V0501]: low + ((high - low) / 2) may not fit in u32",
-   "low + ((high - low) / 2) can be anything from -2147483647 to 6442450942, from a sum on line 1.",
+   "low + ((high - low) / 2) can be anything from -2147483647 to 6442450942.",
    "The result of middle is a u32, which goes from 0 to 4294967295.",
    "help: middle stays a u32, and stops at 0 and at 4294967295",
    "    low +| ((high - low) / 2)",
@@ -745,7 +815,7 @@
   "first": "",
   "says": [
    "error[V0501]: level + 10 may not fit in Percent",
-   "level + 10 can be anything from 10 to 110, from a sum on line 3.",
+   "level + 10 can be anything from 10 to 110.",
    "The result of brighter is a Percent, which goes from 0 to 100.",
    "help: brighter stays a Percent, and stops at 100",
    "    level +| 10",
@@ -759,7 +829,8 @@
   "first": "",
   "says": [
    "error[V0302]: no row matches 200",
-   "help: add the row 200 ->"
+   "help: one more row takes what is left",
+   "    200 -> 0"
   ]
  },
  "bb8b5df1c7e6": {
@@ -795,7 +866,13 @@
   "first": "",
   "says": [
    "error[V0901]: port.data is read before a wait on status.received or status.overrun",
-   "help: when wait port.status.received within N cycles gives a Done row where it may be read"
+   "help: first_byte gives 0 when the wait takes too long",
+   "    first_byte(change port: USART in On) = u8 {",
+   "        when wait port.status.received within 1000 cycles {",
+   "            Done(_) -> validate(port.data)",
+   "            Late -> 0",
+   "        }",
+   "    }"
   ]
  },
  "1b6e4a275dd5": {
@@ -812,7 +889,15 @@
   "first": "",
   "says": [
    "error[V0510]: find(list, (one) -> one > 100) is Maybe<u8>, and u8 goes here",
-   "help: a when with the rows Some(value) and Nothing takes the value out"
+   "help: find_first gives 0 when find(list, (one) -> one > 100) is Nothing",
+   "    find_first(list: [u8; ..8]) = u8 {",
+   "        when find(list, (one) -> one > 100) {",
+   "            Some(value) -> value",
+   "            Nothing -> 0",
+   "        }",
+   "    }",
+   "help: find_first gives a Maybe<u8>",
+   "    find_first(list: [u8; ..8]) = Maybe<u8>"
   ]
  },
  "de720a9e872a": {
@@ -948,7 +1033,7 @@
   "first": "",
   "says": [
    "error[V0306]: this pattern is not proven to match",
-   "help: a when takes the values that match in one row, and the rest in a row _"
+   "help: a when has a row for the values that match, and a row _"
   ]
  },
  "c6b3f37a5280": {
@@ -973,7 +1058,7 @@
   "says": [
    "error[V0301]: rows overlap, both match (20, 4034)",
    "The other row is (20, 4034) on line 3.",
-   "help: a row made only of names or _ covers the rest"
+   "help: a row of its own for each value, and the last row takes the rest"
   ]
  },
  "af6c4447b49b": {
@@ -992,8 +1077,9 @@
   "first": "",
   "says": [
    "error[V0506]: first + second has no type of its own, so it needs one written",
-   "first + second is 0..510, from a sum on line 2.",
-   "help: write total: u16 = first + second"
+   "first + second can be anything from 0 to 510.",
+   "help: total is a u16",
+   "    total: u16 = first + second"
   ]
  },
  "98b8b8f79b7b": {
@@ -1002,7 +1088,8 @@
   "first": "",
   "says": [
    "error[V0215]: twice(4) gives u16, and nothing uses it",
-   "help: _ = drops a result on purpose"
+   "help: the call runs, and its result is dropped",
+   "    _ = twice(4)"
   ]
  },
  "2b498efe3560": {
@@ -1034,7 +1121,8 @@
   "first": "",
   "says": [
    "error[V0909]: usart.control.enable is a register of a device that is only lent for reading here",
-   "help: write change before its name on line 1"
+   "help: turn_on changes the usart of the caller",
+   "    turn_on(change usart: USART) = none"
   ]
  },
  "a5a75612c4dd": {
@@ -1105,7 +1193,8 @@
   "first": "",
   "says": [
    "error[V0201]: togle is declared nowhere",
-   "help: did you mean toggle"
+   "help: the nearest name is toggle",
+   "    GPIO::toggle(led)"
   ]
  },
  "e3bc9b4c2c24": {
@@ -1132,7 +1221,9 @@
   "first": "",
   "says": [
    "error[V0412]: 5000 breaks the rule of Speed",
-   "too_fast is a Speed, which goes from 0 to 4000."
+   "too_fast is a Speed, which goes from 0 to 4000.",
+   "help: this is the nearest value that fits",
+   "    4000"
   ]
  },
  "118c74c7fd97": {
@@ -1182,7 +1273,7 @@
   "first": "",
   "says": [
    "error[V0610]: east has no unit, and what goes here has the unit m per s",
-   "help: clamp, as and bits give or take away a unit"
+   "help: clamp, as and bits give a number a unit, or take it away"
   ]
  },
  "fa7decfc951d": {
@@ -1196,7 +1287,7 @@
   "first": "",
   "says": [
    "error[V0611]: the left side lies in the frame body, and the right side lies in the frame world",
-   "help: Transform::turn turns a vector from one frame into another"
+   "help: Transform::turn takes a Transform and pitch + heading, and gives the same vector in another frame"
   ]
  },
  "f75ffba3adb3": {
@@ -1230,8 +1321,10 @@
   "first": "",
   "says": [
    "error[V0213]: level is fixed, so it can't be assigned",
-   "help: write change before its name on line 1",
-   "help: write copy before its name on line 1"
+   "help: halve changes a copy of its own, and the level of the caller stays",
+   "    halve(copy level: u16) = u16",
+   "help: halve changes the level of the caller",
+   "    halve(change level: u16) = u16"
   ]
  },
  "c9886a3b2a99": {

@@ -57,10 +57,12 @@
 <details open><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html" aria-current="page">Networks</a>
-<ul><li><a href="#answer-pings-with-no-operating-system">Answer pings with no operating system</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#ask-a-server-over-tls">Ask a server over TLS</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<ul><li><a href="#answer-pings-with-no-operating-system">Answer pings with no operating system</a></li><li><a href="#cable-and-wifi">Cable and WiFi</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#ask-a-server-over-tls">Ask a server over TLS</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="alph.html">Boards that work together</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details><summary>Every call</summary>
@@ -103,6 +105,14 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td data-in="Module"><code class="s">Net::Card::W5500</code></td>
+<td data-in="What it does">Joins a board to a network cable, over SPI and a W5500 chip.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::Card::ESPHosted</code></td>
+<td data-in="What it does">Joins a board to WiFi, through an ESP32 beside it.</td>
+</tr>
 <tr>
 <td data-in="Module"><code class="s">Net::Card::VirtIO</code>, <code class="s">Net::Card::NCM</code></td>
 <td data-in="What it does">Drive the network card of a virtual machine, or make a board a network card on a USB cable.</td>
@@ -249,6 +259,14 @@
 </span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<h2 id="cable-and-wifi"><a href="#cable-and-wifi">Cable and WiFi</a></h2>
+<p>A Pico 2 has no socket for a network cable and no radio, so a second chip lends it one:</p>
+<ul>
+<li>A W5500 joins it to a cable over SPI. The driver lets it pass on whole frames, so TCP and everything above it runs in Ves.</li>
+<li>An ESP32 joins it to WiFi over a serial port. It runs ESP-Hosted 3, a program by Espressif. A W5500 or an ESP32 that hangs gets started again.</li>
+</ul>
+<p>Your WiFi password goes over the wires between the two chips as it is. WiFi seals what goes through the air, and only <a href="#ask-a-server-over-tls">TLS</a> or <a href="alph.html#sealed-messages">Seal</a> seals the rest of the way.</p>
+<p>Both ran on the simulated Pico 2 with a model of the other chip, and nobody has tried them with parts yet.</p>
 <h2 id="mqtt"><a href="#mqtt">MQTT</a></h2>
 <p>This program joins a broker, says every second that the rover is driving, and prints the orders that come:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">MQTT</span>
@@ -349,7 +367,7 @@
 </span></code></pre></figure>
 <p><code class="s">HTTP::WebServer</code> does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. <code class="s">Net::TCP</code> carries the bytes, and your program gives them to a network card, a serial line or a USB cable.</p>
 <p>One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
-<p>A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
+<p>A web page of a board has no TLS, so one that switches something belongs on a line you trust.</p>
 <h2 id="ask-a-server-over-tls"><a href="#ask-a-server-over-tls">Ask a server over TLS</a></h2>
 <p><code class="s">TLS</code> is a client for TLS 1.3. Your program can ask a web server for a page or report to an MQTT broker with it. Nobody outside of this project has checked it yet, and it checks less than a browser does:</p>
 <ul>
@@ -398,7 +416,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

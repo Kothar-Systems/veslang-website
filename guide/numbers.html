@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -109,7 +111,7 @@
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648, from a sum on line 5.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -235,7 +237,7 @@
 <p><code class="s">rolled</code> is 4 and <code class="s">held</code> is 255. <code class="s">+%</code> <code class="s">-%</code> <code class="s">*%</code> wrap around, and <code class="s">+|</code> <code class="s">-|</code> <code class="s">*|</code> stop at the ends. Both use the range rule of the type when it has one, so in a type of <code class="s">0..9</code> one more than 9 is 0 with <code class="s">+%</code> and 9 with <code class="s">+|</code>. The result has the type of the left side, and both sides must have the same sign.</p>
 <p>A result that may wrap can’t go into a wider type, because the wrap would come too early:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">total</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> count <span class="op">+%</span> <span class="num">200</span>
-</span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: count + 200 keeps every bit</span><span class="tl">help: (count as u16) +% 200 wraps at the end of u16</span><span class="tl">help: (count +% 200) as u16 keeps the wrap at 8 bits</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: the wrap stays at 8 bits, and the result is a u16</span><span class="tl way">    (count +% 200) as u16</span><span class="tl">help: nothing wraps, and every bit stays</span><span class="tl way">    count + 200</span></code></pre></div></figure>
 <p>Write <code class="s">count + 200</code> to keep every bit, or <code class="s">(count +% 200) as u16</code> if you want the wrap at 8 bits.</p>
 <p>The difference of two counters that wrap can go either way, as it does for an encoder on a motor. <code class="s">bits</code> reads it as a signed number:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">moved</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="fn">bits</span><span class="op">(</span>later <span class="op">-%</span> earlier<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
@@ -250,7 +252,7 @@
 </span><span class="ln hit" style="--in: 8">        share <span class="op">=</span> <span class="num">1000</span> <span class="op">/</span> count
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0502">V0502</a>]: count may be zero, and nothing divides by zero</span><span class="tl">count is 0..65535, from its type u16.</span><span class="tl">help: a when with a row for 0 divides in its other row</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0502">V0502</a>]: count may be zero, and nothing divides by zero</span><span class="tl">count can be anything from 0 to 65535, from its type u16.</span><span class="tl">help: share is 0 when count is 0</span><span class="tl way">    share = when count &gt; 0 {</span><span class="tl way">        true -&gt; 1000 / count</span><span class="tl way">        false -&gt; 0</span><span class="tl way">    }</span></code></pre></div></figure>
 <p><code class="s">&lt;&lt;</code> drops the bits it shifts out. <code class="s">&gt;&gt;</code> on a signed value keeps the sign.</p>
 <p>Bitwise operators need parentheses beside a comparison, a sum or a different bitwise operator.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">flags<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0x81</span>
@@ -263,7 +265,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

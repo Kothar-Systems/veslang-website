@@ -59,7 +59,7 @@ $ {
 === a may not fit in u8
 says a may not fit in u8
 narrow(a: u16) = u8 -> a
-=== `bits(later -% earlier, i16)`, or `wrap(later - earlier, i16)` from the help lines.
+=== `bits(later -% earlier, i16)`, or `wrap(later - earlier, i16)`.
 builds
 moved(earlier: u16, later: u16) = i16 -> bits(later -% earlier, i16)
 
@@ -67,7 +67,7 @@ moved_too(earlier: u16, later: u16) = i16 -> wrap(later - earlier, i16)
 
 check moved(65_530, 4) == 10 and moved_too(65_530, 4) == 10
 check moved(4, 65_530) == -10 and moved_too(4, 65_530) == -10
-=== `clamp` stands there too, and it gives the wrong answer here.
+=== The help lines offer `clamp`, and it gives the wrong answer here.
 builds
 moved(earlier: u16, later: u16) = i16 -> clamp(later - earlier, i16)
 

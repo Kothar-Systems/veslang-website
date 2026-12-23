@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -160,7 +162,7 @@
 </span><span class="ln"><span class="fn">drift</span><span class="op">(</span>east<span class="op">:</span> <span class="type">fixed32</span><span class="op">,</span> north<span class="op">:</span> <span class="type">fixed32</span><span class="op">)</span> <span class="op">=</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">[</span>east<span class="op">,</span> north<span class="op">,</span> <span class="num">0.0</span><span class="op">]</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0610">V0610</a>]: east has no unit, and what goes here has the unit m per s</span><span class="tl">help: clamp, as and bits give or take away a unit</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0610">V0610</a>]: east has no unit, and what goes here has the unit m per s</span><span class="tl">help: clamp, as and bits give a number a unit, or take it away</span></code></pre></div></figure>
 <h2 id="frames"><a href="#frames">Frames</a></h2>
 <p>A direction means something only in a frame of reference. The sensor on a drone sits at an angle in the body, and the body tilts over the ground. That makes three frames.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m
@@ -203,7 +205,7 @@
 </span><span class="ln">pitch<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> <span class="num">10</span>
 </span><span class="ln">heading<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> world <span class="op">=</span> <span class="num">5</span>
 </span><span class="ln hit">combined<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> pitch <span class="op">+</span> heading
-</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: the left side lies in the frame body, and the right side lies in the frame world</span><span class="tl">help: Transform::turn turns a vector from one frame into another</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: the left side lies in the frame body, and the right side lies in the frame world</span><span class="tl">help: Transform::turn takes a Transform and pitch + heading, and gives the same vector in another frame</span></code></pre></div></figure>
 <p>One item taken out of a vector keeps its unit and has no frame, so the build can’t check the frame of a single item.</p>
 <h2 id="age"><a href="#age">Age</a></h2>
 <p><code class="s">fresh&lt;T, 5ms&gt;</code> is a value read within the last 5 ms.</p>
@@ -237,7 +239,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

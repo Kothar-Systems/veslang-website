@@ -5,6 +5,8 @@ These modules need no operating system. A program holds only the ones it calls.
 
 | Module | What it does |
 |---|---|
+| `Net::Card::W5500` | Joins a board to a network cable, over SPI and a W5500 chip. |
+| `Net::Card::ESPHosted` | Joins a board to WiFi, through an ESP32 beside it. |
 | `Net::Card::VirtIO`, `Net::Card::NCM` | Drive the network card of a virtual machine, or make a board a network card on a USB cable. |
 | `Net::Ethernet`, `Net::IP` | Find the other computers on a cable, and answer pings. |
 | `Net::TCP`, `Net::UDP` | Carry bytes to any computer. |
@@ -35,6 +37,17 @@ The card writes frames into memory by itself, so it gets a region that nothing e
 
 ```ves project=pings file=programs/pings/build.ves title=build.ves
 ```
+
+## Cable and WiFi
+
+A Pico 2 has no socket for a network cable and no radio, so a second chip lends it one:
+
+- A W5500 joins it to a cable over SPI. The driver lets it pass on whole frames, so TCP and everything above it runs in Ves.
+- An ESP32 joins it to WiFi over a serial port. It runs ESP-Hosted 3, a program by Espressif. A W5500 or an ESP32 that hangs gets started again.
+
+Your WiFi password goes over the wires between the two chips as it is. WiFi seals what goes through the air, and only [TLS](#ask-a-server-over-tls) or [Seal](alph.html#sealed-messages) seals the rest of the way.
+
+Both ran on the simulated Pico 2 with a model of the other chip, and nobody has tried them with parts yet.
 
 ## MQTT
 
@@ -148,7 +161,7 @@ answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
 
 One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page in the emulator QEMU, and it answered.
 
-A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn't work yet either.
+A web page of a board has no TLS, so one that switches something belongs on a line you trust.
 
 ## Ask a server over TLS
 

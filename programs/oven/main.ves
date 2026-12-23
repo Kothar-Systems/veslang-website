@@ -1,0 +1,38 @@
+use Appliance::Door
+use Appliance::Heater
+
+upper_switch: Pin = gp18 $ {
+    input
+}
+
+lower_switch: Pin = gp19 $ {
+    input
+}
+
+relay_pin: Pin = gp21 $ {
+    output low
+    fault low
+}
+
+reactor Oven {
+    owns upper: Pin = upper_switch
+    owns lower: Pin = lower_switch
+    owns relay: Pin = relay_pin
+    var door: Door::Door = Door::make_door(false, 0)
+    var heater: Heater::Heater = Heater::make_heater()
+
+    on every 10ms {
+        now = wrap(Bare::time_now() / 1_000_000, u32)
+
+        when Door::look(door, not GPIO::read(upper), not GPIO::read(lower), now) {
+            IsShut(shut) -> Heater::keep_on(heater, shut, now)
+            IsOpen -> Heater::turn_off(heater)
+            IsBroken -> Heater::turn_off(heater)
+        }
+
+        when Heater::update(heater, now) {
+            true -> GPIO::high(relay)
+            false -> GPIO::low(relay)
+        }
+    }
+}

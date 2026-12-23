@@ -31,11 +31,11 @@
                    :sources '(("library.md" "Signals" "Encodings and Modbus") ("telemetry.md")))
         (make-book :slug "calls-chips"
                    :title "Chip calls"
-                   :about (uiop:strcat "Pins, buses, DMA, sensors, satellite receivers, Linux and "
-                                       "single instructions.")
+                   :about (uiop:strcat "Pins, buses, DMA, sensors, files on a card, satellite "
+                                       "receivers, ovens, Linux and single instructions.")
                    :sources '(("library.md" "On a chip" "The STM32F405" "The RP2350" "Sensors"
-                               "A Linux process" "Instructions")
-                              ("nmea.md")))
+                               "Files on a card" "A Linux process" "Instructions")
+                              ("nmea.md") ("appliance.md")))
         (make-book :slug "calls-crypto"
                    :title "Crypto calls"
                    :about "Each module of the crypto library."

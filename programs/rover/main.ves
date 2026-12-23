@@ -1,0 +1,7 @@
+reactor Lights {
+    owns headlight: Pin = Board::headlight
+
+    on every 1s {
+        GPIO::toggle(headlight)
+    }
+}

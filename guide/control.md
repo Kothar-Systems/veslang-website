@@ -1,5 +1,5 @@
-# Control and dates
-> Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.
+# Control and time
+> Smooth a reading, hold a speed, measure a pulse, turn seconds into a date, and read a satellite receiver.
 
 Only the satellite receiver needs a `use` line.
 
@@ -86,6 +86,36 @@ reactor Motor {
 `check settles()` runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.
 
 The output never leaves 0 to 1000, the rule of `Power`. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call `PID::restart` after a pause, and `PID::tune` to change the gains while it runs.
+
+## Measuring time
+
+`Bare::time_now` gives the nanoseconds since the board started. The difference of two times is how long something took. A distance sensor that uses sound answers with a pulse, and its length is the distance:
+
+```ves
+echo_pin: Pin = pa1 $ {
+    input
+    interrupt echo_moves both
+}
+
+reactor Echo {
+    owns echo: Pin = echo_pin
+    var rose_at: u64 = 0
+
+    on interrupt echo_moves {
+        moment = Bare::time_now()
+
+        when GPIO::read(echo) {
+            true -> rose_at = moment
+            false -> {
+                microseconds: u32 = clamp((moment -% rose_at) / 1000, u32)
+                Log::info("high for {microseconds} us")
+            }
+        }
+    }
+}
+```
+
+The Pico 2 counts whole microseconds. The reaction reads the time when it runs, so a more urgent one in front of it adds its own time. On Linux the call is `Linux::time_now`.
 
 ## Dates
 

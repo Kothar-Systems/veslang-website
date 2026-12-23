@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -150,7 +152,7 @@
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    x
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0306">V0306</a>]: this pattern is not proven to match</span><span class="tl">help: a when takes the values that match in one row, and the rest in a row _</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0306">V0306</a>]: this pattern is not proven to match</span><span class="tl">help: a when has a row for the values that match, and a row _</span></code></pre></div></figure>
 <p>A pattern that may not fit belongs in a <code class="s">when</code>, which says what happens otherwise:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">second_or_zero</span><span class="op">(</span>pair<span class="op">:</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> pair <span class="op">{</span>
@@ -265,7 +267,7 @@
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0301">V0301</a>]: rows overlap, both match (20, 4034)</span><span class="tl">The other row is (20, 4034) on line 3.</span><span class="tl">help: a row made only of names or _ covers the rest</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0301">V0301</a>]: rows overlap, both match (20, 4034)</span><span class="tl">The other row is (20, 4034) on line 3.</span><span class="tl">help: a row of its own for each value, and the last row takes the rest</span></code></pre></div></figure>
 <p>Only a row made of <code class="s">_</code> or of names alone takes what the others leave. So look at one thing first, and then at the next:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">is_expected</span><span class="op">(</span>steps<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> code<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> steps <span class="op">{</span>
@@ -300,14 +302,14 @@
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    total
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0506">V0506</a>]: first + second has no type of its own, so it needs one written</span><span class="tl">first + second is 0..510, from a sum on line 2.</span><span class="tl">help: write total: u16 = first + second</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0506">V0506</a>]: first + second has no type of its own, so it needs one written</span><span class="tl">first + second can be anything from 0 to 510.</span><span class="tl">help: total is a u16</span><span class="tl way">    total: u16 = first + second</span></code></pre></div></figure>
 <p>With <code class="s">total: u16</code> it builds, and <code class="s">add(200, 100)</code> is 300.</p>
 <h2 id="dropped-results"><a href="#dropped-results">Dropped results</a></h2>
 <p>A result that nobody uses stops the build, and so does a name that nobody reads (<a href="errors.html#V0214">V0214</a>):</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">twice</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> level <span class="op">*</span> <span class="num">2</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">run</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="fn">twice</span><span class="op">(</span><span class="num">4</span><span class="op">)</span>
-</span></code></pre><div class="said"><b>The build stops on line 3.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: _ = drops a result on purpose</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 3.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: the call runs, and its result is dropped</span><span class="tl way">    _ = twice(4)</span></code></pre></div></figure>
 <h2 id="lists-as-values"><a href="#lists-as-values">Lists as values</a></h2>
 <p><code class="s">=</code> copies a list. A change to the copy leaves the first one alone:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
@@ -427,7 +429,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

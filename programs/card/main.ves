@@ -1,0 +1,48 @@
+use FAT
+use SDCard
+use SDCard::Bus
+use SDCard::Files
+
+card_bus: SPI = spi0 $ {
+    pins gp16, gp18, gp19
+}
+
+card_select: Pin = gp17 $ {
+    output high
+}
+
+card_memory: SDCard::Card $ {
+    zeroed
+}
+
+volume_memory: FAT::Volume $ {
+    zeroed
+}
+
+reactor Logger {
+    owns bus: SPI = card_bus
+    owns select: Pin = card_select
+    owns card: SDCard::Card = card_memory
+    owns volume: FAT::Volume = volume_memory
+
+    on start {
+        SDCard::start(card, 1_000_000)
+        _ = SDCard::Bus::finish(bus, select, card, volume.block)
+
+        FAT::mount(volume, card.blocks)
+        _ = SDCard::Files::finish(bus, select, card, volume)
+
+        FAT::open(volume, "log.txt", ToAppend)
+        _ = SDCard::Files::finish(bus, select, card, volume)
+
+        FAT::append(volume, "the board has started\n")
+        _ = SDCard::Files::finish(bus, select, card, volume)
+
+        FAT::close(volume)
+
+        when SDCard::Files::finish(bus, select, card, volume) {
+            Finished -> Log::info("the line is on the card")
+            _ -> Log::warn("no line")
+        }
+    }
+}

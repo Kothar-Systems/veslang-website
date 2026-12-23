@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -127,7 +129,7 @@
 </span><span class="ln" style="--in: 8">        <span class="type">Draining</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="type">Outputs</span> <span class="op">{</span> lock <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> heater <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> motor <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span><span class="tl">help: drive promises nothing</span><span class="tl way">    drive(phase: Phase, now: Inputs) = Outputs</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
 <p>If the water runs out halfway, that heater burns dry. With <code class="s">heater = now.is_full</code> it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. <a href="contracts.html">Contracts</a> has more on promises.</p>
 <h2 id="a-simulated-motor-move"><a href="#a-simulated-motor-move">A simulated motor move</a></h2>
 <p>A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. <code class="s">too_far</code> plays a whole move, and the <code class="s">check</code> lines do that each time you build:</p>
@@ -194,7 +196,7 @@
 </span><span class="ln" style="--in: 8">        <span class="type">Elsewhere</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"that ticket is for another ledger"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0302">V0302</a>]: no row matches InDoubt</span><span class="tl">help: add the row InDoubt -&gt; none</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0302">V0302</a>]: no row matches InDoubt</span><span class="tl">help: one more row takes what is left</span><span class="tl way">    InDoubt -&gt; none</span></code></pre></div></figure>
 <p>Every <code class="s">when</code> in Ves works this way. <a href="branching.html">Branching</a> has more.</p>
 <h2 id="time-limits"><a href="#time-limits">Time limits</a></h2>
 <p>A reaction can have a deadline. The build adds up the longest way through the code and everything that can run before it ends.</p>
@@ -224,7 +226,7 @@
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">help: the row Done(value) of a wait on the token has it, and DMA::abort(token) ends the transfer at once</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">help: the wait gives frame back when the transfer is done</span><span class="tl way">    frame = when wait token within 20_000 cycles {</span><span class="tl way">        Done(bytes) -&gt; bytes</span><span class="tl way">        Late -&gt; DMA::abort(token)</span><span class="tl way">    }</span><span class="tl way">    head: u8 = frame[0]</span><span class="tl">help: the transfer ends at once, and gives frame back</span><span class="tl way">    frame = DMA::abort(token)</span><span class="tl way">    head: u8 = frame[0]</span></code></pre></div></figure>
 <p>The wait has a limit in cycles, and the row <code class="s">Late</code> says what happens then. <a href="dma.html">DMA</a> has rings and half transfers.</p>
 <h2 id="a-count-shared-with-an-interrupt"><a href="#a-count-shared-with-an-interrupt">A count shared with an interrupt</a></h2>
 <p>An interrupt adds to <code class="s">pulses</code> between the read and the write, and that pulse is gone. The build finds the gap:</p>
@@ -242,7 +244,7 @@
 </span><span class="ln"><span class="kw">interrupt</span> timer2 <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 8.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1513">V1513</a>]: pulses is read on line 7 and written here, and a change by another reaction between is lost</span><span class="tl">help: before = Atomic::swap(pulses, next) reads and writes in one step</span><span class="tl">help: Atomic::add(pulses, amount) adds in one step</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 8.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1513">V1513</a>]: pulses is read on line 7 and written here, and a change by another reaction between is lost</span><span class="tl">help: Atomic::add and Atomic::swap read and write in one step</span></code></pre></div></figure>
 <p><code>total = total +% Atomic::swap(pulses, 0)</code> does both in one step. <a href="reactors.html">Reactors</a> explains who may share what.</p>
 <h2 id="ranges-of-numbers"><a href="#ranges-of-numbers">Ranges of numbers</a></h2>
 <p>The build works out the range of every sum. In C this one wraps when both numbers are large. In Ves it gives the middle:</p>
@@ -285,7 +287,7 @@
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    best
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: at may be outside the list</span><span class="tl">at is 1..8, from the paths that meet on line 4.</span><span class="tl">The list holds 8 items, and the first is item 0.</span><span class="tl">help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7</span><span class="tl">help: a when with a row for each range proves the index in that row</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: at may be outside the list</span><span class="tl">at can be anything from 1 to 8 after some rounds of the loop on line 4.</span><span class="tl">levels has 8 items, and the last one is item 7.</span><span class="tl">help: loudest_of gives 0 when at is outside levels</span><span class="tl way">    _ = at &lt; length(levels) or ret 0</span></code></pre></div></figure>
 <h2 id="directions-with-a-frame"><a href="#directions-with-a-frame">Directions with a frame</a></h2>
 <p>A sensor sits at an angle in a drone, and the drone tilts over the ground. Mix up the order of the two turns and the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> sensor
@@ -308,7 +310,7 @@
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::is_equal compares two secret lists and does not branch, and declassify makes a value plain</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::is_equal compares two secret lists without a branch</span><span class="tl">help: the value is no secret from here on, and ves report lists this line</span><span class="tl way">    declassify(0)</span></code></pre></div></figure>
 <p>The build then walks the finished machine code and checks it again. It also clears a secret from the registers and the stack when the function that used it is done. <a href="crypto.html">Crypto</a> builds on this.</p>
 <h2 id="settings-in-flash"><a href="#settings-in-flash">Settings in flash</a></h2>
 <p>A journal is a record in flash. A new one never touches the one before, so a write that is cut short loses only itself. The flash wears out all the same, and the build knows how fast:</p>
@@ -359,7 +361,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

@@ -57,7 +57,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -195,16 +197,16 @@
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
-</span><span class="ln" style="--in: 5">     3536 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln" style="--in: 5">     3456 of 1048576 bytes of flash for code, constants and first values
 </span><span class="ln" style="--in: 6">      256 of 114688 bytes of sram for values
 </span><span class="ln">
 </span><span class="ln">Stack at its worst
-</span><span class="ln" style="--in: 6">      256 bytes for the schedule and all it runs
+</span><span class="ln" style="--in: 6">      200 bytes for the schedule and all it runs
 </span><span class="ln" style="--in: 7">       52 bytes for interrupt line 12, which runs Receiver on dma half receive
 </span><span class="ln" style="--in: 8">        0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        8 bytes for the tick of the clock, which runs Bare::count_tick
-</span><span class="ln" style="--in: 6">      460 bytes in all, with 36 for the registers each interrupt saves
+</span><span class="ln" style="--in: 6">      404 bytes in all, with 36 for the registers each interrupt saves
 </span><span class="ln" style="--in: 3">   114144 bytes are left for it
 </span></code></pre></figure>
 <p>Then come all functions, the largest first. These are some of them:</p>
@@ -219,15 +221,9 @@
 </thead>
 <tbody>
 <tr>
-<td data-in="Function"><code class="s">Receiver on start</code></td>
-<td data-in="Bytes">494</td>
-<td data-in="Stack">144</td>
-<td data-in="Cycles">4558, untested</td>
-</tr>
-<tr>
 <td data-in="Function">the schedule</td>
-<td data-in="Bytes">462</td>
-<td data-in="Stack">256</td>
+<td data-in="Bytes">930</td>
+<td data-in="Stack">200</td>
 <td data-in="Cycles">unknown</td>
 </tr>
 <tr>
@@ -248,6 +244,12 @@
 <td data-in="Stack">32</td>
 <td data-in="Cycles">222, proven</td>
 </tr>
+<tr>
+<td data-in="Function"><code class="s">DMA::facts_of</code></td>
+<td data-in="Bytes">54</td>
+<td data-in="Stack">12</td>
+<td data-in="Cycles">1757, proven</td>
+</tr>
 </tbody>
 </table></div>
 <p><code class="s">untested</code> means that the function reaches a device, and no manual gives the time of that. <code class="s">unknown</code> means that the build can’t tell. The report also lists each <code class="s">validate</code> and <code class="s">declassify</code>, each release the build added, and each <code class="s">clamp</code> that can lose a value, with the values it loses.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="build-time.html"><span>Previous</span>Build time</a>
@@ -256,7 +258,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

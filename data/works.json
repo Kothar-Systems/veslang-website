@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "274 programs on x86-64 and 269 on each of the other four processors, 4,576 cases of the reference, 669 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "281 programs on x86-64 and 276 on each of the other four processors, 4,764 cases of the reference, 672 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover can't follow every test joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -95,7 +95,7 @@
    "part": "Vector loops",
    "works on": "x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
    "proven by": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong",
-   "missing": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
+   "missing": "RISC-V has no vector loops, and Arm 64 has them only under Linux. Elsewhere `vectorized` stops with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
   },
   {
    "part": "GPU kernels, page tables",

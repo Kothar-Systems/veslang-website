@@ -1,0 +1,18 @@
+module Boards::Rover {
+    use Chips::RP2350
+
+    motor_enable: Pin = gp14 $ {
+        public
+        output low
+        fault low
+    }
+
+    headlight: Pin = gp12 $ {
+        public
+        output
+    }
+
+    last_pin: u32 = 29 $ {
+        public
+    }
+}

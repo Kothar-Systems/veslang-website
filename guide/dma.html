@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -178,7 +180,7 @@
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">help: the row Done(value) of a wait on the token has it, and DMA::abort(token) ends the transfer at once</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span><span class="tl">help: the wait gives frame back when the transfer is done</span><span class="tl way">    frame = when wait token within 20_000 cycles {</span><span class="tl way">        Done(bytes) -&gt; bytes</span><span class="tl way">        Late -&gt; DMA::abort(token)</span><span class="tl way">    }</span><span class="tl way">    head: u8 = frame[0]</span><span class="tl">help: the transfer ends at once, and gives frame back</span><span class="tl way">    frame = DMA::abort(token)</span><span class="tl way">    head: u8 = frame[0]</span></code></pre></div></figure>
 <h2 id="circular-transfers"><a href="#circular-transfers">Circular transfers</a></h2>
 <p><code class="s">DMA::circular</code> fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
@@ -295,7 +297,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

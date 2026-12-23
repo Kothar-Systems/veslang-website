@@ -85,16 +85,16 @@ The cycle count adds the longest time of each instruction on the longest path. `
 
 ```text
 Memory
-     3536 of 1048576 bytes of flash for code, constants and first values
+     3456 of 1048576 bytes of flash for code, constants and first values
       256 of 114688 bytes of sram for values
 
 Stack at its worst
-      256 bytes for the schedule and all it runs
+      200 bytes for the schedule and all it runs
        52 bytes for interrupt line 12, which runs Receiver on dma half receive
         0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
         0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
         8 bytes for the tick of the clock, which runs Bare::count_tick
-      460 bytes in all, with 36 for the registers each interrupt saves
+      404 bytes in all, with 36 for the registers each interrupt saves
    114144 bytes are left for it
 ```
 
@@ -102,10 +102,10 @@ Then come all functions, the largest first. These are some of them:
 
 | Function | Bytes | Stack | Cycles |
 |---|---|---|---|
-| `Receiver on start` | 494 | 144 | 4558, untested |
-| the schedule | 462 | 256 | unknown |
+| the schedule | 930 | 200 | unknown |
 | `Receiver on dma half receive` | 232 | 52 | 4335, untested |
 | `Bare::count_tick` | 212 | 8 | 372, untested |
 | `Faults::may_restart` | 126 | 32 | 222, proven |
+| `DMA::facts_of` | 54 | 12 | 1757, proven |
 
 `untested` means that the function reaches a device, and no manual gives the time of that. `unknown` means that the build can't tell. The report also lists each `validate` and `declassify`, each release the build added, and each `clamp` that can lose a value, with the values it loses.

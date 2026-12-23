@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -158,7 +160,7 @@
 </span><span class="ln hit" style="--in: 8">        <span class="fn">add_to</span><span class="op">(</span>total<span class="op">,</span> total<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0523">V0523</a>]: total is passed as change and again as another argument</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0523">V0523</a>]: total is passed as change and again as another argument</span><span class="tl">help: a name keeps the value that total has before the call</span><span class="tl way">    earlier: u32 = total</span><span class="tl way">    add_to(total, earlier)</span></code></pre></div></figure>
 <h2 id="calls"><a href="#calls">Calls</a></h2>
 <p>Every call has parentheses. There are no default arguments, no named arguments and no overloading. A function that belongs to a type is reached through the type, as <code class="s">Clock::hertz(clock)</code>. A dot reaches a field and nothing else, so Ves has no methods. A call doesn’t show which arguments the function changes. The function says so with <code class="s">change</code> in its first line.</p>
 <h2 id="function-arguments"><a href="#function-arguments">Function arguments</a></h2>
@@ -188,7 +190,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

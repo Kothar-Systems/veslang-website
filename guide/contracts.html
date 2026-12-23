@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -155,14 +157,14 @@
 </span><span class="ln" style="--in: 8">        target <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>request<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 12.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1505">V1505</a>]: target &lt;= 3000 on line 7 is not proven when this reaction ends</span><span class="tl">target is 0..4000, from clamp on line 11.</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 12.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1505">V1505</a>]: target &lt;= 3000 on line 7 is not proven when this reaction ends</span><span class="tl">target can be anything from 0 to 4000, worked out on line 11.</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
 <p><code class="s">clamp</code> limits <code class="s">target</code> to 4000, and the rule asks for 3000. A <code class="s">ghost var</code> exists only for proofs and takes no bytes in the image.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="functions.html"><span>Previous</span>Functions</a>
 <a class="next" href="branching.html"><span>Next</span>Branching and patterns</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

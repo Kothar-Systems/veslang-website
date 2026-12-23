@@ -12,7 +12,7 @@
 (in-package #:ves-website/tools/library-modules)
 
 (defparameter *suites*
-  (split-words "Math Random Net Alph Crypto Signal Telemetry Encoding Modbus"))
+  (split-words "Math Random Net Alph Appliance Crypto Signal Telemetry Encoding Modbus"))
 
 (defun read-git (folder &rest words)
   (nth-value 0 (run-command (list* "git" "-C" folder words))))

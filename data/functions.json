@@ -2295,6 +2295,72 @@
     ]
    },
    {
+    "name": "Encoding::Protobuf",
+    "about": "Writes and reads the messages of Protocol Buffers, whose fields have numbers in place of names.",
+    "entries": [
+     [
+      "type Field: u32 ? 1..536_870_911",
+      "The number that a field has in the description of its message."
+     ],
+     [
+      "type Writer<room: usize>: record { bytes: Bounded<u8, room>, is_full: bool }",
+      "is_full says that a field had no room, and then nothing is written any more."
+     ],
+     [
+      "type Span: record { first: usize, count: usize }",
+      "The part of a message that is still to be read."
+     ],
+     [
+      "type Value: choice -> u8 { Number: u64, Run: Span, Fixed32: u32, Fixed64: u64, End, Damaged }",
+      "A number of a bool, an enum and every kind of int comes as Number."
+     ],
+     [
+      "type Item: record { field: u32, value: Value }",
+      "field is 0 at the end and in a damaged message."
+     ],
+     [
+      "write_number(change writer: Writer<room>, field: Field, value: u64) = none",
+      "Writes an int32, int64, uint32, uint64, bool or enum."
+     ],
+     [
+      "write_signed(change writer: Writer<room>, field: Field, value: i64) = none",
+      "Writes an sint32 or sint64, which takes few bytes for small values below 0."
+     ],
+     [
+      "read_signed(number: u64) = i64",
+      "Gives the value of an sint32 or sint64 from its Number."
+     ],
+     [
+      "write_fixed_32(change writer: Writer<room>, field: Field, value: u32) = none",
+      "Writes a fixed32, or the bits of a float."
+     ],
+     [
+      "write_fixed_64(change writer: Writer<room>, field: Field, value: u64) = none",
+      "Writes a fixed64, or the bits of a double."
+     ],
+     [
+      "write_bytes(change writer: Writer<room>, field: Field, bytes: [u8; ..65_535]) = none",
+      "Writes bytes, or a string in UTF-8."
+     ],
+     [
+      "begin_message(change writer: Writer<room>, field: Field) = usize",
+      "Begins a message inside of this one."
+     ],
+     [
+      "take_all(bytes: [u8; ..65_535]) = Span",
+      "The whole of a message, to read from its beginning."
+     ],
+     [
+      "read(bytes: [u8; ..65_535], change span: Span) = Item",
+      "Reads the next field and makes the span shorter by it."
+     ],
+     [
+      "copy_run(change list: Bounded<u8, room>, bytes: [u8; ..65_535], run: Span) = bool",
+      "Puts the bytes of a Run into an empty list."
+     ]
+    ]
+   },
+   {
     "name": "Modbus::Asker",
     "about": "Asks the devices on a serial line one after the other, and asks again when nobody answers.",
     "entries": [
@@ -2979,7 +3045,7 @@
  {
   "slug": "calls-chips",
   "title": "Chip calls",
-  "about": "Pins, buses, DMA, sensors, satellite receivers, Linux and single instructions.",
+  "about": "Pins, buses, DMA, sensors, files on a card, satellite receivers, ovens, Linux and single instructions.",
   "modules": [
    {
     "name": "Clock",
@@ -3869,12 +3935,168 @@
       "Finds the sensor and lets it measure all three axes 100 times a second with 12 bits."
      ],
      [
+      "is_measuring(change bus: SPI, change select: Pin) = bool",
+      "Says whether the sensor still measures as start told it to."
+     ],
+     [
       "convert(low: u8, high: u8, range: Range) = i16",
       "Turns the two bytes of an axis, the low one first, into thousandths of g."
      ],
      [
       "read(change bus: SPI, change select: Pin, range: Range) = Maybe<Motion>",
       "Reads the newest acceleration."
+     ]
+    ]
+   },
+   {
+    "name": "FAT",
+    "about": "Files on a card that every computer can read, in the forms FAT16 and FAT32, with long names.",
+    "entries": [
+     [
+      "type Answer: choice -> u8 { Finished, AtEnd, NotFound, NoRoom, WrongName, WrongKind, Locked, Damaged, NoVolume, Failed, Unready }",
+      "How a job ended."
+     ],
+     [
+      "type Step: choice -> u8 { Read: u32, Write: u32, Over: Answer }",
+      "What the program does next: read a block of the device into volume.block, write volume.block to it, or take the answer."
+     ],
+     [
+      "type Mode: choice -> u8 { Closed, ToRead, ToAppend }",
+      "What a file is open for."
+     ],
+     [
+      "type File: record { mode: Mode, size: u32, place: u32, first: u32, cluster: u32, entry_block: u32, entry_slot: Entry::Slot, is_changed: bool }",
+      "An open file."
+     ],
+     [
+      "type Volume: record { block: [u8; 512], text: Bounded<u8, 512>, file: File, found: Entry::Details, free_clusters: u32, now: Stamp::Stamp, shape: Shape::Shape, blocks: u32, job: Stage::Job, buffer: Stage::Buffer, search: Folder::Search, making: Making::Making, growth: Growth::Growth, progress: Contents::Progress }",
+      "A volume with one block of it, about 1,500 bytes."
+     ],
+     [
+      "mount(change volume: Volume, blocks: u32) = none",
+      "Finds the volume on a device with a number of blocks: on all of it, or in its first partition with FAT16 or FAT32."
+     ],
+     [
+      "open(change volume: Volume, path: [u8; ..255], mode: Mode) = none",
+      "Opens a file by its path, such as \"logs/today.txt\"."
+     ],
+     [
+      "read(change volume: Volume) = none",
+      "Puts the next bytes of the file into volume.text, 512 at most."
+     ],
+     [
+      "append(change volume: Volume, bytes: [u8; ..512]) = none",
+      "Puts bytes behind the file."
+     ],
+     [
+      "save(change volume: Volume) = none",
+      "Writes all that was appended, and the new size."
+     ],
+     [
+      "close(change volume: Volume) = none",
+      "Saves the file and closes it."
+     ],
+     [
+      "list(change volume: Volume, path: [u8; ..255]) = none",
+      "Goes to a folder whose names read_name gives."
+     ],
+     [
+      "read_name(change volume: Volume) = none",
+      "Puts the next name of the folder into volume.text, in UTF-8, and what the folder says of it into volume.found."
+     ],
+     [
+      "measure_free(change volume: Volume) = none",
+      "Counts the free clusters, for count_free_bytes."
+     ],
+     [
+      "count_free_bytes(volume: Volume) = u64",
+      "Gives in bytes what measure_free has counted last."
+     ],
+     [
+      "set_time(change volume: Volume, seconds: Date::Seconds) = none",
+      "Sets the time that the files get which are made or saved from now on."
+     ],
+     [
+      "is_mounted(volume: Volume) = bool",
+      "Tells whether a volume is mounted, which a failure of the device ends."
+     ],
+     [
+      "take_step(change volume: Volume, was_done: bool) = Step",
+      "Gives the next step of the job that was begun last."
+     ]
+    ]
+   },
+   {
+    "name": "SDCard",
+    "about": "SD cards on an SPI bus: blocks of 512 bytes, with a sum over each command and block.",
+    "entries": [
+     [
+      "type Answer: choice -> u8 { Finished, NoCard, Damaged, TooSlow, Refused, Unfit, Locked, Unready }",
+      "How a job ended."
+     ],
+     [
+      "type Turn: choice -> u8 { Speak: u8, Rest, Over: Answer }",
+      "What goes over the bus next: a byte with the select pin low, 0xFF with the select pin high, or nothing more."
+     ],
+     [
+      "type Card: record { blocks: u32, is_locked: bool, counts_blocks: bool, is_second: bool, pace: u32, turns: u32, order: Order::Order, first: Order::Order, address: u32, tries: u8, heard: u8, answer: Answer, talk: Talk::Talk }",
+      "A card, not started while blocks is 0, as in zeroed memory."
+     ],
+     [
+      "start(change card: Card, hertz: u32) = none",
+      "Wakes a card."
+     ],
+     [
+      "set_speed(change card: Card, hertz: u32) = none",
+      "Tells the speed of the bus, by which the limits on all waits are counted."
+     ],
+     [
+      "read(change card: Card, number: u32) = none",
+      "Reads a block of 512 bytes, counted from 0, into the block that take_turn gets."
+     ],
+     [
+      "write(change card: Card, number: u32) = none",
+      "Writes a block."
+     ],
+     [
+      "take_turn(change card: Card, change block: [u8; 512], heard: u8) = Turn",
+      "Takes the byte that came back for the last turn, and gives the next one."
+     ],
+     [
+      "is_resting(card: Card) = bool",
+      "Tells whether no job runs."
+     ],
+     [
+      "give_up(change card: Card) = none",
+      "Ends a job for a bus that does not get on."
+     ]
+    ]
+   },
+   {
+    "name": "SDCard::Bus",
+    "about": "Moves the bytes of a card over an SPI bus in mode 0. The select pin is high at the start.",
+    "entries": [
+     [
+      "work(change bus: SPI, change select: Pin, change card: SDCard::Card, change block: [u8; 512], bytes: u32) = Maybe<SDCard::Answer>",
+      "Goes on with a job for a number of bytes at most, so that a reaction ends in time."
+     ],
+     [
+      "finish(change bus: SPI, change select: Pin, change card: SDCard::Card, change block: [u8; 512]) = SDCard::Answer",
+      "Does a job to its end."
+     ]
+    ]
+   },
+   {
+    "name": "SDCard::Files",
+    "about": "Joins a volume to the card that holds it.",
+    "entries": [
+     [
+      "work(change bus: SPI, change select: Pin, change card: SDCard::Card, change volume: FAT::Volume, bytes: u32) = Maybe<FAT::Answer>",
+      "Goes on with a job of the volume for a number of bytes at most, so that a reaction ends in time."
+     ],
+     [
+      "finish(change bus: SPI, change select: Pin, change card: SDCard::Card, change volume: FAT::Volume) = FAT::Answer",
+      "Does a job of the volume to its end."
      ]
     ]
    },
@@ -3937,6 +4159,10 @@
      [
       "write_file(disk: Files, path: [u8; ..4096], contents: [u8; ..1_073_741_824], runs: bool) = bool",
       "Writes a whole file."
+     ],
+     [
+      "replace_file(disk: Files, path: [u8; ..4096], contents: [u8; ..1_073_741_824], runs: bool) = bool",
+      "Puts a whole file in the place of the one at a path."
      ],
      [
       "can_open(disk: Files, path: [u8; ..4096]) = bool",
@@ -4281,6 +4507,256 @@
      [
       "read_number(text: [u8; ..120], number: u8, places: Places) = Number",
       "Reads a decimal number as a whole one with this many places behind the point: 4500 for \"4.5\" with 3 places. More places are left out, and more than 9 digits before the point are wrong."
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Door",
+    "about": "The two switches behind the door of a machine that must not run while it is open.",
+    "entries": [
+     [
+      "type Shut: record {\n    seen_at: Time::Moment\n}",
+      "Says that both switches were shut a moment ago. Only look makes one, and nobody can copy it, so each step of heating needs a fresh look."
+     ],
+     [
+      "type Door: record {\n    is_broken: bool\n    was_opened: bool\n    differs: bool\n    differs_since: Time::Moment\n}",
+      "is_broken stays until repair clears it, so keep it in a journal. was_opened says that the door has been open since the last call of forget_opening."
+     ],
+     [
+      "type Look: choice -> u8 {\n    IsShut: Shut\n    IsOpen\n    IsBroken\n}",
+      "IsBroken means that the switches did not agree for a second, as when one sticks."
+     ],
+     [
+      "make_door(is_broken: bool, now: Time::Moment) = Door",
+      "Takes is_broken from the journal that has kept it."
+     ],
+     [
+      "look(change door: Door, is_first_shut: bool, is_second_shut: bool, now: Time::Moment) = Look",
+      "Takes the state of both switches. Call it before each step of heating."
+     ],
+     [
+      "forget_opening(change door: Door) = none",
+      "Call it when a run ends. The next one waits until the door was open, as food has to be taken out."
+     ],
+     [
+      "repair(change door: Door, now: Time::Moment) = none",
+      "For the person who has mended the switches."
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Heater",
+    "about": "An output that goes off by itself unless somebody has looked at the door a moment ago.",
+    "entries": [
+     [
+      "type Heater: record {\n    is_on: bool\n    kept_at: Time::Moment\n}",
+      "is_on is the level for the pin. Give the pin fault low as well, so a fault turns it off."
+     ],
+     [
+      "make_heater() = Heater",
+      ""
+     ],
+     [
+      "turn_off(change heater: Heater) = none",
+      ""
+     ],
+     [
+      "keep_on(change heater: Heater, take shut: Door::Shut, now: Time::Moment) = none",
+      "Turns the output on, or keeps it on for another 100 milliseconds. A look that is older than that counts for nothing."
+     ],
+     [
+      "update(change heater: Heater, now: Time::Moment) = bool",
+      "Gives the level for the pin. Call it at least every 10 milliseconds."
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Mains",
+    "about": "When the voltage of the mains crosses zero, and when a relay has to be asked to switch there.",
+    "entries": [
+     [
+      "type Moment: u32",
+      "A clock that counts microseconds and wraps after 71 minutes."
+     ],
+     [
+      "type Mains: record {\n    crossed_at: Moment\n    half_wave: u32\n    count: u8\n}",
+      "half_wave is the mean time between two crossings in microseconds, such as 10,000 at 50 hertz."
+     ],
+     [
+      "make_mains() = Mains",
+      ""
+     ],
+     [
+      "note_crossing(change mains: Mains, at: Moment) = bool",
+      "Takes an edge of the detector. Gives false for one that is noise."
+     ],
+     [
+      "is_known(mains: Mains, now: Moment) = bool",
+      "Tells whether crossings come. Three that are missing mean that the mains or the detector are gone."
+     ],
+     [
+      "find_tenths_of_hertz(mains: Mains, now: Moment) = Maybe<u32>",
+      "Gives 50 or 60 hertz, rounded to tenths of a hertz."
+     ],
+     [
+      "type Place: choice -> u8 {\n    AtZero\n    AtPeak\n}",
+      "Where in the wave a relay moves. AtZero spares the contacts of a heating wire, and those that open. AtPeak turns on a transformer or a motor, which take the least current there."
+     ],
+     [
+      "find_switch_time(mains: Mains, now: Moment, delay: u32, place: Place) = Maybe<Moment>",
+      "Gives the next moment to ask a relay that needs so many microseconds to move, so that its contacts move at that place of the wave."
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Power",
+    "about": "A part of the full power, by whole waves of the mains or by long periods of a relay.",
+    "entries": [
+     [
+      "type Percent: u8 ? 0..100",
+      ""
+     ],
+     [
+      "type Waves: record {\n    due: u8 ? 0..99\n}",
+      "Spreads whole waves evenly, so 25 percent is one wave in four. A whole wave has as much current in one direction as in the other, which a transformer needs."
+     ],
+     [
+      "type Period: record {\n    length: Time::Span\n    warm_up: Time::Span\n    least: Time::Span\n}",
+      "A part that is slow to begin, such as a magnetron, heats from the end of warm_up on. least is the shortest time that a relay stays on or off."
+     ],
+     [
+      "make_waves() = Waves",
+      ""
+     ],
+     [
+      "take_wave(change waves: Waves, percent: Percent) = bool",
+      "Call it at the start of each whole wave. Gives whether this one goes through."
+     ],
+     [
+      "find_time_on(period: Period, percent: Percent) = Time::Span",
+      "Gives how long the relay stays on in each period. No power is never on, and full power never off."
+     ],
+     [
+      "is_on(period: Period, percent: Percent, passed: u32) = bool",
+      "Tells whether the relay is on after so much of the whole time."
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Keypad",
+    "about": "Keys in rows and columns, where one row is read at a time.",
+    "entries": [
+     [
+      "type Rows: usize ? 1..8",
+      ""
+     ],
+     [
+      "type Row: record {\n    held: u8\n    seen: u8\n    count: u8\n}",
+      "held has a bit for each key of a row that is down, and seen what the last reading said."
+     ],
+     [
+      "type Keypad<rows: Rows>: record {\n    lines: [Row; rows]\n    row: usize\n}",
+      "row is the one to connect before the next reading."
+     ],
+     [
+      "type Key: u8 ? 0..63",
+      "The row in the upper bits and the column in the lower three."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Pressed: Key\n    Released: Key\n}",
+      ""
+     ],
+     [
+      "make_keypad() = Keypad<rows>",
+      ""
+     ],
+     [
+      "read(change keypad: Keypad<rows>, columns: u8) = News",
+      "Takes the columns of the present row, with a bit for each key that is down, and goes on to the next row. Connect that one, and give it a few microseconds before the next reading. With four rows and a reading each millisecond a key counts after 12 milliseconds."
+     ],
+     [
+      "is_down(keypad: Keypad<rows>, key: Key) = bool",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Digits",
+    "about": "Digits of seven segments that share their pins, so one of them is lit at a time.",
+    "entries": [
+     [
+      "type Segments: u8",
+      "The bits 0 to 6 are the segments a to g, and bit 7 is the point."
+     ],
+     [
+      "type Places: usize ? 1..8",
+      ""
+     ],
+     [
+      "type Display<count: Places>: record {\n    places: [Segments; count]\n    lit: usize\n}",
+      ""
+     ],
+     [
+      "type Lit: record {\n    place: usize\n    segments: Segments\n}",
+      "Turn all digits off, set the segments, and then turn this digit on."
+     ],
+     [
+      "point: Segments = 0x80",
+      ""
+     ],
+     [
+      "make_display() = Display<count>",
+      ""
+     ],
+     [
+      "light_next(change display: Display<count>) = Lit",
+      "Goes on to the next digit. At a call each millisecond four digits light up 250 times a second, which no eye sees."
+     ],
+     [
+      "clear(change display: Display<count>) = none",
+      ""
+     ],
+     [
+      "show_text(change display: Display<count>, text: [u8; ..count]) = none",
+      "Shows a text from the left. A letter that seven segments can't show leaves its place dark."
+     ],
+     [
+      "show_number(change display: Display<count>, number: u32) = none",
+      "Shows a number at the right, without zeros in front. One that is too long shows lines."
+     ],
+     [
+      "show_time(change display: Display<4>, seconds: u32) = none",
+      "Shows minutes and seconds on four digits, with the point of the second digit for the colon."
+     ],
+     [
+      "find_segments(letter: u8) = Segments",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Appliance::Beeper",
+    "about": "Short tones in a row, without waiting for them.",
+    "entries": [
+     [
+      "type Tones: record {\n    count: u8\n    tone: Time::Span\n    pause: Time::Span\n}",
+      "So many tones, each this long, with a pause behind each."
+     ],
+     [
+      "type Beeper: record {\n    tones: Tones\n    since: Time::Moment\n}",
+      ""
+     ],
+     [
+      "make_beeper() = Beeper",
+      ""
+     ],
+     [
+      "play(change beeper: Beeper, tones: Tones, now: Time::Moment) = none",
+      "Begins at once, in the place of tones that still sound."
+     ],
+     [
+      "update(change beeper: Beeper, now: Time::Moment) = bool",
+      "Tells whether the buzzer sounds at this moment. Call it at least every few milliseconds."
      ]
     ]
    }
@@ -5130,7 +5606,7 @@
       "Wraps a secret of 16 to 512 bytes, a multiple of 8."
      ],
      [
-      "unwrap_secret(key: Key<key_size>, wrapped: [u8; size]) = Maybe<Secrets::Held<u8, size - 8> > ? size >= 24 and size <= 520 and size % 8 == 0",
+      "unwrap_secret(key: Key<key_size>, wrapped: [u8; size]) = Maybe<Secrets::Held<u8, size - 8>> ? size >= 24 and size <= 520 and size % 8 == 0",
       "Unwraps a secret."
      ]
     ]
@@ -7694,6 +8170,82 @@
     ]
    },
    {
+    "name": "Net::Card::W5500",
+    "about": "A driver for the W5500 by WIZnet, which joins a board to an Ethernet cable over SPI in mode 0.",
+    "entries": [
+     [
+      "type Card: record {\n    address: Ethernet::Card\n    stage: Stage\n    since: Time::Moment\n    is_joined: bool\n    is_sending: bool\n    given: u16\n    taken: u16\n    sent_at: Time::Moment\n}",
+      "given and taken are the ends of the frames in the memory of the chip that the program has written and read."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Joined\n    Left\n    Silent\n}",
+      "Joined and Left tell of the cable. Silent means that no W5500 answers, and comes each second until one does."
+     ],
+     [
+      "make_card(address: Ethernet::Card) = Card",
+      "Takes the address that the card has on the cable. The chip has none of its own."
+     ],
+     [
+      "is_open(card: Card) = bool",
+      ""
+     ],
+     [
+      "update(change card: Card, change bus: SPI, change select: Pin, now: Time::Moment) = News",
+      "Starts the chip, looks at the cable, and starts the chip again when it has lost its settings. Call it each millisecond."
+     ],
+     [
+      "receive(\n    change card: Card,\n    change bus: SPI,\n    change select: Pin,\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Takes the next frame that has come. Gives false when there is none. A frame that is too long for packet leaves it empty."
+     ],
+     [
+      "send(\n    change card: Card,\n    change bus: SPI,\n    change select: Pin,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n    now: Time::Moment,\n) = bool",
+      "Sends a frame with this front and what it carries, with zeros behind one that is too short for a cable. Gives false without a cable, and while the frame before still goes out."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::ESPHosted",
+    "about": "Wi-Fi from an ESP32 beside this board, which runs ESP-Hosted by Espressif, over a serial port.",
+    "entries": [
+     [
+      "type Card: record {\n    arriving: Arriving::Arriving\n    leaving: Leaving::Leaving\n    credit: Credit::Credit\n    talk: Talk::Talk\n    greeting: Greeting::Greeting\n    login: Request::Login\n    address: Ethernet::Card\n    signal: i8\n}",
+      "address is that of the card once Joined has come, and signal the strength of the network in dBm, such as -60. The password stays in memory, since the ESP32 needs it again after each start."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Packet\n    Joined\n    Left: u8\n    Refused: i32\n    WrongVersion\n}",
+      "Packet has filled front and packet. Left brings the reason that the standard of Wi-Fi numbers, or 0 when nobody has given one, and Refused an error code of Espressif. After both the card tries again by itself. WrongVersion asks for ESP-Hosted 3 on the ESP32."
+     ],
+     [
+      "open(change card: Card, name: [u8; ..32], password: [u8; ..64], now: Time::Moment) = none",
+      "Call it in on start and each time needs_reset gives true, and hold the pin EN of the ESP32 low for a millisecond. A network without a password takes an empty one."
+     ],
+     [
+      "needs_reset(card: Card, now: Time::Moment) = bool",
+      "Tells that the ESP32 has never greeted, or has answered nothing three times."
+     ],
+     [
+      "is_open(card: Card) = bool",
+      ""
+     ],
+     [
+      "receive(\n    change card: Card,\n    byte: u8,\n    now: Time::Moment,\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, 1500>,\n) = News",
+      "Takes a byte from the serial port."
+     ],
+     [
+      "is_free(card: Card) = bool",
+      "Tells whether send takes a packet at this moment, as far as this board knows."
+     ],
+     [
+      "send(\n    change card: Card,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n    now: Time::Moment,\n) = bool",
+      "Takes a packet with its front, as Ethernet makes them. Gives false while the one before is still going out, while the ESP32 has no room, and without a network."
+     ],
+     [
+      "transmit(change card: Card, now: Time::Moment, change line: Bounded<u8, room>) = bool",
+      "Fills line with the next bytes for the serial port, as many as it holds. Gives false when there are none. Call it often, since it also asks again and tries again."
+     ]
+    ]
+   },
+   {
     "name": "Net::Card::VirtIO",
     "about": "A driver for the network cards of virtual machines (Virtio 1.2, with registers in memory).",
     "entries": [
@@ -7758,6 +8310,166 @@
      [
       "write(\n    change block: Bounded<u8, room>,\n    number: u16,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n) = bool",
       "Fills a block with one frame. number is another one for each block. Gives false when the block has no room for it."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::Queue",
+    "about": "The card's side of a queue that a computer shares with it and may fill with lies (Virtio 1.2, 2.7).",
+    "entries": [
+     [
+      "type Shape: record {\n    table: u64\n    given: u64\n    returned: u64\n    places: u32\n}",
+      "Where the computer has put the three parts of a queue, as it says."
+     ],
+     [
+      "type Places: u16 ? 1..1024",
+      ""
+     ],
+     [
+      "type Queue: record {\n    table: usize\n    given: usize\n    returned: usize\n    places: Places\n    taken: u16\n    back: u16\n}",
+      "taken counts the buffers that the card has taken, and back those that it has given back. Only open makes one, after a look at each number."
+     ],
+     [
+      "type Piece: record {\n    first: usize\n    size: usize\n}",
+      "A part of a buffer in the memory that both share."
+     ],
+     [
+      "type Buffer: record {\n    head: u16\n    full: Bounded<Piece, 8>\n    empty: Bounded<Piece, 8>\n}",
+      "A buffer that the computer has lent: full pieces for the card, and empty ones that it may fill. The build refuses a program that loses a buffer, or gives one back twice."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoBuffer\n    Lent: Buffer\n    Broken\n}",
+      "Broken means that the computer has broken the rules of the queue. Stop the card then, and tell the computer to start it again."
+     ],
+     [
+      "open(memory: Region, shape: Shape) = Maybe<Queue>",
+      "Gives Nothing when a part lies outside the shared memory or at a wrong address, or when the count of places is no power of two up to 1024."
+     ],
+     [
+      "take_buffer(change queue: Queue, change memory: Region) = News",
+      "Takes the next buffer that the computer has lent."
+     ],
+     [
+      "count_bytes(pieces: Bounded<Piece, 8>) = usize",
+      ""
+     ],
+     [
+      "read(\n    buffer: Buffer,\n    change memory: Region,\n    start: usize,\n    change bytes: Bounded<u8, room>,\n) = bool",
+      "Copies what the computer has filled, from its byte number start on, behind the bytes that are there. Gives false when they have no room for all of it."
+     ],
+     [
+      "write(buffer: Buffer, change memory: Region, start: usize, bytes: [u8; ..1518]) = bool",
+      "Writes bytes into the empty pieces, from their byte number start on. Gives false, and writes nothing, when they have no room for all."
+     ],
+     [
+      "give_back(\n    change queue: Queue,\n    change memory: Region,\n    take buffer: Buffer,\n    written: usize,\n) = bool",
+      "Gives a buffer back, with the count of bytes that the card has written. Gives true when the computer wants an interrupt for it."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::Frame",
+    "about": "The front of a whole Ethernet frame, also with the tag of a virtual network (IEEE 802.1Q).",
+    "entries": [
+     [
+      "type Network: u16 ? 0..4094",
+      "The number of a virtual network. 0 stands for none, for a tag that gives only a priority."
+     ],
+     [
+      "type Tag: record {\n    network: Network\n    priority: u8 ? 0..7\n    may_drop: bool\n}",
+      "may_drop says that this frame goes first when a line is full."
+     ],
+     [
+      "type Front: record {\n    to: Ethernet::Card\n    tag: Maybe<Tag>\n    kind: u16\n    first: usize\n}",
+      "kind says what the frame carries, as 0x0800 for IP, and first where that begins."
+     ],
+     [
+      "type TaggedFront: [u8; 18]",
+      "An Ethernet::Front with a tag in it."
+     ],
+     [
+      "read(frame: [u8; ..1518]) = Maybe<Front>",
+      "Gives Nothing for a frame that is too short, and for one with the network 4095, which no frame may have."
+     ],
+     [
+      "take_tag_out(change frame: Bounded<u8, room>) = usize",
+      "Moves both cards over the tag, so the frame begins without it at the place that this gives: 4, or 0 when it has no tag."
+     ],
+     [
+      "put_tag_in(front: Ethernet::Front, tag: Tag) = TaggedFront",
+      ""
+     ],
+     [
+      "read_pair(frame: [u8; ..1518], place: usize) = u16",
+      "Two bytes of a frame as a number, or zeros behind its end."
+     ],
+     [
+      "read_byte(frame: [u8; ..1518], place: usize) = u8",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::Filter",
+    "about": "Which frames a card hands to its computer.",
+    "entries": [
+     [
+      "type Filter: record {\n    card: Ethernet::Card\n    groups: Bounded<Ethernet::Card, 16>\n    networks: Bounded<Frame::Network, 16>\n    takes_groups: bool\n    takes_all: bool\n}",
+      "groups are the cards with an odd first number that the computer listens to. takes_groups lets in every group, and takes_all every frame."
+     ],
+     [
+      "make_filter(card: Ethernet::Card) = Filter",
+      "A filter that lets in frames for this card and for everybody, without a tag."
+     ],
+     [
+      "add_group(change filter: Filter, group: Ethernet::Card) = bool",
+      "Gives false when all places are taken. Then set takes_groups, and let the computer choose."
+     ],
+     [
+      "remove_group(change filter: Filter, group: Ethernet::Card) = none",
+      ""
+     ],
+     [
+      "add_network(change filter: Filter, network: Frame::Network) = bool",
+      "Lets in the frames with the tag of this network. Gives false when all places are taken."
+     ],
+     [
+      "remove_network(change filter: Filter, network: Frame::Network) = none",
+      ""
+     ],
+     [
+      "lets_in(filter: Filter, front: Frame::Front) = bool",
+      "A tag with the network 0 gives only a priority, so its frame counts as one without a tag."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::Spread",
+    "about": "Gives all frames of a conversation one queue of several, by the hash of Toeplitz.",
+    "entries": [
+     [
+      "type Key: [u8; 40]",
+      "The computer chooses it by lot, so nobody outside can send all frames to one queue."
+     ],
+     [
+      "type Count: u8 ? 1..128",
+      ""
+     ],
+     [
+      "type Spread: record {\n    parts: [[u32; 16]; 24]\n    queues: [u8; 128]\n}",
+      "parts has a row for each half byte of both addresses and both ports, which holds what each of its 16 values adds to the hash. queues gives the queue for the last seven bits of a hash."
+     ],
+     [
+      "prepare(change spread: Spread, key: Key, count: Count) = none",
+      "Works out the parts for a key, and gives the queues from 0 on their turns."
+     ],
+     [
+      "find_hash(spread: Spread, frame: [u8; ..1518], front: Frame::Front) = Maybe<u32>",
+      "The hash over both addresses of an IPv4 packet, and also over both ports when it is a whole one of TCP or UDP. Gives Nothing for any other frame, which goes to queue 0."
+     ],
+     [
+      "find_queue(spread: Spread, hash: u32) = u8",
+      ""
      ]
     ]
    },

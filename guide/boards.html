@@ -47,7 +47,7 @@
 <details open><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html" aria-current="page">Chips and boards</a>
-<ul><li><a href="#the-chip-module">The chip module</a></li><li><a href="#the-board-module">The board module</a></li><li><a href="#the-pins-of-the-feather">The pins of the Feather</a></li><li><a href="#your-own-wiring">Your own wiring</a></li><li><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></li></ul></li>
+<ul><li><a href="#the-chip-module">The chip module</a></li><li><a href="#the-board-module">The board module</a></li><li><a href="#the-pins-of-the-feather">The pins of the Feather</a></li><li><a href="#your-own-wiring">Your own wiring</a></li><li><a href="#a-board-of-your-own">A board of your own</a></li><li><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></li></ul></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -58,7 +58,9 @@
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html">Control and dates</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -118,7 +120,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has the boards <code class="s">FeatherF405</code> and <code class="s">Pico2</code>, and the machine <code class="s">virt</code> of QEMU as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>. A project can’t bring its own board module yet. For another board with one of these chips, pick the board that has the chip and name your wiring in the program, as <a href="#your-own-wiring">below</a>.</p>
+<p>The library has the boards <code class="s">FeatherF405</code> and <code class="s">Pico2</code>, and the machine <code class="s">virt</code> of QEMU as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
 <p>The code uses the names of the chip, and the board has other names printed on it. This is <a target="_blank" rel="noopener" href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit’s list</a>:</p>
@@ -181,6 +183,36 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. A register block that the chip module leaves out gets a <a href="registers.html">layout</a> and an address of your own. The build turns on no clock for it, so your program has to. There’s no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.</p>
+<h2 id="a-board-of-your-own"><a href="#a-board-of-your-own">A board of your own</a></h2>
+<p>Describe your board once, and every program for it uses the same names. Write <code class="s">board = Rover</code> in <code class="s">build.ves</code>, and put the module in <code class="s">src/boards/rover.ves</code>:</p>
+<figure class="code"><figcaption>src/boards/rover.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Boards</span><span class="op">::</span><span class="type">Rover</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">Chips</span><span class="op">::</span><span class="type">RP2350</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    motor_enable<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp14 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">output</span> low
+</span><span class="ln" style="--in: 8">        <span class="claim">fault</span> low
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    headlight<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp12 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">output</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    last_pin<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">29</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">use Chips::RP2350</code> picks the chip. <code class="s">last_pin</code> is the last pin that its package has, and the build refuses a higher one. <code class="s">fault low</code> turns the motor off when a program fails.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Lights</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> headlight<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>headlight
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>headlight<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
 <h2 id="a-chip-with-no-chip-module"><a href="#a-chip-with-no-chip-module">A chip with no chip module</a></h2>
 <p>A project for a chip with no SVD file names a core in <code class="s">build.ves</code> in place of a board, as <code class="s">target = CortexM4</code>. It writes its own layouts, places them, and turns on its own clocks and pins. This is Blinky written that way, for the red LED of the Feather on pin 1 of port C.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ahb1Clocks</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -226,7 +258,7 @@
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

@@ -75,11 +75,16 @@
              (write-text (locate "programs/" name "/output.txt") (run-project folder))
              nil)))))
 
-(defun build-for-its-machine (name build-file)
+(defun list-project-files (build-file)
+  "Pairs of a file as it stands under src and its text."
+  (let ((folder (uiop:pathname-directory-pathname build-file)))
+    (loop for path in (directory (merge-pathnames "**/*.ves" folder))
+          unless (equal path build-file)
+            collect (cons (enough-namestring path folder) (read-text path)))))
+
+(defun build-for-its-machine (build-file)
   (with-work-folder (folder)
-    (write-project folder
-                   (read-text build-file)
-                   (list (cons "main.ves" (read-text (locate "programs/" name "/main.ves")))))
+    (write-project folder (read-text build-file) (list-project-files build-file))
 
     (multiple-value-bind (message code) (build-project folder)
       (unless (zerop code)
@@ -93,7 +98,7 @@
   "Builds a program for the machine that its build.ves names, or else for the board and Linux."
   (let* ((build-file (probe-file (locate "programs/" name "/build.ves")))
          (fault (if build-file
-                    (build-for-its-machine name build-file)
+                    (build-for-its-machine build-file)
                     (build-for-both name))))
     (make-object "verdict" (if fault "not yet" "builds")
                  "first" (or fault ""))))

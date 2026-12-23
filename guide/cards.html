@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Write files on a board that every computer can open, and keep them through a power cut.">
+<meta property="og:title" content="Files on an SD card, Ves guide">
+<meta property="og:description" content="Write files on a board that every computer can open, and keep them through a power cut.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Files on an SD card, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
+</head>
+<body class="page-guide"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a></nav>
+<button class="search-button" type="button" aria-label="Search the site"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><span>Search</span></button></div>
+</header>
+<dialog id="site-search" aria-label="Search the site"><div class="asking"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="find" type="search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search"><button class="close" type="button">Close</button></div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap"><aside class="side"><details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details open><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html" aria-current="page">Files on an SD card</a>
+<ul><li><a href="#jobs">Jobs</a></li><li><a href="#when-the-power-goes">When the power goes</a></li><li><a href="#what-it-can-t-do">What it can’t do</a></li></ul></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 800px)').matches;</script>
+</aside>
+<main id="main"><h1>Files on an SD card</h1>
+<p class="about">Write files on a board that every computer can open, and keep them through a power cut.</p>
+<p><code class="s">SDCard</code> talks to SD, SDHC and SDXC cards over SPI. <code class="s">FAT</code> keeps files on them as FAT16 or FAT32, with long names. Both run without an operating system and without a heap. A card and its volume take about 1,600 bytes of memory.</p>
+<p>This program for the Pico 2 adds a line to <code class="s">log.txt</code> each time the board starts. First come the bus, and the memory for the card and its volume:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">FAT</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">SDCard</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Bus</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Files</span>
+</span><span class="ln">
+</span><span class="ln">card_bus<span class="op">:</span> <span class="type">SPI</span> <span class="op">=</span> spi0 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> gp16<span class="op">,</span> gp18<span class="op">,</span> gp19
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">card_select<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp17 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> high
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">card_memory<span class="op">:</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Card</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">volume_memory<span class="op">:</span> <span class="type">FAT</span><span class="op">::</span><span class="type">Volume</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Then it wakes the card, finds the volume, and writes:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Logger</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> bus<span class="op">:</span> <span class="type">SPI</span> <span class="op">=</span> card_bus
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> select<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> card_select
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> card<span class="op">:</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Card</span> <span class="op">=</span> card_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> volume<span class="op">:</span> <span class="type">FAT</span><span class="op">::</span><span class="type">Volume</span> <span class="op">=</span> volume_memory
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">SDCard</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>card<span class="op">,</span> <span class="num">1_000_000</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Bus</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>bus<span class="op">,</span> select<span class="op">,</span> card<span class="op">,</span> volume<span class="op">.</span>block<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">mount</span><span class="op">(</span>volume<span class="op">,</span> card<span class="op">.</span>blocks<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>bus<span class="op">,</span> select<span class="op">,</span> card<span class="op">,</span> volume<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>volume<span class="op">,</span> <span class="str">"log.txt"</span><span class="op">,</span> <span class="type">ToAppend</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>bus<span class="op">,</span> select<span class="op">,</span> card<span class="op">,</span> volume<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">append</span><span class="op">(</span>volume<span class="op">,</span> <span class="str">"the board has started\n"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>bus<span class="op">,</span> select<span class="op">,</span> card<span class="op">,</span> volume<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">close</span><span class="op">(</span>volume<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">SDCard</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>bus<span class="op">,</span> select<span class="op">,</span> card<span class="op">,</span> volume<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Finished</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"the line is on the card"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no line"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A job on a card that isn’t ready ends with <code class="s">Unready</code>, so the last answer speaks for all of them. Many cards take 1 MHz from the start, and the SD specification asks for 100 to 400 kHz until a card is awake.</p>
+<h2 id="jobs"><a href="#jobs">Jobs</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it begins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Call"><code class="s">FAT::mount</code></td>
+<td data-in="What it begins">Finds the volume, on the whole card or in its first partition.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::open</code></td>
+<td data-in="What it begins">Opens a file by its path, to read or to append.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::read</code></td>
+<td data-in="What it begins">Puts the next 512 bytes at most into <code class="s">volume.text</code>.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::append</code></td>
+<td data-in="What it begins">Adds up to 512 bytes at the end of the file.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::save</code>, <code class="s">FAT::close</code></td>
+<td data-in="What it begins">Put all of it on the card.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::list</code>, <code class="s">FAT::read_name</code></td>
+<td data-in="What it begins">Go through the names in a folder.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">FAT::measure_free</code></td>
+<td data-in="What it begins">Counts the free room.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">SDCard::Files::finish</code> does a job to its end and says how it went, such as <code class="s">Finished</code>, <code class="s">NotFound</code> or <code class="s">NoRoom</code>. <code class="s">SDCard::Files::work</code> moves a number of bytes at most, so a reaction with a deadline calls it once in each period.</p>
+<h2 id="when-the-power-goes"><a href="#when-the-power-goes">When the power goes</a></h2>
+<p>A file keeps every byte from before its last <code class="s">save</code> or <code class="s">close</code> that finished. Later ones may be missing. A new file is there with its whole name or not at all. A cut may leave room on the card that no file uses, and the repair tool of a computer gives it back.</p>
+<p>This holds for a card that keeps the old block or the new one when its power fails. One that spoils the block it’s writing can harm the end of a file or a folder.</p>
+<p>Each command and each block carries a sum. A job that came to harm on the wires begins again, up to two times, and every wait has a limit.</p>
+<h2 id="what-it-can-t-do"><a href="#what-it-can-t-do">What it can’t do</a></h2>
+<ul>
+<li>It makes files and no folders, and it doesn’t delete or rename.</li>
+<li>It adds at the end and reads from the start. It doesn’t write in the middle.</li>
+<li>It doesn’t read exFAT, which cards of 64 GB and more come with. Format them as FAT32.</li>
+<li>One file is open at a time.</li>
+</ul>
+<p>A simulated Pico 2 has written such files, and a computer read them back. Nobody has tried it with a card yet.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="control.html"><span>Previous</span>Control and time</a>
+<a class="next" href="appliance.html"><span>Next</span>Ovens and washing machines</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

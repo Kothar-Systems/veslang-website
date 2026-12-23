@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.">
-<meta property="og:title" content="Control and dates, Ves guide">
-<meta property="og:description" content="Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.">
+<meta name="description" content="Smooth a reading, hold a speed, measure a pulse, turn seconds into a date, and read a satellite receiver.">
+<meta property="og:title" content="Control and time, Ves guide">
+<meta property="og:description" content="Smooth a reading, hold a speed, measure a pulse, turn seconds into a date, and read a satellite receiver.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
-<title>Control and dates, Ves guide</title>
+<title>Control and time, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,8 +57,10 @@
 <details open><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
-<li><a href="control.html" aria-current="page">Control and dates</a>
-<ul><li><a href="#filters">Filters</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#dates">Dates</a></li><li><a href="#satellite-receivers">Satellite receivers</a></li></ul></li>
+<li><a href="control.html" aria-current="page">Control and time</a>
+<ul><li><a href="#filters">Filters</a></li><li><a href="#a-control-loop">A control loop</a></li><li><a href="#measuring-time">Measuring time</a></li><li><a href="#dates">Dates</a></li><li><a href="#satellite-receivers">Satellite receivers</a></li></ul></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -92,8 +94,8 @@
 </details>
 <script>document.querySelector('.toc').open = !matchMedia('(max-width: 800px)').matches;</script>
 </aside>
-<main id="main"><h1>Control and dates</h1>
-<p class="about">Smooth a reading, hold a speed, turn seconds into a date, and read a satellite receiver.</p>
+<main id="main"><h1>Control and time</h1>
+<p class="about">Smooth a reading, hold a speed, measure a pulse, turn seconds into a date, and read a satellite receiver.</p>
 <p>Only the satellite receiver needs a <code class="s">use</code> line.</p>
 <h2 id="filters"><a href="#filters">Filters</a></h2>
 <p>A sensor that jumps needs a filter. Each one starts at its first reading:</p>
@@ -184,6 +186,31 @@
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 49 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">check settles()</code> runs the loop against a simple model of the motor for 300 steps, in the build. Change the gains so that it never settles, and there is no program.</p>
 <p>The output never leaves 0 to 1000, the rule of <code class="s">Power</code>. The loop calculates in whole numbers, so it gives the same result on every processor and needs no float unit. Call <code class="s">PID::restart</code> after a pause, and <code class="s">PID::tune</code> to change the gains while it runs.</p>
+<h2 id="measuring-time"><a href="#measuring-time">Measuring time</a></h2>
+<p><code class="s">Bare::time_now</code> gives the nanoseconds since the board started. The difference of two times is how long something took. A distance sensor that uses sound answers with a pulse, and its length is the distance:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">echo_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">input</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> echo_moves <span class="claim">both</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> echo<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> echo_pin
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> rose_at<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> echo_moves <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        moment <span class="op">=</span> <span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>echo<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> rose_at <span class="op">=</span> moment
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                microseconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span>moment <span class="op">-%</span> rose_at<span class="op">)</span> <span class="op">/</span> <span class="num">1000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"high for </span><span class="hole">{microseconds}</span><span class="str"> us"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>The Pico 2 counts whole microseconds. The reaction reads the time when it runs, so a more urgent one in front of it adds its own time. On Linux the call is <code class="s">Linux::time_now</code>.</p>
 <h2 id="dates"><a href="#dates">Dates</a></h2>
 <p><code class="s">Date</code> turns seconds since 1970 into a date and back, for the years 1970 to 2099, in UTC:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">landing<span class="op">:</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">=</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">{</span>
@@ -221,12 +248,12 @@
 <p>A place is two whole numbers in ten millionths of a degree, which is about a centimetre. <code class="s">481_173_000</code> is 48.1173 degrees north. The sentence also gives the time, the speed and the course, and another one the height.</p>
 <p>Receivers send places that they’ve only guessed as well, so ask <code class="s">is_measured</code> first. A damaged sentence comes back as <code class="s">Damaged</code>.</p>
 <p>So far a simulated Pico 2 has read such lines, and no receiver has been on the other end.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="data.html"><span>Previous</span>Lists and text</a>
-<a class="next" href="math.html"><span>Next</span>Math</a></nav>
+<a class="next" href="cards.html"><span>Next</span>Files on an SD card</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=a1c242b4" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

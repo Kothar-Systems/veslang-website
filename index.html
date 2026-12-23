@@ -51,7 +51,7 @@
 </span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648, from a sum on line 5.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 can be anything from -2147483647 to 2147483648.</span><span class="tl">ticks is an i32, which goes from -2147483648 to 2147483647.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
@@ -349,7 +349,7 @@
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 can be anything from 0 to 1099, from a difference on line 7.</span><span class="tl">The result of find_power is a Power, which goes from 0 to 1000.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 can be anything from 0 to 1099.</span><span class="tl">The result of find_power is a Power, which goes from 0 to 1000.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
@@ -445,7 +445,7 @@
 <dd>cycles at most from a new distance to the wheels, by the build’s own count. We haven’t timed it on a chip.</dd>
 </div>
 <div><dt>144</dt>
-<dd>bytes of stack at the worst moment, and 1,628 bytes of flash.</dd>
+<dd>bytes of stack at the worst moment, and 1,572 bytes of flash.</dd>
 </div>
 </dl>
 </div>
@@ -625,7 +625,7 @@
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=59bb2d30" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=a1c242b4" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
 <script src="web/scripts/webgl.js?v=95b8bb60" defer></script>
 <script src="web/scripts/stars.js?v=8e25817e" defer></script>

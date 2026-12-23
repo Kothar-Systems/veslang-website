@@ -66,8 +66,17 @@
                 for record = (field records ending)
                 collect (if record (field record "verdict") ""))))
 
+(defun pick-cases (words)
+  "The cases that the words name, or all."
+  (let* ((names (find-cases))
+         (unknown-names (set-difference words names :test #'string=)))
+    (when unknown-names
+      (error "there is no case ~{~a~^, ~}" unknown-names))
+
+    (or words names)))
+
 (defun main (words)
-  (let* ((new-records (loop for name in (or words (find-cases))
+  (let* ((new-records (loop for name in (pick-cases words)
                             collect (cons name (record-case name))))
          (kept-records (remove-if (lambda (pair)
                                     (assoc (car pair) new-records :test #'string=))
