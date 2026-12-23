@@ -435,7 +435,8 @@ def by(name):
     held = CREDITS[name]
     who = html.escape(held["by"])
     if "pexels.com" in held["page"]:
-        who = f"by {who}, Pexels" if who else "from Pexels"
+        number = held["page"].rstrip("/").split("/")[-1]
+        who = f"by {who}, Pexels" if who else f"Pexels video {number}"
     return f'<p class="by"><a href="{held["page"]}">{who}</a></p>'
 
 
