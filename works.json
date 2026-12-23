@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "215 programs on x86-64 and 210 on each of the other four processors, 3,850 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "215 programs on x86-64 and 210 on each of the other four processors, 3,888 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -328,7 +328,7 @@
   {
    "part": "Right machine code",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended",
+   "proven by": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind",
    "missing": "The reader ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
   }
  ]

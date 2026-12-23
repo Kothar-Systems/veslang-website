@@ -44,8 +44,8 @@
  {
   "part": "Machine code that computes something wrong",
   "field": "proven by",
-  "was": "a second reader read the backends and ran random programs against Python. All of its 19 findings are mended, and 14 of them gave wrong results or stopped the program",
-  "now": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended"
+  "was": "a second reader read the backends and ran random programs against Python. All of its 19 findings are mended, and 14 of them gave wrong results or stopped the program. Three more came to light on 23 December and were mended by 14:38. A loop that read a Maybe and filled it behind the read got the value of its own round, on every processor, and Arm 64 could take the wrong row where a large number was compared twice (both found by the Pre-emptive session, `tests/reference/116`, `117` and `123`). A list or record that a pattern named read the wrong bytes after its owner went to a function by `take` (`tests/reference/115`). `tests/tools` holds a random test for loops, one for cases over paths and one for numbers compared twice, each against Python on all five processors",
+  "now": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind"
  },
  {
   "part": "Floats, `f32` and `f64`, the same bits on every processor",
@@ -242,8 +242,8 @@
  {
   "part": "Types with rules, proofs, `when`, loops, promises",
   "field": "proven by",
-  "was": "in the full test 215 of 215 programs on x86-64 and 210 of 210 on each of the other four processors, 3,850 of 3,850 cases of the reference, 606 of 606 programs that have to be refused, 326 of 326 documented cases and 24 of 24 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
-  "now": "215 programs on x86-64 and 210 on each of the other four processors, 3,850 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
+  "was": "in the full test 215 of 215 programs on x86-64 and 210 of 210 on each of the other four processors, 3,888 of 3,888 cases of the reference, 606 of 606 programs that have to be refused, 326 of 326 documented cases and 24 of 24 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
+  "now": "215 programs on x86-64 and 210 on each of the other four processors, 3,888 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
  },
  {
   "part": "Units and frames of reference, `Transform` between frames",

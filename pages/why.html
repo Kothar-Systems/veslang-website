@@ -4,8 +4,8 @@
 <section class="opening">
 <div class="wrap">
 <h1>Seven more bugs Ves won't build</h1>
-<p>The <a href="index.html">front page</a> has the first six, and <a href="index.html#languages">a
-table</a> of what C, C++, Rust and Ada do with twelve of the thirteen.</p>
+<p>The <a href="index.html">front page</a> has the first six. <a href="#languages">A table</a> below has
+what C, C++, Rust and Ada do with twelve of the thirteen.</p>
 </div>
 </section>
 
@@ -101,6 +101,78 @@ GCC, G++ and the assembler said nothing.</p>
 <div class="tabs">
 <span class="tab">Ves</span>
 <div class="pane open">{{ves today/clamp6.ves mark=4 said=ves}}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="room" id="languages">
+<div class="wrap">
+<div class="intro">
+<h2>Twelve bugs in five languages</h2>
+<p>We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
+"Builds" means nothing stopped it and nothing warned us. The code and the script are <a
+href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
+</div>
+{{verdicts why}}
+<p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
+<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 at
+the Errors level. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
+checks stop the Rust counter as it runs, and <code>-fhardened</code> stops the C++ length. SPARK can check
+more of the Ada, and we haven't run it. C can have a type for each unit too, with a struct. The light needs a
+guard type in all four languages that clean it up. You have to mark the key <code>secret</code>.</p>
+</div>
+</section>
+
+<section class="room">
+<div class="wrap">
+<div class="intro">
+<h2>What it looks like</h2>
+<p>An LED, a serial port and the registers of a random number generator. Nobody has run these on a physical board yet.</p>
+</div>
+<div class="tabs">
+<input type="radio" name="tab" id="tab-1" checked>
+<label for="tab-1">Blink an LED</label>
+<input type="radio" name="tab" id="tab-2">
+<label for="tab-2">Read a UART</label>
+<input type="radio" name="tab" id="tab-3">
+<label for="tab-3">Describe registers</label>
+
+<div class="pane pair">
+{{ves blinky.ves}}
+<dl class="notes">
+<dt><code>owns</code></dt>
+<dd>The reactor takes the pin. Another reactor that touches it won't build.</dd>
+<dt><code>on every 500ms</code></dt>
+<dd>The build makes the timer from this line.</dd>
+<dt><code>when</code></dt>
+<dd>The only branch in Ves. Miss a case and it won't build.</dd>
+</dl>
+</div>
+
+<div class="pane pair">
+{{ves console.ves lines=10-38 mark=19,22,26}}
+<dl class="notes">
+<dt><code>DMA::circular</code></dt>
+<dd>Starts a transfer that never stops, and holds the ring while it runs.</dd>
+<dt><code>on dma half</code></dt>
+<dd>Runs when DMA has filled the first 16 bytes, and lends you those bytes.</dd>
+<dt><code>untrusted u8</code></dt>
+<dd>A received byte can't be an index or a size until you check it or accept it with
+<code>validate</code>.</dd>
+</dl>
+</div>
+
+<div class="pane pair">
+{{ves random.ves lines=1-23 mark=12,20}}
+<dl class="notes">
+<dt><code>read after status.ready</code></dt>
+<dd>You have to see that flag set before you read the register.</dd>
+<dt><code>Random in Off</code></dt>
+<dd>The type says the device is off. Hand in one that's running and it won't build.</dd>
+<dt><code>take</code></dt>
+<dd>Moves the device in. You get it back running.</dd>
+</dl>
 </div>
 </div>
 </div>

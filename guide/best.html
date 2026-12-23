@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -115,60 +115,60 @@ height="40"></a>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
 </span><span class="ln">
 </span><span class="ln">plan<span class="op">:</span> <span class="op">[</span><span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span><span class="op">&lt;</span><span class="num">3</span><span class="op">&gt;</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">70</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">70</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
 </span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span></code></pre></div></figure>
-<p>At 50 percent it builds. You can cut the power to a board on the <a href="../ecosystem.html#alph">Libraries</a> page, and <a href="alph.html">Alph</a> has the rest.</p>
+<p>At 50 percent it builds. You can cut the power to a board on the <a href="../ecosystem.html#alph">Ecosystem</a> page, and <a href="alph.html">Alph</a> has the rest.</p>
 <h2 id="a-command-that-must-not-run-twice"><a href="#a-command-that-must-not-run-twice">A command that must not run twice</a></h2>
 <p>A rover tells its arm to drop a sample. The answer gets lost, so the rover asks again. <code class="s">Once</code> keeps a ledger, and the arm looks up what became of the first request.</p>
 <p>This program forgets one answer. A reset came while the sample was dropping, and nobody knows if it fell:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Once</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">drop_sample</span><span class="op">(</span><span class="kw">change</span> ledger<span class="op">:</span> <span class="type">Once</span><span class="op">::</span><span class="type">Ledger</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span> ticket<span class="op">:</span> <span class="type">Once</span><span class="op">::</span><span class="type">Ticket</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">when</span> <span class="type">Once</span><span class="op">::</span><span class="fn">ask</span><span class="op">(</span>ledger<span class="op">,</span> ticket<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Run</span> <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"the sample drops"</span><span class="op">)</span>
-</span><span class="ln">            _ <span class="op">=</span> <span class="type">Once</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ledger<span class="op">,</span> ticket<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="type">Answered</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"it has dropped already"</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Running</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"it is dropping"</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Forgotten</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"that ticket is too old"</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Busy</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"ask again later"</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Elsewhere</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"that ticket is for another ledger"</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> <span class="type">Once</span><span class="op">::</span><span class="fn">ask</span><span class="op">(</span>ledger<span class="op">,</span> ticket<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Run</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"the sample drops"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">Once</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ledger<span class="op">,</span> ticket<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Answered</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"it has dropped already"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Running</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"it is dropping"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Forgotten</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"that ticket is too old"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Busy</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"ask again later"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Elsewhere</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"that ticket is for another ledger"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0302">V0302</a>]: no row matches InDoubt</span><span class="tl">help: add the row InDoubt -&gt; none</span></code></pre></div></figure>
 <p>Every <code class="s">when</code> in Ves works this way. <a href="branching.html">Branching</a> has more.</p>
 <h2 id="time-as-a-limit-in-the-code"><a href="#time-as-a-limit-in-the-code">Time as a limit in the code</a></h2>
 <p>A reaction can have a deadline. The build adds up the longest way through the code and everything that can run before it ends.</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="claim">deadline</span> <span class="num">1us</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="claim">deadline</span> <span class="num">1us</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0427">V0427</a>]: Blinky on every 10ms can take 34 cycles by itself, and its deadline leaves 16</span><span class="tl">This adds the longest time of each instruction on the longest way.</span></code></pre></div></figure>
 <p><code class="s">cycles</code>, <code class="s">stack</code> and <code class="s">bytes</code> are limits too, on any function. Deadlines work on the STM32F405 so far. <a href="proofs.html#limits">Proof levels</a> lists them all.</p>
 <h2 id="dma-takes-the-buffer-with-it"><a href="#dma-takes-the-buffer-with-it">DMA takes the buffer with it</a></h2>
 <p><code class="s">DMA::start</code> moves the buffer into a token. Until the transfer ends, nobody can read it.</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
-</span><span class="ln">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
-</span><span class="ln hit">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
+</span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1001">V1001</a>]: frame is held by a DMA transfer, and its token gives it back</span></code></pre></div></figure>
 <p>The wait has a limit in cycles, and the row <code class="s">Late</code> says what happens then. <a href="dma.html">DMA</a> has rings and half transfers.</p>
@@ -177,16 +177,16 @@ height="40"></a>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Counter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
-</span><span class="ln">        total <span class="op">=</span> total <span class="op">+%</span> pulses
-</span><span class="ln hit">        pulses <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        total <span class="op">=</span> total <span class="op">+%</span> pulses
+</span><span class="ln hit" style="--in: 8">        pulses <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> timer2 <span class="op">{</span>
-</span><span class="ln">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 8.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1513">V1513</a>]: pulses is read on line 7 and written here, and a change by another reaction between is lost</span><span class="tl">help: before = Atomic::swap(pulses, next) reads and writes in one step</span><span class="tl">help: Atomic::add(pulses, amount) adds in one step</span></code></pre></div></figure>
 <p><code>total = total +% Atomic::swap(pulses, 0)</code> does both in one step. <a href="reactors.html">Reactors</a> explains who may share what.</p>
@@ -204,30 +204,30 @@ height="40"></a>
 <h2 id="an-index-that-can-t-miss"><a href="#an-index-that-can-t-miss">An index that can't miss</a></h2>
 <p><code class="s">best</code> starts at 0 and only ever takes a value of <code class="s">at</code>. So the build knows it lies in the list, and the program needs no test when it runs.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">loudest</span><span class="op">(</span>levels<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">7</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">7</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    best
+</span><span class="ln" style="--in: 4">    best
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="fn">loudest</span><span class="op">(</span><span class="op">[</span><span class="num">3</span><span class="op">,</span> <span class="num">9</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">12</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">)</span> <span class="op">==</span> <span class="num">4</span>
 </span></code></pre></figure>
 <p>Go one too far and it stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">loudest_of</span><span class="op">(</span>levels<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    best
+</span><span class="ln" style="--in: 4">    best
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: at may be outside the list</span><span class="tl">at is 1..8, from the paths that meet on line 3.</span><span class="tl">The list holds 8 items, and the first is item 0.</span><span class="tl">help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7</span><span class="tl">help: a when with a row for each range proves the index in that row</span></code></pre></div></figure>
 <h2 id="directions-that-know-their-frame"><a href="#directions-that-know-their-frame">Directions that know their frame</a></h2>
@@ -237,52 +237,52 @@ height="40"></a>
 </span><span class="ln"><span class="kw">frame</span> world
 </span><span class="ln">
 </span><span class="ln"><span class="fn">sensor_to_world</span><span class="op">(</span>
-</span><span class="ln">    mount<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> body<span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    mount<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> body<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> world<span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>attitude<span class="op">,</span> mount<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    <span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>attitude<span class="op">,</span> mount<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: mount is Transform&lt;sensor, body&gt;, and Transform&lt;world, body&gt; goes here</span></code></pre></div></figure>
 <p>Units work the same way, and neither takes a byte in the image. <a href="units.html">Units, frames and age</a> has both.</p>
 <h2 id="secrets-that-stay-secret"><a href="#secrets-that-stay-secret">Secrets that stay secret</a></h2>
 <p>The time a branch takes gives away what it looked at. So a <code class="s">secret</code> can't decide one:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">check_key</span><span class="op">(</span>key<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">when</span> key <span class="op">{</span>
-</span><span class="ln">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="num">1</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> key <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span></code></pre></div></figure>
 <p>The build then walks the finished machine code and checks it again. It also clears a secret from the registers and the stack when the function that used it is done. <a href="crypto.html">Crypto</a> builds on this.</p>
 <h2 id="settings-that-survive-a-power-cut"><a href="#settings-that-survive-a-power-cut">Settings that survive a power cut</a></h2>
 <p>A journal is a record in flash. A new one never touches the one before, so a write that is cut short loses only itself. The flash wears out all the same, and the build knows how fast:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
-</span><span class="ln">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    period <span class="num">1s</span>
-</span><span class="ln hit">    lifetime <span class="num">10</span>
+</span><span class="ln" style="--in: 4">    period <span class="num">1s</span>
+</span><span class="ln hit" style="--in: 4">    lifetime <span class="num">10</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Meter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
-</span><span class="ln">    <span class="kw">var</span> totals<span class="op">:</span> <span class="type">Totals</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> totals<span class="op">:</span> <span class="type">Totals</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        totals <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">recover</span><span class="op">(</span>storage<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">recover</span><span class="op">(</span>storage<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
-</span><span class="ln">        totals<span class="op">.</span>seconds <span class="op">=</span> totals<span class="op">.</span>seconds <span class="op">+|</span> <span class="num">1</span>
-</span><span class="ln">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        totals<span class="op">.</span>seconds <span class="op">=</span> totals<span class="op">.</span>seconds <span class="op">+|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Totals</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span>totals<span class="op">,</span> storage<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0429">V0429</a>]: Totals wears its flash out in 3 years, and lifetime asks for 10</span><span class="tl">Its region stands 109120000 commits: 2 sectors of 5460 records, each erased 10000 times.</span></code></pre></div></figure>
 <p>Commit every 5 seconds and it builds. <a href="journals.html">Journals</a> has reading, writing and moving old settings to new firmware.</p>
 <h2 id="a-fault-that-stops-one-part"><a href="#a-fault-that-stops-one-part">A fault that stops one part</a></h2>
 <p>When a rule breaks, the reactor it broke in starts again and the others keep running. You say what each pin does in between:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">power_latch<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">output</span>
-</span><span class="ln">    <span class="claim">fault</span> high
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">fault</span> high
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><a href="reactors.html#when-a-reaction-faults">When a reaction faults</a> has the whole order.</p>
@@ -307,17 +307,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

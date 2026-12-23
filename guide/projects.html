@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -112,11 +112,11 @@ height="40"></a>
 <h2 id="files"><a href="#files">Files</a></h2>
 <p>A project is a folder with <code class="s">build.ves</code> and a folder <code class="s">src</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">blinky/
-</span><span class="ln">    build.ves
-</span><span class="ln">    src/
-</span><span class="ln">        main.ves
-</span><span class="ln">        format/
-</span><span class="ln">            hex.ves
+</span><span class="ln" style="--in: 4">    build.ves
+</span><span class="ln" style="--in: 4">    src/
+</span><span class="ln" style="--in: 8">        main.ves
+</span><span class="ln" style="--in: 8">        format/
+</span><span class="ln" style="--in: 12">            hex.ves
 </span></code></pre></figure>
 <p><code class="s">src/main.ves</code> is the entry file. Its reactors sit at the top level. Every other file holds one module named for its path, so <code class="s">src/format/hex.ves</code> holds <code class="s">Format::Hex</code>. <a href="modules.html">Modules</a> covers them.</p>
 <h2 id="the-project-file"><a href="#the-project-file">The project file</a></h2>
@@ -127,13 +127,13 @@ height="40"></a>
 </span><span class="ln">scratch<span class="op">:</span> <span class="type">Allocator</span> <span class="op">=</span> <span class="type">Allocator</span> <span class="op">{</span> region <span class="op">=</span> sram<span class="op">,</span> size <span class="op">=</span> <span class="num">16KiB</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
-</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
-</span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
-</span><span class="ln">    image <span class="op">=</span> <span class="type">Image</span> <span class="op">{</span> format <span class="op">=</span> <span class="type">ELF</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> ccm<span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
-</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    cores <span class="op">=</span> <span class="op">[</span><span class="type">CoreAssignment</span> <span class="op">{</span> index <span class="op">=</span> <span class="num">0</span><span class="op">,</span> reactors <span class="op">=</span> <span class="op">[</span><span class="type">Blinky</span><span class="op">]</span> <span class="op">}</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    image <span class="op">=</span> <span class="type">Image</span> <span class="op">{</span> format <span class="op">=</span> <span class="type">ELF</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> ccm<span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    cores <span class="op">=</span> <span class="op">[</span><span class="type">CoreAssignment</span> <span class="op">{</span> index <span class="op">=</span> <span class="num">0</span><span class="op">,</span> reactors <span class="op">=</span> <span class="op">[</span><span class="type">Blinky</span><span class="op">]</span> <span class="op">}</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -196,17 +196,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

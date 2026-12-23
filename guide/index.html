@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -112,16 +112,16 @@ height="40"></a>
 <p>Ves is a language for firmware, drivers, kernels and boot code. It is for anything with a chip in it, and for places where nobody can attach a debugger.</p>
 <p>This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
-</span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> lit <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        lit <span class="op">=</span> <span class="kw">not</span> lit
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> lit <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        lit <span class="op">=</span> <span class="kw">not</span> lit
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>There is no clock setup, no pin register and no main loop. The board module names the pin, the build turns on what the program uses, and the <code class="s">on every</code> line is the schedule.</p>
@@ -166,7 +166,7 @@ height="40"></a>
 <p>This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V, and for two boards, the Feather STM32F405 and the Raspberry Pi Pico 2. It also builds for the RISC-V machine <code class="s">virt</code> of the emulator QEMU. Nobody has run one on a physical board yet.</p>
 <p>It builds 106 of the listings here, and it refuses 32 of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.</p>
 <h2 id="reading-order"><a href="#reading-order">Reading order</a></h2>
-<p>The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. The Reference lists every keyword, operator, claim and error code on one page each.</p>
+<p><a href="best.html">Best features</a> shows what sets Ves apart in a few minutes. The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. Alph, Math and Crypto are the core libraries. The Reference lists every keyword, operator, claim and error code on one page each.</p>
 <p>To try a listing, type <code class="s">ves new try FeatherF405</code> and put the listing in <code class="s">try/src/main.ves</code>, in place of what is there. <code class="s">ves build try</code> builds it. A listing that says it goes on from another one goes below that one in the same file. A listing that starts with <code class="s">module</code> goes in the file named above it.</p>
 <p>The listings under "What goes wrong in C" are cut from longer programs, so some of them don't build alone. The whole programs are <a href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 <nav class="turn" aria-label="Chapters">
@@ -178,17 +178,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

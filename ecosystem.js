@@ -6,8 +6,10 @@ const names = ["motor", "camera", "map"];
 const switched = 3000;
 let running = 7;
 let waiting = [];
+const has = [1, 2, 4];
 
 function show(duty, holders) {
+    has[duty] = holders;
     boards.forEach((board, place) => {
         const items = [...board.querySelectorAll("li")].reverse();
         items[duty].classList.toggle("on", Boolean((holders >> place) & 1));
@@ -18,13 +20,14 @@ function show(duty, holders) {
     });
 }
 
-function tell(record, duty, holders, time) {
-    const after = `${time - switched} ms`;
+function tell(duty, holders, time) {
     const place = Math.log2(holders);
-    if (holders === 0 && time > switched) {
-        news.textContent = `The ${names[duty]} rests after ${after}. One board is no majority.`;
-    } else if (Number.isInteger(place)) {
-        news.textContent = `Board ${place} has the ${names[duty]} after ${after}.`;
+    if (Number.isInteger(place)) {
+        const rests = has[0] === 0 ? " The motor rests, because one board is no majority." : "";
+        const after = `${time - switched} ms`;
+        news.textContent = `Board ${place} has the ${names[duty]} after ${after}.${rests}`;
+    } else if (holders === 0 && duty === 0 && time > switched) {
+        news.textContent = "The motor rests, because one board is no majority.";
     }
 }
 
@@ -44,7 +47,7 @@ function flip(place) {
             const step = () => {
                 show(duty, holders);
                 if (running) {
-                    tell(record, duty, holders, time);
+                    tell(duty, holders, time);
                 }
             };
             waiting.push(setTimeout(step, time - switched));

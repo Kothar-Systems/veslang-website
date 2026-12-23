@@ -23,20 +23,20 @@ crossorigin>
 <a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="guide/index.html">Guide</a>
-<a href="ecosystem.html" aria-current="page">Ecosystem</a>
 <a href="why.html">Why Ves</a>
-<a href="targets.html">Targets</a>
 <a href="benchmarks.html">Benchmarks</a>
+<a href="ecosystem.html" aria-current="page">Ecosystem</a>
+<a href="targets.html">Targets</a>
+<a href="guide/index.html">Guide</a>
 <a href="sponsor.html">Sponsor</a>
 </nav>
 </div>
 </header>
 <canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
 <main id="main" class="wrap shelf">
-<h1>Libraries</h1>
-<p class="say">Alph, Math and Crypto are the core libraries. They come with the compiler, they're written in Ves,
-and one source runs on every target.</p>
+<h1>Ecosystem</h1>
+<p class="say">Alph, Math and Crypto are the core libraries. They come with the compiler, and they're written
+in Ves. The tools and the drivers are below them.</p>
 
 <section id="alph">
 <div class="lede">
@@ -44,7 +44,7 @@ and one source runs on every target.</p>
 <p>Links boards, runs a command once, shares work and brings a system back after a fault. Here three
 boards share a motor, a camera and a map. Cut the power to one.</p>
 </div>
-<div class="cluster"><div class="boards"><div class="board"><p class="name">Board 0</p><p class="load"><span>30</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="on" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 1</p><p class="load"><span>50</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="on" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 2</p><p class="load"><span>40</span> percent busy</p><ul class="duties"><li class="on" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div></div><p class="news" aria-live="polite">Each board does the work the plan gives it first.</p><table class="rows same"><tr><th>Lose</th><th>What moves</th><th>After</th></tr><tr><td>Board 0</td><td>Motor to board 1</td><td>450 ms</td></tr><tr><td>Board 1</td><td>Camera to board 2</td><td>150 ms</td></tr><tr><td>Board 2</td><td>Map to board 0</td><td>150 ms</td></tr></table><script type="application/json">[{"before":0,"board":0,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,1],[3250,2,1]]},{"before":0,"board":1,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,2],[3250,2,2]]},{"before":0,"board":2,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,4],[3250,2,4]]},{"before":1,"board":0,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3000,1,0],[3000,2,0]]},{"before":1,"board":1,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,3],[3250,2,3],[3300,2,1],[3350,0,1],[3450,1,2]]},{"before":1,"board":2,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,5],[3250,2,5],[3350,0,1],[3450,1,4],[3450,2,4]]},{"before":2,"board":0,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,2,3],[3450,2,1],[3750,0,1]]},{"before":2,"board":1,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3000,1,0],[3000,2,0]]},{"before":2,"board":2,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,1,6],[3250,2,6],[3300,1,2],[3350,0,2],[3450,2,4]]},{"before":3,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,0,0],[3000,2,0],[3150,2,2]]},{"before":3,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,1,0],[3150,1,1],[3250,0,0]]},{"before":3,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3250,1,6],[3250,2,5],[3300,1,2],[3450,2,4]]},{"before":4,"board":0,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3750,0,1]]},{"before":4,"board":1,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2],[3750,0,2]]},{"before":4,"board":2,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0]]},{"before":5,"board":0,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,0,0]]},{"before":5,"board":1,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2]]},{"before":5,"board":2,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0],[3150,1,1],[3150,2,1],[3250,0,0]]},{"before":6,"board":0,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3700,0,0],[3750,0,1]]},{"before":6,"board":1,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,0,0],[3000,1,0],[3150,1,4]]},{"before":6,"board":2,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,2],[3250,0,0]]},{"before":7,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,0,0],[3450,0,2]]},{"before":7,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,1,0],[3150,1,4]]},{"before":7,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,1]]}]</script></div>
+<div class="cluster"><div class="boards"><div class="board"><p class="name">Board 0</p><p class="load"><span>30</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="on" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 1</p><p class="load"><span>50</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="on" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 2</p><p class="load"><span>40</span> percent busy</p><ul class="duties"><li class="on" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div></div><p class="news" aria-live="polite">Each board does the work the plan gives it first.</p><table class="rows same"><tr><th>What happens</th><th>What moves</th><th>After</th></tr><tr><td>Lose board 0</td><td>Motor to board 1</td><td>450 ms</td></tr><tr><td>Lose board 1</td><td>Camera to board 2</td><td>150 ms</td></tr><tr><td>Lose board 2</td><td>Map to board 0</td><td>150 ms</td></tr></table><script type="application/json">[{"before":0,"board":0,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,1],[3250,2,1]]},{"before":0,"board":1,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,2],[3250,2,2]]},{"before":0,"board":2,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,4],[3250,2,4]]},{"before":1,"board":0,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3000,1,0],[3000,2,0]]},{"before":1,"board":1,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,3],[3250,2,3],[3300,2,1],[3350,0,1],[3450,1,2]]},{"before":1,"board":2,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,5],[3250,2,5],[3350,0,1],[3450,1,4],[3450,2,4]]},{"before":2,"board":0,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,2,3],[3450,2,1],[3750,0,1]]},{"before":2,"board":1,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3000,1,0],[3000,2,0]]},{"before":2,"board":2,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,1,6],[3250,2,6],[3300,1,2],[3350,0,2],[3450,2,4]]},{"before":3,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,0,0],[3000,2,0],[3150,2,2]]},{"before":3,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,1,0],[3150,1,1],[3250,0,0]]},{"before":3,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3250,1,6],[3250,2,5],[3300,1,2],[3450,2,4]]},{"before":4,"board":0,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3750,0,1]]},{"before":4,"board":1,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2],[3750,0,2]]},{"before":4,"board":2,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0]]},{"before":5,"board":0,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,0,0]]},{"before":5,"board":1,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2]]},{"before":5,"board":2,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0],[3150,1,1],[3150,2,1],[3250,0,0]]},{"before":6,"board":0,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3700,0,0],[3750,0,1]]},{"before":6,"board":1,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,0,0],[3000,1,0],[3150,1,4]]},{"before":6,"board":2,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,2],[3250,0,0]]},{"before":7,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,0,0],[3450,0,2]]},{"before":7,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,1,0],[3150,1,4]]},{"before":7,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,1]]}]</script></div>
 <div class="split">
 <div>
 <h3>The plan behind it</h3>
@@ -58,9 +58,9 @@ two, and the motor rests.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
 </span><span class="ln">
 </span><span class="ln">plan<span class="op">:</span> <span class="op">[</span><span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span><span class="op">&lt;</span><span class="num">3</span><span class="op">&gt;</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
@@ -88,10 +88,10 @@ beside C</a></p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
-</span><span class="ln hit">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
+</span><span class="ln hit" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 </div>
@@ -116,22 +116,41 @@ right answer on five processors, four of them in an emulator.</p>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">seal_both</span><span class="op">(</span>
-</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
-</span><span class="ln">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
-</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 13.</b><pre><code><span class="tl bad">error[<a href="guide/errors.html#V0521">V0521</a>]: nonce was moved away by take, so its name has ended</span></code></pre></div></figure>
 </div>
 </section>
 
+<section id="tools">
+<div class="lede">
+<h2>Tools</h2>
+</div>
+<table class="rows two">
+<tr><td><code class="s">ves build</code>, <code class="s">ves run</code></td><td>Build a program, start it on Linux, or run the image for
+the Feather in an emulator.</td></tr>
+<tr><td><code class="s">ves report</code></td><td>Memory, stack and cycles of each function, and each place where data was
+taken on trust.</td></tr>
+<tr><td><code class="s">ves explain</code></td><td>What an error means, with a program that has it and the same one put
+right.</td></tr>
+<tr><td><code class="s">ves fmt</code></td><td>The one layout that Ves has.</td></tr>
+<tr><td><code class="s">ves serve</code></td><td>Errors as you type, names and types on hover, and a name changed through a
+whole project, in any editor with a language server.</td></tr>
+<tr><td>Editors</td><td>Colours for VS Code, Emacs and everything that uses tree-sitter.</td></tr>
+</table>
+<p class="note"><a href="guide/commands.html">All commands</a></p>
+</section>
+
 <section id="more">
 <div class="lede">
-<h2>Also in the box</h2>
+<h2>Drivers and smaller parts</h2>
 </div>
 <table class="rows two">
 <tr><td>Settings that survive a power cut</td><td><a href="guide/journals.html">Journals</a> keep them in
@@ -159,17 +178,31 @@ audited Crypto.</p>
 <script src="ecosystem.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="guide/index.html">Guide</a>
-<a href="ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="index.html">Front page</a>
 <a href="why.html">Why Ves</a>
-<a href="targets.html">Targets</a>
-<a href="benchmarks.html">Benchmarks</a>
 <a href="sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="ecosystem.html">Ecosystem</a>
+<a href="targets.html">Targets</a>
+<a href="works.html">What works</a>
+<a href="math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="guide/index.html">Guide</a>
+<a href="guide/best.html">Best features</a>
+<a href="guide/first-program.html">A first program</a>
+<a href="guide/library.html">Built in names</a>
+<a href="guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

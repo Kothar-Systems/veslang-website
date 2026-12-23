@@ -408,13 +408,13 @@ def cluster():
         out.append('</ul><button class="button" type="button" hidden>Cut the power</button></div>')
     out.append('</div><p class="news" aria-live="polite">Each board does the work the plan gives it ')
     out.append("first.</p>")
-    out.append('<table class="rows same"><tr><th>Lose</th><th>What moves</th><th>After</th></tr>')
+    out.append('<table class="rows same"><tr><th>What happens</th><th>What moves</th><th>After</th></tr>')
     for board in range(3):
         row = next(x for x in CLUSTER if x["before"] == 7 and x["board"] == board)
         at, duty, boards = row["changes"][-1]
         name = DUTIES[duty][0]
         out.append(
-            f"<tr><td>Board {board}</td><td>{name} to board {boards.bit_length() - 1}</td>"
+            f"<tr><td>Lose board {board}</td><td>{name} to board {boards.bit_length() - 1}</td>"
             f"<td>{at - SWITCHED} ms</td></tr>"
         )
     out.append("</table>")

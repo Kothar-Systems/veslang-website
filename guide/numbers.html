@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -115,21 +115,21 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln hit">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. After 248 days:</b><pre><code><span class="tl">day 248: ticks is -2147483648</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="boeing787" id="boeing787-stop" checked><label for="boeing787-stop">Ves</label><input type="radio" name="boeing787" id="boeing787-fix"><label for="boeing787-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln hit">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0501]: ticks + 1 may not fit in ticks</span><span class="tl">ticks + 1 is -2147483647..2147483648, from a sum on line 5.</span><span class="tl">ticks holds -2147483648..2147483647, from its type i32 on line 2.</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Generator</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> ticks<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln hit">        ticks <span class="op">=</span> ticks <span class="op">+%</span> <span class="num">1</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        ticks <span class="op">=</span> ticks <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
@@ -190,18 +190,18 @@ height="40"></a>
 <h2 id="narrowing-with-a-branch"><a href="#narrowing-with-a-branch">Narrowing with a branch</a></h2>
 <p>Splitting on a condition narrows the range in each row. Inside the <code class="s">true</code> row below, the build knows that <code class="s">later</code> is at least <code class="s">earlier</code>, so the difference fits a <code class="s">u8</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">rise</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> later <span class="op">&gt;=</span> earlier <span class="op">{</span>
-</span><span class="ln">        <span class="kw">true</span> <span class="op">-&gt;</span> later <span class="op">-</span> earlier
-</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> later <span class="op">&gt;=</span> earlier <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> later <span class="op">-</span> earlier
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>The same works on the result. The guard sets the range for its row.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">add_reading</span><span class="op">(</span>total<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> more<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> total <span class="op">+</span> more <span class="op">{</span>
-</span><span class="ln">        sum <span class="kw">if</span> sum <span class="op">&lt;=</span> <span class="num">65535</span> <span class="op">-&gt;</span> <span class="type">Some</span><span class="op">(</span>sum<span class="op">)</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="type">Nothing</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> total <span class="op">+</span> more <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        sum <span class="kw">if</span> sum <span class="op">&lt;=</span> <span class="num">65535</span> <span class="op">-&gt;</span> <span class="type">Some</span><span class="op">(</span>sum<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="narrowing-with-a-conversion"><a href="#narrowing-with-a-conversion">Narrowing with a conversion</a></h2>
@@ -253,12 +253,12 @@ height="40"></a>
 <h2 id="division-shifts-and-bits"><a href="#division-shifts-and-bits">Division, shifts and bits</a></h2>
 <p><code class="s">/</code> and <code class="s">%</code> need a divisor that is not zero. At the <code class="s">Errors</code> <a href="proofs.html">proof level</a> and above, a divisor that may be zero stops the build. Here <code class="s">input parts</code> is a <a href="reactors.html#ports">port</a>, and <code class="s">on input</code> runs when a message arrives on it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Splitter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> share<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> parts<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> share<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> parts<span class="op">:</span> <span class="type">u16</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">parts</span><span class="op">(</span>count<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit">        share <span class="op">=</span> <span class="num">1000</span> <span class="op">/</span> count
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">parts</span><span class="op">(</span>count<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        share <span class="op">=</span> <span class="num">1000</span> <span class="op">/</span> count
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0502">V0502</a>]: count may be zero, and nothing divides by zero</span><span class="tl">count is 0..65535, from its type u16.</span><span class="tl">help: a when with a row for 0 divides in its other row</span></code></pre></div></figure>
 <p><code class="s">&lt;&lt;</code> drops the bits it shifts out. <code class="s">&gt;&gt;</code> on a signed value keeps the sign.</p>
@@ -277,17 +277,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

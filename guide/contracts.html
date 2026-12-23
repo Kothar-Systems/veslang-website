@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -124,15 +124,15 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Halfway</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> lows<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> lows<span class="op">:</span> <span class="type">u32</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">lows</span><span class="op">(</span>low<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> low <span class="op">{</span>
-</span><span class="ln hit">            <span class="num">0</span><span class="op">..</span><span class="num">1000</span> <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span>low<span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
-</span><span class="ln">            _ <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="num">1000</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">lows</span><span class="op">(</span>low<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> low <span class="op">{</span>
+</span><span class="ln hit" style="--in: 12">            <span class="num">0</span><span class="op">..</span><span class="num">1000</span> <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span>low<span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> middle <span class="op">=</span> <span class="num">1000</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="what-the-function-promises"><a href="#what-the-function-promises">What the function promises</a></h2>
@@ -147,10 +147,10 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">scale</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">,</span> full<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">!</span> <span class="num">0</span><span class="op">..</span>full <span class="op">{</span>
-</span><span class="ln">    <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
+</span><span class="ln" style="--in: 4">    <span class="op">(</span>full <span class="op">*</span> level<span class="op">)</span> <span class="op">/</span> <span class="num">100</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">cycles</span> <span class="num">40</span>
-</span><span class="ln">    <span class="claim">stack</span> <span class="num">8</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">cycles</span> <span class="num">40</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">stack</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">cycles 40</code> and <code class="s">stack 8</code> are <a href="proofs.html#limits">limits</a>, and the build stops when the function goes over one. An entry with no effect is an error.</p>
@@ -160,15 +160,15 @@ height="40"></a>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Governor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">ghost</span> <span class="kw">var</span> received<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> requests<span class="op">:</span> <span class="type">u16</span>
-</span><span class="ln">    <span class="mark">?</span> target <span class="op">&lt;=</span> <span class="num">3000</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">ghost</span> <span class="kw">var</span> received<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> requests<span class="op">:</span> <span class="type">u16</span>
+</span><span class="ln" style="--in: 4">    <span class="mark">?</span> target <span class="op">&lt;=</span> <span class="num">3000</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">requests</span><span class="op">(</span>request<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        received <span class="op">=</span> received <span class="op">+%</span> <span class="num">1</span>
-</span><span class="ln">        target <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>request<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
-</span><span class="ln hit">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">requests</span><span class="op">(</span>request<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        received <span class="op">=</span> received <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        target <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>request<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 12.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1505">V1505</a>]: target &lt;= 3000 on line 7 is not proven when this reaction ends</span><span class="tl">target is 0..4000, from clamp on line 11.</span></code></pre></div></figure>
 <p><code class="s">clamp</code> limits <code class="s">target</code> to 4000, and the rule asks for 3000. A <code class="s">ghost var</code> exists only for proofs and takes no bytes in the image.</p>
@@ -181,17 +181,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

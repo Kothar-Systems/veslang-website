@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html" aria-current="page">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -41,86 +41,86 @@ height="40"></a>
 <div class="tabs five-tabs">
 <input type="radio" name="code" id="code-1" checked><label for="code-1">Ves</label><input type="radio" name="code" id="code-2"><label for="code-2">C</label><input type="radio" name="code" id="code-3"><label for="code-3">C++</label><input type="radio" name="code" id="code-4"><label for="code-4">Rust</label><input type="radio" name="code" id="code-5"><label for="code-5">Ada</label>
 <div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Job</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">        packets<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        packets<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    store<span class="op">:</span> <span class="type">State</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">        <span class="claim">zeroed</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    store<span class="op">:</span> <span class="type">State</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">zeroed</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
-</span><span class="ln">        whole <span class="op">=</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">            high<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> packet<span class="op">[</span>index <span class="op">*</span> <span class="num">2</span><span class="op">]</span>
-</span><span class="ln">            sum <span class="op">+%</span> <span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">+%</span> packet<span class="op">[</span><span class="op">(</span>index <span class="op">*</span> <span class="num">2</span><span class="op">)</span> <span class="op">+</span> <span class="num">1</span><span class="op">]</span>
-</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        whole <span class="op">=</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            high<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> packet<span class="op">[</span>index <span class="op">*</span> <span class="num">2</span><span class="op">]</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">+%</span> <span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">+%</span> packet<span class="op">[</span><span class="op">(</span>index <span class="op">*</span> <span class="num">2</span><span class="op">)</span> <span class="op">+</span> <span class="num">1</span><span class="op">]</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">        once<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>whole <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>whole <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">)</span>
-</span><span class="ln">        twice<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>once <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>once <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">)</span>
-</span><span class="ln">        <span class="fn">wrap</span><span class="op">(</span>twice<span class="op">,</span> <span class="type">u16</span><span class="op">)</span> <span class="op">^</span> <span class="num">0xFFFF</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        once<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>whole <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>whole <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        twice<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>once <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>once <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">wrap</span><span class="op">(</span>twice<span class="op">,</span> <span class="type">u16</span><span class="op">)</span> <span class="op">^</span> <span class="num">0xFFFF</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">seal</span><span class="op">(</span><span class="kw">change</span> packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">        packet<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">        packet<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">        sum <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">)</span>
-</span><span class="ln">        packet<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>sum <span class="op">&gt;&gt;</span> <span class="num">8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln">        packet<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>sum<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">seal</span><span class="op">(</span><span class="kw">change</span> packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        packet<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        packet<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        packet<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>sum <span class="op">&gt;&gt;</span> <span class="num">8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        packet<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>sum<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">forward</span><span class="op">(</span><span class="kw">change</span> packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">        high<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> packet<span class="op">[</span><span class="num">2</span><span class="op">]</span>
-</span><span class="ln">        total<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> packet<span class="op">[</span><span class="num">3</span><span class="op">]</span>
-</span><span class="ln">        <span class="kw">when</span> packet<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!=</span> <span class="num">0x45</span> <span class="kw">or</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">forward</span><span class="op">(</span><span class="kw">change</span> packet<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        high<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> packet<span class="op">[</span><span class="num">2</span><span class="op">]</span>
+</span><span class="ln" style="--in: 8">        total<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> packet<span class="op">[</span><span class="num">3</span><span class="op">]</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> packet<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!=</span> <span class="num">0x45</span> <span class="kw">or</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">        <span class="kw">when</span> <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">            _ <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
-</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="fn">checksum</span><span class="op">(</span>packet<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">        <span class="kw">when</span> packet<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">{</span>
-</span><span class="ln">            <span class="num">0</span><span class="op">..</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">            hops <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln">                packet<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> hops <span class="op">-</span> <span class="num">1</span>
-</span><span class="ln">                <span class="fn">seal</span><span class="op">(</span>packet<span class="op">)</span>
-</span><span class="ln">                <span class="num">1</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> packet<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span><span class="op">..</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 12">            hops <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                packet<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> hops <span class="op">-</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 16">                <span class="fn">seal</span><span class="op">(</span>packet<span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">bench</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>rounds<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> number <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">7</span> <span class="op">{</span>
-</span><span class="ln">                <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">19</span> <span class="op">{</span>
-</span><span class="ln">                    state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span>index<span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="op">(</span>index <span class="op">*</span> <span class="num">13</span><span class="op">)</span> <span class="op">+</span> number<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln">                <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">bench</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>rounds<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> number <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">7</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">19</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span>index<span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="op">(</span>index <span class="op">*</span> <span class="num">13</span><span class="op">)</span> <span class="op">+</span> number<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span>
-</span><span class="ln">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>total <span class="op">&gt;&gt;</span> <span class="num">8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">5</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>total<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="kw">when</span> number <span class="op">{</span>
-</span><span class="ln">                    <span class="num">5</span> <span class="op">-&gt;</span> <span class="num">1</span>
-</span><span class="ln">                    _ <span class="op">-&gt;</span> <span class="num">64</span>
-</span><span class="ln">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>total <span class="op">&gt;&gt;</span> <span class="num">8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">5</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>total<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="kw">when</span> number <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    <span class="num">5</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 20">                    _ <span class="op">-&gt;</span> <span class="num">64</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">                <span class="fn">seal</span><span class="op">(</span>state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                <span class="fn">seal</span><span class="op">(</span>state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">            <span class="kw">for</span> number <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">7</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">{</span>
-</span><span class="ln">                next<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>sum <span class="op">*%</span> <span class="num">31</span><span class="op">)</span> <span class="op">+%</span> <span class="fn">forward</span><span class="op">(</span>state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">)</span>
-</span><span class="ln">                high<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">10</span><span class="op">]</span>
-</span><span class="ln">                next <span class="op">+%</span> <span class="op">(</span><span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">11</span><span class="op">]</span><span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> number <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">7</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                next<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>sum <span class="op">*%</span> <span class="num">31</span><span class="op">)</span> <span class="op">+%</span> <span class="fn">forward</span><span class="op">(</span>state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                high<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">10</span><span class="op">]</span>
+</span><span class="ln" style="--in: 16">                next <span class="op">+%</span> <span class="op">(</span><span class="op">(</span>high <span class="op">&lt;&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> state<span class="op">.</span>packets<span class="op">[</span>number<span class="op">]</span><span class="op">[</span><span class="num">11</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
@@ -130,126 +130,126 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint16_t</span> <span class="fn">checksum</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>p<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> i <span class="op">+</span><span class="op">=</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span>i <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">return</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">~</span>sum<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> i <span class="op">+</span><span class="op">=</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span>i <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">~</span>sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="kw">void</span> <span class="fn">seal</span><span class="op">(</span><span class="type">uint8_t</span> <span class="op">*</span>p<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint16_t</span> sum<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint16_t</span> sum<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">    p<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">    sum <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    p<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>sum<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    sum <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">11</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> <span class="fn">forward</span><span class="op">(</span><span class="type">uint8_t</span> <span class="op">*</span>p<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint16_t</span> total <span class="op">=</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">(</span><span class="op">(</span>p<span class="op">[</span><span class="num">2</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span><span class="num">3</span><span class="op">]</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint16_t</span> total <span class="op">=</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">(</span><span class="op">(</span>p<span class="op">[</span><span class="num">2</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span><span class="num">3</span><span class="op">]</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span>p<span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    p<span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">-</span><span class="op">-</span><span class="op">;</span>
-</span><span class="ln">    <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">return</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span>p<span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">-</span><span class="op">-</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">COUNT</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">uint8_t</span> <span class="op">*</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">COUNT</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">uint8_t</span> <span class="op">*</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                p<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">[</span><span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">[</span><span class="num">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>sum<span class="op">;</span>
-</span><span class="ln">            p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
-</span><span class="ln">            <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">COUNT</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">uint8_t</span> <span class="op">*</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                p<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>sum<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">COUNT</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">uint8_t</span> <span class="op">*</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="fn">forward</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span><span class="num">11</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="fn">forward</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span><span class="num">11</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">class</span> <span class="type">Net16</span> <span class="op">{</span>
 </span><span class="ln"><span class="kw">public</span><span class="op">:</span>
-</span><span class="ln">    <span class="kw">operator</span> <span class="type">uint16_t</span><span class="op">(</span><span class="op">)</span> <span class="kw">const</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>high <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span> <span class="op">|</span> low<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">operator</span> <span class="type">uint16_t</span><span class="op">(</span><span class="op">)</span> <span class="kw">const</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>high <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span> <span class="op">|</span> low<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="type">Net16</span> <span class="op">&amp;</span><span class="kw">operator</span><span class="op">=</span><span class="op">(</span><span class="type">uint16_t</span> v<span class="op">)</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        high <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        low <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="op">*</span><span class="kw">this</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> <span class="op">&amp;</span><span class="kw">operator</span><span class="op">=</span><span class="op">(</span><span class="type">uint16_t</span> v<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        high <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        low <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="op">*</span><span class="kw">this</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">private</span><span class="op">:</span>
-</span><span class="ln">    <span class="type">uint8_t</span> high<span class="op">;</span>
-</span><span class="ln">    <span class="type">uint8_t</span> low<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> high<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> low<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">struct</span> <span class="type">Ipv4</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">uint8_t</span> version_and_length<span class="op">;</span>
-</span><span class="ln">    <span class="type">uint8_t</span> service<span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> total<span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> id<span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> fragment<span class="op">;</span>
-</span><span class="ln">    <span class="type">uint8_t</span> ttl<span class="op">;</span>
-</span><span class="ln">    <span class="type">uint8_t</span> protocol<span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> check<span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> source<span class="op">[</span><span class="num">2</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">    <span class="type">Net16</span> target<span class="op">[</span><span class="num">2</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> version_and_length<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> service<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> total<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> id<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> fragment<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> ttl<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> protocol<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> check<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> source<span class="op">[</span><span class="num">2</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Net16</span> target<span class="op">[</span><span class="num">2</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="type">uint16_t</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="kw">const</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">const</span> <span class="type">Net16</span> <span class="op">*</span>word <span class="op">=</span> <span class="kw">reinterpret_cast</span><span class="op">&lt;</span><span class="kw">const</span> <span class="type">Net16</span> <span class="op">*</span><span class="op">&gt;</span><span class="op">(</span><span class="kw">this</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint16_t</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="kw">const</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">const</span> <span class="type">Net16</span> <span class="op">*</span>word <span class="op">=</span> <span class="kw">reinterpret_cast</span><span class="op">&lt;</span><span class="kw">const</span> <span class="type">Net16</span> <span class="op">*</span><span class="op">&gt;</span><span class="op">(</span><span class="kw">this</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">10</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            sum <span class="op">+</span><span class="op">=</span> <span class="op">*</span>word<span class="op">+</span><span class="op">+</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span><span class="op">~</span>sum<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">10</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> <span class="op">*</span>word<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span><span class="op">~</span>sum<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">void</span> <span class="fn">seal</span><span class="op">(</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        check <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">        check <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">void</span> <span class="fn">seal</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        check <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        check <span class="op">=</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">bool</span> <span class="fn">forward</span><span class="op">(</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">if</span> <span class="op">(</span>version_and_length <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        ttl<span class="op">-</span><span class="op">-</span><span class="op">;</span>
-</span><span class="ln">        <span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="kw">true</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">bool</span> <span class="fn">forward</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>version_and_length <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        ttl<span class="op">-</span><span class="op">-</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="kw">true</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static_assert</span><span class="op">(</span><span class="kw">sizeof</span><span class="op">(</span><span class="type">Ipv4</span><span class="op">)</span> <span class="op">=</span><span class="op">=</span> <span class="num">20</span><span class="op">)</span><span class="op">;</span>
@@ -258,27 +258,27 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">extern</span> <span class="str">"C"</span> <span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Ipv4</span> <span class="op">&amp;</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
-</span><span class="ln">            <span class="type">uint8_t</span> <span class="op">*</span>bytes <span class="op">=</span> <span class="kw">reinterpret_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span> <span class="op">*</span><span class="op">&gt;</span><span class="op">(</span><span class="op">&amp;</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Ipv4</span> <span class="op">&amp;</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="type">uint8_t</span> <span class="op">*</span>bytes <span class="op">=</span> <span class="kw">reinterpret_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span> <span class="op">*</span><span class="op">&gt;</span><span class="op">(</span><span class="op">&amp;</span>p<span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                bytes<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            p<span class="op">.</span>version_and_length <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span>id <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>sum<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span>ttl <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">Ipv4</span> <span class="op">&amp;</span>p <span class="op">:</span> packets<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            sum <span class="op">+</span><span class="op">=</span> p<span class="op">.</span>check<span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                bytes<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span>version_and_length <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span>id <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>sum<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span>ttl <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">Ipv4</span> <span class="op">&amp;</span>p <span class="op">:</span> packets<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> p<span class="op">.</span>check<span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
 </span><span class="ln">
@@ -287,129 +287,129 @@ height="40"></a>
 </span><span class="ln"><span class="kw">struct</span> <span class="type">Ipv4</span><span class="op">(</span><span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">impl</span> <span class="type">Ipv4</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">fn</span> <span class="fn">get16</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">self</span><span class="op">,</span> at<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u16</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">u16</span><span class="op">:</span><span class="op">:</span><span class="fn">from_be_bytes</span><span class="op">(</span><span class="op">[</span><span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at<span class="op">]</span><span class="op">,</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">get16</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">self</span><span class="op">,</span> at<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">u16</span><span class="op">:</span><span class="op">:</span><span class="fn">from_be_bytes</span><span class="op">(</span><span class="op">[</span><span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at<span class="op">]</span><span class="op">,</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">fn</span> <span class="fn">put16</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">,</span> at<span class="op">:</span> <span class="type">usize</span><span class="op">,</span> v<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at<span class="op">.</span><span class="op">.</span>at <span class="op">+</span> <span class="num">2</span><span class="op">]</span><span class="op">.</span><span class="fn">copy_from_slice</span><span class="op">(</span><span class="op">&amp;</span>v<span class="op">.</span><span class="fn">to_be_bytes</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">put16</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">,</span> at<span class="op">:</span> <span class="type">usize</span><span class="op">,</span> v<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span>at<span class="op">.</span><span class="op">.</span>at <span class="op">+</span> <span class="num">2</span><span class="op">]</span><span class="op">.</span><span class="fn">copy_from_slice</span><span class="op">(</span><span class="op">&amp;</span>v<span class="op">.</span><span class="fn">to_be_bytes</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">fn</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">self</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u16</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">let</span> pairs <span class="op">=</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">.</span><span class="fn">chunks_exact</span><span class="op">(</span><span class="num">2</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">let</span> <span class="kw">mut</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> pairs<span class="op">.</span><span class="fn">map</span><span class="op">(</span><span class="op">|</span>p<span class="op">|</span> <span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span><span class="type">u16</span><span class="op">:</span><span class="op">:</span><span class="fn">from_be_bytes</span><span class="op">(</span><span class="op">[</span>p<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">,</span> p<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">.</span><span class="fn">sum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">!</span><span class="op">(</span>sum <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">self</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> pairs <span class="op">=</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">.</span><span class="fn">chunks_exact</span><span class="op">(</span><span class="num">2</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> pairs<span class="op">.</span><span class="fn">map</span><span class="op">(</span><span class="op">|</span>p<span class="op">|</span> <span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span><span class="type">u16</span><span class="op">:</span><span class="op">:</span><span class="fn">from_be_bytes</span><span class="op">(</span><span class="op">[</span>p<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">,</span> p<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">.</span><span class="fn">sum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">!</span><span class="op">(</span>sum <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">fn</span> <span class="fn">seal</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">self</span><span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">self</span><span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="kw">self</span><span class="op">.</span><span class="fn">checksum</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">seal</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">10</span><span class="op">,</span> <span class="kw">self</span><span class="op">.</span><span class="fn">checksum</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">fn</span> <span class="fn">forward</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">let</span> ttl <span class="op">=</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">if</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">2</span><span class="op">)</span> <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> ttl <span class="op">-</span> <span class="num">1</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">self</span><span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">true</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">forward</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> ttl <span class="op">=</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">2</span><span class="op">)</span> <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> ttl <span class="op">-</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="mark">#[no_mangle]</span>
 </span><span class="ln"><span class="kw">pub</span> <span class="kw">extern</span> <span class="str">"C"</span> <span class="kw">fn</span> <span class="fn">bench</span><span class="op">(</span>reps<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> packets <span class="op">=</span> <span class="op">[</span><span class="kw">const</span> <span class="op">{</span> <span class="type">Ipv4</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">}</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> sum <span class="op">=</span> <span class="num">0u32</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> packets <span class="op">=</span> <span class="op">[</span><span class="kw">const</span> <span class="op">{</span> <span class="type">Ipv4</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">;</span> <span class="num">20</span><span class="op">]</span><span class="op">)</span> <span class="op">}</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> sum <span class="op">=</span> <span class="num">0u32</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span>i<span class="op">,</span> p<span class="op">)</span> <span class="kw">in</span> packets<span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span>j<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> p<span class="op">.</span><span class="num">0</span><span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                <span class="op">*</span>byte <span class="op">=</span> <span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span> <span class="kw">as</span> <span class="type">u8</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">4</span><span class="op">,</span> sum <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="kw">if</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">{</span> <span class="num">1</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> <span class="num">64</span> <span class="op">}</span><span class="op">;</span>
-</span><span class="ln">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">for</span> p <span class="kw">in</span> <span class="op">&amp;</span><span class="kw">mut</span> packets <span class="op">{</span>
-</span><span class="ln">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    sum
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span>i<span class="op">,</span> p<span class="op">)</span> <span class="kw">in</span> packets<span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span>j<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> p<span class="op">.</span><span class="num">0</span><span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="op">*</span>byte <span class="op">=</span> <span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span> <span class="kw">as</span> <span class="type">u8</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">4</span><span class="op">,</span> sum <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="kw">if</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">{</span> <span class="num">1</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> <span class="num">64</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> p <span class="kw">in</span> <span class="op">&amp;</span><span class="kw">mut</span> packets <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    sum
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="mark">#[panic_handler]</span>
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Ipv4 <span class="kw">is</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">type</span> Packet <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">19</span><span class="op">)</span> <span class="kw">of</span> <span class="type">Unsigned_8</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">type</span> Packet <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">19</span><span class="op">)</span> <span class="kw">of</span> <span class="type">Unsigned_8</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   Packets <span class="op">:</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">7</span><span class="op">)</span> <span class="kw">of</span> Packet<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   Packets <span class="op">:</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">7</span><span class="op">)</span> <span class="kw">of</span> Packet<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">function</span> Get <span class="op">(</span>P <span class="op">:</span> Packet<span class="op">;</span> I <span class="op">:</span> <span class="type">Unsigned_8</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_16</span> <span class="kw">is</span>
-</span><span class="ln">     <span class="op">(</span>Shift_Left <span class="op">(</span><span class="type">Unsigned_16</span> <span class="op">(</span>P <span class="op">(</span>I<span class="op">)</span><span class="op">)</span><span class="op">,</span> <span class="num">8</span><span class="op">)</span> <span class="kw">or</span> <span class="type">Unsigned_16</span> <span class="op">(</span>P <span class="op">(</span>I <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Get <span class="op">(</span>P <span class="op">:</span> Packet<span class="op">;</span> I <span class="op">:</span> <span class="type">Unsigned_8</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_16</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 5">     <span class="op">(</span>Shift_Left <span class="op">(</span><span class="type">Unsigned_16</span> <span class="op">(</span>P <span class="op">(</span>I<span class="op">)</span><span class="op">)</span><span class="op">,</span> <span class="num">8</span><span class="op">)</span> <span class="kw">or</span> <span class="type">Unsigned_16</span> <span class="op">(</span>P <span class="op">(</span>I <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">procedure</span> Put <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">;</span> I <span class="op">:</span> <span class="type">Unsigned_8</span><span class="op">;</span> V <span class="op">:</span> <span class="type">Unsigned_16</span><span class="op">)</span> <span class="kw">is</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      P <span class="op">(</span>I<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_8</span> <span class="op">(</span>Shift_Right <span class="op">(</span>V<span class="op">,</span> <span class="num">8</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      P <span class="op">(</span>I <span class="op">+</span> <span class="num">1</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_8</span> <span class="op">(</span>V <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FF<span class="op">#</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Put<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">procedure</span> Put <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">;</span> I <span class="op">:</span> <span class="type">Unsigned_8</span><span class="op">;</span> V <span class="op">:</span> <span class="type">Unsigned_16</span><span class="op">)</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      P <span class="op">(</span>I<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_8</span> <span class="op">(</span>Shift_Right <span class="op">(</span>V<span class="op">,</span> <span class="num">8</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      P <span class="op">(</span>I <span class="op">+</span> <span class="num">1</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_8</span> <span class="op">(</span>V <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FF<span class="op">#</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Put<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">function</span> Checksum <span class="op">(</span>P <span class="op">:</span> Packet<span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_16</span> <span class="kw">is</span>
-</span><span class="ln">      Sum <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      <span class="kw">for</span> I <span class="kw">in</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">9</span> <span class="kw">loop</span>
-</span><span class="ln">         Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> I <span class="op">*</span> <span class="num">2</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">return</span> <span class="kw">not</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Checksum<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Checksum <span class="op">(</span>P <span class="op">:</span> Packet<span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_16</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 6">      Sum <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">9</span> <span class="kw">loop</span>
+</span><span class="ln" style="--in: 9">         Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> I <span class="op">*</span> <span class="num">2</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">return</span> <span class="kw">not</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Checksum<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">procedure</span> Seal <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">)</span> <span class="kw">is</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      Put <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      Put <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">,</span> Checksum <span class="op">(</span>P<span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Seal<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">procedure</span> Seal <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">)</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      Put <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      Put <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">,</span> Checksum <span class="op">(</span>P<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Seal<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">procedure</span> Forward <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">;</span> Sent <span class="op">:</span> <span class="kw">out</span> <span class="type">Boolean</span><span class="op">)</span> <span class="kw">is</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      Sent <span class="op">:</span><span class="op">=</span> P <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">=</span> <span class="num">16</span><span class="op">#</span><span class="num">45</span><span class="op">#</span> <span class="kw">and</span> <span class="kw">then</span> Get <span class="op">(</span>P<span class="op">,</span> <span class="num">2</span><span class="op">)</span> <span class="op">&gt;</span><span class="op">=</span> <span class="num">20</span> <span class="kw">and</span> <span class="kw">then</span> Checksum <span class="op">(</span>P<span class="op">)</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">        <span class="kw">and</span> <span class="kw">then</span> P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">&gt;</span><span class="op">=</span> <span class="num">2</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">if</span> Sent <span class="kw">then</span>
-</span><span class="ln">         P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">-</span> <span class="num">1</span><span class="op">;</span>
-</span><span class="ln">         Seal <span class="op">(</span>P<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">if</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Forward<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">procedure</span> Forward <span class="op">(</span>P <span class="op">:</span> <span class="kw">in</span> <span class="kw">out</span> Packet<span class="op">;</span> Sent <span class="op">:</span> <span class="kw">out</span> <span class="type">Boolean</span><span class="op">)</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      Sent <span class="op">:</span><span class="op">=</span> P <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">=</span> <span class="num">16</span><span class="op">#</span><span class="num">45</span><span class="op">#</span> <span class="kw">and</span> <span class="kw">then</span> Get <span class="op">(</span>P<span class="op">,</span> <span class="num">2</span><span class="op">)</span> <span class="op">&gt;</span><span class="op">=</span> <span class="num">20</span> <span class="kw">and</span> <span class="kw">then</span> Checksum <span class="op">(</span>P<span class="op">)</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">and</span> <span class="kw">then</span> P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">&gt;</span><span class="op">=</span> <span class="num">2</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">if</span> Sent <span class="kw">then</span>
+</span><span class="ln" style="--in: 9">         P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> P <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">-</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         Seal <span class="op">(</span>P<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">if</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Forward<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
-</span><span class="ln">      Sum  <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">      Sent <span class="op">:</span> <span class="type">Boolean</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
-</span><span class="ln">         <span class="kw">for</span> I <span class="kw">in</span> Packets<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
-</span><span class="ln">            <span class="kw">for</span> J <span class="kw">in</span> Packet<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
-</span><span class="ln">               Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span>J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> J <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> I<span class="op">;</span>
-</span><span class="ln">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="num">16</span><span class="op">#</span><span class="num">45</span><span class="op">#</span><span class="op">;</span>
-</span><span class="ln">            Put <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> <span class="num">5</span> <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            Seal <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">for</span> P <span class="kw">of</span> Packets <span class="kw">loop</span>
-</span><span class="ln">            Forward <span class="op">(</span>P<span class="op">,</span> Sent<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="kw">if</span> Sent <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">return</span> Sum<span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Bench<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 6">      Sum  <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      Sent <span class="op">:</span> <span class="type">Boolean</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">for</span> I <span class="kw">in</span> Packets<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> J <span class="kw">in</span> Packet<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
+</span><span class="ln" style="--in: 15">               Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span>J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> J <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> I<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="num">16</span><span class="op">#</span><span class="num">45</span><span class="op">#</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Put <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> <span class="num">5</span> <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Seal <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">for</span> P <span class="kw">of</span> Packets <span class="kw">loop</span>
+</span><span class="ln" style="--in: 12">            Forward <span class="op">(</span>P<span class="op">,</span> Sent<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="kw">if</span> Sent <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">return</span> Sum<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Bench<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">end</span> Ipv4<span class="op">;</span>
 </span></code></pre></figure></div>
@@ -429,17 +429,31 @@ the code that prints the answer.</p>
 </main>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -168,51 +168,51 @@ height="40"></a>
 </span><span class="ln">pace<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">Pace</span> <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="type">Pace</span> <span class="op">{</span> patience <span class="op">=</span> <span class="num">20</span><span class="op">,</span> longest <span class="op">=</span> <span class="num">200</span><span class="op">,</span> idle <span class="op">=</span> <span class="num">500</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">var</span> rover_link<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">zeroed</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">var</span> arm_link<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">zeroed</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">carry</span><span class="op">(</span>
-</span><span class="ln">    <span class="kw">change</span> from<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> to<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
-</span><span class="ln">    now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> from<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> to<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
-</span><span class="ln">    _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>from<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span>
-</span><span class="ln">    <span class="kw">for</span> byte <span class="kw">in</span> line <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> <span class="type">Link</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>to<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> to<span class="op">.</span>arrived<span class="op">.</span>message<span class="op">)</span>
-</span><span class="ln">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            <span class="type">Opened</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> <span class="str">"opened\n"</span><span class="op">)</span>
-</span><span class="ln">            <span class="type">Update</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">            <span class="type">NoNews</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>from<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> byte <span class="kw">in</span> line <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Link</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>to<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> to<span class="op">.</span>arrived<span class="op">.</span>message<span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Opened</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> <span class="str">"opened\n"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Update</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="type">NoNews</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
-</span><span class="ln">    <span class="kw">owns</span> rover<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> rover_link
-</span><span class="ln">    <span class="kw">owns</span> arm<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> arm_link
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> rover<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> rover_link
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> arm<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> arm_link
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>rover<span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">7</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>arm<span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
-</span><span class="ln">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"raise the arm"</span><span class="op">)</span>
-</span><span class="ln">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"close the grip"</span><span class="op">)</span>
-</span><span class="ln">        <span class="kw">for</span> now <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">100</span> <span class="op">{</span>
-</span><span class="ln">            <span class="fn">carry</span><span class="op">(</span>rover<span class="op">,</span> arm<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
-</span><span class="ln">            <span class="fn">carry</span><span class="op">(</span>arm<span class="op">,</span> rover<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>rover<span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">7</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>arm<span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"raise the arm"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"close the grip"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> now <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">100</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">carry</span><span class="op">(</span>rover<span class="op">,</span> arm<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">carry</span><span class="op">(</span>arm<span class="op">,</span> rover<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <figure class="code"><pre tabindex="0"><code><span class="ln">opened
@@ -268,9 +268,9 @@ height="40"></a>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
 </span><span class="ln">
 </span><span class="ln">plan<span class="op">:</span> <span class="op">[</span><span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span><span class="op">&lt;</span><span class="num">3</span><span class="op">&gt;</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
@@ -278,7 +278,7 @@ height="40"></a>
 </span><span class="ln">pace<span class="op">:</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">=</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">{</span> beat <span class="op">=</span> <span class="num">50</span><span class="op">,</span> silence <span class="op">=</span> <span class="num">200</span><span class="op">,</span> settle <span class="op">=</span> <span class="num">250</span><span class="op">,</span> lease <span class="op">=</span> <span class="num">300</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">drives_motor</span><span class="op">(</span>board<span class="op">:</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Cluster</span><span class="op">&lt;</span><span class="num">3</span><span class="op">,</span> <span class="num">3</span><span class="op">&gt;</span><span class="op">,</span> now<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Cluster</span><span class="op">::</span><span class="fn">holds</span><span class="op">(</span>board<span class="op">,</span> plan<span class="op">,</span> <span class="num">0</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Cluster</span><span class="op">::</span><span class="fn">holds</span><span class="op">(</span>board<span class="op">,</span> plan<span class="op">,</span> <span class="num">0</span><span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>Each board says a few times a second that it's there, and works out from what it hears who does what. Two boards may do a <code class="s">Shared</code> duty for a moment. An <code class="s">Exclusive</code> duty needs the votes of more than half of all boards, so two never drive one motor. When too few boards are left, nobody does.</p>
@@ -291,9 +291,9 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Recovery</span>
 </span><span class="ln">
 </span><span class="ln">parts<span class="op">:</span> <span class="op">[</span><span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
-</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">0</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">1</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
-</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">3</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">0</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">1</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">3</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="type">Recovery</span><span class="op">::</span><span class="fn">is_ordered</span><span class="op">(</span>parts<span class="op">)</span>
@@ -320,17 +320,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

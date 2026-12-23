@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -117,98 +117,98 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">apply</span><span class="op">(</span><span class="kw">enum</span> command command<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">switch</span> <span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">case</span> <span class="type">STOP</span><span class="op">:</span>
-</span><span class="ln">        power <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">break</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">case</span> <span class="type">FORWARD</span><span class="op">:</span>
-</span><span class="ln">        power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">break</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">switch</span> <span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">case</span> <span class="type">STOP</span><span class="op">:</span>
+</span><span class="ln" style="--in: 8">        power <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">case</span> <span class="type">FORWARD</span><span class="op">:</span>
+</span><span class="ln" style="--in: 8">        power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">break</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>GCC warns you and builds it anyway. After BRAKE:</b><pre><code><span class="tl">power: 200</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brake" id="brake-stop" checked><label for="brake-stop">Ves</label><input type="radio" name="brake" id="brake-fix"><label for="brake-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
-</span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">when</span> command <span class="op">{</span>
-</span><span class="ln">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build. It names the row you're missing.</b><pre><code><span class="tl bad">error[V0302]: no row matches Brake</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
-</span><span class="ln">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Stop</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Forward</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> command <span class="op">{</span>
-</span><span class="ln">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
-</span><span class="ln hit">        <span class="type">Brake</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">Brake</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Every command has a row.</b></div></figure></div></div></div>
 <h2 id="when"><a href="#when">when</a></h2>
 <p><code class="s">when</code> is the only branch. Its rows must cover every value and must not overlap, so their order means nothing.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Celsius</span><span class="op">:</span> <span class="kw">choice</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="num">125</span> <span class="op">-&gt;</span> <span class="type">i16</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Cold</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="op">-</span><span class="num">21</span>
-</span><span class="ln">    <span class="type">Normal</span> <span class="mark">?</span> <span class="op">-</span><span class="num">20</span><span class="op">..</span><span class="num">85</span>
-</span><span class="ln">    <span class="type">Hot</span> <span class="mark">?</span> <span class="num">86</span><span class="op">..</span><span class="num">125</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Cold</span> <span class="mark">?</span> <span class="op">-</span><span class="num">40</span><span class="op">..</span><span class="op">-</span><span class="num">21</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Normal</span> <span class="mark">?</span> <span class="op">-</span><span class="num">20</span><span class="op">..</span><span class="num">85</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Hot</span> <span class="mark">?</span> <span class="num">86</span><span class="op">..</span><span class="num">125</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">severity</span><span class="op">(</span>reading<span class="op">:</span> <span class="type">Celsius</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> reading <span class="op">{</span>
-</span><span class="ln">        <span class="type">Cold</span> <span class="op">-&gt;</span> <span class="num">2</span>
-</span><span class="ln">        <span class="type">Normal</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="type">Hot</span> <span class="op">-&gt;</span> <span class="num">3</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> reading <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Cold</span> <span class="op">-&gt;</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Normal</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Hot</span> <span class="op">-&gt;</span> <span class="num">3</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">when</code> gives the value of the row that matched. A row may hold an expression, an assignment or a block.</p>
 <p>Leave a case out and the build names it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">LinkState</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Idle</span>
-</span><span class="ln">    <span class="type">Syncing</span>
-</span><span class="ln">    <span class="type">Ready</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Idle</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Syncing</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Ready</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">rank</span><span class="op">(</span>state<span class="op">:</span> <span class="type">LinkState</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">when</span> state <span class="op">{</span>
-</span><span class="ln">        <span class="type">Idle</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="type">Syncing</span> <span class="op">-&gt;</span> <span class="num">1</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> state <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Idle</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Syncing</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 8.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0302">V0302</a>]: no row matches Ready</span><span class="tl">help: add the row Ready -&gt;</span></code></pre></div></figure>
 <p><code class="s">_</code> covers whatever no other row covers. Leaving it out is often better: when a case is added later, the build then stops at every <code class="s">when</code> that has no row for it.</p>
 <h2 id="several-values-at-once"><a href="#several-values-at-once">Several values at once</a></h2>
 <p>With a tuple, a state machine is written as a table.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Event</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Start</span>
-</span><span class="ln">    <span class="type">Locked</span>
-</span><span class="ln">    <span class="type">Timeout</span>
-</span><span class="ln">    <span class="type">Lost</span>
-</span><span class="ln">    <span class="type">Reset</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Start</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Locked</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Timeout</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Lost</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Reset</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">LinkState</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Idle</span>
-</span><span class="ln">    <span class="type">Syncing</span>
-</span><span class="ln">    <span class="type">Ready</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Idle</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Syncing</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Ready</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">next</span><span class="op">(</span>state<span class="op">:</span> <span class="type">LinkState</span><span class="op">,</span> event<span class="op">:</span> <span class="type">Event</span><span class="op">)</span> <span class="op">=</span> <span class="type">LinkState</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>state<span class="op">,</span> event<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="op">(</span><span class="type">Idle</span><span class="op">,</span> <span class="type">Start</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
-</span><span class="ln">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Locked</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Ready</span>
-</span><span class="ln">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Timeout</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
-</span><span class="ln">        <span class="op">(</span><span class="type">Ready</span><span class="op">,</span> <span class="type">Lost</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
-</span><span class="ln">        <span class="op">(</span>_<span class="op">,</span> <span class="type">Reset</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
-</span><span class="ln">        <span class="op">(</span>same<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> same
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>state<span class="op">,</span> event<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Idle</span><span class="op">,</span> <span class="type">Start</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Locked</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Ready</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Syncing</span><span class="op">,</span> <span class="type">Timeout</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Ready</span><span class="op">,</span> <span class="type">Lost</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Syncing</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span>_<span class="op">,</span> <span class="type">Reset</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Idle</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span>same<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> same
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>A small letter name binds what it matches, so <code class="s">same</code> is the old state. The last row takes every pair the others leave.</p>
@@ -260,22 +260,22 @@ height="40"></a>
 </tbody>
 </table></div>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">frame_kind</span><span class="op">(</span>kind<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> sequence<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> last<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> payload<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span>kind<span class="op">,</span> sequence<span class="op">,</span> payload<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">0</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> ^last<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">1</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="num">0x7E</span><span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">2</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">3</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span>first<span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="kw">and</span> first <span class="op">!=</span> <span class="num">0x7E</span> <span class="op">-&gt;</span> <span class="num">4</span>
-</span><span class="ln">        <span class="op">(</span><span class="num">10</span><span class="op">..</span><span class="num">255</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">5</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>kind<span class="op">,</span> sequence<span class="op">,</span> payload<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">0</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> ^last<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="num">0x7E</span><span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="op">-&gt;</span> <span class="num">3</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">9</span><span class="op">,</span> other<span class="op">,</span> <span class="op">[</span>first<span class="op">,</span> <span class="op">..</span><span class="op">]</span><span class="op">)</span> <span class="kw">if</span> other <span class="op">!=</span> last <span class="kw">and</span> first <span class="op">!=</span> <span class="num">0x7E</span> <span class="op">-&gt;</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="num">10</span><span class="op">..</span><span class="num">255</span><span class="op">,</span> _<span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">5</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">if</code> after a pattern is a guard. It is the only place <code class="s">if</code> appears in Ves. A guard counts toward coverage when the build can prove its range.</p>
 <h2 id="patterns-outside-a-branch"><a href="#patterns-outside-a-branch">Patterns outside a branch</a></h2>
 <p>The same patterns work in an assignment, in <code class="s">for</code> and in the parameters of a function written in place.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Window</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">    low<span class="op">:</span> <span class="type">i16</span>
-</span><span class="ln">    high<span class="op">:</span> <span class="type">i16</span>
+</span><span class="ln" style="--in: 4">    low<span class="op">:</span> <span class="type">i16</span>
+</span><span class="ln" style="--in: 4">    high<span class="op">:</span> <span class="type">i16</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">limits<span class="op">:</span> <span class="type">Window</span> <span class="op">=</span> <span class="type">Window</span> <span class="op">{</span> low <span class="op">=</span> <span class="num">20</span><span class="op">,</span> high <span class="op">=</span> <span class="num">40</span> <span class="op">}</span>
@@ -294,17 +294,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

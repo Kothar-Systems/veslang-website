@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -112,7 +112,7 @@ height="40"></a>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>To C a number is just a number, so pound seconds go into newton seconds with no warning.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">struct</span> firing <span class="op">{</span>
-</span><span class="ln">    double impulse<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    double impulse<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="doc">/* newton seconds */</span>
@@ -120,20 +120,20 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">add_firing</span><span class="op">(</span><span class="kw">const</span> <span class="kw">struct</span> firing <span class="op">*</span>file<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln hit">    total <span class="op">+</span><span class="op">=</span> file<span class="op">-</span><span class="op">&gt;</span>impulse<span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    total <span class="op">+</span><span class="op">=</span> file<span class="op">-</span><span class="op">&gt;</span>impulse<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. One burn of 100 pound seconds:</b><pre><code><span class="tl">counted  100.0</span><span class="tl">happened 444.8</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="orbiter" id="orbiter-stop" checked><label for="orbiter-stop">Ves</label><input type="radio" name="orbiter" id="orbiter-fix"><label for="orbiter-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Firing</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>
-</span><span class="ln">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
-</span><span class="ln">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
+</span><span class="ln" style="--in: 4">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
-</span><span class="ln hit">    total <span class="op">+</span> file<span class="op">.</span>impulse
+</span><span class="ln hit" style="--in: 4">    total <span class="op">+</span> file<span class="op">.</span>impulse
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0610]: cannot add fixed32 of newton_second to fixed32 of pound_second</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">unit</span> newton_second
 </span><span class="ln"><span class="kw">unit</span> pound_second
@@ -141,15 +141,15 @@ height="40"></a>
 </span><span class="ln">ratio<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="kw">per</span> pound_second <span class="op">=</span> <span class="num">4.448</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Firing</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    impulse<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> pound_second <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">add_firing</span><span class="op">(</span>
-</span><span class="ln">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
-</span><span class="ln">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">,</span>
+</span><span class="ln" style="--in: 4">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
-</span><span class="ln hit">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
-</span><span class="ln">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
 <h2 id="units"><a href="#units">Units</a></h2>
@@ -173,7 +173,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">unit</span> s
 </span><span class="ln">
 </span><span class="ln"><span class="fn">drift</span><span class="op">(</span>east<span class="op">:</span> <span class="type">fixed32</span><span class="op">,</span> north<span class="op">:</span> <span class="type">fixed32</span><span class="op">)</span> <span class="op">=</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="op">{</span>
-</span><span class="ln hit">    <span class="op">[</span>east<span class="op">,</span> north<span class="op">,</span> <span class="num">0.0</span><span class="op">]</span>
+</span><span class="ln hit" style="--in: 4">    <span class="op">[</span>east<span class="op">,</span> north<span class="op">,</span> <span class="num">0.0</span><span class="op">]</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0610">V0610</a>]: east has no unit, and what goes here has the unit m per s</span><span class="tl">help: clamp, as and bits give or take away a unit</span></code></pre></div></figure>
 <h2 id="frames"><a href="#frames">Frames</a></h2>
@@ -186,16 +186,16 @@ height="40"></a>
 </span><span class="ln"><span class="kw">frame</span> world
 </span><span class="ln">
 </span><span class="ln">mount<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> body<span class="op">&gt;</span> <span class="op">=</span> <span class="type">Transform</span><span class="op">::</span><span class="fn">from_rows</span><span class="op">(</span><span class="op">[</span>
-</span><span class="ln">    <span class="op">[</span><span class="num">0.0</span><span class="op">,</span> <span class="num">1.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    <span class="op">[</span><span class="op">-</span><span class="num">1.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    <span class="op">[</span><span class="num">0.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">,</span> <span class="num">1.0</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">[</span><span class="num">0.0</span><span class="op">,</span> <span class="num">1.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">[</span><span class="op">-</span><span class="num">1.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">[</span><span class="num">0.0</span><span class="op">,</span> <span class="num">0.0</span><span class="op">,</span> <span class="num">1.0</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">seen_from_world</span><span class="op">(</span>
-</span><span class="ln">    reading<span class="op">:</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="kw">in</span> sensor<span class="op">,</span>
-</span><span class="ln">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    reading<span class="op">:</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="kw">in</span> sensor<span class="op">,</span>
+</span><span class="ln" style="--in: 4">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="kw">in</span> world <span class="op">{</span>
-</span><span class="ln">    <span class="type">Transform</span><span class="op">::</span><span class="fn">turn</span><span class="op">(</span><span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>mount<span class="op">,</span> attitude<span class="op">)</span><span class="op">,</span> reading<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Transform</span><span class="op">::</span><span class="fn">turn</span><span class="op">(</span><span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>mount<span class="op">,</span> attitude<span class="op">)</span><span class="op">,</span> reading<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">mount</code> says how the sensor sits in the body, and <code class="s">attitude</code> says how the body lies in the world. <code class="s">Transform::join</code> makes one turn out of the two. <code class="s">Transform::turn</code> takes the reading through it.</p>
@@ -205,10 +205,10 @@ height="40"></a>
 </span><span class="ln"><span class="kw">frame</span> world
 </span><span class="ln">
 </span><span class="ln"><span class="fn">sensor_to_world</span><span class="op">(</span>
-</span><span class="ln">    mount<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> body<span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    mount<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> body<span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    attitude<span class="op">:</span> <span class="type">Transform</span><span class="op">&lt;</span>body<span class="op">,</span> world<span class="op">&gt;</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> world<span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>attitude<span class="op">,</span> mount<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    <span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>attitude<span class="op">,</span> mount<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: mount is Transform&lt;sensor, body&gt;, and Transform&lt;world, body&gt; goes here</span></code></pre></div></figure>
 <p><code class="s">from_rows</code> takes only a rotation. Leave out the minus sign and the rows describe a mirror image, so the build stops with <a href="errors.html#V0410">V0410</a>.</p>
@@ -229,12 +229,12 @@ height="40"></a>
 </span><span class="ln"><span class="fn">throttle</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Speed</span><span class="op">,</span> <span class="num">5ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> speed <span class="op">/</span> <span class="num">4</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Governor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> level<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> speeds<span class="op">:</span> <span class="type">Speed</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> level<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> speeds<span class="op">:</span> <span class="type">Speed</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">speeds</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        level <span class="op">=</span> <span class="fn">throttle</span><span class="op">(</span>speed<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">speeds</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        level <span class="op">=</span> <span class="fn">throttle</span><span class="op">(</span>speed<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">speed</code> arrived with this reaction, so it is fresh. Passing a reading kept from an earlier reaction stops the build with <a href="errors.html#V0620">V0620</a> when it may be older than 5 ms.</p>
@@ -258,17 +258,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -160,17 +160,17 @@ height="40"></a>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">seal_next</span><span class="op">(</span>
-</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> counter<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Counter</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> counter<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Counter</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Seal</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="type">Counters</span><span class="op">::</span><span class="fn">next</span><span class="op">(</span>counter<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>number<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln">            nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
-</span><span class="ln">            <span class="type">Some</span><span class="op">(</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Counters</span><span class="op">::</span><span class="fn">next</span><span class="op">(</span>counter<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>number<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">(_) -&gt; true</code> stands for the function that writes the counter to flash. The text <code class="s">station 1</code> is sealed with the message, so nobody can pass it on to station 2.</p>
@@ -181,14 +181,14 @@ height="40"></a>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">seal_both</span><span class="op">(</span>
-</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
-</span><span class="ln">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
-</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 13.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0521">V0521</a>]: nonce was moved away by take, so its name has ended</span></code></pre></div></figure>
 <p>A key belongs to one algorithm:</p>
@@ -197,11 +197,11 @@ height="40"></a>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">seal_wrong</span><span class="op">(</span>
-</span><span class="ln">    key<span class="op">:</span> <span class="type">Ed25519</span><span class="op">::</span><span class="type">SigningKey</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">take</span> nonce<span class="op">:</span> <span class="type">Nonces</span><span class="op">::</span><span class="type">Nonce</span><span class="op">&lt;</span><span class="num">12</span><span class="op">&gt;</span><span class="op">,</span>
-</span><span class="ln">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    key<span class="op">:</span> <span class="type">Ed25519</span><span class="op">::</span><span class="type">SigningKey</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">take</span> nonce<span class="op">:</span> <span class="type">Nonces</span><span class="op">::</span><span class="type">Nonce</span><span class="op">&lt;</span><span class="num">12</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0510">V0510</a>]: key is SigningKey, and Key goes here</span></code></pre></div></figure>
 <ul>
@@ -287,17 +287,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

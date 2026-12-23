@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -112,16 +112,16 @@ height="40"></a>
 <h2 id="blinky"><a href="#blinky">Blinky</a></h2>
 <p>Type <code>ves new blinky FeatherF405</code>. It makes a folder <code class="s">blinky</code> with the two files of this page, a small <code class="s">src/main.ves</code> and a <code class="s">build.ves</code>. Put this in <code class="s">src/main.ves</code>:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
-</span><span class="ln">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> lit <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        lit <span class="op">=</span> <span class="kw">not</span> lit
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> lit <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        lit <span class="op">=</span> <span class="kw">not</span> lit
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">reactor Blinky</code> declares a unit of work with its own state. A program is a set of reactors, and each reacts to time, to an interrupt or to a message.</p>
@@ -135,11 +135,11 @@ height="40"></a>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
-</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
-</span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
-</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
-</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">ves build</code> in the folder <code class="s">blinky</code> writes the image to <code class="s">build/program</code>. When it works it prints one line, with a count of functions and operations. The image is an ELF file.</p>
@@ -151,23 +151,23 @@ height="40"></a>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
 <p>This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with <code class="s">ves new echo FeatherF405</code>. In <code class="s">ves run</code>, what you type goes to the UART, and what comes back is on your screen.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
-</span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        uart<span class="op">.</span>baud <span class="op">=</span> <span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span>
-</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>transmit <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>receive_interrupt <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">        uart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        uart<span class="op">.</span>baud <span class="op">=</span> <span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span>
+</span><span class="ln" style="--in: 8">        uart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        uart<span class="op">.</span>control<span class="op">.</span>transmit <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        uart<span class="op">.</span>control<span class="op">.</span>receive_interrupt <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        uart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">interrupt</span> usart3 <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> <span class="kw">wait</span> uart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">100</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> uart<span class="op">.</span>outgoing <span class="op">=</span> uart<span class="op">.</span>data
-</span><span class="ln">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no byte"</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> usart3 <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="kw">wait</span> uart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">100</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> uart<span class="op">.</span>outgoing <span class="op">=</span> uart<span class="op">.</span>data
+</span><span class="ln" style="--in: 12">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no byte"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">Board::console</code> is the UART on the RX and TX pins, and <code class="s">apb1_clock</code> is the clock that feeds it. Both names come with the board and its chip.</p>
@@ -189,17 +189,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

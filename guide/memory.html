@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -114,84 +114,84 @@ height="40"></a>
 <p>One early <code class="s">return</code> in C and the light stays on.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">return</span> sample<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. When there's no pulse to read:</b><pre><code><span class="tl">light on</span></code></pre></div></figure></div></div><div class="tabs"><span class="tab">Ves</span><div class="pane open"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Light</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">    port<span class="op">:</span> <span class="type">Port</span>
+</span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Port</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">linear</span>
-</span><span class="ln hit">    <span class="claim">release</span> turn_off
+</span><span class="ln" style="--in: 4">    <span class="claim">linear</span>
+</span><span class="ln hit" style="--in: 4">    <span class="claim">release</span> turn_off
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
-</span><span class="ln">    <span class="kw">when</span> sample <span class="op">{</span>
-</span><span class="ln hit">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> sample
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> sample <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> sample
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Same early return, and the light goes off by itself:</b><pre><code><span class="tl">light on</span><span class="tl">light off</span><span class="tl">pulse 0</span></code></pre></div></figure></div></div></div>
 <h2 id="pools"><a href="#pools">Pools</a></h2>
 <p>A pool holds a fixed number of items.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Buffers</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>frames<span class="op">,</span> frame<span class="op">)</span>
-</span><span class="ln">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>frames<span class="op">,</span> frame<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">Pool::get</code> gives a <code class="s">Maybe&lt;Frame&gt;</code>, so an empty pool is a row the program must answer. Keep a frame and forget to give it back, and the build stops where the path ends:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">region</span> sram
+</span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Buffers</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> frames<span class="op">:</span> <span class="type">Pool</span><span class="op">&lt;</span><span class="type">Frame</span><span class="op">,</span> <span class="num">8</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Pool</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"got a frame"</span><span class="op">)</span>
-</span><span class="ln">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Pool</span><span class="op">::</span><span class="fn">get</span><span class="op">(</span>frames<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>frame<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"got a frame"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no frame"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0701">V0701</a>]: frame is still held when this path ends</span></code></pre></div></figure>
 <h2 id="values-that-must-be-given-back"><a href="#values-that-must-be-given-back">Values that must be given back</a></h2>
 <p>Frames, devices, pins and DMA channels are linear. They can't be copied. Each path through the code must hand them on or give them back.</p>
 <p>Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, on every path the code can take.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Selected</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">    chip_select<span class="op">:</span> <span class="type">Pin</span>
+</span><span class="ln" style="--in: 4">    chip_select<span class="op">:</span> <span class="type">Pin</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="claim">linear</span>
-</span><span class="ln hit">    <span class="claim">release</span> deselect
+</span><span class="ln hit" style="--in: 4">    <span class="claim">linear</span>
+</span><span class="ln hit" style="--in: 4">    <span class="claim">release</span> deselect
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">select</span><span class="op">(</span><span class="kw">take</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">Selected</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
-</span><span class="ln">    <span class="type">Selected</span> <span class="op">{</span> chip_select <span class="op">=</span> chip_select <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Selected</span> <span class="op">{</span> chip_select <span class="op">=</span> chip_select <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">deselect</span><span class="op">(</span><span class="kw">take</span> selected<span class="op">:</span> <span class="type">Selected</span><span class="op">)</span> <span class="op">=</span> <span class="type">Pin</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
-</span><span class="ln">    selected<span class="op">.</span>chip_select
+</span><span class="ln" style="--in: 4">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    selected<span class="op">.</span>chip_select
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">read_sensor</span><span class="op">(</span><span class="kw">change</span> bus<span class="op">:</span> <span class="type">SPI</span><span class="op">,</span> <span class="kw">change</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
-</span><span class="ln hit">    selected <span class="op">=</span> <span class="fn">select</span><span class="op">(</span>chip_select<span class="op">)</span>
-</span><span class="ln">    <span class="type">SPI</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    selected <span class="op">=</span> <span class="fn">select</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">SPI</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>At the end of <code class="s">read_sensor</code> the build calls <code class="s">deselect(selected)</code> and puts the pin back in <code class="s">chip_select</code>. The report lists every call it adds.</p>
@@ -210,9 +210,9 @@ height="40"></a>
 </span><span class="ln"><span class="fn">run_worker</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> stack<span class="op">:</span> <span class="type">Stack</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="type">CPU</span><span class="op">::</span><span class="fn">on_stack</span><span class="op">(</span>core<span class="op">,</span> stack<span class="op">,</span> worker<span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">worker</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"worker running"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"worker running"</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">stack</span> <span class="num">1536</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">stack</span> <span class="num">1536</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="raw-memory"><a href="#raw-memory">Raw memory</a></h2>
@@ -220,10 +220,10 @@ height="40"></a>
 <p>Raw memory is read through a region that the function was handed, and what comes back is <a href="outside-data.html">untrusted</a>.</p>
 <p>This loader checks an image in flash before it starts it. The header holds a magic number, the size and a checksum, and the image follows 512 bytes later.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">ImageHeader</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    magic<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln">    size<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
-</span><span class="ln">    version<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span>
-</span><span class="ln">    checksum<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
+</span><span class="ln" style="--in: 4">    magic<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    size<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 4">    version<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span>
+</span><span class="ln" style="--in: 4">    checksum<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">ImageSize</span><span class="op">:</span> <span class="type">usize</span> <span class="mark">?</span> <span class="num">64</span><span class="op">..</span><span class="num">0x3_0000</span>
@@ -233,45 +233,45 @@ height="40"></a>
 </span><span class="ln">image_place<span class="op">:</span> <span class="type">addr</span> <span class="op">=</span> <span class="num">0x0800_8200</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">image_sum</span><span class="op">(</span>bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">0x3_0000</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">untrusted</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    rest <span class="op">=</span> <span class="kw">for</span> byte <span class="kw">in</span> bytes<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0xFFFF_FFFF</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span><span class="op">,</span> <span class="kw">reduce</span> part<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">^</span> byte <span class="op">{</span>
-</span><span class="ln">            <span class="op">(</span>part <span class="op">&gt;&gt;</span> <span class="num">1</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="op">(</span><span class="num">0</span> <span class="op">-%</span> <span class="op">(</span>part <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0xEDB8_8320</span><span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    rest <span class="op">^</span> <span class="num">0xFFFF_FFFF</span>
+</span><span class="ln" style="--in: 4">    rest <span class="op">=</span> <span class="kw">for</span> byte <span class="kw">in</span> bytes<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0xFFFF_FFFF</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span><span class="op">,</span> <span class="kw">reduce</span> part<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">^</span> byte <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span>part <span class="op">&gt;&gt;</span> <span class="num">1</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="op">(</span><span class="num">0</span> <span class="op">-%</span> <span class="op">(</span>part <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0xEDB8_8320</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    rest <span class="op">^</span> <span class="num">0xFFFF_FFFF</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">is_whole</span><span class="op">(</span>flash<span class="op">:</span> <span class="type">Region</span><span class="op">,</span> header<span class="op">:</span> <span class="type">ImageHeader</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="op">(</span><span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>magic<span class="op">)</span><span class="op">,</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="op">(</span>^magic_word<span class="op">,</span> <span class="num">64</span><span class="op">..</span><span class="num">0x3_0000</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln">            size<span class="op">:</span> <span class="type">ImageSize</span> <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>size<span class="op">)</span> <span class="kw">as</span> <span class="type">ImageSize</span>
-</span><span class="ln">            sum <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span>flash<span class="op">,</span> image_place<span class="op">,</span> size<span class="op">,</span> image_sum<span class="op">)</span><span class="op">)</span>
-</span><span class="ln">            sum <span class="op">==</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>checksum<span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span><span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>magic<span class="op">)</span><span class="op">,</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">(</span>^magic_word<span class="op">,</span> <span class="num">64</span><span class="op">..</span><span class="num">0x3_0000</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            size<span class="op">:</span> <span class="type">ImageSize</span> <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>size<span class="op">)</span> <span class="kw">as</span> <span class="type">ImageSize</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span>flash<span class="op">,</span> image_place<span class="op">,</span> size<span class="op">,</span> image_sum<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            sum <span class="op">==</span> <span class="fn">validate</span><span class="op">(</span>header<span class="op">.</span>checksum<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">leave</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> program<span class="op">:</span> <span class="type">Region</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">entry</span><span class="op">(</span>program<span class="op">,</span> image_place<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>entry<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> entry<span class="op">)</span>
-</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">entry</span><span class="op">(</span>program<span class="op">,</span> image_place<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>entry<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> entry<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Loader</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> core<span class="op">:</span> <span class="type">Core</span> <span class="op">=</span> main_core
-</span><span class="ln">    <span class="kw">owns</span> program<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> core<span class="op">:</span> <span class="type">Core</span> <span class="op">=</span> main_core
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> program<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> flash
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> <span class="type">ImageHeader</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">read_bytes</span><span class="op">(</span>program<span class="op">,</span> header_place<span class="op">,</span> <span class="type">ImageHeader</span><span class="op">::</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">Ok</span><span class="op">(</span>header<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">when</span> <span class="fn">is_whole</span><span class="op">(</span>program<span class="op">,</span> header<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">leave</span><span class="op">(</span>core<span class="op">,</span> program<span class="op">)</span>
-</span><span class="ln">                <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            <span class="type">Bad</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">ImageHeader</span><span class="op">::</span><span class="fn">view</span><span class="op">(</span><span class="type">Memory</span><span class="op">::</span><span class="fn">read_bytes</span><span class="op">(</span>program<span class="op">,</span> header_place<span class="op">,</span> <span class="type">ImageHeader</span><span class="op">::</span>size<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Ok</span><span class="op">(</span>header<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">when</span> <span class="fn">is_whole</span><span class="op">(</span>program<span class="op">,</span> header<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">leave</span><span class="op">(</span>core<span class="op">,</span> program<span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Bad</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">halt</span><span class="op">(</span>core<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">Boot::entry</code> gives <code class="s">Nothing</code> when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. <code class="s">Boot::jump</code> takes only an entry that it has tested. <code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
@@ -279,15 +279,15 @@ height="40"></a>
 <h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
 <p>Page table entries are layouts, as below. Mapping a page isn't built yet.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">PageEntry</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    present<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
-</span><span class="ln">    writable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">1</span>
-</span><span class="ln">    user<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
-</span><span class="ln">    frame<span class="op">:</span> <span class="type">u64</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">12</span> <span class="lay">width</span> <span class="num">40</span>
-</span><span class="ln">    no_execute<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">63</span>
+</span><span class="ln" style="--in: 4">    present<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    writable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    user<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    frame<span class="op">:</span> <span class="type">u64</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">12</span> <span class="lay">width</span> <span class="num">40</span>
+</span><span class="ln" style="--in: 4">    no_execute<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">63</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">PageTable</span><span class="op">:</span> <span class="op">[</span><span class="type">PageEntry</span><span class="op">;</span> <span class="num">512</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">align</span> <span class="num">4096</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">align</span> <span class="num">4096</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <nav class="turn" aria-label="Chapters">
@@ -299,17 +299,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -118,36 +118,36 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">on_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="op">(</span><span class="kw">void</span><span class="op">)</span>line<span class="op">;</span>
-</span><span class="ln">    happened<span class="op">+</span><span class="op">+</span><span class="op">;</span>
-</span><span class="ln">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">(</span><span class="kw">void</span><span class="op">)</span>line<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    happened<span class="op">+</span><span class="op">+</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln hit">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
-</span><span class="ln hit">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  11661</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
-</span><span class="ln hit">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build. An interrupt can't touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
-</span><span class="ln hit">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Report</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
-</span><span class="ln hit">        count <span class="op">=</span> <span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"hits </span><span class="hole">{count}</span><span class="str">"</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        count <span class="op">=</span> <span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"hits </span><span class="hole">{count}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The swap reads the count and clears it in one step.</b></div></figure></div></div></div>
 <p>Reading an <code class="s">atomic</code> value and then clearing it in a second step loses counts the same way, so that stops the build too, with <a href="errors.html#V1513">V1513</a>. <code class="s">Atomic::swap</code> does both in one. The build still misses a few forms of this mistake, and <a href="../works.html#gap">What works</a> lists them.</p>
@@ -155,43 +155,43 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Stop</span>
-</span><span class="ln">    <span class="type">Run</span><span class="op">:</span> <span class="type">Speed</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Stop</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Run</span><span class="op">:</span> <span class="type">Speed</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">motor_pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">pins</span> pa8
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> pa8
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm
-</span><span class="ln">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> commands<span class="op">:</span> <span class="type">Command</span>
-</span><span class="ln">    <span class="mark">?</span> measured <span class="op">&lt;=</span> <span class="type">Speed</span><span class="op">::</span>high
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> motor_pwm
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> measured<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> commands<span class="op">:</span> <span class="type">Command</span>
+</span><span class="ln" style="--in: 4">    <span class="mark">?</span> measured <span class="op">&lt;=</span> <span class="type">Speed</span><span class="op">::</span>high
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">commands</span><span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> command <span class="op">{</span>
-</span><span class="ln">            <span class="type">Stop</span> <span class="op">-&gt;</span> target <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">            <span class="type">Run</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">-&gt;</span> target <span class="op">=</span> speed
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">priority</span> <span class="num">2</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">commands</span><span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Stop</span> <span class="op">-&gt;</span> target <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Run</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">-&gt;</span> target <span class="op">=</span> speed
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">priority</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
-</span><span class="ln">        pwm<span class="op">.</span>compare <span class="op">=</span> target <span class="op">/</span> <span class="num">4</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">priority</span> <span class="num">4</span>
-</span><span class="ln">        <span class="claim">stack</span> <span class="num">256</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        measured <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Atomic</span><span class="op">::</span><span class="fn">swap</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        pwm<span class="op">.</span>compare <span class="op">=</span> target <span class="op">/</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">priority</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">stack</span> <span class="num">256</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -226,19 +226,19 @@ height="40"></a>
 </table></div>
 <p>Two reactors that take one device stop the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reader</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"reading"</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"reading"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Writer</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
+</span><span class="ln hit" style="--in: 4">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart1
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"writing"</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"writing"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1503">V1503</a>]: uart takes what the reactor Reader owns already</span><span class="tl">help: one reactor owns it, and the other sends it values through a port</span></code></pre></div></figure>
 <h2 id="reactions"><a href="#reactions">Reactions</a></h2>
@@ -280,20 +280,20 @@ height="40"></a>
 <h2 id="ports"><a href="#ports">Ports</a></h2>
 <p>Reactors send each other values.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Source</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">output</span> levels<span class="op">:</span> <span class="type">u8</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">output</span> levels<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="fn">send</span><span class="op">(</span>levels<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">send</span><span class="op">(</span>levels<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Sink</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">var</span> latest<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln">    <span class="kw">input</span> levels<span class="op">:</span> <span class="type">u8</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> latest<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> levels<span class="op">:</span> <span class="type">u8</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">levels</span><span class="op">(</span>level<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        latest <span class="op">=</span> level
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">levels</span><span class="op">(</span>level<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        latest <span class="op">=</span> level
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Source</span><span class="op">.</span>levels <span class="op">-&gt;</span> <span class="type">Sink</span><span class="op">.</span>levels
@@ -301,33 +301,33 @@ height="40"></a>
 <p><code class="s">connect</code> joins an output to an input of the same type. A port has room for everything the program can send in one moment. The build works that out, and above 4,096 values it stops with <a href="errors.html#V1508">V1508</a>. Reading another reactor's state directly stops the build with <a href="errors.html#V1501">V1501</a>.</p>
 <p>An interrupt or a DMA channel can send while the reader is still held up, and the build can't tell for how long. It stops with <a href="errors.html#V1508">V1508</a> until the reader says what happens to a value that finds the port full. <code class="s">overrun latest</code> keeps the newest, <code class="s">overrun drop</code> keeps the oldest, and <code class="s">overrun fault</code> restarts the reader:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Motor</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
-</span><span class="ln">    <span class="kw">output</span> reports<span class="op">:</span> <span class="type">u32</span>
-</span><span class="ln">    <span class="kw">var</span> count<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> pace<span class="op">:</span> <span class="type">Timer</span> <span class="op">=</span> timer2
+</span><span class="ln" style="--in: 4">    <span class="kw">output</span> reports<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> count<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        pace <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>pace<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
-</span><span class="ln">        pace<span class="op">.</span>interrupts<span class="op">.</span>elapsed <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        pace <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>pace<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="num">1000</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        pace<span class="op">.</span>interrupts<span class="op">.</span>elapsed <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">interrupt</span> timer2 <span class="op">{</span>
-</span><span class="ln">        _ <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">take_elapsed</span><span class="op">(</span>pace<span class="op">)</span>
-</span><span class="ln">        count <span class="op">=</span> count <span class="op">+%</span> <span class="num">1</span>
-</span><span class="ln">        <span class="fn">send</span><span class="op">(</span>reports<span class="op">,</span> count<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">priority</span> <span class="num">1</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> timer2 <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Timer</span><span class="op">::</span><span class="fn">take_elapsed</span><span class="op">(</span>pace<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        count <span class="op">=</span> count <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">send</span><span class="op">(</span>reports<span class="op">,</span> count<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">priority</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Display</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">input</span> reports<span class="op">:</span> <span class="type">u32</span>
-</span><span class="ln">    <span class="kw">var</span> newest<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> reports<span class="op">:</span> <span class="type">u32</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> newest<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">reports</span><span class="op">(</span>report<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        newest <span class="op">=</span> report
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">overrun</span> <span class="claim">latest</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">reports</span><span class="op">(</span>report<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        newest <span class="op">=</span> report
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
@@ -336,23 +336,23 @@ height="40"></a>
 <p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.</p>
 <p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln hit">        <span class="claim">deadline</span> <span class="num">1us</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="claim">deadline</span> <span class="num">1us</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0427">V0427</a>]: Blinky on every 10ms can take 34 cycles by itself, and its deadline leaves 16</span><span class="tl">This adds the longest time of each instruction on the longest way.</span></code></pre></div></figure>
 <p>With <code class="s">deadline 500us</code> it builds, and <code class="s">ves report</code> lists where the time goes:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Deadlines, from the trigger to the end
-</span><span class="ln">    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
-</span><span class="ln">    the time of a device access is printed nowhere and was not measured
-</span><span class="ln">    309  what is left of the start of the program
-</span><span class="ln">    76  Blinky on every 10ms
-</span><span class="ln">    168  a round of the schedule that moves the time on
-</span><span class="ln">    73  the interrupt of the clock
+</span><span class="ln" style="--in: 4">    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
+</span><span class="ln" style="--in: 4">    the time of a device access is printed nowhere and was not measured
+</span><span class="ln" style="--in: 4">    309  what is left of the start of the program
+</span><span class="ln" style="--in: 4">    76  Blinky on every 10ms
+</span><span class="ln" style="--in: 4">    168  a round of the schedule that moves the time on
+</span><span class="ln" style="--in: 4">    73  the interrupt of the clock
 </span></code></pre></figure>
 <p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. In a program that writes its flash, an interrupt or an urgent timer can't have one. The time a failed check takes isn't counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
@@ -360,8 +360,8 @@ height="40"></a>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
 <p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. <code class="s">output high</code> sets that level, and <code class="s">fault high</code> or <code class="s">fault low</code> names another one for after a fault:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">power_latch<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">output</span>
-</span><span class="ln">    <span class="claim">fault</span> high
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">fault</span> high
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> sets the limit. With <code>faults = Restart { limit = 3, within = 1s, then = ResetBoard }</code>, a fourth fault within one second resets the board.</p>
@@ -371,22 +371,22 @@ height="40"></a>
 </span><span class="ln">noinit<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2001_BC00</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1KiB</span> <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
-</span><span class="ln">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
-</span><span class="ln">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
-</span><span class="ln">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> noinit<span class="op">]</span><span class="op">,</span>
-</span><span class="ln">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
-</span><span class="ln">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    board <span class="op">=</span> <span class="type">FeatherF405</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> noinit<span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>This reactor sends the record:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Reporter</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
-</span><span class="ln">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> uart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> records<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> noinit
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        uart <span class="op">=</span> <span class="type">UART</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>uart<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
-</span><span class="ln">        <span class="type">Crashlog</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>records<span class="op">,</span> uart<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        uart <span class="op">=</span> <span class="type">UART</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>uart<span class="op">,</span> apb1_clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Crashlog</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>records<span class="op">,</span> uart<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="raw-interrupts"><a href="#raw-interrupts">Raw interrupts</a></h2>
@@ -394,14 +394,14 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">tach_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa0 <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">input</span>
-</span><span class="ln">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">input</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> tach <span class="op">{</span>
-</span><span class="ln">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>pulses<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">priority</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>.</p>
@@ -414,17 +414,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -114,24 +114,24 @@ height="40"></a>
 <p>This C waits for a sensor that never answers. It waits forever.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater on"</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln hit">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater off"</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater on"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"heater off"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">heater on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="kettle" id="kettle-stop" checked><label for="kettle-stop">Ves</label><input type="radio" name="kettle" id="kettle-fix"><label for="kettle-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
+</span><span class="ln hit" style="--in: 4">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. If the sensor is late, the function gives false.</b></div></figure></div></div></div>
 <h2 id="library-functions"><a href="#library-functions">Library functions</a></h2>
@@ -146,24 +146,24 @@ height="40"></a>
 <h2 id="for"><a href="#for">for</a></h2>
 <p>A longer body, or one with a <code class="s">when</code> in it, uses <code class="s">for</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">MemoryKind</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Usable</span> <span class="op">=</span> <span class="num">1</span>
-</span><span class="ln">    <span class="type">Reserved</span> <span class="op">=</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Usable</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Reserved</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">MemoryEntry</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">    length<span class="op">:</span> <span class="type">u64</span>
-</span><span class="ln">    kind<span class="op">:</span> <span class="type">MemoryKind</span>
+</span><span class="ln" style="--in: 4">    length<span class="op">:</span> <span class="type">u64</span>
+</span><span class="ln" style="--in: 4">    kind<span class="op">:</span> <span class="type">MemoryKind</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">usable_bytes</span><span class="op">(</span>entries<span class="op">:</span> <span class="op">[</span><span class="type">MemoryEntry</span><span class="op">;</span> <span class="op">..</span><span class="num">128</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u64</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">for</span> entry <span class="kw">in</span> entries<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> entry<span class="op">.</span>kind <span class="op">{</span>
-</span><span class="ln">            <span class="type">Usable</span> <span class="op">-&gt;</span> total <span class="op">+|</span> entry<span class="op">.</span>length
-</span><span class="ln">            _ <span class="op">-&gt;</span> total
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> entry <span class="kw">in</span> entries<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> entry<span class="op">.</span>kind <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Usable</span> <span class="op">-&gt;</span> total <span class="op">+|</span> entry<span class="op">.</span>length
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> total
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">stack</span> <span class="num">64</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">stack</span> <span class="num">64</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -193,59 +193,59 @@ height="40"></a>
 <p>A function that calls itself takes more stack each time. Here the sender decides how many times.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span><span class="fn">skip</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>text<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text<span class="op">+</span><span class="op">+</span> <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> text<span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">while</span> <span class="op">(</span><span class="op">*</span>text <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">']'</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit">        text <span class="op">=</span> <span class="fn">skip</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> <span class="op">*</span>text <span class="op">?</span> text <span class="op">+</span> <span class="num">1</span> <span class="op">:</span> text<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text<span class="op">+</span><span class="op">+</span> <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> text<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">*</span>text <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">']'</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        text <span class="op">=</span> <span class="fn">skip</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">*</span>text <span class="op">?</span> text <span class="op">+</span> <span class="num">1</span> <span class="op">:</span> text<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Ten million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">when</span> message<span class="op">[</span>start<span class="op">]</span> <span class="op">{</span>
-</span><span class="ln hit">            <span class="num">0x5B</span> <span class="op">-&gt;</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> start <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span>
-</span><span class="ln">            _ <span class="op">-&gt;</span> start <span class="op">+</span> <span class="num">1</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">false</span> <span class="op">-&gt;</span> start
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">when</span> message<span class="op">[</span>start<span class="op">]</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> start <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> start <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> start
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln hit">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>at<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">        now <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
-</span><span class="ln">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
-</span><span class="ln">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
-</span><span class="ln">            _ <span class="op">-&gt;</span> open
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">        <span class="kw">when</span> now <span class="op">{</span>
-</span><span class="ln">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> at <span class="op">+</span> <span class="num">1</span>
-</span><span class="ln">            _ <span class="op">-&gt;</span> now
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span>
+</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>at<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> open
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> now <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> at <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> now
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds, and gives the same answer. A loop uses the same stack for one bracket or 65,535.</b></div></figure></div></div></div>
 <p>Recursion suits work where each step consumes a different amount, such as fields that carry their own length. The call must be the last thing the function does, and <code class="s">decreases</code> names the parameter that falls on every call.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">fields_end</span><span class="op">(</span>bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span> fields<span class="op">:</span> <span class="type">usize</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> fields <span class="op">{</span>
-</span><span class="ln">        <span class="num">0</span> <span class="op">-&gt;</span> start
-</span><span class="ln">        left <span class="op">-&gt;</span> <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">fields_end</span><span class="op">(</span>bytes<span class="op">,</span> left <span class="op">-</span> <span class="num">1</span><span class="op">,</span> start <span class="op">+</span> <span class="num">1</span> <span class="op">+</span> bytes<span class="op">[</span>start<span class="op">]</span><span class="op">)</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> start
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> fields <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> start
+</span><span class="ln" style="--in: 8">        left <span class="op">-&gt;</span> <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">fields_end</span><span class="op">(</span>bytes<span class="op">,</span> left <span class="op">-</span> <span class="num">1</span><span class="op">,</span> start <span class="op">+</span> <span class="num">1</span> <span class="op">+</span> bytes<span class="op">[</span>start<span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> start
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">    <span class="claim">decreases</span> fields
+</span><span class="ln" style="--in: 4">    <span class="claim">decreases</span> fields
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>It runs in constant stack. Without <code class="s">decreases</code> the build stops with <a href="errors.html#V0801">V0801</a>.</p>
 <h2 id="waiting-on-hardware"><a href="#waiting-on-hardware">Waiting on hardware</a></h2>
 <p><code class="s">wait</code> polls a condition for at most a given number of cycles. Use it to poll hardware.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
-</span><span class="ln">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">Late</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>A device that never answers costs 1000 cycles here, and the caller has to say what happens then.</p>
@@ -258,17 +258,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

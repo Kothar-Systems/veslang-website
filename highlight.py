@@ -281,5 +281,7 @@ def highlight(source, language, marked=()):
     out = []
     for number, line in enumerate(source.rstrip("\n").split("\n"), 1):
         hit = " hit" if number in marked else ""
-        out.append(f'<span class="ln{hit}">{render(line, state)}\n</span>')
+        inset = len(line) - len(line.lstrip(" "))
+        style = f' style="--in: {inset}"' if inset else ""
+        out.append(f'<span class="ln{hit}"{style}>{render(line, state)}\n</span>')
     return "".join(out)

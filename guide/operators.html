@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -113,13 +113,13 @@ height="40"></a>
 <p>C compares before it masks, so this looks at the wrong bit.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln hit">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln hit">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
+</span><span class="ln hit" style="--in: 4">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln hit">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
+</span><span class="ln hit" style="--in: 4">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Now you've said which goes first.</b></div></figure></div></div></div>
 <h2 id="arithmetic"><a href="#arithmetic">Arithmetic</a></h2>
@@ -274,17 +274,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

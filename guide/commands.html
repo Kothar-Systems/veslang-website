@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -227,8 +227,8 @@ height="40"></a>
 </span><span class="ln">Reads analog inputs through ADC1, one channel at a time.
 </span><span class="ln">
 </span><span class="ln">Types
-</span><span class="ln">  Channel      u8 ? 0..15
-</span><span class="ln">               An ADC1 input pin. The F405 has 16 external channels.
+</span><span class="ln" style="--in: 2">  Channel      u8 ? 0..15
+</span><span class="ln" style="--in: 15">               An ADC1 input pin. The F405 has 16 external channels.
 </span></code></pre></figure>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
 <p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. The text is stored in flash with your code.</p>
@@ -236,8 +236,8 @@ height="40"></a>
 <p>An error gives its code, the place, the cause, the range of each value it names and where that range came from, and at least one fix.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0501]</span>: later - earlier may not fit in u8
 </span><span class="ln">at src/main.ves:8
-</span><span class="ln">    gap(earlier: u8, later: u8) = u8 -&gt; later - earlier
-</span><span class="ln"><span class="err">                                        ^^^^^^^^^^^^^^^</span>
+</span><span class="ln" style="--in: 4">    gap(earlier: u8, later: u8) = u8 -&gt; later - earlier
+</span><span class="ln" style="--in: 40"><span class="err">                                        ^^^^^^^^^^^^^^^</span>
 </span><span class="ln">later - earlier is -255..255, from u8 minus u8 on line 8.
 </span><span class="ln">The result of gap holds 0..255, from its type u8 on line 8.
 </span><span class="ln"><span class="help">help:</span> later -| earlier stops at 0
@@ -253,17 +253,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

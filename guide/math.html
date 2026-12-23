@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -162,27 +162,27 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
-</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>A <code class="s">Turn32</code> counts in parts of a turn. 350 degrees and 20 more is 10 degrees with no test, because the number wraps where the circle does:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Turn</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">turned</span><span class="op">(</span>heading<span class="op">:</span> <span class="type">Turn</span><span class="op">::</span><span class="type">Turn32</span><span class="op">,</span> by<span class="op">:</span> <span class="type">fixed32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Turn</span><span class="op">::</span><span class="type">Turn32</span> <span class="op">{</span>
-</span><span class="ln">    heading <span class="op">+%</span> <span class="type">Turn</span><span class="op">::</span><span class="fn">from_degrees_32</span><span class="op">(</span>by<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    heading <span class="op">+%</span> <span class="type">Turn</span><span class="op">::</span><span class="fn">from_degrees_32</span><span class="op">(</span>by<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="numbers-and-text"><a href="#numbers-and-text">Numbers and text</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Text</span><span class="op">::</span><span class="type">NumberText</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">gain_of</span><span class="op">(</span>line<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">32</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">when</span> <span class="type">NumberText</span><span class="op">::</span><span class="fn">to_fixed32</span><span class="op">(</span>line<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>gain<span class="op">)</span> <span class="op">-&gt;</span> gain
-</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="num">1.0</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">NumberText</span><span class="op">::</span><span class="fn">to_fixed32</span><span class="op">(</span>line<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>gain<span class="op">)</span> <span class="op">-&gt;</span> gain
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="num">1.0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -222,7 +222,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Random</span><span class="op">::</span><span class="type">Range</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">roll</span><span class="op">(</span>seed<span class="op">:</span> <span class="type">u64</span><span class="op">,</span> number<span class="op">:</span> <span class="type">u64</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="num">1</span> <span class="op">+</span> <span class="type">Range</span><span class="op">::</span><span class="fn">below</span><span class="op">(</span><span class="num">6</span><span class="op">,</span> <span class="op">(</span>at<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Philox</span><span class="op">::</span><span class="fn">word_at</span><span class="op">(</span>seed<span class="op">,</span> <span class="num">0</span><span class="op">,</span> number <span class="op">+%</span> <span class="op">(</span>at <span class="kw">as</span> <span class="type">u64</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="num">1</span> <span class="op">+</span> <span class="type">Range</span><span class="op">::</span><span class="fn">below</span><span class="op">(</span><span class="num">6</span><span class="op">,</span> <span class="op">(</span>at<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Philox</span><span class="op">::</span><span class="fn">word_at</span><span class="op">(</span>seed<span class="op">,</span> <span class="num">0</span><span class="op">,</span> number <span class="op">+%</span> <span class="op">(</span>at <span class="kw">as</span> <span class="type">u64</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <div class="scroll"><table>
@@ -268,17 +268,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

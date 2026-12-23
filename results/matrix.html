@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html" aria-current="page">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -41,60 +41,60 @@ height="40"></a>
 <div class="tabs five-tabs">
 <input type="radio" name="code" id="code-1" checked><label for="code-1">Ves</label><input type="radio" name="code" id="code-2"><label for="code-2">C</label><input type="radio" name="code" id="code-3"><label for="code-3">C++</label><input type="radio" name="code" id="code-4"><label for="code-4">Rust</label><input type="radio" name="code" id="code-5"><label for="code-5">Ada</label>
 <div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Job</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln">        a<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
-</span><span class="ln">        b<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
-</span><span class="ln">        c<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        a<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
+</span><span class="ln" style="--in: 8">        b<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
+</span><span class="ln" style="--in: 8">        c<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span><span class="op">;</span> <span class="num">6</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    store<span class="op">:</span> <span class="type">State</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">        <span class="claim">zeroed</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    store<span class="op">:</span> <span class="type">State</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">zeroed</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">multiply</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
-</span><span class="ln">                whole <span class="op">=</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">i64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">                    sum <span class="op">+%</span> <span class="op">(</span>state<span class="op">.</span>a<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>index<span class="op">]</span> <span class="op">*</span> state<span class="op">.</span>b<span class="op">[</span>index<span class="op">]</span><span class="op">[</span>column<span class="op">]</span><span class="op">)</span>
-</span><span class="ln">                <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">multiply</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                whole <span class="op">=</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">i64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    sum <span class="op">+%</span> <span class="op">(</span>state<span class="op">.</span>a<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>index<span class="op">]</span> <span class="op">*</span> state<span class="op">.</span>b<span class="op">[</span>index<span class="op">]</span><span class="op">[</span>column<span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">                state<span class="op">.</span>c<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>whole <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">,</span> <span class="type">i32</span><span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>c<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>whole <span class="op">&gt;&gt;</span> <span class="num">16</span><span class="op">,</span> <span class="type">i32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">one_on</span><span class="op">(</span>row<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> column<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">when</span> row <span class="op">==</span> column <span class="op">{</span>
-</span><span class="ln">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="num">65_536</span>
-</span><span class="ln">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">one_on</span><span class="op">(</span>row<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> column<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> row <span class="op">==</span> column <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="num">65_536</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="fn">bench</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
-</span><span class="ln">                rest<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span>row <span class="op">*</span> <span class="num">5</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>column <span class="op">*</span> <span class="num">3</span><span class="op">)</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span>
-</span><span class="ln">                state<span class="op">.</span>a<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>rest <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span>
-</span><span class="ln">                state<span class="op">.</span>b<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="fn">one_on</span><span class="op">(</span>row<span class="op">,</span> column<span class="op">)</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">bench</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                rest<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span>row <span class="op">*</span> <span class="num">5</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>column <span class="op">*</span> <span class="num">3</span><span class="op">)</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>a<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="op">(</span>rest <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>b<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> <span class="fn">one_on</span><span class="op">(</span>row<span class="op">,</span> column<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>rounds<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln">            <span class="fn">multiply</span><span class="op">(</span>state<span class="op">)</span>
-</span><span class="ln">            <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> outer<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">{</span>
-</span><span class="ln">                <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> outer <span class="op">{</span>
-</span><span class="ln">                    value <span class="op">=</span> state<span class="op">.</span>c<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span>
-</span><span class="ln">                    state<span class="op">.</span>b<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> value <span class="op">+%</span> <span class="fn">one_on</span><span class="op">(</span>row<span class="op">,</span> column<span class="op">)</span>
-</span><span class="ln">                    <span class="op">(</span>sum <span class="op">*%</span> <span class="num">31</span><span class="op">)</span> <span class="op">+%</span> <span class="fn">wrap</span><span class="op">(</span>value<span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
-</span><span class="ln">                <span class="op">}</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln">        <span class="claim">public</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>rounds<span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">multiply</span><span class="op">(</span>state<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> row <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> outer<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> total <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">for</span> column <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">5</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> outer <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    value <span class="op">=</span> state<span class="op">.</span>c<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span>
+</span><span class="ln" style="--in: 20">                    state<span class="op">.</span>b<span class="op">[</span>row<span class="op">]</span><span class="op">[</span>column<span class="op">]</span> <span class="op">=</span> value <span class="op">+%</span> <span class="fn">one_on</span><span class="op">(</span>row<span class="op">,</span> column<span class="op">)</span>
+</span><span class="ln" style="--in: 20">                    <span class="op">(</span>sum <span class="op">*%</span> <span class="num">31</span><span class="op">)</span> <span class="op">+%</span> <span class="fn">wrap</span><span class="op">(</span>value<span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
@@ -106,72 +106,72 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="kw">void</span> <span class="fn">multiply</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="type">int64_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">int64_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span> k <span class="op">&lt;</span> N<span class="op">;</span> k<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="type">int64_t</span><span class="op">)</span>a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span> <span class="op">*</span> b<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">            c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">int32_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span> k <span class="op">&lt;</span> N<span class="op">;</span> k<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="type">int64_t</span><span class="op">)</span>a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span> <span class="op">*</span> b<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">int32_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">int32_t</span><span class="op">)</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">;</span>
-</span><span class="ln">            b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> j <span class="op">?</span> <span class="num">65536</span> <span class="op">:</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="fn">multiply</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j <span class="op">?</span> <span class="num">65536</span> <span class="op">:</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">                sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">int32_t</span><span class="op">)</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> j <span class="op">?</span> <span class="num">65536</span> <span class="op">:</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">multiply</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j <span class="op">?</span> <span class="num">65536</span> <span class="op">:</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 16">                sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">struct</span> <span class="type">Fixed</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">int32_t</span> raw<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">int32_t</span> raw<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">static</span> <span class="kw">constexpr</span> <span class="type">Fixed</span> <span class="fn">whole</span><span class="op">(</span><span class="type">int32_t</span> n<span class="op">)</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="op">{</span> n <span class="op">*</span> <span class="num">65536</span> <span class="op">}</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">static</span> <span class="kw">constexpr</span> <span class="type">Fixed</span> <span class="fn">whole</span><span class="op">(</span><span class="type">int32_t</span> n<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="op">{</span> n <span class="op">*</span> <span class="num">65536</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="type">Fixed</span> <span class="kw">operator</span><span class="op">+</span><span class="op">(</span><span class="type">Fixed</span> other<span class="op">)</span> <span class="kw">const</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">return</span> <span class="op">{</span> raw <span class="op">+</span> other<span class="op">.</span>raw <span class="op">}</span><span class="op">;</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Fixed</span> <span class="kw">operator</span><span class="op">+</span><span class="op">(</span><span class="type">Fixed</span> other<span class="op">)</span> <span class="kw">const</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="op">{</span> raw <span class="op">+</span> other<span class="op">.</span>raw <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="type">uint8_t</span> N<span class="op">&gt;</span>
 </span><span class="ln"><span class="kw">struct</span> <span class="type">Matrix</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Fixed</span> at<span class="op">[</span>N<span class="op">]</span><span class="op">[</span>N<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Fixed</span> at<span class="op">[</span>N<span class="op">]</span><span class="op">[</span>N<span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">void</span> <span class="fn">product</span><span class="op">(</span><span class="kw">const</span> <span class="type">Matrix</span> <span class="op">&amp;</span>a<span class="op">,</span> <span class="kw">const</span> <span class="type">Matrix</span> <span class="op">&amp;</span>b<span class="op">)</span>
-</span><span class="ln">    <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                <span class="type">int64_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">void</span> <span class="fn">product</span><span class="op">(</span><span class="kw">const</span> <span class="type">Matrix</span> <span class="op">&amp;</span>a<span class="op">,</span> <span class="kw">const</span> <span class="type">Matrix</span> <span class="op">&amp;</span>b<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> N<span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">int64_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">                <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span> k <span class="op">&lt;</span> N<span class="op">;</span> k<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                    sum <span class="op">+</span><span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int64_t</span><span class="op">&gt;</span><span class="op">(</span>a<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span><span class="op">.</span>raw<span class="op">)</span> <span class="op">*</span> b<span class="op">.</span>at<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">.</span>raw<span class="op">;</span>
-</span><span class="ln">                <span class="op">}</span>
-</span><span class="ln">                at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">{</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int32_t</span><span class="op">&gt;</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span> <span class="op">}</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span> k <span class="op">&lt;</span> N<span class="op">;</span> k<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    sum <span class="op">+</span><span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int64_t</span><span class="op">&gt;</span><span class="op">(</span>a<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span><span class="op">.</span>raw<span class="op">)</span> <span class="op">*</span> b<span class="op">.</span>at<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">.</span>raw<span class="op">;</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">{</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">int32_t</span><span class="op">&gt;</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="type">Matrix</span><span class="op">&lt;</span><span class="num">6</span><span class="op">&gt;</span> a<span class="op">;</span>
@@ -180,24 +180,24 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">extern</span> <span class="str">"C"</span> <span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            a<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">{</span> <span class="op">(</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span> <span class="op">}</span><span class="op">;</span>
-</span><span class="ln">            b<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="type">Fixed</span><span class="op">:</span><span class="op">:</span><span class="fn">whole</span><span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">        c<span class="op">.</span><span class="fn">product</span><span class="op">(</span>a<span class="op">,</span> b<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln">                b<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="type">Fixed</span><span class="op">:</span><span class="op">:</span><span class="fn">whole</span><span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">                sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint32_t</span><span class="op">&gt;</span><span class="op">(</span>c<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">.</span>raw<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    <span class="kw">return</span> sum<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            a<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">{</span> <span class="op">(</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            b<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="type">Fixed</span><span class="op">:</span><span class="op">:</span><span class="fn">whole</span><span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        c<span class="op">.</span><span class="fn">product</span><span class="op">(</span>a<span class="op">,</span> b<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">6</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                b<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="type">Fixed</span><span class="op">:</span><span class="op">:</span><span class="fn">whole</span><span class="op">(</span>i <span class="op">=</span><span class="op">=</span> j<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 16">                sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint32_t</span><span class="op">&gt;</span><span class="op">(</span>c<span class="op">.</span>at<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">.</span>raw<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
 </span><span class="ln">
@@ -209,88 +209,88 @@ height="40"></a>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Matrix</span> <span class="op">=</span> <span class="op">[</span><span class="op">[</span><span class="type">i32</span><span class="op">;</span> <span class="type">N</span><span class="op">]</span><span class="op">;</span> <span class="type">N</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">product</span><span class="op">(</span>a<span class="op">:</span> <span class="op">&amp;</span><span class="type">Matrix</span><span class="op">,</span> b<span class="op">:</span> <span class="op">&amp;</span><span class="type">Matrix</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">Matrix</span> <span class="op">{</span>
-</span><span class="ln">    core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> <span class="op">{</span>
-</span><span class="ln">        core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">let</span> sum<span class="op">:</span> <span class="type">i64</span> <span class="op">=</span> <span class="op">(</span><span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span><span class="op">)</span><span class="op">.</span><span class="fn">map</span><span class="op">(</span><span class="op">|</span>k<span class="op">|</span> <span class="type">i64</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="type">i64</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>b<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">.</span><span class="fn">sum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i32</span>
-</span><span class="ln">        <span class="op">}</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">let</span> sum<span class="op">:</span> <span class="type">i64</span> <span class="op">=</span> <span class="op">(</span><span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span><span class="op">)</span><span class="op">.</span><span class="fn">map</span><span class="op">(</span><span class="op">|</span>k<span class="op">|</span> <span class="type">i64</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>a<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>k<span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="type">i64</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>b<span class="op">[</span>k<span class="op">]</span><span class="op">[</span>j<span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">.</span><span class="fn">sum</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i32</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">identity</span><span class="op">(</span>i<span class="op">:</span> <span class="type">usize</span><span class="op">,</span> j<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">i32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">if</span> i <span class="op">=</span><span class="op">=</span> j <span class="op">{</span> <span class="type">ONE</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">if</span> i <span class="op">=</span><span class="op">=</span> j <span class="op">{</span> <span class="type">ONE</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="mark">#[no_mangle]</span>
 </span><span class="ln"><span class="kw">pub</span> <span class="kw">extern</span> <span class="str">"C"</span> <span class="kw">fn</span> <span class="fn">bench</span><span class="op">(</span>reps<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">let</span> a<span class="op">:</span> <span class="type">Matrix</span> <span class="op">=</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> <span class="op">{</span>
-</span><span class="ln">        core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="op">(</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i32</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> b<span class="op">:</span> <span class="type">Matrix</span> <span class="op">=</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="fn">identity</span><span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">    <span class="kw">let</span> <span class="kw">mut</span> sum <span class="op">=</span> <span class="num">0u32</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> a<span class="op">:</span> <span class="type">Matrix</span> <span class="op">=</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="op">(</span><span class="op">(</span>i <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> j <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="kw">as</span> <span class="type">i32</span> <span class="op">%</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> b<span class="op">:</span> <span class="type">Matrix</span> <span class="op">=</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>i<span class="op">|</span> core<span class="op">:</span><span class="op">:</span>array<span class="op">:</span><span class="op">:</span><span class="fn">from_fn</span><span class="op">(</span><span class="op">|</span>j<span class="op">|</span> <span class="fn">identity</span><span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> sum <span class="op">=</span> <span class="num">0u32</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
-</span><span class="ln">        <span class="kw">let</span> c <span class="op">=</span> <span class="fn">product</span><span class="op">(</span><span class="op">&amp;</span>a<span class="op">,</span> <span class="op">&amp;</span>b<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">        <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span> <span class="op">{</span>
-</span><span class="ln">            <span class="kw">for</span> j <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span> <span class="op">{</span>
-</span><span class="ln">                b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="fn">identity</span><span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">                sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span>c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="op">}</span>
-</span><span class="ln">        <span class="op">}</span>
-</span><span class="ln">    <span class="op">}</span>
-</span><span class="ln">    sum
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> c <span class="op">=</span> <span class="fn">product</span><span class="op">(</span><span class="op">&amp;</span>a<span class="op">,</span> <span class="op">&amp;</span>b<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> j <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span><span class="type">N</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                b<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="op">+</span> <span class="fn">identity</span><span class="op">(</span>i<span class="op">,</span> j<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 16">                sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span>c<span class="op">[</span>i<span class="op">]</span><span class="op">[</span>j<span class="op">]</span> <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    sum
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="mark">#[panic_handler]</span>
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Matrix <span class="kw">is</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">type</span> Int64 <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">63</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">63</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">64</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">pragma</span> Provide_Shift_Operators <span class="op">(</span>Int64<span class="op">)</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">type</span> Fixed <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">32</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">type</span> Index <span class="kw">is</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">5</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">type</span> Square <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span>Index<span class="op">,</span> Index<span class="op">)</span> <span class="kw">of</span> Fixed<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">type</span> Int64 <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">63</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">63</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">64</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">pragma</span> Provide_Shift_Operators <span class="op">(</span>Int64<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">type</span> Fixed <span class="kw">is</span> <span class="kw">range</span> <span class="op">-</span><span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">.</span><span class="op">.</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">31</span> <span class="op">-</span> <span class="num">1</span> <span class="kw">with</span> Size <span class="op">=</span><span class="op">&gt;</span> <span class="num">32</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">type</span> Index <span class="kw">is</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">5</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">type</span> Square <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span>Index<span class="op">,</span> Index<span class="op">)</span> <span class="kw">of</span> Fixed<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   One <span class="op">:</span> <span class="kw">constant</span> Fixed <span class="op">:</span><span class="op">=</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">16</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   One <span class="op">:</span> <span class="kw">constant</span> Fixed <span class="op">:</span><span class="op">=</span> <span class="num">2</span> <span class="op">*</span><span class="op">*</span> <span class="num">16</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   A<span class="op">,</span> B<span class="op">,</span> C <span class="op">:</span> Square<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   A<span class="op">,</span> B<span class="op">,</span> C <span class="op">:</span> Square<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">procedure</span> Multiply <span class="kw">is</span>
-</span><span class="ln">      Sum <span class="op">:</span> Int64<span class="op">;</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">         <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">            Sum <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">            <span class="kw">for</span> K <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">               Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> Int64 <span class="op">(</span>A <span class="op">(</span>I<span class="op">,</span> K<span class="op">)</span><span class="op">)</span> <span class="op">*</span> Int64 <span class="op">(</span>B <span class="op">(</span>K<span class="op">,</span> J<span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">            C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> Fixed <span class="op">(</span>Shift_Right_Arithmetic <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Multiply<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">procedure</span> Multiply <span class="kw">is</span>
+</span><span class="ln" style="--in: 6">      Sum <span class="op">:</span> Int64<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> K <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 15">               Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> Int64 <span class="op">(</span>A <span class="op">(</span>I<span class="op">,</span> K<span class="op">)</span><span class="op">)</span> <span class="op">*</span> Int64 <span class="op">(</span>B <span class="op">(</span>K<span class="op">,</span> J<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> Fixed <span class="op">(</span>Shift_Right_Arithmetic <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Multiply<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
-</span><span class="ln">      Sum <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
-</span><span class="ln">   <span class="kw">begin</span>
-</span><span class="ln">      <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">         <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">            A <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span>Fixed <span class="op">(</span>I<span class="op">)</span> <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> Fixed <span class="op">(</span>J<span class="op">)</span> <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="kw">mod</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">;</span>
-</span><span class="ln">            B <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> J <span class="kw">then</span> One <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
-</span><span class="ln">         Multiply<span class="op">;</span>
-</span><span class="ln">         <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">            <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
-</span><span class="ln">               B <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> J <span class="kw">then</span> One <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">               Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="type">Unsigned_32</span><span class="op">'</span><span class="kw">Mod</span> <span class="op">(</span>C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
-</span><span class="ln">      <span class="kw">return</span> Sum<span class="op">;</span>
-</span><span class="ln">   <span class="kw">end</span> Bench<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 6">      Sum <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 12">            A <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span>Fixed <span class="op">(</span>I<span class="op">)</span> <span class="op">*</span> <span class="num">5</span> <span class="op">+</span> Fixed <span class="op">(</span>J<span class="op">)</span> <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="kw">mod</span> <span class="num">11</span> <span class="op">-</span> <span class="num">5</span><span class="op">)</span> <span class="op">*</span> <span class="num">1800</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            B <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> J <span class="kw">then</span> One <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
+</span><span class="ln" style="--in: 9">         Multiply<span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">for</span> I <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> J <span class="kw">in</span> Index <span class="kw">loop</span>
+</span><span class="ln" style="--in: 15">               B <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> J <span class="kw">then</span> One <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 15">               Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="type">Unsigned_32</span><span class="op">'</span><span class="kw">Mod</span> <span class="op">(</span>C <span class="op">(</span>I<span class="op">,</span> J<span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">return</span> Sum<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Bench<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">end</span> Matrix<span class="op">;</span>
 </span></code></pre></figure></div>
@@ -310,17 +310,31 @@ the code that prints the answer.</p>
 </main>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

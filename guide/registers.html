@@ -23,11 +23,11 @@ crossorigin>
 <a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
 height="40"></a>
 <nav aria-label="Site">
-<a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
 </div>
@@ -112,27 +112,27 @@ height="40"></a>
 <h2 id="layouts"><a href="#layouts">Layouts</a></h2>
 <p>A layout places every field by byte or bit. It describes a register block, a packet, a DMA descriptor or a page table entry.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">USARTStatus</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    ready<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">7</span> <span class="lay">read</span>
-</span><span class="ln">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span> <span class="lay">acknowledge</span>
-</span><span class="ln">    received<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span> <span class="lay">consume</span>
+</span><span class="ln" style="--in: 4">    ready<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">7</span> <span class="lay">read</span>
+</span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span> <span class="lay">acknowledge</span>
+</span><span class="ln" style="--in: 4">    received<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span> <span class="lay">consume</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">USARTControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    receive<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
-</span><span class="ln">    transmit<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span>
-</span><span class="ln">    receive_interrupt<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span>
-</span><span class="ln">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">13</span>
+</span><span class="ln" style="--in: 4">    receive<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 4">    transmit<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span>
+</span><span class="ln" style="--in: 4">    receive_interrupt<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span>
+</span><span class="ln" style="--in: 4">    enable<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">13</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">USART</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln">    status<span class="op">:</span> <span class="type">USARTStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
-</span><span class="ln">    data<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>received
-</span><span class="ln">    outgoing<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">write</span>
-</span><span class="ln">    baud<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">write</span>
-</span><span class="ln">    control<span class="op">:</span> <span class="type">USARTControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
+</span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">USARTStatus</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    data<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">read</span> <span class="lay">after</span> status<span class="op">.</span>received
+</span><span class="ln" style="--in: 4">    outgoing<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">4</span> <span class="lay">write</span>
+</span><span class="ln" style="--in: 4">    baud<span class="op">:</span> <span class="type">u16</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">8</span> <span class="lay">write</span>
+</span><span class="ln" style="--in: 4">    control<span class="op">:</span> <span class="type">USARTControl</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">12</span>
 </span><span class="ln"><span class="op">}</span> <span class="kw">states</span> <span class="op">{</span>
-</span><span class="ln">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
-</span><span class="ln">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Off</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="type">On</span> <span class="mark">?</span> control<span class="op">.</span>enable <span class="op">==</span> <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>The chip module of the Feather has a <code class="s">USART</code> already, and a second type of that name stops the build with <a href="errors.html#V0202">V0202</a>. To try this listing and the two under Access, write <code class="s">target = CortexM4</code> in place of <code class="s">board = FeatherF405</code> in <code class="s">build.ves</code>. The listings under States use the <code class="s">USART</code> of the chip module, so they need the board.</p>
@@ -172,12 +172,12 @@ height="40"></a>
 <p>Every access happens once, in the order written, at the width of the register. Reserved bits keep their value.</p>
 <p><code>uart.control.enable = true</code> is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">flip_overrun</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit">    usart<span class="op">.</span>status<span class="op">.</span>overrun <span class="op">=</span> <span class="kw">not</span> usart<span class="op">.</span>status<span class="op">.</span>overrun
+</span><span class="ln hit" style="--in: 4">    usart<span class="op">.</span>status<span class="op">.</span>overrun <span class="op">=</span> <span class="kw">not</span> usart<span class="op">.</span>status<span class="op">.</span>overrun
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0902">V0902</a>]: usart.status.overrun clears when 1 is written, so it is never read and written back</span></code></pre></div><p class="yet">This goes on from the listing of <code class="s">USART</code> above.</p></figure>
 <p>Writing a device needs the right to change it. A plain parameter only reads:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">turn_on</span><span class="op">(</span>usart<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln hit" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0909">V0909</a>]: usart.control.enable is a register of a device that is only lent for reading here</span><span class="tl">help: write change before its name on line 1</span></code></pre></div></figure>
 <h2 id="states"><a href="#states">States</a></h2>
@@ -185,28 +185,28 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
-</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    usart
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>The build follows the writes and checks that <code class="s">start_usart</code> leaves the device in <code class="s">On</code>. Starting it twice stops the build, because the second call needs a device in <code class="s">Off</code>:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">start_usart</span><span class="op">(</span><span class="kw">take</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">,</span> clock<span class="op">:</span> <span class="type">Clock</span><span class="op">)</span> <span class="op">=</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
-</span><span class="ln">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln">    usart
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    usart
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Serial</span> <span class="op">{</span>
-</span><span class="ln">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
-</span><span class="ln">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> usart2
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln">
-</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
-</span><span class="ln">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
-</span><span class="ln hit">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
-</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        usart <span class="op">=</span> <span class="fn">start_usart</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 14.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0905">V0905</a>]: start_usart needs USART in Off, and usart is in On</span><span class="tl">Off needs control.enable == false on line 71 of chips/STM32F405/stm32f405.ves.</span></code></pre></div></figure>
 <p>A function that takes <code class="s">USART in On</code> can't be called with a device nobody turned on.</p>
@@ -219,17 +219,31 @@ height="40"></a>
 <script src="../guide.js" defer></script>
 <footer class="foot">
 <div class="wrap">
-<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
-<a href="../guide/index.html">Guide</a>
-<a href="../ecosystem.html">Ecosystem</a>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
 <a href="../why.html">Why Ves</a>
-<a href="../targets.html">Targets</a>
-<a href="../benchmarks.html">Benchmarks</a>
 <a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/first-program.html">A first program</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>

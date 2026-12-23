@@ -11,16 +11,16 @@ import markdown
 
 import benchmarks
 from highlight import highlight
-from targets import target_tables
+import targets
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
 PAGES = [
     ("index", "", "Ves, the language for embedded systems"),
-    ("ecosystem", "Ecosystem", "The ecosystem of Ves"),
     ("why", "Why Ves", "Why Ves"),
-    ("targets", "Targets", "Targets of Ves"),
     ("benchmarks", "Benchmarks", "Benchmarks of Ves"),
+    ("ecosystem", "Ecosystem", "The ecosystem of Ves"),
+    ("targets", "Targets", "Targets of Ves"),
     ("sponsor", "Sponsor", "Sponsor Ves"),
     ("results", "", "Every benchmark result of Ves"),
 ]
@@ -62,13 +62,31 @@ height="40"></a>
 
 FOOT = """<footer class="foot">
 <div class="wrap">
-<img src="{up}logo/ves-seal.svg" alt="" width="150" height="150">
 <div>
+<img src="{up}logo/ves-seal.svg" alt="" width="150" height="150">
 <p>Ves is closed source and there's no release yet.</p>
 </div>
-<nav aria-label="Footer">
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="{up}index.html">Front page</a>
+<a href="{up}why.html">Why Ves</a>
+<a href="{up}sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="{up}benchmarks.html">Benchmarks</a>
+<a href="{up}ecosystem.html">Ecosystem</a>
+<a href="{up}targets.html">Targets</a>
+<a href="{up}works.html">What works</a>
+<a href="{up}math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
 <a href="{up}guide/index.html">Guide</a>
-{nav}
+<a href="{up}guide/best.html">Best features</a>
+<a href="{up}guide/first-program.html">A first program</a>
+<a href="{up}guide/library.html">Built in names</a>
+<a href="{up}guide/errors.html">Error codes</a>
 </nav>
 </div>
 </footer>
@@ -258,43 +276,138 @@ BUGS = [
 ]
 
 
+WORKS_GROUPS = {
+    "Rules and proofs": [
+        "Types with rules", "Units and frames", "Single owner", "Generators", "Data from outside",
+        "Bits from raw memory",
+    ],
+    "Reactors and faults": [
+        "Reactors", "Lost updates", "Deadlines", "Faults and restarts", "Journals",
+        "Pins and devices", "Watchdog",
+    ],
+    "Boards and devices": [
+        "Startup", "Bare RISC-V", "UART", "DMA with", "Log over USB", "Wheel encoder",
+        "Sensor drivers",
+    ],
+    "Secrets": [
+        "Cryptography", "Secrets never", "Secrets are cleared", "`Boot::jump`", "A secret becomes",
+        "A raw read",
+    ],
+    "Numbers": [
+        "Floats", "Math functions", "Whole number", "Numbers to text", "Random numbers",
+        "Vector loops",
+    ],
+    "Machine code and limits": [
+        "Tail recursion", "Calls of C", "`asm` blocks", "`reserve`", "Regions for", "Stack", "Cycles", "Bytes",
+        "Energy", "Values the compiler",
+    ],
+    "The compiler and its tools": [
+        "`ves check`", "`ves run`", "`ves show`", "`ves explain`", "`ves new`", "`ves serve`",
+        "Grammar", "The compiler", "Refusing wrong", "Right machine code",
+    ],
+}
+
+WORKS_ANCHORS = {"Lost updates": "gap", "Journals": "journals"}
+
+
+def whole_names(text):
+    return re.sub(r"\b(RISC-V|Arm) (32|64)\b", r'<span class="s">\1 \2</span>', inline(text))
+
+
 def works_cell(text):
     """A cell of the report with a capital at its start and each processor's name on one line."""
-    text = re.sub(r"\b(RISC-V|Arm) (32|64)\b", r'<span class="s">\1 \2</span>', inline(text))
+    text = whole_names(text)
     return text if text.startswith(("<", "x86")) else text[:1].upper() + text[1:]
 
 
-def works(whole):
-    """The parts of the compiler that work, from works.json, whole or with a gap."""
-    out = []
-    for row in json.loads((ROOT / "works.json").read_text())["rows"]:
-        if bool(row["missing"]) == whole or not row["works on"]:
-            continue
-        gap = "" if whole else f"<td data-in=\"Missing\">{works_cell(row['missing'])}</td>"
-        out.append(
-            f"<tr><td>{works_cell(row['part'])}</td>"
-            f"<td data-in=\"Works on\">{works_cell(row['works on'])}</td>"
-            f"<td data-in=\"Checked by\">{works_cell(row['proven by'])}</td>{gap}</tr>"
-        )
-    last = "" if whole else "<th>Missing</th>"
-    heads = f"<tr><th>Part</th><th>Works on</th><th>Checked by</th>{last}</tr>"
-    kind = "thirds" if whole else "fourths"
-    return f'<table class="rows {kind}">{heads}' + "\n".join(out) + "</table>"
+def works_groups():
+    """The rows of works.json by subject, each group with the parts that lack nothing first."""
+    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    held = {name: [] for name in [*WORKS_GROUPS, "Other parts", "Not there yet"]}
+    for row in rows:
+        homes = [
+            name for name, starts in WORKS_GROUPS.items() if row["part"].startswith(tuple(starts))
+        ]
+        home = homes[0] if homes else "Other parts"
+        held[home if row["works on"] else "Not there yet"].append(row)
+    return {
+        name: sorted(parts, key=lambda row: bool(row["missing"]))
+        for name, parts in held.items()
+        if parts
+    }
+
+
+def works_tally(parts):
+    whole = sum(not row["missing"] for row in parts)
+    gaps = len(parts) - whole
+    if not any(row["works on"] for row in parts):
+        return f"{len(parts)} parts"
+    return ", ".join(
+        filter(None, [whole and f"{whole} with no gap", gaps and f"{gaps} with a gap"])
+    )
+
+
+def works_anchor(name):
+    return "missing" if name == "Not there yet" else slug(name)
+
+
+def works_jump():
+    items = "".join(
+        f'<li><a href="#{works_anchor(name)}">{name}</a><span>{works_tally(parts)}</span></li>'
+        for name, parts in works_groups().items()
+    )
+    return f'<ul class="jump">{items}</ul>'
+
+
+def works_part(row):
+    anchor = next((f' id="{name}"' for start, name in WORKS_ANCHORS.items()
+                   if row["part"].startswith(start)), "")
+    on = f"<p class=\"on\">For {whole_names(row['works on'])}</p>" if row["works on"] else ""
+    test = f"<p>{works_cell(row['proven by'])}</p>" if row["proven by"] else ""
+    lacks = f"<b>Missing</b>{works_cell(row['missing'])}" if row["missing"] else ""
+    lacks = f'<p class="lacks">{lacks}</p>' if lacks else ""
+    return (
+        f'<div class="part"{anchor}><div><h3>{works_cell(row["part"])}</h3>{on}</div>'
+        f"<div>{test}{lacks}</div></div>"
+    )
+
+
+def works_list():
+    return "\n".join(
+        f'<details class="group" id="{works_anchor(name)}" open><summary><h2>{name}</h2>'
+        f"<span>{works_tally(parts)}</span></summary>"
+        + "\n".join(map(works_part, parts))
+        + "</details>"
+        for name, parts in works_groups().items()
+    )
+
+
+def works_count(kind="all"):
+    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    kinds = {
+        "all": rows,
+        "whole": [row for row in rows if not row["missing"]],
+        "gap": [row for row in rows if row["missing"] and row["works on"]],
+        "none": [row for row in rows if not row["works on"]],
+    }
+    return str(len(kinds[kind]))
+
+
+def works_figure():
+    """The count of simulated power cuts, if the row on journals still gives it with 0 wrong."""
+    rows = json.loads((ROOT / "works.json").read_text())["rows"]
+    text = " ".join(row["proven by"] for row in rows if row["part"].startswith("Journals"))
+    found = re.search(r"([\d,]+) cuts and [\d,]+ histories, 0 wrong", text)
+    if not found:
+        return ""
+    return (
+        f'<a class="figure" href="#journals"><b>{found.group(1)}</b>'
+        "<span>simulated power cuts during a flash write or erase, 0 wrong</span></a>"
+    )
 
 
 def works_when():
     return json.loads((ROOT / "works.json").read_text())["when"]
-
-
-def works_missing():
-    """The parts that work nowhere yet."""
-    rows = json.loads((ROOT / "works.json").read_text())["rows"]
-    out = [
-        f"<tr><td>{works_cell(row['part'])}</td><td>{works_cell(row['missing'])}</td></tr>"
-        for row in rows
-        if not row["works on"]
-    ]
-    return '<table class="rows two">' + "\n".join(out) + "</table>"
 
 
 def verdict_table(here):
@@ -312,6 +425,13 @@ def verdict_table(here):
         link = f"#{name}" if page == here else f"{page}.html#{name}"
         out.append(f'<tr><td><a href="{link}">{words}</a></td>{cells}</tr>')
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
+
+
+def refused():
+    """How many of the twelve bugs Ves refuses, and what it does with the others."""
+    others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
+    words = "no one two three four five six seven eight nine ten eleven twelve".split()
+    return f"{words[len(BUGS) - others]} and cleans up after the other {words[others]}"
 
 
 def film(name, about):
@@ -410,11 +530,13 @@ def contents():
 
 
 def site_nav(current, up):
-    here = ' aria-current="page"' if current == "guide" else ""
-    out = [f'<a href="{up}guide/index.html"{here}>Guide</a>']
+    out = []
     for name, label, _ in PAGES[1:]:
         if not label:
             continue
+        if name == "sponsor":
+            here = ' aria-current="page"' if current == "guide" else ""
+            out.append(f'<a href="{up}guide/index.html"{here}>Guide</a>')
         here = ' aria-current="page"' if current == name else ""
         out.append(f'<a href="{up}{name}.html"{here}>{label}</a>')
     return "\n".join(out)
@@ -444,7 +566,7 @@ def frame(title, kind, current, body, up="", about=ABOUT, scripts=()):
         title=html.escape(title), kind=kind, nav=site_nav(current, up), up=up,
         about=html.escape(about),
     )
-    foot = FOOT.format(up=up, nav="\n".join(site_nav("", up).split("\n")[1:]))
+    foot = FOOT.format(up=up)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
     tags = "".join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
@@ -571,10 +693,19 @@ PARTS = {
     ),
     "since": benchmarks.since_table,
     "program-size": benchmarks.size_table,
-    "works-whole": lambda: works(True),
-    "works-gap": lambda: works(False),
-    "works-missing": works_missing,
+    "all-targets": targets.target_table,
+    "planned-targets": targets.planned_lists,
+    "target-count": lambda: str(targets.count()),
+    "target-count-six": lambda: targets.count_word("six"),
+    "works-jump": works_jump,
+    "works-list": works_list,
+    "works-figure": works_figure,
+    "works-count": works_count,
+    "works-count-whole": lambda: works_count("whole"),
+    "works-count-gap": lambda: works_count("gap"),
+    "works-count-none": lambda: works_count("none"),
     "works-when": works_when,
+    "refused": refused,
     "cluster": benchmarks.cluster,
     "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,
@@ -623,8 +754,6 @@ def macro(match, groups):
         return case(words[1])
     if words[0] == "film":
         return film(words[1], words[2])
-    if words[0] == "all-targets":
-        return target_tables()
     if words[0] == "mark":
         return (ROOT / "logo" / words[1]).read_text().strip()
     opts = options(match.group(1))
@@ -641,10 +770,10 @@ SCRIPTS = {
     "index": ("stars.js", "mars.js", "front.js"),
     "why": ("stars.js", "front.js"),
     "ecosystem": ("stars.js", "ecosystem.js"),
-    "targets": ("stars.js",),
+    "targets": ("front.js",),
     "benchmarks": ("stars.js",),
     "sponsor": ("stars.js",),
-    "works": ("stars.js",),
+    "works": ("stars.js", "works.js"),
     "math": ("stars.js",),
     "results": ("results-data.js", "results.js"),
 }
