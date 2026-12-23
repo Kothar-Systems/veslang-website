@@ -1,7 +1,7 @@
 # The standard library
 > What comes with the compiler, and the names every program can reach.
 
-It's written in Ves, and a program holds only the parts it uses.
+It's written in Ves, and a program holds only the parts it uses. The library is still growing, so names can change until the first release.
 
 @@library@@
 
@@ -41,31 +41,5 @@ It's written in Ves, and a program holds only the parts it uses.
 | `validate(value)` | Accepts an untrusted value. |
 | `declassify(value)` | Lets a secret out. |
 | `fields(shape)` | The fields of a record or layout, during the build. |
-
-## Modules
-
-| Module | Members |
-|---|---|
-| `Log` | `info` `warn` `error` |
-| `GPIO` | `high` `low` `toggle` `read` `take_interrupt` |
-| `UART` | `start` `send` `send_text` `receive` `listen` `take_byte` |
-| `I2C` | `start` `read` `write` `write_read` |
-| `USBSerial` | `start` `is_open` `write` `read` on the Pico 2 |
-| `ADC` | `start` `read` |
-| `Encoder` | `start` `moved` |
-| `Button` | `open` `step` |
-| `SoftwareWatchdog` | `watch` `report` `end_period` |
-| `Atomic` | `add` `read_and_add` `swap` `read` `write` `set_bits` `keep_bits` `turn_bits` |
-| `DMA` | `start` `abort` `circular` `is_done` `left` `halt` |
-| `Transform` | `from_rows` `from_tested_rows` `from_quaternion` `around_first` `around_second` `around_third` `turn` `join` `inverse` `straightened` |
-| `Memory` | `read` `read_at` `read_bytes` `read_array` `view` `write` `fill_after` |
-| `Boot` | `entry` `jump` `halt` `startup` |
-| `Checksum` | `crc8` `crc16` `crc32` |
-| `Crashlog` | `send` |
-| `Journal` | `prepare` |
-| `BMP280` `LIS3DH` | `start` `read` for a pressure and a motion sensor |
-| `CPU` | `on_stack` |
-| `Linux` | `write` `write_bytes` `read_input` `read_file` `argument` `time_now` `exit` |
-| `Arm`, `X86` | One function for each instruction. |
 
 Some functions belong to a type: `Clock::hertz`, `Pool::get`, `Pool::give`, `Allocator::get`, `Allocator::give`, `Stack::carve`, `SPI::transfer`, and `view`, `size`, `recover` and `commit` on layouts and journals.

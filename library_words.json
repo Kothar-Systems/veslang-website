@@ -1,0 +1,49 @@
+{
+ "titles": {"Pins and buses, with the same names on every chip": "Pins and buses", "Things on the board": "Parts on the board"},
+ "modules": {
+  "Log": {"functions": "info warn error"},
+  "Supervisor": {"link": "alph.html#restarts-in-order"},
+  "Watchdog": {"functions": "watch report end_period"},
+  "Heartbeat": {"link": "alph.html"},
+  "SafeStart": {"link": "alph.html"},
+  "Boot": {"functions": "entry jump halt startup"},
+  "GPIO": {"functions": "high low toggle read take_interrupt"},
+  "UART": {"functions": "start send send_text receive listen take_byte"},
+  "USBSerial": {"functions": "start is_open write read", "was": "a serial port over the USB cable", "does": "A serial port over the USB cable of the Pico 2"},
+  "I2C": {"functions": "start read write write_read"},
+  "SPI": {"functions": "transfer"},
+  "DMA": {"link": "dma.html", "functions": "start abort circular is_done left halt"},
+  "ADC": {"functions": "start read"},
+  "Button": {"functions": "open step", "was": "a button that bounces", "does": "Reads a button, and leaves out the bounces"},
+  "BMP280": {"functions": "start read"},
+  "LIS3DH": {"functions": "start read"},
+  "Transform": {"link": "units.html"},
+  "Journal": {"link": "journals.html", "functions": "prepare"},
+  "Text": {"link": "math.html#numbers-and-text", "was": "a line with numbers in it, the words of a line, numbers from text", "does": "Numbers to text and back. Lines and words are being written"},
+  "Pool": {"link": "dma.html#buffers-from-a-pool", "functions": "get give"},
+  "Checksum": {"functions": "crc8 crc16 crc32"},
+  "Math": {"link": "math.html", "was": "`Float32`, `Float64`, `Fixed32`, `Whole`, `Bits`, `Turn` for angles", "does": "Floats that give the closest answer, fixed point, whole numbers and angles"},
+  "Random": {"link": "math.html#random-numbers", "was": "a number in a range, a shuffle, a normal draw, and `Random::Keys` for secrets", "does": "A number in a range, a shuffle, a normal draw, and keys"},
+  "Net": {"link": "alph.html", "was": "`Link` between two boards, `Cluster` of several, `Command`, `Parcel`, `MQTT`, `TCP`", "does": "Links between boards, commands that run once, and work shared by up to 8 boards"},
+  "Crypto": {"link": "crypto.html", "was": "`Hash`, `Seal`, `Sign`, `Agree`, `Secrets` with a good choice made for you, and every standard by its own name", "does": "Sealed messages, signatures, keys, hashes and signed boot"},
+  "PWM": {"functions": ""}
+ },
+ "more": {
+  "Text, lists and bytes": [
+   {"name": "map reduce find zip", "does": "Work over every list with a function you hand them. There are nine more, and none needs a module", "link": "repetition.html#library-functions", "functions": ""}
+  ],
+  "Close to the chip": [
+   {"name": "Memory", "does": "Reads and writes raw memory in a region you name", "link": "memory.html", "functions": "read read_at read_bytes read_array view write fill_after"},
+   {"name": "Atomic", "does": "Changes a value that an interrupt or another core also uses", "link": "", "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"},
+   {"name": "Encoder", "does": "Counts the steps of a wheel, on the STM32F405", "link": "", "functions": "start moved"},
+   {"name": "Crashlog", "does": "Sends the record that the last crash left", "link": "", "functions": "send"},
+   {"name": "CPU", "does": "Runs a function on another stack", "link": "cpu.html", "functions": "on_stack"},
+   {"name": "Linux", "does": "Files, arguments, time and the terminal, for programs on Linux", "link": "", "functions": "write write_bytes read_input read_file argument time_now exit"},
+   {"name": "Arm", "does": "One function for each instruction, as in `X86`", "link": "cpu.html", "functions": ""}
+  ]
+ },
+ "coming": [
+  {"name": "Alph::MQTT", "does": "Talks to an MQTT broker over TCP, a modem on a serial port or a USB cable"},
+  {"name": "Alph::Net", "does": "Opens TCP connections on Linux, in both directions"}
+ ]
+}

@@ -427,32 +427,57 @@ def verdict_table(here):
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
 
-LIBRARY = [
-    ("Lists", "guide/repetition.html#library-functions",
-     "`map`, `reduce`, `find`, `zip` and nine more. Hand them a function, and the build proves each "
-     "index."),
-    ("Text", "guide/math.html#numbers-and-text",
-     "Numbers to text and back, with no heap."),
-    ("Math", "guide/math.html",
-     "Floats that give the closest answer, fixed point, angles, frames and random numbers."),
-    ("Storage and memory", "guide/journals.html",
-     "Settings that survive a power cut, buffers for DMA, and memory with a size you set."),
-    ("Pins and devices", "guide/library.html#modules",
-     "GPIO, UART, I2C, DMA, USB, buttons and two sensors."),
-    ("Boards and networks", "guide/alph.html",
-     "Links between boards, commands that run once, shared work and restarts in order. MQTT and TCP "
-     "are written and in their tests. This part is called Alph."),
-    ("Crypto", "guide/crypto.html", "Sealed messages, signatures, keys and signed boot."),
-]
+LIBRARY = json.loads((ROOT / "library.json").read_text())
 
 
-def library_map(up, kind):
-    """The parts of the standard library, the same on each page that lists them."""
-    rows = "".join(
-        f'<tr><td><a href="{up}{link}">{name}</a></td><td>{inline(text)}</td></tr>'
-        for name, link, text in LIBRARY
-    )
-    return f'<table class="{kind}">{rows}</table>'
+def library_families():
+    """The families of the library with the suites first, then what is still to come."""
+    families = sorted(LIBRARY["there"], key=lambda family: family["title"] != "Suites")
+    for title, planned in (("Being written", False), ("Planned", True)):
+        rows = [row for row in LIBRARY["coming"] if row["planned"] == planned]
+        families.append({"title": title, "rows": rows})
+    return [family for family in families if family["rows"]]
+
+
+def module_name(row, up):
+    name = " ".join(f"<code>{one.replace('::', '::<wbr>')}</code>" for one in row["name"].split())
+    return f'<a href="{up}{row["link"]}">{name}</a>' if row.get("link") else name
+
+
+def library_directory():
+    """Every module under its family, with what it does and its functions, for the guide."""
+    out = []
+    for family in library_families():
+        rows = []
+        for row in family["rows"]:
+            calls = " ".join(f"<code>{one}</code>" for one in row.get("functions", "").split())
+            calls = f'<span class="calls">{calls}</span>' if calls else ""
+            rows.append(f'<div><dt>{module_name(row, "")}</dt>'
+                        f'<dd>{inline(row["does"])}.{calls}</dd></div>')
+        title = family["title"]
+        out.append(f'<div class="family" id="{slug(title)}"><h3>{title}</h3>'
+                   f'<dl>{"".join(rows)}</dl></div>')
+    return f'<div class="directory">{"".join(out)}</div>'
+
+
+def library_names():
+    """The same families with names only, and a line for each suite, for the ecosystem page."""
+    out = []
+    for family in library_families():
+        title, rows = family["title"], family["rows"]
+        if title == "Suites":
+            held = "".join(
+                f'<div><dt>{module_name(row, "guide/")}</dt><dd>{inline(row["does"])}.</dd></div>'
+                for row in rows
+            )
+            held = f"<dl>{held}</dl>"
+        else:
+            names = " ".join(row["name"] for row in rows).split()
+            held = "".join(f"<li>{module_name({'name': name}, '')}</li>" for name in names)
+            held = f"<ul>{held}</ul>"
+        head = f'<h3><a href="guide/library.html#{slug(title)}">{title}</a></h3>'
+        out.append(f'<div class="family">{head}{held}</div>')
+    return f'<div class="directory">{"".join(out)}</div>'
 
 
 CREDITS = json.loads((ROOT / "film" / "credits.json").read_text())
@@ -556,7 +581,7 @@ def chapter(name):
     )
     body = re.sub(r"<p>HELD(\d+)HELD</p>", lambda m: held[int(m.group(1))], body)
     body = body.replace("<p>@@errors@@</p>", error_tables())
-    body = body.replace("<p>@@library@@</p>", library_map("../", "rows two"))
+    body = body.replace("<p>@@library@@</p>", library_directory())
     parts = []
 
     def head(match):
@@ -761,7 +786,7 @@ PARTS = {
     "works-count-none": lambda: works_count("none"),
     "works-when": works_when,
     "refused": refused,
-    "library": lambda: library_map("", "rows two"),
+    "library": library_names,
     "cluster": benchmarks.cluster,
     "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,

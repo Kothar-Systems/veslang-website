@@ -1,0 +1,331 @@
+{
+ "there": [
+  {
+   "title": "Keep a board running",
+   "rows": [
+    {
+     "name": "Log",
+     "does": "Writes a line for the person who watches",
+     "link": "",
+     "functions": "info warn error"
+    },
+    {
+     "name": "Alph::Recovery",
+     "does": "Restarts a part that failed, and what rests on it, in the right order",
+     "link": "alph.html#restarts-in-order",
+     "functions": ""
+    },
+    {
+     "name": "SoftwareWatchdog",
+     "does": "Starts the board again when a task stops reporting",
+     "link": "",
+     "functions": "watch report end_period"
+    },
+    {
+     "name": "Alph::Watch",
+     "does": "Tells when a sensor or a board has gone quiet",
+     "link": "alph.html",
+     "functions": ""
+    },
+    {
+     "name": "Alph::Startup",
+     "does": "Counts failed starts and chooses a safe one after several",
+     "link": "alph.html",
+     "functions": ""
+    },
+    {
+     "name": "Boot",
+     "does": "Starts another program, or this one again",
+     "link": "",
+     "functions": "entry jump halt startup"
+    }
+   ]
+  },
+  {
+   "title": "Time",
+   "rows": [
+    {
+     "name": "Alph::Time",
+     "does": "Moments and spans since the start of the board",
+     "link": "",
+     "functions": ""
+    }
+   ]
+  },
+  {
+   "title": "Pins and buses",
+   "rows": [
+    {
+     "name": "GPIO",
+     "does": "Sets and reads pins",
+     "link": "",
+     "functions": "high low toggle read take_interrupt"
+    },
+    {
+     "name": "UART",
+     "does": "A serial port",
+     "link": "",
+     "functions": "start send send_text receive listen take_byte"
+    },
+    {
+     "name": "USBSerial",
+     "does": "A serial port over the USB cable of the Pico 2",
+     "link": "",
+     "functions": "start is_open write read"
+    },
+    {
+     "name": "I2C",
+     "does": "A bus of two wires for sensors",
+     "link": "",
+     "functions": "start read write write_read"
+    },
+    {
+     "name": "SPI",
+     "does": "A fast bus for sensors, displays and flash",
+     "link": "",
+     "functions": "transfer"
+    },
+    {
+     "name": "PWM",
+     "does": "A pulse for motors, servos and lights",
+     "link": "",
+     "functions": ""
+    },
+    {
+     "name": "DMA",
+     "does": "Moves bytes while the processor sleeps",
+     "link": "dma.html",
+     "functions": "start abort circular is_done left halt"
+    },
+    {
+     "name": "ADC",
+     "does": "Reads a voltage",
+     "link": "",
+     "functions": "start read"
+    }
+   ]
+  },
+  {
+   "title": "Parts on the board",
+   "rows": [
+    {
+     "name": "Button",
+     "does": "Reads a button, and leaves out the bounces",
+     "link": "",
+     "functions": "open step"
+    },
+    {
+     "name": "BMP280",
+     "does": "Air pressure and temperature",
+     "link": "",
+     "functions": "start read"
+    },
+    {
+     "name": "LIS3DH",
+     "does": "Acceleration",
+     "link": "",
+     "functions": "start read"
+    }
+   ]
+  },
+  {
+   "title": "Move and measure",
+   "rows": [
+    {
+     "name": "Transform",
+     "does": "Turns a vector from one frame into another",
+     "link": "units.html",
+     "functions": ""
+    }
+   ]
+  },
+  {
+   "title": "Keep things over a loss of power",
+   "rows": [
+    {
+     "name": "Journal",
+     "does": "Settings and counts that outlive a loss of power",
+     "link": "journals.html",
+     "functions": "prepare"
+    }
+   ]
+  },
+  {
+   "title": "Text, lists and bytes",
+   "rows": [
+    {
+     "name": "map reduce find zip",
+     "does": "Work over every list with a function you hand them. There are nine more, and none needs a module",
+     "link": "repetition.html#library-functions",
+     "functions": ""
+    },
+    {
+     "name": "Text::NumberText",
+     "does": "Numbers to text and back. Lines and words are being written",
+     "link": "math.html#numbers-and-text",
+     "functions": ""
+    },
+    {
+     "name": "Pool",
+     "does": "Buffers that a program takes and gives back",
+     "link": "dma.html#buffers-from-a-pool",
+     "functions": "get give"
+    },
+    {
+     "name": "Checksum",
+     "does": "Finds damaged bytes",
+     "link": "",
+     "functions": "crc8 crc16 crc32"
+    }
+   ]
+  },
+  {
+   "title": "Suites",
+   "rows": [
+    {
+     "name": "Math",
+     "does": "Floats that give the closest answer, fixed point, whole numbers and angles",
+     "link": "math.html",
+     "functions": ""
+    },
+    {
+     "name": "Random",
+     "does": "A number in a range, a shuffle, a normal draw, and keys",
+     "link": "math.html#random-numbers",
+     "functions": ""
+    },
+    {
+     "name": "Alph",
+     "does": "Links between boards, commands that run once, and work shared by up to 8 boards",
+     "link": "alph.html",
+     "functions": ""
+    },
+    {
+     "name": "Crypto",
+     "does": "Sealed messages, signatures, keys, hashes and signed boot",
+     "link": "crypto.html",
+     "functions": ""
+    }
+   ]
+  },
+  {
+   "title": "Close to the chip",
+   "rows": [
+    {
+     "name": "Memory",
+     "does": "Reads and writes raw memory in a region you name",
+     "link": "memory.html",
+     "functions": "read read_at read_bytes read_array view write fill_after"
+    },
+    {
+     "name": "Atomic",
+     "does": "Changes a value that an interrupt or another core also uses",
+     "link": "",
+     "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"
+    },
+    {
+     "name": "Encoder",
+     "does": "Counts the steps of a wheel, on the STM32F405",
+     "link": "",
+     "functions": "start moved"
+    },
+    {
+     "name": "Crashlog",
+     "does": "Sends the record that the last crash left",
+     "link": "",
+     "functions": "send"
+    },
+    {
+     "name": "CPU",
+     "does": "Runs a function on another stack",
+     "link": "cpu.html",
+     "functions": "on_stack"
+    },
+    {
+     "name": "Linux",
+     "does": "Files, arguments, time and the terminal, for programs on Linux",
+     "link": "",
+     "functions": "write write_bytes read_input read_file argument time_now exit"
+    },
+    {
+     "name": "Arm",
+     "does": "One function for each instruction, as in `X86`",
+     "link": "cpu.html",
+     "functions": ""
+    }
+   ]
+  }
+ ],
+ "coming": [
+  {
+   "name": "UTC",
+   "does": "The time of day and the date, once a network, a clock chip or a person has set it",
+   "planned": true
+  },
+  {
+   "name": "Date",
+   "does": "Year, month, day and weekday, from UTC seconds and back",
+   "planned": true
+  },
+  {
+   "name": "PID",
+   "does": "Holds a speed, a temperature or a height",
+   "planned": true
+  },
+  {
+   "name": "Filter",
+   "does": "Smooths a reading and drops single wrong ones",
+   "planned": true
+  },
+  {
+   "name": "Ramp",
+   "does": "Brings a value to its target no faster than it may go",
+   "planned": true
+  },
+  {
+   "name": "Alph::Readings",
+   "does": "Keeps measurements until somebody takes them",
+   "planned": false
+  },
+  {
+   "name": "FlashPages",
+   "does": "Writes a region of flash in pages",
+   "planned": true
+  },
+  {
+   "name": "List",
+   "does": "Sorts, turns round, joins and searches a list, with a lambda for the order",
+   "planned": true
+  },
+  {
+   "name": "Queue",
+   "does": "First in, first out, with a fixed size",
+   "planned": true
+  },
+  {
+   "name": "Map",
+   "does": "Finds a value by its key, with a fixed size",
+   "planned": true
+  },
+  {
+   "name": "Set",
+   "does": "Holds each value once, with a fixed size",
+   "planned": true
+  },
+  {
+   "name": "Encoding",
+   "does": "Hexadecimal, base64, COBS and SLIP",
+   "planned": true
+  },
+  {
+   "name": "Alph::MQTT",
+   "does": "Talks to an MQTT broker over TCP, a modem on a serial port or a USB cable",
+   "planned": false
+  },
+  {
+   "name": "Alph::Net",
+   "does": "Opens TCP connections on Linux, in both directions",
+   "planned": false
+  }
+ ]
+}
