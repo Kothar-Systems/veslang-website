@@ -476,8 +476,8 @@ def job_page(job):
 
 <h2>Time for one round</h2>
 <p class="say">{describe_place(job)} A longer bar is faster.</p>
-<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 15 turns. Other
-programs were running, and a second run gave times up to 44 % longer.</p>
+<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 90 turns, taken in six
+passes. Two halves of the passes lie within 7 % of each other.</p>
 {job_times(job)}
 
 <h2>Work for one round</h2>
@@ -618,6 +618,48 @@ def math_work():
         out.append("</tr>")
 
     return "".join(out) + "</table></div>"
+
+
+MATH_TIMES = rows_of("math_time.json")
+WAYS = [("after", "One by one"), ("beside", "Overlapped")]
+
+
+def is_faster_always(row, way):
+    """Whether Ves took less time than glibc in every pass, by more than 5 percent."""
+    return row[f"{way}_range"][1] < 0.95
+
+
+def is_slower_always(row, way):
+    return row[f"{way}_range"][0] > 1.05
+
+
+def math_time_table():
+    """How many times as long as glibc one call takes on this computer."""
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
+    out += [f'<th class="num">{label}</th>' for _, label in WAYS]
+    out.append("</tr>")
+
+    for row in MATH_TIMES:
+        out.append(f'<tr><td>{row["title"]}</td><td class="num call">{row["call"]}</td>')
+        out += [figure_cell(f"{row[way]:.2f}×", is_faster_always(row, way)) for way, _ in WAYS]
+        out.append("</tr>")
+
+    return "".join(out) + "</table></div>"
+
+
+def describe_math_time():
+    """How many functions each side wins, both ways."""
+    said = []
+
+    for way, label in WAYS:
+        slower = sum(is_slower_always(row, way) for row in MATH_TIMES)
+        faster = sum(is_faster_always(row, way) for row in MATH_TIMES)
+        close = len(MATH_TIMES) - slower - faster
+        rest = f"{close} are" if close > 1 else "one is"
+        won = f"C is faster on {slower} of the {len(MATH_TIMES)} and Ves on {faster}"
+        said.append(f"{label}, {won}, and {rest} too close to call.")
+
+    return " ".join(said)
 
 
 def math_few():

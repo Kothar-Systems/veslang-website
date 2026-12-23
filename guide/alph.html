@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -102,6 +102,7 @@ height="40"></a>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
@@ -265,8 +266,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 53 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
-<figure class="code"><pre tabindex="0"><code><span class="ln">opened
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 53 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">opened
 </span><span class="ln">opened
 </span><span class="ln">raise the arm
 </span><span class="ln">close the grip
@@ -352,7 +353,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 78 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 78 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
 <p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn’t confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
 <p><code class="s">Net</code> is for Linux. On a board, give <code class="s">MQTT</code> the bytes of a serial port or the USB cable. The topic is in <code class="s">client.reader.topic</code>. MQTT keeps nothing secret, so seal what others may not read.</p>
 <h2 id="a-web-server-on-a-board"><a href="#a-web-server-on-a-board">A web server on a board</a></h2>
@@ -479,7 +480,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">check</span> <span class="type">Recovery</span><span class="op">::</span><span class="fn">is_ordered</span><span class="op">(</span>parts<span class="op">)</span>
 </span></code></pre></figure>
 <p>Part 1 fails, so <code class="s">Recovery</code> stops what needs it first, then brings both back:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">stop part 2
+<figure class="code output"><pre tabindex="0"><code><span class="ln">stop part 2
 </span><span class="ln">stop part 1
 </span><span class="ln">start part 1
 </span><span class="ln">start part 2
@@ -500,7 +501,9 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
+<script src="../web/guide.js?v=46d0de02" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=ede7883f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

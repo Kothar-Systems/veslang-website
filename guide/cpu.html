@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -102,6 +102,7 @@ height="40"></a>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
@@ -192,9 +193,9 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
 <p>C can write to any memory, so <code class="s">build.ves</code> has to name each C function the program calls, as <code>unprotected = [vendor_crc]</code>. Without that line the build stops with <a href="errors.html#V0805">V0805</a>. With it the program prints:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">crc 3421780262
+<figure class="code output"><pre tabindex="0"><code><span class="ln">crc 3421780262
 </span></code></pre></figure>
 <p>Python’s <code class="s">zlib</code> gives the same number.</p>
 <p>A C function needs a stack figure, since the build can’t see inside it. What it returns is untrusted until <code class="s">validate</code> takes it in.</p>
@@ -236,7 +237,9 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
+<script src="../web/guide.js?v=46d0de02" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=ede7883f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

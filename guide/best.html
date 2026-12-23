@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -102,6 +102,7 @@ height="40"></a>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
@@ -153,7 +154,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Draining</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="type">Outputs</span> <span class="op">{</span> lock <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> heater <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> motor <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
 <p>If the water runs out halfway, that heater burns dry. With <code class="s">heater = now.is_full</code> it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. <a href="contracts.html">Contracts</a> has more on promises.</p>
 <h2 id="a-simulated-motor-move"><a href="#a-simulated-motor-move">A simulated motor move</a></h2>
 <p>A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. <code class="s">too_far</code> plays a whole move, and the <code class="s">check</code> lines do that each time you build:</p>
@@ -334,7 +335,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::equal compares two secret lists and does not branch, and declassify makes a value plain</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1102">V1102</a>]: this branches on a secret</span><span class="tl">help: Secrets::is_equal compares two secret lists and does not branch, and declassify makes a value plain</span></code></pre></div></figure>
 <p>The build then walks the finished machine code and checks it again. It also clears a secret from the registers and the stack when the function that used it is done. <a href="crypto.html">Crypto</a> builds on this.</p>
 <h2 id="settings-in-flash"><a href="#settings-in-flash">Settings in flash</a></h2>
 <p>A journal is a record in flash. A new one never touches the one before, so a write that is cut short loses only itself. The flash wears out all the same, and the build knows how fast:</p>
@@ -387,7 +388,9 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
+<script src="../web/guide.js?v=46d0de02" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=ede7883f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

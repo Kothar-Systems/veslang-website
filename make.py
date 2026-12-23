@@ -177,12 +177,22 @@ SAID = {
 TODAY = json.loads((ROOT / "guide" / "today.json").read_text())
 
 
-def listing(language, source, title="", mark="", stop="", up="", said="", today=None):
+def listing(
+    language,
+    source,
+    title="",
+    mark="",
+    stop="",
+    up="",
+    said="",
+    level="",
+    today=None,
+):
     """One listing with its title, marked lines and the error that stops it."""
     today = today or {}
     marked = numbers(mark)
     foot = ""
-    kind = "code"
+    kind = "code output" if language == "out" else "code"
 
     if stop:
         code, line = stop.split(":")
@@ -201,6 +211,18 @@ def listing(language, source, title="", mark="", stop="", up="", said="", today=
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
         kind += " stopped" if said.endswith("ves") else ""
+
+    if re.search(r"\bLinux::|\bStd(?:in|out)\b", source) and title == "src/main.ves":
+        foot += (
+            '<p class="yet">This is a program for your computer. Make its project with '
+            "<code>ves new</code> and a name, and no board.</p>"
+        )
+
+    if level:
+        foot += (
+            f'<p class="yet">Write <code>proof = {level}</code> in <code>build.ves</code> '
+            "for this one.</p>"
+        )
 
     if "needs" in today:
         names = [f"<code>{html.escape(one)}</code>" for one in today["needs"]]
@@ -601,7 +623,7 @@ def fences(text, up):
         held.append(
             listing(
                 words[0], source, opts.get("title", ""), opts.get("mark", ""),
-                opts.get("stop", ""), up, today=TODAY.get(key),
+                opts.get("stop", ""), up, level=opts.get("level", ""), today=TODAY.get(key),
             )
         )
 
@@ -727,7 +749,7 @@ def stamped(name):
 
 
 def script_tag(name, up):
-    index = f' data-index="{up}{stamped("search.js")}"' if name == "guide.js" else ""
+    index = f' data-index="{up}{stamped("search.js")}"' if name == "find.js" else ""
 
     return f'<script src="{up}{stamped(name)}"{index} defer></script>\n'
 
@@ -782,6 +804,9 @@ def turn(kind, one):
     )
 
 
+GUIDE_SCRIPTS = ("guide.js", "find.js", "copy.js")
+
+
 def write_guide(groups):
     flat = [one for _, chapters in groups for one in chapters]
 
@@ -815,32 +840,40 @@ def write_guide(groups):
 </div>
 """
         title = f'{one["title"]}, Ves guide'
-        page = frame(title, "guide", "guide", body, "../", one["about"], ("guide.js",))
+        page = frame(title, "guide", "guide", body, "../", one["about"], GUIDE_SCRIPTS)
         (ROOT / "guide" / f'{one["name"]}.html').write_text(page)
 
 
+SEARCH_WORDS = json.loads((ROOT / "data" / "search_words.json").read_text())
+
+
+def search_rows(chapter):
+    """One row for each section: chapter, section, link, text and the words of other languages."""
+    parts = re.split(r'<h2 id="([^"]+)">.*?</h2>', chapter["body"])
+    sections = [("", chapter["about"] + " " + parts[0]), *zip(parts[1::2], parts[2::2])]
+    names = dict(chapter["parts"])
+    rows = []
+
+    for anchor, body in sections:
+        link = chapter["name"] + ".html" + (f"#{anchor}" if anchor else "")
+        plain = html.unescape(re.sub(r"<[^>]+>", " ", body))
+        text = " ".join(plain.split())
+        rows.append([chapter["title"], html.unescape(names.get(anchor, "")), link, text,
+                     SEARCH_WORDS.get(link, "")])
+
+    return rows
+
+
 def write_search(groups):
-    index = []
+    index = [row for _, chapters in groups for one in chapters for row in search_rows(one)]
+    index += [
+        ["Error codes", code, f"errors.html#{code}", text.replace("`", ""), ""]
+        for code, text in ERRORS.items()
+    ]
+    lost = SEARCH_WORDS.keys() - {row[2] for row in index}
 
-    for group, chapters in groups:
-        for one in chapters:
-            parts = re.split(r'<h2 id="([^"]+)">.*?</h2>', one["body"])
-            sections = [("", one["about"] + " " + parts[0])]
-            sections += list(zip(parts[1::2], parts[2::2]))
-            names = dict(one["parts"])
-
-            for anchor, text in sections:
-                plain = html.unescape(re.sub(r"<[^>]+>", " ", text))
-                index.append(
-                    [
-                        one["title"], html.unescape(names.get(anchor, "")),
-                        one["name"] + ".html" + ("#" + anchor if anchor else ""),
-                        " ".join(plain.split())[:1500],
-                    ]
-                )
-
-    for code, text in ERRORS.items():
-        index.append(["Error codes", code, f"errors.html#{code}", text.replace("`", "")])
+    if lost:
+        raise SystemExit(f"data/search_words.json names no section: {sorted(lost)}")
 
     rows = ",\n".join(json.dumps(row, ensure_ascii=False) for row in index)
     (WEB / "search.js").write_text(f"window.VES_INDEX = [\n{rows}\n];\n")
@@ -908,6 +941,8 @@ PARTS = {
     "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,
     "math-work": benchmarks.math_work,
+    "math-time": benchmarks.math_time_table,
+    "math-time-said": benchmarks.describe_math_time,
     "math-count": benchmarks.math_count,
     "angle-missed": benchmarks.angle_missed,
     "angle-work": benchmarks.angle_work,
@@ -978,8 +1013,8 @@ def macro(match, groups):
 
 SCRIPTS = {
     "index": ("stars.js", "globe.js", "front.js"),
-    "why": ("stars.js", "front.js"),
-    "ecosystem": ("stars.js", "ecosystem.js"),
+    "why": ("stars.js", "front.js", "copy.js"),
+    "ecosystem": ("stars.js", "ecosystem.js", "copy.js"),
     "targets": ("front.js",),
     "benchmarks": ("stars.js", "race.js"),
     "sponsor": ("stars.js", "globe.js", "front.js"),
@@ -1013,7 +1048,7 @@ def write_benchmarks():
     for job, (title, about) in benchmarks.JOBS.items():
         page = frame(
             f"{title}, Ves benchmarks", "job", "benchmarks", benchmarks.job_page(job), "../", about,
-            ("race.js",),
+            ("race.js", "copy.js"),
         )
         (ROOT / "results" / f"{job}.html").write_text(page)
 

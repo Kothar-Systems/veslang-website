@@ -18,7 +18,7 @@
 }
 
 /* Every left edge sits on a quarter of the page. The blue and the sand are Saturn's rings.
-   Blue is Ves, red is an error and sand is a warning. */
+   Blue marks Ves and the best number, red an error and sand a warning. */
 
 :root {
     color-scheme: dark;
@@ -1034,6 +1034,7 @@ td:last-child {
 /* code */
 
 .code {
+    position: relative;
     display: flex;
     flex-direction: column;
     margin: 0 0 26px;
@@ -1044,6 +1045,23 @@ td:last-child {
 
 .code figcaption {
     padding: 18px 24px 0;
+}
+
+.copy {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 18px 20px 8px;
+    border: 0;
+    border-bottom-left-radius: 10px;
+    background: var(--panel);
+    color: var(--dim);
+    font: 15px/1.4 var(--small);
+    cursor: pointer;
+}
+
+.copy:hover {
+    color: var(--ink);
 }
 
 pre {
@@ -1144,8 +1162,8 @@ pre .s {
     margin: 0;
     padding: 12px 24px 16px;
     border-top: 1px solid var(--line);
-    font: 15px/1.5 var(--small);
-    color: var(--sand);
+    font: 16px/1.5 var(--small);
+    color: var(--soft);
 }
 
 .stop {
@@ -1697,7 +1715,7 @@ b.builds {
     display: block;
     height: 100%;
     border-radius: 9px;
-    background: #6b7686;
+    background: #5a6ea8;
 }
 
 .racing i::before {
@@ -1791,6 +1809,8 @@ b.builds {
 }
 
 .figures td.call {
+    font-family: var(--mono);
+    font-size: 15px;
     text-align: left;
 }
 
@@ -1810,7 +1830,7 @@ b.builds {
     margin: -3px -8px;
     padding: 3px 8px;
     border-radius: 4px;
-    background: var(--ink);
+    background: var(--blue);
     color: var(--ground);
 }
 
@@ -1911,7 +1931,8 @@ b.builds {
     position: sticky;
     top: var(--bar);
     height: calc(100vh - var(--bar));
-    padding: 0 16px 48px 0;
+    margin-left: -8px;
+    padding: 0 16px 48px 8px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
@@ -2646,6 +2667,7 @@ b.builds {
 
     .side {
         position: static;
+        margin-left: 0;
         height: auto;
         padding: 16px 0 0;
     }

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -102,6 +102,7 @@ height="40"></a>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
@@ -164,7 +165,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        target <span class="op">=</span> request <span class="kw">as</span> <span class="type">Speed</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
+</span></code></pre><p class="yet">Write <code class="s">proof = Flow</code> in <code class="s">build.ves</code> for this one.</p></figure>
 <p>A request of 5000 breaks the rule of <code class="s">Speed</code>. That is a fault: <code class="s">target</code> keeps its old value and the reactor restarts. At <code class="s">Errors</code> the build refuses the <code class="s">as</code>, and the code has to say what a bad request means:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">set_speed</span><span class="op">(</span><span class="kw">change</span> pwm<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> request<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> request <span class="op">{</span>
@@ -185,7 +186,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p>Ask for 12 cycles and you get this:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0420]</span>: scale can take 18 cycles, and its limit is 12
+<figure class="code output"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0420]</span>: scale can take 18 cycles, and its limit is 12
 </span></code></pre></figure>
 <div class="scroll"><table>
 <thead>
@@ -257,7 +258,9 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
+<script src="../web/guide.js?v=46d0de02" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=ede7883f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

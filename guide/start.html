@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -102,6 +102,7 @@ height="40"></a>
 <p id="in-programs">Programs</p>
 <ul aria-labelledby="in-programs">
 <li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
@@ -151,10 +152,10 @@ height="40"></a>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
 </span></code></pre></figure>
 <p>It builds the program and then asks for the board:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">Hold BOOTSEL, plug the Pico 2 in, and let go. Waiting for 60 s.
+<figure class="code output"><pre tabindex="0"><code><span class="ln">Hold BOOTSEL, plug the Pico 2 in, and let go. Waiting for 60 s.
 </span></code></pre></figure>
 <p>BOOTSEL is the button on the board. Do what it says, and this follows:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">Copying the program to /media/you/RP2350.
+<figure class="code output"><pre tabindex="0"><code><span class="ln">Copying the program to /media/you/RP2350.
 </span><span class="ln">The board took the program and started it.
 </span><span class="ln">on the board
 </span><span class="ln">on the board
@@ -163,7 +164,7 @@ height="40"></a>
 <p>The light blinks, and each line comes from the board over the USB cable. Ctrl+C stops listening. The program goes on.</p>
 <h2 id="change-it"><a href="#change-it">Change it</a></h2>
 <p>Write <code class="s">100ms</code> in place of <code class="s">500ms</code>, and type <code class="s">ves run</code> again. This time you don’t need the button:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">The board runs a Ves program and goes into BOOTSEL by itself.
+<figure class="code output"><pre tabindex="0"><code><span class="ln">The board runs a Ves program and goes into BOOTSEL by itself.
 </span><span class="ln">Copying the program to /media/you/RP2350.
 </span><span class="ln">The board took the program and started it.
 </span></code></pre></figure>
@@ -221,7 +222,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
 </span></code></pre></figure>
 <p><code class="s">ves new</code> with no board makes a program for your computer. This one prints a line and ends:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln">Hello from Ves.
+<figure class="code output"><pre tabindex="0"><code><span class="ln">Hello from Ves.
 </span></code></pre></figure>
 <h2 id="in-the-editor"><a href="#in-the-editor">In the editor</a></h2>
 <p>The Ves editor does the same with one key. Make a project on the start screen, type, and press F5. It asks for the button the first time, and what the board prints stands below your code. The editor isn’t out yet either.</p>
@@ -234,7 +235,9 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=976fa07b" defer></script>
+<script src="../web/guide.js?v=46d0de02" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=ede7883f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

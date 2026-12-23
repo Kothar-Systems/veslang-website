@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=84aeecad">
+<link rel="stylesheet" href="../web/style.css?v=a3a40191">
 </head>
 <body class="page-job">
 <a class="skip" href="#main">Skip to the text</a>
@@ -295,10 +295,10 @@ height="40"></a>
 <p class="say after">A separate Python version gives the same answers.</p>
 
 <h2>Time for one round</h2>
-<p class="say">C from GCC <code class="s">-O2</code> is the fastest. Ves comes fifth of seven and takes 1.6 times as long. A longer bar is faster.</p>
-<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 15 turns. Other
-programs were running, and a second run gave times up to 44 % longer.</p>
-<div class="bars"><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 1.0000"></i><b>113 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>GCC -O3</span></p><div><i style="--n: 0.7635"></i><b>148 <span class="unit">ns</span></b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.6570"></i><b>172 <span class="unit">ns</span></b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 0.6532"></i><b>173 <span class="unit">ns</span></b></div></div><div class="line ves"><p>Ves<span></span></p><div><i style="--n: 0.6209"></i><b>182 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>Clang -O3</span></p><div><i style="--n: 0.4669"></i><b>242 <span class="unit">ns</span></b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.1432"></i><b>789 <span class="unit">ns</span></b></div></div></div>
+<p class="say">C from GCC <code class="s">-O2</code> is the fastest. Ves comes fifth of seven and takes 1.7 times as long. A longer bar is faster.</p>
+<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 90 turns, taken in six
+passes. Two halves of the passes lie within 7 % of each other.</p>
+<div class="bars"><div class="line"><p>C<span>GCC -O2</span></p><div><i style="--n: 1.0000"></i><b>99 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>GCC -O3</span></p><div><i style="--n: 0.7500"></i><b>132 <span class="unit">ns</span></b></div></div><div class="line"><p>C++<span>GCC -O2</span></p><div><i style="--n: 0.6387"></i><b>155 <span class="unit">ns</span></b></div></div><div class="line"><p>Rust<span>opt-level=3</span></p><div><i style="--n: 0.6149"></i><b>161 <span class="unit">ns</span></b></div></div><div class="line ves"><p>Ves<span></span></p><div><i style="--n: 0.6000"></i><b>165 <span class="unit">ns</span></b></div></div><div class="line"><p>C<span>Clang -O3</span></p><div><i style="--n: 0.4605"></i><b>215 <span class="unit">ns</span></b></div></div><div class="line"><p>Ada<span>GNAT -O2</span></p><div><i style="--n: 0.1408"></i><b>703 <span class="unit">ns</span></b></div></div></div>
 
 <h2>Work for one round</h2>
 <p class="say">Instructions for the fastest build in each language, counted one by one. On the two
@@ -313,6 +313,7 @@ the answer. 1 KB is 1,000 bytes.</p>
 </main>
 <script src="../web/menu.js?v=564e2da2" defer></script>
 <script src="../web/race.js?v=592b46af" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

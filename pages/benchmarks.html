@@ -16,8 +16,8 @@ faster, and the number is the time of one round. Over all twelve, Ves takes {{ti
 <p class="say">Less is better, and the fastest in each row is marked. All seven tie on CRC-32, so it has no mark.</p>
 {{time}}
 </details>
-<p class="say after">Other programs were running. A second run gave times up to 44 % longer, and Ves again took 1.4 times as
-long as GCC. We'll time it again on a quiet computer.</p>
+<p class="say after">Each time is the best of 90 turns, taken in six passes. Two halves of the passes lie within 7 % of
+each other.</p>
 
 <h2 id="work">Speed on other processors</h2>
 <p class="say">We have no chips to time yet, so this counts instructions in an emulator. 1.1× means 1.1 times as many as
@@ -41,8 +41,8 @@ sums in 64 bits on every chip. Version 6 uses the registers the chip has.</p>
 {{since}}
 
 <h2 id="build">Build time</h2>
-<p class="say">Processor time to build all twelve programs for x86-64, on one busy computer on 23 December 2026, with the
-Ves compiler of 19:12. Ves checks every function in its time, and it writes the image itself, with no assembler and
+<p class="say">Processor time to build all twelve programs for x86-64, on 23 December 2026, with the
+Ves compiler of 22:57. Ves checks every function in its time, and it writes the image itself, with no assembler and
 no linker. A longer bar is faster.</p>
 {{build-time}}
 
@@ -73,7 +73,7 @@ beside C.</p>
 December 2026.</li>
 <li>Every program prints an answer. A separate Python version works out what it should be, and a result
 only counts when they match after one round and again after several.</li>
-<li>Times in ns are the best of 15 turns. All builds ran the same number of rounds on the same core, one after the
+<li>Times in ns are the best of 90 turns in six passes. All builds ran the same number of rounds on the same core, one after the
 other, and the time to start a program is taken off.</li>
 <li>Work is the number of instructions in one round, counted one by one. On the two Arduinos it's clock
 cycles. The start-up code and the printing are left out. Flash wait states and caches aren't
@@ -83,7 +83,7 @@ simulated board with the same instruction set, except on x86-64.</li>
 <li>Size is every byte that gets loaded, with the start-up code and the code that prints.</li>
 <li>A figure with × is the geometric mean of the twelve jobs.</li>
 <li>Rust and Ada keep the run-time checks they have by default.</li>
-<li>Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of three. The six compilers took
+<li>Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of 18. The six compilers took
 turns, since other programs were running.</li>
 <li>The index also holds every result of our first compiler, on 19 platforms.</li>
 <li>The sources, the runners and the raw numbers of the twelve jobs are in <a

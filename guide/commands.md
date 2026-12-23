@@ -17,6 +17,7 @@ These work today. Leave the folder out to use the one you're in.
 | `ves replay turns` | Runs it again with the same input. |
 | `ves debug brake` | Runs a program one statement at a time. See [the debugger](#the-debugger). |
 | `ves fmt blinky` | Writes each file in the one layout Ves has. `ves fmt -` does the same for its input. |
+| `ves fmt --check blinky` | Names the files that `ves fmt` would change, and changes none. |
 | `ves show ir hex --function hex_digit` | Prints the code between source and machine code, with the range of each value. |
 | `ves show rows hex --function hex_digit` | Prints each `when` of a function and the values its last row takes. |
 | `ves show stack hex --function hex_digit` | Prints the deepest way down from a function, with the bytes each one holds. |
