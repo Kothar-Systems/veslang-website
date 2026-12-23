@@ -138,14 +138,14 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="kw">static</span> <span class="kw">volatile</span> <span class="type">uint32_t</span> happened<span class="op">;</span>
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> counted<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">on_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">handle_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">(</span><span class="kw">void</span><span class="op">)</span>line<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    happened<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">collect_hits_every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
@@ -453,7 +453,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

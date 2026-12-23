@@ -135,7 +135,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p>A counter in C runs past the end of its type and comes out negative. Nothing warns you.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">count_tick_every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -154,7 +154,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln hit"><span class="fn">elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
+</span><span class="ln hit"><span class="fn">find_elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
 </span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div>
 <h2 id="types"><a href="#types">Types</a></h2>
 <div class="scroll"><table>
@@ -303,7 +303,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

@@ -65,7 +65,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <div class="tabs five-tabs">
 <input type="radio" name="code" id="code-1" checked><label for="code-1">Ves</label><input type="radio" name="code" id="code-2"><label for="code-2">C</label><input type="radio" name="code" id="code-3"><label for="code-3">C++</label><input type="radio" name="code" id="code-4"><label for="code-4">Rust</label><input type="radio" name="code" id="code-5"><label for="code-5">Ada</label>
 <div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Job</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    table<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln" style="--in: 4">    crc_table<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0x00000000</span><span class="op">,</span> <span class="num">0x1DB71064</span><span class="op">,</span> <span class="num">0x3B6E20C8</span><span class="op">,</span> <span class="num">0x26D930AC</span><span class="op">,</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0x76DC4190</span><span class="op">,</span> <span class="num">0x6B6B51F4</span><span class="op">,</span> <span class="num">0x4DB26158</span><span class="op">,</span> <span class="num">0x5005713C</span><span class="op">,</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0xEDB88320</span><span class="op">,</span> <span class="num">0xF00F9344</span><span class="op">,</span> <span class="num">0xD6D6A3E8</span><span class="op">,</span> <span class="num">0xCB61B38C</span><span class="op">,</span>
@@ -83,14 +83,15 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        <span class="claim">zeroed</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">crc32</span><span class="op">(</span>data<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        whole <span class="op">=</span> <span class="kw">for</span> byte <span class="kw">in</span> data<span class="op">,</span> <span class="kw">reduce</span> crc<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0xFFFF_FFFF</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            first<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> crc <span class="op">^</span> byte
-</span><span class="ln" style="--in: 12">            second<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>first <span class="op">&gt;&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> table<span class="op">[</span>first <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span>
-</span><span class="ln" style="--in: 12">            <span class="op">(</span>second <span class="op">&gt;&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> table<span class="op">[</span>second <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">compute_crc32</span><span class="op">(</span>data<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        last_crc <span class="op">=</span> <span class="kw">for</span> byte <span class="kw">in</span> data<span class="op">,</span> <span class="kw">reduce</span> crc<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0xFFFF_FFFF</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            mixed<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> crc <span class="op">^</span> byte
+</span><span class="ln" style="--in: 12">            halfway<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="op">(</span>mixed <span class="op">&gt;&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> crc_table<span class="op">[</span>mixed <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="op">(</span>halfway <span class="op">&gt;&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> crc_table<span class="op">[</span>halfway <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        whole <span class="op">^</span> <span class="num">0xFFFF_FFFF</span>
+</span><span class="ln" style="--in: 8">        last_crc <span class="op">^</span> <span class="num">0xFFFF_FFFF</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">bench</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
@@ -100,35 +101,36 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>rounds<span class="op">,</span> <span class="kw">reduce</span> crc<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            state<span class="op">.</span>data<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>crc<span class="op">,</span> <span class="type">u8</span><span class="op">)</span>
-</span><span class="ln" style="--in: 12">            <span class="fn">crc32</span><span class="op">(</span>state<span class="op">.</span>data<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="fn">compute_crc32</span><span class="op">(</span>state<span class="op">.</span>data<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 42 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 44 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">static</span> <span class="kw">const</span> <span class="type">uint32_t</span> table<span class="op">[</span><span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span>
+</span><span class="ln"><span class="kw">static</span> <span class="kw">const</span> <span class="type">uint32_t</span> crc_table<span class="op">[</span><span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="num">0x00000000</span><span class="op">,</span> <span class="num">0x1DB71064</span><span class="op">,</span> <span class="num">0x3B6E20C8</span><span class="op">,</span> <span class="num">0x26D930AC</span><span class="op">,</span> <span class="num">0x76DC4190</span><span class="op">,</span> <span class="num">0x6B6B51F4</span><span class="op">,</span> <span class="num">0x4DB26158</span><span class="op">,</span> <span class="num">0x5005713C</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    <span class="num">0xEDB88320</span><span class="op">,</span> <span class="num">0xF00F9344</span><span class="op">,</span> <span class="num">0xD6D6A3E8</span><span class="op">,</span> <span class="num">0xCB61B38C</span><span class="op">,</span> <span class="num">0x9B64C2B0</span><span class="op">,</span> <span class="num">0x86D3D2D4</span><span class="op">,</span> <span class="num">0xA00AE278</span><span class="op">,</span> <span class="num">0xBDBDF21C</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> data<span class="op">[</span><span class="num">256</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> <span class="fn">crc32</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>p<span class="op">,</span> <span class="type">uint16_t</span> n<span class="op">)</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> <span class="fn">compute_crc32</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>bytes<span class="op">,</span> <span class="type">uint16_t</span> size<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> crc <span class="op">=</span> <span class="num">0xFFFFFFFF</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint16_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">^</span><span class="op">=</span> p<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="op">(</span>crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> table<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="op">(</span>crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> table<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint16_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">^</span><span class="op">=</span> bytes<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="op">(</span>crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> crc_table<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="op">(</span>crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span><span class="op">)</span> <span class="op">^</span> crc_table<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">~</span>crc<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
+</span><span class="ln"><span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> rounds<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> crc <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
@@ -136,43 +138,43 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>i <span class="op">*</span> <span class="num">7</span> <span class="op">+</span> <span class="num">3</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> round <span class="op">=</span> <span class="num">0</span><span class="op">;</span> round <span class="op">&lt;</span> rounds<span class="op">;</span> round<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>crc<span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">crc32</span><span class="op">(</span>data<span class="op">,</span> <span class="num">256</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">compute_crc32</span><span class="op">(</span>data<span class="op">,</span> <span class="num">256</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> crc<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 37 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">struct</span> <span class="type">Table</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> entry<span class="op">[</span><span class="num">16</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">struct</span> <span class="type">CrcTable</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> entries<span class="op">[</span><span class="num">16</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">constexpr</span> <span class="type">Table</span><span class="op">(</span><span class="op">)</span> <span class="op">:</span> entry<span class="op">{</span><span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">constexpr</span> <span class="type">CrcTable</span><span class="op">(</span><span class="op">)</span> <span class="op">:</span> entries<span class="op">{</span><span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">16</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="type">uint32_t</span> v <span class="op">=</span> i<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="type">uint32_t</span> entry <span class="op">=</span> i<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span> k <span class="op">&lt;</span> <span class="num">4</span><span class="op">;</span> k<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 16">                v <span class="op">=</span> v <span class="op">&amp;</span> <span class="num">1</span> <span class="op">?</span> v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">^</span> <span class="num">0xEDB88320</span> <span class="op">:</span> v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> bit <span class="op">=</span> <span class="num">0</span><span class="op">;</span> bit <span class="op">&lt;</span> <span class="num">4</span><span class="op">;</span> bit<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                entry <span class="op">=</span> entry <span class="op">&amp;</span> <span class="num">1</span> <span class="op">?</span> entry <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">^</span> <span class="num">0xEDB88320</span> <span class="op">:</span> entry <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 12">            entry<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> v<span class="op">;</span>
+</span><span class="ln" style="--in: 12">            entries<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> entry<span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="type">Table</span> table<span class="op">;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="type">CrcTable</span> table<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="type">uint16_t</span> N<span class="op">&gt;</span>
-</span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> <span class="fn">crc32</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">(</span><span class="op">&amp;</span>data<span class="op">)</span><span class="op">[</span>N<span class="op">]</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="type">uint16_t</span> <span class="type">Size</span><span class="op">&gt;</span>
+</span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> <span class="fn">compute_crc32</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">(</span><span class="op">&amp;</span>bytes<span class="op">)</span><span class="op">[</span><span class="type">Size</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> crc <span class="op">=</span> <span class="num">0xFFFFFFFF</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> byte <span class="op">:</span> data<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> byte <span class="op">:</span> bytes<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        crc <span class="op">^</span><span class="op">=</span> byte<span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> table<span class="op">.</span>entry<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> table<span class="op">.</span>entry<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> table<span class="op">.</span>entries<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> table<span class="op">.</span>entries<span class="op">[</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">~</span>crc<span class="op">;</span>
@@ -180,7 +182,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> data<span class="op">[</span><span class="num">256</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">extern</span> <span class="str">"C"</span> <span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> reps<span class="op">)</span>
+</span><span class="ln"><span class="kw">extern</span> <span class="str">"C"</span> <span class="type">uint32_t</span> <span class="fn">bench</span><span class="op">(</span><span class="type">uint32_t</span> rounds<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> crc <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint8_t</span> next <span class="op">=</span> <span class="num">3</span><span class="op">;</span>
@@ -190,9 +192,9 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        next <span class="op">+</span><span class="op">=</span> <span class="num">7</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> r <span class="op">=</span> <span class="num">0</span><span class="op">;</span> r <span class="op">&lt;</span> reps<span class="op">;</span> r<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint32_t</span> round <span class="op">=</span> <span class="num">0</span><span class="op">;</span> round <span class="op">&lt;</span> rounds<span class="op">;</span> round<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>crc<span class="op">)</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">crc32</span><span class="op">(</span>data<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">compute_crc32</span><span class="op">(</span>data<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> crc<span class="op">;</span>
@@ -201,45 +203,46 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln"><span class="kw">use</span> core<span class="op">:</span><span class="op">:</span>panic<span class="op">:</span><span class="op">:</span><span class="type">PanicInfo</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">const</span> <span class="type">TABLE</span><span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">table</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">const</span> <span class="type">TABLE</span><span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">make_table</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">const</span> <span class="kw">fn</span> <span class="fn">table</span><span class="op">(</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> out <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln"><span class="kw">const</span> <span class="kw">fn</span> <span class="fn">make_table</span><span class="op">(</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> table <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> place <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">while</span> i <span class="op">&lt;</span> <span class="num">16</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> v <span class="op">=</span> i <span class="kw">as</span> <span class="type">u32</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> k <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">while</span> place <span class="op">&lt;</span> <span class="num">16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> entry <span class="op">=</span> place <span class="kw">as</span> <span class="type">u32</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> bit <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        <span class="kw">while</span> k <span class="op">&lt;</span> <span class="num">4</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            v <span class="op">=</span> <span class="kw">if</span> v <span class="op">&amp;</span> <span class="num">1</span> <span class="op">=</span><span class="op">=</span> <span class="num">1</span> <span class="op">{</span> v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">^</span> <span class="num">0xEDB8_8320</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">}</span><span class="op">;</span>
-</span><span class="ln" style="--in: 12">            k <span class="op">+</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">while</span> bit <span class="op">&lt;</span> <span class="num">4</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            entry <span class="op">=</span> <span class="kw">if</span> entry <span class="op">&amp;</span> <span class="num">1</span> <span class="op">=</span><span class="op">=</span> <span class="num">1</span> <span class="op">{</span> entry <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">^</span> <span class="num">0xEDB8_8320</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> entry <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span> <span class="op">}</span><span class="op">;</span>
+</span><span class="ln" style="--in: 12">            bit <span class="op">+</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        out<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> v<span class="op">;</span>
-</span><span class="ln" style="--in: 8">        i <span class="op">+</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        table<span class="op">[</span>place<span class="op">]</span> <span class="op">=</span> entry<span class="op">;</span>
+</span><span class="ln" style="--in: 8">        place <span class="op">+</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    out
+</span><span class="ln" style="--in: 4">    table
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">fn</span> <span class="fn">crc32</span><span class="op">(</span>data<span class="op">:</span> <span class="op">&amp;</span><span class="op">[</span><span class="type">u8</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">let</span> step <span class="op">=</span> <span class="op">|</span>crc<span class="op">:</span> <span class="type">u32</span><span class="op">|</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> <span class="type">TABLE</span><span class="op">[</span><span class="op">(</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">)</span> <span class="kw">as</span> <span class="type">usize</span><span class="op">]</span><span class="op">;</span>
-</span><span class="ln" style="--in: 4">    <span class="op">!</span>data<span class="op">.</span><span class="fn">iter</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">fold</span><span class="op">(</span><span class="op">!</span><span class="num">0</span><span class="op">,</span> <span class="op">|</span>crc<span class="op">,</span> <span class="op">&amp;</span>byte<span class="op">|</span> <span class="fn">step</span><span class="op">(</span><span class="fn">step</span><span class="op">(</span>crc <span class="op">^</span> <span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>byte<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">fn</span> <span class="fn">compute_crc32</span><span class="op">(</span>bytes<span class="op">:</span> <span class="op">&amp;</span><span class="op">[</span><span class="type">u8</span><span class="op">]</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">let</span> take_half <span class="op">=</span> <span class="op">|</span>crc<span class="op">:</span> <span class="type">u32</span><span class="op">|</span> crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">4</span> <span class="op">^</span> <span class="type">TABLE</span><span class="op">[</span><span class="op">(</span>crc <span class="op">&amp;</span> <span class="num">15</span><span class="op">)</span> <span class="kw">as</span> <span class="type">usize</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="op">!</span>bytes<span class="op">.</span><span class="fn">iter</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">fold</span><span class="op">(</span><span class="op">!</span><span class="num">0</span><span class="op">,</span> <span class="op">|</span>crc<span class="op">,</span> <span class="op">&amp;</span>byte<span class="op">|</span> <span class="fn">take_half</span><span class="op">(</span><span class="fn">take_half</span><span class="op">(</span>crc <span class="op">^</span> <span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>byte<span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="mark">#[no_mangle]</span>
-</span><span class="ln"><span class="kw">pub</span> <span class="kw">extern</span> <span class="str">"C"</span> <span class="kw">fn</span> <span class="fn">bench</span><span class="op">(</span>reps<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln"><span class="kw">pub</span> <span class="kw">extern</span> <span class="str">"C"</span> <span class="kw">fn</span> <span class="fn">bench</span><span class="op">(</span>rounds<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">u32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> data <span class="op">=</span> <span class="op">[</span><span class="num">0u8</span><span class="op">;</span> <span class="num">256</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">let</span> <span class="kw">mut</span> crc <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>i<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> data<span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="op">*</span>byte <span class="op">=</span> <span class="op">(</span>i <span class="kw">as</span> <span class="type">u8</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">7</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="num">3</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>place<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> data<span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">*</span>byte <span class="op">=</span> <span class="op">(</span>place <span class="kw">as</span> <span class="type">u8</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">7</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="num">3</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>reps <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">0</span><span class="op">.</span><span class="op">.</span>rounds <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> crc <span class="kw">as</span> <span class="type">u8</span><span class="op">;</span>
-</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">crc32</span><span class="op">(</span><span class="op">&amp;</span>data<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        crc <span class="op">=</span> <span class="fn">compute_crc32</span><span class="op">(</span><span class="op">&amp;</span>data<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    crc
@@ -249,7 +252,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 52 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Crc32 <span class="kw">is</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 53 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Crc32 <span class="kw">is</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 3">   <span class="kw">type</span> Bytes <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="op">&lt;</span><span class="op">&gt;</span><span class="op">)</span> <span class="kw">of</span> <span class="type">Unsigned_8</span><span class="op">;</span>
 </span><span class="ln">
@@ -261,7 +264,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln" style="--in: 3">   Data <span class="op">:</span> Bytes <span class="op">(</span><span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">255</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Sum <span class="op">(</span>Data <span class="op">:</span> Bytes<span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Compute_Crc32 <span class="op">(</span>Data <span class="op">:</span> Bytes<span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
 </span><span class="ln" style="--in: 6">      Crc <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">16</span><span class="op">#</span>FFFF_FFFF<span class="op">#</span><span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">for</span> Byte <span class="kw">of</span> Data <span class="kw">loop</span>
@@ -273,18 +276,18 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">return</span> <span class="kw">not</span> Crc<span class="op">;</span>
-</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Sum<span class="op">;</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">end</span> Compute_Crc32<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Bench <span class="op">(</span>Reps <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
+</span><span class="ln" style="--in: 3">   <span class="kw">function</span> Bench <span class="op">(</span>Rounds <span class="op">:</span> <span class="type">Unsigned_32</span><span class="op">)</span> <span class="kw">return</span> <span class="type">Unsigned_32</span> <span class="kw">is</span>
 </span><span class="ln" style="--in: 6">      Crc <span class="op">:</span> <span class="type">Unsigned_32</span> <span class="op">:</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> Data<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Data <span class="op">(</span>I<span class="op">)</span> <span class="op">:</span><span class="op">=</span> I <span class="op">*</span> <span class="num">7</span> <span class="op">+</span> <span class="num">3</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 6">      <span class="kw">for</span> R <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Reps <span class="kw">loop</span>
+</span><span class="ln" style="--in: 6">      <span class="kw">for</span> Round <span class="kw">in</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> Rounds <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Data <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_8</span> <span class="op">(</span>Crc <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FF<span class="op">#</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln" style="--in: 9">         Crc <span class="op">:</span><span class="op">=</span> Sum <span class="op">(</span>Data<span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 9">         Crc <span class="op">:</span><span class="op">=</span> Compute_Crc32 <span class="op">(</span>Data<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">return</span> Crc<span class="op">;</span>
@@ -318,7 +321,7 @@ the answer. 1 KB is 1,000 bytes.</p>
 </main>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/race.js?v=9859dffc" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>
 <footer class="foot">

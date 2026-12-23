@@ -70,7 +70,8 @@ def build_rust(folder, job, count, is_shown):
     source.write_text(text)
 
     program = folder / f"rust-{job}-{count}-{is_shown}"
-    run_command(["rustc", *RUST_FLAGS, source, "-o", program])
+    short_paths = ["--remap-path-prefix", f"{folder}/="]
+    run_command(["rustc", *RUST_FLAGS, *short_paths, source, "-o", program])
 
     return program
 

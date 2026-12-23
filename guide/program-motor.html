@@ -151,18 +151,18 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">Sum</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">64_000</span><span class="op">..</span><span class="num">64_000</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">ErrorSum</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">64_000</span><span class="op">..</span><span class="num">64_000</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">Slow</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">500</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">StuckPeriods</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">500</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="doc">@type</span> <span class="doc">"""</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    What the loop keeps between two periods.</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    """</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">State</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        wanted<span class="op">:</span> <span class="type">Speed</span>
-</span><span class="ln" style="--in: 8">        sum<span class="op">:</span> <span class="type">Sum</span>
+</span><span class="ln" style="--in: 8">        error_sum<span class="op">:</span> <span class="type">ErrorSum</span>
 </span><span class="ln" style="--in: 8">        count<span class="op">:</span> <span class="type">u16</span>
-</span><span class="ln" style="--in: 8">        slow<span class="op">:</span> <span class="type">Slow</span>
+</span><span class="ln" style="--in: 8">        stuck_periods<span class="op">:</span> <span class="type">StuckPeriods</span>
 </span><span class="ln" style="--in: 8">        stalled<span class="op">:</span> <span class="type">bool</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
@@ -171,21 +171,21 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    A loop at rest whose encoder stands at count.</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    """</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">at_rest</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="type">State</span> <span class="op">{</span> wanted <span class="op">=</span> <span class="num">0</span><span class="op">,</span> sum <span class="op">=</span> <span class="num">0</span><span class="op">,</span> count <span class="op">=</span> count<span class="op">,</span> slow <span class="op">=</span> <span class="num">0</span><span class="op">,</span> stalled <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">make_state_at_rest</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">State</span> <span class="op">{</span> wanted <span class="op">=</span> <span class="num">0</span><span class="op">,</span> error_sum <span class="op">=</span> <span class="num">0</span><span class="op">,</span> count <span class="op">=</span> count<span class="op">,</span> stuck_periods <span class="op">=</span> <span class="num">0</span><span class="op">,</span> stalled <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">ramp</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Speed</span><span class="op">,</span> to<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="type">Speed</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        step <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>to <span class="op">-</span> from<span class="op">,</span> <span class="type">Step</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">ramp_speed</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">Speed</span><span class="op">,</span> target<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="type">Speed</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        step <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>target <span class="op">-</span> speed<span class="op">,</span> <span class="type">Step</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        <span class="fn">clamp</span><span class="op">(</span>from <span class="op">+</span> step<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">clamp</span><span class="op">(</span>speed <span class="op">+</span> step<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">Step</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">2</span><span class="op">..</span><span class="num">2</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">size</span><span class="op">(</span>number<span class="op">:</span> <span class="type">Duty</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">find_size</span><span class="op">(</span>number<span class="op">:</span> <span class="type">Duty</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> number <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="op">-</span><span class="num">1000</span><span class="op">..</span><span class="op">-</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="op">-</span>number
 </span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> number
@@ -195,14 +195,16 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    Runs one period: takes the target and the encoder's count, and gives the duty.</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    """</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">step</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> target<span class="op">:</span> <span class="type">Speed</span><span class="op">,</span> count<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Duty</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">run_period</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> target<span class="op">:</span> <span class="type">Speed</span><span class="op">,</span> count<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Duty</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        moved <span class="op">=</span> <span class="fn">bits</span><span class="op">(</span>count <span class="op">-%</span> state<span class="op">.</span>count<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        speed <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>moved<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        state<span class="op">.</span>count <span class="op">=</span> count
-</span><span class="ln" style="--in: 8">        state<span class="op">.</span>wanted <span class="op">=</span> <span class="fn">ramp</span><span class="op">(</span>state<span class="op">.</span>wanted<span class="op">,</span> target<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        state<span class="op">.</span>wanted <span class="op">=</span> <span class="fn">ramp_speed</span><span class="op">(</span>state<span class="op">.</span>wanted<span class="op">,</span> target<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        error<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> state<span class="op">.</span>wanted <span class="op">-</span> speed
-</span><span class="ln" style="--in: 8">        state<span class="op">.</span>sum <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>state<span class="op">.</span>sum <span class="op">+</span> <span class="op">(</span>error <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">Sum</span><span class="op">)</span>
-</span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span>error <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>state<span class="op">.</span>sum <span class="op">/</span> <span class="num">64</span><span class="op">)</span><span class="op">,</span> <span class="type">Duty</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        state<span class="op">.</span>error_sum <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>state<span class="op">.</span>error_sum <span class="op">+</span> <span class="op">(</span>error <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">ErrorSum</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span>error <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>state<span class="op">.</span>error_sum <span class="op">/</span> <span class="num">64</span><span class="op">)</span><span class="op">,</span> <span class="type">Duty</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="fn">note_stall</span><span class="op">(</span>state<span class="op">,</span> duty<span class="op">,</span> speed<span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> state<span class="op">.</span>stalled <span class="op">{</span>
@@ -214,20 +216,20 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">note_stall</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> duty<span class="op">:</span> <span class="type">Duty</span><span class="op">,</span> speed<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        is_stuck <span class="op">=</span> <span class="fn">size</span><span class="op">(</span>duty<span class="op">)</span> <span class="op">&gt;</span> <span class="num">600</span> <span class="kw">and</span> speed <span class="op">==</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 8">        is_stuck <span class="op">=</span> <span class="fn">find_size</span><span class="op">(</span>duty<span class="op">)</span> <span class="op">&gt;</span> <span class="num">600</span> <span class="kw">and</span> speed <span class="op">==</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span>is_stuck<span class="op">,</span> state<span class="op">.</span>slow<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">499</span><span class="op">)</span> <span class="op">-&gt;</span> state<span class="op">.</span>slow <span class="op">=</span> state<span class="op">.</span>slow <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span>is_stuck<span class="op">,</span> state<span class="op">.</span>stuck_periods<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">499</span><span class="op">)</span> <span class="op">-&gt;</span> state<span class="op">.</span>stuck_periods <span class="op">=</span> state<span class="op">.</span>stuck_periods <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">500</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                state<span class="op">.</span>stalled <span class="op">=</span> <span class="kw">true</span>
-</span><span class="ln" style="--in: 16">                state<span class="op">.</span>sum <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 16">                state<span class="op">.</span>error_sum <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
-</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">false</span><span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> state<span class="op">.</span>slow <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">false</span><span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> state<span class="op">.</span>stuck_periods <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 93 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
-<p><code class="s">Speed</code>, <code class="s">Duty</code> and <code class="s">Sum</code> carry their limits in the type, so the sum of the errors can’t wind up past 64,000.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 95 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">Speed</code>, <code class="s">Duty</code> and <code class="s">ErrorSum</code> carry their limits in the type, so the sum of the errors can’t wind up past 64,000.</p>
 <p><code>bits(count -% state.count, i16)</code> is how far the wheel turned. The counter wraps at 65,536 and the wheel turns both ways, and this line is right for both.</p>
 <h2 id="the-board"><a href="#the-board">The board</a></h2>
 <p>Make the project with <code>ves new motor FeatherF405</code>, and put <code class="s">drive.ves</code> beside <code class="s">main.ves</code> in <code class="s">src</code>.</p>
@@ -250,13 +252,13 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> direction<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> backwards
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> encoder<span class="op">:</span> <span class="type">Encoder</span> <span class="op">=</span> wheel
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> targets<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Speed</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> state<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">at_rest</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> state<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">make_state_at_rest</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> target<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        pwm<span class="op">.</span>compare <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        encoder <span class="op">=</span> <span class="type">Encoder</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>encoder<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        state <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">at_rest</span><span class="op">(</span>encoder<span class="op">.</span>steps<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        state <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">make_state_at_rest</span><span class="op">(</span>encoder<span class="op">.</span>steps<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">targets</span><span class="op">(</span>speed<span class="op">)</span> <span class="op">{</span>
@@ -264,7 +266,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>state<span class="op">,</span> target<span class="op">,</span> encoder<span class="op">.</span>steps<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">run_period</span><span class="op">(</span>state<span class="op">,</span> target<span class="op">,</span> encoder<span class="op">.</span>steps<span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> duty <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="op">-</span><span class="num">1000</span><span class="op">..</span><span class="op">-</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="op">{</span>
@@ -287,15 +289,19 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        tick <span class="op">=</span> tick <span class="op">+%</span> <span class="num">1</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">send</span><span class="op">(</span>speeds<span class="op">,</span> <span class="kw">when</span> tick <span class="op">%</span> <span class="num">2</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="num">200</span>
-</span><span class="ln" style="--in: 8">        <span class="op">}</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="fn">send</span><span class="op">(</span>
+</span><span class="ln" style="--in: 12">            speeds<span class="op">,</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> tick <span class="op">%</span> <span class="num">2</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="num">0</span> <span class="op">-&gt;</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="num">200</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Commander</span><span class="op">.</span>speeds <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>targets
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 64 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 68 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">encoder3</code> is timer 3 of the chip, counting the steps of a wheel from two signals. <code class="s">wheel</code> gives it the pins for them, and the build stops with <a href="errors.html#V0915">V0915</a> when a pin can’t carry its signal. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
 <p><code class="s">compare</code> counts thousandths of a period. The STM32F405 makes 16,000 periods a second, and there’s no way to change that yet. The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can’t take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
@@ -304,7 +310,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">Velocity</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">200_000</span><span class="op">..</span><span class="num">200_000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">target_at</span><span class="op">(</span>time<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Speed</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_target</span><span class="op">(</span>time<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Speed</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> time <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">1199</span> <span class="op">-&gt;</span> <span class="num">300</span>
 </span><span class="ln" style="--in: 8">        <span class="num">1200</span><span class="op">..</span><span class="num">2399</span> <span class="op">-&gt;</span> <span class="op">-</span><span class="num">250</span>
@@ -312,7 +318,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">pushed</span><span class="op">(</span>velocity<span class="op">:</span> <span class="type">Velocity</span><span class="op">,</span> duty<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Duty</span><span class="op">,</span> time<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Velocity</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">push_motor</span><span class="op">(</span>velocity<span class="op">:</span> <span class="type">Velocity</span><span class="op">,</span> duty<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Duty</span><span class="op">,</span> time<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Velocity</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    force<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="op">(</span>duty <span class="op">*</span> <span class="num">128</span><span class="op">)</span> <span class="op">-</span> velocity
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> time <span class="op">{</span>
@@ -322,15 +328,15 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Bench</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> state<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">at_rest</span><span class="op">(</span><span class="num">65_000</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> state<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">make_state_at_rest</span><span class="op">(</span><span class="num">65_000</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> position<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">16_640_000</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> velocity<span class="op">:</span> <span class="type">Velocity</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> time <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">3999</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span>time<span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
-</span><span class="ln" style="--in: 12">            duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>state<span class="op">,</span> <span class="fn">target_at</span><span class="op">(</span>now<span class="op">)</span><span class="op">,</span> <span class="fn">wrap</span><span class="op">(</span>position <span class="op">/</span> <span class="num">256</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span><span class="op">)</span>
-</span><span class="ln" style="--in: 12">            velocity <span class="op">=</span> <span class="fn">pushed</span><span class="op">(</span>velocity<span class="op">,</span> duty<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">run_period</span><span class="op">(</span>state<span class="op">,</span> <span class="fn">find_target</span><span class="op">(</span>now<span class="op">)</span><span class="op">,</span> <span class="fn">wrap</span><span class="op">(</span>position <span class="op">/</span> <span class="num">256</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            velocity <span class="op">=</span> <span class="fn">push_motor</span><span class="op">(</span>velocity<span class="op">,</span> duty<span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            position <span class="op">=</span> position <span class="op">+%</span> velocity
 </span><span class="ln" style="--in: 12">            speed<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> velocity <span class="op">/</span> <span class="num">256</span>
 </span><span class="ln">
@@ -364,7 +370,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

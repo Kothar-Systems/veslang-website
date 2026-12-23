@@ -136,13 +136,13 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p>One early <code class="s">return</code> in C and the light stays on.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">switch_light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">switch_light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -328,7 +328,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

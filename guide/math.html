@@ -184,10 +184,10 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p><code class="s">angle_of</code> gives the angle of a vector in all four quarters, like <code class="s">atan2f</code> in C. A boat that stands still has no course, so the build makes you write that row:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last_course<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
-</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last_course
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -303,7 +303,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

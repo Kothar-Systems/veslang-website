@@ -133,14 +133,14 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <p class="about">Every operator and mark, and the order they apply in.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>C compares before it masks, so this looks at the wrong bit.</p>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">is_ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">is_ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">is_ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Now you’ve said which goes first.</b></div></figure></div></div></div>
@@ -295,7 +295,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

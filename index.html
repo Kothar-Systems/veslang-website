@@ -88,7 +88,7 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">int32_t</span> ticks<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">count_tick_every_10ms</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    ticks<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -107,7 +107,7 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln hit"><span class="fn">elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
+</span><span class="ln hit"><span class="fn">find_elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
 </span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div>
 </div>
 </section>
@@ -142,10 +142,10 @@ Clementine’s own.</p>
 </span><span class="ln" style="--in: 4">    status<span class="op">:</span> <span class="type">Status</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">wait_for_sensor</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build. A wait needs a limit.</b><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">wait_for_sensor</span><span class="op">(</span>sensor<span class="op">:</span> <span class="type">Sensor</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> sensor<span class="op">.</span>status<span class="op">.</span>done <span class="kw">within</span> <span class="num">80_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="kw">false</span>
@@ -169,27 +169,27 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="type">uint8_t</span> <span class="fn">receive_byte</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">start_receive</span><span class="op">(</span><span class="type">DMA2_Stream5</span><span class="op">,</span> frame<span class="op">,</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
-</span><span class="ln hit" style="--in: 4">    <span class="type">uint8_t</span> last <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="type">uint8_t</span> last_byte <span class="op">=</span> frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="fn">transfer_done</span><span class="op">(</span><span class="type">DMA2_Stream5</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="fn">is_transfer_done</span><span class="op">(</span><span class="type">DMA2_Stream5</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">return</span> last<span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> last_byte<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> radio
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> frame<span class="op">:</span> <span class="type">Frame</span> <span class="op">=</span> frame_buffer
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last_byte<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
-</span><span class="ln hit" style="--in: 8">        last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        last_byte <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
@@ -202,7 +202,7 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma2_stream5
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> frame<span class="op">:</span> <span class="type">Frame</span> <span class="op">=</span> frame_buffer
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last_byte<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
@@ -210,7 +210,7 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 16">                last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 16">                last_byte <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln" style="--in: 16">                bytes
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -291,20 +291,20 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 <p class="reading"><b>64 KB</b><span>of the server’s memory in one answer</span></p>
 </div>
 <div class="wrap after">
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>out<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">void</span> <span class="fn">write_reply</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint8_t</span> <span class="op">*</span>packet<span class="op">,</span> <span class="type">uint8_t</span> <span class="op">*</span>reply<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">uint16_t</span> claimed <span class="op">=</span> packet<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span> <span class="op">|</span> packet<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln hit" style="--in: 4">    <span class="fn">memcpy</span><span class="op">(</span>out<span class="op">,</span> packet <span class="op">+</span> <span class="num">2</span><span class="op">,</span> claimed<span class="op">)</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="fn">memcpy</span><span class="op">(</span>reply<span class="op">,</span> packet <span class="op">+</span> <span class="num">2</span><span class="op">,</span> claimed<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Four letters came in and claimed to be 32:</b><pre><code><span class="tl">bird</span><span class="tl">password: tulip42</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="server" id="server-stop" checked><label for="server-stop">Ves</label><input type="radio" name="server" id="server-fix"><label for="server-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It builds. Four letters came in and claimed to be 32:</b><pre><code><span class="tl">bird</span><span class="tl">password: tulip42</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="server" id="server-stop" checked><label for="server-stop">Ves</label><input type="radio" name="server" id="server-fix"><label for="server-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">write_reply</span><span class="op">(</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span>claimed<span class="op">]</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">reply</span><span class="op">(</span>
+</span></code></pre><div class="said"><b>It won’t build. The length came from outside.</b><pre><code><span class="tl bad">error[V1101]: claimed comes from outside and is used as an index</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">write_reply</span><span class="op">(</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">16384</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
@@ -334,10 +334,10 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> total<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">save_every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    total<span class="op">+</span><span class="op">+</span><span class="op">;</span>
-</span><span class="ln hit" style="--in: 4">    <span class="fn">flash_save</span><span class="op">(</span>total<span class="op">)</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 4">    <span class="fn">save_to_flash</span><span class="op">(</span>total<span class="op">)</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Two sectors of an STM32F405 stand 10,000 erases each:</b><pre><code><span class="tl">day 474: the flash is worn out</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flash" id="flash-stop" checked><label for="flash-stop">Ves</label><input type="radio" name="flash" id="flash-fix"><label for="flash-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Totals</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
@@ -394,7 +394,7 @@ runs. Pick a tab to break the program.</p>
 <div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">50 µs</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
@@ -402,10 +402,10 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="fn">drive_motor</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
@@ -413,7 +413,7 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive_motor</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
@@ -422,7 +422,7 @@ runs. Pick a tab to break the program.</p>
 </span></code></pre><div class="said"><b>It builds.</b></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">199</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln hit" style="--in: 8">        <span class="num">200</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">200</span>
@@ -430,10 +430,10 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="fn">drive_motor</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
@@ -441,16 +441,16 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive_motor</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 is 0..1099, from a difference on line 11.</span><span class="tl">The result of power_at holds 0..1000, from its type Power on line 8.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 is 0..1099, from a difference on line 11.</span><span class="tl">The result of find_power holds 0..1000, from its type Power on line 8.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">298</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
@@ -458,10 +458,10 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln hit"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln hit"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="fn">drive_motor</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
@@ -469,7 +469,7 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive_motor</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
@@ -478,7 +478,7 @@ runs. Pick a tab to break the program.</p>
 </span></code></pre><div class="said"><b>It won’t build. At 299 mm it would drive on.</b><pre><code><span class="tl bad">error[V1703]: this check is false for gap = 299</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
@@ -486,29 +486,29 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="fn">drive_motor</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> motor<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheels
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> last_gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> last<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        last <span class="op">=</span> gap
+</span><span class="ln hit" style="--in: 8">        <span class="fn">drive_motor</span><span class="op">(</span>motor<span class="op">,</span> last_gap<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        last_gap <span class="op">=</span> gap
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">deadline</span> <span class="num">500us</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. That distance came with the reading before.</b><pre><code><span class="tl bad">error[V0620]: last may be older than 20ms, the age this place allows</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span></code></pre><div class="said"><b>It won’t build. That distance came with the reading before.</b><pre><code><span class="tl bad">error[V0620]: last_gap may be older than 20ms, the age this place allows</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power_at</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> gap <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">299</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="num">300</span><span class="op">..</span><span class="num">1299</span> <span class="op">-&gt;</span> gap <span class="op">-</span> <span class="num">300</span>
@@ -516,10 +516,10 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> gap<span class="op">:</span> <span class="type">Millimetres</span> <span class="op">{</span> gap <span class="op">&gt;=</span> <span class="num">300</span> <span class="kw">or</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">==</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">drive</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">power_at</span><span class="op">(</span>gap<span class="op">)</span>
+</span><span class="ln"><span class="fn">drive_motor</span><span class="op">(</span><span class="kw">change</span> motor<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> gap<span class="op">:</span> <span class="type">fresh</span><span class="op">&lt;</span><span class="type">Millimetres</span><span class="op">,</span> <span class="num">20ms</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    motor<span class="op">.</span>compare <span class="op">=</span> <span class="fn">find_power</span><span class="op">(</span>gap<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Rover</span> <span class="op">{</span>
@@ -527,7 +527,7 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> gaps<span class="op">:</span> <span class="type">Millimetres</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">gaps</span><span class="op">(</span>gap<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="fn">drive</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">drive_motor</span><span class="op">(</span>motor<span class="op">,</span> gap<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="claim">deadline</span> <span class="num">50us</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
@@ -573,7 +573,7 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln" style="--in: 4">    <span class="type">LowPower</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">next</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">,</span> event<span class="op">:</span> <span class="type">Event</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_next_mode</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">,</span> event<span class="op">:</span> <span class="type">Event</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="op">(</span>mode<span class="op">,</span> event<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span>height<span class="op">)</span><span class="op">)</span> <span class="kw">if</span> height <span class="op">&lt;</span> <span class="num">2100</span> <span class="op">-&gt;</span> <span class="type">Descent</span>
 </span><span class="ln" style="--in: 8">        <span class="op">(</span><span class="type">Descent</span><span class="op">,</span> <span class="type">Touchdown</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Landed</span>
@@ -582,7 +582,7 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">check</span> <span class="fn">next</span><span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span><span class="num">2000</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="type">Descent</span>
+</span><span class="ln"><span class="kw">check</span> <span class="fn">find_next_mode</span><span class="op">(</span><span class="type">Cruise</span><span class="op">,</span> <span class="type">Radar</span><span class="op">(</span><span class="num">2000</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="type">Descent</span>
 </span></code></pre></figure>
 <dl class="slips">
 <dt>Leave out the last row</dt>
@@ -628,11 +628,11 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </dl>
 </div>
 <div class="pane pair beside">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_fault</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">clz</span><span class="op">(</span><span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>flags<span class="op">)</span><span class="op">)</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">find_first_fault</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">clz</span><span class="op">(</span><span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>flags<span class="op">)</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">limit_torque</span><span class="op">(</span>torque<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">ssat</span><span class="op">(</span>torque<span class="op">,</span> <span class="num">12</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">weigh</span><span class="op">(</span>samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> weights<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">weigh_samples</span><span class="op">(</span>samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> weights<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>sample<span class="op">,</span> weight<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>samples<span class="op">,</span> weights<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Arm</span><span class="op">::</span><span class="fn">smlad</span><span class="op">(</span>sample<span class="op">,</span> weight<span class="op">,</span> total<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
@@ -648,8 +648,8 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        flags <span class="op">=</span> flags <span class="op">+%</span> <span class="fn">first_fault</span><span class="op">(</span>flags<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">weigh</span><span class="op">(</span>samples<span class="op">,</span> taps<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        flags <span class="op">=</span> flags <span class="op">+%</span> <span class="fn">find_first_fault</span><span class="op">(</span>flags<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">weigh_samples</span><span class="op">(</span>samples<span class="op">,</span> taps<span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        samples<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> flags
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
@@ -765,7 +765,7 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </main>
 <script src="web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=d770b89a" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=10bc9575" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=e829f870" defer></script>
 <script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
 <script src="web/scripts/stars.js?v=9c48cad7" defer></script>

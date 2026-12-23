@@ -83,7 +83,7 @@ of them write to it, so the lamp turns the motor off.</p>
 </span><span class="ln" style="--in: 4">    pin <span class="op">=</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">lamp_off</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">switch_lamp_off</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    pin <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -145,7 +145,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">static</span> <span class="kw">int</span> power <span class="op">=</span> <span class="num">200</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">apply</span><span class="op">(</span><span class="kw">enum</span> command command<span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">apply_command</span><span class="op">(</span><span class="kw">enum</span> command command<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">switch</span> <span class="op">(</span>command<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">case</span> <span class="type">STOP</span><span class="op">:</span>
@@ -162,7 +162,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln" style="--in: 4">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> command <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
@@ -174,7 +174,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln" style="--in: 4">    <span class="type">Brake</span> <span class="op">=</span> <span class="num">2</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>command<span class="op">:</span> <span class="type">Command</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> command <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Stop</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Forward</span> <span class="op">-&gt;</span> <span class="num">200</span>
@@ -197,14 +197,14 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln"><span class="kw">static</span> <span class="kw">volatile</span> <span class="type">uint32_t</span> happened<span class="op">;</span>
 </span><span class="ln"><span class="kw">static</span> <span class="type">uint32_t</span> counted<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">on_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">handle_interrupt</span><span class="op">(</span><span class="kw">int</span> line<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">(</span><span class="kw">void</span><span class="op">)</span>line<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    happened<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    hits<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">void</span> <span class="fn">every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">void</span> <span class="fn">collect_hits_every_second</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
@@ -242,38 +242,38 @@ The switch ignores it and the motor keeps its power.</p>
 stack. Whoever sends the message decides how much.</p>
 <p class="learn"><a href="guide/repetition.html#recursion">Recursion in the guide</a></p>
 </div>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span><span class="fn">skip</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>text<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span><span class="fn">skip_pair</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>text<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text<span class="op">+</span><span class="op">+</span> <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> text<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">*</span>text <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">']'</span><span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        text <span class="op">=</span> <span class="fn">skip</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
+</span><span class="ln hit" style="--in: 8">        text <span class="op">=</span> <span class="fn">skip_pair</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">*</span>text <span class="op">?</span> text <span class="op">+</span> <span class="num">1</span> <span class="op">:</span> text<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. Ten million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. Ten million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">skip_pair</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> start <span class="op">&lt;</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">when</span> message<span class="op">[</span>start<span class="op">]</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> <span class="fn">skip</span><span class="op">(</span>message<span class="op">,</span> start <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> <span class="fn">skip_pair</span><span class="op">(</span>message<span class="op">,</span> <span class="fn">skip_pair</span><span class="op">(</span>message<span class="op">,</span> start <span class="op">+</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> start <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> start
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip(message, start + 1) calls its own function and has work left after it</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>at<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> open<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> open <span class="op">+|</span> <span class="num">1</span>
-</span><span class="ln" style="--in: 12">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
-</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> open
+</span></code></pre><div class="said"><b>It won’t build. The inner call needs a new piece of stack every time.</b><pre><code><span class="tl bad">error[V0804]: skip_pair(message, start + 1) calls its own function and has work left after it</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">skip_pair</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    _ <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>place<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>message<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> depth<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        next_depth <span class="op">=</span> <span class="kw">when</span> byte <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0x5B</span> <span class="op">-&gt;</span> depth <span class="op">+|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0x5D</span> <span class="op">-&gt;</span> depth <span class="op">-|</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> depth
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        <span class="kw">when</span> now <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> at <span class="op">+</span> <span class="num">1</span>
-</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> now
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> next_depth <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> place <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> next_depth
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
@@ -293,7 +293,7 @@ guess the key one letter at a time.</p>
 </div>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="kw">int</span> steps<span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln">bool <span class="fn">opens</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">,</span> <span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>key<span class="op">)</span>
+</span><span class="ln">bool <span class="fn">opens_lock</span><span class="op">(</span><span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>guess<span class="op">,</span> <span class="kw">const</span> <span class="kw">char</span> <span class="op">*</span>key<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">7</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        steps<span class="op">+</span><span class="op">+</span><span class="op">;</span>
@@ -305,9 +305,9 @@ guess the key one letter at a time.</p>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> true<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. The key is tulip42:</b><pre><code><span class="tl">aaaaaaa 1 steps</span><span class="tl">taaaaaa 2 steps</span><span class="tl">tulaaaa 4 steps</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="key" id="key-stop" checked><label for="key-stop">Ves</label><input type="radio" name="key" id="key-fix"><label for="key-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> one <span class="op">==</span> two <span class="op">{</span>
+</span></code></pre><div class="said"><b>It builds. The key is tulip42:</b><pre><code><span class="tl">aaaaaaa 1 steps</span><span class="tl">taaaaaa 2 steps</span><span class="tl">tulaaaa 4 steps</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="key" id="key-stop" checked><label for="key-stop">Ves</label><input type="radio" name="key" id="key-fix"><label for="key-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">opens_lock</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>tried<span class="op">,</span> right<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> tried <span class="op">==</span> right <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="kw">false</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
@@ -315,9 +315,9 @@ guess the key one letter at a time.</p>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The time would give the key away.</b><pre><code><span class="tl bad">error[V1102]: this branches on a secret</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    wrong <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> found<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 8">        found <span class="op">|</span> <span class="op">(</span>one <span class="op">^</span> two<span class="op">)</span>
+</span></code></pre><div class="said"><b>It won’t build. The time would give the key away.</b><pre><code><span class="tl bad">error[V1102]: this branches on a secret</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">opens_lock</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    wrong <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>tried<span class="op">,</span> right<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> wrong<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        wrong <span class="op">|</span> <span class="op">(</span>tried <span class="op">^</span> right<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">declassify</span><span class="op">(</span>wrong <span class="op">==</span> <span class="num">0</span><span class="op">)</span>
@@ -334,14 +334,14 @@ guess the key one letter at a time.</p>
 wrong bit.</p>
 <p class="learn"><a href="guide/operators.html">Operators in the guide</a></p>
 </div>
-<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
+<div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln">bool <span class="fn">is_ready</span><span class="op">(</span><span class="type">uint8_t</span> flags<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="kw">return</span> flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>GCC warns you and builds it anyway. Bit 7 is set:</b><pre><code><span class="tl">ready: no</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="flags" id="flags-stop" checked><label for="flags-stop">Ves</label><input type="radio" name="flags" id="flags-fix"><label for="flags-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">is_ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    flags <span class="op">&amp;</span> <span class="num">0x80</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span></code></pre><div class="said"><b>It won’t build.</b><pre><code><span class="tl bad">error[V0505]: != and &amp; are mixed without parentheses</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">is_ready</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">(</span>flags <span class="op">&amp;</span> <span class="num">0x80</span><span class="op">)</span> <span class="op">!=</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Now you’ve said which goes first.</b></div></figure></div></div></div>
@@ -382,8 +382,8 @@ GCC, G++ and the assembler said nothing.</p>
 </span></code></pre><div class="said"><b>It builds.</b> GCC 14.2 gives no warning, even with <code class="s">-Wall</code> <code class="s">-Wextra</code> <code class="s">-Wconversion</code> <code class="s">-Wstrict-overflow=5</code> and <code class="s">-fanalyzer</code>.</div></figure></div>
 <div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;cstdint&gt;</span>
 </span><span class="ln">
-</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span>
-</span><span class="ln"><span class="kw">constexpr</span> T <span class="fn">clamp</span><span class="op">(</span>T value<span class="op">,</span> T limit<span class="op">)</span>
+</span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> <span class="type">Number</span><span class="op">&gt;</span>
+</span><span class="ln"><span class="kw">constexpr</span> <span class="type">Number</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Number</span> value<span class="op">,</span> <span class="type">Number</span> limit<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> value <span class="op">&gt;</span> limit <span class="op">?</span> limit <span class="op">:</span> value <span class="op">&lt;</span> <span class="op">-</span>limit <span class="op">?</span> <span class="op">-</span>limit <span class="op">:</span> value<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -430,13 +430,13 @@ type. In Ves the type itself says how it’s given back.</p>
 </div>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">read_pulse</span><span class="op">(</span><span class="kw">int</span> sample<span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">switch_light</span><span class="op">(</span><span class="num">1</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>sample <span class="op">=</span><span class="op">=</span> <span class="num">0</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">switch_light</span><span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sample<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
@@ -524,7 +524,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </main>
 <script src="web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=d770b89a" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=10bc9575" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=e829f870" defer></script>
 <script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
 <script src="web/scripts/stars.js?v=9c48cad7" defer></script>

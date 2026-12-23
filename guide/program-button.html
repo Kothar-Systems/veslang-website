@@ -162,7 +162,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    A button that nobody has touched.</span>
 </span><span class="ln" style="--in: 4"><span class="doc">    """</span>
-</span><span class="ln" style="--in: 4">    <span class="fn">released</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">make_released</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">State</span> <span class="op">{</span> steady <span class="op">=</span> <span class="num">0</span><span class="op">,</span> down <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> held <span class="op">=</span> <span class="num">0</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
@@ -178,14 +178,14 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> button<span class="op">.</span>steady <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="num">4</span> <span class="op">-&gt;</span> <span class="fn">turn</span><span class="op">(</span>button<span class="op">)</span>
-</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="fn">hold</span><span class="op">(</span>button<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="num">4</span> <span class="op">-&gt;</span> <span class="fn">change_level</span><span class="op">(</span>button<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="fn">count_hold</span><span class="op">(</span>button<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="claim">public</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">turn</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">change_level</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        was_down <span class="op">=</span> button<span class="op">.</span>down
 </span><span class="ln" style="--in: 8">        was_short <span class="op">=</span> button<span class="op">.</span>held <span class="op">&lt;</span> <span class="num">200</span>
 </span><span class="ln" style="--in: 8">        button<span class="op">.</span>down <span class="op">=</span> <span class="kw">not</span> was_down
@@ -198,7 +198,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">hold</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">count_hold</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">Event</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span>button<span class="op">.</span>down<span class="op">,</span> button<span class="op">.</span>held<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">198</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                button<span class="op">.</span>held <span class="op">=</span> button<span class="op">.</span>held <span class="op">+</span> <span class="num">1</span>
@@ -228,7 +228,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="type">Fast</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">next</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">find_next_mode</span><span class="op">(</span>mode<span class="op">:</span> <span class="type">Mode</span><span class="op">)</span> <span class="op">=</span> <span class="type">Mode</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> mode <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Off</span> <span class="op">-&gt;</span> <span class="type">Slow</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Slow</span> <span class="op">-&gt;</span> <span class="type">Fast</span>
@@ -249,7 +249,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Light</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> contact<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> user_button
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">released</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">make_released</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> mode<span class="op">:</span> <span class="type">Mode</span> <span class="op">=</span> <span class="type">Off</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> phase<span class="op">:</span> <span class="type">Phase</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
@@ -258,7 +258,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        mode <span class="op">=</span> <span class="kw">when</span> event <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> mode
-</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="fn">next</span><span class="op">(</span>mode<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="fn">find_next_mode</span><span class="op">(</span>mode<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Off</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
@@ -280,31 +280,32 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="num">40</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">30</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">60</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">250</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">50</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">5</span><span class="op">,</span> <span class="num">199</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="num">80</span><span class="op">,</span>
 </span><span class="ln"><span class="op">]</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">replay</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span><span class="op">,</span> <span class="kw">change</span> at<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> length<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> is_down<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln"><span class="fn">replay_run</span><span class="op">(</span><span class="kw">change</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span><span class="op">,</span> <span class="kw">change</span> reading<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> length<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> is_down<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>length <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        event <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>button<span class="op">,</span> is_down<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        at <span class="op">=</span> at <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        reading <span class="op">=</span> reading <span class="op">+%</span> <span class="num">1</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> event <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> <span class="kw">none</span>
-</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{at}</span><span class="str"> short"</span><span class="op">)</span>
-</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{at}</span><span class="str"> long"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{reading}</span><span class="str"> short"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{reading}</span><span class="str"> long"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">released</span><span class="op">(</span><span class="op">)</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> at<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> button<span class="op">:</span> <span class="type">Button</span><span class="op">::</span><span class="type">State</span> <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">make_released</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> reading<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span>index<span class="op">,</span> length<span class="op">)</span> <span class="kw">in</span> <span class="fn">enumerate</span><span class="op">(</span>runs<span class="op">)</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 12">            <span class="fn">replay</span><span class="op">(</span>button<span class="op">,</span> at<span class="op">,</span> length<span class="op">,</span> index <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">replay_run</span><span class="op">(</span>button<span class="op">,</span> reading<span class="op">,</span> length<span class="op">,</span> index <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">1</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 30 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
 <p><code class="s">ves run button_test</code> prints the reading at which each press counted:</p>
 <figure class="code output"><pre tabindex="0"><code><span class="ln">145 short
 </span><span class="ln">349 long
@@ -319,7 +320,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

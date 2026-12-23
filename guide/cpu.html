@@ -173,8 +173,9 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">size_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> size<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        crc <span class="op">^</span><span class="op">=</span> data<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> bit <span class="op">=</span> <span class="num">0</span><span class="op">;</span> bit <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> bit<span class="op">+</span><span class="op">+</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> bit <span class="op">=</span> <span class="num">0</span><span class="op">;</span> bit <span class="op">&lt;</span> <span class="num">8</span><span class="op">;</span> bit<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            crc <span class="op">=</span> <span class="op">(</span>crc <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">1</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="num">0xEDB88320</span> <span class="op">&amp;</span> <span class="op">-</span><span class="op">(</span>crc <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">~</span>crc<span class="op">;</span>
@@ -249,7 +250,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=d770b89a" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=10bc9575" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>
