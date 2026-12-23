@@ -4,7 +4,7 @@ const GLOBES = {
     mars: {
         start: 0.28, gamma: 1.9, gain: 2.3, rim: [0.34, 0.23, 0.165], glow: [0.26, 0.196, 0.158],
     },
-    moon: { start: 0.02, gamma: 1.6, gain: 3.2, rim: [0, 0, 0], glow: [0, 0, 0] },
+    moon: { start: 0.02, gamma: 2.0, gain: 1.5, rim: [0, 0, 0], glow: [0, 0, 0] },
 };
 
 const showGlobe = (canvas) => {
