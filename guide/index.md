@@ -50,7 +50,7 @@ It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the o
 
 ## Reading order
 
-[Best features](best.html) shows what sets Ves apart in a few minutes, and [Reading Ves](reading.html) explains the signs. The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. Alph, Math and Crypto are the core libraries. The Reference lists every keyword, operator, claim and error code on one page each.
+[The first ten minutes](start.html) goes from an empty folder to a light on a board. [Best features](best.html) shows what sets Ves apart, and [Reading Ves](reading.html) explains the signs. The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. Alph, Math and Crypto are the core libraries. The Reference lists every keyword, operator, claim and error code on one page each.
 
 To try a listing, type `ves new try FeatherF405` and put the listing in `try/src/main.ves`, in place of what is there. `ves build try` builds it. A listing that says it goes on from another one goes below that one in the same file. A listing that starts with `module` goes in the file named above it.
 

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="A light on a Pico 2, Blinky line by line, then a program that echoes a serial port.">
+<meta name="description" content="Blinky line by line, then a program that echoes a serial port.">
 <meta property="og:title" content="A first program, Ves guide">
-<meta property="og:description" content="A light on a Pico 2, Blinky line by line, then a program that echoes a serial port.">
+<meta property="og:description" content="Blinky line by line, then a program that echoes a serial port.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
 <title>A first program, Ves guide</title>
 <link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
@@ -45,10 +45,11 @@ height="40"></a>
 <p id="in-start">Start</p>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
 <li><a href="best.html">Best features</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html" aria-current="page">A first program</a>
-<ul><li><a href="#a-light-on-a-pico-2">A light on a Pico 2</a></li><li><a href="#blinky">Blinky</a></li><li><a href="#the-project-file">The project file</a></li><li><a href="#echo">Echo</a></li><li><a href="#next">Next</a></li></ul></li>
+<ul><li><a href="#blinky">Blinky</a></li><li><a href="#the-project-file">The project file</a></li><li><a href="#echo">Echo</a></li><li><a href="#next">Next</a></li></ul></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
 </ul>
@@ -109,17 +110,9 @@ height="40"></a>
 </aside>
 <main id="main">
 <h1>A first program</h1>
-<p class="about">A light on a Pico 2, Blinky line by line, then a program that echoes a serial port.</p>
-<h2 id="a-light-on-a-pico-2"><a href="#a-light-on-a-pico-2">A light on a Pico 2</a></h2>
-<p>On a Linux PC, three commands take you to a blinking light on a Raspberry Pi Pico 2:</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">blinky</span> <span class="arg">Pico2</span>
-</span><span class="ln">cd blinky
-</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
-</span></code></pre></figure>
-<p><code class="s">ves run</code> builds the program and asks you to hold BOOTSEL, plug the board in and let go. Then it copies the program over USB and shows what it writes to its log. A board that already runs a Ves program with a log needs no button.</p>
-<p><code class="s">ves put</code> only copies, and <code class="s">ves listen</code> only shows the log. We've tried all of this with a simulated Pico 2. No physical board has seen it yet.</p>
+<p class="about">Blinky line by line, then a program that echoes a serial port.</p>
 <h2 id="blinky"><a href="#blinky">Blinky</a></h2>
-<p>The rest of this page uses the Adafruit Feather STM32F405. Type <code>ves new blinky FeatherF405</code>. It makes a folder <code class="s">blinky</code> with the two files of this page, a small <code class="s">src/main.ves</code> and a <code class="s">build.ves</code>. Put this in <code class="s">src/main.ves</code>:</p>
+<p>This page uses the Adafruit Feather STM32F405. For a Raspberry Pi Pico 2, start with <a href="start.html">The first ten minutes</a>. Type <code>ves new blinky FeatherF405</code>. It makes a folder <code class="s">blinky</code> with the two files of this page, a small <code class="s">src/main.ves</code> and a <code class="s">build.ves</code>. Put this in <code class="s">src/main.ves</code>:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> lit<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
@@ -195,7 +188,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../guide.js?v=2df34876" data-index="../search.js?v=a911c76c" defer></script>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=f817394c" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>
@@ -219,8 +212,8 @@ height="40"></a>
 <nav aria-label="Developers">
 <p>Developers</p>
 <a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>
-<a href="../guide/first-program.html">A first program</a>
 <a href="../guide/library.html">Built in names</a>
 <a href="../guide/errors.html">Error codes</a>
 </nav>

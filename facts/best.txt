@@ -1,0 +1,109 @@
+=== With `heater = now.is_full` it builds.
+builds; Contracts
+type Phase: choice -> u8 {
+    Idle
+    Washing
+    Draining
+}
+
+type Inputs: record of bool {
+    is_full
+    is_empty
+}
+
+type Outputs: record of bool {
+    lock
+    heater
+    motor
+}
+
+is_safe(parts: Outputs, now: Inputs) = bool {
+    ((not parts.heater or now.is_full) and (not parts.motor or parts.lock) and
+        (parts.lock or now.is_empty))
+}
+
+drive(phase: Phase, now: Inputs) = Outputs ! is_safe(result, now) {
+    when phase {
+        Idle -> ret Outputs { lock = not now.is_empty, heater = false, motor = false }
+        Washing -> ret Outputs { lock = true, heater = now.is_full, motor = true }
+        Draining -> ret Outputs { lock = true, heater = false, motor = false }
+    }
+}
+=== The mistake is `left > speed`, and `left > speed + 1` cures it.
+builds
+type Speed: i32 ? 0..1600
+
+next(speed: Speed, left: i32) = Speed {
+    when left > speed + 1 and speed < 1600 {
+        true -> speed + 1
+        false -> when left <= speed and speed > 0 {
+            true -> speed - 1
+            false -> speed
+        }
+    }
+}
+
+too_far(steps: i32) = i32 ? steps > 0 and steps < 5000 {
+    var speed: Speed = 0
+    for gone in 0..6000 {
+        left: i32 = steps - gone
+        when speed == 0 and left <= 0 {
+            true -> ret 0 - left
+            false -> speed = next(speed, left)
+        }
+    }
+
+    1000
+}
+
+check too_far(3200) == 0
+check too_far(3199) == 0
+check too_far(1) == 0
+=== At 50 percent it builds.
+builds
+use Alph::Cluster::Plan
+
+plan: [Plan::Duty<3>; 3] = [
+    Plan::Duty { boards = [0, 1, 2], kind = Exclusive, load = 30 },
+    Plan::Duty { boards = [1, 2, 0], kind = Shared, load = 50 },
+    Plan::Duty { boards = [2, 0, 1], kind = Shared, load = 40 },
+]
+
+check Plan::worst_load(plan, 3, 1) == 90
+=== `total = total +% Atomic::swap(pulses, 0)` does both in one step.
+builds
+pulses: atomic u32 = 0
+
+reactor Counter {
+    var total: u32 = 0
+
+    on every 100ms {
+        total = total +% Atomic::swap(pulses, 0)
+    }
+}
+
+interrupt timer2 {
+    Atomic::add(pulses, 1)
+}
+=== Commit every 5 seconds and it builds.
+builds
+type Totals: journal in flash version 1 {
+    seconds: u32 = 0
+} $ {
+    period 5s
+    lifetime 10
+}
+
+reactor Meter {
+    owns storage: Region = flash
+    var totals: Totals
+
+    on start {
+        totals = Totals::recover(storage)
+    }
+
+    on every 5s {
+        totals.seconds = totals.seconds +| 5
+        _ = Totals::commit(totals, storage)
+    }
+}

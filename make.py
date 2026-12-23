@@ -83,8 +83,8 @@ FOOT = """<footer class="foot">
 <nav aria-label="Developers">
 <p>Developers</p>
 <a href="{up}guide/index.html">Guide</a>
+<a href="{up}guide/start.html">The first ten minutes</a>
 <a href="{up}guide/best.html">Best features</a>
-<a href="{up}guide/first-program.html">A first program</a>
 <a href="{up}guide/library.html">Built in names</a>
 <a href="{up}guide/errors.html">Error codes</a>
 </nav>

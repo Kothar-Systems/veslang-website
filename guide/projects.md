@@ -61,4 +61,4 @@ ves new hello
 ves run hello
 ```
 
-`ves check` finds types and proofs and writes no code. `ves build` writes the program to `blinky/build/program`. `ves new hello` makes a program for this computer, since it names no board. `ves run` builds a program and starts it. A program for the Feather starts in the emulator QEMU, and one for the Pico 2 [goes onto the board](first-program.html#a-light-on-a-pico-2). Leave the folder out to use the one you're in. [Commands](commands.html) lists the rest.
+`ves check` finds types and proofs and writes no code. `ves build` writes the program to `blinky/build/program`. `ves new hello` makes a program for this computer, since it names no board. `ves run` builds a program and starts it. A program for the Feather starts in the emulator QEMU, and one for the Pico 2 [goes onto the board](start.html#run-it). Leave the folder out to use the one you're in. [Commands](commands.html) lists the rest.

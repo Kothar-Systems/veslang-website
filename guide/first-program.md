@@ -1,23 +1,9 @@
 # A first program
-> A light on a Pico 2, Blinky line by line, then a program that echoes a serial port.
-
-## A light on a Pico 2
-
-On a Linux PC, three commands take you to a blinking light on a Raspberry Pi Pico 2:
-
-```sh
-ves new blinky Pico2
-cd blinky
-ves run
-```
-
-`ves run` builds the program and asks you to hold BOOTSEL, plug the board in and let go. Then it copies the program over USB and shows what it writes to its log. A board that already runs a Ves program with a log needs no button.
-
-`ves put` only copies, and `ves listen` only shows the log. We've tried all of this with a simulated Pico 2. No physical board has seen it yet.
+> Blinky line by line, then a program that echoes a serial port.
 
 ## Blinky
 
-The rest of this page uses the Adafruit Feather STM32F405. Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
+This page uses the Adafruit Feather STM32F405. For a Raspberry Pi Pico 2, start with [The first ten minutes](start.html). Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
 
 ```ves title=src/main.ves
 reactor Blinky {

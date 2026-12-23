@@ -1,6 +1,82 @@
 # Best features
 > What Ves checks and does for you, with the code and what the build says.
 
+## Safety rules for every case
+
+A washing machine heats only when there's water in it. The drum turns only behind a locked door, and the door opens only when the water is gone. `is_safe` says so in three lines, and `! is_safe(result, now)` promises it for whatever `drive` gives back.
+
+This version turns the heater on in every wash:
+
+```ves stop=V0411:23 level=Contracts
+type Phase: choice -> u8 {
+    Idle
+    Washing
+    Draining
+}
+
+type Inputs: record of bool {
+    is_full
+    is_empty
+}
+
+type Outputs: record of bool {
+    lock
+    heater
+    motor
+}
+
+is_safe(parts: Outputs, now: Inputs) = bool {
+    ((not parts.heater or now.is_full) and (not parts.motor or parts.lock) and
+        (parts.lock or now.is_empty))
+}
+
+drive(phase: Phase, now: Inputs) = Outputs ! is_safe(result, now) {
+    when phase {
+        Idle -> ret Outputs { lock = not now.is_empty, heater = false, motor = false }
+        Washing -> ret Outputs { lock = true, heater = true, motor = true }
+        Draining -> ret Outputs { lock = true, heater = false, motor = false }
+    }
+}
+```
+
+If the water runs out halfway, that heater burns dry. With `heater = now.is_full` it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. [Contracts](contracts.html) has more on promises.
+
+## A motor move played in the build
+
+A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. `too_far` plays a whole move, and the `check` lines do that each time you build:
+
+```ves stop=V1703:27
+type Speed: i32 ? 0..1600
+
+next(speed: Speed, left: i32) = Speed {
+    when left > speed and speed < 1600 {
+        true -> speed + 1
+        false -> when speed > 0 {
+            true -> speed - 1
+            false -> speed
+        }
+    }
+}
+
+too_far(steps: i32) = i32 ? steps > 0 and steps < 5000 {
+    var speed: Speed = 0
+    for gone in 0..6000 {
+        left: i32 = steps - gone
+        when speed == 0 and left <= 0 {
+            true -> ret 0 - left
+            false -> speed = next(speed, left)
+        }
+    }
+
+    1000
+}
+
+check too_far(3200) == 0
+check too_far(3199) == 0
+```
+
+An even move is right, and an odd one goes a step too far. The mistake is `left > speed`, and `left > speed + 1` cures it. On a machine you'd find this weeks later. None of the `check` lines take up room on the chip.
+
 ## Boards that cover for each other
 
 Three boards share a motor, a camera and a map. The plan says who does what and who takes over. The `check` line tries every way to lose one board, and the build stops when a board would get more than it can do.

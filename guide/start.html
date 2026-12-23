@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.">
+<meta property="og:title" content="The first ten minutes, Ves guide">
+<meta property="og:description" content="From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>The first ten minutes, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css?v=6df3019b">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="start.html" aria-current="page">The first ten minutes</a>
+<ul><li><a href="#make-a-project">Make a project</a></li><li><a href="#add-a-line">Add a line</a></li><li><a href="#run-it">Run it</a></li><li><a href="#change-it">Change it</a></li><li><a href="#get-it-wrong">Get it wrong</a></li><li><a href="#if-it-doesn-t-go-through">If it doesn't go through</a></li><li><a href="#with-no-board">With no board</a></li><li><a href="#in-the-editor">In the editor</a></li><li><a href="#next">Next</a></li></ul></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Built in names</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>The first ten minutes</h1>
+<p class="about">From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.</p>
+<p>You need a Linux PC, a Pico 2 and a USB cable. There's no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.</p>
+<h2 id="make-a-project"><a href="#make-a-project">Make a project</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">blinky</span> <span class="arg">Pico2</span>
+</span><span class="ln">cd blinky
+</span></code></pre></figure>
+<p>The folder holds two files. <code class="s">build.ves</code> says which board it is for, and <code class="s">src/main.ves</code> is the program. It turns the light over every 500 ms:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A <code class="s">reactor</code> is a part of the program that waits for something and then acts. This one owns the pin of the light, so no other part can touch it.</p>
+<h2 id="add-a-line"><a href="#add-a-line">Add a line</a></h2>
+<p>Let the board say something as well. Put one line below <code class="s">GPIO::toggle(led)</code>:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">500ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"on the board"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="run-it"><a href="#run-it">Run it</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
+</span></code></pre></figure>
+<p>It builds the program and then asks for the board:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">Hold BOOTSEL, plug the Pico 2 in, and let go. Waiting for 60 s.
+</span></code></pre></figure>
+<p>BOOTSEL is the button on the board. Do what it says, and this follows:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">Copying the program to /media/you/RP2350.
+</span><span class="ln">The board took the program and started it.
+</span><span class="ln">on the board
+</span><span class="ln">on the board
+</span><span class="ln">on the board
+</span></code></pre></figure>
+<p>The light blinks, and each line comes from the board over the USB cable. Ctrl+C stops listening. The program goes on.</p>
+<h2 id="change-it"><a href="#change-it">Change it</a></h2>
+<p>Write <code class="s">100ms</code> in place of <code class="s">500ms</code>, and type <code class="s">ves run</code> again. This time you don't need the button:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">The board runs a Ves program and goes into BOOTSEL by itself.
+</span><span class="ln">Copying the program to /media/you/RP2350.
+</span><span class="ln">The board took the program and started it.
+</span></code></pre></figure>
+<p>It took our simulated board about four seconds. Keep a <code class="s">Log</code> line in your program. Without one it has no USB port, and the next <code class="s">ves run</code> asks for the button.</p>
+<h2 id="get-it-wrong"><a href="#get-it-wrong">Get it wrong</a></h2>
+<p>Leave out the <code class="s">ms</code>:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln hit" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0110">V0110</a>]: a period is a time, as 10ms</span></code></pre></div></figure>
+<p>Or miss a letter:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">togle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0201">V0201</a>]: togle is declared nowhere</span><span class="tl">help: did you mean toggle</span></code></pre></div></figure>
+<p>Nothing goes onto the board until the program is right. <code class="s">ves explain V0201</code> says more about a code, with a program that has the mistake and the same one put right.</p>
+<h2 id="if-it-doesn-t-go-through"><a href="#if-it-doesn-t-go-through">If it doesn't go through</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="It says">No board came.</td>
+<td data-in="What to do">Unplug the board, hold BOOTSEL, plug it in, and only then let go.</td>
+</tr>
+<tr>
+<td data-in="It says">Nothing has mounted the drive RP2350. Open it in the file manager.</td>
+<td data-in="What to do">Do that, and it goes on.</td>
+</tr>
+<tr>
+<td data-in="It says">You may not use /dev/ttyACM0.</td>
+<td data-in="What to do">Type <code>sudo usermod -aG dialout $USER</code> and log in again.</td>
+</tr>
+<tr>
+<td data-in="It says">More than one board runs a Ves program.</td>
+<td data-in="What to do">Unplug one of them.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="with-no-board"><a href="#with-no-board">With no board</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">hello</span>
+</span><span class="ln">cd hello
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
+</span></code></pre></figure>
+<p><code class="s">ves new</code> with no board makes a program for your computer. This one prints a line and ends:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">Hello from Ves.
+</span></code></pre></figure>
+<h2 id="in-the-editor"><a href="#in-the-editor">In the editor</a></h2>
+<p>The Ves editor does the same with one key. Make a project on the start screen, type, and press F5. It asks for the button the first time, and what the board prints stands below your code. The editor isn't out yet either.</p>
+<h2 id="next"><a href="#next">Next</a></h2>
+<p><a href="reading.html">Reading Ves</a> explains the signs. <a href="first-program.html">A first program</a> goes through a program line by line and then talks to a serial port. <a href="best.html">Best features</a> has what the build finds for you.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="index.html"><span>Previous</span>Introduction</a>
+<a class="next" href="best.html"><span>Next</span>Best features</a>
+</nav>
+</main>
+</div>
+<script src="../guide.js?v=2df34876" data-index="../search.js?v=f817394c" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Built in names</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>
