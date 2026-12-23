@@ -61,7 +61,7 @@ reactor Motor {
 | Line | What it does |
 |---|---|
 | `owns` | Takes a device, pin, region or DMA channel. One reactor owns each. |
-| `var` | State that lasts between reactions. |
+| `var` | State that lasts between reactions. After a restart it has its first value again. |
 | `input`, `output` | Ports for messages. |
 | `?` | A rule that must hold after every reaction. |
 | `on` | A reaction. |
@@ -91,13 +91,35 @@ reactor Writer {
 | Trigger | Runs |
 |---|---|
 | `on start` | At boot, and after each restart. |
-| `on every 1ms` | On a timer. |
+| `on every 1ms` | On a timer. The first time is one period after the start. |
 | `on interrupt usart1` | On an interrupt line. |
 | `on input commands(command)` | When a message arrives. |
 | `on dma half ring(lower)` | When DMA has filled the first half of a buffer. |
 | `on dma full ring(upper)` | When DMA has filled the second half. |
 
 The reactions of one reactor never overlap, so state needs no protection.
+
+A reactor has no way to sleep in the middle of a reaction. For a light that is on for 100 ms and off for 900, count the steps:
+
+```ves
+type Step: u8 ? 0..9
+
+reactor Beacon {
+    owns led: Pin = Board::led
+    var step: Step = 0
+
+    on every 100ms {
+        when step {
+            0 -> GPIO::high(led)
+            _ -> GPIO::low(led)
+        }
+
+        step = step +% 1
+    }
+}
+```
+
+`+%` goes round the range of `Step`, so 0 comes after 9.
 
 ## Ports
 

@@ -22,7 +22,7 @@ gaps: [u32; 7] = map(1..7, (index) -> elapsed(stamps[index - 1], stamps[index]))
 total: u64 = sum(gaps)
 ```
 
-`1..7` is the list of numbers from 1 to 7, both ends included. The library has `map`, `each`, `reduce`, `keep`, `find`, `any`, `all`, `count`, `sum`, `min`, `max`, `zip` and `enumerate`. All of them compile to a plain loop. `zip` and `enumerate` stand only where a list goes: after `in`, or inside the call of another one.
+`1..7` is the list of numbers from 1 to 7, both ends included. They are `usize`. `[]` is a list with nothing in it. The library has `map`, `each`, `reduce`, `keep`, `find`, `any`, `all`, `count`, `sum`, `min`, `max`, `zip` and `enumerate`. All of them compile to a plain loop. `zip` and `enumerate` stand only where a list goes: after `in`, or inside the call of another one.
 
 ## for
 

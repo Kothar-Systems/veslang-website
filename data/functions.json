@@ -7483,8 +7483,8 @@
 "path is what stands behind the name of the computer in the address, such as /light?on, and body holds up to room bytes that a Post sends."
 ],
 [
-"type Status: choice -> u16 {\n    Fine\n    BadQuestion\n    NotFound\n    NotAllowed\n    Failed\n}",
-"What an answer says about the question."
+"type Status: choice -> u16 {\n    Fine\n    BadQuestion\n    NotFound\n    OnlyGet\n    OnlyPost\n    Failed\n}",
+"What an answer says about the question. OnlyGet refuses every method but Get and Head for this path, and OnlyPost every one but Post. A Get may not change anything (RFC 9110, 9.2.1)."
 ],
 [
 "clear(change question: Question<room>) = none",
@@ -7591,8 +7591,12 @@
 "Tells whether the other end sends nothing more and all of its bytes were read."
 ],
 [
-"measure_open_time(stream: Stream<room>, now: Time::Moment) = Time::Span",
-"How long ago a stream was opened, as long as it is open, and 0 otherwise. now is what Linux::time_now gives, in milliseconds."
+"measure_open_time(stream: Stream<room>) = Time::Span",
+"How long ago a stream was opened, as long as it is open, and 0 otherwise."
+],
+[
+"measure_silence(stream: Stream<room>) = Time::Span",
+"How long ago the network last took or brought some bytes, as long as a stream is open, and 0 otherwise."
 ],
 [
 "read(change stream: Stream<room>, change list: Bounded<u8, size>) = usize",

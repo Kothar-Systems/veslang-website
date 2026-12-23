@@ -164,7 +164,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln">gaps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">7</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">7</span><span class="op">,</span> <span class="op">(</span>index<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">elapsed</span><span class="op">(</span>stamps<span class="op">[</span>index <span class="op">-</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> stamps<span class="op">[</span>index<span class="op">]</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln">total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="fn">sum</span><span class="op">(</span>gaps<span class="op">)</span>
 </span></code></pre></figure>
-<p><code class="s">1..7</code> is the list of numbers from 1 to 7, both ends included. The library has <code class="s">map</code>, <code class="s">each</code>, <code class="s">reduce</code>, <code class="s">keep</code>, <code class="s">find</code>, <code class="s">any</code>, <code class="s">all</code>, <code class="s">count</code>, <code class="s">sum</code>, <code class="s">min</code>, <code class="s">max</code>, <code class="s">zip</code> and <code class="s">enumerate</code>. All of them compile to a plain loop. <code class="s">zip</code> and <code class="s">enumerate</code> stand only where a list goes: after <code class="s">in</code>, or inside the call of another one.</p>
+<p><code class="s">1..7</code> is the list of numbers from 1 to 7, both ends included. They are <code class="s">usize</code>. <code class="s">[]</code> is a list with nothing in it. The library has <code class="s">map</code>, <code class="s">each</code>, <code class="s">reduce</code>, <code class="s">keep</code>, <code class="s">find</code>, <code class="s">any</code>, <code class="s">all</code>, <code class="s">count</code>, <code class="s">sum</code>, <code class="s">min</code>, <code class="s">max</code>, <code class="s">zip</code> and <code class="s">enumerate</code>. All of them compile to a plain loop. <code class="s">zip</code> and <code class="s">enumerate</code> stand only where a list goes: after <code class="s">in</code>, or inside the call of another one.</p>
 <h2 id="for"><a href="#for">for</a></h2>
 <p>This prints three lines, and <code class="s">1..3</code> includes both ends:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Counter</span> <span class="op">{</span>
@@ -290,7 +290,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

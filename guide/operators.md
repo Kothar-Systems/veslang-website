@@ -30,7 +30,7 @@ C compares before it masks, so this looks at the wrong bit.
 
 | Operator | Result |
 |---|---|
-| `==` `!=` `<` `<=` `>` `>=` | A `bool`. A comparison never chains. |
+| `==` `!=` `<` `<=` `>` `>=` | A `bool`. A comparison never chains. `==` and `!=` also compare lists, records and choices whose cases hold no value. A `Maybe` is taken apart with `when`. |
 | `and` `or` `not` | Join conditions. `and` and `or` need parentheses when they meet. |
 
 ## Marks

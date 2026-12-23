@@ -248,6 +248,19 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="num">1</span> <span class="op">+</span> <span class="type">Range</span><span class="op">::</span><span class="fn">below</span><span class="op">(</span><span class="num">6</span><span class="op">,</span> <span class="op">(</span>at<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Philox</span><span class="op">::</span><span class="fn">word_at</span><span class="op">(</span>seed<span class="op">,</span> <span class="num">0</span><span class="op">,</span> number <span class="op">+%</span> <span class="op">(</span>at <span class="kw">as</span> <span class="type">u64</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
+<p>A reactor that needs one number after the other keeps a generator as state:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Random</span><span class="op">::</span><span class="type">Carry</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Random</span><span class="op">::</span><span class="type">Range</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Dice</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> numbers<span class="op">:</span> <span class="type">Carry</span><span class="op">::</span><span class="type">Generator</span> <span class="op">=</span> <span class="type">Carry</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span><span class="num">7</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        throw<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">1</span> <span class="op">+</span> <span class="type">Range</span><span class="op">::</span><span class="fn">below</span><span class="op">(</span><span class="num">6</span><span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Carry</span><span class="op">::</span><span class="fn">next</span><span class="op">(</span>numbers<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{throw}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -290,7 +303,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

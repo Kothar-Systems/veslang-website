@@ -191,7 +191,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 </tbody>
 </table></div>
-<p>Every access happens once, in the order written, at the width of the register. Reserved bits keep their value.</p>
+<p>Every access happens once, in the order written, and reaches a whole word of 32 bits. Reserved bits keep their value.</p>
 <p><code>uart.control.enable = true</code> is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">UARTForget</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">10</span> <span class="lay">acknowledge</span>
@@ -207,6 +207,14 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln hit" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0909">V0909</a>]: usart.control.enable is a register of a device that is only lent for reading here</span><span class="tl">help: write change before its name on line 1</span></code></pre></div></figure>
+<p>A flag without <code class="s">after</code> is read like any field, so a reaction can look at it and go on:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">log_errors</span><span class="op">(</span>port<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> port<span class="op">.</span>status<span class="op">.</span>overrun <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"a byte was lost"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
 <h2 id="states"><a href="#states">States</a></h2>
 <p>A layout may name the states a device can be in, each with a rule over its fields. <code class="s">USART in On</code> is then a type.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
@@ -247,7 +255,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

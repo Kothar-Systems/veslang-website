@@ -90,6 +90,22 @@ roll(seed: u64, number: u64) = u32 {
 }
 ```
 
+A reactor that needs one number after the other keeps a generator as state:
+
+```ves
+use Random::Carry
+use Random::Range
+
+reactor Dice {
+    var numbers: Carry::Generator = Carry::start(7, 0)
+
+    on every 1s {
+        throw: u32 = 1 + Range::below(6, (_) -> Carry::next(numbers))
+        Log::info("{throw}")
+    }
+}
+```
+
 | Module | For |
 |---|---|
 | `Random::Philox` | Simulations and tests, where a draw must be found again. |

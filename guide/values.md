@@ -13,7 +13,7 @@ banner: text = "limit {limit}"
 
 A value outside a function writes its type and is worked out during the build. Only a [pattern](branching.html) that takes a result apart leaves the types to the build. `limit` takes no storage, since the build puts 1000 into each instruction that uses it. This is the job `#define` does in C, with a type and a scope.
 
-`banner` is `limit 1000` in the image. Braces in text take a value known during the build.
+`banner` is `limit 1000` in the image. Braces in text take a value known during the build. `\n` ends a line, `\t` is a tab, and `\"`, `\\`, `\{` and `\}` stand for the sign itself. A text also goes where a list of bytes is asked for.
 
 ## Whole numbers
 

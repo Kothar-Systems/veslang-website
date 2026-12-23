@@ -73,7 +73,7 @@ tach_pin: Pin = pa0 $ {
 }
 ```
 
-Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. There's no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.
+Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. A register block that the chip module leaves out gets a [layout](registers.html) and an address of your own. The build turns on no clock for it, so your program has to. There's no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.
 
 ## A chip with no chip module
 

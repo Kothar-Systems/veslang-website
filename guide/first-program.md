@@ -88,7 +88,7 @@ reactor Echo {
 
 `Board::console` is the UART on the RX and TX pins, and `apb1_clock` is the clock that feeds it. Both names come with the board and its chip.
 
-`on start` runs once at boot, and again after the reactor restarts. Assigning a field of `uart` writes the register, at its own width, once and in order.
+`UART::start(uart, clock, 115_200)` from the library does the first lines of `on start` for you. This program writes the registers itself, to show them. `on start` runs once at boot, and again after the reactor restarts. Assigning a field of `uart` writes the register, at its own width, once and in order.
 
 `on interrupt usart3` runs each time the serial port calls for the processor, here when a byte has come.
 

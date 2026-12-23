@@ -361,7 +361,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span></code></pre></figure>
 <p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.</p>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
-<p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. The text is stored in flash with your code.</p>
+<p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. It writes numbers and truth values, and a <code class="s">bool</code> comes out as 1 or 0. For a choice, write a line in each row of a <code class="s">when</code>. The text is stored in flash with your code. On Linux the lines go to standard error, on a Pico 2 over the USB cable, and on the Feather to a debugger that listens.</p>
 <h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
 <p>An error gives its code, the place, the cause, and the range of each value it names with the line that range came from. Many give a fix in a <code class="s">help</code> line, and <code class="s">ves explain</code> has one for almost every code.</p>
 <figure class="code output"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0501]</span>: later - earlier may not fit in u8
@@ -382,7 +382,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

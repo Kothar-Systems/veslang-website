@@ -47,7 +47,7 @@ A field is read and written unless it says otherwise.
 | `consume` | Reading clears it. |
 | `after flag` | May be read only after a wait on that flag. |
 
-Every access happens once, in the order written, at the width of the register. Reserved bits keep their value.
+Every access happens once, in the order written, and reaches a whole word of 32 bits. Reserved bits keep their value.
 
 `uart.control.enable = true` is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:
 
@@ -68,6 +68,17 @@ Writing a device needs the right to change it. A plain parameter only reads:
 ```ves stop=V0909:2
 turn_on(usart: USART) = none {
     usart.control.enable = true
+}
+```
+
+A flag without `after` is read like any field, so a reaction can look at it and go on:
+
+```ves
+log_errors(port: USART) = none {
+    when port.status.overrun {
+        true -> Log::warn("a byte was lost")
+        false -> none
+    }
 }
 ```
 

@@ -139,7 +139,7 @@ The output differs from the trace, first at 0.022963146 s, line 24:
 
 ## Logs
 
-`Log::info("speed {speed}")` may stand anywhere, in a pure function too. The text is stored in flash with your code.
+`Log::info("speed {speed}")` may stand anywhere, in a pure function too. It writes numbers and truth values, and a `bool` comes out as 1 or 0. For a choice, write a line in each row of a `when`. The text is stored in flash with your code. On Linux the lines go to standard error, on a Pico 2 over the USB cable, and on the Feather to a debugger that listens.
 
 ## Reading an error
 

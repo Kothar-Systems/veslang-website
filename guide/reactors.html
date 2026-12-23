@@ -230,7 +230,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Line"><code class="s">var</code></td>
-<td data-in="What it does">State that lasts between reactions.</td>
+<td data-in="What it does">State that lasts between reactions. After a restart it has its first value again.</td>
 </tr>
 <tr>
 <td data-in="Line"><code class="s">input</code>, <code class="s">output</code></td>
@@ -278,7 +278,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 <tr>
 <td data-in="Trigger"><code class="s">on every 1ms</code></td>
-<td data-in="Runs">On a timer.</td>
+<td data-in="Runs">On a timer. The first time is one period after the start.</td>
 </tr>
 <tr>
 <td data-in="Trigger"><code class="s">on interrupt usart1</code></td>
@@ -299,6 +299,24 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tbody>
 </table></div>
 <p>The reactions of one reactor never overlap, so state needs no protection.</p>
+<p>A reactor has no way to sleep in the middle of a reaction. For a light that is on for 100 ms and off for 900, count the steps:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Step</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">9</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Beacon</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> step<span class="op">:</span> <span class="type">Step</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> step <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        step <span class="op">=</span> step <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">+%</code> goes round the range of <code class="s">Step</code>, so 0 comes after 9.</p>
 <h2 id="ports"><a href="#ports">Ports</a></h2>
 <p>Reactors send each other values.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Source</span> <span class="op">{</span>
@@ -435,7 +453,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

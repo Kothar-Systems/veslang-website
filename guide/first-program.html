@@ -194,7 +194,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">Board::console</code> is the UART on the RX and TX pins, and <code class="s">apb1_clock</code> is the clock that feeds it. Both names come with the board and its chip.</p>
-<p><code class="s">on start</code> runs once at boot, and again after the reactor restarts. Assigning a field of <code class="s">uart</code> writes the register, at its own width, once and in order.</p>
+<p><code>UART::start(uart, clock, 115_200)</code> from the library does the first lines of <code class="s">on start</code> for you. This program writes the registers itself, to show them. <code class="s">on start</code> runs once at boot, and again after the reactor restarts. Assigning a field of <code class="s">uart</code> writes the register, at its own width, once and in order.</p>
 <p><code class="s">on interrupt usart3</code> runs each time the serial port calls for the processor, here when a byte has come.</p>
 <p><code>wait uart.status.received within 100 cycles</code> polls the flag for at most 100 cycles. It gives <code class="s">Done</code> when the flag was set and <code class="s">Late</code> when the time ran out. A wait with no limit does not exist in Ves.</p>
 <p>The register layout says that <code class="s">data</code> may be read only after <code class="s">status.received</code>. Reading it with no wait stops the build. Put this function in the same file to see it:</p>
@@ -211,7 +211,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=57553bdf" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

@@ -100,7 +100,7 @@ rolled: u8 = tally +% 10
 held: u8 = tally +| 10
 ```
 
-`rolled` is 4 and `held` is 255. `+%` `-%` `*%` wrap around. `+|` `-|` `*|` stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.
+`rolled` is 4 and `held` is 255. `+%` `-%` `*%` wrap around, and `+|` `-|` `*|` stop at the ends. Both use the range rule of the type when it has one, so in a type of `0..9` one more than 9 is 0 with `+%` and 9 with `+|`. The result has the type of the left side, and both sides must have the same sign.
 
 A result that may wrap can't go into a wider type, because the wrap would come too early:
 

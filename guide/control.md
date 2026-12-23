@@ -11,7 +11,7 @@ A sensor that jumps needs a filter. Each one starts at its first reading:
 |---|---|
 | `Filter::smooth` | Goes part of the way to each new reading. |
 | `Filter::median` | Gives the middle one of the last readings, so a single wrong one drops out. |
-| `Filter::mean` | Gives the mean of the last readings. |
+| `Filter::mean` | Gives the mean of the last readings, of as many as there are until the list is full. |
 
 ```ves
 without_spike() = u16 {
