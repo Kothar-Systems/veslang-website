@@ -65,8 +65,6 @@ no claim that NASA endorses anything.
 - `img/stars.bin` holds the 5,023 stars brighter than magnitude 6 in the
   [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
 
-`film/` is cut from Pexels videos [10675969](https://www.pexels.com/video/10675969/),
-[10974794](https://www.pexels.com/video/10974794/), [6755158](https://www.pexels.com/video/6755158/),
-[7140928](https://www.pexels.com/video/7140928/) and
-[17213788](https://www.pexels.com/video/17213788/), under the
-[Pexels licence](https://www.pexels.com/license/).
+`film/` is cut from Pexels videos under the [Pexels licence](https://www.pexels.com/license/).
+`film/credits.json` names the maker and the page of each film and picture, and `{{by NAME}}` puts
+the credit into the corner of the picture.

@@ -498,6 +498,32 @@ figcaption,
     text-align: right;
 }
 
+.hero .by,
+.ask .by,
+.lead .by,
+.last .by {
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    max-width: none;
+    margin: 0;
+    color: var(--dim);
+    font: 13px/1.5 var(--mono);
+}
+
+.hero .by {
+    bottom: -20px;
+}
+
+.by a {
+    text-decoration-color: transparent;
+}
+
+.by a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--blue);
+}
+
 .reading b {
     font-size: clamp(48px, 6.4vw, 92px);
     font-weight: 400;
@@ -2123,6 +2149,10 @@ b.builds {
         padding-top: 98vw;
     }
 
+    .hero .by {
+        bottom: -48px;
+    }
+
     .sky {
         aspect-ratio: 4200 / 5250;
         background: url("img/saturn-narrow.webp") center top / 100% 100% no-repeat;
@@ -2153,7 +2183,7 @@ b.builds {
         grid-template-columns: minmax(0, 1fr);
         align-content: end;
         gap: 28px;
-        padding-bottom: 44px;
+        padding-bottom: 76px;
     }
 
     .opening p {
@@ -2588,7 +2618,7 @@ b.builds {
     }
 
     .lead .wrap {
-        padding-bottom: 32px;
+        padding-bottom: 84px;
     }
 
     .lead h1 {

@@ -427,6 +427,18 @@ def verdict_table(here):
     return '<table class="rows verdicts">' + "\n".join(out) + "</table>"
 
 
+CREDITS = json.loads((ROOT / "film" / "credits.json").read_text())
+
+
+def by(name):
+    """The maker of a picture, for its bottom right corner."""
+    held = CREDITS[name]
+    who = html.escape(held["by"])
+    if "pexels.com" in held["page"]:
+        who = f"by {who}, Pexels" if who else "from Pexels"
+    return f'<p class="by"><a href="{held["page"]}">{who}</a></p>'
+
+
 def refused():
     """How many of the twelve bugs Ves refuses, and what it does with the others."""
     others = sum("stop" not in SPOKEN[name] for name, _, _ in BUGS)
@@ -767,6 +779,8 @@ def macro(match, groups):
         return case(words[1])
     if words[0] == "film":
         return film(words[1], words[2])
+    if words[0] == "by":
+        return by(words[1])
     if words[0] == "mark":
         return (ROOT / "logo" / words[1]).read_text().strip()
     opts = options(match.group(1))
