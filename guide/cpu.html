@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -217,6 +217,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">grey</span><span class="op">(</span>pixel<span class="op">:</span> <span class="type">RGB</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">u16</span> <span class="op">=</span> <span class="op">(</span>pixel<span class="op">.</span>red <span class="op">*</span> <span class="num">77</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>pixel<span class="op">.</span>green <span class="op">*</span> <span class="num">150</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>pixel<span class="op">.</span>blue <span class="op">*</span> <span class="num">29</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    total <span class="op">&gt;&gt;</span> <span class="num">8</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -225,7 +226,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="claim">kernel</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 15.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1401">V1401</a>]: to_grey has kernel in its $ block, but ProcessMemory has no GPU</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 16.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1401">V1401</a>]: to_grey has kernel in its $ block, but ProcessMemory has no GPU</span></code></pre></div></figure>
 <p>The three weights add up to 256, so <code class="s">total</code> is at most 65,280 and fits the <code class="s">u16</code>. No target names a GPU yet, so today every build stops at the line <code class="s">kernel</code>.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="journals.html"><span>Previous</span>Journals</a>
@@ -234,7 +235,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

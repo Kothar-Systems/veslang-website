@@ -93,7 +93,7 @@ We linked newlib, with its math library, and libgcc. Nobody has tried an archive
 
 `kernel` will build a function for a GPU that Ves drives with no operating system. Each item of the `map` runs as one GPU thread.
 
-```ves stop=V1401:15
+```ves stop=V1401:16
 type RGB: record {
     red: u8
     green: u8
@@ -102,6 +102,7 @@ type RGB: record {
 
 grey(pixel: RGB) = u8 {
     total: u16 = (pixel.red * 77) + (pixel.green * 150) + (pixel.blue * 29)
+
     total >> 8
 }
 

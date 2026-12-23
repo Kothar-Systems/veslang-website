@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -145,6 +145,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 8">        last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 12">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -161,6 +162,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 16">                last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
@@ -178,6 +180,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln hit" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -194,6 +197,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 4">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -206,6 +210,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    usart<span class="op">.</span>baud <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> <span class="num">115_200</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>receive <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    usart
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -293,6 +298,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            first <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">)</span>
@@ -316,7 +322,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

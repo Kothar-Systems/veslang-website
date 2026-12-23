@@ -18,6 +18,7 @@ without_spike() = u16 {
     var last: Bounded<u16, 3> = Bounded()
     _ = Filter::median(last, 501)
     _ = Filter::median(last, 4095)
+
     Filter::median(last, 503)
 }
 
@@ -50,6 +51,7 @@ wanted: Speed = 400
 settles() = bool {
     var loop: PID::Loop<Power> = PID::start(gains, 10ms, Power::low, Power::high)
     var speed: Speed = 0
+
     for _ in 1..300 {
         power = PID::step(loop, wanted, speed)
         speed = clamp(speed + ((power - speed) / 8), Speed)
@@ -91,7 +93,12 @@ The output never leaves 0 to 1000, the rule of `Power`. The loop calculates in w
 
 ```ves
 landing: Date::Moment = Date::Moment {
-    year = 2021, month = 2, day = 18, hour = 20, minute = 55, second = 0,
+    year = 2021,
+    month = 2,
+    day = 18,
+    hour = 20,
+    minute = 55,
+    second = 0,
 }
 
 check Date::from_seconds(1_613_681_700) == landing

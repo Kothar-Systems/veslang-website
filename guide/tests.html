@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -140,13 +140,9 @@ height="40"></a>
 <figure class="code"><figcaption>src/pressure/tests.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Pressure</span><span class="op">::</span><span class="type">Tests</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">Pressure</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">rests_without_a_foot</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">rests_without_a_foot</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">-&gt;</span> <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="fn">never_goes_over</span><span class="op">(</span>pedal<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>pedal<span class="op">)</span> <span class="op">&lt;=</span> <span class="num">180</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">never_goes_over</span><span class="op">(</span>pedal<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">-&gt;</span> <span class="type">Pressure</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>pedal<span class="op">)</span> <span class="op">&lt;=</span> <span class="num">180</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">more_foot_never_brakes_less</span><span class="op">(</span>one<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> two<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> one <span class="op">&lt;=</span> two <span class="op">{</span>
@@ -204,7 +200,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

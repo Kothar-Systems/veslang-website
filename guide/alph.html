@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -231,6 +231,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>from<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> byte <span class="kw">in</span> line <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Link</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>to<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
@@ -254,6 +255,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>arm<span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"raise the arm"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"close the grip"</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> now <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">100</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="fn">carry</span><span class="op">(</span>rover<span class="op">,</span> arm<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="fn">carry</span><span class="op">(</span>arm<span class="op">,</span> rover<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
@@ -315,6 +317,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Linux</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> is_greeted <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> is_greeted <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">begin</span><span class="op">(</span>client<span class="op">,</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">card</span><span class="op">(</span><span class="str">"rover"</span><span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
@@ -322,6 +325,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">var</span> bytes<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">512</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Net</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>stream<span class="op">,</span> bytes<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> byte <span class="kw">in</span> bytes <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>client<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
@@ -333,6 +337,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">256</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">is_free</span><span class="op">(</span>stream<span class="op">)</span> <span class="kw">and</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>client<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                _ <span class="op">=</span> <span class="type">Net</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>stream<span class="op">,</span> line<span class="op">)</span>
@@ -355,10 +360,12 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">answer</span><span class="op">(</span>question<span class="op">:</span> <span class="type">HTTP</span><span class="op">::</span><span class="type">Question</span><span class="op">&lt;</span><span class="num">64</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1024</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> page<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1024</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="kw">when</span> question<span class="op">.</span>path <span class="op">==</span> <span class="str">"/"</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">HTTP</span><span class="op">::</span><span class="fn">answer</span><span class="op">(</span>page<span class="op">,</span> question<span class="op">,</span> <span class="type">Fine</span><span class="op">,</span> <span class="str">"text/html"</span><span class="op">,</span> <span class="str">"&lt;h1&gt;Hello from a board&lt;/h1&gt;"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">HTTP</span><span class="op">::</span><span class="fn">answer</span><span class="op">(</span>page<span class="op">,</span> question<span class="op">,</span> <span class="type">NotFound</span><span class="op">,</span> <span class="str">"text/plain"</span><span class="op">,</span> <span class="str">"no such page"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    page
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -492,7 +499,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

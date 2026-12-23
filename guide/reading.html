@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -164,6 +164,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">(</span>first<span class="op">,</span> second<span class="op">)</span> <span class="op">=</span> pair
 </span><span class="ln" style="--in: 4">    <span class="op">[</span>head<span class="op">,</span> <span class="op">..</span>rest<span class="op">]</span> <span class="op">=</span> list
 </span><span class="ln" style="--in: 4">    <span class="type">Point</span> <span class="op">{</span> x<span class="op">,</span> y <span class="op">}</span> <span class="op">=</span> point
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    first <span class="op">+</span> second <span class="op">+</span> head <span class="op">+</span> <span class="fn">length</span><span class="op">(</span>rest<span class="op">)</span> <span class="op">+</span> x <span class="op">+</span> y
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -172,6 +173,7 @@ height="40"></a>
 <p>This works only when the pattern always fits. A number in it may not fit, so the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">second_of</span><span class="op">(</span>pair<span class="op">:</span> <span class="op">(</span><span class="type">u8</span><span class="op">,</span> <span class="type">u8</span><span class="op">)</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="op">(</span><span class="num">1</span><span class="op">,</span> x<span class="op">)</span> <span class="op">=</span> pair
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    x
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0306">V0306</a>]: this pattern is not proven to match</span><span class="tl">help: a when takes the values that match in one row, and the rest in a row _</span></code></pre></div></figure>
@@ -321,6 +323,7 @@ height="40"></a>
 <p>The build works out how large a sum can get. It doesn't guess where you want to keep it, so you say so:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add</span><span class="op">(</span>first<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> second<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    total <span class="op">=</span> first <span class="op">+</span> second
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    total
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0506">V0506</a>]: first + second has no type of its own, so it needs one written</span><span class="tl">first + second is 0..510, from a sum on line 2.</span><span class="tl">help: write total: u16 = first + second</span></code></pre></div></figure>
@@ -329,16 +332,15 @@ height="40"></a>
 <p>A result that nobody uses stops the build, and so does a name that nobody reads (<a href="errors.html#V0214">V0214</a>):</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">twice</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> level <span class="op">*</span> <span class="num">2</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">run</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    <span class="fn">twice</span><span class="op">(</span><span class="num">4</span><span class="op">)</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: _ = drops a result on purpose</span></code></pre></div></figure>
+</span><span class="ln hit"><span class="fn">run</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">-&gt;</span> <span class="fn">twice</span><span class="op">(</span><span class="num">4</span><span class="op">)</span>
+</span></code></pre><div class="said"><b>The build stops on line 3.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0215">V0215</a>]: twice(4) gives u16, and nothing uses it</span><span class="tl">help: _ = drops a result on purpose</span></code></pre></div></figure>
 <h2 id="lists-as-values"><a href="#lists-as-values">Lists as values</a></h2>
 <p><code class="s">=</code> copies a list. A change to the copy leaves the first one alone:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_after_change</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    first<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> second <span class="op">=</span> first
 </span><span class="ln" style="--in: 4">    second<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">9</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    first<span class="op">[</span><span class="num">0</span><span class="op">]</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -429,7 +431,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

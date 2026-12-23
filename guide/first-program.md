@@ -15,6 +15,7 @@ reactor Blinky {
             true -> GPIO::low(led)
             false -> GPIO::high(led)
         }
+
         lit = not lit
     }
 }

@@ -38,6 +38,7 @@ type MemoryEntry: record {
 
 trimmed(copy entry: MemoryEntry) = MemoryEntry {
     entry.length = entry.length -| 4096
+
     entry
 }
 ```
@@ -77,6 +78,7 @@ type Reading: record {
 channel_total(readings: [Reading; ..32]) = u32 {
     chosen: Bounded<Reading, 32> = keep(readings, (reading) -> reading.channel == 2)
     values: Bounded<u16, 32> = map(chosen, (reading) -> reading.value)
+
     sum(values)
 }
 ```

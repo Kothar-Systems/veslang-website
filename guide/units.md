@@ -54,11 +54,9 @@ frame sensor
 frame body
 frame world
 
-mount: Transform<sensor, body> = Transform::from_rows([
-    [0.0, 1.0, 0.0],
-    [-1.0, 0.0, 0.0],
-    [0.0, 0.0, 1.0],
-])
+mount: Transform<sensor, body> = Transform::from_rows(
+    [[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+)
 
 seen_from_world(
     reading: vector3 of m per s in sensor,

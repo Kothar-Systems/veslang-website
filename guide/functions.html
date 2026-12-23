@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -167,6 +167,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">trimmed</span><span class="op">(</span><span class="kw">copy</span> entry<span class="op">:</span> <span class="type">MemoryEntry</span><span class="op">)</span> <span class="op">=</span> <span class="type">MemoryEntry</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    entry<span class="op">.</span>length <span class="op">=</span> entry<span class="op">.</span>length <span class="op">-|</span> <span class="num">4096</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    entry
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -196,6 +197,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">channel_total</span><span class="op">(</span>readings<span class="op">:</span> <span class="op">[</span><span class="type">Reading</span><span class="op">;</span> <span class="op">..</span><span class="num">32</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    chosen<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">Reading</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="fn">keep</span><span class="op">(</span>readings<span class="op">,</span> <span class="op">(</span>reading<span class="op">)</span> <span class="op">-&gt;</span> reading<span class="op">.</span>channel <span class="op">==</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    values<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span>chosen<span class="op">,</span> <span class="op">(</span>reading<span class="op">)</span> <span class="op">-&gt;</span> reading<span class="op">.</span>value<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">sum</span><span class="op">(</span>values<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -213,7 +215,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

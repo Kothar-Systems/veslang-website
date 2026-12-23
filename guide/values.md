@@ -36,6 +36,7 @@ Assigning to a name without `var` stops the build. So does assigning to a parame
 ```ves stop=V0213:2
 halve(level: u16) = u16 {
     level = level / 2
+
     level
 }
 ```
@@ -52,6 +53,7 @@ type Window: record {
 
 span(window: Window) = u16 {
     gap = window.high -| window.low
+
     clamp(gap, u16)
 }
 ```

@@ -12,6 +12,7 @@ target_at(time: u32) = Drive::Speed {
 
 pushed(velocity: Velocity, duty: Drive::Duty, time: u32) = Velocity {
     force: i32 = (duty * 128) - velocity
+
     when time {
         0..2999 -> clamp(velocity + (force / 64), Velocity)
         _ -> 0
@@ -30,11 +31,13 @@ reactor Bench {
             velocity = pushed(velocity, duty, now)
             position = position +% velocity
             speed: i32 = velocity / 256
+
             when now % 500 {
                 499 -> Log::info("{now} ms, duty {duty}, speed {speed}")
                 _ -> none
             }
         }
+
         Log::info("stalled {state.stalled}")
         Linux::exit(0)
     }

@@ -28,13 +28,9 @@ A test is a function that gives a `bool`, in a module whose name ends in `Tests`
 module Pressure::Tests {
     use Pressure
 
-    rests_without_a_foot() = bool {
-        Pressure::step(0) == 0
-    }
+    rests_without_a_foot() = bool -> Pressure::step(0) == 0
 
-    never_goes_over(pedal: u8) = bool {
-        Pressure::step(pedal) <= 180
-    }
+    never_goes_over(pedal: u8) = bool -> Pressure::step(pedal) <= 180
 
     more_foot_never_brakes_less(one: u8, two: u8) = bool {
         when one <= two {

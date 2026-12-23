@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -260,10 +260,8 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">rolled</code> is 4 and <code class="s">held</code> is 255. <code class="s">+%</code> <code class="s">-%</code> <code class="s">*%</code> wrap around. <code class="s">+|</code> <code class="s">-|</code> <code class="s">*|</code> stop at the ends of the type, or at the ends of its range rule when it has one. The result has the type of the left side, and both sides must have the same sign.</p>
 <p>A result that may wrap can't go into a wider type, because the wrap would come too early:</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">total</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    count <span class="op">+%</span> <span class="num">200</span>
-</span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: count + 200 keeps every bit</span><span class="tl">help: (count as u16) +% 200 wraps at the end of u16</span><span class="tl">help: (count +% 200) as u16 keeps the wrap at 8 bits</span></code></pre></div></figure>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">total</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> count <span class="op">+%</span> <span class="num">200</span>
+</span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: count + 200 keeps every bit</span><span class="tl">help: (count as u16) +% 200 wraps at the end of u16</span><span class="tl">help: (count +% 200) as u16 keeps the wrap at 8 bits</span></code></pre></div></figure>
 <p>Write <code class="s">count + 200</code> to keep every bit, or <code class="s">(count +% 200) as u16</code> if you want the wrap at 8 bits.</p>
 <p>The difference of two counters that wrap can go either way, as it does for an encoder on a motor. <code class="s">bits</code> reads it as a signed number:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">moved</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="fn">bits</span><span class="op">(</span>later <span class="op">-%</span> earlier<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
@@ -293,7 +291,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

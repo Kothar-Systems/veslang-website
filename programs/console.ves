@@ -4,6 +4,7 @@ start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = baud_divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
+
     usart
 }
 

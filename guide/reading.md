@@ -26,6 +26,7 @@ sum_of(pair: (u8, u8), list: [u8; 3], point: Point) = i32 {
     (first, second) = pair
     [head, ..rest] = list
     Point { x, y } = point
+
     first + second + head + length(rest) + x + y
 }
 
@@ -37,6 +38,7 @@ This works only when the pattern always fits. A number in it may not fit, so the
 ```ves stop=V0306:2
 second_of(pair: (u8, u8)) = u8 {
     (1, x) = pair
+
     x
 }
 ```
@@ -171,6 +173,7 @@ The build works out how large a sum can get. It doesn't guess where you want to 
 ```ves stop=V0506:2
 add(first: u8, second: u8) = u16 {
     total = first + second
+
     total
 }
 ```
@@ -181,12 +184,10 @@ With `total: u16` it builds, and `add(200, 100)` is 300.
 
 A result that nobody uses stops the build, and so does a name that nobody reads ([V0214](errors.html#V0214)):
 
-```ves stop=V0215:4
+```ves stop=V0215:3
 twice(level: u8) = u16 -> level * 2
 
-run() = none {
-    twice(4)
-}
+run() = none -> twice(4)
 ```
 
 ## Lists as values
@@ -198,6 +199,7 @@ first_after_change() = u8 {
     first: [u8; 2] = [1, 2]
     var second = first
     second[0] = 9
+
     first[0]
 }
 

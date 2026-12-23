@@ -44,6 +44,7 @@ module Drive {
 
     ramp(from: Speed, to: Speed) = Speed {
         step = clamp(to - from, Step)
+
         clamp(from + step, Speed)
     }
 
@@ -68,6 +69,7 @@ module Drive {
         state.sum = clamp(state.sum + (error * 4), Sum)
         duty = clamp((error * 3) + (state.sum / 64), Duty)
         note_stall(state, duty, speed)
+
         when state.stalled {
             true -> 0
             false -> duty
@@ -78,6 +80,7 @@ module Drive {
 
     note_stall(change state: State, duty: Duty, speed: Speed) = none {
         is_stuck = size(duty) > 600 and speed == 0
+
         when (is_stuck, state.slow) {
             (true, 0..499) -> state.slow = state.slow + 1
             (true, 500) -> {

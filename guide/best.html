@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -170,8 +170,10 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">too_far</span><span class="op">(</span>steps<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="mark">?</span> steps <span class="op">&gt;</span> <span class="num">0</span> <span class="kw">and</span> steps <span class="op">&lt;</span> <span class="num">5000</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> speed<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> gone <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="num">6000</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        left<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> steps <span class="op">-</span> gone
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> speed <span class="op">==</span> <span class="num">0</span> <span class="kw">and</span> left <span class="op">&lt;=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span> <span class="op">-</span> left
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> speed <span class="op">=</span> <span class="fn">next</span><span class="op">(</span>speed<span class="op">,</span> left<span class="op">)</span>
@@ -183,7 +185,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3200</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
 </span><span class="ln hit"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3199</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
-</span></code></pre><div class="said"><b>The build stops on line 27.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 29.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
 <p>An even move is right, and an odd one goes a step too far. The mistake is <code class="s">left &gt; speed</code>, and <code class="s">left &gt; speed + 1</code> cures it. On a machine you'd find this weeks later. None of the <code class="s">check</code> lines take up room on the chip.</p>
 <h2 id="shared-work-between-boards"><a href="#shared-work-between-boards">Shared work between boards</a></h2>
 <p>Three boards share a motor, a camera and a map. The plan says who does what and who takes over. The <code class="s">check</code> line tries every way to lose one board, and the build stops when a board would get more than it can do.</p>
@@ -241,6 +243,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 4">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -281,6 +284,7 @@ height="40"></a>
 <p><code class="s">best</code> starts at 0 and only ever takes a value of <code class="s">at</code>. So the build knows it lies in the list, and the program needs no test when it runs.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">loudest</span><span class="op">(</span>levels<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">7</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
@@ -296,6 +300,7 @@ height="40"></a>
 <p>Go one too far and it stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">loudest_of</span><span class="op">(</span>levels<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> best<span class="op">:</span> <span class="type">usize</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> at <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">8</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> levels<span class="op">[</span>at<span class="op">]</span> <span class="op">&gt;</span> levels<span class="op">[</span>best<span class="op">]</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> best <span class="op">=</span> at
@@ -305,7 +310,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    best
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: at may be outside the list</span><span class="tl">at is 1..8, from the paths that meet on line 3.</span><span class="tl">The list holds 8 items, and the first is item 0.</span><span class="tl">help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7</span><span class="tl">help: a when with a row for each range proves the index in that row</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: at may be outside the list</span><span class="tl">at is 1..8, from the paths that meet on line 4.</span><span class="tl">The list holds 8 items, and the first is item 0.</span><span class="tl">help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7</span><span class="tl">help: a when with a row for each range proves the index in that row</span></code></pre></div></figure>
 <h2 id="directions-with-a-frame"><a href="#directions-with-a-frame">Directions with a frame</a></h2>
 <p>A sensor sits at an angle in a drone, and the drone tilts over the ground. Mix up the order of the two turns and the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> sensor
@@ -381,7 +386,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

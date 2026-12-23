@@ -4,6 +4,7 @@ reply(
     claimed: untrusted u16,
 ) = none {
     size = validate(claimed)
+
     when size <= length(message) {
         true -> Linux::write_bytes(out, message[0..(size - 1)])
         false -> none

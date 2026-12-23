@@ -116,6 +116,7 @@ frame_kind(kind: u8, sequence: u8, last: u8, payload: [u8; ..64]) = u8 {
 ```ves
 average(total: u32, count: u32) = u32 {
     _ = count > 0 or ret 0
+
     total / count
 }
 

@@ -89,6 +89,7 @@ reactor Main {
 
     on start {
         var line: Bounded<u8, 32> = Bounded()
+
         for _ in 1..3 {
             when Linux::read_line(keyboard, line) {
                 Ended -> Linux::exit(0)

@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -180,6 +180,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        button<span class="op">.</span>down <span class="op">=</span> <span class="kw">not</span> was_down
 </span><span class="ln" style="--in: 8">        button<span class="op">.</span>steady <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        button<span class="op">.</span>held <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> was_down <span class="kw">and</span> was_short <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Short</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Quiet</span>
@@ -243,12 +244,15 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">5ms</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        event <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>button<span class="op">,</span> <span class="kw">not</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>contact<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        mode <span class="op">=</span> <span class="kw">when</span> event <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> mode
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="fn">next</span><span class="op">(</span>mode<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Long</span> <span class="op">-&gt;</span> <span class="type">Off</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        phase <span class="op">=</span> phase <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="fn">is_lit</span><span class="op">(</span>mode<span class="op">,</span> phase<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
@@ -269,6 +273,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span>length <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        event <span class="op">=</span> <span class="type">Button</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>button<span class="op">,</span> is_down<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        at <span class="op">=</span> at <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> event <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Quiet</span> <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Button</span><span class="op">::</span><span class="type">Short</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{at}</span><span class="str"> short"</span><span class="op">)</span>
@@ -302,7 +307,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

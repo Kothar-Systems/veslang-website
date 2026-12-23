@@ -76,17 +76,19 @@ start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = baud_divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
+
     usart
 }
 ```
 
 The build follows the writes and checks that `start_usart` leaves the device in `On`. Starting it twice stops the build, because the second call needs a device in `Off`:
 
-```ves stop=V0905:14
+```ves stop=V0905:15
 start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = clamp(Clock::hertz(clock) / 115_200, u16)
     usart.control.receive = true
     usart.control.enable = true
+
     usart
 }
 

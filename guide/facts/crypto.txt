@@ -7,14 +7,14 @@ use Crypto::Nonces
 test_key: [u8; 32] = map(0..31, (at) -> wrap(at, u8))
 
 shown(change out: Stdout) = none {
-    key = ChaCha20Poly1305::key_from(test_key)
-    var counter = Counters::for_new_key(0, 64)
+    key = ChaCha20Poly1305::make_key(test_key)
+    var counter = Counters::start_for_new_key(0, 64)
     var reading: secret [u8; 10] = "21 degrees"
-    number = when Counters::next(counter, (_) -> true) {
+    number = when Counters::take_next(counter, (_) -> true) {
         Some(number) -> number
         Nothing -> Linux::exit(1)
     }
-    nonce = Nonces::from_number([0, 0, 0, 1], number)
+    nonce = Nonces::make_from_number([0, 0, 0, 1], number)
     seal = ChaCha20Poly1305::seal(key, nonce, "station 1", reading)
     is_open = ChaCha20Poly1305::open(key, seal, "station 2", reading)
     when is_open {

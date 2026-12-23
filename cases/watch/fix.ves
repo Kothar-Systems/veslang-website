@@ -13,16 +13,19 @@ type Light: record {
 
 turn_on(take port: Port) = Light {
     Log::info("light on")
+
     Light { port = port }
 }
 
 turn_off(take light: Light) = Port {
     Log::info("light off")
+
     light.port
 }
 
 read_pulse(change port: Port, sample: u8) = u8 {
     light = turn_on(port)
+
     when sample {
         0 -> ret 0
         _ -> sample

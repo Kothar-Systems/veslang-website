@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -133,6 +133,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> orders<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">Order</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Queue</span><span class="op">::</span><span class="fn">push</span><span class="op">(</span>orders<span class="op">,</span> <span class="type">Run</span><span class="op">(</span><span class="num">400</span><span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Queue</span><span class="op">::</span><span class="fn">push</span><span class="op">(</span>orders<span class="op">,</span> <span class="type">Stop</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Queue</span><span class="op">::</span><span class="fn">pop</span><span class="op">(</span>orders<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span><span class="type">Run</span><span class="op">(</span>speed<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> speed
 </span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span><span class="type">Stop</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span>
@@ -159,6 +160,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">highest</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> list<span class="op">:</span> <span class="op">[</span><span class="type">Reading</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> readings
 </span><span class="ln" style="--in: 4">    <span class="type">List</span><span class="op">::</span><span class="fn">sort</span><span class="op">(</span>list<span class="op">,</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="op">-&gt;</span> one<span class="op">.</span>level <span class="op">&gt;</span> two<span class="op">.</span>level<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    list<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">.</span>sensor
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -172,6 +174,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Map</span><span class="op">::</span><span class="fn">put</span><span class="op">(</span>levels<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">400</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Map</span><span class="op">::</span><span class="fn">put</span><span class="op">(</span>levels<span class="op">,</span> <span class="num">7</span><span class="op">,</span> <span class="num">250</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Map</span><span class="op">::</span><span class="fn">put</span><span class="op">(</span>levels<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">410</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Map</span><span class="op">::</span><span class="fn">find</span><span class="op">(</span>levels<span class="op">,</span> sensor<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>level<span class="op">)</span> <span class="op">-&gt;</span> level
 </span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="num">0</span>
@@ -222,6 +225,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="type">Text</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>line<span class="op">,</span> <span class="str">", battery "</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Text</span><span class="op">::</span><span class="fn">add_decimal</span><span class="op">(</span>line<span class="op">,</span> millivolts<span class="op">,</span> <span class="num">3</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Text</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>line<span class="op">,</span> <span class="str">" V"</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    line
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -235,7 +239,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

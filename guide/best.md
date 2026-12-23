@@ -45,7 +45,7 @@ If the water runs out halfway, that heater burns dry. With `heater = now.is_full
 
 A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. `too_far` plays a whole move, and the `check` lines do that each time you build:
 
-```ves stop=V1703:27
+```ves stop=V1703:29
 type Speed: i32 ? 0..1600
 
 next(speed: Speed, left: i32) = Speed {
@@ -60,8 +60,10 @@ next(speed: Speed, left: i32) = Speed {
 
 too_far(steps: i32) = i32 ? steps > 0 and steps < 5000 {
     var speed: Speed = 0
+
     for gone in 0..6000 {
         left: i32 = steps - gone
+
         when speed == 0 and left <= 0 {
             true -> ret 0 - left
             false -> speed = next(speed, left)
@@ -153,6 +155,7 @@ type Frame: dma [u8; 64] $ {
 fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
     token = DMA::start(channel, frame, ref usart.data, 5)
     head: u8 = frame[0]
+
     when wait token within 2000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
@@ -210,6 +213,7 @@ scale(level: Percent, full: u16) = u16 -> full * level
 ```ves
 loudest(levels: [u16; 8]) = usize {
     var best: usize = 0
+
     for at in 1..7 {
         when levels[at] > levels[best] {
             true -> best = at
@@ -225,9 +229,10 @@ check loudest([3, 9, 4, 1, 12, 5, 0, 2]) == 4
 
 Go one too far and it stops:
 
-```ves stop=V0504:4
+```ves stop=V0504:5
 loudest_of(levels: [u16; 8]) = usize {
     var best: usize = 0
+
     for at in 1..8 {
         when levels[at] > levels[best] {
             true -> best = at

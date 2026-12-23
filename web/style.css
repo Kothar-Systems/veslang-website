@@ -893,8 +893,24 @@ td:last-child {
     display: grid;
     grid-template-columns: repeat(5, max-content) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    column-gap: 26px;
     height: 100%;
+    margin: 0 0 26px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.pair > .tabs {
+    margin: 0;
+}
+
+.tabs::before {
+    content: "";
+    grid-row: 1;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
 }
 
 .tabs > input {
@@ -905,31 +921,65 @@ td:last-child {
 
 .tabs > label,
 .tab {
-    padding: 0 0 12px;
-    color: var(--dim);
+    grid-row: 1;
+    padding: 12px 22px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
 }
 
 .tabs > label {
     cursor: pointer;
 }
 
-.tabs > label:hover,
-.tabs > input:checked + label,
+.tabs > label:nth-of-type(1),
 .tab {
-    color: var(--ink);
+    grid-column: 1;
 }
 
-.tabs > input:checked + label {
-    text-decoration: underline;
-    text-decoration-color: var(--blue);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 7px;
+.tabs > label:nth-of-type(2) {
+    grid-column: 2;
+}
+
+.tabs > label:nth-of-type(3) {
+    grid-column: 3;
+}
+
+.tabs > label:nth-of-type(4) {
+    grid-column: 4;
+}
+
+.tabs > label:nth-of-type(5) {
+    grid-column: 5;
+}
+
+.tabs > label:hover {
+    color: var(--ink);
+    background: var(--raise);
+}
+
+.tabs > input:checked + label,
+.tab {
+    border-bottom-color: var(--panel);
+    background: var(--panel);
+    box-shadow: inset 0 2px 0 var(--blue);
+    color: var(--ink);
 }
 
 .tabs > input:focus-visible + label {
     outline: 2px solid var(--blue);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: -5px;
+    border-radius: 7px;
+}
+
+.tabs .code {
+    margin: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.tabs .notes {
+    padding: 22px 24px 22px 0;
 }
 
 /* Every pane fills the same cell, so the box keeps its height when the tab changes. */
@@ -1576,6 +1626,56 @@ b.builds {
     color: var(--ink);
 }
 
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px var(--gap);
+    margin: 36px 0 0;
+}
+
+.pairs h3 {
+    margin-bottom: 4px;
+}
+
+.pairs .line {
+    grid-template-columns: 148px minmax(0, 1fr);
+    min-height: 34px;
+}
+
+.pairs .line i {
+    width: max(6px, calc((100% - 110px) * var(--n)));
+}
+
+.more {
+    margin-top: 44px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.more summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    list-style: none;
+    font: 14px/1.55 var(--mono);
+    cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+    display: none;
+}
+
+.more summary::after {
+    content: "Open";
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-underline-offset: 5px;
+}
+
+.more[open] summary::after {
+    content: "Close";
+}
+
 .figures td,
 .figures th {
     padding: 13px 0 13px 20px;
@@ -1602,8 +1702,23 @@ b.builds {
     width: 17%;
 }
 
-.figures td.low {
-    color: var(--blue);
+/* Stars behind a figure read as a point, so these tables have a ground of their own. */
+.scroll:has(> .figures) {
+    margin-inline: -10px;
+    padding-inline: 10px;
+    background: var(--ground);
+}
+
+.best {
+    margin: -3px -8px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--blue);
+    color: var(--ground);
+}
+
+.best .unit {
+    color: inherit;
 }
 
 .unit {
@@ -2367,16 +2482,13 @@ b.builds {
         border: 0;
     }
 
-    .tabs {
-        column-gap: 18px;
-    }
-
-    .tabs > label {
-        padding: 12px 0 14px;
-    }
-
+    .tabs > label,
     .tab {
-        padding-top: 12px;
+        padding: 12px clamp(10px, 4vw, 18px);
+    }
+
+    .tabs .notes {
+        padding: 4px 16px 20px;
     }
 
     .ln {
@@ -2403,6 +2515,16 @@ b.builds {
     .line {
         grid-template-columns: minmax(0, 1fr);
         padding: 8px 0;
+    }
+
+    .pairs {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .pairs .line {
+        grid-template-columns: 124px minmax(0, 1fr);
+        padding: 0;
     }
 
     .line i {

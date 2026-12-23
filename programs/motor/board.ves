@@ -32,6 +32,7 @@ reactor Motor {
 
     on every 1ms {
         duty = Drive::step(state, target, encoder.steps)
+
         when duty {
             -1000..-1 -> {
                 GPIO::high(direction)

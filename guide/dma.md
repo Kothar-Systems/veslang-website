@@ -12,13 +12,14 @@ This C reads the last byte before DMA has written it.
 
 ## One transfer
 
-```ves mark=6,8,9
+```ves mark=6,9,10
 type Frame: dma [u8; 64] $ {
     region sram
 }
 
 fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
     token = DMA::start(channel, frame, ref usart.data, 5)
+
     when wait token within 2000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
@@ -40,6 +41,7 @@ type Frame: dma [u8; 64] $ {
 fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
     token = DMA::start(channel, frame, ref usart.data, 5)
     head: u8 = frame[0]
+
     when wait token within 2000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
@@ -51,11 +53,12 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
 
 `DMA::circular` fills a buffer over and over. Each time one half is full, a reaction runs with that half while DMA fills the other.
 
-```ves title=src/main.ves mark=26,29,33
+```ves title=src/main.ves mark=27,30,34
 start_usart(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = clamp(Clock::hertz(clock) / 115_200, u16)
     usart.control.receive = true
     usart.control.enable = true
+
     usart
 }
 
@@ -154,6 +157,7 @@ first_byte(
     take frame: Frame,
 ) = Maybe<u8> {
     token = DMA::start(channel, frame, ref usart.data, 5)
+
     when wait token within 2000 cycles {
         Done(bytes) -> {
             first = validate(bytes[0])

@@ -148,7 +148,14 @@ def steps(count, platform=""):
     return with_unit(number(count), "cycles" if platform in ("uno", "mega") else "instr.")
 
 
-def table_of(platforms, kinds, what=work, base="GCC -O2"):
+def figure_cell(text, is_best=False):
+    """A cell with a number, marked when it's the best of its row."""
+    inside = f'<span class="best">{text}</span>' if is_best else text
+
+    return f'<td class="num">{inside}</td>'
+
+
+def table_of(platforms, kinds, what=work, base="GCC -O2", mark_best=True):
     """Rows of platforms with the work or the bytes of each build against one build of the C."""
     out = ['<div class="scroll"><table class="figures"><tr><th>Platform</th>']
     out += [f'<th class="num">{label}</th>' for label, _, _ in kinds]
@@ -157,10 +164,16 @@ def table_of(platforms, kinds, what=work, base="GCC -O2"):
     for platform in platforms:
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
 
-        for _, language, mode in kinds:
-            have = pick(platform=platform, language=language, mode=mode)
-            text = times(ratio(platform, language, mode, what, base)) if have else ""
-            out.append(f'<td class="num">{text}</td>')
+        factors = [
+            ratio(platform, language, mode, what, base)
+            if pick(platform=platform, language=language, mode=mode) else None
+            for _, language, mode in kinds
+        ]
+        least = min(factor for factor in factors if factor is not None)
+
+        for factor in factors:
+            text = "" if factor is None else times(factor)
+            out.append(figure_cell(text, mark_best and text == times(least)))
 
         out.append("</tr>")
 
@@ -203,8 +216,7 @@ def size_table():
         out.append(f"<tr><td>{PLATFORMS[platform]}</td>")
 
         for total in sums:
-            low = " low" if total == min(sums) else ""
-            out.append(f'<td class="num{low}">{amount(total)}</td>')
+            out.append(figure_cell(amount(total), total == min(sums)))
 
         out.append("</tr>")
 
@@ -222,7 +234,7 @@ TIMED = [
 def time_table():
     """The time of one round of each job on this computer, in nanoseconds.
 
-    Every build within 5 percent of the fastest is marked, since two runs differ by more than that.
+    The fastest is marked. A row that lies within 5 percent is a tie and has no mark.
     """
     out = ['<div class="scroll"><table class="figures"><tr><th>One round of</th>']
     out += [f'<th class="num">{label}</th>' for label, _ in TIMED]
@@ -231,9 +243,12 @@ def time_table():
     for job, held in TIMES.items():
         out.append(f'<tr><td><a href="results/{job}.html">{JOBS[job][0]}</a></td>')
 
+        fastest = round(min(held.values()))
+
         for _, name in TIMED:
-            low = " low" if held[name] <= min(held.values()) * 1.05 else ""
-            out.append(f'<td class="num{low}">{with_unit(number(round(held[name])), "ns")}</td>')
+            spent = round(held[name])
+            text = with_unit(number(spent), "ns")
+            out.append(figure_cell(text, spent == fastest and not is_tie(job)))
 
         out.append("</tr>")
 
@@ -281,16 +296,18 @@ def since_table():
     return table_of(
         six_platforms(),
         [("First compiler", "Ves", "release"), ("Version 6", "Ves", "version 6")],
+        mark_best=False,
     )
 
 
-def bars(rows, unit):
-    """Rows of (label, note, value). The longest bar fills the space it has."""
-    most = max(value for _, _, value in rows)
+def bars(rows, unit, is_speed=False):
+    """Rows of (label, note, value). For a speed the least time gets the longest bar."""
+    values = [value for _, _, value in rows]
     out = ['<div class="bars">']
 
     for label, note, value in rows:
         kind = " ves" if label == "Ves" else ""
+        share = min(values) / value if is_speed else value / max(values)
 
         if unit == "bytes":
             text = amount(value)
@@ -299,7 +316,7 @@ def bars(rows, unit):
 
         out.append(
             f'<div class="line{kind}"><p>{label}<span>{note}</span></p>'
-            f'<div><i style="--n: {value / most:.4f}"></i><b>{text}</b></div></div>'
+            f'<div><i style="--n: {share:.4f}"></i><b>{text}</b></div></div>'
         )
 
     return "".join(out) + "</div>"
@@ -338,8 +355,8 @@ def job_table(job, what, say):
         out.append(f"<tr><td>{label}</td>")
 
         for value in values:
-            mark = ' class="num low"' if value == low else ' class="num"'
-            out.append(f"<td{mark}>{say(value, platform) if value is not None else ''}</td>")
+            text = "" if value is None else say(value, platform)
+            out.append(figure_cell(text, value == low))
 
         out.append("</tr>")
 
@@ -358,14 +375,73 @@ def source(job, ending, language):
     return f'<figure class="code"><pre tabindex="0"><code>{body}</code></pre></figure>'
 
 
+def name_build(name):
+    language, _, note = name.partition(" ")
+
+    return language, note
+
+
+def rank_times(job):
+    """The builds of a job with their whole nanoseconds, the fastest first."""
+    held = [(round(TIMES[job][name]), name) for _, name in TIMED]
+
+    return sorted(held, key=lambda build: build[0])
+
+
+def is_tie(job):
+    """Two runs differ by a few percent, so builds that lie within 5 percent have no winner."""
+    ranked = rank_times(job)
+
+    return ranked[-1][0] <= ranked[0][0] * 1.05
+
+
 def job_times(job):
-    held = []
+    held = [(*name_build(name), spent) for spent, name in rank_times(job)]
 
-    for _, name in TIMED:
-        language, _, note = name.partition(" ")
-        held.append((language, note, round(TIMES[job][name])))
+    return bars(held, "ns", is_speed=True)
 
-    return bars(sorted(held, key=lambda bar: bar[2]), "ns")
+
+PLACES = ["first", "second", "third", "fourth", "fifth", "sixth", "last"]
+
+
+def describe_place(job):
+    """Where Ves comes among the seven builds, and how far it is from the first."""
+    ranked = rank_times(job)
+
+    if is_tie(job):
+        return "All seven tie."
+
+    fastest, winner = ranked[0]
+    spent = next(time for time, name in ranked if name == "Ves")
+
+    if spent == fastest:
+        return "Ves is the fastest of the seven."
+
+    place = PLACES[sum(time < spent for time, _ in ranked)]
+    language, note = name_build(winner)
+    build = f"{language} from {note}" if language in ("C", "C++") else language
+    build = re.sub(r"(-O\d)", r"<code>\1</code>", build)
+
+    longer = f"{spent / fastest:.1f}"
+
+    return f"{build} is the fastest. Ves comes {place} of seven and takes {longer} times as long."
+
+
+def time_pairs():
+    """Ves and the fastest other build of each job, with a longer bar for a shorter time."""
+    out = ['<div class="pairs">']
+
+    for job in TIMES:
+        ranked = rank_times(job)
+        others = [(spent, name) for spent, name in ranked if name != "Ves"]
+        spent = next(time for time, name in ranked if name == "Ves")
+        least, rival = others[0]
+        language, note = name_build(rival)
+        rows = [("Ves", "", spent), (language, note if language in ("C", "C++") else "", least)]
+        out.append(f'<section><h3><a href="results/{job}.html">{JOBS[job][0]}</a></h3>')
+        out.append(bars(rows, "ns", is_speed=True) + "</section>")
+
+    return "".join(out) + "</div>"
 
 
 def job_page(job):
@@ -396,8 +472,9 @@ def job_page(job):
 <p class="say after">{age}{checked}</p>
 
 <h2>Time for one round</h2>
-<p class="say">On one core of a Ryzen 7 8845HS, the best of 15 turns, with other programs running. A
-second run gave times up to 44 % longer, so compare them with each other. Less is better.</p>
+<p class="say">{describe_place(job)} A longer bar is faster.</p>
+<p class="say">We timed them on one core of a Ryzen 7 8845HS and kept the best of 15 turns. Other
+programs were running, and a second run gave times up to 44 % longer.</p>
 {job_times(job)}
 
 <h2>Work for one round</h2>
@@ -510,8 +587,7 @@ def math_functions(titles=()):
         )
 
         for name in ("Ves", "C"):
-            low = " low" if wrong[name] == min(wrong.values()) else ""
-            out.append(f'<td class="num{low}">{number(wrong[name])}</td>')
+            out.append(figure_cell(number(wrong[name]), wrong[name] == min(wrong.values())))
 
         out.append("</tr>")
 
@@ -533,9 +609,8 @@ def math_work():
 
         for kind in kinds:
             row = here.get(kind)
-            mark = "num low" if row and work(row) == low else "num"
             text = steps(round(work(row))) if row else "no such function"
-            out.append(f'<td class="{mark}">{text}</td>')
+            out.append(figure_cell(text, bool(row) and work(row) == low))
 
         out.append("</tr>")
 
@@ -610,7 +685,7 @@ def angle_work():
     """The instructions of one call, for Ves and for C with and without a float unit."""
     held = [(*name.partition(", ")[::2], count) for name, count in ANGLE["instructions"].items()]
 
-    return bars(sorted(held, key=lambda bar: bar[2]), "instr.")
+    return bars(sorted(held, key=lambda bar: bar[2]), "instr.", is_speed=True)
 
 
 TEXTS = rows_of("number_text.json")
@@ -626,10 +701,7 @@ def text_work(numbers):
 
     for job in dict.fromkeys(row["job"] for row in rows):
         here = [row["instructions"] for row in rows if row["job"] == job]
-        cells = "".join(
-            f'<td class="num{" low" if count == min(here) else ""}">{steps(count)}</td>'
-            for count in here
-        )
+        cells = "".join(figure_cell(steps(count), count == min(here)) for count in here)
         name = re.sub(r"[fu]\d\d", lambda kind: f"<code>{kind.group()}</code>", job)
         out.append(f"<tr><td>{name.replace('text to', 'Text to')}</td>{cells}</tr>")
 

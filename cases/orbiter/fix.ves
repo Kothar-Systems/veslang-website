@@ -12,5 +12,6 @@ add_firing(
     file: Firing,
 ) = fixed32 of newton_second {
     impulse = clamp(file.impulse * ratio, fixed32 of newton_second)
+
     clamp(total + impulse, fixed32 of newton_second)
 }

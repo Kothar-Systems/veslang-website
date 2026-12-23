@@ -18,7 +18,7 @@ The crypto library is written in Ves alone. The types carry most of the rules, s
 
 ## Sealing a message
 
-`Counters` hands out numbers that are never used again, also after a power cut. `from_number` makes one into a nonce.
+`Counters` hands out numbers that are never used again, also after a power cut. `make_from_number` makes one into a nonce.
 
 ```ves
 use Crypto::ChaCha20Poly1305
@@ -30,9 +30,9 @@ seal_next(
     change counter: Counters::Counter,
     change message: secret [u8; ..64],
 ) = Maybe<ChaCha20Poly1305::Seal> {
-    when Counters::next(counter, (_) -> true) {
+    when Counters::take_next(counter, (_) -> true) {
         Some(number) -> {
-            nonce = Nonces::from_number([0, 0, 0, 1], number)
+            nonce = Nonces::make_from_number([0, 0, 0, 1], number)
             Some(ChaCha20Poly1305::seal(key, nonce, "station 1", message))
         }
         Nothing -> Nothing
@@ -57,7 +57,7 @@ seal_both(
     change first: secret [u8; ..64],
     change second: secret [u8; ..64],
 ) = none {
-    nonce = Nonces::from_number([0, 0, 0, 1], number)
+    nonce = Nonces::make_from_number([0, 0, 0, 1], number)
     _ = ChaCha20Poly1305::seal(key, nonce, "station 1", first)
     _ = ChaCha20Poly1305::seal(key, nonce, "station 1", second)
 }

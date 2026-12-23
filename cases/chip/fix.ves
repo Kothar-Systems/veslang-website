@@ -16,6 +16,7 @@ switch_on(take usart: USART in Off, clock: Clock) = USART in On {
     usart.baud = divisor(clock, 115_200)
     usart.control.receive = true
     usart.control.enable = true
+
     usart
 }
 
@@ -29,6 +30,7 @@ reactor Receiver {
     on start {
         usart = switch_on(usart, clock)
         token = DMA::start(channel, frame, ref usart.data, 64)
+
         frame = when wait token within 1_000_000 cycles {
             Done(bytes) -> {
                 last = validate(bytes[63])

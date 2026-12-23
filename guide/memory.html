@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -141,6 +141,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> sample <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> sample
@@ -192,16 +193,19 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">select</span><span class="op">(</span><span class="kw">take</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">Selected</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="type">Selected</span> <span class="op">{</span> chip_select <span class="op">=</span> chip_select <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">deselect</span><span class="op">(</span><span class="kw">take</span> selected<span class="op">:</span> <span class="type">Selected</span><span class="op">)</span> <span class="op">=</span> <span class="type">Pin</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>selected<span class="op">.</span>chip_select<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    selected<span class="op">.</span>chip_select
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">read_sensor</span><span class="op">(</span><span class="kw">change</span> bus<span class="op">:</span> <span class="type">SPI</span><span class="op">,</span> <span class="kw">change</span> chip_select<span class="op">:</span> <span class="type">Pin</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    selected <span class="op">=</span> <span class="fn">select</span><span class="op">(</span>chip_select<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="type">SPI</span><span class="op">::</span><span class="fn">transfer</span><span class="op">(</span>bus<span class="op">,</span> <span class="num">0x8F</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -249,6 +253,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 12">            <span class="op">(</span>part <span class="op">&gt;&gt;</span> <span class="num">1</span><span class="op">)</span> <span class="op">^</span> <span class="op">(</span><span class="op">(</span><span class="num">0</span> <span class="op">-%</span> <span class="op">(</span>part <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">&amp;</span> <span class="num">0xEDB8_8320</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    rest <span class="op">^</span> <span class="num">0xFFFF_FFFF</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -308,7 +313,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

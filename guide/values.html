@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -142,6 +142,7 @@ height="40"></a>
 <p>Assigning to a name without <code class="s">var</code> stops the build. So does assigning to a parameter that is only read:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">halve</span><span class="op">(</span>level<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    level <span class="op">=</span> level <span class="op">/</span> <span class="num">2</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    level
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 2.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0213">V0213</a>]: level is fixed, so it can't be assigned</span><span class="tl">help: write change before its name on line 1</span><span class="tl">help: write copy before its name on line 1</span></code></pre></div></figure>
@@ -154,6 +155,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">span</span><span class="op">(</span>window<span class="op">:</span> <span class="type">Window</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    gap <span class="op">=</span> window<span class="op">.</span>high <span class="op">-|</span> window<span class="op">.</span>low
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>gap<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
@@ -226,7 +228,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

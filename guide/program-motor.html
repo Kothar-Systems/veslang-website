@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -168,6 +168,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">ramp</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Speed</span><span class="op">,</span> to<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="type">Speed</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        step <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>to <span class="op">-</span> from<span class="op">,</span> <span class="type">Step</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="fn">clamp</span><span class="op">(</span>from <span class="op">+</span> step<span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
@@ -192,6 +193,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        state<span class="op">.</span>sum <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>state<span class="op">.</span>sum <span class="op">+</span> <span class="op">(</span>error <span class="op">*</span> <span class="num">4</span><span class="op">)</span><span class="op">,</span> <span class="type">Sum</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span><span class="op">(</span>error <span class="op">*</span> <span class="num">3</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>state<span class="op">.</span>sum <span class="op">/</span> <span class="num">64</span><span class="op">)</span><span class="op">,</span> <span class="type">Duty</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">note_stall</span><span class="op">(</span>state<span class="op">,</span> duty<span class="op">,</span> speed<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> state<span class="op">.</span>stalled <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> duty
@@ -202,6 +204,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">note_stall</span><span class="op">(</span><span class="kw">change</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> duty<span class="op">:</span> <span class="type">Duty</span><span class="op">,</span> speed<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        is_stuck <span class="op">=</span> <span class="fn">size</span><span class="op">(</span>duty<span class="op">)</span> <span class="op">&gt;</span> <span class="num">600</span> <span class="kw">and</span> speed <span class="op">==</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span>is_stuck<span class="op">,</span> state<span class="op">.</span>slow<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">0</span><span class="op">..</span><span class="num">499</span><span class="op">)</span> <span class="op">-&gt;</span> state<span class="op">.</span>slow <span class="op">=</span> state<span class="op">.</span>slow <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="num">500</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
@@ -251,6 +254,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        duty <span class="op">=</span> <span class="type">Drive</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>state<span class="op">,</span> target<span class="op">,</span> encoder<span class="op">.</span>steps<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> duty <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="op">-</span><span class="num">1000</span><span class="op">..</span><span class="op">-</span><span class="num">1</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>direction<span class="op">)</span>
@@ -299,6 +303,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">pushed</span><span class="op">(</span>velocity<span class="op">:</span> <span class="type">Velocity</span><span class="op">,</span> duty<span class="op">:</span> <span class="type">Drive</span><span class="op">::</span><span class="type">Duty</span><span class="op">,</span> time<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">Velocity</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    force<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="op">(</span>duty <span class="op">*</span> <span class="num">128</span><span class="op">)</span> <span class="op">-</span> velocity
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> time <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">2999</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span>velocity <span class="op">+</span> <span class="op">(</span>force <span class="op">/</span> <span class="num">64</span><span class="op">)</span><span class="op">,</span> <span class="type">Velocity</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="num">0</span>
@@ -317,11 +322,13 @@ height="40"></a>
 </span><span class="ln" style="--in: 12">            velocity <span class="op">=</span> <span class="fn">pushed</span><span class="op">(</span>velocity<span class="op">,</span> duty<span class="op">,</span> now<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            position <span class="op">=</span> position <span class="op">+%</span> velocity
 </span><span class="ln" style="--in: 12">            speed<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> velocity <span class="op">/</span> <span class="num">256</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 12">            <span class="kw">when</span> now <span class="op">%</span> <span class="num">500</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                <span class="num">499</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{now}</span><span class="str"> ms, duty </span><span class="hole">{duty}</span><span class="str">, speed </span><span class="hole">{speed}</span><span class="str">"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="kw">none</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"stalled </span><span class="hole">{state.stalled}</span><span class="str">"</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
@@ -345,7 +352,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

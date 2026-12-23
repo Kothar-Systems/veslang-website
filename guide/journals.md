@@ -9,6 +9,7 @@ type Speed: u16 ? 0..4000
 type Settings: journal in flash version 2 {
     gain: fraction16 = 0.5
     limit: Speed = 2000
+
     migrate from 1 {
         limit = clamp(old.limit * 40, Speed)
     }

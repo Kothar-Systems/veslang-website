@@ -14,7 +14,7 @@
 <link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="../web/style.css?v=fae64251">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -149,6 +149,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> last<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u16</span><span class="op">,</span> <span class="num">3</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">501</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">4095</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="type">Filter</span><span class="op">::</span><span class="fn">median</span><span class="op">(</span>last<span class="op">,</span> <span class="num">503</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -176,6 +177,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">settles</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> loop<span class="op">:</span> <span class="type">PID</span><span class="op">::</span><span class="type">Loop</span><span class="op">&lt;</span><span class="type">Power</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>gains<span class="op">,</span> <span class="num">10ms</span><span class="op">,</span> <span class="type">Power</span><span class="op">::</span>low<span class="op">,</span> <span class="type">Power</span><span class="op">::</span>high<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> speed<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">300</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        power <span class="op">=</span> <span class="type">PID</span><span class="op">::</span><span class="fn">step</span><span class="op">(</span>loop<span class="op">,</span> wanted<span class="op">,</span> speed<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        speed <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>speed <span class="op">+</span> <span class="op">(</span><span class="op">(</span>power <span class="op">-</span> speed<span class="op">)</span> <span class="op">/</span> <span class="num">8</span><span class="op">)</span><span class="op">,</span> <span class="type">Speed</span><span class="op">)</span>
@@ -211,7 +213,12 @@ height="40"></a>
 <h2 id="dates"><a href="#dates">Dates</a></h2>
 <p><code class="s">Date</code> turns seconds since 1970 into a date and back, for the years 1970 to 2099, in UTC:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">landing<span class="op">:</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">=</span> <span class="type">Date</span><span class="op">::</span><span class="type">Moment</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    year <span class="op">=</span> <span class="num">2021</span><span class="op">,</span> month <span class="op">=</span> <span class="num">2</span><span class="op">,</span> day <span class="op">=</span> <span class="num">18</span><span class="op">,</span> hour <span class="op">=</span> <span class="num">20</span><span class="op">,</span> minute <span class="op">=</span> <span class="num">55</span><span class="op">,</span> second <span class="op">=</span> <span class="num">0</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    year <span class="op">=</span> <span class="num">2021</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    month <span class="op">=</span> <span class="num">2</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    day <span class="op">=</span> <span class="num">18</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    hour <span class="op">=</span> <span class="num">20</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    minute <span class="op">=</span> <span class="num">55</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    second <span class="op">=</span> <span class="num">0</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="type">Date</span><span class="op">::</span><span class="fn">from_seconds</span><span class="op">(</span><span class="num">1_613_681_700</span><span class="op">)</span> <span class="op">==</span> landing
@@ -225,7 +232,7 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=e7d16361" defer></script>
+<script src="../web/guide.js?v=3ad6c512" data-index="../web/search.js?v=52d7e93b" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

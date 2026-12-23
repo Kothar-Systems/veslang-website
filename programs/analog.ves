@@ -23,6 +23,7 @@ module Sensors::Analog {
     convert(change adc: ADC in On, channel: Channel) = Waited<untrusted u16> {
         adc.sequence = channel
         adc.control.start = true
+
         when wait adc.status.done within 200 cycles {
             Done(_) -> Done(adc.data)
             Late -> Late

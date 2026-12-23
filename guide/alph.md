@@ -54,6 +54,7 @@ carry(
 ) = none {
     var line: Bounded<u8, 32> = Bounded()
     _ = Link::transmit(from, now, line)
+
     for byte in line {
         when Link::receive(to, byte, now) {
             Message -> {
@@ -77,6 +78,7 @@ reactor Main {
         Link::open(arm, 2, 3, pace, 0)
         _ = Link::send(rover, "raise the arm")
         _ = Link::send(rover, "close the grip")
+
         for now in 1..100 {
             carry(rover, arm, out, now)
             carry(arm, rover, out, now)
@@ -145,6 +147,7 @@ reactor Main {
         }
 
         now = wrap(Linux::time_now() / 1_000_000, u32)
+
         when is_greeted {
             true -> none
             false -> is_greeted = MQTT::begin(client, MQTT::card("rover"), now)
@@ -152,6 +155,7 @@ reactor Main {
 
         var bytes: Bounded<u8, 512> = Bounded()
         _ = Net::read(stream, bytes)
+
         for byte in bytes {
             when MQTT::receive(client, byte, now) {
                 Message -> {
@@ -163,6 +167,7 @@ reactor Main {
         }
 
         var line: Bounded<u8, 256> = Bounded()
+
         when Net::is_free(stream) and MQTT::transmit(client, now, line) {
             true -> {
                 _ = Net::write(stream, line)
@@ -191,10 +196,12 @@ use Alph::HTTP
 
 answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
     var page: Bounded<u8, 1024> = Bounded()
+
     _ = when question.path == "/" {
         true -> HTTP::answer(page, question, Fine, "text/html", "<h1>Hello from a board</h1>")
         false -> HTTP::answer(page, question, NotFound, "text/plain", "no such page")
     }
+
     page
 }
 ```

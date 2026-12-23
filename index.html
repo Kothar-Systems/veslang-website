@@ -14,7 +14,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="web/style.css?v=fae64251">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -182,6 +182,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 8">        last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>frame<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 12">            <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
@@ -198,6 +199,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        usart <span class="op">=</span> <span class="fn">switch_on</span><span class="op">(</span>usart<span class="op">,</span> clock<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">64</span><span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        frame <span class="op">=</span> <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">1_000_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 16">                last <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">63</span><span class="op">]</span><span class="op">)</span>
@@ -264,6 +266,7 @@ Orbiter</a>.</p>
 </span><span class="ln" style="--in: 4">    file<span class="op">:</span> <span class="type">Firing</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    impulse <span class="op">=</span> <span class="fn">clamp</span><span class="op">(</span>file<span class="op">.</span>impulse <span class="op">*</span> ratio<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">+</span> impulse<span class="op">,</span> <span class="type">fixed32</span> <span class="kw">of</span> newton_second<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Past 32,767 both the conversion and the sum stop there, with no message.</b></div></figure></div></div></div>
@@ -301,6 +304,7 @@ in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </span><span class="ln" style="--in: 4">    claimed<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u16</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    size <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>claimed<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln hit" style="--in: 4">    <span class="kw">when</span> size <span class="op">&lt;=</span> <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> message<span class="op">[</span><span class="num">0</span><span class="op">..</span><span class="op">(</span>size <span class="op">-</span> <span class="num">1</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
@@ -349,6 +353,7 @@ after you used an app. They don't say why.</p>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">read_pulse</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">Port</span><span class="op">,</span> sample<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    light <span class="op">=</span> <span class="fn">turn_on</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> sample <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> sample

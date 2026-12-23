@@ -8,7 +8,7 @@ seal_both(
     change first: secret [u8; ..64],
     change second: secret [u8; ..64],
 ) = none {
-    nonce = Nonces::from_number([0, 0, 0, 1], number)
+    nonce = Nonces::make_from_number([0, 0, 0, 1], number)
     _ = ChaCha20Poly1305::seal(key, nonce, "station 1", first)
     _ = ChaCha20Poly1305::seal(key, nonce, "station 1", second)
 }

@@ -104,10 +104,8 @@ held: u8 = tally +| 10
 
 A result that may wrap can't go into a wider type, because the wrap would come too early:
 
-```ves stop=V0507:2
-total(count: u8) = u16 {
-    count +% 200
-}
+```ves stop=V0507:1
+total(count: u8) = u16 -> count +% 200
 ```
 
 Write `count + 200` to keep every bit, or `(count +% 200) as u16` if you want the wrap at 8 bits.

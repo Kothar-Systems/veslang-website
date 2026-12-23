@@ -56,7 +56,7 @@ Frames, devices, pins and DMA channels are linear. They can't be copied. Each pa
 
 Your own types can be linear, with a function that runs when a path ends still holding one. A chip select line is the usual case: it goes low before a transfer and must go high after it, on every path the code can take.
 
-```ves mark=4,5,19
+```ves mark=4,5,21
 type Selected: record {
     chip_select: Pin
 } $ {
@@ -66,16 +66,19 @@ type Selected: record {
 
 select(take chip_select: Pin) = Selected {
     GPIO::low(chip_select)
+
     Selected { chip_select = chip_select }
 }
 
 deselect(take selected: Selected) = Pin {
     GPIO::high(selected.chip_select)
+
     selected.chip_select
 }
 
 read_sensor(change bus: SPI, change chip_select: Pin) = u16 {
     selected = select(chip_select)
+
     SPI::transfer(bus, 0x8F)
 }
 ```
@@ -140,6 +143,7 @@ image_sum(bytes: untrusted [u8; ..0x3_0000]) = untrusted u32 {
             (part >> 1) ^ ((0 -% (part & 1)) & 0xEDB8_8320)
         }
     }
+
     rest ^ 0xFFFF_FFFF
 }
 

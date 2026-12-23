@@ -19,6 +19,7 @@ first_speed() = u16 {
     var orders: Bounded<Order, 4> = Bounded()
     _ = Queue::push(orders, Run(400))
     _ = Queue::push(orders, Stop)
+
     when Queue::pop(orders) {
         Some(Run(speed)) -> speed
         Some(Stop) -> 0
@@ -50,6 +51,7 @@ readings: [Reading; 3] = [
 highest() = u8 {
     var list: [Reading; 3] = readings
     List::sort(list, (one, two) -> one.level > two.level)
+
     list[0].sensor
 }
 
@@ -68,6 +70,7 @@ level_of(sensor: u8) = u16 {
     _ = Map::put(levels, 3, 400)
     _ = Map::put(levels, 7, 250)
     _ = Map::put(levels, 3, 410)
+
     when Map::find(levels, sensor) {
         Some(level) -> level
         Nothing -> 0
@@ -133,6 +136,7 @@ answer(speed: Speed, millivolts: i64) = Bounded<u8, 64> {
     Text::add(line, ", battery ")
     Text::add_decimal(line, millivolts, 3)
     Text::add(line, " V")
+
     line
 }
 

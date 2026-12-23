@@ -88,6 +88,7 @@ Comparing two tags byte by byte and stopping at the first difference tells an at
 ```ves
 tags_match(expected: secret [u8; 16], given: [u8; 16]) = secret bool {
     difference = reduce(zip(expected, given), 0, (total, (wanted, got)) -> total | (wanted ^ got))
+
     difference == 0
 }
 

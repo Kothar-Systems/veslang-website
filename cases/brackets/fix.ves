@@ -5,10 +5,12 @@ skip(message: [u8; ..65535]) = usize {
             0x5D -> open -| 1
             _ -> open
         }
+
         when now {
             0 -> ret at + 1
             _ -> now
         }
     }
+
     length(message)
 }

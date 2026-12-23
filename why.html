@@ -14,7 +14,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
-<link rel="stylesheet" href="web/style.css?v=bdd0a683">
+<link rel="stylesheet" href="web/style.css?v=fae64251">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -248,11 +248,13 @@ stack. Whoever sends the message decides how much.</p>
 </span><span class="ln" style="--in: 12">            <span class="num">0x5D</span> <span class="op">-&gt;</span> open <span class="op">-|</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> open
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">when</span> now <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="kw">ret</span> at <span class="op">+</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> now
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">length</span><span class="op">(</span>message<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds, and gives the same answer. A loop uses the same stack for one bracket or 65,535.</b></div></figure></div></div></div>
@@ -287,12 +289,14 @@ guess the key one letter at a time.</p>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="kw">false</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">true</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It won't build. The time would give the key away.</b><pre><code><span class="tl bad">error[V1102]: this branches on a secret</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    wrong <span class="op">=</span> <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> found<span class="op">:</span> <span class="kw">secret</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        found <span class="op">|</span> <span class="op">(</span>one <span class="op">^</span> two<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">declassify</span><span class="op">(</span>wrong <span class="op">==</span> <span class="num">0</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. It always looks at all eight letters.</b></div></figure></div></div></div>
@@ -443,6 +447,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>led<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>led<span class="op">)</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        lit <span class="op">=</span> <span class="kw">not</span> lit
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
@@ -458,15 +463,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </div>
 
 <div class="pane pair">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">32</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln">stream_ring<span class="op">:</span> <span class="type">Ring</span> <span class="mark">$</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
-</span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
@@ -521,6 +518,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">start_random</span><span class="op">(</span><span class="kw">take</span> device<span class="op">:</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">Off</span><span class="op">)</span> <span class="op">=</span> <span class="type">Random</span> <span class="kw">in</span> <span class="type">On</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    device<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    device
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>

@@ -8,6 +8,7 @@ replay(change button: Button::State, change at: u32, length: u16, is_down: bool)
     for _ in 1..length {
         event = Button::read(button, is_down)
         at = at +% 1
+
         when event {
             Button::Quiet -> none
             Button::Short -> Log::info("{at} short")
