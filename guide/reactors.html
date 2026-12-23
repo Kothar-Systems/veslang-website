@@ -393,7 +393,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="raw-interrupts"><a href="#raw-interrupts">Raw interrupts</a></h2>
-<p>A raw interrupt runs outside the schedule, for timing too tight for a reactor. It may touch only atomic values, the devices it owns and <code class="s">send</code>.</p>
+<p>A raw interrupt runs outside the schedule, for timing too tight for a reactor. It owns nothing and has no ports, and it may touch only atomic values and <code class="s">Log</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">pulses<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln">tach_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pa0 <span class="mark">$</span> <span class="op">{</span>
@@ -407,13 +407,13 @@
 </span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The build turns the line on at boot, and it clears the edge each time the interrupt runs. <code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>
+<p>The build turns the line on at boot, and it clears the edge each time the interrupt runs. <code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>. To work with a device, let a reaction read what the interrupt counted.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>
 <a class="next" href="dma.html"><span>Next</span>DMA</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=59bb2d30" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
 <script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>

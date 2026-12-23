@@ -16,8 +16,9 @@ sbcl --script site.lisp
 xdg-open index.html
 ```
 
-`sbcl --script site.lisp tools/check` runs a check instead. Each file in `tools/`, `cases/` and
-`bench/` that has a function `main` runs this way. A push to `main` goes live.
+`sbcl --script site.lisp tests/run` tries the pages in Chromium, whose program `CHROMIUM` names. Each
+file in `tests/`, `tools/`, `cases/` and `bench/` that has a function `main` runs this way. A push to
+`main` goes live.
 
 ## Licences
 

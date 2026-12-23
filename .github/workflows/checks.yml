@@ -14,19 +14,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: get SBCL and Quicklisp
-        run: |
-          sudo apt-get update --quiet
-          sudo apt-get install --quiet --yes sbcl
-          curl --silent --show-error --fail --output quicklisp.lisp https://beta.quicklisp.org/quicklisp.lisp
-          echo "4a7a5c2aebe0716417047854267397e24a44d0cce096127411e9ce9ccfeb2c17  quicklisp.lisp" | sha256sum --check
-          sbcl --non-interactive --load quicklisp.lisp --eval '(quicklisp-quickstart:install)'
-          rm quicklisp.lisp
+      - uses: ./.github/actions/lisp
       - name: the built pages match their sources
         run: |
           sbcl --script site.lisp
           git add -A
           git diff --cached --stat --exit-code
+      - name: every Lisp file loads
+        run: sbcl --script site.lisp tools/load
       - name: every listing follows the grammar
         run: sbcl --script site.lisp tools/check
       - name: every link leads to something
@@ -37,14 +32,8 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: tests/browser
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium-headless-shell
-      - run: npm test
+      - uses: ./.github/actions/lisp
+      - name: the pages work in Chromium
+        run: sbcl --script site.lisp tests/run

@@ -42,6 +42,42 @@ reactor Sink {
 }
 
 connect Source.levels -> Sink.levels
+=== It owns nothing and has no ports, and it may touch only atomic values and `Log`.
+builds
+pulses: atomic u32 = 0
+
+tach_pin: Pin = pa0 $ {
+    input
+    interrupt tach rising
+}
+
+interrupt tach {
+    Atomic::add(pulses, 1)
+    Log::info("a pulse")
+}
+=== To work with a device, let a reaction read what the interrupt counted.
+builds
+pulses: atomic u32 = 0
+
+tach_pin: Pin = pa0 $ {
+    input
+    interrupt tach rising
+}
+
+interrupt tach {
+    Atomic::add(pulses, 1)
+}
+
+reactor Lamp {
+    owns led: Pin = Board::led
+
+    on every 100ms {
+        when Atomic::swap(pulses, 0) {
+            0 -> GPIO::low(led)
+            _ -> GPIO::high(led)
+        }
+    }
+}
 === A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).
 stops V1502
 var count: u8 = 0

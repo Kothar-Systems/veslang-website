@@ -3,8 +3,8 @@
 (defpackage #:ves-website/bench/link-script
   (:use #:common-lisp)
   (:import-from #:ves-website/bench/platforms #:is-avr #:is-board #:platform-memory)
+  (:import-from #:ves-website/bench/templates #:fill-template)
   (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/texts #:fill-template)
   (:export #:make-link-script))
 
 (in-package #:ves-website/bench/link-script)

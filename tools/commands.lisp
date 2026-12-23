@@ -2,7 +2,7 @@
 
 (defpackage #:ves-website/tools/commands
   (:use #:common-lisp)
-  (:export #:run-command #:run-or-stop #:with-work-folder #:write-word))
+  (:export #:make-work-folder #:run-command #:run-or-stop #:with-work-folder #:write-word))
 
 (in-package #:ves-website/tools/commands)
 

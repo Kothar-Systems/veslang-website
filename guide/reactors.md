@@ -265,7 +265,7 @@ reactor Reporter {
 
 ## Raw interrupts
 
-A raw interrupt runs outside the schedule, for timing too tight for a reactor. It may touch only atomic values, the devices it owns and `send`.
+A raw interrupt runs outside the schedule, for timing too tight for a reactor. It owns nothing and has no ports, and it may touch only atomic values and `Log`.
 
 ```ves
 pulses: atomic u32 = 0
@@ -282,4 +282,4 @@ interrupt tach {
 }
 ```
 
-The build turns the line on at boot, and it clears the edge each time the interrupt runs. `atomic` is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).
+The build turns the line on at boot, and it clears the edge each time the interrupt runs. `atomic` is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502). To work with a device, let a reaction read what the interrupt counted.

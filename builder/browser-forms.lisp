@@ -2,7 +2,9 @@
 
 (defpackage #:ves-website/builder/browser-forms
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/files #:locate #:read-text))
+  (:import-from #:ves-website/builder/files #:locate #:read-text)
+  (:export #:add-class #:do-each #:find-by-id #:has-class #:listen #:make-watcher #:read-shader
+           #:remove-class #:select #:select-all #:share #:toggle-class))
 
 (in-package #:ves-website/builder/browser-forms)
 

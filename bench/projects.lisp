@@ -2,8 +2,9 @@
 
 (defpackage #:ves-website/bench/projects
   (:use #:common-lisp)
+  (:import-from #:ves-website/bench/templates #:fill-template)
   (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/texts #:fill-template #:replace-text)
+  (:import-from #:ves-website/builder/texts #:replace-text)
   (:import-from #:ves-website/tools/commands #:run-command #:run-or-stop)
   (:import-from #:ves-website/tools/ves-projects #:find-compiler #:write-project)
   (:export #:*arm-emulator* #:build-program #:build-target-project #:count-instructions
