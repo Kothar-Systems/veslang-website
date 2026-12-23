@@ -7,8 +7,8 @@ one gave the right answer.</p>
 <a href="#code">See the code</a></p>
 
 <h2 id="speed">Speed on a PC</h2>
-<p class="say">Ves beside the fastest of the other six builds, on one core of a Ryzen 7 8845HS. A longer bar is
-faster, and the number is the time of one round. Over all twelve, Ves takes {{time-mean-best}} times as long as the fastest,
+<p class="say">Ves beside the fastest of the other six builds, on one core of a Ryzen 7 8845HS. Each bar is the
+time of one round, so shorter is faster. Over all twelve, Ves takes {{time-mean-best}} times as long as the fastest,
 and {{time-mean}} times as long as GCC at <code>-O2</code>. We're still behind C.</p>
 {{time-pairs}}
 <details class="more">
@@ -43,18 +43,18 @@ sums in 64 bits on every chip. Version 6 uses the registers the chip has.</p>
 
 <h2 id="build">Build time</h2>
 <p class="say">Processor time to build all twelve programs for x86-64, on 23 December 2026. Ves checks every function in its time, and it writes the image itself, with no assembler and
-no linker. A longer bar is faster.</p>
+no linker. Shorter is faster.</p>
 {{build-time}}
 
 <h2 id="compiler">The size of the compiler</h2>
 <p class="say">The Ves number is the compiler with its whole library, for every target it has. The GCC
 number is its C and C++ compilers, driver, assembler and linker for Arm alone. The Rust number is
-<code>rustc</code> with the LLVM it ships with. Here a shorter bar is better.</p>
+<code>rustc</code> with the LLVM it ships with. Shorter is smaller.</p>
 {{compiler-size}}
 
 <h2 id="hello">A program that prints one line</h2>
 <p class="say">On x86-64 Linux, with whatever each language needs to run already inside the file. You can
-make C this small too, if you throw out its library and write the start-up code yourself. A shorter bar is better here too.</p>
+make C this small too, if you throw out its library and write the start-up code yourself. Shorter is smaller here too.</p>
 {{hello-size}}
 
 <h2 id="code">The programs</h2>

@@ -80,14 +80,14 @@ def make_time_table():
 
 
 def make_time_pair(job):
-    """Ves and the fastest other build, with a longer bar for a shorter time."""
+    """Ves and the fastest other build."""
     ranked = rank_times(job)
     rival_time, rival = next(row for row in ranked if row[1] != "Ves")
     language, compiler = split_build(rival)
     note = compiler if language in ("C", "C++") else ""
 
     rows = [("Ves", "", find_ves_time(ranked)), (language, note, rival_time)]
-    bars = make_bars(rows, "ns", is_speed=True)
+    bars = make_bars(rows, "ns")
 
     return f"<section><h3>{link_job(job)}</h3>{bars}</section>"
 
@@ -99,4 +99,4 @@ def make_time_pairs():
 def make_job_times(job):
     rows = [(*split_build(build), time) for time, build in rank_times(job)]
 
-    return make_bars(rows, "ns", is_speed=True)
+    return make_bars(rows, "ns")

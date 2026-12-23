@@ -25,7 +25,7 @@ def make_build_time_bars():
         ("Rust", "opt-level=3", BUILD_TIMES["Rust opt-level=3"]),
     ]
 
-    return make_bars(sorted(bars, key=lambda bar: bar[2]), "s", is_speed=True)
+    return make_bars(sorted(bars, key=lambda bar: bar[2]), "s")
 
 
 def format_compiler_megabytes():

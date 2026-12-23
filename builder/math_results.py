@@ -174,7 +174,7 @@ def make_angle_bars():
         language, _, float_unit = build.partition(", ")
         bars.append((language, float_unit, count))
 
-    return make_bars(bars, "instr.", is_speed=True)
+    return make_bars(bars, "instr.")
 
 
 def make_text_row(job, rows):

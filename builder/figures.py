@@ -71,18 +71,11 @@ def make_bar(label, note, text, share):
     )
 
 
-def make_bars(rows, unit, is_speed=False):
-    """Rows of (label, note, value). For a speed the least time gets the longest bar."""
-    values = [value for _, _, value in rows]
-    least = min(values)
-    most = max(values)
+def make_bars(rows, unit):
+    """Rows of (label, note, value). A bar is as long as its value."""
+    most = max(value for _, _, value in rows)
     bars = [
-        make_bar(
-            label,
-            note,
-            format_measure(value, unit),
-            least / value if is_speed else value / most,
-        )
+        make_bar(label, note, format_measure(value, unit), value / most)
         for label, note, value in rows
     ]
 

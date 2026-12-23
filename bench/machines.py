@@ -13,6 +13,9 @@ CYCLES = os.environ.get("CYCLES", "")
 STEP = os.environ.get("STEP", "")
 LIMIT = float(os.environ.get("LIMIT", "10"))  # seconds
 
+# The time of a board follows its instructions, so each run waits as long for the serial port.
+STEADY_CLOCK = ["-icount", "shift=0"]
+
 
 def make_emulator_command(platform, image, note=None):
     machine = PLATFORMS[platform]["machine"]
@@ -22,7 +25,9 @@ def make_emulator_command(platform, image, note=None):
 
     plugin = ["-plugin", f"{COUNTER},out={note}"] if note else []
 
-    return [*machine, *plugin, "-bios" if is_avr(platform) else "-kernel", image]
+    image_option = "-bios" if is_avr(platform) else "-kernel"
+
+    return [*machine, *STEADY_CLOCK, *plugin, image_option, image]
 
 
 def run_in_emulator(platform, image, note=None):
