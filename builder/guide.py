@@ -12,38 +12,53 @@ from builder.functions import make_call_chapters
 from builder.library import make_directory
 from builder.listings import TODAY, make_listing, read_program
 from builder.paths import ROOT
+from builder.practice import make_question
 from builder.words import make_slug, mark_code, read_options
+
+
+def find_verdict(source):
+    key = hashlib.sha1(source.rstrip("\n").encode()).hexdigest()[:12]
+
+    return TODAY.get(key, {})
+
+
+def make_guide_listing(language, options, source, up):
+    whole = source
+
+    if "run" in options:
+        source = (ROOT / "programs" / options["run"] / "output.txt").read_text()
+
+    if "file" in options:
+        source = read_program(options["file"], options.get("lines"))
+        whole = read_program(options["file"])
+
+    return make_listing(
+        language, source, options.get("title", ""), options.get("mark", ""),
+        options.get("stop", ""), up, level=options.get("level", ""), today=find_verdict(whole),
+    )
 
 
 def take_fences(text, up):
     """Replaces each fence with a mark and gives the listings that take their place."""
     held = []
+    asked = []
 
     def hold(match):
-        words = match.group(1).split(" ", 1)
+        language, _, words = match.group(1).partition(" ")
+        source = match.group(2)
 
-        if words[0] == "case":
-            held.append(make_case(words[1]))
+        if words.split(" ")[0] == "ask":
+            asked.append(source)
 
-            return f"\n\nHELD{len(held) - 1}HELD\n\n"
+            return ""
 
-        opts = read_options(words[1]) if len(words) > 1 else {}
-        source = whole = match.group(2)
-
-        if "run" in opts:
-            source = (ROOT / "programs" / opts["run"] / "output.txt").read_text()
-
-        if "file" in opts:
-            source = read_program(opts["file"], opts.get("lines"))
-            whole = read_program(opts["file"])
-
-        key = hashlib.sha1(whole.rstrip("\n").encode()).hexdigest()[:12]
-        held.append(
-            make_listing(
-                words[0], source, opts.get("title", ""), opts.get("mark", ""),
-                opts.get("stop", ""), up, level=opts.get("level", ""), today=TODAY.get(key),
-            )
-        )
+        if language == "answer":
+            question = asked.pop()
+            held.append(make_question(question, find_verdict(question), source.strip()))
+        elif language == "case":
+            held.append(make_case(words))
+        else:
+            held.append(make_guide_listing(language, read_options(words), source, up))
 
         return f"\n\nHELD{len(held) - 1}HELD\n\n"
 
@@ -101,27 +116,29 @@ def read_contents():
     return groups
 
 
+def make_side_item(chapter, current):
+    """The link to a chapter, with its sections under it where the reader is in it."""
+    here = chapter["name"] == current
+    attr = ' aria-current="page"' if here else ""
+    item = f'<li><a href="{chapter["name"]}.html"{attr}>{chapter["title"]}</a>'
+
+    if here and chapter["parts"] and chapter["name"] != "errors":
+        subs = "".join(
+            f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in chapter["parts"]
+        )
+        item += f"\n<ul>{subs}</ul>"
+
+    return item + "</li>"
+
+
 def make_side(groups, current):
+    """The contents, with only the part open that the reader is in."""
     out = []
 
     for group, chapters in groups:
-        label = f"in-{make_slug(group)}"
-        out.append(f'<p id="{label}">{group}</p>\n<ul aria-labelledby="{label}">')
-
-        for one in chapters:
-            here = one["name"] == current
-            attr = ' aria-current="page"' if here else ""
-            item = f'<li><a href="{one["name"]}.html"{attr}>{one["title"]}</a>'
-
-            if here and one["parts"] and one["name"] != "errors":
-                subs = "".join(
-                    f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in one["parts"]
-                )
-                item += f"\n<ul>{subs}</ul>"
-
-            out.append(item + "</li>")
-
-        out.append("</ul>")
+        is_open = " open" if any(one["name"] == current for one in chapters) else ""
+        items = "\n".join(make_side_item(one, current) for one in chapters)
+        out.append(f"<details{is_open}><summary>{group}</summary>\n<ul>{items}</ul></details>")
 
     return "\n".join(out)
 
@@ -138,7 +155,7 @@ def make_turn(kind, one):
     )
 
 
-GUIDE_SCRIPTS = ("guide.js", "find.js", "copy.js")
+GUIDE_SCRIPTS = ("guide.js", "copy.js")
 
 
 def write_guide(groups):
@@ -150,11 +167,6 @@ def write_guide(groups):
         nav = make_side(groups, one["name"])
         body = f"""<div class="book wrap">
 <aside class="side">
-<div class="find">
-<label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Search" autocomplete="off">
-<ol id="found" hidden></ol>
-</div>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">

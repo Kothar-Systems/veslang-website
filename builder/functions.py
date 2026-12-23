@@ -11,7 +11,7 @@ BOOKS = read_json(DATA / "functions.json")
 
 def find_name(signature):
     """The name that an entry declares: of a type, a function or a value."""
-    return re.match(r"(?:type )?([\w:]+)", signature).group(1)
+    return re.match(r"(?:type )?([\w:]+)", signature).group(1).rstrip(":")
 
 
 def make_entry(module, signature, words):
@@ -89,13 +89,21 @@ def make_call_chapters():
 
 
 def make_rows(book):
-    """One row of the search for each module, with the names of its calls."""
+    """One row of the search for each module and for each of its calls."""
     rows = []
 
     for module in book["modules"]:
-        names = dict.fromkeys(find_name(signature) for signature, _ in module["entries"])
-        link = f"{book['slug']}.html#{make_slug(name_module(module))}"
-        rows.append([book["title"], name_module(module), link,
-                     f"{module['about']} {' '.join(names)}", ""])
+        name = name_module(module)
+        link = f"guide/{book['slug']}.html#{make_slug(name)}"
+        rows.append(["module", book["title"], name, link, module["about"], ""])
+        told = set()
+
+        for signature, words in module["entries"]:
+            call = find_name(signature)
+
+            if call not in told:
+                told.add(call)
+                rows.append(["call", name, f"{module['name']}::{call}", f"{link}-{make_slug(call)}",
+                             (words or signature)[:200], ""])
 
     return rows

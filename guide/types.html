@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=dce08798">
+<link rel="stylesheet" href="../web/style.css?v=34bc4567">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -37,31 +37,40 @@ height="40"></a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
 </div>
 </header>
+<dialog id="search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
 <div class="book wrap">
 <aside class="side">
-<div class="find">
-<label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Search" autocomplete="off">
-<ol id="found" hidden></ol>
-</div>
 <details class="toc" open>
 <summary>Contents</summary>
 <nav aria-label="Guide">
-<p id="in-start">Start</p>
-<ul aria-labelledby="in-start">
-<li><a href="index.html">Introduction</a></li>
+<details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
 <li><a href="start.html">The first ten minutes</a></li>
-<li><a href="best.html">Best features</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
-</ul>
-<p id="in-language">Language</p>
-<ul aria-labelledby="in-language">
-<li><a href="values.html">Values</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details open><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
 <li><a href="numbers.html">Numbers</a></li>
 <li><a href="types.html" aria-current="page">Types</a>
 <ul><li><a href="#range-rules">Range rules</a></li><li><a href="#choices">Choices</a></li><li><a href="#records">Records</a></li><li><a href="#arrays-and-tuples">Arrays and tuples</a></li><li><a href="#generic-types">Generic types</a></li></ul></li>
@@ -70,10 +79,9 @@ height="40"></a>
 <li><a href="branching.html">Branching and patterns</a></li>
 <li><a href="repetition.html">Repetition</a></li>
 <li><a href="modules.html">Modules</a></li>
-</ul>
-<p id="in-hardware">Hardware</p>
-<ul aria-labelledby="in-hardware">
-<li><a href="registers.html">Registers</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
@@ -81,50 +89,39 @@ height="40"></a>
 <li><a href="outside-data.html">Outside data and secrets</a></li>
 <li><a href="units.html">Units, frames and age</a></li>
 <li><a href="journals.html">Journals</a></li>
-<li><a href="cpu.html">The CPU, C and the GPU</a></li>
-</ul>
-<p id="in-standard-library">Standard library</p>
-<ul aria-labelledby="in-standard-library">
-<li><a href="library.html">The standard library</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html">Boards and networks</a></li>
-<li><a href="crypto.html">Crypto</a></li>
-</ul>
-<p id="in-every-call">Every call</p>
-<ul aria-labelledby="in-every-call">
-<li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
 <li><a href="calls-math.html">Math calls</a></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
-<li><a href="calls-alph.html">Alph calls</a></li>
-</ul>
-<p id="in-build">Build</p>
-<ul aria-labelledby="in-build">
-<li><a href="build-time.html">Build time</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li>
-</ul>
-<p id="in-programs">Programs</p>
-<ul aria-labelledby="in-programs">
-<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="commands.html">Commands</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
 <li><a href="program-motor.html">A motor loop</a></li>
 <li><a href="program-console.html">A serial receiver by DMA</a></li>
 <li><a href="program-analog.html">An analog input module</a></li>
-<li><a href="program-hex.html">A Linux program</a></li>
-</ul>
-<p id="in-reference">Reference</p>
-<ul aria-labelledby="in-reference">
-<li><a href="keywords.html">Keywords</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
 <li><a href="errors.html">Error codes</a></li>
-<li><a href="grammar.html">Grammar</a></li>
-</ul>
+<li><a href="grammar.html">Grammar</a></li></ul></details>
 </nav>
 </details>
 <script>
@@ -233,8 +230,8 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=b73a3f9b" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=69d93c60" defer></script>
+<script src="../web/find.js?v=c59ee890" data-index="../web/search.js?v=7b87a2eb" data-up="../" defer></script>
+<script src="../web/guide.js?v=1deec22f" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

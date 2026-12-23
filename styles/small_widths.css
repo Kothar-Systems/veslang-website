@@ -4,6 +4,39 @@
         --page: calc(100vw - 2.5rem);
     }
 
+    .top .wrap {
+        gap: 0.25rem;
+    }
+
+    .search-button {
+        padding: 0.8125rem 0.75rem;
+    }
+
+    .menu-button {
+        order: 1;
+    }
+
+    #found a {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #found i {
+        grid-row: 2;
+    }
+
+    .search-button span {
+        display: none;
+    }
+
+    .search-button svg {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+
+    #search {
+        margin-top: 0.75rem;
+    }
+
     .shelf .split {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -281,11 +314,6 @@
         display: block;
     }
 
-    .find {
-        position: static;
-        padding: 0;
-    }
-
     .side {
         position: static;
         margin-left: 0;
@@ -299,25 +327,25 @@
         border-bottom: 1px solid var(--line);
     }
 
-    .toc summary {
+    .toc > summary {
         display: flex;
         justify-content: space-between;
         padding: 0.75rem 0;
         cursor: pointer;
     }
 
-    .toc summary::-webkit-details-marker {
+    .toc > summary::-webkit-details-marker {
         display: none;
     }
 
-    .toc summary::after {
+    .toc > summary::after {
         content: "Open";
         text-decoration: underline;
         text-decoration-color: var(--blue);
         text-underline-offset: 0.3125rem;
     }
 
-    .toc[open] summary::after {
+    .toc[open] > summary::after {
         content: "Close";
     }
 

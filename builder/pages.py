@@ -195,13 +195,21 @@ SCRIPTS = {
 }
 
 
-def write_pages():
+def fill_pages():
+    """The title and the filled body of each page outside the guide."""
+    pages = {}
+
     for name, _, title in PAGES:
         text = (ROOT / "pages" / f"{name}.html").read_text()
-        body = re.sub(r"\{\{([^}]+)\}\}", fill_mark, text)
-        scripts = SCRIPTS.get(name, ())
+        pages[name] = (title, re.sub(r"\{\{([^}]+)\}\}", fill_mark, text))
+
+    return pages
+
+
+def write_pages(pages):
+    for name, (title, body) in pages.items():
         here = "benchmarks" if name == "results" else name
-        page = frame_page(title, name, here, body, scripts=scripts)
+        page = frame_page(title, name, here, body, scripts=SCRIPTS.get(name, ()))
         (ROOT / f"{name}.html").write_text(page)
 
 

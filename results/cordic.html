@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=dce08798">
+<link rel="stylesheet" href="../web/style.css?v=34bc4567">
 </head>
 <body class="page-job">
 <a class="skip" href="#main">Skip to the text</a>
@@ -37,8 +37,25 @@ height="40"></a>
 <a href="../guide/index.html">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
 </nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
 </div>
 </header>
+<dialog id="search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
 <main id="main" class="wrap plain">
 <p class="back"><a href="../benchmarks.html">Benchmarks</a></p>
 <h1>CORDIC</h1>
@@ -311,6 +328,7 @@ the answer. 1 KB is 1,000 bytes.</p>
 <p class="say after"><a href="../results.html?program=cordic">Every build of this program</a></p>
 </main>
 <script src="../web/menu.js?v=564e2da2" defer></script>
+<script src="../web/find.js?v=c59ee890" data-index="../web/search.js?v=7b87a2eb" data-up="../" defer></script>
 <script src="../web/race.js?v=592b46af" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">

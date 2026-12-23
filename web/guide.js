@@ -7,10 +7,6 @@
     const narrow = matchMedia("(max-width: 800px)");
     const tables = [...document.querySelectorAll(".scroll > table:not(.index)")];
 
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        document.getElementById("find").placeholder = "Press / to search";
-    }
-
     const placeContents = () => {
         contents.open = !narrow.matches;
 

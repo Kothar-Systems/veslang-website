@@ -6,6 +6,7 @@ ORDER = (
     "fonts",
     "base",
     "header",
+    "search",
     "hero",
     "scenes",
     "proofs",

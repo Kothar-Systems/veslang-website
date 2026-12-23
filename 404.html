@@ -15,7 +15,7 @@
 <link rel="preload" href="/veslang-website/web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="/veslang-website/web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/veslang-website/web/style.css?v=dce08798">
+<link rel="stylesheet" href="/veslang-website/web/style.css?v=34bc4567">
 </head>
 <body class="page-missing">
 <a class="skip" href="#main">Skip to the text</a>
@@ -37,13 +37,31 @@ height="40"></a>
 <a href="/veslang-website/guide/index.html">Guide</a>
 <a href="/veslang-website/sponsor.html">Sponsor</a>
 </nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
 </div>
 </header>
+<dialog id="search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
 <main id="main" class="wrap plain">
 <h1>No such page</h1>
 <p class="about">That page isn’t here. The menu and the foot of this page have every part of the site.</p>
 </main>
 <script src="/veslang-website/web/menu.js?v=564e2da2" defer></script>
+<script src="/veslang-website/web/find.js?v=c59ee890" data-index="/veslang-website/web/search.js?v=7b87a2eb" data-up="/veslang-website/" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

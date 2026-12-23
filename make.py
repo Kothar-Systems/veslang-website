@@ -3,7 +3,7 @@
 
 from builder.guide import read_contents, write_guide
 from builder.job_pages import write_benchmarks
-from builder.pages import write_missing, write_pages
+from builder.pages import fill_pages, write_missing, write_pages
 from builder.search import write_search
 from builder.styles import write_styles
 
@@ -11,10 +11,11 @@ from builder.styles import write_styles
 def main():
     write_styles()
     groups = read_contents()
-    write_search(groups)
+    pages = fill_pages()
+    write_search(groups, pages)
     write_guide(groups)
     write_benchmarks()
-    write_pages()
+    write_pages(pages)
     write_missing()
 
 

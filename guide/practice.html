@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Twelve small programs. Look at each and say if it builds, then open the answer.">
+<meta property="og:title" content="Practice, Ves guide">
+<meta property="og:description" content="Twelve small programs. Look at each and say if it builds, then open the answer.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Practice, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=34bc4567">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
+</div>
+</header>
+<dialog id="search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap">
+<aside class="side">
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details open><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html" aria-current="page">Practice</a>
+<ul><li><a href="#a-speed-that-goes-up">A speed that goes up</a></li><li><a href="#the-mean-of-two-bytes">The mean of two bytes</a></li><li><a href="#the-middle-of-two-numbers">The middle of two numbers</a></li><li><a href="#a-brighter-light">A brighter light</a></li><li><a href="#three-gears">Three gears</a></li><li><a href="#a-lucky-number">A lucky number</a></li><li><a href="#a-press-and-a-clock">A press and a clock</a></li><li><a href="#two-reactors-one-light">Two reactors, one light</a></li><li><a href="#a-wait">A wait</a></li><li><a href="#the-first-byte">The first byte</a></li><li><a href="#time-to-arrival">Time to arrival</a></li><li><a href="#a-search">A search</a></li></ul></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and dates</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details>
+</nav>
+</details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
+</aside>
+<main id="main">
+<h1>Practice</h1>
+<p class="about">Twelve small programs. Look at each and say if it builds, then open the answer.</p>
+<p>They need only the chapters before this one.</p>
+<h2 id="a-speed-that-goes-up"><a href="#a-speed-that-goes-up">A speed that goes up</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">speed_up</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    speed <span class="op">=</span> speed <span class="op">+|</span> <span class="num">10</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    speed
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> <code class="s">speed</code> is a plain parameter, and those are only read. Write <code class="s">speed +| 10</code> as the last line, and it builds.</p><pre><code><span class="tl bad">error[V0213]: speed is fixed, so it can't be assigned</span></code></pre></details></figure>
+<h2 id="the-mean-of-two-bytes"><a href="#the-mean-of-two-bytes">The mean of two bytes</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">average</span><span class="op">(</span>one<span class="op">:</span> <span class="type">u8</span><span class="op">,</span> two<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> <span class="op">(</span>one <span class="op">+</span> two<span class="op">)</span> <span class="op">/</span> <span class="num">2</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>Yes.</b> The sum of two <code class="s">u8</code> lies in 0..510. The build keeps all of it, and half of that fits a <code class="s">u8</code> again.</p></details></figure>
+<h2 id="the-middle-of-two-numbers"><a href="#the-middle-of-two-numbers">The middle of two numbers</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">middle</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> Nothing says that <code class="s">high</code> is at least <code class="s">low</code>. If it’s smaller, the difference is below 0. A rule such as <code class="s">? low &lt;= high</code> in front of the arrow settles it.</p><pre><code><span class="tl bad">error[V0501]: low + ((high - low) / 2) may not fit in u32</span></code></pre></details></figure>
+<h2 id="a-brighter-light"><a href="#a-brighter-light">A brighter light</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">brighter</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">Percent</span> <span class="op">-&gt;</span> level <span class="op">+</span> <span class="num">10</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> 100 and 10 more is 110. <code class="s">level +| 10</code> stops at 100, and <code class="s">+%</code> would go round to 9.</p><pre><code><span class="tl bad">error[V0501]: level + 10 may not fit in Percent</span></code></pre></details></figure>
+<h2 id="three-gears"><a href="#three-gears">Three gears</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">gear</span><span class="op">(</span>speed<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> speed <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">99</span> <span class="op">-&gt;</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        <span class="num">100</span><span class="op">..</span><span class="num">199</span> <span class="op">-&gt;</span> <span class="num">2</span>
+</span><span class="ln" style="--in: 8">        <span class="num">201</span><span class="op">..</span><span class="num">255</span> <span class="op">-&gt;</span> <span class="num">3</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> Nobody said what happens at 200. The build names the number.</p><pre><code><span class="tl bad">error[V0302]: no row matches 200</span></code></pre></details></figure>
+<h2 id="a-lucky-number"><a href="#a-lucky-number">A lucky number</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">is_lucky</span><span class="op">(</span>number<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> number <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 8">        <span class="num">7</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>Yes.</b> The order of rows means nothing. <code class="s">_</code> takes what no other row takes, wherever it stands.</p></details></figure>
+<h2 id="a-press-and-a-clock"><a href="#a-press-and-a-clock">A press and a clock</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Counter</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> count<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">input</span> presses<span class="op">:</span> <span class="type">bool</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">input</span> <span class="fn">presses</span><span class="op">(</span>is_long<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        count <span class="op">=</span> count <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{count}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        count <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>Yes.</b> Two reactions change <code class="s">count</code>, and no lock is needed. The reactions of one reactor never run at the same time.</p></details></figure>
+<h2 id="two-reactors-one-light"><a href="#two-reactors-one-light">Two reactors, one light</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Heartbeat</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Alarm</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIO</span><span class="op">::</span><span class="fn">toggle</span><span class="op">(</span>led<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> A pin has one owner. Let <code class="s">Alarm</code> send a message to <code class="s">Heartbeat</code> through a port.</p><pre><code><span class="tl bad">error[V1503]: led takes what the reactor Heartbeat owns already</span></code></pre></details></figure>
+<h2 id="a-wait"><a href="#a-wait">A wait</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">wait_for_byte</span><span class="op">(</span>port<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">wait</span> port<span class="op">.</span>status<span class="op">.</span>received
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> Every wait on hardware has a limit. <code>when wait port.status.received within 200 cycles</code> has a row for <code class="s">Done</code> and one for <code class="s">Late</code>.</p><pre><code><span class="tl bad">error[V0110]: expected within and a number of cycles, found the end of the line</span></code></pre></details></figure>
+<h2 id="the-first-byte"><a href="#the-first-byte">The first byte</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">first_byte</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> <span class="fn">validate</span><span class="op">(</span>port<span class="op">.</span>data<span class="op">)</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> The byte may not be there yet. The layout of the port says that <code class="s">data</code> is read after <code class="s">status.received</code>.</p><pre><code><span class="tl bad">error[V0901]: port.data is read before a wait on status.received or status.overrun</span></code></pre></details></figure>
+<h2 id="time-to-arrival"><a href="#time-to-arrival">Time to arrival</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m
+</span><span class="ln"><span class="kw">unit</span> s
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="mark">?</span> <span class="num">0.1</span><span class="op">..</span><span class="num">100.0</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">time_left</span><span class="op">(</span>way<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> m<span class="op">,</span> speed<span class="op">:</span> <span class="type">Speed</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="kw">of</span> m <span class="op">-&gt;</span> way <span class="op">/</span> speed
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> Metres divided by metres per second are seconds. The result has to be <code class="s">fixed32 of s</code>.</p><pre><code><span class="tl bad">error[V0610]: way / speed has the unit s, and what goes here has the unit m</span></code></pre></details></figure>
+<h2 id="a-search"><a href="#a-search">A search</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">find_first</span><span class="op">(</span>list<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="op">-&gt;</span> <span class="fn">find</span><span class="op">(</span>list<span class="op">,</span> <span class="op">(</span>one<span class="op">)</span> <span class="op">-&gt;</span> one <span class="op">&gt;</span> <span class="num">100</span><span class="op">)</span>
+</span></code></pre><details class="answer"><summary>Does it build?</summary><p><b>No.</b> There may be no such item, so <code class="s">find</code> gives a <code class="s">Maybe&lt;u8&gt;</code>. A <code class="s">when</code> with rows for <code class="s">Some(value)</code> and <code class="s">Nothing</code> takes it apart.</p><pre><code><span class="tl bad">error[V0510]: find(list, (one) -&gt; one &gt; 100) is Maybe&lt;u8&gt;, and u8 goes here</span></code></pre></details></figure>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="modules.html"><span>Previous</span>Modules</a>
+<a class="next" href="registers.html"><span>Next</span>Registers</a>
+</nav>
+</main>
+</div>
+<script src="../web/menu.js?v=564e2da2" defer></script>
+<script src="../web/find.js?v=c59ee890" data-index="../web/search.js?v=7b87a2eb" data-up="../" defer></script>
+<script src="../web/guide.js?v=1deec22f" defer></script>
+<script src="../web/copy.js?v=128d74d0" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
+rel="noopener">Kothar Systems</a>. It’s closed source
+and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank"
+rel="noopener">Contact</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

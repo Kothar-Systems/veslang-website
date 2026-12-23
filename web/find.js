@@ -1,11 +1,14 @@
-/* The search of the guide. Its index loads when somebody first uses it. */
+/* The search of the whole site. Its index loads when somebody first opens it. */
 
 (() => {
+    const { index: source, up } = document.currentScript.dataset;
+    const box = document.getElementById("search");
+    const button = document.querySelector(".search-button");
     const input = document.getElementById("find");
     const found = document.getElementById("found");
-    const contents = document.querySelector(".toc");
-    const source = document.currentScript.dataset.index;
-    const MOST = 12;
+    const hints = document.getElementById("hints");
+    const MOST = 30;
+    const WEIGHTS = { page: 5, section: 2, module: 3, call: 0, error: 0 };
     let rows = [];
     let isAsked = false;
     let place = -1;
@@ -27,12 +30,16 @@
         script.src = source;
 
         script.onload = () => {
-            rows = window.VES_INDEX.map(([chapter, section, link, text, words]) => ({
-                chapter,
-                section,
+            rows = window.VES_INDEX.map(([kind, page, title, link, text, words]) => ({
+                kind,
+                page,
+                title,
                 link,
                 text,
-                fields: [spread(section || chapter), spread(words), spread(chapter), spread(text)],
+                fields: [
+                    spread(`${title} ${title.replaceAll("::", " ")}`), spread(words), spread(page),
+                    spread(text),
+                ],
             }));
             show();
         };
@@ -41,7 +48,7 @@
     };
 
     const rateWord = (fields, word) => {
-        const [title, words, chapter, text] = fields;
+        const [title, words, page, text] = fields;
 
         if (words.includes(` ${word} `)) {
             return 14;
@@ -55,7 +62,7 @@
             return 8;
         }
 
-        if (chapter.includes(` ${word}`)) {
+        if (page.includes(` ${word}`)) {
             return 6;
         }
 
@@ -66,45 +73,74 @@
         return text.includes(` ${word} `) ? 2 : Number(text.includes(` ${word}`));
     };
 
-    const rate = (row, words) => {
+    const rate = (row, words, query) => {
         const points = words.map((word) => rateWord(row.fields, word));
 
-        return points.includes(0) ? 0 : points.reduce((sum, one) => sum + one, 0);
+        if (points.includes(0)) {
+            return 0;
+        }
+
+        const isName = row.title.toLowerCase() === query;
+
+        return points.reduce((sum, one) => sum + one, WEIGHTS[row.kind] + (isName ? 20 : 0));
     };
 
-    const makeItem = (row) => {
+    /* The piece of the text around the first word that was asked for. */
+    const cutText = (text, words) => {
+        const at = Math.max(0, text.toLowerCase().indexOf(words[0]));
+        const start = at < 60 ? 0 : text.lastIndexOf(" ", at - 30) + 1;
+
+        return (start ? "… " : "") + text.slice(start, start + 150);
+    };
+
+    const makeItem = (row, words) => {
         const item = document.createElement("li");
         const link = document.createElement("a");
-        const under = document.createElement("span");
-        link.href = row.link;
-        link.textContent = row.section || row.chapter;
-        under.textContent = row.section ? row.chapter : row.text.split(". ")[0].replace(/\.$/, "");
-        link.appendChild(under);
-        item.appendChild(link);
+        const name = document.createElement(row.kind === "call" ? "code" : "b");
+        const page = document.createElement("i");
+        const text = document.createElement("span");
+        link.href = up + row.link;
+        name.textContent = row.title;
+        page.textContent = row.page;
+        text.textContent = cutText(row.text, words);
+        link.append(name, page, text);
+        item.append(link);
 
         return item;
     };
 
+    const FILLERS = new Set("a an and do does how i in is of on the to what where with".split(" "));
+
+    /* The words of a question without the small ones, unless it holds nothing else. */
+    const pickWords = (query) => {
+        const words = spread(query).split(" ").filter(Boolean);
+        const telling = words.filter((word) => !FILLERS.has(word));
+
+        return telling.length ? telling : words;
+    };
+
     const show = () => {
-        const words = spread(input.value).split(" ").filter(Boolean);
+        const query = input.value.trim().toLowerCase();
+        const words = pickWords(query);
         place = -1;
-        found.hidden = !words.length;
-        contents.hidden = Boolean(words.length);
+        hints.hidden = Boolean(words.length);
 
         const hits = rows
-            .map((row) => [rate(row, words), row])
-            .filter(([points]) => points)
+            .map((row) => [rate(row, words, query), row])
+            .filter(([points]) => words.length && points)
             .sort(([first], [second]) => second - first)
             .slice(0, MOST)
-            .map(([, row]) => makeItem(row));
+            .map(([, row]) => makeItem(row, words));
 
-        if (!hits.length) {
+        if (words.length && rows.length && !hits.length) {
             const none = document.createElement("li");
-            none.textContent = "Nothing in the guide matches.";
+            none.className = "none";
+            none.textContent = `Nothing on this site has “${input.value.trim()}”.`;
             hits.push(none);
         }
 
         found.replaceChildren(...hits);
+        found.scrollTop = 0;
     };
 
     const move = (step) => {
@@ -120,15 +156,17 @@
         links[place].scrollIntoView({ block: "nearest" });
     };
 
-    const clear = () => {
-        input.value = "";
-        show();
+    const open = () => {
+        load();
+        box.showModal();
+        input.select();
     };
 
-    const open = () => {
+    const follow = () => {
         const link = found.querySelectorAll("a")[Math.max(place, 0)];
 
         if (link) {
+            box.close();
             location.href = link.href;
         }
     };
@@ -136,23 +174,13 @@
     const KEYS = {
         ArrowDown: () => move(1),
         ArrowUp: () => move(-1),
-        Enter: open,
-        Escape: () => {
-            clear();
-            input.blur();
-        },
+        Enter: follow,
     };
 
-    if (matchMedia("(hover: none)").matches) {
-        input.placeholder = "Search the guide";
-    }
+    const isTyping = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
 
-    input.addEventListener("focus", load);
-
-    input.addEventListener("input", () => {
-        load();
-        show();
-    });
+    button.addEventListener("click", open);
+    input.addEventListener("input", show);
 
     input.addEventListener("keydown", (event) => {
         if (KEYS[event.key]) {
@@ -161,16 +189,29 @@
         }
     });
 
-    found.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-            clear();
+    box.addEventListener("click", (event) => {
+        if (event.target === box || event.target.closest("#found a, .close")) {
+            box.close();
+        }
+    });
+
+    hints.addEventListener("click", (event) => {
+        const hint = event.target.closest("button");
+
+        if (hint) {
+            input.value = hint.textContent;
+            input.focus();
+            show();
         }
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "/" && document.activeElement !== input) {
+        const isAsking = event.key === "/" && !isTyping();
+        const isQuick = event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey);
+
+        if ((isAsking || isQuick) && !box.open) {
             event.preventDefault();
-            input.focus();
+            open();
         }
     });
 })();

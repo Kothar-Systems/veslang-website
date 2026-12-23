@@ -54,8 +54,25 @@ height="40"></a>
 <nav id="menu" popover aria-label="Site">
 {nav}
 </nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
 </div>
 </header>
+<dialog id="search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
 """
 FOOT = """<footer class="foot">
 <div class="wrap">
@@ -156,7 +173,7 @@ def open_beside(page):
 
 
 def make_script_tag(name, up):
-    index = f' data-index="{up}{stamp_file("search.js")}"' if name == "find.js" else ""
+    index = f' data-index="{up}{stamp_file("search.js")}" data-up="{up}"' if name == "find.js" else ""
 
     return f'<script src="{up}{stamp_file(name)}"{index} defer></script>\n'
 
@@ -170,6 +187,6 @@ def frame_page(title, kind, current, body, up="", about=ABOUT, scripts=()):
     foot = FOOT.format(up=up, stars=stars)
     body = re.sub(r"<code>([^<]{1,24})</code>", r'<code class="s">\1</code>', body)
     body = re.sub(r"(<code>[^<]*?)(--\w+)", r'\1<span class="s">\2</span>', body)
-    tags = "".join(make_script_tag(name, up) for name in ("menu.js", *scripts))
+    tags = "".join(make_script_tag(name, up) for name in ("menu.js", "find.js", *scripts))
 
     return head + typeset(open_beside(label_cells(body))) + tags + typeset(foot)

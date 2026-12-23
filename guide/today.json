@@ -651,6 +651,107 @@
   "verdict": "builds",
   "first": ""
  },
+ "8eba1bc3defb": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0213]: speed is fixed, so it can't be assigned",
+   "help: write change before its name on line 1",
+   "help: write copy before its name on line 1"
+  ]
+ },
+ "5cb7db9a8ee4": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f57017fa816b": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: low + ((high - low) / 2) may not fit in u32",
+   "low + ((high - low) / 2) is -2147483647..6442450942, from a sum on line 1.",
+   "The result of middle holds 0..4294967295, from its type u32 on line 1.",
+   "help: low +| ((high - low) / 2) stops at 0..4294967295",
+   "help: a when that splits the range proves it in its rows"
+  ]
+ },
+ "8a1157416bdd": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: level + 10 may not fit in Percent",
+   "level + 10 is 10..110, from a sum on line 3.",
+   "The result of brighter holds 0..100, from its type Percent on line 3.",
+   "help: level +| 10 stops at 100",
+   "help: a when that splits the range proves it in its rows"
+  ]
+ },
+ "e785bb99fcfe": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches 200",
+   "help: add the row 200 ->"
+  ]
+ },
+ "bb8b5df1c7e6": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8af58dcf0fc4": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5680a14fe0f5": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1503]: led takes what the reactor Heartbeat owns already",
+   "help: one reactor owns it, and the other sends it values through a port"
+  ]
+ },
+ "9ed033a7e268": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0110]: expected within and a number of cycles, found the end of the line"
+  ]
+ },
+ "b21f27f41917": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0901]: port.data is read before a wait on status.received or status.overrun",
+   "help: when wait port.status.received within N cycles gives a Done row where it may be read"
+  ]
+ },
+ "1b6e4a275dd5": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0610]: way / speed has the unit s, and what goes here has the unit m"
+  ]
+ },
+ "03fbe56b6c46": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0510]: find(list, (one) -> one > 100) is Maybe<u8>, and u8 goes here",
+   "help: a when with the rows Some(value) and Nothing takes the value out"
+  ]
+ },
  "de720a9e872a": {
   "chapter": "program-analog",
   "verdict": "builds",
