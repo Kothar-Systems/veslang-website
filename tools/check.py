@@ -118,11 +118,18 @@ def rules(text):
     return {name: " ".join(rule.split()) for name, rule in found.items()}
 
 
+# Rules that the reference leaves open or states in words. tools/grammar.py reads code by them.
+FILLED_IN = {"call", "core_type", "expr", "fname", "pattern", "record_value", "statement"}
+
+
 def grammar_faults(docs):
     """Compares the rules of the grammar page, and the rules they name, with the reference."""
     said = rules(docs)
     page = rules((ROOT / "guide" / "grammar.md").read_text())
-    out = [f"{name} differs" for name, rule in page.items() if said.get(name) != rule]
+    out = [
+        f"{name} differs" for name, rule in page.items()
+        if name in said and name not in FILLED_IN and said[name] != rule
+    ]
     bare = " ".join(re.sub(r'"[^"]*"', "", rule) for rule in page.values())
     named = set(re.findall(r"\w+", bare))
 

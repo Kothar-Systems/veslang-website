@@ -53,8 +53,10 @@
 }
 
 /* Every size counts in rem, so the whole page grows with a wide window. */
+/* From 1920 pixels on the page grows with the window, so it looks the same however far a reader zooms
+   out. A low window holds it back. */
 html {
-    font-size: clamp(100%, 100% + (100vw - 1350px) * 0.0075, 175%);
+    font-size: max(100%, min(100% + (100vw - 1350px) * 0.0075, 127%), min(1.056vw, 2.13vh));
     background: var(--ground);
     scroll-padding-top: calc(var(--bar) + 1.5rem);
     -webkit-text-size-adjust: 100%;
@@ -361,6 +363,16 @@ figcaption,
     background: var(--blue);
 }
 
+.brand img {
+    width: 5.5rem;
+    height: 2.5rem;
+}
+
+.menu-button svg {
+    width: 1.625rem;
+    height: 1.125rem;
+}
+
 .hero {
     position: relative;
     display: grid;
@@ -368,20 +380,25 @@ figcaption,
     min-height: 100vh;
     min-height: 100svh;
     overflow: hidden;
-    padding: min(37vw, 50vh) 0 clamp(2.5rem, 9vh, 6.875rem);
+    padding: min(37vw, 36vh) 0 clamp(2.5rem, 9vh, 6.875rem);
 }
 
+/* Saturn stands in the middle of its picture. The planet keeps to the right of the text, and a low
+   window makes it smaller. */
 .sky {
+    --wide: min(125vw, 215vh);
     position: absolute;
-    inset: 0 0 auto;
-    aspect-ratio: 7200 / 4500;
+    top: 0;
+    left: calc(69vw - var(--wide) / 2);
+    width: var(--wide);
+    aspect-ratio: 2 / 1;
     background: url("img/saturn-1920.webp") center top / 100% 100% no-repeat;
     background-image: image-set(
         url("img/saturn-1920.avif") type("image/avif") 1x,
         url("img/saturn-3840.avif") type("image/avif") 2x
     );
     mix-blend-mode: screen;
-    transform-origin: 62% 42%;
+    transform-origin: 50% 43%;
     animation: arrive 9s cubic-bezier(0.16, 0.7, 0.3, 1) both;
 }
 
@@ -2195,6 +2212,8 @@ b.builds {
 }
 
 .foot img {
+    width: 9.375rem;
+    height: 9.375rem;
     margin-bottom: 1.25rem;
 }
 
@@ -2554,6 +2573,8 @@ b.builds {
     }
 
     .sky {
+        left: 0;
+        width: 100%;
         aspect-ratio: 4200 / 5250;
         background: url("img/saturn-narrow.webp") center top / 100% 100% no-repeat;
     }
@@ -3406,12 +3427,6 @@ b.builds {
         min-height: 0;
         margin-top: 0;
         padding: 1.75rem 0 2.5rem;
-    }
-}
-
-@media (max-height: 540px) and (min-width: 801px) {
-    .hero {
-        padding-top: 37vw;
     }
 }
 

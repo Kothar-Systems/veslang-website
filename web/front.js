@@ -7,6 +7,22 @@
     const narrow = matchMedia("(max-width: 800px)");
     const scenes = [...document.querySelectorAll(".scene")];
 
+    /* A picture that is gone means that this tab holds an older page, so it loads the new one. */
+    const renewPage = async (event) => {
+        if (event.target.tagName !== "IMG" || sessionStorage.getItem("renewed")) {
+            return;
+        }
+
+        const answer = await fetch(location.href, { cache: "no-store" }).catch(() => null);
+
+        if (answer && answer.ok) {
+            sessionStorage.setItem("renewed", "yes");
+            location.reload();
+        }
+    };
+
+    addEventListener("error", renewPage, true);
+
     const film = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
             const video = target.querySelector("video");
