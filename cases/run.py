@@ -96,7 +96,7 @@ def ves(source, work):
     (folder / "build.ves").write_text(own.read_text() if own.exists() else BUILD)
     shutil.copy(source, folder / "src" / "main.ves")
     says, code = run([VES, "build" if source.stem == "fix" else "check", folder])
-    echo = re.compile(r"\s|help:|\d+ functions of")
+    echo = re.compile(r"\s|help:|\d+ functions of|Made ")
     lines = [line for line in says.split("\n") if line and not echo.match(line)]
     assert (code == 0) == (source.stem == "fix"), f"{source}: {says}"
     result = {"says": lines, "code": code}

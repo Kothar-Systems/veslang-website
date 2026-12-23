@@ -3,7 +3,7 @@
 
 ## Files
 
-A project is a folder with `build.ves` and a folder `src`.
+A project is a folder with `build.ves` and a folder `src`. The field `folders` can name others.
 
 ```text
 blinky/
@@ -40,6 +40,7 @@ build: Project = Project {
 | Field | What it sets |
 |---|---|
 | `entry` | The file that holds the reactors. |
+| `folders` | The source folders, as in `folders = ["app", "parts"]`. Without it `src` is the only one. |
 | `board` | The board module. The board names its chip, so the target follows. |
 | `target` | Takes the place of `board` for a bare core such as `CortexM4`, or for `LinuxX86_64`. |
 | `image` | The file format. ELF is the only one so far, and the default. A build for the Pico 2 also writes `build/program.uf2`, which goes on the board over USB. |

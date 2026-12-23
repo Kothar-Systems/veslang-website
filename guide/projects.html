@@ -112,7 +112,7 @@ height="40"></a>
 <h1>Projects</h1>
 <p class="about">The folder layout, the project file that replaces the linker script and startup code, and the commands.</p>
 <h2 id="files"><a href="#files">Files</a></h2>
-<p>A project is a folder with <code class="s">build.ves</code> and a folder <code class="s">src</code>.</p>
+<p>A project is a folder with <code class="s">build.ves</code> and a folder <code class="s">src</code>. The field <code class="s">folders</code> can name others.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">blinky/
 </span><span class="ln" style="--in: 4">    build.ves
 </span><span class="ln" style="--in: 4">    src/
@@ -149,6 +149,10 @@ height="40"></a>
 <tr>
 <td data-in="Field"><code class="s">entry</code></td>
 <td data-in="What it sets">The file that holds the reactors.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">folders</code></td>
+<td data-in="What it sets">The source folders, as in <code>folders = ["app", "parts"]</code>. Without it <code class="s">src</code> is the only one.</td>
 </tr>
 <tr>
 <td data-in="Field"><code class="s">board</code></td>
@@ -195,7 +199,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=12209284" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=30491a17" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

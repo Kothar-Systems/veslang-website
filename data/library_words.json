@@ -3,12 +3,11 @@
  "modules": {
   "Log": {"functions": "info warn error"},
   "Supervisor": {"link": "alph.html#restarts-in-order"},
-  "Watchdog": {"functions": "watch report end_period"},
-  "Heartbeat": {"link": "alph.html"},
+  "Heartbeat": {"link": "", "was": "tells which task, sensor or board has gone quiet", "does": "Tell which task, sensor or board has gone quiet"},
   "SafeStart": {"link": "alph.html"},
   "Boot": {"functions": "entry jump halt startup"},
   "GPIO": {"functions": "high low toggle read take_interrupt"},
-  "UART": {"functions": "start send send_text receive listen take_byte"},
+  "UART": {"functions": "start send send_text receive listen take_byte has_room trouble"},
   "USBSerial": {"functions": "start is_open write read", "was": "a serial port over the USB cable", "does": "A serial port over the USB cable of the Pico 2"},
   "I2C": {"functions": "start read write write_read"},
   "SPI": {"functions": "transfer"},
@@ -24,26 +23,23 @@
   "Checksum": {"functions": "crc8 crc16 crc32"},
   "Math": {"link": "math.html", "was": "`Float32`, `Float64`, `Fixed32`, `Whole`, `Bits`, `Turn` for angles", "does": "Floats that give the closest answer, fixed point, whole numbers and angles"},
   "Random": {"link": "math.html#random-numbers", "was": "a number in a range, a shuffle, a normal draw, and `Random::Keys` for secrets", "does": "A number in a range, a shuffle, a normal draw, and keys"},
-  "Net": {"link": "alph.html", "was": "`Link` between two boards, `Cluster` of several, `Command`, `Parcel`, `MQTT`, `TCP`", "does": "Links between boards, commands that run once, and work shared by up to 8 boards"},
-  "Crypto": {"link": "crypto.html", "was": "`Hash`, `Seal`, `Sign`, `Agree`, `Secrets` with a good choice made for you, and every standard by its own name", "does": "Sealed messages, signatures, keys, hashes and signed boot"},
-  "PWM": {"functions": ""}
+  "Net": {"link": "alph.html", "was": "`Link` between two boards, `Cluster` of several, `Command`, `Once`, `Parcel`, `Frame`, `MQTT`, `TCP`", "does": "Links between boards, MQTT, TCP on Linux, commands that run once, and work shared by up to 8 boards"},
+  "Crypto": {"link": "crypto.html", "was": "every standard by its own name, such as `SHA256`, `Ed25519` and `GCM`, and `Secrets`", "does": "Sealed messages, signatures, keys, hashes and signed boot"},
+  "PWM": {"functions": ""},
+  "Memory": {"link": "memory.html", "functions": "read read_at read_bytes read_array view write fill_after"},
+  "Atomic": {"link": "", "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"},
+  "Encoder": {"link": "", "functions": "start moved", "was": "counts the turns of a motor shaft, on chips that can", "does": "Counts the steps of a wheel, on the STM32F405"},
+  "CPU": {"link": "cpu.html", "functions": "on_stack", "was": "sleeps, waits a few cycles, changes the stack", "does": "Runs a function on another stack"},
+  "Linux": {"link": "", "functions": "write write_bytes read_input read_file argument time_now exit", "was": "files, arguments and processes, for programs on a computer", "does": "Files, arguments, time and the terminal, for programs on Linux"},
+  "CrashLog": {"functions": "send"},
+  "Allocator": {"link": "memory.html", "functions": "get give"},
+  "Arm": {"link": "cpu.html", "was": "one instruction each, for those who need it", "does": "One function for each instruction of the processor"},
+  "Readings": {"link": "alph.html"}
  },
  "more": {
   "Text, lists and bytes": [
    {"name": "map reduce find zip", "does": "Work over every list with a function you hand them. There are nine more, and none needs a module", "link": "repetition.html#library-functions", "functions": ""}
-  ],
-  "Close to the chip": [
-   {"name": "Memory", "does": "Reads and writes raw memory in a region you name", "link": "memory.html", "functions": "read read_at read_bytes read_array view write fill_after"},
-   {"name": "Atomic", "does": "Changes a value that an interrupt or another core also uses", "link": "", "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"},
-   {"name": "Encoder", "does": "Counts the steps of a wheel, on the STM32F405", "link": "", "functions": "start moved"},
-   {"name": "Crashlog", "does": "Sends the record that the last crash left", "link": "", "functions": "send"},
-   {"name": "CPU", "does": "Runs a function on another stack", "link": "cpu.html", "functions": "on_stack"},
-   {"name": "Linux", "does": "Files, arguments, time and the terminal, for programs on Linux", "link": "", "functions": "write write_bytes read_input read_file argument time_now exit"},
-   {"name": "Arm", "does": "One function for each instruction, as in `X86`", "link": "cpu.html", "functions": ""}
   ]
  },
- "coming": [
-  {"name": "Alph::MQTT", "does": "Talks to an MQTT broker over TCP, a modem on a serial port or a USB cable"},
-  {"name": "Alph::Net", "does": "Opens TCP connections on Linux, in both directions"}
- ]
+ "coming": []
 }

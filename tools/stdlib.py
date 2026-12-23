@@ -27,7 +27,7 @@ def git(folder, *words):
 def modules(folder):
     """Every name a program can put before :: in the last commit."""
     found = git(folder, "grep", "-hoE", r"^(module|driver|device) [A-Z][A-Za-z0-9:]*", "HEAD", "--",
-                "library", "stdlib", "chips")
+                "core", "stdlib", "chips")
     names = {line.split()[1].rstrip(":") for line in found.splitlines()}
     suites = {name.split("::")[0] for name in names} & SUITES
     told = git(folder, "show", "HEAD:docs/reference.md")
@@ -40,7 +40,7 @@ def modules(folder):
 
 def drafts(folder):
     """The modules that lie in the working folder, in a commit or not."""
-    files = [path for name in ("library", "stdlib") for path in (folder / name).rglob("*.ves")]
+    files = [path for name in ("core", "stdlib") for path in (folder / name).rglob("*.ves")]
     return {name for path in files
             for name in re.findall(r"^module ([A-Z][A-Za-z0-9:]*)", path.read_text(), re.M)}
 
@@ -51,8 +51,9 @@ def families(plan):
         rows = []
         for line in body.splitlines():
             cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if len(cells) == 4 and re.fullmatch(r"`\w+`", cells[0]):
-                rows.append((cells[0].strip("`"), cells[1], cells[2], cells[3].strip("`")))
+            if len(cells) == 4 and re.fullmatch(r"`\w+`(, `\w+`)*", cells[0]):
+                named, today = (re.findall(r"`([\w:]+)`", cells[at]) for at in (0, 3))
+                rows.append((named, cells[1], today))
         if rows:
             yield title, rows
 
@@ -64,18 +65,19 @@ def gather(folder):
     out = {"there": [], "coming": []}
     for title, rows in families((folder / "reports" / "Stdlib modules.md").read_text()):
         held = []
-        for name, does, _, today in rows:
+        for named, does, today in rows:
+            name = named[0]
             known.add(name)
             word = words["modules"].get(name, {})
             if "was" in word and word["was"] != does:
                 faults.append(f"{name} says something else in the plan: {does}")
             does = word.get("does", does[0].upper() + does[1:])
-            used = next((one for one in (name, today) if one in there), None)
+            used = [one for one in named if one in there] or [one for one in today if one in there]
             if used:
-                held.append({"name": used, "does": does, "link": word.get("link", ""),
+                held.append({"name": " ".join(used), "does": does, "link": word.get("link", ""),
                              "functions": word.get("functions", "")})
             else:
-                started = next((one for one in (name, today) if one in begun), None)
+                started = next((one for one in named + today if one in begun), None)
                 out["coming"].append({"name": started or name, "does": does,
                                       "planned": not started})
         title = words["titles"].get(title, title)
@@ -97,7 +99,8 @@ def gather(folder):
 
 
 def names(library):
-    return {row["name"] for family in library["there"] for row in family["rows"]}
+    return {name for family in library["there"] for row in family["rows"]
+            for name in row["name"].split()}
 
 
 def main():

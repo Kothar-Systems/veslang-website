@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="A transfer that owns its buffer, and a ring that never stops.">
+<meta name="description" content="A transfer that owns its buffer, a ring that never stops, and two transfers at once.">
 <meta property="og:title" content="DMA, Ves guide">
-<meta property="og:description" content="A transfer that owns its buffer, and a ring that never stops.">
+<meta property="og:description" content="A transfer that owns its buffer, a ring that never stops, and two transfers at once.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>DMA, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -69,7 +69,7 @@ height="40"></a>
 <li><a href="boards.html">Chips and boards</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html" aria-current="page">DMA</a>
-<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#one-transfer">One transfer</a></li><li><a href="#a-ring-that-never-stops">A ring that never stops</a></li><li><a href="#buffers-from-a-pool">Buffers from a pool</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#one-transfer">One transfer</a></li><li><a href="#a-ring-that-never-stops">A ring that never stops</a></li><li><a href="#sending-and-receiving-at-once">Sending and receiving at once</a></li><li><a href="#buffers-from-a-pool">Buffers from a pool</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="memory.html">Memory</a></li>
 <li><a href="outside-data.html">Outside data and secrets</a></li>
 <li><a href="units.html">Units, frames and age</a></li>
@@ -110,7 +110,7 @@ height="40"></a>
 </aside>
 <main id="main">
 <h1>DMA</h1>
-<p class="about">A transfer that owns its buffer, and a ring that never stops.</p>
+<p class="about">A transfer that owns its buffer, a ring that never stops, and two transfers at once.</p>
 <p>DMA moves data between a peripheral and memory while the processor does something else. In C nothing stops the program from touching the buffer during the transfer. In Ves the transfer holds the buffer, and a program that touches it early doesn't build.</p>
 <h2 id="what-goes-wrong-in-c"><a href="#what-goes-wrong-in-c">What goes wrong in C</a></h2>
 <p>This C reads the last byte before DMA has written it.</p>
@@ -232,6 +232,45 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs. <code class="s">DMA::left(receive)</code> says how many items are still to come before the ring starts again.</p>
 <p>This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing.</p>
+<h2 id="sending-and-receiving-at-once"><a href="#sending-and-receiving-at-once">Sending and receiving at once</a></h2>
+<p>A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so what came in goes out:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Page</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">sent_memory<span class="op">:</span> <span class="type">Page</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">got_memory<span class="op">:</span> <span class="type">Page</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Talker</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> port<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream3
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> back<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> sent<span class="op">:</span> <span class="type">Page</span> <span class="op">=</span> sent_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> got<span class="op">:</span> <span class="type">Page</span> <span class="op">=</span> got_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> sending<span class="op">:</span> <span class="type">DMAToken</span><span class="op">&lt;</span><span class="type">Page</span><span class="op">&gt;</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> receiving<span class="op">:</span> <span class="type">DMAToken</span><span class="op">&lt;</span><span class="type">Page</span><span class="op">&gt;</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        port <span class="op">=</span> <span class="type">UART</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>port<span class="op">,</span> clock<span class="op">,</span> <span class="num">115_200</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        receiving <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>back<span class="op">,</span> got<span class="op">,</span> <span class="kw">ref</span> port<span class="op">.</span>data<span class="op">,</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        sending <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>out<span class="op">,</span> sent<span class="op">,</span> <span class="kw">ref</span> port<span class="op">.</span>data<span class="op">,</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        came <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>receiving<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        gone <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>sending<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        receiving <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>back<span class="op">,</span> gone<span class="op">,</span> <span class="kw">ref</span> port<span class="op">.</span>data<span class="op">,</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        sending <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>out<span class="op">,</span> came<span class="op">,</span> <span class="kw">ref</span> port<span class="op">.</span>data<span class="op">,</span> <span class="num">16</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Each <code class="s">var</code> keeps the channel that <code class="s">on start</code> gave it. A reaction that leaves the transfer on <code class="s">back</code> in <code class="s">sending</code> stops the build with <a href="errors.html#V1001">V1001</a>.</p>
 <h2 id="buffers-from-a-pool"><a href="#buffers-from-a-pool">Buffers from a pool</a></h2>
 <p>A receiver often needs several buffers in flight. A <a href="memory.html#pools">pool</a> hands them out, and <code class="s">DMA::abort</code> makes sure one comes back when a transfer runs late.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
@@ -267,7 +306,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=12209284" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=30491a17" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

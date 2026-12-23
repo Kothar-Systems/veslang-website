@@ -1,5 +1,5 @@
 # DMA
-> A transfer that owns its buffer, and a ring that never stops.
+> A transfer that owns its buffer, a ring that never stops, and two transfers at once.
 
 DMA moves data between a peripheral and memory while the processor does something else. In C nothing stops the program from touching the buffer during the transfer. In Ves the transfer holds the buffer, and a program that touches it early doesn't build.
 
@@ -93,6 +93,50 @@ reactor Receiver {
 `lower` is a view of the first half, lent for that one reaction. `receive` holds the token as state, so the ring stays with DMA for as long as the reactor runs. `DMA::left(receive)` says how many items are still to come before the ring starts again.
 
 This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing.
+
+## Sending and receiving at once
+
+A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so what came in goes out:
+
+```ves title=src/main.ves
+type Page: dma [u8; 16] $ {
+    region sram
+}
+
+sent_memory: Page $ {
+    zeroed
+}
+
+got_memory: Page $ {
+    zeroed
+}
+
+reactor Talker {
+    owns port: USART = Board::console
+    owns clock: Clock = apb1_clock
+    owns out: DMAChannel = dma1_stream3
+    owns back: DMAChannel = dma1_stream1
+    owns sent: Page = sent_memory
+    owns got: Page = got_memory
+    var sending: DMAToken<Page>
+    var receiving: DMAToken<Page>
+
+    on start {
+        port = UART::start(port, clock, 115_200)
+        receiving = DMA::start(back, got, ref port.data, 16)
+        sending = DMA::send(out, sent, ref port.data, 16)
+    }
+
+    on every 10ms {
+        came = DMA::abort(receiving)
+        gone = DMA::abort(sending)
+        receiving = DMA::start(back, gone, ref port.data, 16)
+        sending = DMA::send(out, came, ref port.data, 16)
+    }
+}
+```
+
+Each `var` keeps the channel that `on start` gave it. A reaction that leaves the transfer on `back` in `sending` stops the build with [V1001](errors.html#V1001).
 
 ## Buffers from a pool
 

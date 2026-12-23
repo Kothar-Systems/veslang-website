@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Links between boards, commands that run once, shared work and restarts in order.">
+<meta name="description" content="Links between boards, MQTT, commands that run once, shared work and restarts in order.">
 <meta property="og:title" content="Boards and networks, Ves guide">
-<meta property="og:description" content="Links between boards, commands that run once, shared work and restarts in order.">
+<meta property="og:description" content="Links between boards, MQTT, commands that run once, shared work and restarts in order.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Boards and networks, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -80,7 +80,7 @@ height="40"></a>
 <li><a href="library.html">The standard library</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="alph.html" aria-current="page">Boards and networks</a>
-<ul><li><a href="#networks">Networks</a></li><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<ul><li><a href="#how-a-program-uses-it">How a program uses it</a></li><li><a href="#two-boards">Two boards</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
 <li><a href="crypto.html">Crypto</a></li>
 </ul>
 <p id="in-build">Build</p>
@@ -110,7 +110,7 @@ height="40"></a>
 </aside>
 <main id="main">
 <h1>Boards and networks</h1>
-<p class="about">Links between boards, commands that run once, shared work and restarts in order.</p>
+<p class="about">Links between boards, MQTT, commands that run once, shared work and restarts in order.</p>
 <p>Boards lose bytes, get reset and go quiet. This part of the standard library deals with that. It's called Alph, so its modules start with <code class="s">Alph::</code>, and a program holds only the ones it calls.</p>
 <div class="scroll"><table>
 <thead>
@@ -157,33 +157,25 @@ height="40"></a>
 <td data-in="What it does">Stops and starts the parts of a system in order.</td>
 </tr>
 <tr>
+<td data-in="Module"><code class="s">MQTT</code></td>
+<td data-in="What it does">Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net</code></td>
+<td data-in="What it does">Opens TCP connections on Linux, in both directions.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Readings</code></td>
+<td data-in="What it does">Keeps measurements while nobody is there to take them, and hands them over in order.</td>
+</tr>
+<tr>
 <td data-in="Module"><code class="s">Frame</code></td>
 <td data-in="What it does">Makes one message into bytes with a check. It finds up to 5 wrong bits.</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="networks"><a href="#networks">Networks</a></h2>
-<p>Two more modules are written and in their tests. They come into the library when those pass.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Module</th>
-<th>What it will do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-in="Module"><code class="s">Alph::MQTT</code></td>
-<td data-in="What it will do">Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable.</td>
-</tr>
-<tr>
-<td data-in="Module"><code class="s">Alph::Net</code></td>
-<td data-in="What it will do">Opens TCP connections on Linux, in both directions.</td>
-</tr>
-</tbody>
-</table></div>
 <h2 id="how-a-program-uses-it"><a href="#how-a-program-uses-it">How a program uses it</a></h2>
-<p>No part of Alph touches a device or a clock. Your reactor gives it bytes and the time. So the same code runs on a board and in a test on your computer.</p>
+<p><code class="s">Net</code> calls Linux. No other part of Alph touches a device or a clock: your reactor gives it bytes and the time. So the same code runs on a board and in a test on your computer.</p>
 <h2 id="two-boards"><a href="#two-boards">Two boards</a></h2>
 <p>A rover gives its arm two orders. Here both ends run in one program, and <code class="s">carry</code> stands for the wire.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Link</span>
@@ -244,6 +236,86 @@ height="40"></a>
 </span><span class="ln">close the grip
 </span></code></pre></figure>
 <p><code class="s">send</code> keeps a message until the other board has it. <code class="s">Link::update</code> keeps only the newest value, so an old reading never holds up a fresh one. <code class="s">Opened</code> means that the other board has started again and remembers nothing, so send it your settings once more.</p>
+<h2 id="mqtt"><a href="#mqtt">MQTT</a></h2>
+<p>This program joins a broker, says every second that the rover is driving, and prints the orders that come:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">MQTT</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Net</span>
+</span><span class="ln">
+</span><span class="ln">broker<span class="op">:</span> <span class="type">Net</span><span class="op">::</span><span class="type">Address</span> <span class="op">=</span> <span class="type">Net</span><span class="op">::</span><span class="type">Address</span> <span class="op">{</span> host <span class="op">=</span> <span class="op">[</span><span class="num">127</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> port <span class="op">=</span> <span class="num">1883</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> client_memory<span class="op">:</span> <span class="type">MQTT</span><span class="op">::</span><span class="type">Client</span><span class="op">&lt;</span><span class="num">256</span><span class="op">,</span> <span class="num">40</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> stream_memory<span class="op">:</span> <span class="type">Net</span><span class="op">::</span><span class="type">Stream</span><span class="op">&lt;</span><span class="num">256</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> client<span class="op">:</span> <span class="type">MQTT</span><span class="op">::</span><span class="type">Client</span><span class="op">&lt;</span><span class="num">256</span><span class="op">,</span> <span class="num">40</span><span class="op">&gt;</span> <span class="op">=</span> client_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> stream<span class="op">:</span> <span class="type">Net</span><span class="op">::</span><span class="type">Stream</span><span class="op">&lt;</span><span class="num">256</span><span class="op">&gt;</span> <span class="op">=</span> stream_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> is_greeted<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">MQTT</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>client<span class="op">,</span> <span class="num">20</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">subscribe</span><span class="op">(</span>client<span class="op">,</span> <span class="str">"rover/orders"</span><span class="op">,</span> <span class="type">AtLeastOnce</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Net</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>stream<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">stage_of</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Closed</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                is_greeted <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Net</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>stream<span class="op">,</span> broker<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">publish</span><span class="op">(</span>client<span class="op">,</span> <span class="str">"rover/state"</span><span class="op">,</span> <span class="str">"driving"</span><span class="op">,</span> <span class="type">AtLeastOnce</span><span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">stage_of</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Open</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Linux</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> is_greeted <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> is_greeted <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">begin</span><span class="op">(</span>client<span class="op">,</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">card</span><span class="op">(</span><span class="str">"rover"</span><span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> bytes<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">512</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Net</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>stream<span class="op">,</span> bytes<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> byte <span class="kw">in</span> bytes <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>client<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> client<span class="op">.</span>reader<span class="op">.</span>body<span class="op">)</span>
+</span><span class="ln" style="--in: 20">                    <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">256</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Net</span><span class="op">::</span><span class="fn">is_free</span><span class="op">(</span>stream<span class="op">)</span> <span class="kw">and</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>client<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">=</span> <span class="type">Net</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>stream<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">is_lost</span><span class="op">(</span>client<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Net</span><span class="op">::</span><span class="fn">close</span><span class="op">(</span>stream<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn't confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
+<p><code class="s">Net</code> is for Linux. On a board, give <code class="s">MQTT</code> the bytes of a serial port or the USB cable. The topic is in <code class="s">client.reader.topic</code>. MQTT keeps nothing secret, so seal what others may not read.</p>
 <h2 id="commands-that-run-once"><a href="#commands-that-run-once">Commands that run once</a></h2>
 <p>A command carries a ticket. The board that acts looks it up in its ledger first, and the ledger knows seven answers:</p>
 <div class="scroll"><table>
@@ -332,6 +404,7 @@ height="40"></a>
 <li>We reset an emulated Feather 268 times at random moments while a computer gave it commands. 908 commands ran, and none ran twice.</li>
 <li>Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.</li>
 <li>We played 118,168 old messages at <code class="s">Seal</code>. It took none of them.</li>
+<li><code class="s">MQTT</code> sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven't tried Mosquitto yet.</li>
 </ul>
 <p>None of it has run on a physical board.</p>
 <nav class="turn" aria-label="Chapters">
@@ -340,7 +413,7 @@ height="40"></a>
 </nav>
 </main>
 </div>
-<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=12209284" defer></script>
+<script src="../web/guide.js?v=2df34876" data-index="../web/search.js?v=30491a17" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

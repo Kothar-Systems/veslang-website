@@ -16,15 +16,9 @@
      "functions": ""
     },
     {
-     "name": "SoftwareWatchdog",
-     "does": "Starts the board again when a task stops reporting",
+     "name": "Alph::Watch SoftwareWatchdog",
+     "does": "Tell which task, sensor or board has gone quiet",
      "link": "",
-     "functions": "watch report end_period"
-    },
-    {
-     "name": "Alph::Watch",
-     "does": "Tells when a sensor or a board has gone quiet",
-     "link": "alph.html",
      "functions": ""
     },
     {
@@ -65,7 +59,7 @@
      "name": "UART",
      "does": "A serial port",
      "link": "",
-     "functions": "start send send_text receive listen take_byte"
+     "functions": "start send send_text receive listen take_byte has_room trouble"
     },
     {
      "name": "USBSerial",
@@ -147,6 +141,18 @@
      "does": "Settings and counts that outlive a loss of power",
      "link": "journals.html",
      "functions": "prepare"
+    },
+    {
+     "name": "Alph::Readings",
+     "does": "Keeps measurements until somebody takes them, in memory or in flash",
+     "link": "alph.html",
+     "functions": ""
+    },
+    {
+     "name": "FlashPages",
+     "does": "Writes a region of flash in pages",
+     "link": "",
+     "functions": ""
     }
    ]
   },
@@ -180,6 +186,59 @@
    ]
   },
   {
+   "title": "Close to the processor",
+   "rows": [
+    {
+     "name": "Memory",
+     "does": "Reads and writes raw memory through the region that holds it",
+     "link": "memory.html",
+     "functions": "read read_at read_bytes read_array view write fill_after"
+    },
+    {
+     "name": "Atomic",
+     "does": "Changes a value in one step that no interrupt can split",
+     "link": "",
+     "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"
+    },
+    {
+     "name": "Allocator",
+     "does": "Memory for sizes known only at run time, from one place",
+     "link": "memory.html",
+     "functions": "get give"
+    },
+    {
+     "name": "CPU",
+     "does": "Runs a function on another stack",
+     "link": "cpu.html",
+     "functions": "on_stack"
+    },
+    {
+     "name": "Encoder",
+     "does": "Counts the steps of a wheel, on the STM32F405",
+     "link": "",
+     "functions": "start moved"
+    },
+    {
+     "name": "Crashlog",
+     "does": "Sends the record of the last fault over a port",
+     "link": "",
+     "functions": "send"
+    },
+    {
+     "name": "Arm RISCV X86",
+     "does": "One function for each instruction of the processor",
+     "link": "cpu.html",
+     "functions": ""
+    },
+    {
+     "name": "Linux",
+     "does": "Files, arguments, time and the terminal, for programs on Linux",
+     "link": "",
+     "functions": "write write_bytes read_input read_file argument time_now exit"
+    }
+   ]
+  },
+  {
    "title": "Suites",
    "rows": [
     {
@@ -196,7 +255,7 @@
     },
     {
      "name": "Alph",
-     "does": "Links between boards, commands that run once, and work shared by up to 8 boards",
+     "does": "Links between boards, MQTT, TCP on Linux, commands that run once, and work shared by up to 8 boards",
      "link": "alph.html",
      "functions": ""
     },
@@ -204,53 +263,6 @@
      "name": "Crypto",
      "does": "Sealed messages, signatures, keys, hashes and signed boot",
      "link": "crypto.html",
-     "functions": ""
-    }
-   ]
-  },
-  {
-   "title": "Close to the chip",
-   "rows": [
-    {
-     "name": "Memory",
-     "does": "Reads and writes raw memory in a region you name",
-     "link": "memory.html",
-     "functions": "read read_at read_bytes read_array view write fill_after"
-    },
-    {
-     "name": "Atomic",
-     "does": "Changes a value that an interrupt or another core also uses",
-     "link": "",
-     "functions": "add read_and_add swap read write set_bits keep_bits turn_bits"
-    },
-    {
-     "name": "Encoder",
-     "does": "Counts the steps of a wheel, on the STM32F405",
-     "link": "",
-     "functions": "start moved"
-    },
-    {
-     "name": "Crashlog",
-     "does": "Sends the record that the last crash left",
-     "link": "",
-     "functions": "send"
-    },
-    {
-     "name": "CPU",
-     "does": "Runs a function on another stack",
-     "link": "cpu.html",
-     "functions": "on_stack"
-    },
-    {
-     "name": "Linux",
-     "does": "Files, arguments, time and the terminal, for programs on Linux",
-     "link": "",
-     "functions": "write write_bytes read_input read_file argument time_now exit"
-    },
-    {
-     "name": "Arm",
-     "does": "One function for each instruction, as in `X86`",
-     "link": "cpu.html",
      "functions": ""
     }
    ]
@@ -283,16 +295,6 @@
    "planned": true
   },
   {
-   "name": "Alph::Readings",
-   "does": "Keeps measurements until somebody takes them",
-   "planned": false
-  },
-  {
-   "name": "FlashPages",
-   "does": "Writes a region of flash in pages",
-   "planned": true
-  },
-  {
    "name": "List",
    "does": "Sorts, turns round, joins and searches a list, with a lambda for the order",
    "planned": true
@@ -316,16 +318,6 @@
    "name": "Encoding",
    "does": "Hexadecimal, base64, COBS and SLIP",
    "planned": true
-  },
-  {
-   "name": "Alph::MQTT",
-   "does": "Talks to an MQTT broker over TCP, a modem on a serial port or a USB cable",
-   "planned": false
-  },
-  {
-   "name": "Alph::Net",
-   "does": "Opens TCP connections on Linux, in both directions",
-   "planned": false
   }
  ]
 }

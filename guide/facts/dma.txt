@@ -12,3 +12,41 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
         Late -> DMA::abort(token)
     }
 }
+
+=== A reaction that leaves the transfer on `back` in `sending` stops the build with [V1001](errors.html#V1001).
+stops V1001
+type Page: dma [u8; 16] $ {
+    region sram
+}
+
+sent_memory: Page $ {
+    zeroed
+}
+
+got_memory: Page $ {
+    zeroed
+}
+
+reactor Talker {
+    owns port: USART = Board::console
+    owns clock: Clock = apb1_clock
+    owns out: DMAChannel = dma1_stream3
+    owns back: DMAChannel = dma1_stream1
+    owns sent: Page = sent_memory
+    owns got: Page = got_memory
+    var sending: DMAToken<Page>
+    var receiving: DMAToken<Page>
+
+    on start {
+        port = UART::start(port, clock, 115_200)
+        receiving = DMA::start(back, got, ref port.data, 16)
+        sending = DMA::send(out, sent, ref port.data, 16)
+    }
+
+    on every 10ms {
+        came = DMA::abort(receiving)
+        gone = DMA::abort(sending)
+        sending = DMA::start(back, gone, ref port.data, 16)
+        receiving = DMA::send(out, came, ref port.data, 16)
+    }
+}
