@@ -1,0 +1,129 @@
+.tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, max-content) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    margin: 0 0 1.625rem;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--panel);
+}
+
+.pair > .tabs {
+    margin: 0;
+}
+
+.tabs::before {
+    content: "";
+    grid-row: 1;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+}
+
+.tabs > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tabs > label,
+.tab {
+    grid-row: 1;
+    margin-left: 1.5rem;
+    padding: 0.8125rem 0 0.75rem;
+    border-bottom: 2px solid transparent;
+    color: var(--dim);
+}
+
+.tabs > label {
+    cursor: pointer;
+}
+
+.tabs > label:nth-of-type(1),
+.tab {
+    grid-column: 1;
+}
+
+.tabs > label:nth-of-type(2) {
+    grid-column: 2;
+}
+
+.tabs > label:nth-of-type(3) {
+    grid-column: 3;
+}
+
+.tabs > label:nth-of-type(4) {
+    grid-column: 4;
+}
+
+.tabs > label:nth-of-type(5) {
+    grid-column: 5;
+}
+
+.tabs > label:hover,
+.tab {
+    color: var(--ink);
+}
+
+.tabs > input:checked + label {
+    border-bottom-color: var(--blue);
+    color: var(--ink);
+}
+
+.tabs > input:focus-visible + label {
+    outline: 2px solid var(--blue);
+    outline-offset: -0.25rem;
+}
+
+.tabs .code {
+    position: static;
+    margin: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.tabs .copy {
+    padding: 0.875rem 1.5rem 0.75rem;
+}
+
+.tabs .notes {
+    padding: 1.375rem 1.5rem 1.375rem 0;
+}
+
+.pair pre,
+.tabs pre {
+    font-size: 0.875rem;
+}
+
+/* Every pane fills the same cell, so the box keeps its height when the tab changes. */
+.pane {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    visibility: hidden;
+}
+
+.pane:not(.pair) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.pane.pair {
+    align-content: start;
+    align-items: start;
+}
+
+.pane.pair .code {
+    height: auto;
+}
+
+.pane.open,
+.tabs > input:nth-of-type(1):checked ~ .pane:nth-of-type(1),
+.tabs > input:nth-of-type(2):checked ~ .pane:nth-of-type(2),
+.tabs > input:nth-of-type(3):checked ~ .pane:nth-of-type(3),
+.tabs > input:nth-of-type(4):checked ~ .pane:nth-of-type(4),
+.tabs > input:nth-of-type(5):checked ~ .pane:nth-of-type(5) {
+    visibility: visible;
+}

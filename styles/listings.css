@@ -1,0 +1,216 @@
+.code {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1.625rem;
+    border-radius: 1rem;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.code figcaption {
+    padding: 1.125rem 1.5rem 0;
+}
+
+.copy {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 1.125rem 1.25rem 0.5rem;
+    border: 0;
+    border-bottom-left-radius: 0.625rem;
+    background: var(--panel);
+    color: var(--dim);
+    font: 0.9375rem/1.4 var(--small);
+    cursor: pointer;
+}
+
+.copy:hover {
+    color: var(--ink);
+}
+
+pre {
+    flex: 1;
+    margin: 0;
+    padding: 1.25rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+pre code {
+    display: block;
+    font-size: inherit;
+}
+
+pre .s {
+    white-space: inherit;
+}
+
+.whole {
+    display: none;
+}
+
+@supports selector(:has(a)) {
+    .code:has(> .whole) pre {
+        max-height: min(36.875rem, 72vh);
+        max-height: min(36.875rem, 72svh);
+        overflow: auto;
+    }
+
+    .code:has(> .whole input:checked) pre {
+        max-height: none;
+    }
+
+    .whole {
+        display: block;
+        padding: 0.8125rem 1.5rem;
+        border-top: 1px solid var(--line);
+        font: 1rem/1.4 var(--small);
+        cursor: pointer;
+    }
+
+    .whole input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .whole span {
+        text-decoration: underline;
+        text-decoration-color: var(--blue);
+        text-underline-offset: 0.3125rem;
+    }
+
+    .whole input:checked ~ .more-lines,
+    .whole input:not(:checked) ~ .fewer-lines {
+        display: none;
+    }
+
+    .whole:has(:focus-visible) {
+        outline: 2px solid var(--blue);
+        outline-offset: -0.25rem;
+    }
+}
+
+/* A line too long for its box goes on two letters further in, so no listing scrolls sideways. */
+.ln {
+    --pad: 1.5rem;
+    display: block;
+    padding: 0 var(--pad) 0 calc(var(--pad) + (var(--in, 0) + 2) * 1ch);
+    text-indent: calc((var(--in, 0) + 2) * -1ch);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ln.hit {
+    --hit: #1d2536;
+    background: var(--hit);
+}
+
+.stopped .ln.hit {
+    --hit: #45191d;
+}
+
+.said,
+.stop {
+    margin: 0;
+    padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+}
+
+.yet {
+    margin: 0;
+    padding: 0.75rem 1.5rem 1rem;
+    border-top: 1px solid var(--line);
+    font: 1rem/1.5 var(--small);
+    color: var(--soft);
+}
+
+.stop {
+    font: 1rem/1.55 var(--small);
+}
+
+.stopped .said b,
+.stop a {
+    font-weight: 400;
+    color: var(--red);
+}
+
+.stop code {
+    font-size: 1em;
+}
+
+.said b {
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.said code {
+    font-size: 1em;
+}
+
+.said pre {
+    padding: 0.375rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+.said pre code {
+    width: auto;
+}
+
+.kw,
+.claim,
+.lay {
+    color: var(--blue);
+}
+
+.type,
+.str,
+.num:not(td):not(th) {
+    color: var(--sand);
+}
+
+.fn,
+.hole {
+    color: var(--ink);
+}
+
+.mark {
+    color: var(--sand);
+}
+
+.err {
+    color: var(--red);
+}
+
+.op,
+.doc,
+.help {
+    color: var(--dim);
+}
+
+.notes {
+    margin: 0;
+    padding-top: 1.125rem;
+}
+
+.notes dt {
+    color: var(--ink);
+}
+
+.notes dt code {
+    margin-right: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.notes dd {
+    margin: 0.25rem 0 1.5rem;
+    color: var(--soft);
+}

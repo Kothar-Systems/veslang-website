@@ -6,9 +6,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 
-from highlight import KEYWORDS, tokens  # noqa: E402
+from builder.highlight import KEYWORDS, tokens  # noqa: E402
 
 PAIRS = {")": "(", "]": "[", "}": "{"}
 CODES = set(re.findall(r"^(V\d+)", (ROOT / "guide" / "errors.txt").read_text(), re.M))

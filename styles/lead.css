@@ -1,0 +1,60 @@
+.lead {
+    display: grid;
+    align-items: end;
+    min-height: min(76vh, 42.5rem);
+    min-height: min(76svh, 42.5rem);
+    overflow: hidden;
+}
+
+.lead .film {
+    position: absolute;
+    inset: 0;
+    height: auto;
+}
+
+.lead .globe canvas {
+    top: 50%;
+    width: min(38.75rem, 46vw);
+    height: min(38.75rem, 46vw);
+    transform: translate(-14%, -50%);
+}
+
+.lead .wrap {
+    position: relative;
+    z-index: 3;
+    padding: 13.75rem 0 3.5rem;
+}
+
+.lead + .room {
+    padding-top: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.lead h1 {
+    max-width: 6.6em;
+}
+
+.lead p {
+    max-width: calc(var(--half) - var(--gap));
+    margin: 1.375rem 0 0;
+    font-size: 1.375rem;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem var(--gap);
+    align-items: start;
+    margin-top: 7rem;
+}
+
+.split h2 {
+    margin-bottom: 1.125rem;
+}
+
+.split p {
+    color: var(--soft);
+}
+
+.split .code {
+    margin: 0;
+}

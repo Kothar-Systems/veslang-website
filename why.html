@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=a3a40191">
+<link rel="stylesheet" href="web/style.css?v=fba05863">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -46,7 +46,7 @@ height="40"></a>
 <div class="film"><picture><source media="(max-width: 800px)" srcset="web/img/abell-narrow.webp"><img
 src="web/img/abell-1600.webp" srcset="web/img/abell-1600.webp 1600w, web/img/abell-2880.webp 2880w"
 sizes="100vw" alt="Hundreds of galaxies around the bright core of the cluster Abell S1063"></picture>
-<p class="by"><a href="https://esawebb.org/images/weic2610c/">NASA, ESA, CSA, V. Kokorev (University of Texas at Austin), A. Pagan (STScI)</a></p></div>
+<p class="by"><a target="_blank" rel="noopener" href="https://esawebb.org/images/weic2610c/">NASA, ESA, CSA, V. Kokorev (University of Texas at Austin), A. Pagan (STScI)</a></p></div>
 <div class="wrap">
 <h1>Seven more bugs Ves won’t build</h1>
 <p>The <a href="index.html">front page</a> has the first six. <a href="#languages">A table</a> below has
@@ -193,7 +193,7 @@ The switch ignores it and the motor keeps its power.</p>
 </span><span class="ln hit" style="--in: 4">    counted <span class="op">+</span><span class="op">=</span> hits<span class="op">;</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  18645</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It builds. 20,000 interrupts, with the report running flat out:</b><pre><code><span class="tl">happened 20000</span><span class="tl">counted  17377</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="hits" id="hits-stop" checked><label for="hits-stop">Ves</label><input type="radio" name="hits" id="hits-fix"><label for="hits-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">var</span> hits<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    hits <span class="op">=</span> hits <span class="op">+%</span> <span class="num">1</span>
@@ -398,6 +398,39 @@ GCC, G++ and the assembler said nothing.</p>
 </div>
 </section>
 
+<section class="room" id="elsewhere">
+<div class="wrap">
+<div class="intro">
+<h2>The same bugs elsewhere</h2>
+<p>Four numbers too big for their type, and one index past the end.</p>
+</div>
+<table class="rows same">
+<tr><th>Where</th><th>What happened</th><th>Ves</th></tr>
+<tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
+the check that its beam parts were in place (<a
+href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and Turner</a>).</td>
+<td>Won’t build</td></tr>
+<tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
+<td>Won’t build</td></tr>
+<tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
+href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
+report</a>). About 8.5 million Windows computers went down (<a
+href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
+<td>Won’t build</td></tr>
+<tr><td>Swiss railways</td><td>Axle counters could go back to 0 and report an empty line, so a rule barred
+trains with 256 axles (<a
+href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
+community</a>).</td>
+<td>A one byte count won’t build</td></tr>
+<tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don’t say why. A signed 16
+bit number ends at 32,767.</td>
+<td>A 16 bit count won’t build</td></tr>
+</table>
+</div>
+</section>
+
 <section class="room" id="languages">
 <div class="wrap">
 <div class="intro">
@@ -543,7 +576,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
-<script src="web/front.js?v=9f1c58f1" defer></script>
+<script src="web/front.js?v=91eccdae" defer></script>
 <script src="web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

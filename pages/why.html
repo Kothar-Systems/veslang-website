@@ -110,6 +110,39 @@ GCC, G++ and the assembler said nothing.</p>
 </div>
 </section>
 
+<section class="room" id="elsewhere">
+<div class="wrap">
+<div class="intro">
+<h2>The same bugs elsewhere</h2>
+<p>Four numbers too big for their type, and one index past the end.</p>
+</div>
+<table class="rows same">
+<tr><th>Where</th><th>What happened</th><th>Ves</th></tr>
+<tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
+the check that its beam parts were in place (<a
+href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and Turner</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
+href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
+href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
+report</a>). About 8.5 million Windows computers went down (<a
+href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
+<td>Won't build</td></tr>
+<tr><td>Swiss railways</td><td>Axle counters could go back to 0 and report an empty line, so a rule barred
+trains with 256 axles (<a
+href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
+community</a>).</td>
+<td>A one byte count won't build</td></tr>
+<tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
+href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don't say why. A signed 16
+bit number ends at 32,767.</td>
+<td>A 16 bit count won't build</td></tr>
+</table>
+</div>
+</section>
+
 <section class="room" id="languages">
 <div class="wrap">
 <div class="intro">

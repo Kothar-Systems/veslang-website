@@ -30,12 +30,33 @@
         }
     }, { rootMargin: "25%" });
 
+    const top = document.querySelector(".page-index .top");
+
+    /* The menu stands on a picture with no ground, and gets one when text runs under it. */
+    const groundMenu = () => {
+        if (!top) {
+            return;
+        }
+
+        const half = top.offsetHeight / 2;
+        const isOnPicture = scenes.some((scene) => {
+            const { top: start, bottom: end } = scene.getBoundingClientRect();
+
+            return start < half && end > half && !scene.classList.contains("deep");
+        });
+        top.classList.toggle("over", scrollY > 80 && !isOnPicture);
+    };
+
+    addEventListener("scroll", groundMenu, { passive: true });
+
     const depth = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
             const above = target.getBoundingClientRect().top < 0;
             target.closest(".scene").classList.toggle("deep", isIntersecting || above);
         }
-    }, { rootMargin: "0px 0px -6% 0px" });
+
+        groundMenu();
+    }, { rootMargin: "0px 0px 2% 0px" });
 
     const proof = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
@@ -46,28 +67,71 @@
         }
     }, { rootMargin: "0px 0px -22% 0px" });
 
-    const counters = {
+    const LARGEST = 2147483647;
+    const EASE = 2.5;
+
+    /* The zeros in front keep a number as wide as its last value, so nothing beside it moves. */
+    const writeCount = (place, count, last) => {
+        const digits = String(last).length;
+        const text = String(count).padStart(digits, "0").replace(/\B(?=(\d{3})+$)/g, ",");
+        const zeros = document.createElement("i");
+        zeros.textContent = count ? text.match(/^[0,]*/)[0] : text;
+        place.replaceChildren(zeros, text.slice(zeros.textContent.length));
+    };
+
+    const writeTime = (place, seconds) => {
+        const pair = (value) => String(value).padStart(2, "0");
+        place.textContent = `${pair(Math.floor(seconds / 60))}:${pair(seconds % 60)}`;
+    };
+
+    const slowDown = (share) => 1 - (1 - Math.min(1, share)) ** EASE;
+
+    const readings = {
         ticks(place, seconds) {
-            const top = 2147483647;
-            const count = top - 400 + Math.floor(seconds * 100);
-            const over = count > top;
-            place.textContent = (over ? 2 * (top + 1) - count : count).toLocaleString("en-US");
-            place.parentElement.classList.toggle("wrong", over);
+            const at = seconds % 9;
+            const isOver = at > 6;
+            const count = Math.min(LARGEST, Math.floor((at / 5.6) ** 2.2 * LARGEST));
+            writeCount(place, isOver ? LARGEST + 1 : count, LARGEST);
+            place.parentElement.classList.toggle("wrong", isOver);
+
+            return true;
+        },
+        cycles(place, seconds) {
+            writeCount(place, Math.round(slowDown(seconds / 3) * 933000), 933000);
+
+            return seconds < 3;
+        },
+        thrust(place, seconds) {
+            writeTime(place, Math.round(slowDown(seconds / 4) * 660));
+
+            return seconds < 4;
         },
     };
 
-    const count = new IntersectionObserver((seen) => {
+    const runReading = (place) => {
+        const start = performance.now();
+        const run = readings[place.dataset.reading];
+
+        const step = () => {
+            const goesOn = run(place, (performance.now() - start) / 1000);
+
+            if (goesOn && place.isSeen && !halted()) {
+                requestAnimationFrame(step);
+            }
+        };
+
+        step();
+    };
+
+    const reading = new IntersectionObserver((seen) => {
         for (const { target, isIntersecting } of seen) {
-            const run = counters[target.dataset.count];
-            clearInterval(target.timer);
+            target.isSeen = isIntersecting;
 
             if (isIntersecting && !still && !halted()) {
-                target.from = performance.now();
-                const step = () => run(target, (performance.now() - target.from) / 1000);
-                target.timer = setInterval(step, 40);
+                runReading(target);
             }
         }
-    });
+    }, { threshold: 0.6 });
 
     const cover = new IntersectionObserver((seen) => {
         for (const { target, intersectionRatio } of seen) {
@@ -109,14 +173,6 @@
         show();
     }
 
-    const top = document.querySelector(".page-index .top");
-
-    if (top) {
-        const colour = () => top.classList.toggle("over", scrollY > 80);
-        addEventListener("scroll", colour, { passive: true });
-        colour();
-    }
-
     narrow.addEventListener("change", () => {
         for (const video of document.querySelectorAll(".film video[src]")) {
             video.src = narrow.matches ? video.dataset.tall : video.dataset.wide;
@@ -130,5 +186,5 @@
     scenes.forEach((scene) => film.observe(scene));
     document.querySelectorAll(".scene .proof").forEach((one) => depth.observe(one));
     document.querySelectorAll(".proof").forEach((one) => proof.observe(one));
-    document.querySelectorAll("[data-count]").forEach((one) => count.observe(one));
+    document.querySelectorAll("[data-reading]").forEach((one) => reading.observe(one));
 })();

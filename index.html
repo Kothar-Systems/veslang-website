@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=a3a40191">
+<link rel="stylesheet" href="web/style.css?v=fba05863">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -52,11 +52,11 @@ it. Here are six of them, and what Ves does about each one.</p>
 <a href="guide/index.html">Read the guide</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button>
 </div>
-<p class="by"><a href="https://photojournal.jpl.nasa.gov/catalog/PIA17172">NASA/JPL-Caltech/SSI</a></p>
+<p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA17172">NASA/JPL-Caltech/SSI</a></p>
 </section>
 
 <section class="scene" id="boeing787">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/plane.mp4" data-tall="web/film/plane-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/plane-tall.webp"><img src="web/film/plane.webp" alt="The wing of an airliner against the last light of the day" loading="lazy"></picture><p class="by"><a href="https://www.pexels.com/video/10675969/">Pexels video 10675969</a></p></div>
+<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/plane.mp4" data-tall="web/film/plane-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/plane-tall.webp"><img src="web/film/plane.webp" alt="The wing of an airliner against the last light of the day" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/10675969/">Pexels video 10675969</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A counter that runs out</h2>
@@ -65,7 +65,7 @@ href="https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthin
 warned</a> that a Boeing 787 left on for 248 days could lose all AC power when a counter overflowed. By our
 sum, that’s a signed 32 bit count of hundredths of a second.</p>
 </div>
-<p class="reading"><b data-count="ticks" aria-hidden="true">2,147,483,647</b><span><span
+<p class="reading"><b data-reading="ticks" aria-hidden="true">2,147,483,647</b><span><span
 class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </div>
 <div class="wrap after">
@@ -92,25 +92,6 @@ class="unseen">2,147,483,647 </span>hundredths of a second</span></p>
 </span><span class="ln">
 </span><span class="ln hit"><span class="fn">elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
 </span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div>
-<table class="rows same">
-<tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
-<tr><td>Therac-25</td><td>A one byte counter hit 0 on every 256th pass, and a radiation machine skipped
-the check that its beam parts were in place (<a
-href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html">Leveson and Turner</a>).</td>
-<td>Won’t build</td></tr>
-<tr><td>Swiss railways</td><td>Axle counters could go back to 0 and report an empty line, so a rule barred
-trains with 256 axles (<a
-href="https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen">SBB
-community</a>).</td>
-<td>A one byte count won’t build</td></tr>
-<tr><td>HPE drives</td><td>Some solid state drives died at 32,768 hours switched on (<a
-href="https://www.hpe.com/us/en/services/sas-ssd-advisory.html">HPE</a>). They don’t say why. A signed 16
-bit number ends at 32,767.</td>
-<td>A 16 bit count won’t build</td></tr>
-<tr><td>Ariane 5</td><td>A number too big for 16 bits. The first one blew up about 40 seconds in (<a
-href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).</td>
-<td>Won’t build</td></tr>
-</table>
 <p class="note">Write <code class="s">+%</code> and it builds, because then you’ve said the number may wrap.</p>
 </div>
 </section>
@@ -118,7 +99,7 @@ href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">inquiry board</a>).<
 <section class="scene" id="thruster">
 <div class="film globe"><canvas id="moon" data-big="web/img/moon-map-4096.avif"
 data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning"></canvas>
-<p class="by"><a href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
+<p class="by"><a target="_blank" rel="noopener" href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A wait with no end</h2>
@@ -127,7 +108,7 @@ the computer of the Moon probe Clementine froze, and its thrusters <a
 href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired until the fuel was
 gone</a>. The map on this Moon is Clementine’s own.</p>
 </div>
-<p class="reading"><b>11 min</b><span>with the thrusters on</span></p>
+<p class="reading"><b data-reading="thrust">11:00</b><span>minutes with the thrusters on</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
@@ -156,14 +137,14 @@ gone</a>. The map on this Moon is Clementine’s own.</p>
 </section>
 
 <section class="scene" id="chip">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div>
+<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A buffer read too soon</h2>
 <p>DMA was still filling the buffer, and C let you read it anyway. The last byte was this far off, at
 115,200 baud on a 168 MHz chip.</p>
 </div>
-<p class="reading"><b>933,000</b><span>cycles too early</span></p>
+<p class="reading"><b data-reading="cycles">933,000</b><span>cycles too early</span></p>
 </div>
 <div class="wrap after">
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">static</span> <span class="type">uint8_t</span> frame<span class="op">[</span><span class="num">64</span><span class="op">]</span><span class="op">;</span>
@@ -223,7 +204,7 @@ gone</a>. The map on this Moon is Clementine’s own.</p>
 <section class="scene" id="orbiter">
 <div class="film globe"><canvas id="mars" data-big="web/img/mars-map-4096.avif"
 data-small="web/img/mars-map-2048.avif" role="img" aria-label="Mars, turning"></canvas>
-<p class="by"><a href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
+<p class="by"><a target="_blank" rel="noopener" href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>One file, two units</h2>
@@ -282,12 +263,12 @@ in the file itself.</p>
 </section>
 
 <section class="scene" id="server">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/server.mp4" data-tall="web/film/server-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/server-tall.webp"><img src="web/film/server.webp" alt="Lights on a rack of servers" loading="lazy"></picture><p class="by"><a href="https://www.pexels.com/video/7140928/">by MrColo, Pexels</a></p></div>
+<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/server.mp4" data-tall="web/film/server-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/server-tall.webp"><img src="web/film/server.webp" alt="Lights on a rack of servers" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/7140928/">by MrColo, Pexels</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A length nobody checked</h2>
 <p>You send 4 letters and say you sent 32. The server uses your 32 and sends back whatever came next
-in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
+in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.com/">Heartbleed</a>.</p>
 </div>
 </div>
 <div class="wrap after">
@@ -317,21 +298,13 @@ in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div>
-<table class="rows same">
-<tr><th>Elsewhere</th><th>What happened</th><th>Ves</th></tr>
-<tr><td>CrowdStrike</td><td>An update asked for input 21 of 20 (<a
-href="https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf">their
-report</a>). About 8.5 million Windows computers went down (<a
-href="https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/">Microsoft</a>).</td>
-<td>Won’t build</td></tr>
-</table>
 <p class="note">Our own first fix sent one byte too many. Ves refused that too, at the Errors level:
 <code>V0504: message[0..size] may end past the list</code>.</p>
 </div>
 </section>
 
 <section class="scene" id="watch">
-<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/watch.mp4" data-tall="web/film/watch-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/watch-tall.webp"><img src="web/film/watch.webp" alt="A smartwatch on a table as its screen goes dark" loading="lazy"></picture><p class="by"><a href="https://www.pexels.com/video/17213788/">Pexels video 17213788</a></p></div>
+<div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/watch.mp4" data-tall="web/film/watch-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/watch-tall.webp"><img src="web/film/watch.webp" alt="A smartwatch on a table as its screen goes dark" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/17213788/">Pexels video 17213788</a></p></div>
 <div class="wrap ask">
 <div>
 <h2>A light left on</h2>
@@ -448,13 +421,13 @@ ground on Mars from the air, with a broken white cone, scattered parts and a str
 <h2>We want to write the firmware for the next drone on Mars</h2>
 <p class="go"><a class="button" href="guide/index.html">Read the guide</a></p>
 </div>
-<p class="by"><a href="https://photojournal.jpl.nasa.gov/catalog/PIA25218">NASA/JPL-Caltech</a></p>
+<p class="by"><a target="_blank" rel="noopener" href="https://photojournal.jpl.nasa.gov/catalog/PIA25218">NASA/JPL-Caltech</a></p>
 </section>
 
 <section class="credits">
 <div class="wrap">
 <p>Stars: Yale Bright Star Catalogue. The code for every case, and the script that recorded what each
-compiler said, are <a href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
+compiler said, are <a target="_blank" rel="noopener" href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
 </section>
 
@@ -462,7 +435,7 @@ compiler said, are <a href="https://github.com/kothar-systems/veslang-website/tr
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
 <script src="web/globe.js?v=1dac15c6" defer></script>
-<script src="web/front.js?v=9f1c58f1" defer></script>
+<script src="web/front.js?v=91eccdae" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

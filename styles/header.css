@@ -1,0 +1,153 @@
+.top nav,
+.foot,
+.button,
+.go,
+.back,
+.tabs > label,
+.tab,
+.side,
+th,
+figcaption,
+.said,
+.note,
+.filters,
+.turn span,
+.line span,
+.line b,
+.figures td.num,
+#index td,
+#count {
+    font-family: var(--small);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--ground);
+}
+
+.top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: var(--bar);
+}
+
+.top nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 1.875rem;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.top nav a {
+    padding: 0.5rem 0;
+    text-decoration-color: transparent;
+}
+
+.top nav a:hover,
+.top nav a[aria-current] {
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 2px;
+}
+
+.menu-button {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.menu-button svg {
+    margin-left: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.menu-button .opened,
+.top:has(:popover-open) .closed {
+    display: none;
+}
+
+.top:has(:popover-open) .opened {
+    display: inline;
+}
+
+.top:has(:popover-open) .menu-button {
+    display: block;
+}
+
+.top nav:popover-open {
+    position: fixed;
+    inset: var(--bar) calc((100% - var(--page)) / 2) auto auto;
+    display: block;
+    width: min(16.25rem, var(--page));
+    max-height: calc(100vh - var(--bar) - 0.75rem);
+    max-height: calc(100svh - var(--bar) - 0.75rem);
+    padding: 0.5rem 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--panel);
+    font: 1.3125rem/1.3 var(--serif);
+}
+
+.top nav:popover-open a {
+    display: block;
+    padding: 0.6875rem 1.25rem 0.75rem;
+}
+
+.top nav:popover-open a:hover {
+    background: var(--raise);
+}
+
+.page-index .top {
+    position: fixed;
+    left: 0;
+    right: 0;
+    background: rgb(7 8 10 / 0%);
+    transition: background-color 0.3s;
+}
+
+.page-index .top.over {
+    background: var(--ground);
+}
+
+.go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.875rem 1.75rem;
+    margin: 0;
+}
+
+.button {
+    padding: 0.75rem 1.375rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--ink);
+    color: var(--ground);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--blue);
+}
