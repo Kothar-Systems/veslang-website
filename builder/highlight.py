@@ -5,10 +5,6 @@ from builder.grammar_text import render_rule_line
 from builder.spans import escape_code
 from builder.terminal_text import render_command, render_output
 from builder.ves_code import render_ves
-from builder.ves_tokens import KEYWORDS, tokens
-
-# The scripts in tools/ import KEYWORDS and tokens from here.
-__all__ = ["KEYWORDS", "highlight", "tokens", "whole_switch"]
 
 FOREIGN_LANGUAGES = {
     "c": foreign_languages.C,
@@ -57,7 +53,7 @@ def highlight(source, language, marked=()):
     )
 
 
-def whole_switch(body):
+def make_fold_switch(body):
     """A listing with a marked line stays open, since the fold would hide the line it is about."""
     line_count = body.count('<span class="ln')
 

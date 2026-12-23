@@ -7,15 +7,15 @@ from builder.target_list import CHIPS, COLUMNS, FEATURES, PLANNED
 NUMBER_WORDS = "none one two three four five six seven eight nine ten eleven twelve".split()
 
 
-def count(state=None):
+def count_targets(state=None):
     """Counts the targets in a state, or all of them."""
     states = [target_state for _, targets in CHIPS for *_, target_state in targets]
 
     return len(states) if state is None else states.count(state)
 
 
-def count_word(state):
-    number = count(state)
+def spell_target_count(state):
+    number = count_targets(state)
 
     return NUMBER_WORDS[number] if number < len(NUMBER_WORDS) else str(number)
 
@@ -35,8 +35,8 @@ def make_state_head(state):
     title, about = COLUMNS[state]
 
     return (
-        f'<th scope="col"><b class="{state}">{title}</b><span>{count(state)} targets</span>'
-        f"<p>{about}</p></th>"
+        f'<th scope="col"><b class="{state}">{title}</b>'
+        f"<span>{count_targets(state)} targets</span><p>{about}</p></th>"
     )
 
 
@@ -66,7 +66,7 @@ def make_family_row(family, targets):
     )
 
 
-def target_table():
+def make_target_table():
     """One row for each processor family and one column for each state."""
     heads = "".join(map(make_state_head, COLUMNS))
     rows = [make_family_row(family, targets) for family, targets in CHIPS]
@@ -89,7 +89,7 @@ def make_planned_section(title, anchor, rows):
     return f'<section><h2 id="{anchor}">{title}</h2><dl>{items}</dl></section>'
 
 
-def planned_lists():
+def make_planned_lists():
     return "\n".join(
         [
             '<div class="split planned-lists">',

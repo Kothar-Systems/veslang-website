@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, replace
 
-from builder.ves_tokens import tokens
+from builder.ves_tokens import split_tokens
 
 
 @dataclass(frozen=True)
@@ -16,7 +16,7 @@ class OpenBlocks:
 
 
 def has_open_doc(line):
-    return sum(kind == "doc" for kind, _ in tokens(line)) % 2 == 1
+    return sum(kind == "doc" for kind, _ in split_tokens(line)) % 2 == 1
 
 
 def has_open_claims(line, was_open):

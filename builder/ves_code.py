@@ -4,7 +4,7 @@ import re
 
 from builder.spans import make_span
 from builder.ves_blocks import OpenBlocks, find_blocks_after
-from builder.ves_tokens import tokens
+from builder.ves_tokens import split_tokens
 from builder.ves_words import Line, Word, find_word_class
 
 TOKEN_CLASSES = {"doc": "doc", "tag": "doc", "num": "num", "op": "op", "space": "", "bad": ""}
@@ -22,7 +22,7 @@ def has_layout_words(line, is_in_layout):
 
 def split_words(line):
     """Pairs of the kind of a token and the token as a word of its line."""
-    pairs = list(tokens(line.text))
+    pairs = list(split_tokens(line.text))
     texts = ["", *(text for _, text in pairs), ""]
     first_place = next((place for place, (kind, _) in enumerate(pairs) if kind != "space"), None)
 

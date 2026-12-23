@@ -57,7 +57,7 @@ MARK = re.compile(r"\{\{([^}]+)\}\}")
 
 # The first word of a mark. The function takes the second word and the rest, if the mark has them.
 FILLERS = {
-    "all-targets": targets.target_table,
+    "all-targets": targets.make_target_table,
     "angle-missed": count_missed_angles,
     "angle-work": make_angle_bars,
     "build-gcc": lambda: format_build_time("C GCC -O2"),
@@ -86,7 +86,7 @@ FILLERS = {
     "math-time-said": describe_math_time,
     "math-work": make_math_work,
     "picture": show_picture,
-    "planned-targets": targets.planned_lists,
+    "planned-targets": targets.make_planned_lists,
     "program-size": make_size_table,
     "refused-count": count_refused,
     "report": read_report,
@@ -94,8 +94,8 @@ FILLERS = {
     "since": make_since_table,
     "slip": show_mistake,
     "speed": make_speed_table,
-    "target-count": lambda: str(targets.count()),
-    "target-count-six": lambda: targets.count_word("six"),
+    "target-count": lambda: str(targets.count_targets()),
+    "target-count-six": lambda: targets.spell_target_count("six"),
     "tasks": make_task_list,
     "text-any": lambda: make_text_table("any"),
     "text-short": lambda: make_text_table("short"),

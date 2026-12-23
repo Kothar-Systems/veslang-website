@@ -4,7 +4,7 @@ import html
 import re
 
 from builder.error_codes import ERRORS
-from builder.highlight import highlight, whole_switch
+from builder.highlight import highlight, make_fold_switch
 from builder.tool_output import make_tool_lines
 from builder.words import mark_code, read_numbers
 
@@ -112,7 +112,7 @@ def make_listing(language, source, options, verdict, path_to_root=""):
     body = highlight(source, language, list_marked_lines(options))
 
     notes = "".join([
-        whole_switch(body),
+        make_fold_switch(body),
         make_build_note(options, verdict, path_to_root),
         make_computer_note(source, title),
         make_proof_note(options.get("level")),

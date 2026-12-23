@@ -4,7 +4,7 @@ import html
 
 from builder.benchmark_jobs import JOBS
 from builder.frame import frame_page
-from builder.highlight import highlight, whole_switch
+from builder.highlight import highlight, make_fold_switch
 from builder.job_ranks import describe_place
 from builder.job_tables import make_job_sizes, make_job_work
 from builder.job_times import make_job_times
@@ -69,7 +69,7 @@ def make_source_pane(job, file_name, language):
 
     return (
         '<div class="pane"><figure class="code">'
-        f'<pre tabindex="0"><code>{body}</code></pre>{whole_switch(body)}</figure></div>'
+        f'<pre tabindex="0"><code>{body}</code></pre>{make_fold_switch(body)}</figure></div>'
     )
 
 

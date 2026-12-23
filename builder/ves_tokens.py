@@ -40,6 +40,6 @@ TOKEN = re.compile(
 )
 
 
-def tokens(line):
+def split_tokens(line):
     for match in TOKEN.finditer(line):
         yield match.lastgroup, match.group()

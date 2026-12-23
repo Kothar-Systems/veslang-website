@@ -9,7 +9,7 @@ from guide_listings import read_stop
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from builder.highlight import KEYWORDS, tokens  # noqa: E402
+from builder.ves_tokens import KEYWORDS, split_tokens  # noqa: E402
 
 BRACKETS = {")": "(", "]": "[", "}": "{"}
 ERROR_CODES = set(re.findall(r"^(V\d+)", (ROOT / "guide" / "errors.txt").read_text(), re.M))
@@ -35,7 +35,7 @@ def find_doc_lines(lines):
 def find_token_faults(line, open_brackets):
     """Follows the brackets over all lines, so the caller keeps the list of open ones."""
 
-    for kind, token in tokens(line):
+    for kind, token in split_tokens(line):
         if kind == "bad":
             yield f"holds {token!r}"
 
