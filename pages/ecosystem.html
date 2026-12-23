@@ -1,0 +1,92 @@
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
+<main id="main" class="wrap shelf">
+<h1>Libraries</h1>
+<p class="say">Alph, Math and Crypto are the core libraries. They come with the compiler, they're written in Ves,
+and one source runs on every target.</p>
+
+<section id="alph">
+<div class="lede">
+<h2>Alph</h2>
+<p>Links boards, runs a command once, shares work and brings a system back after a fault. Here three
+boards share a motor, a camera and a map. Cut the power to one.</p>
+</div>
+{{cluster}}
+<div class="split">
+<div>
+<h3>The plan behind it</h3>
+<p>Every board holds this plan and works out the rest from who it hears. No board leads. The last line
+runs in the build. It tries every way to lose one board, and it stops the build when some board
+would get more than it can do.</p>
+<p>Only one board may ever drive the motor, so that needs the votes of two boards. Cut the power to
+two, and the motor rests.</p>
+<p><a href="guide/alph.html">Alph in the guide</a></p>
+</div>
+{{ves plan.ves mark=9}}
+</div>
+</section>
+
+<section id="math">
+<div class="lede">
+<h2>Math</h2>
+<p>Each function gives the number closest to the true answer. We tried 24 of them on every
+<code>f32</code> they take. These are the inputs where Ves and glibc 2.41 miss the closest one:</p>
+</div>
+{{math-few}}
+<div class="split">
+<div>
+<h3>A boat that stands still</h3>
+<p><code>atan2f</code> in C says that its course is 0, which is due north. In Ves <code>angle_of</code>
+gives <code>Nothing</code>, and the program has to say what happens.</p>
+<p>The library also has fixed point, angles that wrap by themselves, numbers as text and random
+numbers. It uses whole numbers inside, so it needs no float unit.</p>
+<p><a href="guide/math.html">Math in the guide</a><br><a href="math.html">All results and the speed
+beside C</a></p>
+</div>
+{{ves course.ves mark=6}}
+</div>
+</section>
+
+<section id="crypto">
+<div class="lede">
+<h2>Crypto</h2>
+<p>Sealed messages, signatures, key exchange, hashes and signed boot. All 82,713 test cases give the
+right answer on five processors, four of them in an emulator.</p>
+</div>
+<div class="split">
+<div>
+<h3>One number, two messages</h3>
+<p>Seal two messages with the same nonce and the seal is broken for both. In C that builds. Here
+<code>seal</code> takes the nonce, so there's nothing left to use twice.</p>
+<p>We tried 71 kinds of misuse, and the build refused all of them.</p>
+<p><a href="guide/crypto.html">Crypto in the guide</a></p>
+</div>
+{{ves nonce.ves stop=V0521:13}}
+</div>
+</section>
+
+<section id="more">
+<div class="lede">
+<h2>Also in the box</h2>
+</div>
+<table class="rows two">
+<tr><td>Settings that survive a power cut</td><td><a href="guide/journals.html">Journals</a> keep them in
+flash, and the build works out how many years the flash lasts.</td></tr>
+<tr><td>Directions and frames</td><td><a href="guide/units.html#frames"><code>Transform</code></a> turns a
+vector from one frame into another, and the wrong order won't build.</td></tr>
+<tr><td>Sensors and buttons</td><td>Drivers for the BMP280 and the LIS3DH, tried in our simulator, and a <code>Button</code> that
+doesn't bounce.</td></tr>
+<tr><td>Checks</td><td><code>Checksum</code> has <code>crc8</code>, <code>crc16</code> and
+<code>crc32</code>. <code>SoftwareWatchdog</code> names the parts that went quiet.</td></tr>
+<tr><td>Built in names</td><td><a href="guide/library.html">The list</a> of what every program can
+reach.</td></tr>
+</table>
+</section>
+
+<section id="missing">
+<div class="lede">
+<h2>What's missing</h2>
+<p>No library has run on a physical board yet. Alph has no networking. Nobody outside the project has
+audited Crypto.</p>
+</div>
+</section>
+</main>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Links between boards, commands that run once, shared work, sealed messages and restarts in order.">
+<meta property="og:title" content="Alph, Ves guide">
+<meta property="og:description" content="Links between boards, commands that run once, shared work, sealed messages and restarts in order.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Alph, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html" aria-current="page">Alph</a>
+<ul><li><a href="#two-boards">Two boards</a></li><li><a href="#commands-that-run-once">Commands that run once</a></li><li><a href="#work-shared-between-boards">Work shared between boards</a></li><li><a href="#sealed-messages">Sealed messages</a></li><li><a href="#restarts-in-order">Restarts in order</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Built in names</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Alph</h1>
+<p class="about">Links between boards, commands that run once, shared work, sealed messages and restarts in order.</p>
+<p>Boards lose bytes, get reset and go quiet. Alph is the library for that. It's written in Ves, and a program holds only the parts it calls.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Module"><code class="s">Link</code></td>
+<td data-in="What it does">Carries messages between two boards, once each and in order.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Command</code></td>
+<td data-in="What it does">One board asks another to act, and hears what became of it.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Once</code></td>
+<td data-in="What it does">Makes a command run at most once, also through a reset.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Parcel</code></td>
+<td data-in="What it does">Sends images and logs in pieces, and goes on where a reset stopped it.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Seal</code></td>
+<td data-in="What it does">Keeps messages secret and refuses old ones.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Cluster</code></td>
+<td data-in="What it does">Lets 2 to 8 boards share their work with no leader.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Watch</code></td>
+<td data-in="What it does">Says who has gone quiet and who came back.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Startup</code></td>
+<td data-in="What it does">Counts starts, and says when to start in a safe way after too many.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Recovery</code></td>
+<td data-in="What it does">Stops and starts the parts of a system in order.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Frame</code></td>
+<td data-in="What it does">Makes one message into bytes with a check. It finds up to 5 wrong bits.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No part of Alph touches a device or a clock. Your reactor gives it bytes and the time. So the same code runs on a board and in a test on your computer.</p>
+<h2 id="two-boards"><a href="#two-boards">Two boards</a></h2>
+<p>A rover gives its arm two orders. Here both ends run in one program, and <code class="s">carry</code> stands for the wire.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Link</span>
+</span><span class="ln">
+</span><span class="ln">pace<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">Pace</span> <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="type">Pace</span> <span class="op">{</span> patience <span class="op">=</span> <span class="num">20</span><span class="op">,</span> longest <span class="op">=</span> <span class="num">200</span><span class="op">,</span> idle <span class="op">=</span> <span class="num">500</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> rover_link<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> arm_link<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">carry</span><span class="op">(</span>
+</span><span class="ln">    <span class="kw">change</span> from<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> to<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> out<span class="op">:</span> <span class="type">Stdout</span><span class="op">,</span>
+</span><span class="ln">    now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">32</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">    _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>from<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln">    <span class="kw">for</span> byte <span class="kw">in</span> line <span class="op">{</span>
+</span><span class="ln">        <span class="kw">when</span> <span class="type">Link</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>to<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">            <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> to<span class="op">.</span>arrived<span class="op">.</span>message<span class="op">)</span>
+</span><span class="ln">                <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
+</span><span class="ln">            <span class="op">}</span>
+</span><span class="ln">            <span class="type">Opened</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> <span class="str">"opened\n"</span><span class="op">)</span>
+</span><span class="ln">            <span class="type">Update</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln">            <span class="type">NoNews</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
+</span><span class="ln">    <span class="kw">owns</span> rover<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> rover_link
+</span><span class="ln">    <span class="kw">owns</span> arm<span class="op">:</span> <span class="type">Link</span><span class="op">::</span><span class="type">End</span><span class="op">&lt;</span><span class="num">32</span><span class="op">,</span> <span class="num">4</span><span class="op">&gt;</span> <span class="op">=</span> arm_link
+</span><span class="ln">
+</span><span class="ln">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>rover<span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">7</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln">        <span class="type">Link</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>arm<span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">3</span><span class="op">,</span> pace<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"raise the arm"</span><span class="op">)</span>
+</span><span class="ln">        _ <span class="op">=</span> <span class="type">Link</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>rover<span class="op">,</span> <span class="str">"close the grip"</span><span class="op">)</span>
+</span><span class="ln">        <span class="kw">for</span> now <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">100</span> <span class="op">{</span>
+</span><span class="ln">            <span class="fn">carry</span><span class="op">(</span>rover<span class="op">,</span> arm<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln">            <span class="fn">carry</span><span class="op">(</span>arm<span class="op">,</span> rover<span class="op">,</span> out<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">        <span class="type">Linux</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><span class="ln">opened
+</span><span class="ln">opened
+</span><span class="ln">raise the arm
+</span><span class="ln">close the grip
+</span></code></pre></figure>
+<p><code class="s">send</code> keeps a message until the other board has it. <code class="s">Link::update</code> keeps only the newest value, so an old reading never holds up a fresh one. <code class="s">Opened</code> means that the other board has started again and remembers nothing, so send it your settings once more.</p>
+<h2 id="commands-that-run-once"><a href="#commands-that-run-once">Commands that run once</a></h2>
+<p>A command carries a ticket. The board that acts looks it up in its ledger first, and the ledger knows seven answers:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Answer</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Answer"><code class="s">Run</code></td>
+<td data-in="What it means">It's new. Do it, then call <code class="s">finish</code>.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">Answered</code></td>
+<td data-in="What it means">It's done, and here is the answer again.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">Running</code></td>
+<td data-in="What it means">It has started.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">InDoubt</code></td>
+<td data-in="What it means">A reset cut it off. Look before you do it again.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">Forgotten</code></td>
+<td data-in="What it means">The ticket is too old, so refuse it.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">Busy</code></td>
+<td data-in="What it means">There's no room now.</td>
+</tr>
+<tr>
+<td data-in="Answer"><code class="s">Elsewhere</code></td>
+<td data-in="What it means">The ticket is for another ledger, such as the one of a board you replaced.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">Once::ask</code> takes a function that stores the ledger, and no command starts before that has worked. <a href="best.html#a-command-that-must-not-run-twice">Best features</a> has a program.</p>
+<h2 id="work-shared-between-boards"><a href="#work-shared-between-boards">Work shared between boards</a></h2>
+<p>Every board holds the same plan. A duty lists the boards that can do it, the first choice first.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
+</span><span class="ln">
+</span><span class="ln">plan<span class="op">:</span> <span class="op">[</span><span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span><span class="op">&lt;</span><span class="num">3</span><span class="op">&gt;</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
+</span><span class="ln">
+</span><span class="ln">pace<span class="op">:</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">=</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Pace</span> <span class="op">{</span> beat <span class="op">=</span> <span class="num">50</span><span class="op">,</span> silence <span class="op">=</span> <span class="num">200</span><span class="op">,</span> settle <span class="op">=</span> <span class="num">250</span><span class="op">,</span> lease <span class="op">=</span> <span class="num">300</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">drives_motor</span><span class="op">(</span>board<span class="op">:</span> <span class="type">Cluster</span><span class="op">::</span><span class="type">Cluster</span><span class="op">&lt;</span><span class="num">3</span><span class="op">,</span> <span class="num">3</span><span class="op">&gt;</span><span class="op">,</span> now<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln">    <span class="type">Cluster</span><span class="op">::</span><span class="fn">holds</span><span class="op">(</span>board<span class="op">,</span> plan<span class="op">,</span> <span class="num">0</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>Each board says a few times a second that it's there, and works out from what it hears who does what. Two boards may do a <code class="s">Shared</code> duty for a moment. An <code class="s">Exclusive</code> duty needs the votes of more than half of all boards, so two never drive one motor. When too few boards are left, nobody does.</p>
+<p>Ask <code class="s">holds</code> each time before you act. The answer ends by itself when a board is cut off.</p>
+<p>The boards' clocks have to agree within 5 percent, and no two boards may have the same number.</p>
+<h2 id="sealed-messages"><a href="#sealed-messages">Sealed messages</a></h2>
+<p><code class="s">Link</code> finds damage. It doesn't stop somebody who sends on your line. <code class="s">Seal</code> does, with ChaCha20-Poly1305 and a new key at each start. The same message played back later is refused. <code class="s">Cluster::Ring</code> does it for a whole cluster.</p>
+<h2 id="restarts-in-order"><a href="#restarts-in-order">Restarts in order</a></h2>
+<p><code class="s">needs</code> has one bit for each earlier part. The build checks that the list has no circle:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Recovery</span>
+</span><span class="ln">
+</span><span class="ln">parts<span class="op">:</span> <span class="op">[</span><span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">0</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">1</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Recovery</span><span class="op">::</span><span class="type">Part</span> <span class="op">{</span> needs <span class="op">=</span> <span class="num">3</span><span class="op">,</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> steady <span class="op">=</span> <span class="num">10_000</span><span class="op">,</span> pause <span class="op">=</span> <span class="num">50</span><span class="op">,</span> patience <span class="op">=</span> <span class="num">200</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">Recovery</span><span class="op">::</span><span class="fn">is_ordered</span><span class="op">(</span>parts<span class="op">)</span>
+</span></code></pre></figure>
+<p>Part 1 fails, so <code class="s">Recovery</code> stops what needs it first, then brings both back:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">stop part 2
+</span><span class="ln">stop part 1
+</span><span class="ln">start part 1
+</span><span class="ln">start part 2
+</span></code></pre></figure>
+<h2 id="tests"><a href="#tests">Tests</a></h2>
+<ul>
+<li>We reset an emulated Feather 268 times at random moments while a computer gave it commands. 908 commands ran, and none ran twice.</li>
+<li>Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.</li>
+<li>We played 118,168 old messages at <code class="s">Seal</code>. It took none of them.</li>
+</ul>
+<p>None of it has run on a physical board. Alph has no networking yet.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="cpu.html"><span>Previous</span>The CPU, C and the GPU</a>
+<a class="next" href="math.html"><span>Next</span>Math</a>
+</nav>
+</main>
+</div>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

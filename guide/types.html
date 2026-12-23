@@ -24,6 +24,7 @@ crossorigin>
 height="40"></a>
 <nav aria-label="Site">
 <a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
@@ -44,6 +45,7 @@ height="40"></a>
 <p id="in-start">Start</p>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
+<li><a href="best.html">Best features</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -72,6 +74,12 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
@@ -91,7 +99,7 @@ height="40"></a>
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
-<li><a href="library.html">Library</a></li>
+<li><a href="library.html">Built in names</a></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -113,7 +121,7 @@ height="40"></a>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln">
 </span><span class="ln hit">too_fast<span class="op">:</span> <span class="type">Speed</span> <span class="op">=</span> <span class="num">5000</span>
-</span></code></pre><p class="stop">The build stops on line 3 with <a href="../guide/errors.html#V0412">V0412</a>, a value known during the build that breaks the rule of its type.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 3.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0412">V0412</a>]: 5000 breaks the rule of Speed</span><span class="tl">too_fast holds 0..4000, from its type Speed on line 3.</span></code></pre></div></figure>
 <h2 id="choices"><a href="#choices">Choices</a></h2>
 <p>A choice is one of several cases. <code class="s">-&gt; u8</code> names the type of the tag.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
@@ -208,6 +216,7 @@ height="40"></a>
 </div>
 <nav aria-label="Footer">
 <a href="../guide/index.html">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>

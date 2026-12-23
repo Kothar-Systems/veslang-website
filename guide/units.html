@@ -24,6 +24,7 @@ crossorigin>
 height="40"></a>
 <nav aria-label="Site">
 <a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
@@ -44,6 +45,7 @@ height="40"></a>
 <p id="in-start">Start</p>
 <ul aria-labelledby="in-start">
 <li><a href="index.html">Introduction</a></li>
+<li><a href="best.html">Best features</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -72,6 +74,12 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
@@ -91,7 +99,7 @@ height="40"></a>
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
-<li><a href="library.html">Library</a></li>
+<li><a href="library.html">Built in names</a></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -158,7 +166,7 @@ height="40"></a>
 </span><span class="ln">target_speed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> <span class="num">1200</span>
 </span><span class="ln">supply<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> volt <span class="op">=</span> <span class="num">12</span>
 </span><span class="ln hit">mixed<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">of</span> rpm <span class="op">=</span> target_speed <span class="op">+</span> supply
-</span></code></pre><p class="stop">The build stops on line 6 with <a href="../guide/errors.html#V0610">V0610</a>, values of different units added, compared or passed on.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0610">V0610</a>]: cannot add fixed32 of rpm to fixed32 of volt</span></code></pre></div></figure>
 <p><code class="s">m per s</code> divides one unit by another. Units exist only during the build and take no bytes.</p>
 <p>The items of a list need the right unit too. Here two plain numbers go into a velocity:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m
@@ -167,7 +175,7 @@ height="40"></a>
 </span><span class="ln"><span class="fn">drift</span><span class="op">(</span>east<span class="op">:</span> <span class="type">fixed32</span><span class="op">,</span> north<span class="op">:</span> <span class="type">fixed32</span><span class="op">)</span> <span class="op">=</span> <span class="type">vector3</span> <span class="kw">of</span> m <span class="kw">per</span> s <span class="op">{</span>
 </span><span class="ln hit">    <span class="op">[</span>east<span class="op">,</span> north<span class="op">,</span> <span class="num">0.0</span><span class="op">]</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 5 with <a href="../guide/errors.html#V0610">V0610</a>, values of different units added, compared or passed on.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0610">V0610</a>]: east has no unit, and what goes here has the unit m per s</span><span class="tl">help: clamp, as and bits give or take away a unit</span></code></pre></div></figure>
 <h2 id="frames"><a href="#frames">Frames</a></h2>
 <p>A direction means something only in a frame of reference. The sensor on a drone sits at an angle in the body, and the body tilts over the ground. That makes three frames.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">unit</span> m
@@ -202,7 +210,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Transform</span><span class="op">&lt;</span>sensor<span class="op">,</span> world<span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln hit">    <span class="type">Transform</span><span class="op">::</span><span class="fn">join</span><span class="op">(</span>attitude<span class="op">,</span> mount<span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="stop">The build stops on line 9 with <a href="../guide/errors.html#V0611">V0611</a>, values of different frames mixed without a transform, or a transform between other frames.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: mount is Transform&lt;sensor, body&gt;, and Transform&lt;world, body&gt; goes here</span></code></pre></div></figure>
 <p><code class="s">from_rows</code> takes only a rotation. Leave out the minus sign and the rows describe a mirror image, so the build stops with <a href="errors.html#V0410">V0410</a>.</p>
 <p>Each join rounds a little, so a long chain of joins drifts away from a rotation. <code class="s">Transform::straightened</code> turns it back into one. Call it at least every 50 joins. It can't bring back the direction that the rounding lost.</p>
 <p>Two angles in different frames don't add up either:</p>
@@ -212,7 +220,7 @@ height="40"></a>
 </span><span class="ln">pitch<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> <span class="num">10</span>
 </span><span class="ln">heading<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> world <span class="op">=</span> <span class="num">5</span>
 </span><span class="ln hit">combined<span class="op">:</span> <span class="type">fixed32</span> <span class="kw">in</span> body <span class="op">=</span> pitch <span class="op">+</span> heading
-</span></code></pre><p class="stop">The build stops on line 6 with <a href="../guide/errors.html#V0611">V0611</a>, values of different frames mixed without a transform, or a transform between other frames.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0611">V0611</a>]: the left side lies in the frame body, and the right side lies in the frame world</span><span class="tl">help: Transform::turn turns a vector from one frame into another</span></code></pre></div></figure>
 <p>One item taken out of a vector keeps its unit and has no frame, so the build can't check the frame of a single item.</p>
 <h2 id="age"><a href="#age">Age</a></h2>
 <p><code class="s">fresh&lt;T, 5ms&gt;</code> is a value read within the last 5 ms.</p>
@@ -256,6 +264,7 @@ height="40"></a>
 </div>
 <nav aria-label="Footer">
 <a href="../guide/index.html">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>

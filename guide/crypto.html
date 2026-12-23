@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.">
+<meta property="og:title" content="Crypto, Ves guide">
+<meta property="og:description" content="Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>Crypto, Ves guide</title>
+<link rel="icon" href="../logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<div class="book wrap">
+<aside class="side">
+<div class="find">
+<label for="find">Search the guide</label>
+<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<ol id="found" hidden></ol>
+</div>
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<p id="in-start">Start</p>
+<ul aria-labelledby="in-start">
+<li><a href="index.html">Introduction</a></li>
+<li><a href="best.html">Best features</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+</ul>
+<p id="in-language">Language</p>
+<ul aria-labelledby="in-language">
+<li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+</ul>
+<p id="in-hardware">Hardware</p>
+<ul aria-labelledby="in-hardware">
+<li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li>
+</ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html" aria-current="page">Crypto</a>
+<ul><li><a href="#choosing-a-module">Choosing a module</a></li><li><a href="#sealing-a-message">Sealing a message</a></li><li><a href="#what-the-build-refuses">What the build refuses</a></li><li><a href="#all-modules">All modules</a></li><li><a href="#tests">Tests</a></li></ul></li>
+</ul>
+<p id="in-build">Build</p>
+<ul aria-labelledby="in-build">
+<li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="commands.html">Commands</a></li>
+</ul>
+<p id="in-programs">Programs</p>
+<ul aria-labelledby="in-programs">
+<li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li>
+</ul>
+<p id="in-reference">Reference</p>
+<ul aria-labelledby="in-reference">
+<li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="library.html">Built in names</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li>
+</ul>
+</nav>
+</details>
+</aside>
+<main id="main">
+<h1>Crypto</h1>
+<p class="about">Sealed messages, signatures, key exchange, hashes and signed boot, from one source for every target.</p>
+<p>The crypto library is written in Ves alone. The types carry most of the rules, so many mistakes with keys don't build.</p>
+<h2 id="choosing-a-module"><a href="#choosing-a-module">Choosing a module</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Take</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="You need">Sealed messages</td>
+<td data-in="Take"><code class="s">ChaCha20Poly1305</code>. <code class="s">AsconAEAD128</code> in little flash. <code class="s">CCM</code> or <code class="s">GCM</code> when a standard asks for AES.</td>
+</tr>
+<tr>
+<td data-in="You need">To check who signed firmware that lives 10 years or more</td>
+<td data-in="Take"><code class="s">LMS</code> or <code class="s">SLHDSA</code></td>
+</tr>
+<tr>
+<td data-in="You need">Signed messages between devices</td>
+<td data-in="Take"><code class="s">Ed25519</code>, or <code class="s">ECDSA</code> when a partner uses P-256</td>
+</tr>
+<tr>
+<td data-in="You need">A key shared with a device you haven't met</td>
+<td data-in="Take"><code class="s">X25519</code>, or <code class="s">MLKEM</code> against a quantum computer</td>
+</tr>
+<tr>
+<td data-in="You need">Keys from one secret</td>
+<td data-in="Take"><code class="s">HKDF</code></td>
+</tr>
+<tr>
+<td data-in="You need">A link with a standard</td>
+<td data-in="Take"><code class="s">OSCORE</code>, <code class="s">MAVLinkSigning</code>, <code class="s">SDLSCommands</code>, <code class="s">SDLSTelemetry</code></td>
+</tr>
+<tr>
+<td data-in="You need">Only signed images to start</td>
+<td data-in="Take"><code class="s">BootManifest</code></td>
+</tr>
+<tr>
+<td data-in="You need">Files and logs sealed in pieces</td>
+<td data-in="Take"><code class="s">SealedFile</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sealing-a-message"><a href="#sealing-a-message">Sealing a message</a></h2>
+<p><code class="s">Counters</code> hands out numbers that are never used again, also after a power cut. <code class="s">from_number</code> makes one into a nonce.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Counters</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">seal_next</span><span class="op">(</span>
+</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> counter<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Counter</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Seal</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">Counters</span><span class="op">::</span><span class="fn">next</span><span class="op">(</span>counter<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>number<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln">            nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln">            <span class="type">Some</span><span class="op">(</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span><span class="op">)</span>
+</span><span class="ln">        <span class="op">}</span>
+</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">(_) -&gt; true</code> stands for the function that writes the counter to flash. The text <code class="s">station 1</code> is sealed with the message, so nobody can pass it on to station 2.</p>
+<h2 id="what-the-build-refuses"><a href="#what-the-build-refuses">What the build refuses</a></h2>
+<p>Two messages under one nonce break the seal of both. <code class="s">seal</code> takes the nonce, so its name is gone after one use:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Counters</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">seal_both</span><span class="op">(</span>
+</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
+</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 13.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0521">V0521</a>]: nonce was moved away by take, so its name has ended</span></code></pre></div></figure>
+<p>A key belongs to one algorithm:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Ed25519</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">seal_wrong</span><span class="op">(</span>
+</span><span class="ln">    key<span class="op">:</span> <span class="type">Ed25519</span><span class="op">::</span><span class="type">SigningKey</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">take</span> nonce<span class="op">:</span> <span class="type">Nonces</span><span class="op">::</span><span class="type">Nonce</span><span class="op">&lt;</span><span class="num">12</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0510">V0510</a>]: key is SigningKey, and Key goes here</span></code></pre></div></figure>
+<ul>
+<li>A key is erased where its owner's path ends, on every path.</li>
+<li><code class="s">open</code> changes nothing when the tag is wrong.</li>
+<li>A secret can't reach a branch, an index or a division.</li>
+</ul>
+<p>We tried 71 kinds of misuse, and the build refused all of them.</p>
+<h2 id="all-modules"><a href="#all-modules">All modules</a></h2>
+<p>A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="type">SHA256</span><span class="op">::</span><span class="fn">hash</span><span class="op">(</span><span class="op">[</span><span class="num">0x61</span><span class="op">,</span> <span class="num">0x62</span><span class="op">,</span> <span class="num">0x63</span><span class="op">]</span><span class="op">)</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">==</span> <span class="num">0xBA</span>
+</span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Part">Hashes</td>
+<td data-in="Modules"><code class="s">SHA256</code> <code class="s">SHA384</code> <code class="s">SHA512</code> <code class="s">SHA3</code> <code class="s">AsconHash256</code></td>
+</tr>
+<tr>
+<td data-in="Part">Hashes of any length</td>
+<td data-in="Modules"><code class="s">SHAKE128</code> <code class="s">SHAKE256</code> <code class="s">CSHAKE128</code> <code class="s">AsconXOF128</code> <code class="s">AsconCXOF128</code></td>
+</tr>
+<tr>
+<td data-in="Part">Codes and keys</td>
+<td data-in="Modules"><code class="s">HMAC</code> <code class="s">HKDF</code> <code class="s">CMAC</code> <code class="s">HMACGenerator</code></td>
+</tr>
+<tr>
+<td data-in="Part">Sealed messages</td>
+<td data-in="Modules"><code class="s">ChaCha20Poly1305</code> <code class="s">CCM</code> <code class="s">GCM</code> <code class="s">AsconAEAD128</code></td>
+</tr>
+<tr>
+<td data-in="Part">Curves</td>
+<td data-in="Modules"><code class="s">X25519</code> <code class="s">Ed25519</code> <code class="s">ECDH</code> <code class="s">ECDSA</code></td>
+</tr>
+<tr>
+<td data-in="Part">Signatures that outlast a quantum computer</td>
+<td data-in="Modules"><code class="s">LMS</code> <code class="s">HSS</code> <code class="s">MLDSA</code> <code class="s">SLHDSA</code>, for checking only</td>
+</tr>
+<tr>
+<td data-in="Part">Key exchange that outlasts a quantum computer</td>
+<td data-in="Modules"><code class="s">MLKEM</code></td>
+</tr>
+<tr>
+<td data-in="Part">Links</td>
+<td data-in="Modules"><code class="s">OSCORE</code> <code class="s">MAVLinkSigning</code> <code class="s">SDLSCommands</code> <code class="s">SDLSTelemetry</code></td>
+</tr>
+<tr>
+<td data-in="Part">Firmware</td>
+<td data-in="Modules"><code class="s">BootManifest</code> <code class="s">SealedFile</code></td>
+</tr>
+<tr>
+<td data-in="Part">Random numbers on a chip</td>
+<td data-in="Modules"><code class="s">Random</code>, and <code class="s">Noise</code> for the tests of its source</td>
+</tr>
+<tr>
+<td data-in="Part">Formats</td>
+<td data-in="Modules"><code class="s">CBOR</code>, for writing only, and <code class="s">DER</code> for ECDSA signatures</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tests"><a href="#tests">Tests</a></h2>
+<p>All 82,713 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.</p>
+<p>Know this before you use it:</p>
+<ul>
+<li>The tests live with the compiler, so you can't run them yet.</li>
+<li>Nobody outside the project has audited it.</li>
+<li>It hasn't run on a physical chip.</li>
+</ul>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="math.html"><span>Previous</span>Math</a>
+<a class="next" href="build-time.html"><span>Next</span>Build time</a>
+</nav>
+</main>
+</div>
+<script src="../guide.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="../logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="../guide/index.html">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../why.html">Why Ves</a>
+<a href="../targets.html">Targets</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

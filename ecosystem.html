@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:title" content="The ecosystem of Ves">
+<meta property="og:description" content="Ves is a language for firmware, from kettles to spacecraft. Twelve bugs that C lets through, and what Ves says about each one.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/img/card.jpg">
+<title>The ecosystem of Ves</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ecosystem">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<nav aria-label="Site">
+<a href="guide/index.html">Guide</a>
+<a href="ecosystem.html" aria-current="page">Ecosystem</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</header>
+<canvas id="stars" data-src="img/stars.bin" aria-hidden="true"></canvas>
+<main id="main" class="wrap shelf">
+<h1>Libraries</h1>
+<p class="say">Alph, Math and Crypto are the core libraries. They come with the compiler, they're written in Ves,
+and one source runs on every target.</p>
+
+<section id="alph">
+<div class="lede">
+<h2>Alph</h2>
+<p>Links boards, runs a command once, shares work and brings a system back after a fault. Here three
+boards share a motor, a camera and a map. Cut the power to one.</p>
+</div>
+<div class="cluster"><div class="boards"><div class="board"><p class="name">Board 0</p><p class="load"><span>30</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="on" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 1</p><p class="load"><span>50</span> percent busy</p><ul class="duties"><li class="" style="--load:40">Map</li><li class="on" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div><div class="board"><p class="name">Board 2</p><p class="load"><span>40</span> percent busy</p><ul class="duties"><li class="on" style="--load:40">Map</li><li class="" style="--load:50">Camera</li><li class="" style="--load:30">Motor</li></ul><button class="button" type="button" hidden>Cut the power</button></div></div><p class="news" aria-live="polite">Each board does the work the plan gives it first.</p><table class="rows same"><tr><th>Lose</th><th>What moves</th><th>After</th></tr><tr><td>Board 0</td><td>Motor to board 1</td><td>450 ms</td></tr><tr><td>Board 1</td><td>Camera to board 2</td><td>150 ms</td></tr><tr><td>Board 2</td><td>Map to board 0</td><td>150 ms</td></tr></table><script type="application/json">[{"before":0,"board":0,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,1],[3250,2,1]]},{"before":0,"board":1,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,2],[3250,2,2]]},{"before":0,"board":2,"changes":[[2999,0,0],[2999,1,0],[2999,2,0],[3250,1,4],[3250,2,4]]},{"before":1,"board":0,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3000,1,0],[3000,2,0]]},{"before":1,"board":1,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,3],[3250,2,3],[3300,2,1],[3350,0,1],[3450,1,2]]},{"before":1,"board":2,"changes":[[2999,0,0],[2999,1,1],[2999,2,1],[3250,1,5],[3250,2,5],[3350,0,1],[3450,1,4],[3450,2,4]]},{"before":2,"board":0,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,2,3],[3450,2,1],[3750,0,1]]},{"before":2,"board":1,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3000,1,0],[3000,2,0]]},{"before":2,"board":2,"changes":[[2999,0,0],[2999,1,2],[2999,2,2],[3250,1,6],[3250,2,6],[3300,1,2],[3350,0,2],[3450,2,4]]},{"before":3,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,0,0],[3000,2,0],[3150,2,2]]},{"before":3,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3000,1,0],[3150,1,1],[3250,0,0]]},{"before":3,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,1],[3250,1,6],[3250,2,5],[3300,1,2],[3450,2,4]]},{"before":4,"board":0,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3750,0,1]]},{"before":4,"board":1,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2],[3750,0,2]]},{"before":4,"board":2,"changes":[[2999,0,0],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0]]},{"before":5,"board":0,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,0,0]]},{"before":5,"board":1,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3250,1,6],[3450,1,2]]},{"before":5,"board":2,"changes":[[2999,0,1],[2999,1,4],[2999,2,4],[3000,1,0],[3000,2,0],[3150,1,1],[3150,2,1],[3250,0,0]]},{"before":6,"board":0,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3700,0,0],[3750,0,1]]},{"before":6,"board":1,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,0,0],[3000,1,0],[3150,1,4]]},{"before":6,"board":2,"changes":[[2999,0,2],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,2],[3250,0,0]]},{"before":7,"board":0,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,0,0],[3450,0,2]]},{"before":7,"board":1,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,1,0],[3150,1,4]]},{"before":7,"board":2,"changes":[[2999,0,1],[2999,1,2],[2999,2,4],[3000,2,0],[3150,2,1]]}]</script></div>
+<div class="split">
+<div>
+<h3>The plan behind it</h3>
+<p>Every board holds this plan and works out the rest from who it hears. No board leads. The last line
+runs in the build. It tries every way to lose one board, and it stops the build when some board
+would get more than it can do.</p>
+<p>Only one board may ever drive the motor, so that needs the votes of two boards. Cut the power to
+two, and the motor rests.</p>
+<p><a href="guide/alph.html">Alph in the guide</a></p>
+</div>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Alph</span><span class="op">::</span><span class="type">Cluster</span><span class="op">::</span><span class="type">Plan</span>
+</span><span class="ln">
+</span><span class="ln">plan<span class="op">:</span> <span class="op">[</span><span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span><span class="op">&lt;</span><span class="num">3</span><span class="op">&gt;</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Exclusive</span><span class="op">,</span> load <span class="op">=</span> <span class="num">30</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">1</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">50</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln">    <span class="type">Plan</span><span class="op">::</span><span class="type">Duty</span> <span class="op">{</span> boards <span class="op">=</span> <span class="op">[</span><span class="num">2</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> kind <span class="op">=</span> <span class="type">Shared</span><span class="op">,</span> load <span class="op">=</span> <span class="num">40</span> <span class="op">}</span><span class="op">,</span>
+</span><span class="ln"><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln hit"><span class="kw">check</span> <span class="type">Plan</span><span class="op">::</span><span class="fn">worst_load</span><span class="op">(</span>plan<span class="op">,</span> <span class="num">3</span><span class="op">,</span> <span class="num">1</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="num">100</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section id="math">
+<div class="lede">
+<h2>Math</h2>
+<p>Each function gives the number closest to the true answer. We tried 24 of them on every
+<code class="s">f32</code> they take. These are the inputs where Ves and glibc 2.41 miss the closest one:</p>
+</div>
+<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th><th class="num">Ves, missed</th><th class="num">C, missed</th><th class="num">Inputs</th></tr><tr><td data-in="Function">Sine</td><td data-in="In C" class="num call">sinf</td><td data-in="Ves, missed" class="num low">0</td><td data-in="C, missed" class="num">29,362,812</td><td data-in="Inputs" class="num">4,278,190,080</td></tr><tr><td data-in="Function">Cosine</td><td data-in="In C" class="num call">cosf</td><td data-in="Ves, missed" class="num low">0</td><td data-in="C, missed" class="num">28,209,642</td><td data-in="Inputs" class="num">4,278,190,080</td></tr><tr><td data-in="Function">e to the power x</td><td data-in="In C" class="num call">expf</td><td data-in="Ves, missed" class="num low">0</td><td data-in="C, missed" class="num">170,648</td><td data-in="Inputs" class="num">3,258,020,376</td></tr><tr><td data-in="Function">Natural logarithm</td><td data-in="In C" class="num call">logf</td><td data-in="Ves, missed" class="num low">0</td><td data-in="C, missed" class="num">416,908</td><td data-in="Inputs" class="num">2,139,095,039</td></tr></table></div>
+<div class="split">
+<div>
+<h3>A boat that stands still</h3>
+<p><code class="s">atan2f</code> in C says that its course is 0, which is due north. In Ves <code class="s">angle_of</code>
+gives <code class="s">Nothing</code>, and the program has to say what happens.</p>
+<p>The library also has fixed point, angles that wrap by themselves, numbers as text and random
+numbers. It uses whole numbers inside, so it needs no float unit.</p>
+<p><a href="guide/math.html">Math in the guide</a><br><a href="math.html">All results and the speed
+beside C</a></p>
+</div>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">course</span><span class="op">(</span>north<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> east<span class="op">:</span> <span class="type">f32</span><span class="op">,</span> last<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">angle_of</span><span class="op">(</span>east<span class="op">,</span> north<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>angle<span class="op">)</span> <span class="op">-&gt;</span> angle
+</span><span class="ln hit">        <span class="type">Nothing</span> <span class="op">-&gt;</span> last
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+</div>
+</section>
+
+<section id="crypto">
+<div class="lede">
+<h2>Crypto</h2>
+<p>Sealed messages, signatures, key exchange, hashes and signed boot. All 82,713 test cases give the
+right answer on five processors, four of them in an emulator.</p>
+</div>
+<div class="split">
+<div>
+<h3>One number, two messages</h3>
+<p>Seal two messages with the same nonce and the seal is broken for both. In C that builds. Here
+<code class="s">seal</code> takes the nonce, so there's nothing left to use twice.</p>
+<p>We tried 71 kinds of misuse, and the build refused all of them.</p>
+<p><a href="guide/crypto.html">Crypto in the guide</a></p>
+</div>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Counters</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">seal_both</span><span class="op">(</span>
+</span><span class="ln">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">take</span> number<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Number</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> first<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln">    <span class="kw">change</span> second<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln">    nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
+</span><span class="ln">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> first<span class="op">)</span>
+</span><span class="ln hit">    _ <span class="op">=</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> second<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 13.</b><pre><code><span class="tl bad">error[<a href="guide/errors.html#V0521">V0521</a>]: nonce was moved away by take, so its name has ended</span></code></pre></div></figure>
+</div>
+</section>
+
+<section id="more">
+<div class="lede">
+<h2>Also in the box</h2>
+</div>
+<table class="rows two">
+<tr><td>Settings that survive a power cut</td><td><a href="guide/journals.html">Journals</a> keep them in
+flash, and the build works out how many years the flash lasts.</td></tr>
+<tr><td>Directions and frames</td><td><a href="guide/units.html#frames"><code class="s">Transform</code></a> turns a
+vector from one frame into another, and the wrong order won't build.</td></tr>
+<tr><td>Sensors and buttons</td><td>Drivers for the BMP280 and the LIS3DH, tried in our simulator, and a <code class="s">Button</code> that
+doesn't bounce.</td></tr>
+<tr><td>Checks</td><td><code class="s">Checksum</code> has <code class="s">crc8</code>, <code class="s">crc16</code> and
+<code class="s">crc32</code>. <code class="s">SoftwareWatchdog</code> names the parts that went quiet.</td></tr>
+<tr><td>Built in names</td><td><a href="guide/library.html">The list</a> of what every program can
+reach.</td></tr>
+</table>
+</section>
+
+<section id="missing">
+<div class="lede">
+<h2>What's missing</h2>
+<p>No library has run on a physical board yet. Alph has no networking. Nobody outside the project has
+audited Crypto.</p>
+</div>
+</section>
+</main>
+<script src="stars.js" defer></script>
+<script src="ecosystem.js" defer></script>
+<footer class="foot">
+<div class="wrap">
+<img src="logo/ves-seal.svg" alt="" width="150" height="150">
+<div>
+<p>Ves is closed source and there's no release yet.</p>
+</div>
+<nav aria-label="Footer">
+<a href="guide/index.html">Guide</a>
+<a href="ecosystem.html">Ecosystem</a>
+<a href="why.html">Why Ves</a>
+<a href="targets.html">Targets</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="sponsor.html">Sponsor</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

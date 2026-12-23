@@ -1642,17 +1642,156 @@ pre code {
     }
 }
 
+/* the core libraries */
+
+.shelf {
+    padding: 64px 0 128px;
+}
+
+.shelf section {
+    margin-top: 128px;
+}
+
+.shelf .lede {
+    max-width: calc(var(--quarter) * 3 - var(--gap));
+    margin-bottom: 40px;
+}
+
+.shelf .lede h2 {
+    margin: 0 0 14px;
+}
+
+.shelf .lede p,
+.shelf .split p {
+    margin: 0;
+    color: var(--soft);
+}
+
+.shelf .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px var(--gap);
+    align-items: start;
+    margin-top: 64px;
+}
+
+.shelf .split h3 {
+    margin: 0 0 14px;
+}
+
+.shelf .split p + p {
+    margin-top: 16px;
+}
+
+.shelf .split .code {
+    margin: 0;
+}
+
+.boards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.board .name {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.board .load,
+.cluster .news {
+    font: 14px/1.5 var(--mono);
+    color: var(--dim);
+}
+
+.board .load {
+    margin: 4px 0 14px;
+}
+
+.duties {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 280px;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 1px solid var(--line);
+    list-style: none;
+    transition: border-color 0.2s;
+}
+
+.duties li {
+    height: 0;
+    overflow: hidden;
+    padding: 0 16px;
+    background: var(--raise);
+    opacity: 0;
+    transition: height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s;
+}
+
+.duties li.on {
+    height: calc(var(--load) * 1%);
+    padding-top: 12px;
+    border-top: 1px solid var(--blue);
+    opacity: 1;
+}
+
+.board.dark .name,
+.board.dark .load {
+    color: var(--dim);
+}
+
+.board.dark .duties {
+    border-style: dashed;
+}
+
+.board .button {
+    font: 14px/1.4 var(--mono);
+}
+
+.cluster .news {
+    min-height: 3em;
+    margin: 28px 0 20px;
+    font-size: 15px;
+    color: var(--ink);
+}
+
 @media (max-width: 800px) {
     :root {
-        --bar: 92px;
+        --bar: 72px;
         --page: calc(100vw - 40px);
     }
 
-    .top .wrap {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 2px;
+    .shelf .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .boards {
+        gap: 12px;
+    }
+
+    .board .name {
+        font-size: 20px;
+    }
+
+    .duties li {
+        padding: 0 10px;
+        font-size: 16px;
+    }
+
+    .duties li.on {
+        padding-top: 8px;
+    }
+
+    .board .button {
+        width: 100%;
+        padding: 10px 4px;
+        font-size: 13px;
+    }
+
+    .shelf section {
+        margin-top: 88px;
     }
 
     .top .brand img {
@@ -1661,8 +1800,14 @@ pre code {
     }
 
     .top nav {
-        gap: 0 clamp(8px, calc(25vw - 84px), 14px);
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        gap: 0 clamp(12px, 5vw, 28px);
         font-size: 13px;
+    }
+
+    .top nav a {
+        padding: 4px 0;
     }
 
     .hero {

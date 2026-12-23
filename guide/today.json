@@ -1,4 +1,132 @@
 {
+ "0c088c624d18": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "97e00e5bd127": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "15d255fc430c": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8ef7099207d5": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1703]: this check is false"
+  ]
+ },
+ "47311b152f02": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches InDoubt",
+   "help: add the row InDoubt -> none"
+  ]
+ },
+ "c843dfa4e39c": {
+  "chapter": "reactors",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0427]: Blinky on every 10ms can take 34 cycles by itself, and its deadline leaves 16",
+   "This adds the longest time of each instruction on the longest way."
+  ]
+ },
+ "877892a306c8": {
+  "chapter": "dma",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1001]: frame is held by a DMA transfer, and its token gives it back"
+  ]
+ },
+ "f43c55d21b4e": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1513]: pulses is read on line 7 and written here, and a change by another reaction between is lost",
+   "help: before = Atomic::swap(pulses, next) reads and writes in one step",
+   "help: Atomic::add(pulses, amount) adds in one step"
+  ]
+ },
+ "ed7a2e8e3664": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5a65b2267616": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: full * level may not fit in u16",
+   "full * level is 0..6553500, from u16 times Percent on line 3.",
+   "The result of scale holds 0..65535, from its type u16 on line 3.",
+   "help: full *| level stops at 65535",
+   "help: a when that splits the range proves it in its rows"
+  ]
+ },
+ "093d6a24c634": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0d072a6228c9": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0504]: at may be outside the list",
+   "at is 1..8, from the paths that meet on line 3.",
+   "The list holds 8 items, and the first is item 0.",
+   "help: a type with a rule keeps the index in range where it changes, as type Slot: usize ? 0..7",
+   "help: a when with a row for each range proves the index in that row"
+  ]
+ },
+ "bea186cdc07b": {
+  "chapter": "units",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0611]: mount is Transform<sensor, body>, and Transform<world, body> goes here"
+  ]
+ },
+ "1458e47da15c": {
+  "chapter": "outside-data",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1102]: this branches on a secret"
+  ]
+ },
+ "f88208b3894d": {
+  "chapter": "journals",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0429]: Totals wears its flash out in 3 years, and lifetime asks for 10",
+   "Its region stands 109120000 commits: 2 sectors of 5460 records, each erased 10000 times."
+  ]
+ },
+ "3c9ad43b3295": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7d9a039bbdda": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
  "73a44d1b737a": {
   "chapter": "boards",
   "verdict": "builds",
@@ -22,7 +150,11 @@
  "a62f7f575690": {
   "chapter": "branching",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches Ready",
+   "help: add the row Ready ->"
+  ]
  },
  "739ed51ff5b0": {
   "chapter": "branching",
@@ -67,7 +199,10 @@
  "53c60cc58e66": {
   "chapter": "contracts",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0413]: midpoint(40, 20) breaks ? low <= high on line 1"
+  ]
  },
  "bacf6a75b18a": {
   "chapter": "contracts",
@@ -87,7 +222,11 @@
  "ca12daab8cb2": {
   "chapter": "contracts",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V1505]: target <= 3000 on line 7 is not proven when this reaction ends",
+   "target is 0..4000, from clamp on line 11."
+  ]
  },
  "b772cb489c1d": {
   "chapter": "cpu",
@@ -117,16 +256,40 @@
  "30e56a841404": {
   "chapter": "cpu",
   "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1401]: to_grey has kernel in its $ block, but ProcessMemory has no GPU"
+  ]
+ },
+ "d0c1c742d255": {
+  "chapter": "crypto",
+  "verdict": "builds",
+  "first": ""
+ },
+ "eac471a62264": {
+  "chapter": "crypto",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: nonce was moved away by take, so its name has ended"
+  ]
+ },
+ "98b6ab30b2c7": {
+  "chapter": "crypto",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0510]: key is SigningKey, and Key goes here"
+  ]
+ },
+ "5c1378414a0d": {
+  "chapter": "crypto",
+  "verdict": "builds",
   "first": ""
  },
  "09928f445cba": {
   "chapter": "dma",
   "verdict": "builds",
-  "first": ""
- },
- "877892a306c8": {
-  "chapter": "dma",
-  "verdict": "stops",
   "first": ""
  },
  "9494a9a01f3b": {
@@ -157,7 +320,11 @@
  "8849d5fac3c9": {
   "chapter": "first-program",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0901]: usart.data is read before a wait on status.received or status.overrun",
+   "help: when wait usart.status.received within N cycles gives a Done row where it may be read"
+  ]
  },
  "7a8c63fccdba": {
   "chapter": "functions",
@@ -172,7 +339,10 @@
  "72af70096947": {
   "chapter": "functions",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0523]: total is passed as change and again as another argument"
+  ]
  },
  "b74ba0a37b68": {
   "chapter": "functions",
@@ -198,22 +368,27 @@
   ]
  },
  "8b2456bb37c5": {
-  "chapter": "library",
+  "chapter": "math",
   "verdict": "builds",
   "first": ""
  },
  "ae58b072a83c": {
-  "chapter": "library",
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "baa39ddf421b": {
+  "chapter": "math",
   "verdict": "builds",
   "first": ""
  },
  "fb2f019d0122": {
-  "chapter": "library",
+  "chapter": "math",
   "verdict": "builds",
   "first": ""
  },
- "5c1378414a0d": {
-  "chapter": "library",
+ "d22d3981b49c": {
+  "chapter": "math",
   "verdict": "builds",
   "first": ""
  },
@@ -225,7 +400,10 @@
  "1556c914f78f": {
   "chapter": "memory",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0701]: frame is still held when this path ends"
+  ]
  },
  "087b16deceee": {
   "chapter": "memory",
@@ -275,7 +453,14 @@
  "309cdef77846": {
   "chapter": "numbers",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0501]: first + second may not fit in u8",
+   "first + second is 0..510, from u8 plus u8 on line 1.",
+   "The result of add holds 0..255, from its type u8 on line 1.",
+   "help: first +| second stops at 255",
+   "help: a when that splits the range proves it in its rows"
+  ]
  },
  "4594a6cfc9e3": {
   "chapter": "numbers",
@@ -305,7 +490,12 @@
  "7c42e92359b5": {
   "chapter": "numbers",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0502]: count may be zero, and nothing divides by zero",
+   "count is 0..65535, from its type u16.",
+   "help: a when with a row for 0 divides in its other row"
+  ]
  },
  "2f00407c281a": {
   "chapter": "numbers",
@@ -315,7 +505,11 @@
  "cc47c832fab9": {
   "chapter": "operators",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0505]: != and & are mixed without parentheses",
+   "help: (flags & 0x80) != 0 does the part in parentheses first"
+  ]
  },
  "199834612d2f": {
   "chapter": "outside-data",
@@ -330,16 +524,15 @@
  "87d072716517": {
   "chapter": "outside-data",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V1101]: table is indexed by slot, which is untrusted",
+   "help: validate(slot) accepts it, and the list still checks the index"
+  ]
  },
  "86319a8d4f11": {
   "chapter": "outside-data",
   "verdict": "builds",
-  "first": ""
- },
- "1458e47da15c": {
-  "chapter": "outside-data",
-  "verdict": "stops",
   "first": ""
  },
  "158ae55614e8": {
@@ -425,7 +618,11 @@
  "ca98d9b7f695": {
   "chapter": "reactors",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V1503]: uart takes what the reactor Reader owns already",
+   "help: one reactor owns it, and the other sends it values through a port"
+  ]
  },
  "1ad3a0d434b5": {
   "chapter": "reactors",
@@ -433,16 +630,6 @@
   "first": ""
  },
  "6638c3c5c8ec": {
-  "chapter": "reactors",
-  "verdict": "builds",
-  "first": ""
- },
- "c843dfa4e39c": {
-  "chapter": "reactors",
-  "verdict": "stops",
-  "first": ""
- },
- "3c9ad43b3295": {
   "chapter": "reactors",
   "verdict": "builds",
   "first": ""
@@ -471,6 +658,9 @@
   "chapter": "registers",
   "verdict": "stops",
   "first": "",
+  "says": [
+   "error[V0902]: usart.status.overrun clears when 1 is written, so it is never read and written back"
+  ],
   "needs": [
    "USART"
   ]
@@ -478,7 +668,11 @@
  "2558191b33a6": {
   "chapter": "registers",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0909]: usart.control.enable is a register of a device that is only lent for reading here",
+   "help: write change before its name on line 1"
+  ]
  },
  "d78e00cb1c2f": {
   "chapter": "registers",
@@ -488,7 +682,11 @@
  "308d8bca42a7": {
   "chapter": "registers",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0905]: start_usart needs USART in Off, and usart is in On",
+   "Off needs control.enable == false on line 71 of chips/STM32F405/stm32f405.ves."
+  ]
  },
  "8845102798ed": {
   "chapter": "repetition",
@@ -518,7 +716,11 @@
  "33bc8762f7f7": {
   "chapter": "types",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0412]: 5000 breaks the rule of Speed",
+   "too_fast holds 0..4000, from its type Speed on line 3."
+  ]
  },
  "118c74c7fd97": {
   "chapter": "types",
@@ -556,27 +758,33 @@
  "6d758d59dd09": {
   "chapter": "units",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0610]: cannot add fixed32 of rpm to fixed32 of volt"
+  ]
  },
  "9c73e9980a42": {
   "chapter": "units",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0610]: east has no unit, and what goes here has the unit m per s",
+   "help: clamp, as and bits give or take away a unit"
+  ]
  },
  "da77d5ad572b": {
   "chapter": "units",
   "verdict": "builds",
   "first": ""
  },
- "bea186cdc07b": {
-  "chapter": "units",
-  "verdict": "stops",
-  "first": ""
- },
  "efa6a1215731": {
   "chapter": "units",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0611]: the left side lies in the frame body, and the right side lies in the frame world",
+   "help: Transform::turn turns a vector from one frame into another"
+  ]
  },
  "f75ffba3adb3": {
   "chapter": "units",
@@ -606,7 +814,12 @@
  "1fd6b93f56f2": {
   "chapter": "values",
   "verdict": "stops",
-  "first": ""
+  "first": "",
+  "says": [
+   "error[V0213]: level is fixed, so it can't be assigned",
+   "help: write change before its name on line 1",
+   "help: write copy before its name on line 1"
+  ]
  },
  "8864d152ff73": {
   "chapter": "values",

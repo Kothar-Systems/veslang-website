@@ -1,0 +1,14 @@
+use Crypto::ChaCha20Poly1305
+use Crypto::Counters
+use Crypto::Nonces
+
+seal_both(
+    key: ChaCha20Poly1305::Key,
+    take number: Counters::Number,
+    change first: secret [u8; ..64],
+    change second: secret [u8; ..64],
+) = none {
+    nonce = Nonces::from_number([0, 0, 0, 1], number)
+    _ = ChaCha20Poly1305::seal(key, nonce, "station 1", first)
+    _ = ChaCha20Poly1305::seal(key, nonce, "station 1", second)
+}

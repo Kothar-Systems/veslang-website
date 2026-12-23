@@ -370,6 +370,58 @@ def math_work():
     return "".join(out) + "</table></div>"
 
 
+def math_few():
+    """Four functions with the inputs where Ves and C miss the closest number."""
+    out = ['<div class="scroll"><table class="figures"><tr><th>Function</th><th>In C</th>']
+    out.append('<th class="num">Ves, missed</th><th class="num">C, missed</th>')
+    out.append('<th class="num">Inputs</th></tr>')
+    for title in ("Sine", "Cosine", "e to the power x", "Natural logarithm"):
+        rows = {r["language"]: r for r in math_judged() if r["title"] == title}
+        out.append(
+            f'<tr><td>{title}</td><td class="num call">{rows["C"]["call"]}</td>'
+            f'<td class="num low">{number(rows["Ves"]["wrong"])}</td>'
+            f'<td class="num">{number(rows["C"]["wrong"])}</td>'
+            f'<td class="num">{number(rows["Ves"]["inputs"])}</td></tr>'
+        )
+    return "".join(out) + "</table></div>"
+
+
+CLUSTER = rows_of("cluster/cluster.json")
+DUTIES = [("Motor", 30), ("Camera", 50), ("Map", 40)]
+SWITCHED = 3000
+
+
+def cluster():
+    """Three boards that share their work, with what the program recorded for each loss and return."""
+    first = next(row for row in CLUSTER if row["before"] == 7)["changes"][:3]
+    has = {duty: boards for _, duty, boards in first}
+    out = ['<div class="cluster"><div class="boards">']
+    for board in range(3):
+        held = [has[duty] >> board & 1 for duty in range(3)]
+        load = sum(size for (_, size), on in zip(DUTIES, held) if on)
+        out.append(
+            f'<div class="board"><p class="name">Board {board}</p>'
+            f'<p class="load"><span>{load}</span> percent busy</p><ul class="duties">'
+        )
+        for (name, size), on in reversed(list(zip(DUTIES, held))):
+            out.append(f'<li class="{"on" if on else ""}" style="--load:{size}">{name}</li>')
+        out.append('</ul><button class="button" type="button" hidden>Cut the power</button></div>')
+    out.append('</div><p class="news" aria-live="polite">Each board does the work the plan gives it ')
+    out.append("first.</p>")
+    out.append('<table class="rows same"><tr><th>Lose</th><th>What moves</th><th>After</th></tr>')
+    for board in range(3):
+        row = next(x for x in CLUSTER if x["before"] == 7 and x["board"] == board)
+        at, duty, boards = row["changes"][-1]
+        name = DUTIES[duty][0]
+        out.append(
+            f"<tr><td>Board {board}</td><td>{name} to board {boards.bit_length() - 1}</td>"
+            f"<td>{at - SWITCHED} ms</td></tr>"
+        )
+    out.append("</table>")
+    rows = json.dumps(CLUSTER, separators=(",", ":"))
+    return "".join(out) + f'<script type="application/json">{rows}</script></div>'
+
+
 ANGLE = rows_of("angle_of.json")
 
 

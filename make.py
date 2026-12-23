@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 
 PAGES = [
     ("index", "", "Ves, the language for embedded systems"),
+    ("ecosystem", "Ecosystem", "The ecosystem of Ves"),
     ("why", "Why Ves", "Why Ves"),
     ("targets", "Targets", "Targets of Ves"),
     ("benchmarks", "Benchmarks", "Benchmarks of Ves"),
@@ -154,6 +155,9 @@ def listing(language, source, title="", mark="", stop="", up="", said="", today=
             f'<p class="stop">The build stops on line {line} with {link}, '
             f"{inline(ERRORS[code])}.</p>"
         )
+        if today.get("says"):
+            words = tool_lines(today["says"]).replace(code, link, 1)
+            foot = f'<div class="said"><b>The build stops on line {line}.</b>{words}</div>'
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
         kind += " stopped" if said.endswith("ves") else ""
@@ -571,6 +575,8 @@ PARTS = {
     "works-gap": lambda: works(False),
     "works-missing": works_missing,
     "works-when": works_when,
+    "cluster": benchmarks.cluster,
+    "math-few": benchmarks.math_few,
     "math-functions": benchmarks.math_functions,
     "math-work": benchmarks.math_work,
     "math-count": benchmarks.math_count,
@@ -624,15 +630,17 @@ def macro(match, groups):
     opts = options(match.group(1))
     source = program(words[1], opts.get("lines"))
     title = opts.get("title", "").replace("_", " ")
+    tried = TODAY.get(hashlib.sha1(source.rstrip("\n").encode()).hexdigest()[:12], {})
     return listing(
         words[0], source, title, opts.get("mark", ""), opts.get("stop", ""),
-        said=opts.get("said", ""),
+        said=opts.get("said", ""), today={"says": tried.get("says")},
     )
 
 
 SCRIPTS = {
     "index": ("stars.js", "mars.js", "front.js"),
     "why": ("stars.js", "front.js"),
+    "ecosystem": ("stars.js", "ecosystem.js"),
     "targets": ("stars.js",),
     "benchmarks": ("stars.js",),
     "sponsor": ("stars.js",),

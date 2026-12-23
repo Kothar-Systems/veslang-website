@@ -15,6 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "cases"))
@@ -94,8 +95,17 @@ def project(name):
     return "builds", ""
 
 
+def words(said, code, shift):
+    """The message with this code, without the lines of source, counted from the listing's top."""
+    part = said[said.index(f"error[{code}]"):].split("\nerror[")[0]
+    lines = [x for x in part.split("\n") if x.strip() and not re.match(r" |at [\w/.]+:\d+$", x)]
+    lines = [x for x in lines if not re.match(r"\d+ functions of", x)]
+    moved = lambda m: f"on line {int(m.group(1)) - shift}" if int(m.group(1)) > shift else m.group()
+    return [re.sub(r"on line (\d+)(?! of)", moved, x) for x in lines]
+
+
 def attempt(sources, stop, settings):
-    """Builds the last listing with those before it, and gives a verdict and the first message."""
+    """Builds the last listing with those before it, and gives a verdict and the message."""
     first = ""
     home = file_of(sources[-1])
     beside = [x for x in sources[:-1] if file_of(x) == home]
@@ -109,7 +119,7 @@ def attempt(sources, stop, settings):
             if place in [(code, file, at) for code, _, file, at in codes]:
                 others = [x[0] for x in codes if x[0] != want]
                 if not others:
-                    return "stops", ""
+                    return "stops", words(said, want, shift)
             if code == 0:
                 first = "it builds"
         elif code == 0:
@@ -131,62 +141,74 @@ def judge(source, above, stop, settings):
     """Gives builds, stops, gap or not yet, the first message, and the listings it goes on from."""
     verdict, first = attempt([source], stop, settings)
     if verdict:
-        return verdict, "", []
+        return verdict, first, []
     verdict, later = attempt([*above, source], stop, settings)
     if not verdict:
         first = later or first
         return "gap" if first == "it builds" else "not yet", first, []
     needed = list(above)
+    says = later
     for one in above:
         fewer = [x for x in needed if x != one]
         if attempt([*fewer, source], stop, settings)[0]:
             needed = fewer
-    return verdict, "", [name_of(x, [source, *needed[at + 1 :]]) for at, x in enumerate(needed)]
+            says = attempt([*fewer, source], stop, settings)[1]
+    return verdict, says, [name_of(x, [source, *needed[at + 1 :]]) for at, x in enumerate(needed)]
+
+
+def chapter(path):
+    """Tries the listings of one chapter in their order."""
+    found = {}
+    above = []
+    for match in re.finditer(r"^```ves([^\n]*)\n(.*?)^```$", path.read_text(), re.S | re.M):
+        options, source = match.group(1), match.group(2).rstrip("\n")
+        named = re.search(r"file=(\S+)", options)
+        if named:
+            place = named.group(1)
+            source = (ROOT / place if "/" in place else ROOT / "programs" / place).read_text()
+            source = source.rstrip("\n")
+        if not source.strip():
+            continue
+        if "title=build.ves" in options:
+            sample = "hex.ves" if "LinuxX86_64" in source else "blinky.ves"
+            code, codes, _ = check([(ROOT / "programs" / sample).read_text()], source)
+            key = hashlib.sha1(source.encode()).hexdigest()[:12]
+            found[key] = {
+                "chapter": path.stem,
+                "verdict": "not yet" if code else "builds",
+                "first": " ".join(codes[0][:2]) if codes else "",
+            }
+            continue
+        many = re.search(r"project=(\w+)", options)
+        if many:
+            verdict, first = project(many.group(1))
+            key = hashlib.sha1(source.encode()).hexdigest()[:12]
+            found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
+            continue
+        stop = re.search(r"stop=(V\d+:\d+)", options)
+        level = re.search(r"level=(\w+)", options)
+        settings = f"proof = {level.group(1) if level else 'Errors'}"
+        unprotected = re.search(r"unprotected=(\w+)", options)
+        if unprotected:
+            settings += f",\n    unprotected = [{unprotected.group(1)}]"
+        verdict, first, needs = judge(source, above, stop and stop.group(1), settings)
+        key = hashlib.sha1(source.encode()).hexdigest()[:12]
+        found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
+        if verdict == "stops":
+            found[key].update(first="", says=first)
+        if needs:
+            found[key]["needs"] = needs
+            print(f"{path.stem:16} goes on from {', '.join(needs)}")
+        if not stop and source not in above:
+            above.append(source)
+    return found
 
 
 def main():
     found = {}
-    for path in sorted((ROOT / "guide").glob("*.md")):
-        above = []
-        for match in re.finditer(r"^```ves([^\n]*)\n(.*?)^```$", path.read_text(), re.S | re.M):
-            options, source = match.group(1), match.group(2).rstrip("\n")
-            named = re.search(r"file=(\S+)", options)
-            if named:
-                place = named.group(1)
-                source = (ROOT / place if "/" in place else ROOT / "programs" / place).read_text()
-                source = source.rstrip("\n")
-            if not source.strip():
-                continue
-            if "title=build.ves" in options:
-                sample = "hex.ves" if "LinuxX86_64" in source else "blinky.ves"
-                code, codes, _ = check([(ROOT / "programs" / sample).read_text()], source)
-                key = hashlib.sha1(source.encode()).hexdigest()[:12]
-                found[key] = {
-                    "chapter": path.stem,
-                    "verdict": "not yet" if code else "builds",
-                    "first": " ".join(codes[0][:2]) if codes else "",
-                }
-                continue
-            many = re.search(r"project=(\w+)", options)
-            if many:
-                verdict, first = project(many.group(1))
-                key = hashlib.sha1(source.encode()).hexdigest()[:12]
-                found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
-                continue
-            stop = re.search(r"stop=(V\d+:\d+)", options)
-            level = re.search(r"level=(\w+)", options)
-            settings = f"proof = {level.group(1) if level else 'Errors'}"
-            unprotected = re.search(r"unprotected=(\w+)", options)
-            if unprotected:
-                settings += f",\n    unprotected = [{unprotected.group(1)}]"
-            verdict, first, needs = judge(source, above, stop and stop.group(1), settings)
-            key = hashlib.sha1(source.encode()).hexdigest()[:12]
-            found[key] = {"chapter": path.stem, "verdict": verdict, "first": first}
-            if needs:
-                found[key]["needs"] = needs
-                print(f"{path.stem:16} goes on from {', '.join(needs)}")
-            if not stop and source not in above:
-                above.append(source)
+    with ThreadPoolExecutor(3) as pool:
+        for part in pool.map(chapter, sorted((ROOT / "guide").glob("*.md"))):
+            found.update(part)
     (ROOT / "guide" / "today.json").write_text(json.dumps(found, indent=1) + "\n")
     counts = {}
     for one in found.values():

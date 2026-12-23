@@ -24,6 +24,7 @@ crossorigin>
 height="40"></a>
 <nav aria-label="Site">
 <a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>
@@ -45,6 +46,7 @@ height="40"></a>
 <ul aria-labelledby="in-start">
 <li><a href="index.html" aria-current="page">Introduction</a>
 <ul><li><a href="#what-the-build-checks">What the build checks</a></li><li><a href="#the-three-marks">The three marks</a></li><li><a href="#state-of-the-compiler">State of the compiler</a></li><li><a href="#reading-order">Reading order</a></li></ul></li>
+<li><a href="best.html">Best features</a></li>
 <li><a href="first-program.html">A first program</a></li>
 <li><a href="projects.html">Projects</a></li>
 <li><a href="first-mistakes.html">First mistakes</a></li>
@@ -72,6 +74,12 @@ height="40"></a>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html">The CPU, C and the GPU</a></li>
 </ul>
+<p id="in-core-libraries">Core libraries</p>
+<ul aria-labelledby="in-core-libraries">
+<li><a href="alph.html">Alph</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="crypto.html">Crypto</a></li>
+</ul>
 <p id="in-build">Build</p>
 <ul aria-labelledby="in-build">
 <li><a href="build-time.html">Build time</a></li>
@@ -91,7 +99,7 @@ height="40"></a>
 <li><a href="keywords.html">Keywords</a></li>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
-<li><a href="library.html">Library</a></li>
+<li><a href="library.html">Built in names</a></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -156,14 +164,14 @@ height="40"></a>
 </table></div>
 <h2 id="state-of-the-compiler"><a href="#state-of-the-compiler">State of the compiler</a></h2>
 <p>This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V, and for two boards, the Feather STM32F405 and the Raspberry Pi Pico 2. It also builds for the RISC-V machine <code class="s">virt</code> of the emulator QEMU. Nobody has run one on a physical board yet.</p>
-<p>It builds 97 of the listings here, and it refuses 24 of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.</p>
+<p>It builds 106 of the listings here, and it refuses 32 of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.</p>
 <h2 id="reading-order"><a href="#reading-order">Reading order</a></h2>
 <p>The Start and Language chapters go in order, and each uses what the ones before it covered. The Hardware chapters can be read as you need them. The Reference lists every keyword, operator, claim and error code on one page each.</p>
 <p>To try a listing, type <code class="s">ves new try FeatherF405</code> and put the listing in <code class="s">try/src/main.ves</code>, in place of what is there. <code class="s">ves build try</code> builds it. A listing that says it goes on from another one goes below that one in the same file. A listing that starts with <code class="s">module</code> goes in the file named above it.</p>
 <p>The listings under "What goes wrong in C" are cut from longer programs, so some of them don't build alone. The whole programs are <a href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 <nav class="turn" aria-label="Chapters">
 <span></span>
-<a class="next" href="first-program.html"><span>Next</span>A first program</a>
+<a class="next" href="best.html"><span>Next</span>Best features</a>
 </nav>
 </main>
 </div>
@@ -176,6 +184,7 @@ height="40"></a>
 </div>
 <nav aria-label="Footer">
 <a href="../guide/index.html">Guide</a>
+<a href="../ecosystem.html">Ecosystem</a>
 <a href="../why.html">Why Ves</a>
 <a href="../targets.html">Targets</a>
 <a href="../benchmarks.html">Benchmarks</a>

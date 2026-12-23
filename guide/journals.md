@@ -15,7 +15,7 @@ type Settings: journal in flash version 2 {
 }
 ```
 
-The record lives in two slots, each with a sequence number and a CRC. A write cut short by a power loss leaves the other slot valid.
+Each new record goes behind the last one in flash, with a CRC. It never touches an earlier one, so a write cut short by a power loss leaves the record before it whole.
 
 `migrate from 1` runs at boot when the stored record was written by version 1. `old` is that record. Here version 1 kept the limit in units of 40.
 
@@ -38,7 +38,34 @@ reactor Governor {
 }
 ```
 
-`Settings::recover` gives the newest valid slot, or the defaults when neither is valid. `Settings::commit` writes at the line where you call it and nowhere else.
+`Settings::recover` gives the last record that was kept, or the defaults when there is none. `Settings::commit` writes at the line where you call it and nowhere else. It gives `Kept`, `Full` or `Failed`. When nothing was kept and the program doesn't look at the answer, that's a fault.
+
+## How long the flash lasts
+
+Flash wears out. The Feather's can be erased 10,000 times. Say how often you commit and how many years the flash must last, and the build does the sum:
+
+```ves stop=V0429:5
+type Totals: journal in flash version 1 {
+    seconds: u32 = 0
+} $ {
+    period 1s
+    lifetime 10
+}
+
+reactor Meter {
+    owns storage: Region = flash
+    var totals: Totals
+
+    on start {
+        totals = Totals::recover(storage)
+    }
+
+    on every 1s {
+        totals.seconds = totals.seconds +| 1
+        _ = Totals::commit(totals, storage)
+    }
+}
+```
 
 ## Tests
 
