@@ -61,13 +61,17 @@ FOOT = """<footer class="foot">
 <div class="wrap">
 <div>
 <img src="{up}web/logo/ves-seal.svg" alt="" width="150" height="150">
-<p>Ves is closed source and there's no release yet.</p>
+<p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
+rel="noopener">Kothar Systems</a>. It's closed source
+and there's no release yet.</p>
 </div>
 <nav aria-label="Ves">
 <p>Ves</p>
 <a href="{up}index.html">Front page</a>
 <a href="{up}why.html">Why Ves</a>
 <a href="{up}sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank"
+rel="noopener">Contact</a>
 </nav>
 <nav aria-label="Technical">
 <p>Technical</p>

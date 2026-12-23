@@ -3,7 +3,7 @@
 
 Ves is a language for firmware, the programs inside things with a chip. It suits drivers, kernels and boot code too.
 
-You can't download it yet. There's no release, and the compiler is closed source for now. This guide has the whole language, so you can read it and judge it.
+You can't download it yet. [Kothar Systems](https://github.com/Kothar-Systems) makes it, there's no release, and the compiler is closed source for now. [Ask us on GitHub](https://github.com/Kothar-Systems/veslang-website/issues) if you have a question. This guide has the whole language, so you can read it and judge it.
 
 This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.
 
