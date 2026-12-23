@@ -1,0 +1,80 @@
+((:or .points .thirds)
+ :display grid
+ :grid-template-columns "repeat(3, minmax(0, 1fr))"
+ :gap 3rem (var --gap)
+ :margin 2.75rem 0 0
+ :padding 0
+ :list-style none)
+
+;; The words beside a heading start where the second column below them does.
+(.over-thirds
+ :grid-template-columns "repeat(3, minmax(0, 1fr))")
+
+(".over-thirds p"
+ :grid-column 2 / -1)
+
+((:or ".points h3" ".thirds h3")
+ :margin 0
+ :padding-top 1.125rem
+ :border-top 1px solid (var --line)
+ :font-size 1.5rem
+ :font-weight 400
+ :line-height 1.25)
+
+(".points p"
+ :margin 0.625rem 0 0
+ :color (var --soft))
+
+(".thirds ul"
+ :display grid
+ :gap 0.75rem
+ :margin 1.125rem 0 0
+ :padding 0
+ :color (var --soft)
+ :list-style none)
+
+(.doors
+ :display grid
+ :grid-template-columns "repeat(2, minmax(0, 1fr))"
+ :gap 4.5rem (var --gap))
+
+(".doors h2"
+ :margin 0 0 1.5rem)
+
+(".doors ul"
+ :margin 0
+ :padding 0
+ :list-style none)
+
+(".doors li"
+ :padding 0.875rem 0 0.9375rem
+ :border-top 1px solid (var --line))
+
+(".doors li a"
+ :font-size 1.375rem)
+
+(".doors li span"
+ :display block
+ :color (var --soft))
+
+(:media "(max-width: 1080px)"
+ (.over-thirds
+  :grid-template-columns "minmax(0, 1fr)")
+
+ (".over-thirds p"
+  :grid-column 1)
+
+ ((:or .points .thirds)
+  :grid-template-columns "repeat(2, minmax(0, 1fr))"))
+
+(:media "(max-width: 800px)"
+ ((:or .points .thirds)
+  :grid-template-columns "minmax(0, 1fr)"
+  :row-gap 2.25rem)
+
+ (".doors li a"
+  :display inline-block
+  :padding 0.5rem 0)
+
+ (.doors
+  :grid-template-columns "minmax(0, 1fr)"))

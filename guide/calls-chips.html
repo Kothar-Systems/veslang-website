@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -94,7 +94,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
-<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details open><summary>Every call</summary>
 <ul><li><a href="calls-basics.html">Basic calls</a></li>
@@ -103,7 +104,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="calls-chips.html" aria-current="page">Chip calls</a>
 <ul><li><a href="#clock">Clock</a></li><li><a href="#flashpages">FlashPages</a></li><li><a href="#boot">Boot</a></li><li><a href="#chips-stm32f405">Chips::STM32F405</a></li><li><a href="#gpio-on-the-stm32f405">GPIO on the STM32F405</a></li><li><a href="#uart-on-the-stm32f405">UART on the STM32F405</a></li><li><a href="#i2c-on-the-stm32f405">I2C on the STM32F405</a></li><li><a href="#dma-on-the-stm32f405">DMA on the STM32F405</a></li><li><a href="#crashlog-on-the-stm32f405">Crashlog on the STM32F405</a></li><li><a href="#chips-rp2350">Chips::RP2350</a></li><li><a href="#gpio-on-the-rp2350">GPIO on the RP2350</a></li><li><a href="#uart-on-the-rp2350">UART on the RP2350</a></li><li><a href="#i2c-on-the-rp2350">I2C on the RP2350</a></li><li><a href="#dma-on-the-rp2350">DMA on the RP2350</a></li><li><a href="#usbserial-on-the-rp2350">USBSerial on the RP2350</a></li><li><a href="#crashlog-on-the-rp2350">Crashlog on the RP2350</a></li><li><a href="#bmp280">BMP280</a></li><li><a href="#lis3dh">LIS3DH</a></li><li><a href="#linux">Linux</a></li><li><a href="#arm">Arm</a></li><li><a href="#x86">X86</a></li><li><a href="#nmea">NMEA</a></li><li><a href="#nmea-position">NMEA::Position</a></li><li><a href="#nmea-track">NMEA::Track</a></li><li><a href="#nmea-place">NMEA::Place</a></li><li><a href="#nmea-clock">NMEA::Clock</a></li><li><a href="#nmea-fields">NMEA::Fields</a></li></ul></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
-<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
 <details><summary>Build</summary>
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
@@ -430,11 +432,13 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span></code></dt><dd>speed is in millimetres a second, and course in hundredths of a degree from north by east. A receiver that stands still often leaves it out. is_measured says that satellites gave all of it.</dd></div><div id="nmea-track-read"><dt><code><span class="ln"><span class="fn">read</span><span class="op">(</span><span class="type">text</span><span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">120</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Track</span><span class="op">&gt;</span>
 </span></code></dt><dd>Gives Nothing when a field can’t be read.</dd></div><div id="nmea-track-find-seconds"><dt><code><span class="ln"><span class="fn">find_seconds</span><span class="op">(</span>track<span class="op">:</span> <span class="type">Track</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Date</span><span class="op">::</span><span class="type">Seconds</span><span class="op">&gt;</span>
-</span></code></dt><dd>Gives the seconds since 1970 when the sentence holds a date and a time.</dd></div></dl><h2 id="nmea-place"><a href="#nmea-place">NMEA::<wbr>Place</a></h2><p>Places on the earth. A sentence writes 48 degrees and 7.038 minutes north as 4807.038,N.</p><dl class="entries"><div id="nmea-place-place"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Place</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    latitude<span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">900_000_000</span><span class="op">..</span><span class="num">900_000_000</span>
-</span><span class="ln" style="--in: 4">    longitude<span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">1_800_000_000</span><span class="op">..</span><span class="num">1_800_000_000</span>
+</span></code></dt><dd>Gives the seconds since 1970 when the sentence holds a date and a time.</dd></div></dl><h2 id="nmea-place"><a href="#nmea-place">NMEA::<wbr>Place</a></h2><p>Places on the earth. A sentence writes 48 degrees and 7.038 minutes north as 4807.038,N.</p><dl class="entries"><div id="nmea-place-latitude"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Latitude</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">900_000_000</span><span class="op">..</span><span class="num">900_000_000</span>
+</span></code></dt><dd>In ten millionths of a degree, which is about a centimetre: 481_173_000 for 48.1173 degrees north. South is below 0.</dd></div><div id="nmea-place-longitude"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Longitude</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">1_800_000_000</span><span class="op">..</span><span class="num">1_800_000_000</span>
+</span></code></dt><dd>In ten millionths of a degree. East is above 0, and west below.</dd></div><div id="nmea-place-place"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Place</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    latitude<span class="op">:</span> <span class="type">Latitude</span>
+</span><span class="ln" style="--in: 4">    longitude<span class="op">:</span> <span class="type">Longitude</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></dt><dd>In ten millionths of a degree, which is about a centimetre: 481_173_000 for 48.1173 degrees. North and east are above 0.</dd></div><div id="nmea-place-reading"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Reading</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span></code></dt></div><div id="nmea-place-reading"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Reading</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Empty</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Known</span><span class="op">:</span> <span class="type">Place</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Wrong</span>
@@ -467,12 +471,12 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </nav>
 </main>
 </div>
-<script src="../web/scripts/menu.js?v=564e2da2" defer></script>
-<script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=8269afe8" data-up="../" defer></script>
-<script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
-<script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
-<script src="../web/scripts/copy.js?v=d81d5815" defer></script>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

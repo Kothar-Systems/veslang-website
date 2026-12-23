@@ -83,7 +83,7 @@
                              append (split-words names)))
           (loop for rows in (list-values (field words "more"))
                 append (loop for row in rows
-                             collect (field row "name")))))
+                             append (split-words (field row "name"))))))
 
 (defun find-missing-names (words names)
   "Names that a page uses and the last commit lacks."

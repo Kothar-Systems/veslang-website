@@ -1,0 +1,115 @@
+(.more
+ :margin-top 2.75rem
+ :border-top 1px solid (var --line)
+ :border-bottom 1px solid (var --line))
+
+(".more summary"
+ :display flex
+ :justify-content space-between
+ :padding 1rem 0
+ :list-style none
+ :font 1rem/1.55 (var --small)
+ :cursor pointer)
+
+(".more summary::-webkit-details-marker"
+ :display none)
+
+(".more summary::after"
+ :content "Open"
+ :text-decoration underline
+ :text-decoration-color (var --blue)
+ :text-underline-offset 0.3125rem)
+
+(".more[open] summary::after"
+ :content "Close")
+
+((:or ".figures td" ".figures th")
+ :padding 0.8125rem 0 0.8125rem 1.25rem
+ :white-space nowrap
+ :vertical-align baseline)
+
+((:or ".figures td:first-child" ".figures th:first-child")
+ :width 34%
+ :padding-left 0)
+
+(".figures td.num"
+ :color (var --soft))
+
+(".figures td.call"
+ :font-family (var --mono)
+ :font-size 0.9375rem
+ :text-align left)
+
+((:or ".figures.four td.num" ".figures.four th.num")
+ :width 17%)
+
+(.best
+ :margin -0.1875rem -0.5rem
+ :padding 0.1875rem 0.5rem
+ :border-radius 0.25rem
+ :background (var --blue)
+ :color (var --ground))
+
+(".best .unit"
+ :color inherit)
+
+(.unit
+ :color (var --dim)
+ :font-size 0.86em)
+
+(:media "(max-width: 1000px)"
+ ((:or .figures ".figures tbody")
+  :display block)
+
+ (".figures tr"
+  :display flex
+  :flex-wrap wrap
+  :align-items end
+  :gap 0.375rem 0.75rem
+  :padding 0.875rem 0
+  :border-bottom 1px solid (var --line))
+
+ (".figures.four td.num"
+  :flex-basis "calc((100% - 2.25rem) / 4)"
+  :width auto)
+
+ (".figures tr:has(th)"
+  :display none)
+
+ (".figures tr:last-child"
+  :border-bottom 0)
+
+ (".figures td"
+  :flex 0 0 "calc((100% - 1.5rem) / 3)"
+  :padding 0
+  :border 0)
+
+ ((:or ".figures tr:has(td:nth-child(3):last-child) td:not(:first-child)"
+       ".figures:not(.four, .calls) tr:has(td:nth-child(5):last-child) td:not(:first-child)")
+  :flex-basis "calc((100% - 0.75rem) / 2)")
+
+ (".figures tr:has(td:nth-child(8):last-child) td:not(:first-child)"
+  :flex-basis "calc((100% - 2.25rem) / 4)")
+
+ (".figures.calls tr td.num"
+  :flex-basis "calc((100% - 1.5rem) / 3)")
+
+ ((:or ".figures td:first-child" ".figures.calls tr td:nth-child(2)")
+  :flex-basis 100%
+  :width auto)
+
+ (".figures td.num"
+  :text-align left)
+
+ (".figures.calls td:nth-child(2)"
+  :white-space normal)
+
+ (".figures td:empty"
+  :display none)
+
+ (".figures td + td::before"
+  :content (attr data-in)
+  :display block
+  :font 0.9375rem/1.6 (var --small)
+  :color (var --dim)
+  :white-space normal))

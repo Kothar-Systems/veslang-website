@@ -11,7 +11,8 @@
                 #:format-compiler-megabytes #:format-ves-build-time #:make-build-time-bars
                 #:make-compiler-size-bars #:make-hello-size-bars)
   (:import-from #:ves-website/builder/exhibits
-                #:make-exhibit #:read-report #:show-machine-code #:show-mistake #:show-program)
+                #:count-code-bytes #:make-exhibit #:read-report #:show-machine-code
+                #:show-mistake #:show-program)
   (:import-from #:ves-website/builder/job-times
                 #:find-mean-behind-best #:find-mean-time #:find-mean-time-without
                 #:make-time-pairs #:make-time-table)
@@ -52,7 +53,8 @@
     ("compiler-size" make-compiler-size-bars) ("count" count-results) ("exhibit" make-exhibit)
     ("film" show-film) ("hello-size" make-hello-size-bars) ("jobs" make-job-list)
     ("library-cost" make-cost-table) ("library-count" count-modules)
-    ("machine" show-machine-code) ("math-c-faster" count-faster-c)
+    ("machine" show-machine-code) ("machine-bytes" count-code-bytes)
+    ("math-c-faster" count-faster-c)
     ("math-c-right" count-right-c) ("math-count" count-math-functions)
     ("math-few" make-short-math-table) ("math-functions" make-math-table)
     ("math-time" make-math-times) ("math-time-said" describe-math-time)

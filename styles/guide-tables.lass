@@ -1,0 +1,81 @@
+(".book .scroll > table:not(.fold)"
+ :table-layout fixed)
+
+(".book .scroll > table:not(.fold):not(:has(th:nth-child(3))) th:first-child"
+ :width 34%)
+
+(".book table.index .s"
+ :white-space normal)
+
+(".book table.index th:first-child"
+ :width 26%)
+
+(".book table.index th:last-child"
+ :width 28%)
+
+((:or ".book table.fold" ".book table.fold tbody" ".book table.fold tr" ".book table.fold td")
+ :display block)
+
+(".book table.fold thead"
+ :display none)
+
+(".book table.fold tr"
+ :padding 0.75rem 0
+ :border-bottom 1px solid (var --line))
+
+(".book table.fold tr:last-child"
+ :border-bottom 0)
+
+(".book table.fold td"
+ :padding 0 0.1875rem 0.25rem 0
+ :border 0)
+
+((:or ".book table.fold td[data-in='In Ves']::before"
+      ".book table.fold tr:has(td:nth-child(3)) td + td::before")
+ :content (attr data-in)
+ :display block
+ :font 0.9375rem/1.6 (var --small)
+ :color (var --dim))
+
+(".book table.fold.brief td + td"
+ :position relative
+ :padding-left 7.5rem)
+
+(".book table.fold.brief tr td + td::before"
+ :position absolute
+ :left 0)
+
+((:or ".book .scroll:has(> table.index)" ".book .scroll:has(> table.fold)")
+ :overflow-x clip)
+
+(:media "(max-width: 640px)"
+ ((:or ".book table.index" ".book table.index tbody")
+  :display block)
+
+ (".book table.index thead"
+  :display none)
+
+ (".book table.index tr"
+  :display grid
+  :grid-template-columns "fit-content(45%) minmax(0, 1fr)"
+  :gap 0.375rem 1rem
+  :padding 0.875rem 0 1rem
+  :border-bottom 1px solid (var --line))
+
+ (".book table.index tr:last-child"
+  :border-bottom 0)
+
+ (".book table.index td"
+  :min-width 0
+  :padding 0 0.1875rem 0 0
+  :border 0
+  :overflow-wrap anywhere)
+
+ (".book table.index td:nth-child(2)"
+  :grid-row 2
+  :grid-column 1 / -1
+  :color (var --soft))
+
+ (".book table.index td:last-child"
+  :justify-self end
+  :font-size 1.0625rem))

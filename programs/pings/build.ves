@@ -1,0 +1,10 @@
+flash: Region = Region { start = 0x8000_0000, size = 1MiB }
+sram: Region = Region { start = 0x8010_0000, size = 512KiB }
+packets: Region = Region { start = 0x8020_0000, size = 128KiB }
+
+build: Project = Project {
+    entry = "src/main.ves",
+    board = QemuVirt,
+    regions = [flash, sram, packets],
+    proof = Errors,
+}

@@ -7,6 +7,7 @@
   (:import-from #:ves-website/builder/job-pages #:write-job-pages)
   (:import-from #:ves-website/builder/pages #:fill-pages #:write-missing-page #:write-pages)
   (:import-from #:ves-website/builder/results-index #:write-results-index)
+  (:import-from #:ves-website/builder/scripts #:write-scripts)
   (:import-from #:ves-website/builder/search #:write-search)
   (:import-from #:ves-website/builder/styles #:write-styles)
   (:export #:main))
@@ -16,6 +17,7 @@
 (defun main (words)
   (declare (ignore words))
   (write-styles)
+  (write-scripts)
   (write-results-index)
 
   (let ((groups (read-contents))

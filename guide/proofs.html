@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -94,7 +94,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
-<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details><summary>Every call</summary>
 <ul><li><a href="calls-basics.html">Basic calls</a></li>
@@ -102,7 +103,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
-<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
 <details open><summary>Build</summary>
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html" aria-current="page">Proof levels</a>
@@ -162,7 +164,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </table></div>
 <p>A build that can’t reach its level stops. Start at <code class="s">Flow</code> while the program takes shape, and raise it.</p>
 <p>At <code class="s">Timing</code>, a program for the STM32F405 with a <code class="s">deadline</code> needs the line <code class="s">costs = STM32F405</code> in <code class="s">build.ves</code>. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.</p>
-<p>The build can’t always follow a rule that holds an <code class="s">or</code>, so it refuses some programs that are right. Split the test into a <code class="s">when</code> with a row for each side, and it can.</p>
+<p>A rule that holds an <code class="s">or</code> needs the same test in front of the call, word for word. Say it another way, and the build refuses a call that is right. A <code class="s">when</code> with a row for each side builds too.</p>
 <h2 id="what-happens-below-a-level"><a href="#what-happens-below-a-level">What happens below a level</a></h2>
 <p>A rule the build does not have to prove is checked while the program runs. This program builds at <code class="s">Flow</code>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Speed</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -232,7 +234,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
-</span><span class="ln" style="--in: 5">     3544 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln" style="--in: 5">     3536 of 1048576 bytes of flash for code, constants and first values
 </span><span class="ln" style="--in: 6">      256 of 114688 bytes of sram for values
 </span><span class="ln">
 </span><span class="ln">Stack at its worst
@@ -259,7 +261,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <td data-in="Function"><code class="s">Receiver on start</code></td>
 <td data-in="Bytes">494</td>
 <td data-in="Stack">144</td>
-<td data-in="Cycles">4564, untested</td>
+<td data-in="Cycles">4558, untested</td>
 </tr>
 <tr>
 <td data-in="Function">the schedule</td>
@@ -287,19 +289,19 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </tr>
 </tbody>
 </table></div>
-<p><code class="s">untested</code> means that the function reaches a device, and no manual gives the time of that. <code class="s">unknown</code> means that the build can’t tell. The report also lists each <code class="s">validate</code> and <code class="s">declassify</code> and each release the build added.</p>
+<p><code class="s">untested</code> means that the function reaches a device, and no manual gives the time of that. <code class="s">unknown</code> means that the build can’t tell. The report also lists each <code class="s">validate</code> and <code class="s">declassify</code>, each release the build added, and each <code class="s">clamp</code> that can lose a value, with the values it loses.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="build-time.html"><span>Previous</span>Build time</a>
 <a class="next" href="tests.html"><span>Next</span>Tests</a>
 </nav>
 </main>
 </div>
-<script src="../web/scripts/menu.js?v=564e2da2" defer></script>
-<script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=8269afe8" data-up="../" defer></script>
-<script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
-<script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
-<script src="../web/scripts/copy.js?v=d81d5815" defer></script>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

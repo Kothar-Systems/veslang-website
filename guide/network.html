@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Network cards, TCP, MQTT, a web server on a board, TLS and a firewall.">
+<meta property="og:title" content="Networks, Ves guide">
+<meta property="og:description" content="Network cards, TCP, MQTT, a web server on a board, TLS and a firewall.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Networks, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
+crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
+</head>
+<body class="page-guide">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88"
+height="40"></a>
+<button class="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+<svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true">
+<path class="closed" d="M0 1h26M0 9h26M0 17h26"/>
+<path class="opened" d="M9 1l16 16M25 1L9 17"/>
+</svg>
+</button>
+<nav id="menu" popover aria-label="Site">
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+</nav>
+<button class="search-button" type="button" aria-label="Search the site">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<span>Search</span>
+</button>
+</div>
+</header>
+<dialog id="site-search" aria-label="Search the site">
+<div class="asking">
+<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13
+6.5 6.5 0 0 1 0 13z"/></svg>
+<input id="find" type="search" placeholder="Search the site" autocomplete="off"
+spellcheck="false" aria-label="Search">
+<button class="close" type="button">Close</button>
+</div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button
+type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap">
+<aside class="side">
+<details class="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Guide">
+<details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details open><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and dates</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html" aria-current="page">Networks</a>
+<ul><li><a href="#answer-pings-with-no-operating-system">Answer pings with no operating system</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#a-web-server-on-a-board">A web server on a board</a></li><li><a href="#ask-a-server-over-tls">Ask a server over TLS</a></li><li><a href="#firewall-rules">Firewall rules</a></li><li><a href="#tests">Tests</a></li></ul></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details>
+</nav>
+</details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
+</aside>
+<main id="main">
+<h1>Networks</h1>
+<p class="about">Network cards, TCP, MQTT, a web server on a board, TLS and a firewall.</p>
+<p>These modules need no operating system. A program holds only the ones it calls.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Module"><code class="s">Net::Card::VirtIO</code>, <code class="s">Net::Card::NCM</code></td>
+<td data-in="What it does">Drive the network card of a virtual machine, or make a board a network card on a USB cable.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::Ethernet</code>, <code class="s">Net::IP</code></td>
+<td data-in="What it does">Find the other computers on a cable, and answer pings.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::TCP</code>, <code class="s">Net::UDP</code></td>
+<td data-in="What it does">Carry bytes to any computer.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::DHCP</code></td>
+<td data-in="What it does">Gets an address for a board, or gives them out.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::DNS</code></td>
+<td data-in="What it does">Finds the address behind a name such as <code class="s">example.com</code>.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::SNTP</code></td>
+<td data-in="What it does">Gets the time of day from a server.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Net::Router</code></td>
+<td data-in="What it does">Sends packets from one cable to another, with a firewall.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">MQTT</code></td>
+<td data-in="What it does">Talks to an MQTT broker over any line of bytes: TCP, a modem on a serial port or a USB cable.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">HTTP</code></td>
+<td data-in="What it does">Reads what a browser asks and writes the answer. <code class="s">HTTP::WebServer</code> looks after several visitors at once.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">TLS</code></td>
+<td data-in="What it does">Asks a server over a sealed connection.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Linux::Sockets</code></td>
+<td data-in="What it does">Opens TCP connections on Linux, in both directions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The modules under <code class="s">Net::Card</code> drive a card, and <code class="s">Linux::Sockets</code> calls Linux. The others touch no device and no clock: your reactor gives them bytes and the time. So the same code runs on a board and in a test on your computer.</p>
+<h2 id="answer-pings-with-no-operating-system"><a href="#answer-pings-with-no-operating-system">Answer pings with no operating system</a></h2>
+<p>This program starts on a bare RISC-V machine of 32 bits, drives its network card and answers pings. It takes 9,962 bytes. In the emulator QEMU we sent it 200 pings, and it answered all of them.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">Card</span><span class="op">::</span><span class="type">VirtIO</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">Ethernet</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">IP</span>
+</span><span class="ln">
+</span><span class="ln">network_card<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Registers</span> <span class="kw">at</span> <span class="num">0x1000_1000</span>
+</span><span class="ln">
+</span><span class="ln">own_address<span class="op">:</span> <span class="type">IP</span><span class="op">::</span><span class="type">Address</span> <span class="op">=</span> <span class="op">[</span><span class="num">10</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">2</span><span class="op">,</span> <span class="num">15</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Network</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    driver<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Driver</span>
+</span><span class="ln" style="--in: 4">    port<span class="op">:</span> <span class="type">Ethernet</span><span class="op">::</span><span class="type">Port</span><span class="op">&lt;</span><span class="num">8</span><span class="op">&gt;</span>
+</span><span class="ln" style="--in: 4">    host<span class="op">:</span> <span class="type">IP</span><span class="op">::</span><span class="type">Host</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> network_memory<span class="op">:</span> <span class="type">Network</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> card<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Registers</span> <span class="op">=</span> network_card
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> memory<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> packets
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> network<span class="op">:</span> <span class="type">Network</span> <span class="op">=</span> network_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> ready<span class="op">:</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">VirtIO</span><span class="op">::</span><span class="type">Ready</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Nothing</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        ready <span class="op">=</span> <span class="type">VirtIO</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>network<span class="op">.</span>driver<span class="op">,</span> card<span class="op">,</span> memory<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Ethernet</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>network<span class="op">.</span>port<span class="op">,</span> <span class="type">VirtIO</span><span class="op">::</span><span class="fn">read_name</span><span class="op">(</span>card<span class="op">)</span><span class="op">,</span> own_address<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">IP</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>network<span class="op">.</span>host<span class="op">,</span> own_address<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> ready <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>running<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">take_frame</span><span class="op">(</span>running<span class="op">,</span> network<span class="op">,</span> card<span class="op">,</span> memory<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 37 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>Once a millisecond it looks for a frame. A frame may ask which card has this address, or it holds a packet:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">take_frame</span><span class="op">(</span>
+</span><span class="ln" style="--in: 4">    running<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Ready</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> network<span class="op">:</span> <span class="type">Network</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> card<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Registers</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> memory<span class="op">:</span> <span class="type">Region</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> front<span class="op">:</span> <span class="type">Ethernet</span><span class="op">::</span><span class="type">Front</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">0</span><span class="op">..</span><span class="num">13</span><span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> packet<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1500</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">VirtIO</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>running<span class="op">,</span> network<span class="op">.</span>driver<span class="op">,</span> card<span class="op">,</span> memory<span class="op">,</span> front<span class="op">,</span> packet<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> back<span class="op">:</span> <span class="type">Ethernet</span><span class="op">::</span><span class="type">Front</span> <span class="op">=</span> front
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> answer<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">28</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Ethernet</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>network<span class="op">.</span>port<span class="op">,</span> front<span class="op">,</span> packet<span class="op">,</span> now<span class="op">,</span> back<span class="op">,</span> answer<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">NoNews</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Answer</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">VirtIO</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>running<span class="op">,</span> network<span class="op">.</span>driver<span class="op">,</span> card<span class="op">,</span> memory<span class="op">,</span> back<span class="op">,</span> answer<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Packet</span> <span class="op">-&gt;</span> <span class="fn">answer_ping</span><span class="op">(</span>running<span class="op">,</span> network<span class="op">,</span> card<span class="op">,</span> memory<span class="op">,</span> front<span class="op">,</span> packet<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">answer_ping</span><span class="op">(</span>
+</span><span class="ln" style="--in: 4">    running<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Ready</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> network<span class="op">:</span> <span class="type">Network</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> card<span class="op">:</span> <span class="type">VirtIO</span><span class="op">::</span><span class="type">Registers</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> memory<span class="op">:</span> <span class="type">Region</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    front<span class="op">:</span> <span class="type">Ethernet</span><span class="op">::</span><span class="type">Front</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    packet<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1500</span><span class="op">&gt;</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> answer<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1500</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">IP</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>network<span class="op">.</span>host<span class="op">,</span> packet<span class="op">,</span> answer<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Answer</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            back <span class="op">=</span> <span class="type">Ethernet</span><span class="op">::</span><span class="fn">make_answer_front</span><span class="op">(</span>network<span class="op">.</span>port<span class="op">,</span> front<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">VirtIO</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>running<span class="op">,</span> network<span class="op">.</span>driver<span class="op">,</span> card<span class="op">,</span> memory<span class="op">,</span> back<span class="op">,</span> answer<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 45 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>The card writes frames into memory by itself, so it gets a region that nothing else uses:</p>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x8000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
+</span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x8010_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">512KiB</span> <span class="op">}</span>
+</span><span class="ln">packets<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x8020_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">128KiB</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    board <span class="op">=</span> <span class="type">QemuVirt</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">,</span> packets<span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="mqtt"><a href="#mqtt">MQTT</a></h2>
+<p>This program joins a broker, says every second that the rover is driving, and prints the orders that come:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">MQTT</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Linux</span><span class="op">::</span><span class="type">Sockets</span>
+</span><span class="ln">
+</span><span class="ln">broker<span class="op">:</span> <span class="type">Sockets</span><span class="op">::</span><span class="type">Address</span> <span class="op">=</span> <span class="type">Sockets</span><span class="op">::</span><span class="type">Address</span> <span class="op">{</span> host <span class="op">=</span> <span class="op">[</span><span class="num">127</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> port <span class="op">=</span> <span class="num">1883</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> client_memory<span class="op">:</span> <span class="type">MQTT</span><span class="op">::</span><span class="type">Client</span><span class="op">&lt;</span><span class="num">256</span><span class="op">,</span> <span class="num">40</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> stream_memory<span class="op">:</span> <span class="type">Sockets</span><span class="op">::</span><span class="type">Stream</span><span class="op">&lt;</span><span class="num">256</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> out<span class="op">:</span> <span class="type">Stdout</span> <span class="op">=</span> stdout
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> client<span class="op">:</span> <span class="type">MQTT</span><span class="op">::</span><span class="type">Client</span><span class="op">&lt;</span><span class="num">256</span><span class="op">,</span> <span class="num">40</span><span class="op">&gt;</span> <span class="op">=</span> client_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> stream<span class="op">:</span> <span class="type">Sockets</span><span class="op">::</span><span class="type">Stream</span><span class="op">&lt;</span><span class="num">256</span><span class="op">&gt;</span> <span class="op">=</span> stream_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> is_greeted<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">MQTT</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>client<span class="op">,</span> <span class="num">20</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">subscribe</span><span class="op">(</span>client<span class="op">,</span> <span class="str">"rover/orders"</span><span class="op">,</span> <span class="type">AtLeastOnce</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Sockets</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>stream<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">update_stage</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Closed</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                is_greeted <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Sockets</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>stream<span class="op">,</span> broker<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">publish</span><span class="op">(</span>client<span class="op">,</span> <span class="str">"rover/state"</span><span class="op">,</span> <span class="str">"driving"</span><span class="op">,</span> <span class="type">AtLeastOnce</span><span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">update_stage</span><span class="op">(</span>stream<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Open</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Linux</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> is_greeted <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> is_greeted <span class="op">=</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">begin</span><span class="op">(</span>client<span class="op">,</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">make_card</span><span class="op">(</span><span class="str">"rover"</span><span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> bytes<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">512</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>stream<span class="op">,</span> bytes<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> byte <span class="kw">in</span> bytes <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>client<span class="op">,</span> byte<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Message</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    <span class="type">Linux</span><span class="op">::</span><span class="fn">write_bytes</span><span class="op">(</span>out<span class="op">,</span> client<span class="op">.</span>reader<span class="op">.</span>body<span class="op">)</span>
+</span><span class="ln" style="--in: 20">                    <span class="type">Linux</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>out<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">256</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">is_free</span><span class="op">(</span>stream<span class="op">)</span> <span class="kw">and</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">transmit</span><span class="op">(</span>client<span class="op">,</span> now<span class="op">,</span> line<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">=</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>stream<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">MQTT</span><span class="op">::</span><span class="fn">is_lost</span><span class="op">(</span>client<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Sockets</span><span class="op">::</span><span class="fn">close</span><span class="op">(</span>stream<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 78 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
+<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn’t confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. With 40 waiting, <code class="s">publish</code> gives <code class="s">Full</code> and keeps no more. This program ignores that, so it loses reports when the line is down for more than 40 seconds. Put a <a href="alph.html#commands-that-run-once">command</a> inside it when it must act only once.</p>
+<p><code class="s">Linux::Sockets</code> is for Linux. On a board, give <code class="s">MQTT</code> the bytes of <code class="s">Net::TCP</code>, a serial port or the USB cable. The topic is in <code class="s">client.reader.topic</code>. MQTT keeps nothing secret, so <a href="alph.html#sealed-messages">seal</a> what others may not read.</p>
+<h2 id="a-web-server-on-a-board"><a href="#a-web-server-on-a-board">A web server on a board</a></h2>
+<p><code class="s">HTTP</code> turns a question from a browser into an answer:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">HTTP</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">answer</span><span class="op">(</span>question<span class="op">:</span> <span class="type">HTTP</span><span class="op">::</span><span class="type">Question</span><span class="op">&lt;</span><span class="num">64</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1024</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> page<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1024</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    _ <span class="op">=</span> <span class="kw">when</span> question<span class="op">.</span>path <span class="op">==</span> <span class="str">"/"</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">HTTP</span><span class="op">::</span><span class="fn">answer</span><span class="op">(</span>page<span class="op">,</span> question<span class="op">,</span> <span class="type">Fine</span><span class="op">,</span> <span class="str">"text/html"</span><span class="op">,</span> <span class="str">"&lt;h1&gt;Hello from a board&lt;/h1&gt;"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">HTTP</span><span class="op">::</span><span class="fn">answer</span><span class="op">(</span>page<span class="op">,</span> question<span class="op">,</span> <span class="type">NotFound</span><span class="op">,</span> <span class="str">"text/plain"</span><span class="op">,</span> <span class="str">"no such page"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    page
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">HTTP::WebServer</code> does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. <code class="s">Net::TCP</code> carries the bytes, and your program gives them to a network card, a serial line or a USB cable.</p>
+<p>One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
+<p>A web page of a board has no TLS, so one that switches something belongs on a line you trust. WiFi doesn’t work yet either.</p>
+<h2 id="ask-a-server-over-tls"><a href="#ask-a-server-over-tls">Ask a server over TLS</a></h2>
+<p><code class="s">TLS</code> is a client for TLS 1.3. Your program can ask a web server for a page or report to an MQTT broker with it. Nobody outside of this project has checked it yet, and it checks less than a browser does:</p>
+<ul>
+<li>It knows a server by its public key, which your program holds. When the server gets another key, your program needs the new one.</li>
+<li>It reads no certificate, so it can’t tell you that a certificate is over or belongs to another name.</li>
+<li>It has no part for a server, so a board can’t offer a page over TLS.</li>
+</ul>
+<p>It takes 808 bytes of memory beside its buffer. In our tests it talked to OpenSSL and GnuTLS, with a million bytes in each direction.</p>
+<h2 id="firewall-rules"><a href="#firewall-rules">Firewall rules</a></h2>
+<p><code class="s">Net::Router</code> asks a function of yours about each new conversation. This one lets the home call out and nobody call in:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">Router</span>
+</span><span class="ln">
+</span><span class="ln">inside<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln">outside<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">1</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">rules</span><span class="op">(</span>wish<span class="op">:</span> <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span><span class="op">)</span> <span class="op">=</span> <span class="type">Router</span><span class="op">::</span><span class="type">Verdict</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> wish<span class="op">.</span>from_side <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        ^inside <span class="op">-&gt;</span> <span class="type">Pass</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="type">Ignore</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">from_outside</span><span class="op">(</span>port<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Router</span><span class="op">::</span><span class="type">Wish</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        from_side <span class="op">=</span> outside<span class="op">,</span>
+</span><span class="ln" style="--in: 8">        to_side <span class="op">=</span> inside<span class="op">,</span>
+</span><span class="ln" style="--in: 8">        protocol <span class="op">=</span> <span class="num">6</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        from <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        to <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        to_port <span class="op">=</span> port<span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> port<span class="op">:</span> <span class="type">u16</span> <span class="op">{</span> <span class="fn">rules</span><span class="op">(</span><span class="fn">from_outside</span><span class="op">(</span>port<span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="type">Pass</span> <span class="op">}</span>
+</span></code></pre></figure>
+<p>The last line tries all 65,536 TCP ports from one address outside. Let one of them in, and the build stops.</p>
+<h2 id="tests"><a href="#tests">Tests</a></h2>
+<ul>
+<li><code class="s">MQTT</code> sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven’t tried Mosquitto yet.</li>
+<li><code class="s">Net::TCP</code> moved 2,100 streams between two boards over a line that damaged, lost, doubled or swapped a fifth of the packets. All of them arrived whole.</li>
+</ul>
+<p>None of it has run on a physical board.</p>
+<nav class="turn" aria-label="Chapters">
+<a class="prev" href="math.html"><span>Previous</span>Math</a>
+<a class="next" href="alph.html"><span>Next</span>Boards that work together</a>
+</nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot">
+<div class="wrap">
+<div>
+<img src="../web/logo/ves-seal.svg" alt="" width="150" height="150">
+<p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank"
+rel="noopener">Kothar Systems</a>. It’s closed source
+and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves">
+<p>Ves</p>
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank"
+rel="noopener">Contact</a>
+</nav>
+<nav aria-label="Technical">
+<p>Technical</p>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a>
+</nav>
+<nav aria-label="Developers">
+<p>Developers</p>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

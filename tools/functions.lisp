@@ -43,9 +43,13 @@
                    :head "##"
                    :sources '(("crypto_reference.md")))
         (make-book :slug "calls-alph"
-                   :title "Alph calls"
-                   :about "Each module for links, networks and shared work."
-                   :sources '(("alph.md")))))
+                   :title "Link and Alph calls"
+                   :about "Links between boards, shared work, commands and restarts."
+                   :sources '(("alph.md") ("link.md") ("readings.md")))
+        (make-book :slug "calls-network"
+                   :title "Network calls"
+                   :about "Network cards, IP, TCP, MQTT, web pages and TLS."
+                   :sources '(("net.md") ("mqtt.md") ("http.md") ("tls.md")))))
 
 (defun add-prefix (prefix module)
   (setf (gethash "name" module) (uiop:strcat prefix (field module "name")))

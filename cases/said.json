@@ -119,19 +119,19 @@
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "cases/brake/bug.c: In function \u2018apply_command\u2019:\ncases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
+   "warnings": "cases/brake/bug.c: In function ‘apply_command’:\ncases/brake/bug.c:9:5: warning: enumeration value ‘BRAKE’ not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
   },
   "c": {
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "cases/brake/bug.c: In function \u2018apply_command\u2019:\ncases/brake/bug.c:9:5: warning: enumeration value \u2018BRAKE\u2019 not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
+   "warnings": "cases/brake/bug.c: In function ‘apply_command’:\ncases/brake/bug.c:9:5: warning: enumeration value ‘BRAKE’ not handled in switch [-Wswitch]\n    9 |     switch (command) {\n      |     ^~~~~~"
   },
   "cpp": {
    "code": 0,
    "output": "power: 200",
    "verdict": "Warns",
-   "warnings": "cases/brake/bug.cpp: In function \u2018int find_power(Command, int)\u2019:\ncases/brake/bug.cpp:7:12: warning: enumeration value \u2018Brake\u2019 not handled in switch [-Wswitch]\n    7 |     switch (command) {\n      |            ^"
+   "warnings": "cases/brake/bug.cpp: In function ‘int find_power(Command, int)’:\ncases/brake/bug.cpp:7:12: warning: enumeration value ‘Brake’ not handled in switch [-Wswitch]\n    7 |     switch (command) {\n      |            ^"
   },
   "fix": {
    "code": 0,
@@ -203,24 +203,22 @@
   "instructions": {
    "code": 0,
    "machine": [
-    "rbit   r1, r0",
-    "clz    r1, r1",
-    "adds   r0, r0, r1",
+    "movs   r0, #0",
     "movs   r1, #0",
-    "movs   r2, #0",
     "loop:",
-    "lsls   r3, r2, #2",
-    "ldr    sl, [r7, r3]",
-    "ldr    r3, [r8, r3]",
-    "smlad  r1, sl, r3, r1",
-    "adds   r2, r2, #1",
-    "cmp    r2, #16",
+    "lsls   r2, r1, #2",
+    "ldr    r3, [r7, r2]",
+    "ldr    r2, [r8, r2]",
+    "smlad  r0, r3, r2, r0",
+    "adds   r1, r1, #1",
+    "cmp    r1, #16",
     "bcc    loop",
-    "ssat   r1, #12, r1",
-    "str    r0, [r7, #0]",
-    "str    r0, [r6, #0]",
-    "str    r1, [r9]"
+    "b      end",
+    "end:",
+    "ssat   r0, #12, r0",
+    "str    r0, [r9]"
    ],
+   "bytes": 32,
    "says": []
   },
   "missing": {
@@ -284,19 +282,19 @@
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "cases/flags/bug.c: In function \u2018is_ready\u2019:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
+   "warnings": "cases/flags/bug.c: In function ‘is_ready’:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of ‘&’ [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
   },
   "c": {
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "cases/flags/bug.c: In function \u2018is_ready\u2019:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
+   "warnings": "cases/flags/bug.c: In function ‘is_ready’:\ncases/flags/bug.c:7:18: warning: suggest parentheses around comparison in operand of ‘&’ [-Wparentheses]\n    7 |     return flags & 0x80 != 0;\n      |                  ^"
   },
   "cpp": {
    "code": 0,
    "output": "ready: no",
    "verdict": "Warns",
-   "warnings": "cases/flags/bug.cpp: In function \u2018bool is_ready(uint8_t)\u2019:\ncases/flags/bug.cpp:6:25: warning: suggest parentheses around comparison in operand of \u2018&\u2019 [-Wparentheses]\n    6 |     return flags & 0x80 != 0;\n      |                    ~~~~~^~~~"
+   "warnings": "cases/flags/bug.cpp: In function ‘bool is_ready(uint8_t)’:\ncases/flags/bug.cpp:6:25: warning: suggest parentheses around comparison in operand of ‘&’ [-Wparentheses]\n    6 |     return flags & 0x80 != 0;\n      |                    ~~~~~^~~~"
   },
   "fix": {
    "code": 0,
@@ -527,7 +525,7 @@
   },
   "cpp": {
    "verdict": "Won't build",
-   "warnings": "cases/orbiter/bug.cpp: In function \u2018int main()\u2019:\ncases/orbiter/bug.cpp:27:11: error: no match for \u2018operator+=\u2019 (operand types are \u2018NewtonSeconds\u2019 and \u2018const PoundSeconds\u2019)\n   27 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\ncases/orbiter/bug.cpp:6:20: note: candidate: \u2018NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\ncases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from \u2018const PoundSeconds\u2019 to \u2018NewtonSeconds\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
+   "warnings": "cases/orbiter/bug.cpp: In function ‘int main()’:\ncases/orbiter/bug.cpp:27:11: error: no match for ‘operator+=’ (operand types are ‘NewtonSeconds’ and ‘const PoundSeconds’)\n   27 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\ncases/orbiter/bug.cpp:6:20: note: candidate: ‘NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)’\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\ncases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from ‘const PoundSeconds’ to ‘NewtonSeconds’\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
   },
   "fix": {
    "code": 0,
@@ -556,7 +554,7 @@
   "fix": {
    "code": 0,
    "report": {
-    "flash": 1636,
+    "flash": 1628,
     "longest": 1229,
     "stack": 144
    },

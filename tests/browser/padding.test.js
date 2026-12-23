@@ -81,8 +81,11 @@ const findEmptyEnds = () => {
         ...listTextNodes(box).map((node) => selectText(node).getBoundingClientRect().bottom),
     );
 
+    /* Boxes that share their rows with others end where the longest of them ends. */
+    const isAlone = (box) => box.closest(".proof, .tabs.many") === null;
+
     return [...document.querySelectorAll("main .code, main .beside")]
-        .filter((box) => isVisible(box) && listTextNodes(box).length > 0)
+        .filter((box) => isAlone(box) && isVisible(box) && listTextNodes(box).length > 0)
         .map((box) => [box, box.getBoundingClientRect().bottom - findLastLine(box)])
         .filter(([, empty]) => empty > MOST_EMPTY)
         .map(([box, empty]) => `${nameElement(box)} ends with ${Math.round(empty)} empty pixels`);

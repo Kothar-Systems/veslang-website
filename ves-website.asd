@@ -4,4 +4,4 @@
 (asdf:defsystem "ves-website"
   :description "Writes and checks the website of Ves, and runs its benchmarks."
   :class :package-inferred-system
-  :depends-on ("cl-ppcre" "com.inuoe.jzon" "sha1" "ves-website/builder/main"))
+  :depends-on ("cl-ppcre" "com.inuoe.jzon" "lass" "parenscript" "sha1" "ves-website/builder/main"))

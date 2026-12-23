@@ -1,0 +1,56 @@
+(".room.first"
+ :padding-top "clamp(6rem, 11vw, 10.5rem)")
+
+(.room
+ :padding "0 0 clamp(6rem, 11vw, 10.5rem)")
+
+(.intro
+ :display grid
+ :grid-template-columns "repeat(2, minmax(0, 1fr))"
+ :column-gap (var --gap)
+ :row-gap 1rem
+ :align-items start
+ :margin-bottom 2.75rem)
+
+(".intro p"
+ :margin 0 0 0.875rem
+ :color (var --soft))
+
+(".intro p:last-child"
+ :margin 0)
+
+(.pair
+ :display grid
+ :grid-template-columns "repeat(2, minmax(0, 1fr))"
+ :gap (var --gap))
+
+(".pair > *"
+ :min-width 0)
+
+(".pair .code"
+ :height 100%
+ :margin 0)
+
+(".pair > .tabs"
+ :margin 0)
+
+(".pair pre"
+ :font-size 0.875rem)
+
+(".intro + .thirds"
+ :margin-top 0)
+
+(.learn
+ :margin 0
+ :font 1.0625rem/1.5 (var --small))
+
+(".intro .learn"
+ :grid-column 2
+ :margin 0)
+
+(:media "(max-width: 1080px)"
+ ((:or .intro .pair)
+  :grid-template-columns "minmax(0, 1fr)")
+
+ (".intro .learn"
+  :grid-column 1))

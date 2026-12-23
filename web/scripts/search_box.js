@@ -1,149 +1,139 @@
-/* The box that searches the whole site. The index loads when somebody first opens it. */
-
-(() => {
-    const { index: indexAddress, up: rootAddress } = document.currentScript.dataset;
-    const LETTERS_SHOWN = 150;
-
-    const box = document.getElementById("site-search");
-    const openButton = document.querySelector(".search-button");
-    const input = document.getElementById("find");
-    const list = document.getElementById("found");
-    const hints = document.getElementById("hints");
-    const state = { isAsked: false, chosen: -1 };
-
-    const cutText = (text, words) => {
-        const found = Math.max(0, text.toLowerCase().indexOf(words[0]));
-        const start = found < 60 ? 0 : text.lastIndexOf(" ", found - 30) + 1;
-
-        return (start ? "… " : "") + text.slice(start, start + LETTERS_SHOWN);
+(function () {
+    var indexAddress = document.currentScript.dataset.index;
+    var rootAddress = document.currentScript.dataset.up;
+    var lettersShown = 150;
+    var box = document.getElementById('site-search');
+    var openButton = document.querySelector('.search-button');
+    var input = document.getElementById('find');
+    var answers = document.getElementById('found');
+    var hints = document.getElementById('hints');
+    var state = { isAsked : false, chosen : -1 };
+    /** Where to start, so that the first word stands in what is shown. */
+    function findCut(text, words) {
+        var found = Math.max(0, text.toLowerCase().indexOf(words[0]));
+        return found < 60 ? 0 : text.lastIndexOf(' ', found - 30) + 1;
     };
-
-    const makeElement = (tag, text) => {
-        const element = document.createElement(tag);
+    function cutText(text, words) {
+        var start = findCut(text, words);
+        return (start ? '… ' : '') + text.slice(start, start + lettersShown);
+    };
+    function makeElement(tag, text) {
+        var element = document.createElement(tag);
         element.textContent = text;
-
         return element;
     };
-
-    const makeItem = (row, words) => {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-
+    function makeItem(row, words) {
+        var item = document.createElement('li');
+        var link = document.createElement('a');
         link.href = rootAddress + row.link;
-        link.append(
-            makeElement(row.kind === "call" ? "code" : "b", row.title),
-            makeElement("i", row.page),
-            makeElement("span", cutText(row.text, words)),
-        );
-
+        link.append(makeElement(row.kind === 'call' ? 'code' : 'b', row.title), makeElement('i', row.page), makeElement('span', cutText(row.text, words)));
         item.append(link);
-
         return item;
     };
-
-    const makeEmptyItem = (query) => {
-        const item = makeElement("li", `Nothing on this site has “${query}”.`);
-        item.className = "none";
-
+    function makeEmptyItem(query) {
+        var item = makeElement('li', 'Nothing on this site has “' + query + '”.');
+        item.className = 'none';
         return item;
     };
-
-    const showAnswers = () => {
-        const query = input.value.trim();
-        const words = searchIndex.pickWords(query);
-        const rows = words.length ? searchIndex.findRows(query, words) : [];
-        const items = rows.map((row) => makeItem(row, words));
-
-        if (words.length && !rows.length && searchIndex.isLoaded()) {
-            items.push(makeEmptyItem(query));
-        }
-
+    function listItems(query, words) {
+        var rows = words.length ? searchIndex.findRows(query, words) : [];
+        return words.length && !rows.length && searchIndex.isLoaded() ? [makeEmptyItem(query)] : rows.map(function (row) {
+            return makeItem(row, words);
+        });
+    };
+    function showAnswers() {
+        var query = input.value.trim();
+        var words = searchIndex.pickWords(query);
+        var items = listItems(query, words);
         state.chosen = -1;
         hints.hidden = words.length > 0;
-
-        list.replaceChildren(...items);
-        list.scrollTop = 0;
+        answers.innerHTML = '';
+        items.forEach(function (item) {
+            return answers.append(item);
+        });
+        return answers.scrollTop = 0;
     };
-
-    const chooseAnswer = (step) => {
-        const links = [...list.querySelectorAll("a")];
-
-        if (!links.length) {
-            return;
-        }
-
-        links[state.chosen]?.classList.remove("on");
-        state.chosen = (state.chosen + step + links.length) % links.length;
-
-        links[state.chosen].classList.add("on");
-        links[state.chosen].scrollIntoView({ block: "nearest" });
+    function markLink(link) {
+        link.classList.add('on');
+        return link.scrollIntoView({ block : 'nearest' });
     };
-
-    const followAnswer = () => {
-        const link = list.querySelectorAll("a")[Math.max(state.chosen, 0)];
-
+    function chooseAnswer(step) {
+        var links = Array.from(answers.querySelectorAll('a'));
+        var count = links.length;
+        var oldLink = links[state.chosen];
+        if (oldLink) {
+            oldLink.classList.remove('on');
+        };
+        if (count) {
+            state.chosen = (state.chosen + step + count) % count;
+            return markLink(links[state.chosen]);
+        };
+    };
+    function followAnswer() {
+        var link = Array.from(answers.querySelectorAll('a'))[Math.max(state.chosen, 0)];
         if (link) {
             box.close();
-            location.href = link.href;
-        }
+            return location.href = link.href;
+        };
     };
-
-    const openBox = () => {
+    function openBox() {
         if (!state.isAsked) {
             state.isAsked = true;
             searchIndex.loadRows(indexAddress, showAnswers);
-        }
-
+        };
         box.showModal();
-        input.select();
+        return input.select();
     };
-
-    const KEYS = {
-        ArrowDown: () => chooseAnswer(1),
-        ArrowUp: () => chooseAnswer(-1),
-        Enter: followAnswer,
+    function findKeyAction(key) {
+        switch (key) {
+        case 'ArrowDown':
+            return function () {
+                return chooseAnswer(1);
+            };
+        case 'ArrowUp':
+            return function () {
+                return chooseAnswer(-1);
+            };
+        case 'Enter':
+            return followAnswer;
+        default:
+            return null;
+        };
     };
-
-    const handleKey = (event) => {
-        if (KEYS[event.key]) {
+    function handleKey(event) {
+        var action = findKeyAction(event.key);
+        if (action) {
             event.preventDefault();
-            KEYS[event.key]();
-        }
+            return action();
+        };
     };
-
-    const isTyping = () => document.activeElement.matches("input, textarea, select");
-
-    const handleShortcut = (event) => {
-        const isSlash = event.key === "/" && !isTyping();
-        const isControlK = event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey);
-
-        if ((isSlash || isControlK) && !box.open) {
+    function isTyping() {
+        return document.activeElement.matches('input, textarea, select');
+    };
+    function isShortcut(event) {
+        return event.key === '/' && !isTyping() || event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
+    };
+    function handleShortcut(event) {
+        if (isShortcut(event) && !box.open) {
             event.preventDefault();
-            openBox();
-        }
+            return openBox();
+        };
     };
-
-    const handleClick = (event) => {
-        if (event.target === box || event.target.closest("#found a, .close")) {
-            box.close();
-        }
+    function handleClick(event) {
+        return event.target === box || event.target.closest('#found a, .close') ? box.close() : null;
     };
-
-    const useHint = (event) => {
-        const hint = event.target.closest("button");
-
+    function useHint(event) {
+        var hint = event.target.closest('button');
         if (hint) {
             input.value = hint.textContent;
             input.focus();
-
-            showAnswers();
-        }
+            return showAnswers();
+        };
     };
-
-    openButton.addEventListener("click", openBox);
-    input.addEventListener("input", showAnswers);
-    input.addEventListener("keydown", handleKey);
-    box.addEventListener("click", handleClick);
-    hints.addEventListener("click", useHint);
-    document.addEventListener("keydown", handleShortcut);
+    openButton.addEventListener('click', openBox);
+    input.addEventListener('input', showAnswers);
+    input.addEventListener('keydown', handleKey);
+    box.addEventListener('click', handleClick);
+    hints.addEventListener('click', useHint);
+    return document.addEventListener('keydown', handleShortcut);
 })();

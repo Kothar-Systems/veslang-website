@@ -18,7 +18,7 @@ A build that can't reach its level stops. Start at `Flow` while the program take
 
 At `Timing`, a program for the STM32F405 with a `deadline` needs the line `costs = STM32F405` in `build.ves`. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.
 
-The build can't always follow a rule that holds an `or`, so it refuses some programs that are right. Split the test into a `when` with a row for each side, and it can.
+A rule that holds an `or` needs the same test in front of the call, word for word. Say it another way, and the build refuses a call that is right. A `when` with a row for each side builds too.
 
 ## What happens below a level
 
@@ -85,7 +85,7 @@ The cycle count adds the longest time of each instruction on the longest path. `
 
 ```text
 Memory
-     3544 of 1048576 bytes of flash for code, constants and first values
+     3536 of 1048576 bytes of flash for code, constants and first values
       256 of 114688 bytes of sram for values
 
 Stack at its worst
@@ -102,10 +102,10 @@ Then come all functions, the largest first. These are some of them:
 
 | Function | Bytes | Stack | Cycles |
 |---|---|---|---|
-| `Receiver on start` | 494 | 144 | 4564, untested |
+| `Receiver on start` | 494 | 144 | 4558, untested |
 | the schedule | 462 | 256 | unknown |
 | `Receiver on dma half receive` | 232 | 52 | 4335, untested |
 | `Bare::count_tick` | 212 | 8 | 372, untested |
 | `Faults::may_restart` | 126 | 32 | 222, proven |
 
-`untested` means that the function reaches a device, and no manual gives the time of that. `unknown` means that the build can't tell. The report also lists each `validate` and `declassify` and each release the build added.
+`untested` means that the function reaches a device, and no manual gives the time of that. `unknown` means that the build can't tell. The report also lists each `validate` and `declassify`, each release the build added, and each `clamp` that can lose a value, with the values it loses.

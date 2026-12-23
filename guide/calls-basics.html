@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -94,7 +94,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
-<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details open><summary>Every call</summary>
 <ul><li><a href="calls-basics.html" aria-current="page">Basic calls</a>
@@ -103,7 +104,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
-<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
 <details><summary>Build</summary>
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
@@ -259,11 +261,11 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln"><span class="op">}</span>
 </span></code></dt><dd>A part of a text: count bytes from the place first on.</dd></div><div id="pattern-lost"><dt><code><span class="ln">lost<span class="op">:</span> <span class="type">State</span> <span class="op">=</span> <span class="num">0</span>
 </span></code></dt></div><div id="pattern-make"><dt><code><span class="ln"><span class="fn">make</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Table</span><span class="op">&lt;</span>cells<span class="op">&gt;</span> <span class="mark">?</span> <span class="fn">is_pattern</span><span class="op">(</span>pattern<span class="op">)</span> <span class="kw">and</span> <span class="fn">has_room</span><span class="op">(</span>pattern<span class="op">,</span> cells<span class="op">)</span>
-</span></code></dt><dd>Makes the table of a pattern. count_cells gives the size that it needs.</dd></div><div id="pattern-is-pattern"><dt><code><span class="ln"><span class="fn">is_pattern</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
+</span></code></dt><dd>Makes the table of a pattern. When the build stops here, find_fault gives the number of the wrong letter, and count_cells the size that the table needs.</dd></div><div id="pattern-is-pattern"><dt><code><span class="ln"><span class="fn">is_pattern</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
 </span></code></dt></div><div id="pattern-find-fault"><dt><code><span class="ln"><span class="fn">find_fault</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span>
 </span></code></dt><dd>Gives the number of the first letter that is wrong in a pattern, or 0 for a right one.</dd></div><div id="pattern-has-room"><dt><code><span class="ln"><span class="fn">has_room</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">,</span> cells<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
 </span></code></dt></div><div id="pattern-count-cells"><dt><code><span class="ln"><span class="fn">count_cells</span><span class="op">(</span>pattern<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">256</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span>
-</span></code></dt><dd>Gives a number that no table has for a pattern with too many states.</dd></div><div id="pattern-follow"><dt><code><span class="ln"><span class="fn">follow</span><span class="op">(</span>table<span class="op">:</span> <span class="type">Table</span><span class="op">&lt;</span>cells<span class="op">&gt;</span><span class="op">,</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> byte<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span>
+</span></code></dt><dd>Gives 65,535 for a pattern with too many states. No table is that large, so the build stops with “size is outside Size”.</dd></div><div id="pattern-follow"><dt><code><span class="ln"><span class="fn">follow</span><span class="op">(</span>table<span class="op">:</span> <span class="type">Table</span><span class="op">&lt;</span>cells<span class="op">&gt;</span><span class="op">,</span> state<span class="op">:</span> <span class="type">State</span><span class="op">,</span> byte<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">State</span>
 </span></code></dt><dd>Gives the state behind one more byte.</dd></div><div id="pattern-is-fitting"><dt><code><span class="ln"><span class="fn">is_fitting</span><span class="op">(</span>state<span class="op">:</span> <span class="type">State</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
 </span></code></dt><dd>Tells whether the bytes so far have the form of the pattern.</dd></div><div id="pattern-fits"><dt><code><span class="ln"><span class="fn">fits</span><span class="op">(</span>table<span class="op">:</span> <span class="type">Table</span><span class="op">&lt;</span>cells<span class="op">&gt;</span><span class="op">,</span> <span class="type">text</span><span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65_535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
 </span></code></dt><dd>Tells whether a whole text has the form of the pattern.</dd></div><div id="pattern-measure"><dt><code><span class="ln"><span class="fn">measure</span><span class="op">(</span>table<span class="op">:</span> <span class="type">Table</span><span class="op">&lt;</span>cells<span class="op">&gt;</span><span class="op">,</span> <span class="type">text</span><span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65_535</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">usize</span><span class="op">&gt;</span>
@@ -276,12 +278,12 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </nav>
 </main>
 </div>
-<script src="../web/scripts/menu.js?v=564e2da2" defer></script>
-<script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=8269afe8" data-up="../" defer></script>
-<script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
-<script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
-<script src="../web/scripts/copy.js?v=d81d5815" defer></script>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

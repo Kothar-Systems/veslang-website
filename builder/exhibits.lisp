@@ -12,7 +12,8 @@
   (:import-from #:ves-website/builder/tabs #:make-tab)
   (:import-from #:ves-website/builder/texts #:join-lines #:split-at-first)
   (:import-from #:ves-website/builder/tool-output #:make-tool-lines)
-  (:export #:make-exhibit #:read-report #:show-machine-code #:show-mistake #:show-program))
+  (:export #:count-code-bytes #:make-exhibit #:read-report #:show-machine-code #:show-mistake
+           #:show-program))
 
 (in-package #:ves-website/builder/exhibits)
 
@@ -49,6 +50,9 @@
   (let ((instructions (field (find-tool-result case-name kind) "machine")))
     (element "pre" '(:class "machine")
              (element "code" nil (highlight (join-lines instructions) "asm")))))
+
+(defun count-code-bytes (case-name kind)
+  (format-count (field (find-tool-result case-name kind) "bytes")))
 
 (defun read-report (case-name fact)
   "A number that the build worked out for a program, such as its stack in bytes."

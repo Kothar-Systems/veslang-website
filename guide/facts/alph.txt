@@ -13,32 +13,3 @@ builds
 use Alph::Cluster
 
 check Cluster::count_bytes(8, 4) > 0
-
-=== Let one of them in, and the build stops.
-stops V1703
-use Alph::Router
-
-inside: u8 = 0
-
-outside: u8 = 1
-
-rules(wish: Router::Wish) = Router::Verdict {
-    when (wish.from_side, wish.to_port) {
-        (^inside, _) -> Pass
-        (^outside, 22) -> Pass
-        _ -> Ignore
-    }
-}
-
-from_outside(port: u16) = Router::Wish {
-    Router::Wish {
-        from_side = outside,
-        to_side = inside,
-        protocol = 6,
-        from = [0, 0, 0, 0],
-        to = [0, 0, 0, 0],
-        to_port = port,
-    }
-}
-
-check for every port: u16 { rules(from_outside(port)) != Pass }

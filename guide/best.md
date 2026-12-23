@@ -99,7 +99,7 @@ plan: [Plan::Duty<3>; 3] = [
 check Plan::find_worst_load(plan, 3, 1) <= 100
 ```
 
-At 50 percent it builds. You can cut the power to a board on the [Ecosystem](../ecosystem.html#alph) page, and [Alph](alph.html) has the rest.
+At 50 percent it builds. You can cut the power to a board on the [Ecosystem](../ecosystem.html#alph) page, and [Boards that work together](alph.html) has the rest.
 
 ## Commands that run once
 

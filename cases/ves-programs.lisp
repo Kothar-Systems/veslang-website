@@ -6,7 +6,7 @@
   (:import-from #:ves-website/builder/files #:read-text)
   (:import-from #:ves-website/builder/json #:make-object)
   (:import-from #:ves-website/builder/texts #:holds #:split-lines)
-  (:import-from #:ves-website/cases/machine-code #:read-machine-code)
+  (:import-from #:ves-website/cases/machine-code #:read-loop-code)
   (:import-from #:ves-website/tools/commands #:run-command #:run-or-stop)
   (:import-from #:ves-website/tools/ves-projects
                 #:*linux-build* #:find-compiler #:run-project #:write-project)
@@ -57,8 +57,10 @@
   (let ((name (pathname-name source))
         (text (read-text source)))
     (when (string= name "instructions")
-      (setf (gethash "machine" record)
-            (read-machine-code (merge-pathnames "build/program" folder) "rbit" "b.n")))
+      (multiple-value-bind (lines size)
+          (read-loop-code (merge-pathnames "build/program" folder) "smlad")
+        (setf (gethash "machine" record) lines
+              (gethash "bytes" record) size)))
 
     (when (and (string= name "fix") (holds "Linux::exit" text))
       (setf (gethash "output" record)

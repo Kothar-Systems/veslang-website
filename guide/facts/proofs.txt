@@ -12,26 +12,36 @@ level_of(raw: u8) = u8 ! 0..100 {
 } $ {
     public
 }
-=== The build can't always follow a rule that holds an `or`, so it refuses some programs that are right.
-stops V0410
-is_known(first: u8, second: u8) = bool -> first == 3 or second == 3
-
-take_known(first: u8, second: u8) = u8 ? is_known(first, second) -> first ^ second
+=== A rule that holds an `or` needs the same test in front of the call, word for word.
+builds
+take_known(first: u8, second: u8) = u8 ? first == 3 or second == 3 -> first ^ second
 
 try_both(first: u8, second: u8) = u8 {
-    when is_known(first, second) {
+    when first == 3 or second == 3 {
         true -> take_known(first, second)
         false -> 0
     }
 }
-=== Split the test into a `when` with a row for each side, and it can.
+=== Say it another way, and the build refuses a call that is right.
+stops V0410
+take_known(first: u8, second: u8) = u8 ? first == 3 or second == 3 -> first ^ second
+
+try_both(first: u8, second: u8) = u8 {
+    when second == 3 or first == 3 {
+        true -> take_known(first, second)
+        false -> 0
+    }
+}
+=== A `when` with a row for each side builds too.
 builds
-share(one: u8, two: u8) = u8 {
-    when one {
-        0 -> when two {
-            0 -> 0
-            _ -> 100 / two
+take_known(first: u8, second: u8) = u8 ? first == 3 or second == 3 -> first ^ second
+
+try_both(first: u8, second: u8) = u8 {
+    when first {
+        3 -> take_known(first, second)
+        _ -> when second {
+            3 -> take_known(first, second)
+            _ -> 0
         }
-        _ -> 100 / one
     }
 }

@@ -76,7 +76,7 @@ core_type = [ module_path "::" ] TypeName [ "<" type_arg { "," type_arg } ">" ] 
           | "bool" | "text" | "addr" | "none" | "never" | splice
 number_type = "u8" | "u16" | "u32" | "u64" | "usize" | "i8" | "i16" | "i32" | "i64" | "isize"
             | "f32" | "f64" | "fixed32" | "fraction16" | "fraction32" | "vector3"
-type_arg = Type | integer | quantity | name | unit_expr
+type_arg = path | Type | integer | quantity | name | unit_expr
 length = integer | name
 unit_expr = name { "per" name }
 ```

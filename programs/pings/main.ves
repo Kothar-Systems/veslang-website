@@ -1,0 +1,83 @@
+use Net::Card::VirtIO
+use Net::Ethernet
+use Net::IP
+
+network_card: VirtIO::Registers at 0x1000_1000
+
+own_address: IP::Address = [10, 0, 2, 15]
+
+type Network: record {
+    driver: VirtIO::Driver
+    port: Ethernet::Port<8>
+    host: IP::Host
+}
+
+var network_memory: Network $ {
+    zeroed
+}
+
+reactor Main {
+    owns card: VirtIO::Registers = network_card
+    owns memory: Region = packets
+    owns network: Network = network_memory
+    var ready: Maybe<VirtIO::Ready> = Nothing
+
+    on start {
+        ready = VirtIO::start(network.driver, card, memory)
+        Ethernet::open(network.port, VirtIO::read_name(card), own_address)
+        IP::open(network.host, own_address)
+    }
+
+    on every 1ms {
+        when ready {
+            Some(running) -> take_frame(running, network, card, memory)
+            Nothing -> none
+        }
+    }
+}
+
+take_frame(
+    running: VirtIO::Ready,
+    change network: Network,
+    change card: VirtIO::Registers,
+    change memory: Region,
+) = none {
+    var front: Ethernet::Front = map(0..13, (_) -> 0)
+    var packet: Bounded<u8, 1500> = Bounded()
+
+    when VirtIO::receive(running, network.driver, card, memory, front, packet) {
+        true -> none
+        false -> ret
+    }
+
+    now = wrap(Bare::time_now() / 1_000_000, u32)
+    var back: Ethernet::Front = front
+    var answer: Bounded<u8, 28> = Bounded()
+
+    when Ethernet::receive(network.port, front, packet, now, back, answer) {
+        NoNews -> none
+        Answer -> {
+            _ = VirtIO::send(running, network.driver, card, memory, back, answer)
+        }
+        Packet -> answer_ping(running, network, card, memory, front, packet)
+    }
+}
+
+answer_ping(
+    running: VirtIO::Ready,
+    change network: Network,
+    change card: VirtIO::Registers,
+    change memory: Region,
+    front: Ethernet::Front,
+    packet: Bounded<u8, 1500>,
+) = none {
+    var answer: Bounded<u8, 1500> = Bounded()
+
+    when IP::receive(network.host, packet, answer) {
+        Answer -> {
+            back = Ethernet::make_answer_front(network.port, front)
+            _ = VirtIO::send(running, network.driver, card, memory, back, answer)
+        }
+        _ -> none
+    }
+}

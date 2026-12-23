@@ -94,9 +94,9 @@
    "does": "A number in a range, a shuffle, a normal draw, and keys"
   },
   "Net": {
-   "link": "alph.html",
+   "link": "network.html",
    "was": "`Link` between two boards, `Cluster` of several, `Command`, `Once`, `Parcel`, `Frame`, `MQTT`, `TCP`",
-   "does": "Links between boards, TCP, web pages, MQTT, a router with a firewall, commands that run once, and work shared by up to 8 boards"
+   "does": "Network cards, IP, TCP and UDP, addresses, names, the time of day, and a router with a firewall"
   },
   "Crypto": {
    "link": "crypto.html",
@@ -186,6 +186,24 @@
    }
   ],
   "Suites": [
+   {
+    "name": "Link",
+    "does": "Carries messages between two boards, once each and in order, sealed if you want",
+    "link": "alph.html#two-boards",
+    "functions": ""
+   },
+   {
+    "name": "Alph",
+    "does": "Work shared by up to 8 boards, commands that run once, and restarts in the right order",
+    "link": "alph.html#work-shared-between-boards",
+    "functions": ""
+   },
+   {
+    "name": "MQTT HTTP TLS",
+    "does": "Talk to a broker, serve or ask for web pages, and ask a server over a sealed connection",
+    "link": "",
+    "functions": ""
+   },
    {
     "name": "Signal",
     "does": "Levels, edges, filters, tones and spectra out of the samples of a converter",

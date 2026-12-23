@@ -1,29 +1,22 @@
-/* Folds the groups on a narrow screen and opens the one a link points into. */
-
-(() => {
-    const narrow = matchMedia("(max-width: 640px)");
-    const groups = [...document.querySelectorAll(".group")];
-
-    const openLinkedGroup = () => {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        const group = target?.closest(".group");
-
+(function () {
+    var narrow = matchMedia('(max-width: 640px)');
+    var groups = Array.from(document.querySelectorAll('.group'));
+    function openLinkedGroup() {
+        var name = decodeURIComponent(location.hash.slice(1));
+        var target = document.getElementById(name);
+        var group = target && target.closest('.group');
         if (group) {
             group.open = true;
-            target.scrollIntoView();
-        }
+            return target.scrollIntoView();
+        };
     };
-
-    const foldGroups = () => {
-        for (const group of groups) {
-            group.open = !narrow.matches;
-        }
-
-        openLinkedGroup();
+    function foldGroups() {
+        groups.forEach(function (group) {
+            return group.open = !narrow.matches;
+        });
+        return openLinkedGroup();
     };
-
-    narrow.addEventListener("change", foldGroups);
-    addEventListener("hashchange", openLinkedGroup);
-
-    foldGroups();
+    narrow.addEventListener('change', foldGroups);
+    window.addEventListener('hashchange', openLinkedGroup);
+    return foldGroups();
 })();

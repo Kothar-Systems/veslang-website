@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=d6de2f66">
+<link rel="stylesheet" href="web/style.css?v=79a5a1cb">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -385,13 +385,13 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 
 <section class="room first" id="knows">
 <div class="wrap">
-<div class="intro">
+<div class="intro five-three">
 <h2>What the build knows</h2>
 <p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
 runs. Pick a tab to break the program.</p>
 </div>
-<div class="knows">
-<div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">50 µs</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+<div class="five-three">
+<div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">Too slow</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
@@ -447,7 +447,7 @@ runs. Pick a tab to break the program.</p>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 can be anything from 0 to 1099, from a difference on line 11.</span><span class="tl">The result of find_power is a Power, which goes from 0 to 1000.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
+</span></code></pre><div class="said"><b>It won’t build. 1,099 is more than full power.</b><pre><code><span class="tl bad">error[V0501]: gap - 200 may not fit in Power</span><span class="tl">gap - 200 can be anything from 0 to 1099, from a difference on line 7.</span><span class="tl">The result of find_power is a Power, which goes from 0 to 1000.</span></code></pre></div></figure></div><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
 </span><span class="ln"><span class="kw">type</span> <span class="type">Power</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">1000</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">find_power</span><span class="op">(</span>gap<span class="op">:</span> <span class="type">Millimetres</span><span class="op">)</span> <span class="op">=</span> <span class="type">Power</span> <span class="op">{</span>
@@ -539,7 +539,7 @@ runs. Pick a tab to break the program.</p>
 <div><dt>20 ms</dt><dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd></div>
 <div><dt>1,229</dt><dd>cycles at most from a new distance to the wheels, by the build’s own count. We
 haven’t timed it on a chip.</dd></div>
-<div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,636 bytes of flash.</dd></div>
+<div><dt>144</dt><dd>bytes of stack at the worst moment, and 1,628 bytes of flash.</dd></div>
 </dl>
 </div>
 </div>
@@ -547,7 +547,7 @@ haven’t timed it on a chip.</dd></div>
 
 <section class="room" id="language">
 <div class="wrap">
-<div class="intro">
+<div class="intro five-three">
 <h2>The language</h2>
 <p>You branch on <a href="guide/branching.html">patterns</a>, a <a href="guide/registers.html">register</a> is a type, and
 an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
@@ -628,52 +628,46 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </dl>
 </div>
 <div class="pane pair beside">
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">find_first_fault</span><span class="op">(</span>flags<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">clz</span><span class="op">(</span><span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>flags<span class="op">)</span><span class="op">)</span>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">SamplePair</span><span class="op">:</span> <span class="type">u32</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">limit_torque</span><span class="op">(</span>torque<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">ssat</span><span class="op">(</span>torque<span class="op">,</span> <span class="num">12</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">weigh_samples</span><span class="op">(</span>samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> weights<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>sample<span class="op">,</span> weight<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>samples<span class="op">,</span> weights<span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> total<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        <span class="type">Arm</span><span class="op">::</span><span class="fn">smlad</span><span class="op">(</span>sample<span class="op">,</span> weight<span class="op">,</span> total<span class="op">)</span>
-</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="fn">multiply_pairs</span><span class="op">(</span>left<span class="op">:</span> <span class="op">[</span><span class="type">SamplePair</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> right<span class="op">:</span> <span class="op">[</span><span class="type">SamplePair</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">reduce</span><span class="op">(</span><span class="fn">zip</span><span class="op">(</span>left<span class="op">,</span> right<span class="op">)</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="op">(</span>sum<span class="op">,</span> <span class="op">(</span>one<span class="op">,</span> other<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">smlad</span><span class="op">(</span>one<span class="op">,</span> other<span class="op">,</span> sum<span class="op">)</span><span class="op">)</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln">taps<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">(</span>place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span> <span class="op">*%</span> <span class="num">0x0001_0002</span><span class="op">)</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln">weights<span class="op">:</span> <span class="op">[</span><span class="type">SamplePair</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">(</span>place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span> <span class="op">*%</span> <span class="num">65_538</span><span class="op">)</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">region</span> flash
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">reactor</span> <span class="type">Joint</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> flags<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">SamplePair</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> torque<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> <span class="num">0</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">var</span> samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">16</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> place <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 8">        flags <span class="op">=</span> flags <span class="op">+%</span> <span class="fn">find_first_fault</span><span class="op">(</span>flags<span class="op">)</span>
-</span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">weigh_samples</span><span class="op">(</span>samples<span class="op">,</span> taps<span class="op">)</span><span class="op">)</span>
-</span><span class="ln" style="--in: 8">        samples<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> flags
+</span><span class="ln" style="--in: 8">        torque <span class="op">=</span> <span class="fn">limit_torque</span><span class="op">(</span><span class="fn">multiply_pairs</span><span class="op">(</span>samples<span class="op">,</span> weights<span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <dl class="slips">
 <dt>What the chip gets for <code class="s">on every 1ms</code></dt>
-<dd><pre class="machine"><code><span class="ln"><span class="kw">rbit</span>   <span class="type">r1</span>, <span class="type">r0</span>
-</span><span class="ln"><span class="kw">clz</span>    <span class="type">r1</span>, <span class="type">r1</span>
-</span><span class="ln"><span class="kw">adds</span>   <span class="type">r0</span>, <span class="type">r0</span>, <span class="type">r1</span>
+<dd><pre class="machine"><code><span class="ln"><span class="kw">movs</span>   <span class="type">r0</span>, <span class="num">#0</span>
 </span><span class="ln"><span class="kw">movs</span>   <span class="type">r1</span>, <span class="num">#0</span>
-</span><span class="ln"><span class="kw">movs</span>   <span class="type">r2</span>, <span class="num">#0</span>
 </span><span class="ln"><span class="fn">loop</span>:
-</span><span class="ln"><span class="kw">lsls</span>   <span class="type">r3</span>, <span class="type">r2</span>, <span class="num">#2</span>
-</span><span class="ln"><span class="kw">ldr</span>    sl, [<span class="type">r7</span>, <span class="type">r3</span>]
-</span><span class="ln"><span class="kw">ldr</span>    <span class="type">r3</span>, [<span class="type">r8</span>, <span class="type">r3</span>]
-</span><span class="ln"><span class="kw">smlad</span>  <span class="type">r1</span>, sl, <span class="type">r3</span>, <span class="type">r1</span>
-</span><span class="ln"><span class="kw">adds</span>   <span class="type">r2</span>, <span class="type">r2</span>, <span class="num">#1</span>
-</span><span class="ln"><span class="kw">cmp</span>    <span class="type">r2</span>, <span class="num">#16</span>
+</span><span class="ln"><span class="kw">lsls</span>   <span class="type">r2</span>, <span class="type">r1</span>, <span class="num">#2</span>
+</span><span class="ln"><span class="kw">ldr</span>    <span class="type">r3</span>, [<span class="type">r7</span>, <span class="type">r2</span>]
+</span><span class="ln"><span class="kw">ldr</span>    <span class="type">r2</span>, [<span class="type">r8</span>, <span class="type">r2</span>]
+</span><span class="ln"><span class="kw">smlad</span>  <span class="type">r0</span>, <span class="type">r3</span>, <span class="type">r2</span>, <span class="type">r0</span>
+</span><span class="ln"><span class="kw">adds</span>   <span class="type">r1</span>, <span class="type">r1</span>, <span class="num">#1</span>
+</span><span class="ln"><span class="kw">cmp</span>    <span class="type">r1</span>, <span class="num">#16</span>
 </span><span class="ln"><span class="kw">bcc</span>    loop
-</span><span class="ln"><span class="kw">ssat</span>   <span class="type">r1</span>, <span class="num">#12</span>, <span class="type">r1</span>
-</span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r7</span>, <span class="num">#0</span>]
-</span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r6</span>, <span class="num">#0</span>]
-</span><span class="ln"><span class="kw">str</span>    <span class="type">r1</span>, [<span class="type">r9</span>]
-</span></code></pre></dd>
+</span><span class="ln"><span class="kw">b</span>      end
+</span><span class="ln"><span class="fn">end</span>:
+</span><span class="ln"><span class="kw">ssat</span>   <span class="type">r0</span>, <span class="num">#12</span>, <span class="type">r0</span>
+</span><span class="ln"><span class="kw">str</span>    <span class="type">r0</span>, [<span class="type">r9</span>]
+</span></code></pre>
+<p>32 bytes. The addresses in <code class="s">r7</code>, <code class="s">r8</code> and <code class="s">r9</code> are set
+once, when the board starts.</p></dd>
 </dl>
 </div>
 </div>
@@ -705,7 +699,7 @@ Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p></
 
 <section class="room" id="state">
 <div class="wrap">
-<div class="intro">
+<div class="intro over-thirds">
 <h2>Where it’s at</h2>
 <p><a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. <a href="works.html">What works</a> has every
 part and how we checked it, and you can <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">ask us on GitHub</a>.</p>
@@ -765,17 +759,17 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </section>
 
 </main>
-<script src="web/scripts/menu.js?v=564e2da2" defer></script>
-<script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=d017bbf0" data-index="web/scripts/search_data.js?v=8269afe8" data-up="" defer></script>
-<script src="web/scripts/motion.js?v=e829f870" defer></script>
-<script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
-<script src="web/scripts/stars.js?v=9c48cad7" defer></script>
-<script src="web/scripts/globe.js?v=a545cd0e" defer></script>
-<script src="web/scripts/films.js?v=ad657ad6" defer></script>
-<script src="web/scripts/scenes.js?v=6db8aa21" defer></script>
-<script src="web/scripts/readings.js?v=38454a2b" defer></script>
-<script src="web/scripts/renew.js?v=d4ede6c0" defer></script>
+<script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=1d1f8638" data-up="" defer></script>
+<script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
+<script src="web/scripts/webgl.js?v=95b8bb60" defer></script>
+<script src="web/scripts/stars.js?v=44045fd8" defer></script>
+<script src="web/scripts/globe.js?v=4aef7697" defer></script>
+<script src="web/scripts/films.js?v=3fdf24bf" defer></script>
+<script src="web/scripts/scenes.js?v=93b27416" defer></script>
+<script src="web/scripts/readings.js?v=e329e509" defer></script>
+<script src="web/scripts/renew.js?v=51a6c7a5" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

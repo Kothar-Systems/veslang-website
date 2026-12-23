@@ -1,0 +1,179 @@
+;; Every left edge on the page sits on a multiple of --quarter.
+(":root"
+ :color-scheme dark
+ :--ground "#07080a"
+ :--panel "#101318"
+ :--raise "#1b2028"
+ :--line "#39414d"
+ :--edge "#5a6473"
+ :--ink "#eef0f4"
+ :--soft "#cfd5dd"
+ :--dim "#b3bbc6"
+ :--blue "#adc1f7"
+ :--sand "#e3d2a8"
+ :--red "#ffa198"
+ :--gap 2rem
+ :--page "min(80rem, 100vw - 5rem)"
+ :--quarter "calc((var(--page) + var(--gap)) / 4)"
+ :--half "calc(var(--quarter) * 2)"
+ :--bar 4.5rem
+ :--serif
+  "'Geist Serif',"
+  "'Fitted Times',"
+  "'Fitted Noto Serif',"
+  "Times,"
+  "serif"
+ :--small "'Roboto', 'Fitted Arial', system-ui, sans-serif"
+ :--mono "'IBM Plex Mono', ui-monospace, Consolas, Menlo, monospace")
+
+("*"
+ :box-sizing border-box)
+
+("::selection"
+ :background (var --blue)
+ :color (var --ground))
+
+;; Grows with the window, so the page looks the same at any zoom. A low window holds it back.
+(html
+ :font-size "max(100%, min(100% + (100vw - 1350px) * 0.0075, 127%), min(1.056vw, 2.13vh))"
+ :background (var --ground)
+ :scroll-padding-top "calc(var(--bar) + 1.5rem)"
+ :-webkit-text-size-adjust 100%)
+
+(body
+ :margin 0
+ :background (var --ground)
+ :color (var --ink)
+ :font 1.25rem/1.5 (var --serif)
+ :font-synthesis none
+ :-webkit-font-smoothing antialiased
+ :-webkit-tap-highlight-color "rgb(173 193 247 / 24%)"
+ :touch-action manipulation)
+
+;; In a stretched list a link would answer far from its words.
+((:or "nav a" "li > a" "dt > a" "h3 > a")
+ :width fit-content)
+
+((:or button summary label nav .tab)
+ :user-select none)
+
+(a
+ :color inherit
+ :text-decoration-color (var --blue)
+ :text-decoration-thickness 1px
+ :text-underline-offset 0.22em)
+
+("a:hover"
+ :text-decoration-thickness 2px)
+
+(":focus-visible"
+ :outline 2px solid (var --blue)
+ :outline-offset 0.25rem
+ :border-radius 0.25rem)
+
+((:or img svg video)
+ :display block)
+
+((:or h1 h2 h3)
+ :margin 0
+ :font-weight 400
+ :text-wrap balance)
+
+(h1
+ :font-size "clamp(2.625rem, 5.6vw, 5rem)"
+ :line-height 1
+ :letter-spacing -0.028em)
+
+(h2
+ :font-size "clamp(2rem, 3.4vw, 3rem)"
+ :line-height 1.06
+ :letter-spacing -0.02em)
+
+(h3
+ :font-size 1.5rem
+ :line-height 1.25)
+
+((:or p ul ol dl)
+ :margin 0 0 1rem)
+
+((:or p dd li td)
+ :text-wrap pretty)
+
+((:or ul ol)
+ :padding-left 1.375rem)
+
+(li
+ :margin-bottom 0.4375rem)
+
+("li::marker"
+ :color (var --dim))
+
+((:or code pre)
+ :font-family (var --mono))
+
+(code
+ :font-size "max(0.82em, 0.875rem)")
+
+(.s
+ :white-space nowrap)
+
+("[hidden]"
+ :display none !important)
+
+(.wrap
+ :width (var --page)
+ :margin 0 auto)
+
+(.unseen
+ :position absolute
+ :width 1px
+ :height 1px
+ :overflow hidden
+ :clip-path "inset(50%)"
+ :white-space nowrap)
+
+(.skip
+ :position absolute
+ :left -100vw)
+
+(".skip:focus"
+ :left 1rem
+ :top 0.75rem
+ :z-index 30
+ :padding 0.5rem 0.875rem
+ :background (var --ink)
+ :color (var --ground))
+
+((:or ".top nav"
+      .foot
+      .button
+      .go
+      .back
+      ".tabs > label"
+      .tab
+      .side
+      th
+      figcaption
+      .said
+      .filters
+      ".turn span"
+      ".line span"
+      ".line b"
+      ".figures td.num"
+      "#index td"
+      "#count")
+ :font-family (var --small)
+ :font-size 1rem
+ :line-height 1.5)
+
+("tr:last-child > td"
+ :border-bottom 0)
+
+(:media "(max-width: 800px)"
+ (":root"
+  :--bar 4rem
+  :--page "calc(100vw - 2.5rem)"))
+
+(:media "(max-height: 420px)"
+ (":root"
+  :--bar 3.25rem))

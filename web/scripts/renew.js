@@ -1,20 +1,17 @@
-/* Loads the page again when one of its pictures is gone, since the tab then holds an older page. */
-
-(() => {
-    const MARK = "renewed";
-
-    const renewPage = async (event) => {
-        if (event.target.tagName !== "IMG" || sessionStorage.getItem(MARK)) {
-            return;
-        }
-
-        const answer = await fetch(location.href, { cache: "no-store" }).catch(() => null);
-
-        if (answer?.ok) {
-            sessionStorage.setItem(MARK, "yes");
-            location.reload();
-        }
+(function () {
+    var mark = 'renewed';
+    function reloadPage(answer) {
+        if (answer.ok) {
+            sessionStorage.setItem(mark, 'yes');
+            return location.reload();
+        };
     };
-
-    addEventListener("error", renewPage, true);
+    function renewPage(event) {
+        var isPicture = event.target.tagName === 'IMG';
+        var isRenewed = sessionStorage.getItem(mark);
+        return isPicture && !isRenewed ? fetch(location.href, { cache : 'no-store' }).then(reloadPage)['catch'](function () {
+            return null;
+        }) : null;
+    };
+    return window.addEventListener('error', renewPage, true);
 })();

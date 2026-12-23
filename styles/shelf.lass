@@ -1,0 +1,63 @@
+(".shelf > .jump"
+ :display flex
+ :flex-wrap wrap
+ :gap 0.625rem 2rem
+ :margin 0
+ :padding 0
+ :list-style none)
+
+(".shelf > .jump > li"
+ :font-size 1.1875rem)
+
+(".jump li"
+ :margin 0
+ :font-size 1.5rem
+ :line-height 1.25)
+
+(".jump span"
+ :display block
+ :margin-top 0.375rem
+ :color (var --dim)
+ :font 1rem/1.5 (var --small))
+
+(.shelf
+ :padding 4rem 0 8rem)
+
+(".shelf > .say"
+ :margin-top 1.25rem
+ :font-size 1.4375rem
+ :line-height 1.4)
+
+(".shelf section"
+ :margin-top 8rem)
+
+(".shelf .lede"
+ :max-width "calc(var(--quarter) * 3 - var(--gap))"
+ :margin-bottom 2.5rem)
+
+(".shelf .lede h2"
+ :margin 0 0 0.875rem)
+
+((:or ".shelf .lede p" ".shelf .split p")
+ :margin 0
+ :color (var --soft))
+
+(".shelf .lede p + p"
+ :margin-top 0.75rem)
+
+(".shelf .split"
+ :gap 1.5rem (var --gap)
+ :margin-top 4rem)
+
+(".shelf .split h3"
+ :margin 0 0 0.875rem)
+
+(".shelf .split p + p"
+ :margin-top 1rem)
+
+(:media "(max-width: 800px)"
+ (".shelf .lede"
+  :max-width none)
+
+ (".shelf section"
+  :margin-top 5.5rem))

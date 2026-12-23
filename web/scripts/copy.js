@@ -1,36 +1,33 @@
-/* A button on each listing that copies its text. */
-
-(() => {
-    if (!navigator.clipboard) {
-        return;
-    }
-
-    const readListing = (listing) => {
-        const lines = [...listing.querySelectorAll(":scope > pre .ln")];
-        const text = lines.map((line) => line.textContent.replace(/\n$/, "")).join("\n");
-
-        return `${text}\n`;
+(function () {
+    function readLineText(line) {
+        return line.textContent.replace(/\n$/, '');
     };
-
-    const confirmCopy = (button) => {
-        button.textContent = "Copied";
-        setTimeout(() => (button.textContent = "Copy"), 1500);
+    function readListing(listing) {
+        var lines = Array.from(listing.querySelectorAll(':scope > pre .ln'));
+        return lines.map(readLineText).join('\n') + '\n';
     };
-
-    const addButton = (listing) => {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "copy";
-        button.textContent = "Copy";
-
-        button.addEventListener("click", async () => {
-            await navigator.clipboard.writeText(readListing(listing));
-            confirmCopy(button);
+    function confirmCopy(button) {
+        button.textContent = 'Copied';
+        return setTimeout(function () {
+            return button.textContent = 'Copy';
+        }, 1500);
+    };
+    function copyListing(button, listing) {
+        return navigator.clipboard.writeText(readListing(listing)).then(function () {
+            return confirmCopy(button);
         });
-
-        listing.append(button);
     };
-
-    document.querySelectorAll("figure.code:not(.output)").forEach(addButton);
+    function addButton(listing) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.addEventListener('click', function () {
+            return copyListing(button, listing);
+        });
+        return listing.append(button);
+    };
+    return navigator.clipboard ? Array.from(document.querySelectorAll('figure.code:not(.output)')).forEach(function (listing) {
+        return addButton(listing);
+    }) : null;
 })();

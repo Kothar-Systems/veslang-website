@@ -1,94 +1,69 @@
-/* Runs the large numbers beside the scenes. */
-
-(() => {
-    const LARGEST_COUNT = 2147483647;
-    const SECONDS_OF_A_COUNT = 3;
-    const visibleReadings = new WeakSet();
-
-    const slowDown = (share) => 1 - (1 - Math.min(1, share)) ** 2.5;
-
-    /* Zeros in front keep a number as wide as its last value, so nothing beside it moves. */
-    const writeCount = (place, count, lastCount) => {
-        const digits = String(count).padStart(String(lastCount).length, "0");
-        const text = digits.replace(/\B(?=(\d{3})+$)/g, ",");
-        const zeros = document.createElement("i");
-
+(function () {
+    var largestCount = 2147483647;
+    var secondsOfACount = 3;
+    var visibleReadings = new WeakSet();
+    function slowDown(share) {
+        return 1 - Math.pow(1 - Math.min(1, share), 2.5);
+    };
+    /** Zeros in front keep a number as wide as its last value, so nothing beside it moves. */
+    function writeCount(place, count, lastCount) {
+        var width = String(lastCount).length;
+        var digits = String(count).padStart(width, '0');
+        var text = digits.replace(/\B(?=(\d{3})+$)/g, ',');
+        var zeros = document.createElement('i');
         zeros.textContent = count ? text.match(/^[0,]*/)[0] : text;
-        place.replaceChildren(zeros, text.slice(zeros.textContent.length));
+        return place.replaceChildren(zeros, text.slice(zeros.textContent.length));
     };
-
-    const writeTime = (place, seconds) => {
-        const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
-        const rest = String(seconds % 60).padStart(2, "0");
-
-        place.textContent = `${minutes}:${rest}`;
+    function writeTwoDigits(number) {
+        return String(number).padStart(2, '0');
     };
-
-    const countUpTo = (lastCount) => (place, seconds) => {
-        const count = Math.round(slowDown(seconds / SECONDS_OF_A_COUNT) * lastCount);
-
-        writeCount(place, count, lastCount);
-
-        return seconds < SECONDS_OF_A_COUNT;
+    function writeTime(place, seconds) {
+        return place.textContent = writeTwoDigits(Math.floor(seconds / 60)) + ':' + writeTwoDigits(seconds % 60);
     };
-
-    const runTicks = (place, seconds) => {
-        const moment = seconds % 9;
-        const isOver = moment > 6;
-        const count = Math.min(LARGEST_COUNT, Math.floor((moment / 5.6) ** 2.2 * LARGEST_COUNT));
-
-        writeCount(place, isOver ? LARGEST_COUNT + 1 : count, LARGEST_COUNT);
-        place.parentElement.classList.toggle("wrong", isOver);
-
+    function countUpTo(lastCount) {
+        return function (place, seconds) {
+            var count = Math.round(slowDown(seconds / secondsOfACount) * lastCount);
+            writeCount(place, count, lastCount);
+            return seconds < secondsOfACount;
+        };
+    };
+    function runTicks(place, seconds) {
+        var moment = seconds % 9;
+        var isOver = moment > 6;
+        var count = Math.min(largestCount, Math.floor(Math.pow(moment / 5.6, 2.2) * largestCount));
+        writeCount(place, isOver ? largestCount + 1 : count, largestCount);
+        place.parentElement.classList.toggle('wrong', isOver);
         return true;
     };
-
-    const runThrust = (place, seconds) => {
+    function runThrust(place, seconds) {
         writeTime(place, Math.round(slowDown(seconds / 4) * 660));
-
         return seconds < 4;
     };
-
-    /* Each takes its place and the seconds since it began, and says whether it goes on. */
-    const RUNS = {
-        ticks: runTicks,
-        thrust: runThrust,
-        cycles: countUpTo(933000),
-        cars: countUpTo(134951),
-    };
-
-    const runReading = (place) => {
-        const run = RUNS[place.dataset.reading];
-        const start = performance.now();
-
-        const paintStep = () => {
-            const goesOn = run(place, (performance.now() - start) / 1000);
-
-            if (goesOn && visibleReadings.has(place) && !isMotionHalted()) {
-                requestAnimationFrame(paintStep);
-            }
+    var runs = { ticks : runTicks,
+                 thrust : runThrust,
+                 cycles : countUpTo(933000),
+                 cars : countUpTo(134951)
+               };
+    function runReading(place) {
+        var run = runs[place.dataset.reading];
+        var start = performance.now();
+        function paintStep() {
+            var goesOn = run(place, (performance.now() - start) / 1000);
+            return goesOn && visibleReadings.has(place) && !isMotionHalted() ? requestAnimationFrame(paintStep) : null;
         };
-
-        paintStep();
+        return paintStep();
     };
-
-    const noteReading = ({ target, isIntersecting }) => {
-        if (!isIntersecting) {
-            visibleReadings.delete(target);
-
-            return;
-        }
-
-        visibleReadings.add(target);
-
-        if (!isMotionReduced() && !isMotionHalted()) {
-            runReading(target);
-        }
+    function showReading(place) {
+        visibleReadings.add(place);
+        return !(isMotionReduced() || isMotionHalted()) ? runReading(place) : null;
     };
-
-    const watcher = new IntersectionObserver(
-        (entries) => entries.forEach(noteReading), { threshold: 0.6 },
-    );
-
-    document.querySelectorAll("[data-reading]").forEach((place) => watcher.observe(place));
+    function noteReading(entry) {
+        return entry.isIntersecting ? showReading(entry.target) : visibleReadings['delete'](entry.target);
+    };
+    var watcher = new IntersectionObserver(function (entries) {
+        return entries.forEach(noteReading);
+    }, { threshold : 0.6 });
+    return Array.from(document.querySelectorAll('[data-reading]')).forEach(function (place) {
+        return watcher.observe(place);
+    });
 })();

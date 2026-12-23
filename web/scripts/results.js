@@ -1,224 +1,223 @@
-/* The list of every benchmark result, with its filters and its order. */
-
-(() => {
-    const ROWS_AT_FIRST = 60;
-    const ROWS_PER_CLICK = 200;
-    const COLUMNS = ["Program", "Platform", "Language", "Build", "Size", "Work", "Vs the best"];
-
-    const results = window.VES_RESULTS;
-    const body = document.querySelector("#index tbody");
-    const counter = document.getElementById("count");
-    const moreButton = document.getElementById("more");
-    const search = document.getElementById("search");
-    const headButtons = [...document.querySelectorAll("#index th button")];
-    const filters = {
-        program: document.getElementById("program"),
-        platform: document.getElementById("platform"),
-        language: document.getElementById("language"),
+(function () {
+    var rowsAtFirst = 60;
+    var rowsPerClick = 200;
+    var columns = ['Program', 'Platform', 'Language', 'Build', 'Size', 'Work', 'Vs the best'];
+    var filterNames = ['program', 'platform', 'language'];
+    var results = window.VES_RESULTS;
+    var body = document.querySelector('#index tbody');
+    var counter = document.getElementById('count');
+    var moreButton = document.getElementById('more');
+    var search = document.getElementById('search');
+    var headButtons = Array.from(document.querySelectorAll('#index th button'));
+    var state = { shown : rowsAtFirst,
+                  sortKey : 'program',
+                  isRising : true
+                };
+    function readRow(values) {
+        var programPlace = values[0];
+        var platformPlace = values[1];
+        var kindPlace = values[2];
+        var bytes = values[3];
+        var work = values[4];
+        var timesBest = values[5];
+        var job = results.jobs[programPlace];
+        var platform = results.platforms[platformPlace];
+        var kind = results.kinds[kindPlace];
+        var words = job.concat(platform, kind);
+        return { program : job[0],
+                 programTitle : job[1],
+                 platform : platform[0],
+                 platformTitle : platform[1],
+                 language : kind[0],
+                 build : kind[1],
+                 bytes : bytes,
+                 work : work,
+                 timesBest : timesBest,
+                 isInCycles : results.cycles.includes(platformPlace),
+                 order : programPlace * 100 + platformPlace,
+                 text : words.join(' ').toLowerCase()
+               };
     };
-
-    const state = { shown: ROWS_AT_FIRST, sortKey: "program", isRising: true };
-
-    const readRow = ([programPlace, platformPlace, kindPlace, bytes, work, timesBest]) => {
-        const [program, programTitle] = results.jobs[programPlace];
-        const [platform, platformTitle] = results.platforms[platformPlace];
-        const [language, build] = results.kinds[kindPlace];
-        const words = [program, programTitle, platform, platformTitle, language, build];
-
-        return {
-            program,
-            programTitle,
-            platform,
-            platformTitle,
-            language,
-            build,
-            bytes,
-            work,
-            timesBest,
-            isInCycles: results.cycles.includes(platformPlace),
-            order: programPlace * 100 + platformPlace,
-            text: words.join(" ").toLowerCase(),
+    var rows = results.rows.map(readRow);
+    function fillFilter(name, options) {
+        return options.forEach(function (option) {
+            var value = option[0];
+            var text = option[1];
+            return document.getElementById(name).append(new Option(text, value));
+        });
+    };
+    function isPicked(row, name) {
+        var wanted = document.getElementById(name).value;
+        return !wanted || row[name] === wanted;
+    };
+    function matchesFilters(row, words) {
+        return filterNames.every(function (name) {
+            return isPicked(row, name);
+        }) && words.every(function (word) {
+            return row.text.includes(word);
+        });
+    };
+    function readSortValue(row) {
+        switch (state.sortKey) {
+        case 'program':
+            return row.order;
+        case 'platform':
+            return row.platformTitle;
+        case 'language':
+            return row.language + row.build;
+        case 'bytes':
+            return row.bytes;
+        case 'work':
+            return row.work || Infinity;
+        case 'times':
+            return row.timesBest || Infinity;
         };
     };
-
-    const rows = results.rows.map(readRow);
-
-    const fillFilter = (filter, options) => {
-        for (const [value, text] of options) {
-            filter.append(new Option(text, value));
-        }
+    function isVes(row) {
+        return row.language === 'Ves';
     };
-
-    const matchesFilters = (row, words) => {
-        const isPicked = Object.entries(filters).every(
-            ([key, filter]) => !filter.value || row[key] === filter.value,
-        );
-
-        return isPicked && words.every((word) => row.text.includes(word));
+    function compareTies(first, second) {
+        return first.order - second.order || Number(isVes(second)) - Number(isVes(first)) || first.work - second.work;
     };
-
-    const readSortValue = (row) => {
-        const values = {
-            program: row.order,
-            platform: row.platformTitle,
-            language: row.language + row.build,
-            bytes: row.bytes,
-            work: row.work || Infinity,
-            times: row.timesBest || Infinity,
-        };
-
-        return values[state.sortKey];
-    };
-
-    const compareTies = (first, second) => {
-        const vesFirst = Number(second.language === "Ves") - Number(first.language === "Ves");
-
-        return first.order - second.order || vesFirst || first.work - second.work;
-    };
-
-    const compareRows = (first, second) => {
-        const firstValue = readSortValue(first);
-        const secondValue = readSortValue(second);
-        const direction = state.isRising ? 1 : -1;
-
+    function compareRows(first, second) {
+        var firstValue = readSortValue(first);
+        var secondValue = readSortValue(second);
+        var direction = state.isRising ? 1 : -1;
         if (firstValue === secondValue) {
             return compareTies(first, second);
-        }
-
-        return firstValue < secondValue ? -direction : direction;
+        } else if (firstValue < secondValue) {
+            return -direction;
+        } else {
+            return direction;
+        };
     };
-
-    const formatWork = (row) => {
-        const unit = row.isInCycles ? "cycles" : "instr.";
-
-        return row.work ? `${row.work.toLocaleString("en")} ${unit}` : "";
+    function formatNumber(number) {
+        return number.toLocaleString('en');
     };
-
-    const formatTimes = ({ timesBest }) => {
-        const digits = timesBest < 10 ? 2 : 0;
-
-        return timesBest ? `${timesBest.toFixed(digits)}×` : "";
+    function formatWork(row) {
+        if (row.work) {
+            return formatNumber(row.work) + (row.isInCycles ? ' cycles' : ' instr.');
+        } else {
+            return '';
+        };
     };
-
-    const makeProgramLink = (row) => {
-        const link = document.createElement("a");
-
-        link.href = `results/${row.program}.html`;
+    function formatTimes(row) {
+        var times = row.timesBest;
+        if (times) {
+            return times.toFixed(times < 10 ? 2 : 0) + '×';
+        } else {
+            return '';
+        };
+    };
+    function makeProgramLink(row) {
+        var link = document.createElement('a');
+        link.href = 'results/' + row.program + '.html';
         link.textContent = row.programTitle;
-
         return link;
     };
-
-    const makeTableRow = (row) => {
-        const line = document.createElement("tr");
-        const contents = [
-            [makeProgramLink(row), ""],
-            [row.platformTitle, ""],
-            [row.language, ""],
-            [row.build, "mode"],
-            [`${row.bytes.toLocaleString("en")} bytes`, "num"],
-            [formatWork(row), "num"],
-            [formatTimes(row), "num"],
-        ];
-
-        for (const [place, [content, kind]] of contents.entries()) {
-            const cell = line.insertCell();
-
-            cell.dataset.in = COLUMNS[place];
-            cell.className = kind;
-            cell.append(content);
-        }
-
-        line.classList.toggle("ves", row.language === "Ves");
-
+    /** Pairs of what a cell holds and its class. */
+    function listCells(row) {
+        return [[makeProgramLink(row), ''], [row.platformTitle, ''], [row.language, ''], [row.build, 'mode'], [formatNumber(row.bytes) + ' bytes', 'num'], [formatWork(row), 'num'], [formatTimes(row), 'num']];
+    };
+    function makeTableRow(row) {
+        var line = document.createElement('tr');
+        listCells(row).forEach(function (contents, place) {
+            var cell = line.insertCell();
+            cell.dataset['in'] = columns[place];
+            cell.className = contents[1];
+            return cell.append(contents[0]);
+        });
+        line.classList.toggle('ves', isVes(row));
         return line;
     };
-
-    const markSortedColumn = () => {
-        for (const button of headButtons) {
-            const isSorted = button.dataset.key === state.sortKey;
-            const direction = state.isRising ? "ascending" : "descending";
-
-            button.parentNode.setAttribute("aria-sort", isSorted ? direction : "none");
-        }
+    function nameOrder(button) {
+        if (button.dataset.key !== state.sortKey) {
+            return 'none';
+        } else if (state.isRising) {
+            return 'ascending';
+        } else {
+            return 'descending';
+        };
     };
-
-    const showRows = () => {
-        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-        const hits = rows.filter((row) => matchesFilters(row, words)).sort(compareRows);
-        const noun = hits.length === 1 ? "result" : "results";
-
-        body.replaceChildren(...hits.slice(0, state.shown).map(makeTableRow));
-        counter.textContent = `${hits.length.toLocaleString("en")} ${noun}`;
+    function markSortedColumn() {
+        return headButtons.forEach(function (button) {
+            return button.parentNode.setAttribute('aria-sort', nameOrder(button));
+        });
+    };
+    function readSearchWords() {
+        return search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    };
+    function findHits() {
+        var words = readSearchWords();
+        return rows.filter(function (row) {
+            return matchesFilters(row, words);
+        }).sort(compareRows);
+    };
+    function showRows() {
+        var hits = findHits();
+        var page = document.createDocumentFragment();
+        hits.slice(0, state.shown).forEach(function (row) {
+            return page.append(makeTableRow(row));
+        });
+        body.replaceChildren(page);
+        counter.textContent = formatNumber(hits.length) + (hits.length === 1 ? ' result' : ' results');
         moreButton.hidden = hits.length <= state.shown;
-
-        markSortedColumn();
+        return markSortedColumn();
     };
-
-    const saveFilters = () => {
-        const query = new URLSearchParams();
-
+    function saveFilters() {
+        var query = new URLSearchParams();
         if (search.value) {
-            query.set("q", search.value);
-        }
-
-        for (const [key, filter] of Object.entries(filters)) {
-            if (filter.value) {
-                query.set(key, filter.value);
-            }
-        }
-
-        const text = query.toString();
-        history.replaceState(null, "", location.pathname + (text ? `?${text}` : ""));
+            query.set('q', search.value);
+        };
+        filterNames.forEach(function (name) {
+            var wanted = document.getElementById(name).value;
+            return wanted ? query.set(name, wanted) : null;
+        });
+        var text = query.toString();
+        return history.replaceState(null, '', location.pathname + (text ? '?' + text : ''));
     };
-
-    const restoreFilters = () => {
-        const query = new URLSearchParams(location.search);
-
-        search.value = query.get("q") ?? "";
-
-        for (const [key, filter] of Object.entries(filters)) {
-            filter.value = query.get(key) ?? "";
-        }
+    function restoreFilters() {
+        var query = new URLSearchParams(location.search);
+        search.value = query.get('q') || '';
+        return filterNames.forEach(function (name) {
+            return document.getElementById(name).value = query.get(name) || '';
+        });
     };
-
-    const applyFilters = () => {
-        state.shown = ROWS_AT_FIRST;
-
+    function applyFilters() {
+        state.shown = rowsAtFirst;
         showRows();
-        saveFilters();
+        return saveFilters();
     };
-
-    const sortBy = (key) => {
+    function sortBy(key) {
         state.isRising = state.sortKey === key ? !state.isRising : true;
         state.sortKey = key;
-
-        showRows();
+        return showRows();
     };
-
-    const showMore = () => {
-        state.shown += ROWS_PER_CLICK;
-
-        showRows();
+    function showMore() {
+        state.shown += rowsPerClick;
+        return showRows();
     };
-
-    const languages = [...new Set(results.kinds.map(([language]) => language))];
-
-    fillFilter(filters.program, results.jobs);
-    fillFilter(filters.platform, results.platforms);
-    fillFilter(filters.language, languages.map((language) => [language, language]));
+    function listLanguages() {
+        var names = results.kinds.map(function (kind) {
+            return kind[0];
+        });
+        return Array.from(new Set(names)).map(function (name) {
+            return [name, name];
+        });
+    };
+    fillFilter('program', results.jobs);
+    fillFilter('platform', results.platforms);
+    fillFilter('language', listLanguages());
     restoreFilters();
-
-    search.addEventListener("input", applyFilters);
-    moreButton.addEventListener("click", showMore);
-
-    for (const filter of Object.values(filters)) {
-        filter.addEventListener("change", applyFilters);
-    }
-
-    for (const button of headButtons) {
-        button.addEventListener("click", () => sortBy(button.dataset.key));
-    }
-
-    showRows();
+    search.addEventListener('input', applyFilters);
+    moreButton.addEventListener('click', showMore);
+    filterNames.forEach(function (name) {
+        return document.getElementById(name).addEventListener('change', applyFilters);
+    });
+    headButtons.forEach(function (button) {
+        return button.addEventListener('click', function () {
+            return sortBy(button.dataset.key);
+        });
+    });
+    return showRows();
 })();

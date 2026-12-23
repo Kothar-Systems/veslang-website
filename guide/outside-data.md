@@ -51,7 +51,7 @@ make_packet(speed: u16, sequence: u8) = [u8; 5] {
     Packet::pack(Packet { kind = 1, speed = speed, sequence = sequence })
 }
 
-make_frame(kind: u8, payload: [u8; ..60]) = Bounded<u8, 64> {
+make_frame(kind: u8, payload: [u8; ..60]) = Bounded<u8, Frame::size> {
     Frame::pack(Frame { address = 0xC8, kind = kind, payload = payload })
 }
 ```

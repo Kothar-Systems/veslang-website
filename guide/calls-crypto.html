@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=d6de2f66">
+<link rel="stylesheet" href="../web/style.css?v=79a5a1cb">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -94,7 +94,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="data.html">Lists and text</a></li>
 <li><a href="control.html">Control and dates</a></li>
 <li><a href="math.html">Math</a></li>
-<li><a href="alph.html">Boards and networks</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
 <li><a href="crypto.html">Crypto</a></li></ul></details>
 <details open><summary>Every call</summary>
 <ul><li><a href="calls-basics.html">Basic calls</a></li>
@@ -103,7 +104,8 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-crypto.html" aria-current="page">Crypto calls</a>
 <ul><li><a href="#crypto-asconaead128">Crypto::AsconAEAD128</a></li><li><a href="#crypto-asconcxof128">Crypto::AsconCXOF128</a></li><li><a href="#crypto-asconhash256">Crypto::AsconHash256</a></li><li><a href="#crypto-asconxof128">Crypto::AsconXOF128</a></li><li><a href="#crypto-bootmanifest">Crypto::BootManifest</a></li><li><a href="#crypto-cbor">Crypto::CBOR</a></li><li><a href="#crypto-ccm">Crypto::CCM</a></li><li><a href="#crypto-chacha20poly1305">Crypto::ChaCha20Poly1305</a></li><li><a href="#crypto-cmac">Crypto::CMAC</a></li><li><a href="#crypto-counters">Crypto::Counters</a></li><li><a href="#crypto-cshake128">Crypto::CSHAKE128</a></li><li><a href="#crypto-der">Crypto::DER</a></li><li><a href="#crypto-dice">Crypto::DICE</a></li><li><a href="#crypto-ecdh">Crypto::ECDH</a></li><li><a href="#crypto-ecdsa">Crypto::ECDSA</a></li><li><a href="#crypto-ed25519">Crypto::Ed25519</a></li><li><a href="#crypto-gcm">Crypto::GCM</a></li><li><a href="#crypto-hkdf">Crypto::HKDF</a></li><li><a href="#crypto-hmac">Crypto::HMAC</a></li><li><a href="#crypto-hmacgenerator">Crypto::HMACGenerator</a></li><li><a href="#crypto-hss">Crypto::HSS</a></li><li><a href="#crypto-keywrap">Crypto::KeyWrap</a></li><li><a href="#crypto-lms">Crypto::LMS</a></li><li><a href="#crypto-macsec">Crypto::MACsec</a></li><li><a href="#crypto-mavlinksigning">Crypto::MAVLinkSigning</a></li><li><a href="#crypto-mldsa">Crypto::MLDSA</a></li><li><a href="#crypto-mldsasets">Crypto::MLDSASets</a></li><li><a href="#crypto-mlkem">Crypto::MLKEM</a></li><li><a href="#crypto-mlkemkeys">Crypto::MLKEMKeys</a></li><li><a href="#crypto-noise">Crypto::Noise</a></li><li><a href="#crypto-nonces">Crypto::Nonces</a></li><li><a href="#crypto-oscore">Crypto::OSCORE</a></li><li><a href="#crypto-oscorekeys">Crypto::OSCOREKeys</a></li><li><a href="#crypto-p256keys">Crypto::P256Keys</a></li><li><a href="#crypto-random">Crypto::Random</a></li><li><a href="#crypto-replay">Crypto::Replay</a></li><li><a href="#crypto-sdlscommands">Crypto::SDLSCommands</a></li><li><a href="#crypto-sdlsheader">Crypto::SDLSHeader</a></li><li><a href="#crypto-sdlstelemetry">Crypto::SDLSTelemetry</a></li><li><a href="#crypto-sealedfile">Crypto::SealedFile</a></li><li><a href="#crypto-secrets">Crypto::Secrets</a></li><li><a href="#crypto-sha256">Crypto::SHA256</a></li><li><a href="#crypto-sha3">Crypto::SHA3</a></li><li><a href="#crypto-sha384">Crypto::SHA384</a></li><li><a href="#crypto-sha512">Crypto::SHA512</a></li><li><a href="#crypto-shake128">Crypto::SHAKE128</a></li><li><a href="#crypto-shake256">Crypto::SHAKE256</a></li><li><a href="#crypto-slhdsa">Crypto::SLHDSA</a></li><li><a href="#crypto-slhdsasets">Crypto::SLHDSASets</a></li><li><a href="#crypto-x25519">Crypto::X25519</a></li><li><a href="#crypto-xts">Crypto::XTS</a></li><li><a href="#crypto-units-blockccm">Crypto::Units::BlockCCM</a></li><li><a href="#crypto-units-esp32c6aes">Crypto::Units::ESP32C6AES</a></li><li><a href="#crypto-units-esp32c6sha">Crypto::Units::ESP32C6SHA</a></li><li><a href="#crypto-units-messageblocks">Crypto::Units::MessageBlocks</a></li><li><a href="#crypto-units-rp2350noise">Crypto::Units::RP2350Noise</a></li><li><a href="#crypto-units-rp2350sha">Crypto::Units::RP2350SHA</a></li></ul></li>
-<li><a href="calls-alph.html">Alph calls</a></li></ul></details>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
 <details><summary>Build</summary>
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
@@ -644,16 +646,16 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span></code></dt><dd>Hashes one message of two blocks with the unit and with the software, for use at start-up.</dd></div></dl>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="calls-chips.html"><span>Previous</span>Chip calls</a>
-<a class="next" href="calls-alph.html"><span>Next</span>Alph calls</a>
+<a class="next" href="calls-alph.html"><span>Next</span>Link and Alph calls</a>
 </nav>
 </main>
 </div>
-<script src="../web/scripts/menu.js?v=564e2da2" defer></script>
-<script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=d017bbf0" data-index="../web/scripts/search_data.js?v=8269afe8" data-up="../" defer></script>
-<script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
-<script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
-<script src="../web/scripts/copy.js?v=d81d5815" defer></script>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=c82ac9a2" defer></script>
+<script src="../web/scripts/search_box.js?v=df5947cd" data-index="../web/scripts/search_data.js?v=1d1f8638" data-up="../" defer></script>
+<script src="../web/scripts/guide_contents.js?v=8e350a46" defer></script>
+<script src="../web/scripts/guide_tables.js?v=92694ace" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

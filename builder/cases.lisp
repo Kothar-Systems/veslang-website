@@ -2,6 +2,7 @@
 
 (defpackage #:ves-website/builder/cases
   (:use #:common-lisp)
+  (:import-from #:cl-ppcre #:regex-replace-all)
   (:import-from #:ves-website/builder/files #:locate)
   (:import-from #:ves-website/builder/highlight #:highlight #:make-code-box)
   (:import-from #:ves-website/builder/html #:element)
@@ -34,10 +35,33 @@
 (defun has-tool-result (case-name kind)
   (and (find-tool-result case-name kind) t))
 
-(defun quote-tool (kind tool-result)
+(defun find-shown-place (line spans)
+  "Where a line of the file stands in a listing of these parts, with an empty line between them."
+  (loop with above = 0
+        for span in (uiop:split-string spans :separator ",")
+        for numbers = (read-numbers span)
+        when (member line numbers)
+          return (+ above 1 (position line numbers))
+        do (incf above (1+ (length numbers)))))
+
+(defun count-from-listing (message spans)
+  "The message with the lines counted as the listing shows them. NIL for SPANS shows them all."
+  (if spans
+      (regex-replace-all "on line (\\d+)"
+                         message
+                         (lambda (words number)
+                           (let ((place (find-shown-place (parse-integer number) spans)))
+                             (if place (format nil "on line ~d" place) words)))
+                         :simple-calls t)
+      message))
+
+(defun quote-tool (kind tool-result spans)
   "The error for a program that the build refused, or what any other program printed."
   (let ((output (field tool-result "output")))
-    (cond ((string= kind "stop") (make-tool-lines (field tool-result "says")))
+    (cond ((string= kind "stop")
+           (make-tool-lines (map 'list
+                                 (lambda (message) (count-from-listing message spans))
+                                 (field tool-result "says"))))
           (output (make-tool-lines (split-lines output))))))
 
 (defun find-word (words kind)
@@ -55,7 +79,7 @@
                             :aria-label (find-word *labels* kind))
              (element "div" '(:class "said")
                       (element "b" nil (field program "note"))
-                      (quote-tool kind tool-result)))))
+                      (quote-tool kind tool-result (field program "lines"))))))
 
 (defun make-kind-listing (case-name kind)
   (make-case-listing case-name

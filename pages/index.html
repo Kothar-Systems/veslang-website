@@ -123,12 +123,12 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 
 <section class="room first" id="knows">
 <div class="wrap">
-<div class="intro">
+<div class="intro five-three">
 <h2>What the build knows</h2>
 <p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
 runs. Pick a tab to break the program.</p>
 </div>
-<div class="knows">
+<div class="five-three">
 {{exhibit rover}}
 <dl class="facts">
 <div><dt>4,001</dt><dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd></div>
@@ -143,7 +143,7 @@ haven't timed it on a chip.</dd></div>
 
 <section class="room" id="language">
 <div class="wrap">
-<div class="intro">
+<div class="intro five-three">
 <h2>The language</h2>
 <p>You branch on <a href="guide/branching.html">patterns</a>, a <a href="guide/registers.html">register</a> is a type, and
 an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
@@ -176,10 +176,12 @@ an <a href="guide/cpu.html">instruction</a> is a function you call.</p>
 </dl>
 </div>
 <div class="pane pair beside">
-{{shown close instructions}}
+{{shown close instructions 1-15,21-24}}
 <dl class="slips">
 <dt>What the chip gets for <code>on every 1ms</code></dt>
-<dd>{{machine close instructions}}</dd>
+<dd>{{machine close instructions}}
+<p>{{machine-bytes close instructions}} bytes. The addresses in <code>r7</code>, <code>r8</code> and <code>r9</code> are set
+once, when the board starts.</p></dd>
 </dl>
 </div>
 </div>
@@ -211,7 +213,7 @@ Rust is still faster. <a href="benchmarks.html#speed">All seven builds</a></p></
 
 <section class="room" id="state">
 <div class="wrap">
-<div class="intro">
+<div class="intro over-thirds">
 <h2>Where it's at</h2>
 <p><a href="https://github.com/Kothar-Systems">Kothar Systems</a> makes Ves. <a href="works.html">What works</a> has every
 part and how we checked it, and you can <a

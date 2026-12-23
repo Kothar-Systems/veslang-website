@@ -75,10 +75,26 @@
              (write-text (locate "programs/" name "/output.txt") (run-project folder))
              nil)))))
 
+(defun build-for-its-machine (name build-file)
+  (with-work-folder (folder)
+    (write-project folder
+                   (read-text build-file)
+                   (list (cons "main.ves" (read-text (locate "programs/" name "/main.ves")))))
+
+    (multiple-value-bind (message code) (build-project folder)
+      (unless (zerop code)
+        (first (split-lines message))))))
+
+(defun build-for-both (name)
+  (or (build-program name "board.ves" *board-build*)
+      (build-program name "test.ves" *linux-build*)))
+
 (defun judge-program (name)
-  "Builds a program of several files for the board and for Linux."
-  (let ((fault (or (build-program name "board.ves" *board-build*)
-                   (build-program name "test.ves" *linux-build*))))
+  "Builds a program for the machine that its build.ves names, or else for the board and Linux."
+  (let* ((build-file (probe-file (locate "programs/" name "/build.ves")))
+         (fault (if build-file
+                    (build-for-its-machine name build-file)
+                    (build-for-both name))))
     (make-object "verdict" (if fault "not yet" "builds")
                  "first" (or fault ""))))
 
@@ -102,8 +118,8 @@
 (defun judge-any (listing above)
   (let ((title (find-option listing "title"))
         (program (find-option listing "project")))
-    (cond ((equal title "build.ves") (judge-build-file (listing-source listing)))
-          (program (judge-program program))
+    (cond (program (judge-program program))
+          ((equal title "build.ves") (judge-build-file (listing-source listing)))
           (t (judge-code listing above)))))
 
 (defun is-code-listing (listing)

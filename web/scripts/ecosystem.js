@@ -1,124 +1,120 @@
-/* Switches the boards of the cluster and shows who takes over, from recorded runs. */
-
-(() => {
-    const SWITCHED_AT = 3000;
-    const WORK = ["drives the motor", "runs the camera", "draws the map"];
-    const LONE_BOARD =
-        "The motor stops. Only one board is left, and it can't know whether another one still " +
-        "drives it.";
-
-    const cluster = document.querySelector(".cluster");
-    const records = JSON.parse(cluster.querySelector("script").textContent);
-    const boards = [...cluster.querySelectorAll(".board")];
-    const news = cluster.querySelector(".news");
-
-    /* Sets of boards are numbers with one bit for each board. */
-    const state = { running: 0b111, holders: [0b001, 0b010, 0b100], timers: [] };
-
-    const hasBoard = (set, place) => Boolean((set >> place) & 1);
-
-    const addLoads = (items) => items
-        .filter((item) => item.classList.contains("on"))
-        .reduce((sum, item) => sum + Number(item.style.getPropertyValue("--load")), 0);
-
-    const showDuty = (duty, holders) => {
+(function () {
+    var switchedAt = 3000;
+    var work = ['drives the motor', 'runs the camera', 'draws the map'];
+    var loneBoard = 'The motor stops. Only one board is left, and it can\'t know whether another one still ' + 'drives it.';
+    var cluster = document.querySelector('.cluster');
+    var records = JSON.parse(cluster.querySelector('script').textContent);
+    var boards = Array.from(cluster.querySelectorAll('.board'));
+    var news = cluster.querySelector('.news');
+    var state = { running : 7,
+                  holders : [1, 2, 4],
+                  timers : []
+                };
+    function hasBoard(set, place) {
+        return (set & Math.pow(2, place)) !== 0;
+    };
+    function readLoad(item) {
+        return Number(item.style.getPropertyValue('--load'));
+    };
+    function addLoads(items) {
+        return items.filter(function (item) {
+            return item.classList.contains('on');
+        }).reduce(function (sum, item) {
+            return sum + readLoad(item);
+        }, 0);
+    };
+    function describeLoad(place, items) {
+        return hasBoard(state.running, place) ? 'busy ' + addLoads(items) + ' % of the time' : 'no power';
+    };
+    function showDuty(duty, holders) {
         state.holders[duty] = holders;
-
-        for (const [place, board] of boards.entries()) {
-            const items = [...board.querySelectorAll("li")];
-            items[duty].classList.toggle("on", hasBoard(holders, place));
-
-            const load = `busy ${addLoads(items)} % of the time`;
-            const isOn = hasBoard(state.running, place);
-            board.querySelector(".load").textContent = isOn ? load : "no power";
-        }
+        return boards.forEach(function (board, place) {
+            var items = Array.from(board.querySelectorAll('li'));
+            items[duty].classList.toggle('on', hasBoard(holders, place));
+            return board.querySelector('.load').textContent = describeLoad(place, items);
+        });
     };
-
-    const addNews = (text, milliseconds) => {
-        const line = document.createElement("li");
-
+    function makeMoment(milliseconds) {
+        var moment = document.createElement('b');
+        moment.textContent = 'after ' + milliseconds + ' ms';
+        return moment;
+    };
+    function addNews(text, milliseconds) {
+        var line = document.createElement('li');
         if (milliseconds) {
-            const moment = document.createElement("b");
-
-            moment.textContent = `after ${milliseconds} ms`;
-            line.append(moment, " ");
-        }
-
-        line.append(text);
-        news.append(line);
-    };
-
-    const isAlone = () => boards.filter((_, place) => hasBoard(state.running, place)).length === 1;
-
-    const tellChange = ({ duty, holders, milliseconds }, before) => {
-        const place = Math.log2(holders);
-        const isTaken = Number.isInteger(place) && holders !== before[duty];
-        const isMotorLost = duty === 0 && holders === 0 && isAlone();
-
-        if (isTaken) {
-            addNews(`Board ${place} ${WORK[duty]} now.`, milliseconds);
-        } else if (isMotorLost) {
-            addNews(LONE_BOARD, milliseconds);
-        }
-    };
-
-    const planChange = (change, before) => {
-        const makeChange = () => {
-            showDuty(change.duty, change.holders);
-
-            if (state.running) {
-                tellChange(change, before);
-            }
+            line.append(makeMoment(milliseconds), ' ');
         };
-
-        state.timers.push(setTimeout(makeChange, change.milliseconds));
+        line.append(text);
+        return news.append(line);
     };
-
-    const playRecord = (record) => {
-        const before = [...state.holders];
-
-        for (const [time, duty, holders] of record.changes) {
-            if (time < SWITCHED_AT) {
+    function isAlone() {
+        return boards.filter(function (board, place) {
+            return hasBoard(state.running, place);
+        }).length === 1;
+    };
+    /** A duty has one holder when the set is a power of two. */
+    function tellChange(duty, holders, milliseconds, before) {
+        var place = Math.log2(holders);
+        var isTaken = Number.isInteger(place) && holders !== before[duty];
+        var isMotorLost = duty === 0 && holders === 0 && isAlone();
+        if (isTaken) {
+            return addNews('Board ' + place + ' ' + work[duty] + ' now.', milliseconds);
+        } else if (isMotorLost) {
+            return addNews(loneBoard, milliseconds);
+        };
+    };
+    function planChange(duty, holders, milliseconds, before) {
+        function makeChange() {
+            showDuty(duty, holders);
+            return state.running ? tellChange(duty, holders, milliseconds, before) : null;
+        };
+        return state.timers.push(setTimeout(makeChange, milliseconds));
+    };
+    function playRecord(record) {
+        var before = state.holders.slice();
+        return record.changes.forEach(function (change) {
+            var time = change[0];
+            var duty = change[1];
+            var holders = change[2];
+            if (time < switchedAt) {
                 showDuty(duty, holders);
-                before[duty] = holders;
+                return before[duty] = holders;
             } else {
-                planChange({ duty, holders, milliseconds: time - SWITCHED_AT }, before);
-            }
-        }
+                return planChange(duty, holders, time - switchedAt, before);
+            };
+        });
     };
-
-    const showPower = (place) => {
-        const isOn = hasBoard(state.running, place);
-        const button = boards[place].querySelector("button");
-
-        boards[place].classList.toggle("dark", !isOn);
-        button.textContent = `Switch board ${place} ${isOn ? "off" : "on"}`;
-
-        news.textContent = "";
-        addNews(isOn ? `Board ${place} has power again.` : `Board ${place} lost its power.`);
-
-        if (!state.running) {
-            addNews("Every board is off, so nothing runs.");
-        }
+    function showPower(place) {
+        var isOn = hasBoard(state.running, place);
+        var board = boards[place];
+        var action = isOn ? 'off' : 'on';
+        var event = isOn ? ' has power again.' : ' lost its power.';
+        board.classList.toggle('dark', !isOn);
+        board.querySelector('button').textContent = 'Switch board ' + place + ' ' + action;
+        news.textContent = '';
+        addNews('Board ' + place + event);
+        return !state.running ? addNews('Every board is off, so nothing runs.') : null;
     };
-
-    const switchBoard = (place) => {
-        const record = records.find(
-            ({ before, board }) => before === state.running && board === place,
-        );
-
-        state.timers.forEach(clearTimeout);
+    function findRecord(place) {
+        return records.find(function (record) {
+            return record.before === state.running && record.board === place;
+        });
+    };
+    function switchBoard(place) {
+        var record = findRecord(place);
+        state.timers.forEach(function (timer) {
+            return clearTimeout(timer);
+        });
         state.timers = [];
-        state.running ^= 1 << place;
-
+        state.running ^= Math.pow(2, place);
         showPower(place);
-        playRecord(record);
+        return playRecord(record);
     };
-
-    for (const [place, board] of boards.entries()) {
-        const button = board.querySelector("button");
-
+    return boards.forEach(function (board, place) {
+        var button = board.querySelector('button');
         button.hidden = false;
-        button.addEventListener("click", () => switchBoard(place));
-    }
+        return button.addEventListener('click', function () {
+            return switchBoard(place);
+        });
+    });
 })();

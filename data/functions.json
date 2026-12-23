@@ -594,7 +594,7 @@
      ],
      [
       "make(pattern: [u8; ..256]) = Table<cells> ? is_pattern(pattern) and has_room(pattern, cells)",
-      "Makes the table of a pattern. count_cells gives the size that it needs."
+      "Makes the table of a pattern. When the build stops here, find_fault gives the number of the wrong letter, and count_cells the size that the table needs."
      ],
      [
       "is_pattern(pattern: [u8; ..256]) = bool",
@@ -610,7 +610,7 @@
      ],
      [
       "count_cells(pattern: [u8; ..256]) = usize",
-      "Gives a number that no table has for a pattern with too many states."
+      "Gives 65,535 for a pattern with too many states. No table is that large, so the build stops with \"size is outside Size\"."
      ],
      [
       "follow(table: Table<cells>, state: State, byte: u8) = State",
@@ -4199,8 +4199,16 @@
     "about": "Places on the earth. A sentence writes 48 degrees and 7.038 minutes north as 4807.038,N.",
     "entries": [
      [
-      "type Place: record {\n    latitude: i32 ? -900_000_000..900_000_000\n    longitude: i32 ? -1_800_000_000..1_800_000_000\n}",
-      "In ten millionths of a degree, which is about a centimetre: 481_173_000 for 48.1173 degrees. North and east are above 0."
+      "type Latitude: i32 ? -900_000_000..900_000_000",
+      "In ten millionths of a degree, which is about a centimetre: 481_173_000 for 48.1173 degrees north. South is below 0."
+     ],
+     [
+      "type Longitude: i32 ? -1_800_000_000..1_800_000_000",
+      "In ten millionths of a degree. East is above 0, and west below."
+     ],
+     [
+      "type Place: record {\n    latitude: Latitude\n    longitude: Longitude\n}",
+      ""
      ],
      [
       "type Reading: choice -> u8 {\n    Empty\n    Known: Place\n    Wrong\n}",
@@ -6669,513 +6677,9 @@
  },
  {
   "slug": "calls-alph",
-  "title": "Alph calls",
-  "about": "Each module for links, networks and shared work.",
+  "title": "Link and Alph calls",
+  "about": "Links between boards, shared work, commands and restarts.",
   "modules": [
-   {
-    "name": "Alph::Link",
-    "about": "Carries messages in order between two boards over a line that loses and damages bytes.",
-    "entries": [
-     [
-      "type Board: u8",
-      "The two boards on a line need different numbers."
-     ],
-     [
-      "type Run: u16 ? 1..65535",
-      "Each start of a board needs another run. Startup counts them."
-     ],
-     [
-      "type Pace: record {\n    patience: Time::Span\n    longest: Time::Span\n    idle: Time::Span\n} ? patience > 0 and patience <= longest and idle > 0",
-      "A message goes out again after patience, its timeout, which doubles up to longest. longest is well above the time there and back. A silent board sends a receipt every idle milliseconds."
-     ],
-     [
-      "type Outcome: choice -> u8 {\n    Kept\n    Full\n    TooLong\n}",
-      ""
-     ],
-     [
-      "type News: choice -> u8 {\n    NoNews\n    Message\n    Update\n    Opened: u8\n}",
-      "The bytes of a Message or an Update are in arrived.message until the next byte is received. Opened tells how many messages from before may not have arrived."
-     ],
-     [
-      "type Counts: record {\n    damaged: u32\n    resent: u32\n    refused: u32\n    renewed: u32\n}",
-      "refused counts frames of a board that does not fit this one. renewed counts the talks that began again because the numbers of the two boards no longer agreed."
-     ],
-     [
-      "type End<room: Room, kept: Places>: record {\n    arrived: Frame::Reader<room>\n    talk: Greeting::Talk\n    outgoing: Outgoing::Outgoing<room, kept>\n    newest: Bounded<u8, room>\n    incoming: Incoming::Incoming\n    has_newest: bool\n    newest_waits: bool\n    was_greeting: bool\n    has_misfit: bool\n    misfit_at: Time::Moment\n    patience: Time::Span\n    longest: Time::Span\n    idle: Time::Span\n    transmitted_at: Time::Moment\n    heard_at: Time::Moment\n    greeted_at: Time::Moment\n    counts: Counts\n}",
-      "room is the longest frame in bytes, the same on both boards, and a message has 7 fewer. kept is how many messages can wait until the other board has them."
-     ],
-     [
-      "smallest_room: usize = 14",
-      "The bytes that the frame of a greeting takes."
-     ],
-     [
-      "open(\n    change end: End<room, kept>,\n    board: Board,\n    run: Run,\n    pace: Pace,\n    now: Time::Moment,\n) = none",
-      "Call it in on start, before anything else here."
-     ],
-     [
-      "send(change end: End<room, kept>, message: [u8; ..128]) = Outcome",
-      "Keeps a message of up to room less 7 bytes until the other board has it."
-     ],
-     [
-      "update(change end: End<room, kept>, message: [u8; ..128]) = Outcome",
-      "Sends a value of which only the newest matters. It takes the place of one that still waits, and it may be lost."
-     ],
-     [
-      "pause(change end: End<room, kept>, is_paused: bool) = none",
-      "Turns new messages away while is_paused is true. The other board keeps them."
-     ],
-     [
-      "is_open(end: End<room, kept>) = bool",
-      ""
-     ],
-     [
-      "count_waiting(end: End<room, kept>) = usize",
-      "How many messages the other board is not yet known to have."
-     ],
-     [
-      "has_room(end: End<room, kept>) = bool",
-      "Ask it before sealing a message, because a sealed one has used up its number."
-     ],
-     [
-      "measure_silence(end: End<room, kept>, now: Time::Moment) = u32",
-      "The milliseconds since the other board was last heard, up to 24 days."
-     ],
-     [
-      "receive(change end: End<room, kept>, byte: untrusted u8, now: Time::Moment) = News",
-      ""
-     ],
-     [
-      "transmit(\n    change end: End<room, kept>,\n    now: Time::Moment,\n    change line: Bounded<u8, space>,\n) = bool",
-      "Adds the next frame that is due, and gives true when it added one. Call it at least every few milliseconds, with a line that has room free bytes."
-     ],
-     [
-      "find_sleep_time(end: End<room, kept>, now: Time::Moment) = Time::Span",
-      "How long transmit has nothing to do when no byte arrives and nothing is sent, or 0 when a frame is due."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Command",
-    "about": "Asks another board to do something once, also when either resets: a remote procedure call (RPC).",
-    "entries": [
-     [
-      "answer_size: usize = 15",
-      "How many bytes an answer of the library itself takes. One of the program has 9 more than its own."
-     ],
-     [
-      "type Stage: choice -> u8 {\n    Idle\n    Due\n    Asked\n}",
-      ""
-     ],
-     [
-      "type Asker<room: usize>: record {\n    run: u16\n    number: u16\n    mark: u32\n    is_sure: bool\n    is_out: bool\n    command: Bounded<u8, room>\n    stage: Stage\n    asked_at: Time::Moment\n    patience: Time::Span\n}",
-      "The board that asks. room is the longest message in bytes, and a command has 9 fewer. is_sure says that the other board has told its standing, and is_out that the command may have been done."
-     ],
-     [
-      "type Given: choice -> u8 {\n    Taken\n    UnderWay\n    TooLong\n}",
-      "An asker has one command under way at a time."
-     ],
-     [
-      "type Reply: choice -> u8 {\n    NoReply\n    Answered\n    InDoubt\n    Refused\n}",
-      "Answered leaves the answer in the message. InDoubt means that the command may have been done. Refused means that the other board does not know the ticket any more, and will not do it."
-     ],
-     [
-      "type Task: choice -> u8 {\n    NoTask\n    Act: Once::Ticket\n    Answer\n}",
-      "For Act, the command is what is left of the message. For Answer, the message holds the answer to send back."
-     ],
-     [
-      "open(change asker: Asker<room>, run: Link::Run, patience: Time::Span) = none",
-      "Call it in on start, with another run at each start. A command with no answer goes again after patience, so choose it well above the longest wait of the link."
-     ],
-     [
-      "ask(change asker: Asker<room>, command: [u8; ..128]) = Given",
-      ""
-     ],
-     [
-      "transmit(\n    change asker: Asker<room>,\n    change message: Bounded<u8, size>,\n    now: Time::Moment,\n) = bool",
-      "Gives true when it has put something to send into the message. The build stops when the message has less room than the asker."
-     ],
-     [
-      "find_sleep_time(asker: Asker<room>, now: Time::Moment) = Time::Span",
-      "How long transmit has nothing to give."
-     ],
-     [
-      "renew(change asker: Asker<room>) = none",
-      "Call it each time the link has opened, because the other board may have started again. The command under way then goes once more."
-     ],
-     [
-      "hear(change asker: Asker<room>, change message: Bounded<u8, size>) = Reply",
-      "Reads a message that may hold the answer. One that belongs to no command stays as it is, and every other one but Answered leaves the message empty."
-     ],
-     [
-      "make_ticket(asker: Asker<room>) = Once::Ticket",
-      "The ticket of the command under way, or of the next one."
-     ],
-     [
-      "is_waiting(asker: Asker<room>) = bool",
-      "Tells whether a command is under way."
-     ],
-     [
-      "serve(\n    change ledger: Once::Ledger<Bounded<u8, size>, kept>,\n    change message: Bounded<u8, room>,\n    store: (Once::Ledger<Bounded<u8, size>, kept>) -> bool,\n) = Task",
-      "Reads a message that may hold a command, and leaves any other message as it is. store writes the ledger as Once::ask says. For Act, do the command in a later reaction, and call finish."
-     ],
-     [
-      "finish(\n    change ledger: Once::Ledger<Bounded<u8, size>, kept>,\n    ticket: Once::Ticket,\n    answer: Bounded<u8, size>,\n    change message: Bounded<u8, room>,\n) = bool",
-      "Makes a message the answer to send back. Gives false when the ledger no longer knows the command. The build stops when the message has less room than the answer and 9 bytes."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Command::Kept",
-    "about": "Keeps a ledger of commands through a reset, in memory or in a journal in flash.",
-    "entries": [
-     [
-      "type Place<size: usize>: record {\n    number: u16\n    progress: u8\n    count: u8\n    bytes: [u8; size]\n}",
-      "count is the length of the answer."
-     ],
-     [
-      "type Copy<places: usize, size: usize>: record {\n    turn: u32\n    sum: u32\n    mark: u32\n    run: u16\n    gone: u16\n    places: [Place<size>; places]\n}",
-      "Holds plain numbers, since memory holds any bits after the power was off. The copy with the later turn is the newer one."
-     ],
-     [
-      "type Ledger<places: usize, size: usize>: record {\n    copies: [Copy<places, size>; 2]\n}",
-      "Put it in a region named noinit. Answers have up to size bytes. What is in memory is lost with the power."
-     ],
-     [
-      "save(\n    change held: Ledger<places, size>,\n    ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
-      "Writes the older copy first and then the other, so a reset always leaves one of them whole. Gives true when both read back as they were written."
-     ],
-     [
-      "load(\n    held: Ledger<places, size>,\n    change ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
-      "A command that had started is in doubt then. Gives false when no copy is whole, and leaves the ledger as it is. Then clear it with a new mark, and save it."
-     ],
-     [
-      "count_words_for(places: Packed::Places, size: Packed::AnswerSize) = usize",
-      "How many numbers pack needs for a ledger of so many places with answers of so many bytes."
-     ],
-     [
-      "pack(ledger: Once::Ledger<Bounded<u8, size>, places>, change words: [u32; count]) = none",
-      "Writes a ledger as plain numbers, for a journal in flash. The build stops when there are fewer of them than count_words_for says."
-     ],
-     [
-      "unpack(\n    words: [u32; count],\n    found: Journal::Found,\n    change ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
-      "found is the condition of the journal. Gives false when the last record is damaged, was never written or has another form. Then clear the ledger with a new mark, and commit it."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Parcel",
-    "about": "Carries something larger than memory to another board in pieces, such as a firmware update (OTA).",
-    "entries": [
-     [
-      "type Progress: choice -> u8 {\n    Empty\n    Offered\n    OnTheWay\n    Delivered\n    Declined\n}",
-      "Delivered means that the other board has all of it, and that its sum is right. Declined means that the other board does not want it."
-     ],
-     [
-      "type Sender: record {\n    name: u32\n    size: u32\n    sum: u32\n    next: u32\n    progress: Progress\n    is_due: bool\n    offered_at: Time::Moment\n    patience: Time::Span\n}",
-      "The board that sends. Two parcels with one name have to hold the same bytes. next is the place of the next piece."
-     ],
-     [
-      "type Taker: record {\n    name: u32\n    size: u32\n    sum: u32\n    got: u32\n    got_sum: u32\n    coming: u32\n    coming_sum: u32\n    is_whole: bool\n    is_declined: bool\n    owes: Owed\n}",
-      "The board that takes. Keep it through a reset, together with the pieces, and the parcel goes on from got. Call clear when a reset may have lost pieces."
-     ],
-     [
-      "type Owed: choice -> u8 {\n    NoAnswer\n    OwesPlace\n    OwesRefusal\n}",
-      ""
-     ],
-     [
-      "type Arrival: choice -> u8 {\n    NoParcel\n    NewParcel: u32\n    Piece: u32\n    Whole\n    Broken\n}",
-      "NewParcel gives a size in bytes. Piece gives the place of the bytes in the message, so write them there and call finish_writing. After Broken the sum was wrong, and the parcel starts again."
-     ],
-     [
-      "make_sum(size: u32, read: (u32) -> u8) = u32",
-      "The sum of a parcel, which offer needs. read gives the byte at a place."
-     ],
-     [
-      "offer(change sender: Sender, name: u32, size: u32, sum: u32, patience: Time::Span) = none",
-      "size is in bytes. The parcel is offered again every patience milliseconds until the other board answers."
-     ],
-     [
-      "renew(change sender: Sender) = none",
-      "Call it each time the link has opened, so the other board is asked how much it has."
-     ],
-     [
-      "is_under_way(sender: Sender) = bool",
-      ""
-     ],
-     [
-      "transmit(\n    change sender: Sender,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n    read: (u32) -> u8,\n) = bool",
-      "Gives true when it has put something to send into the message. read gives the byte at a place. Call it only when the message can go out now, because the next call gives the next piece."
-     ],
-     [
-      "hear(change sender: Sender, change message: Bounded<u8, room>) = bool",
-      "Gives true when the message was an answer about a parcel, and leaves it empty. Any other message stays as it is."
-     ],
-     [
-      "clear(change taker: Taker) = none",
-      "Forgets the parcel that was under way, on the board that takes."
-     ],
-     [
-      "hear_piece(change taker: Taker, change message: Bounded<u8, room>) = Arrival",
-      "Send what reply gives afterwards. An offer, or a piece that was not taken, leaves the message empty. A message about no parcel stays as it is."
-     ],
-     [
-      "finish_writing(change taker: Taker) = Arrival",
-      "Call it when the last piece has been written. Gives Whole or Broken after the last one of all. A piece that a reset cut off before this comes again."
-     ],
-     [
-      "decline(change taker: Taker) = none",
-      "Refuses the parcel that was offered, also when it is offered again, until clear."
-     ],
-     [
-      "reply(change taker: Taker, change message: Bounded<u8, room>) = bool",
-      "Gives true when it has put an answer into the message. Call it only when the message can go out now."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Seal",
-    "about": "Seals messages between two boards with a secret, against readers, forgers and repeats (AEAD).",
-    "entries": [
-     [
-      "type Start: record {\n    mark: [u8; 16]\n}",
-      "What tells one start of a board from every other one. It serves one session."
-     ],
-     [
-      "type Session: record {\n    root: HKDF::Root\n    board: Link::Board\n    other_board: Link::Board\n    sender: Keys::Sender\n    taker: Keys::Taker\n    talk: Meeting::Talk\n    greeted_at: Time::Moment\n    refused: u32\n}",
-      "One end of a sealed talk, with its keys. A copy would use its numbers again, so it has one owner. refused counts messages that were not genuine."
-     ],
-     [
-      "type Outcome: choice -> u8 {\n    Sealed\n    NotMet\n    NoRoom\n    NoNumber\n}",
-      "NotMet means that the other board could not open the message yet. NoNumber means that this start has sealed 4,294,967,295 messages, and a new session has to begin."
-     ],
-     [
-      "type Content: choice -> u8 {\n    Message\n    Update\n    Greeting\n    Refused\n}",
-      "Message and Update leave the message without its seal. Refused means that it was false, damaged or old, and leaves it empty."
-     ],
-     [
-      "patience: Time::Span = 10_000",
-      "The milliseconds before a board asks again when they have not met or a message was refused. So many false messages bring one greeting."
-     ],
-     [
-      "draw(change source: Random::Source) = Maybe<Start>",
-      "Draws the mark of a start. Gives Nothing when the source needs a new seed first."
-     ],
-     [
-      "draw_counted(change source: Random::Source, take number: Counters::Number) = Maybe<Start>",
-      "Draws a mark from random bytes and a stored counter together. It repeats only when the noise repeats and the counter is lost as well."
-     ],
-     [
-      "count(take number: Counters::Number) = Start",
-      "Makes a mark from a stored counter, on a board with no source of random bytes. A spare board, or one that lost its counter, needs another secret, because it would use the old numbers again."
-     ],
-     [
-      "find_mark(take start: Start) = [u8; 16]",
-      "Ends a start and gives its mark, for a talk between more than two boards."
-     ],
-     [
-      "begin(\n    root: HKDF::Root,\n    board: Link::Board,\n    other_board: Link::Board,\n    take start: Start,\n    now: Time::Moment,\n) = Maybe<Session>",
-      "Call it in on start, which runs again after a fault, with a new start each time. Gives Nothing when both boards have one number."
-     ],
-     [
-      "close(take session: Session) = none",
-      "Erases the keys of a session that is over."
-     ],
-     [
-      "renew(change session: Session) = none",
-      "Call it each time the link has opened. Messages that were sealed before are refused."
-     ],
-     [
-      "is_met(session: Session) = bool",
-      "Tells whether messages can be sealed for the other board. They are refused when an attacker has played an old question, until the boards have greeted again."
-     ],
-     [
-      "needs_greeting(session: Session, now: Time::Moment) = bool",
-      "Tells whether greet has something to do."
-     ],
-     [
-      "find_sleep_time(session: Session, now: Time::Moment) = Time::Span",
-      "How long needs_greeting stays false when no message comes."
-     ],
-     [
-      "greet(change session: Session, now: Time::Moment, change message: Bounded<u8, room>) = Outcome",
-      "Makes a message the greeting of this board, for Link::send. The build stops when the message has less room than 41 bytes."
-     ],
-     [
-      "seal(change session: Session, change message: Bounded<u8, room>) = Outcome",
-      "Seals a message in place for Link::send, and makes it 21 bytes longer. Send the messages in the order of sealing."
-     ],
-     [
-      "seal_update(change session: Session, change message: Bounded<u8, room>) = Outcome",
-      "Seals a message in place for Link::update, and makes it 21 bytes longer."
-     ],
-     [
-      "open(change session: Session, change message: Bounded<u8, room>) = Content",
-      "Opens a sealed message in place and says what it was."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Frame",
-    "about": "Finds frames in the bytes that arrive, kept apart by zeros (COBS) and guarded by a CRC of 21 bits.",
-    "entries": [
-     [
-      "type Mark: u8 ? 1..255",
-      "A byte that is never zero, so it travels as it is."
-     ],
-     [
-      "overhead: usize = 7",
-      "How many bytes a frame has more than its message. Two of them belong to the caller."
-     ],
-     [
-      "type Reader<room: usize>: record {\n    message: Bounded<u8, room>\n    sum: Check::Sum\n    held: u32\n    count: u8\n    left: u8\n    has_begun: bool\n    is_long: bool\n}",
-      "room is the longest frame in bytes, up to 128. message is whole after open and remove_two, until the next byte is received. Zeroed memory is a reader that waits for its first frame."
-     ],
-     [
-      "clear(change reader: Reader<room>) = none",
-      "Forgets the bytes of a frame that is not over."
-     ],
-     [
-      "write(change line: Bounded<u8, space>, message: [u8; ..128], first: Mark, last: Mark) = bool",
-      "Adds a message and two bytes of the caller to a line as one frame. Gives false, and adds nothing, when the line has no room."
-     ],
-     [
-      "receive(change reader: Reader<room>, byte: untrusted u8) = bool",
-      "Takes one byte from the line. Gives true when it ends a frame, which open then checks."
-     ],
-     [
-      "open(reader: Reader<room>) = bool",
-      "Tells whether a frame that is over arrived whole."
-     ],
-     [
-      "remove_two(change reader: Reader<room>) = (u8, u8)",
-      "Takes the two bytes of the caller off the end of a message that open has checked. Gives zeros when the message has fewer than two."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Readings",
-    "about": "Keeps the readings of a board in memory until somebody takes them in order (store and forward).",
-    "entries": [
-     [
-      "type Store<places: usize, size: usize>: record {\n    readings: [[u8; size]; places]\n    place: PlaceNumber<places>\n    first: u32\n    end: u32\n    talk: Talk::Talk<size>\n}",
-      "The oldest reading has the number first, and the next one gets the number end. place is where it goes."
-     ],
-     [
-      "type Taker<size: usize>: record {\n    mark: u32\n    next: u32\n    missed: u32\n    from: u32\n    count: u32\n    knows_store: bool\n    is_reading: bool\n    owes: Owed\n}",
-      "The board that takes readings of size bytes. next is the number of the reading that it needs next. missed counts the readings that were gone from the store before this board came to them."
-     ],
-     [
-      "type Owed: choice -> u8 {\n    NoAnswer\n    OwesCount\n    OwesPlace\n}",
-      ""
-     ],
-     [
-      "type Arrival: choice -> u8 {\n    NoReadings\n    NewStore: u32\n    NewReadings\n    OtherSize: u8\n}",
-      "NewStore gives the mark of a row of readings that this board was not taking from. OtherSize gives the size of the other board's readings, and this board can't take them."
-     ],
-     [
-      "type Reading<size: usize>: record {\n    number: u32\n    bytes: [u8; size]\n}",
-      ""
-     ],
-     [
-      "open(change store: Store<places, size>, mark: u32, patience: Time::Span) = none ? patience > 0",
-      "Empties the store. Give a mark that no row of readings had before, such as the count of starts. The other board is asked again after patience."
-     ],
-     [
-      "add(change store: Store<places, size>, reading: [u8; size]) = none",
-      "Puts a reading into the store, in the place of the oldest one when it is full."
-     ],
-     [
-      "renew(change store: Store<places, size>) = none",
-      "Call it each time the link has opened, so the other board is asked which reading it needs next."
-     ],
-     [
-      "count_waiting(store: Store<places, size>) = u32",
-      "How many readings the other board is not yet known to have."
-     ],
-     [
-      "count_lost(store: Store<places, size>) = u32",
-      "How many readings had to make room before the other board was known to have them."
-     ],
-     [
-      "transmit(\n    change store: Store<places, size>,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n) = bool",
-      "Gives true when it has filled the message with the next readings. Call it only when the message can go out now, as Link::is_open and Link::has_room tell together."
-     ],
-     [
-      "hear(change store: Store<places, size>, change message: Bounded<u8, room>) = bool",
-      "Gives true when the message was an answer of the other board. Any other message stays as it is."
-     ],
-     [
-      "clear(change taker: Taker<size>) = none",
-      "Forgets the store, so the next one gives every reading that it still holds."
-     ],
-     [
-      "resume(change taker: Taker<size>, mark: u32, last: u32) = none",
-      "Goes on behind the last reading that was kept from the store with this mark."
-     ],
-     [
-      "hear_store(change taker: Taker<size>, change message: Bounded<u8, room>) = Arrival",
-      "After NewReadings, call read_next with the same message until it gives Nothing, and send what reply gives then. A message of another kind stays as it is."
-     ],
-     [
-      "read_next(change taker: Taker<size>, message: Bounded<u8, room>) = Maybe<Reading<size>>",
-      "Gives the next reading of the message. Keep it for good before the next call, because that call says that it is kept."
-     ],
-     [
-      "reply(change taker: Taker<size>, change message: Bounded<u8, room>) = bool",
-      "Gives true when it has filled the message with an answer. Call it only when the message can go out now, and when every reading that read_next gave is kept."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Readings::Kept",
-    "about": "Keeps the measurements of a board in flash, so they stay through a reset and without power.",
-    "entries": [
-     [
-      "type Size: usize ? 1..119",
-      ""
-     ],
-     [
-      "type Store<size: Size>: record {\n    start: usize\n    sector_size: usize\n    sectors: u32\n    slots: u32\n    sector: u32\n    base: u32\n    first: u32\n    end: u32\n    is_erased: bool\n    has_doubt: bool\n    failures: u8\n    talk: Talk::Talk<size>\n}",
-      "Readings of size bytes in a ring of sectors. base is the number of the first one in the sector in use. The two slots before end may be half written while has_doubt."
-     ],
-     [
-      "type Opening: choice -> u8 {\n    Empty\n    WentOn\n    NoRoom\n}",
-      "NoRoom means that the region has fewer than two sectors of one size, and add keeps nothing."
-     ],
-     [
-      "open(\n    change store: Store<size>,\n    change region: Region,\n    mark: u32,\n    patience: Time::Span,\n) = Opening ? patience > 0",
-      "Goes on with the readings that the region holds, or begins an empty store with the mark, which no store had before. The other board is asked again after patience."
-     ],
-     [
-      "add(change store: Store<size>, change region: Region, reading: [u8; size]) = bool",
-      "Gives true when the reading stands in flash. The processor waits meanwhile, and once in each sector for an erase, up to 240 ms on a Pico 2."
-     ],
-     [
-      "read(store: Store<size>, number: u32) = Maybe<[u8; size]>",
-      "Gives a reading by its number, or Nothing when it is gone, damaged or was never written."
-     ],
-     [
-      "find_last(store: Store<size>) = Maybe<Readings::Reading<size>>",
-      "The newest reading, which tells a program after its start where it had been."
-     ],
-     [
-      "renew(change store: Store<size>) = none",
-      "Call it each time the link has opened, so the other board is asked which reading it needs next."
-     ],
-     [
-      "count_waiting(store: Store<size>) = u32",
-      "How many readings the other board is not yet known to have. After a start that is every one, until the other board has answered."
-     ],
-     [
-      "transmit(\n    change store: Store<size>,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n) = bool",
-      "Gives true when it has filled the message with the next readings. Call it only when the message can go out now, as Link::is_open and Link::has_room tell together."
-     ],
-     [
-      "hear(change store: Store<size>, change message: Bounded<u8, room>) = bool",
-      "Gives true when the message was an answer of the other board. Any other message stays as it is."
-     ]
-    ]
-   },
    {
     "name": "Alph::Cluster",
     "about": "Lets a few small boards share their work by heartbeats, with no board that leads.",
@@ -7391,6 +6895,114 @@
     ]
    },
    {
+    "name": "Alph::Command",
+    "about": "Asks another board to do something once, also when either resets: a remote procedure call (RPC).",
+    "entries": [
+     [
+      "answer_size: usize = 15",
+      "How many bytes an answer of the library itself takes. One of the program has 9 more than its own."
+     ],
+     [
+      "type Stage: choice -> u8 {\n    Idle\n    Due\n    Asked\n}",
+      ""
+     ],
+     [
+      "type Asker<room: usize>: record {\n    run: u16\n    number: u16\n    mark: u32\n    is_sure: bool\n    is_out: bool\n    command: Bounded<u8, room>\n    stage: Stage\n    asked_at: Time::Moment\n    patience: Time::Span\n}",
+      "The board that asks. room is the longest message in bytes, and a command has 9 fewer. is_sure says that the other board has told its standing, and is_out that the command may have been done."
+     ],
+     [
+      "type Given: choice -> u8 {\n    Taken\n    UnderWay\n    TooLong\n}",
+      "An asker has one command under way at a time."
+     ],
+     [
+      "type Reply: choice -> u8 {\n    NoReply\n    Answered\n    InDoubt\n    Refused\n}",
+      "Answered leaves the answer in the message. InDoubt means that the command may have been done. Refused means that the other board does not know the ticket any more, and will not do it."
+     ],
+     [
+      "type Task: choice -> u8 {\n    NoTask\n    Act: Once::Ticket\n    Answer\n}",
+      "For Act, the command is what is left of the message. For Answer, the message holds the answer to send back."
+     ],
+     [
+      "open(change asker: Asker<room>, run: Link::Run, patience: Time::Span) = none",
+      "Call it in on start, with another run at each start. A command with no answer goes again after patience, so choose it well above the longest wait of the link."
+     ],
+     [
+      "ask(change asker: Asker<room>, command: [u8; ..128]) = Given",
+      ""
+     ],
+     [
+      "transmit(\n    change asker: Asker<room>,\n    change message: Bounded<u8, size>,\n    now: Time::Moment,\n) = bool",
+      "Gives true when it has put something to send into the message. The build stops when the message has less room than the asker."
+     ],
+     [
+      "find_sleep_time(asker: Asker<room>, now: Time::Moment) = Time::Span",
+      "How long transmit has nothing to give."
+     ],
+     [
+      "renew(change asker: Asker<room>) = none",
+      "Call it each time the link has opened, because the other board may have started again. The command under way then goes once more."
+     ],
+     [
+      "hear(change asker: Asker<room>, change message: Bounded<u8, size>) = Reply",
+      "Reads a message that may hold the answer. One that belongs to no command stays as it is, and every other one but Answered leaves the message empty."
+     ],
+     [
+      "make_ticket(asker: Asker<room>) = Once::Ticket",
+      "The ticket of the command under way, or of the next one."
+     ],
+     [
+      "is_waiting(asker: Asker<room>) = bool",
+      "Tells whether a command is under way."
+     ],
+     [
+      "serve(\n    change ledger: Once::Ledger<Bounded<u8, size>, kept>,\n    change message: Bounded<u8, room>,\n    store: (Once::Ledger<Bounded<u8, size>, kept>) -> bool,\n) = Task",
+      "Reads a message that may hold a command, and leaves any other message as it is. store writes the ledger as Once::ask says. For Act, do the command in a later reaction, and call finish."
+     ],
+     [
+      "finish(\n    change ledger: Once::Ledger<Bounded<u8, size>, kept>,\n    ticket: Once::Ticket,\n    answer: Bounded<u8, size>,\n    change message: Bounded<u8, room>,\n) = bool",
+      "Makes a message the answer to send back. Gives false when the ledger no longer knows the command. The build stops when the message has less room than the answer and 9 bytes."
+     ]
+    ]
+   },
+   {
+    "name": "Alph::Command::Kept",
+    "about": "Keeps a ledger of commands through a reset, in memory or in a journal in flash.",
+    "entries": [
+     [
+      "type Place<size: usize>: record {\n    number: u16\n    progress: u8\n    count: u8\n    bytes: [u8; size]\n}",
+      "count is the length of the answer."
+     ],
+     [
+      "type Copy<places: usize, size: usize>: record {\n    turn: u32\n    sum: u32\n    mark: u32\n    run: u16\n    gone: u16\n    places: [Place<size>; places]\n}",
+      "Holds plain numbers, since memory holds any bits after the power was off. The copy with the later turn is the newer one."
+     ],
+     [
+      "type Ledger<places: usize, size: usize>: record {\n    copies: [Copy<places, size>; 2]\n}",
+      "Put it in a region named noinit. Answers have up to size bytes. What is in memory is lost with the power."
+     ],
+     [
+      "save(\n    change held: Ledger<places, size>,\n    ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
+      "Writes the older copy first and then the other, so a reset always leaves one of them whole. Gives true when both read back as they were written."
+     ],
+     [
+      "load(\n    held: Ledger<places, size>,\n    change ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
+      "A command that had started is in doubt then. Gives false when no copy is whole, and leaves the ledger as it is. Then clear it with a new mark, and save it."
+     ],
+     [
+      "count_words_for(places: Packed::Places, size: Packed::AnswerSize) = usize",
+      "How many numbers pack needs for a ledger of so many places with answers of so many bytes."
+     ],
+     [
+      "pack(ledger: Once::Ledger<Bounded<u8, size>, places>, change words: [u32; count]) = none",
+      "Writes a ledger as plain numbers, for a journal in flash. The build stops when there are fewer of them than count_words_for says."
+     ],
+     [
+      "unpack(\n    words: [u32; count],\n    found: Journal::Found,\n    change ledger: Once::Ledger<Bounded<u8, size>, places>,\n) = bool",
+      "found is the condition of the journal. Gives false when the last record is damaged, was never written or has another form. Then clear the ledger with a new mark, and commit it."
+     ]
+    ]
+   },
+   {
     "name": "Alph::Once",
     "about": "Lets a command run at most once, however often it is asked for, so asking again is idempotent.",
     "entries": [
@@ -7587,7 +7199,7 @@
     ]
    },
    {
-    "name": "Alph::Time",
+    "name": "Time",
     "about": "Moments and spans in milliseconds.",
     "entries": [
      [
@@ -7617,7 +7229,540 @@
     ]
    },
    {
-    "name": "Alph::IP",
+    "name": "Link",
+    "about": "Carries messages in order between two boards over a line that loses and damages bytes.",
+    "entries": [
+     [
+      "type Board: u8",
+      "The two boards on a line need different numbers."
+     ],
+     [
+      "type Run: u16 ? 1..65535",
+      "Each start of a board needs another run. Startup counts them."
+     ],
+     [
+      "type Pace: record {\n    patience: Time::Span\n    longest: Time::Span\n    idle: Time::Span\n} ? patience > 0 and patience <= longest and idle > 0",
+      "A message goes out again after patience, its timeout, which doubles up to longest. longest is well above the time there and back. A silent board sends a receipt every idle milliseconds."
+     ],
+     [
+      "type Outcome: choice -> u8 {\n    Kept\n    Full\n    TooLong\n}",
+      ""
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Message\n    Update\n    Opened: u8\n}",
+      "The bytes of a Message or an Update are in arrived.message until the next byte is received. Opened tells how many messages from before may not have arrived."
+     ],
+     [
+      "type Counts: record {\n    damaged: u32\n    resent: u32\n    refused: u32\n    renewed: u32\n}",
+      "refused counts frames of a board that does not fit this one. renewed counts the talks that began again because the numbers of the two boards no longer agreed."
+     ],
+     [
+      "type End<room: Room, kept: Places>: record {\n    arrived: Frame::Reader<room>\n    talk: Greeting::Talk\n    outgoing: Outgoing::Outgoing<room, kept>\n    newest: Bounded<u8, room>\n    incoming: Incoming::Incoming\n    has_newest: bool\n    newest_waits: bool\n    was_greeting: bool\n    has_misfit: bool\n    misfit_at: Time::Moment\n    patience: Time::Span\n    longest: Time::Span\n    idle: Time::Span\n    transmitted_at: Time::Moment\n    heard_at: Time::Moment\n    greeted_at: Time::Moment\n    counts: Counts\n}",
+      "room is the longest frame in bytes, the same on both boards, and a message has 7 fewer. kept is how many messages can wait until the other board has them."
+     ],
+     [
+      "smallest_room: usize = 14",
+      "The bytes that the frame of a greeting takes."
+     ],
+     [
+      "open(\n    change end: End<room, kept>,\n    board: Board,\n    run: Run,\n    pace: Pace,\n    now: Time::Moment,\n) = none",
+      "Call it in on start, before anything else here."
+     ],
+     [
+      "send(change end: End<room, kept>, message: [u8; ..128]) = Outcome",
+      "Keeps a message of up to room less 7 bytes until the other board has it."
+     ],
+     [
+      "update(change end: End<room, kept>, message: [u8; ..128]) = Outcome",
+      "Sends a value of which only the newest matters. It takes the place of one that still waits, and it may be lost."
+     ],
+     [
+      "pause(change end: End<room, kept>, is_paused: bool) = none",
+      "Turns new messages away while is_paused is true. The other board keeps them."
+     ],
+     [
+      "is_open(end: End<room, kept>) = bool",
+      ""
+     ],
+     [
+      "count_waiting(end: End<room, kept>) = usize",
+      "How many messages the other board is not yet known to have."
+     ],
+     [
+      "has_room(end: End<room, kept>) = bool",
+      "Ask it before sealing a message, because a sealed one has used up its number."
+     ],
+     [
+      "measure_silence(end: End<room, kept>, now: Time::Moment) = u32",
+      "The milliseconds since the other board was last heard, up to 24 days."
+     ],
+     [
+      "receive(change end: End<room, kept>, byte: untrusted u8, now: Time::Moment) = News",
+      ""
+     ],
+     [
+      "transmit(\n    change end: End<room, kept>,\n    now: Time::Moment,\n    change line: Bounded<u8, space>,\n) = bool",
+      "Adds the next frame that is due, and gives true when it added one. Call it at least every few milliseconds, with a line that has room free bytes."
+     ],
+     [
+      "find_sleep_time(end: End<room, kept>, now: Time::Moment) = Time::Span",
+      "How long transmit has nothing to do when no byte arrives and nothing is sent, or 0 when a frame is due."
+     ]
+    ]
+   },
+   {
+    "name": "Link::Frame",
+    "about": "Finds frames in the bytes that arrive, kept apart by zeros (COBS) and guarded by a CRC of 21 bits.",
+    "entries": [
+     [
+      "type Mark: u8 ? 1..255",
+      "A byte that is never zero, so it travels as it is."
+     ],
+     [
+      "overhead: usize = 7",
+      "How many bytes a frame has more than its message. Two of them belong to the caller."
+     ],
+     [
+      "type Reader<room: usize>: record {\n    message: Bounded<u8, room>\n    sum: Check::Sum\n    held: u32\n    count: u8\n    left: u8\n    has_begun: bool\n    is_long: bool\n}",
+      "room is the longest frame in bytes, up to 128. message is whole after open and remove_two, until the next byte is received. Zeroed memory is a reader that waits for its first frame."
+     ],
+     [
+      "clear(change reader: Reader<room>) = none",
+      "Forgets the bytes of a frame that is not over."
+     ],
+     [
+      "write(change line: Bounded<u8, space>, message: [u8; ..128], first: Mark, last: Mark) = bool",
+      "Adds a message and two bytes of the caller to a line as one frame. Gives false, and adds nothing, when the line has no room."
+     ],
+     [
+      "receive(change reader: Reader<room>, byte: untrusted u8) = bool",
+      "Takes one byte from the line. Gives true when it ends a frame, which open then checks."
+     ],
+     [
+      "open(reader: Reader<room>) = bool",
+      "Tells whether a frame that is over arrived whole."
+     ],
+     [
+      "remove_two(change reader: Reader<room>) = (u8, u8)",
+      "Takes the two bytes of the caller off the end of a message that open has checked. Gives zeros when the message has fewer than two."
+     ]
+    ]
+   },
+   {
+    "name": "Link::Parcel",
+    "about": "Carries something larger than memory to another board in pieces, such as a firmware update (OTA).",
+    "entries": [
+     [
+      "type Progress: choice -> u8 {\n    Empty\n    Offered\n    OnTheWay\n    Delivered\n    Declined\n}",
+      "Delivered means that the other board has all of it, and that its sum is right. Declined means that the other board does not want it."
+     ],
+     [
+      "type Sender: record {\n    name: u32\n    size: u32\n    sum: u32\n    next: u32\n    progress: Progress\n    is_due: bool\n    offered_at: Time::Moment\n    patience: Time::Span\n}",
+      "The board that sends. Two parcels with one name have to hold the same bytes. next is the place of the next piece."
+     ],
+     [
+      "type Taker: record {\n    name: u32\n    size: u32\n    sum: u32\n    got: u32\n    got_sum: u32\n    coming: u32\n    coming_sum: u32\n    is_whole: bool\n    is_declined: bool\n    owes: Owed\n}",
+      "The board that takes. Keep it through a reset, together with the pieces, and the parcel goes on from got. Call clear when a reset may have lost pieces."
+     ],
+     [
+      "type Owed: choice -> u8 {\n    NoAnswer\n    OwesPlace\n    OwesRefusal\n}",
+      ""
+     ],
+     [
+      "type Arrival: choice -> u8 {\n    NoParcel\n    NewParcel: u32\n    Piece: u32\n    Whole\n    Broken\n}",
+      "NewParcel gives a size in bytes. Piece gives the place of the bytes in the message, so write them there and call finish_writing. After Broken the sum was wrong, and the parcel starts again."
+     ],
+     [
+      "make_sum(size: u32, read: (u32) -> u8) = u32",
+      "The sum of a parcel, which offer needs. read gives the byte at a place."
+     ],
+     [
+      "offer(change sender: Sender, name: u32, size: u32, sum: u32, patience: Time::Span) = none",
+      "size is in bytes. The parcel is offered again every patience milliseconds until the other board answers."
+     ],
+     [
+      "renew(change sender: Sender) = none",
+      "Call it each time the link has opened, so the other board is asked how much it has."
+     ],
+     [
+      "is_under_way(sender: Sender) = bool",
+      ""
+     ],
+     [
+      "transmit(\n    change sender: Sender,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n    read: (u32) -> u8,\n) = bool",
+      "Gives true when it has put something to send into the message. read gives the byte at a place. Call it only when the message can go out now, because the next call gives the next piece."
+     ],
+     [
+      "hear(change sender: Sender, change message: Bounded<u8, room>) = bool",
+      "Gives true when the message was an answer about a parcel, and leaves it empty. Any other message stays as it is."
+     ],
+     [
+      "clear(change taker: Taker) = none",
+      "Forgets the parcel that was under way, on the board that takes."
+     ],
+     [
+      "hear_piece(change taker: Taker, change message: Bounded<u8, room>) = Arrival",
+      "Send what reply gives afterwards. An offer, or a piece that was not taken, leaves the message empty. A message about no parcel stays as it is."
+     ],
+     [
+      "finish_writing(change taker: Taker) = Arrival",
+      "Call it when the last piece has been written. Gives Whole or Broken after the last one of all. A piece that a reset cut off before this comes again."
+     ],
+     [
+      "decline(change taker: Taker) = none",
+      "Refuses the parcel that was offered, also when it is offered again, until clear."
+     ],
+     [
+      "reply(change taker: Taker, change message: Bounded<u8, room>) = bool",
+      "Gives true when it has put an answer into the message. Call it only when the message can go out now."
+     ]
+    ]
+   },
+   {
+    "name": "Link::Seal",
+    "about": "Seals messages between two boards with a secret, against readers, forgers and repeats (AEAD).",
+    "entries": [
+     [
+      "type Start: record {\n    mark: [u8; 16]\n}",
+      "What tells one start of a board from every other one. It serves one session."
+     ],
+     [
+      "type Session: record {\n    root: HKDF::Root\n    board: Link::Board\n    other_board: Link::Board\n    sender: Keys::Sender\n    taker: Keys::Taker\n    talk: Meeting::Talk\n    greeted_at: Time::Moment\n    refused: u32\n}",
+      "One end of a sealed talk, with its keys. A copy would use its numbers again, so it has one owner. refused counts messages that were not genuine."
+     ],
+     [
+      "type Outcome: choice -> u8 {\n    Sealed\n    NotMet\n    NoRoom\n    NoNumber\n}",
+      "NotMet means that the other board could not open the message yet. NoNumber means that this start has sealed 4,294,967,295 messages, and a new session has to begin."
+     ],
+     [
+      "type Content: choice -> u8 {\n    Message\n    Update\n    Greeting\n    Refused\n}",
+      "Message and Update leave the message without its seal. Refused means that it was false, damaged or old, and leaves it empty."
+     ],
+     [
+      "patience: Time::Span = 10_000",
+      "The milliseconds before a board asks again when they have not met or a message was refused. So many false messages bring one greeting."
+     ],
+     [
+      "draw(change source: Random::Source) = Maybe<Start>",
+      "Draws the mark of a start. Gives Nothing when the source needs a new seed first."
+     ],
+     [
+      "draw_counted(change source: Random::Source, take number: Counters::Number) = Maybe<Start>",
+      "Draws a mark from random bytes and a stored counter together. It repeats only when the noise repeats and the counter is lost as well."
+     ],
+     [
+      "count(take number: Counters::Number) = Start",
+      "Makes a mark from a stored counter, on a board with no source of random bytes. A spare board, or one that lost its counter, needs another secret, because it would use the old numbers again."
+     ],
+     [
+      "find_mark(take start: Start) = [u8; 16]",
+      "Ends a start and gives its mark, for a talk between more than two boards."
+     ],
+     [
+      "begin(\n    root: HKDF::Root,\n    board: Link::Board,\n    other_board: Link::Board,\n    take start: Start,\n    now: Time::Moment,\n) = Maybe<Session>",
+      "Call it in on start, which runs again after a fault, with a new start each time. Gives Nothing when both boards have one number."
+     ],
+     [
+      "close(take session: Session) = none",
+      "Erases the keys of a session that is over."
+     ],
+     [
+      "renew(change session: Session) = none",
+      "Call it each time the link has opened. Messages that were sealed before are refused."
+     ],
+     [
+      "is_met(session: Session) = bool",
+      "Tells whether messages can be sealed for the other board. They are refused when an attacker has played an old question, until the boards have greeted again."
+     ],
+     [
+      "needs_greeting(session: Session, now: Time::Moment) = bool",
+      "Tells whether greet has something to do."
+     ],
+     [
+      "find_sleep_time(session: Session, now: Time::Moment) = Time::Span",
+      "How long needs_greeting stays false when no message comes."
+     ],
+     [
+      "greet(change session: Session, now: Time::Moment, change message: Bounded<u8, room>) = Outcome",
+      "Makes a message the greeting of this board, for Link::send. The build stops when the message has less room than 41 bytes."
+     ],
+     [
+      "seal(change session: Session, change message: Bounded<u8, room>) = Outcome",
+      "Seals a message in place for Link::send, and makes it 21 bytes longer. Send the messages in the order of sealing."
+     ],
+     [
+      "seal_update(change session: Session, change message: Bounded<u8, room>) = Outcome",
+      "Seals a message in place for Link::update, and makes it 21 bytes longer."
+     ],
+     [
+      "open(change session: Session, change message: Bounded<u8, room>) = Content",
+      "Opens a sealed message in place and says what it was."
+     ]
+    ]
+   },
+   {
+    "name": "Readings",
+    "about": "Keeps the readings of a board in memory until somebody takes them in order (store and forward).",
+    "entries": [
+     [
+      "type Store<places: usize, size: usize>: record {\n    readings: [[u8; size]; places]\n    place: PlaceNumber<places>\n    first: u32\n    end: u32\n    talk: Talk::Talk<size>\n}",
+      "The oldest reading has the number first, and the next one gets the number end. place is where it goes."
+     ],
+     [
+      "type Taker<size: usize>: record {\n    mark: u32\n    next: u32\n    missed: u32\n    from: u32\n    count: u32\n    knows_store: bool\n    is_reading: bool\n    owes: Owed\n}",
+      "The board that takes readings of size bytes. next is the number of the reading that it needs next. missed counts the readings that were gone from the store before this board came to them."
+     ],
+     [
+      "type Owed: choice -> u8 {\n    NoAnswer\n    OwesCount\n    OwesPlace\n}",
+      ""
+     ],
+     [
+      "type Arrival: choice -> u8 {\n    NoReadings\n    NewStore: u32\n    NewReadings\n    OtherSize: u8\n}",
+      "NewStore gives the mark of a row of readings that this board was not taking from. OtherSize gives the size of the other board's readings, and this board can't take them."
+     ],
+     [
+      "type Reading<size: usize>: record {\n    number: u32\n    bytes: [u8; size]\n}",
+      ""
+     ],
+     [
+      "open(change store: Store<places, size>, mark: u32, patience: Time::Span) = none ? patience > 0",
+      "Empties the store. Give a mark that no row of readings had before, such as the count of starts. The other board is asked again after patience."
+     ],
+     [
+      "add(change store: Store<places, size>, reading: [u8; size]) = none",
+      "Puts a reading into the store, in the place of the oldest one when it is full."
+     ],
+     [
+      "renew(change store: Store<places, size>) = none",
+      "Call it each time the link has opened, so the other board is asked which reading it needs next."
+     ],
+     [
+      "count_waiting(store: Store<places, size>) = u32",
+      "How many readings the other board is not yet known to have."
+     ],
+     [
+      "count_lost(store: Store<places, size>) = u32",
+      "How many readings had to make room before the other board was known to have them."
+     ],
+     [
+      "transmit(\n    change store: Store<places, size>,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n) = bool",
+      "Gives true when it has filled the message with the next readings. Call it only when the message can go out now, as Link::is_open and Link::has_room tell together."
+     ],
+     [
+      "hear(change store: Store<places, size>, change message: Bounded<u8, room>) = bool",
+      "Gives true when the message was an answer of the other board. Any other message stays as it is."
+     ],
+     [
+      "clear(change taker: Taker<size>) = none",
+      "Forgets the store, so the next one gives every reading that it still holds."
+     ],
+     [
+      "resume(change taker: Taker<size>, mark: u32, last: u32) = none",
+      "Goes on behind the last reading that was kept from the store with this mark."
+     ],
+     [
+      "hear_store(change taker: Taker<size>, change message: Bounded<u8, room>) = Arrival",
+      "After NewReadings, call read_next with the same message until it gives Nothing, and send what reply gives then. A message of another kind stays as it is."
+     ],
+     [
+      "read_next(change taker: Taker<size>, message: Bounded<u8, room>) = Maybe<Reading<size>>",
+      "Gives the next reading of the message. Keep it for good before the next call, because that call says that it is kept."
+     ],
+     [
+      "reply(change taker: Taker<size>, change message: Bounded<u8, room>) = bool",
+      "Gives true when it has filled the message with an answer. Call it only when the message can go out now, and when every reading that read_next gave is kept."
+     ]
+    ]
+   },
+   {
+    "name": "Readings::Kept",
+    "about": "Keeps the measurements of a board in flash, so they stay through a reset and without power.",
+    "entries": [
+     [
+      "type Size: usize ? 1..119",
+      ""
+     ],
+     [
+      "type Store<size: Size>: record {\n    start: usize\n    sector_size: usize\n    sectors: u32\n    slots: u32\n    sector: u32\n    base: u32\n    first: u32\n    end: u32\n    is_erased: bool\n    has_doubt: bool\n    failures: u8\n    talk: Talk::Talk<size>\n}",
+      "Readings of size bytes in a ring of sectors. base is the number of the first one in the sector in use. The two slots before end may be half written while has_doubt."
+     ],
+     [
+      "type Opening: choice -> u8 {\n    Empty\n    WentOn\n    NoRoom\n}",
+      "NoRoom means that the region has fewer than two sectors of one size, and add keeps nothing."
+     ],
+     [
+      "open(\n    change store: Store<size>,\n    change region: Region,\n    mark: u32,\n    patience: Time::Span,\n) = Opening ? patience > 0",
+      "Goes on with the readings that the region holds, or begins an empty store with the mark, which no store had before. The other board is asked again after patience."
+     ],
+     [
+      "add(change store: Store<size>, change region: Region, reading: [u8; size]) = bool",
+      "Gives true when the reading stands in flash. The processor waits meanwhile, and once in each sector for an erase, up to 240 ms on a Pico 2."
+     ],
+     [
+      "read(store: Store<size>, number: u32) = Maybe<[u8; size]>",
+      "Gives a reading by its number, or Nothing when it is gone, damaged or was never written."
+     ],
+     [
+      "find_last(store: Store<size>) = Maybe<Readings::Reading<size>>",
+      "The newest reading, which tells a program after its start where it had been."
+     ],
+     [
+      "renew(change store: Store<size>) = none",
+      "Call it each time the link has opened, so the other board is asked which reading it needs next."
+     ],
+     [
+      "count_waiting(store: Store<size>) = u32",
+      "How many readings the other board is not yet known to have. After a start that is every one, until the other board has answered."
+     ],
+     [
+      "transmit(\n    change store: Store<size>,\n    change message: Bounded<u8, room>,\n    now: Time::Moment,\n) = bool",
+      "Gives true when it has filled the message with the next readings. Call it only when the message can go out now, as Link::is_open and Link::has_room tell together."
+     ],
+     [
+      "hear(change store: Store<size>, change message: Bounded<u8, room>) = bool",
+      "Gives true when the message was an answer of the other board. Any other message stays as it is."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "calls-network",
+  "title": "Network calls",
+  "about": "Network cards, IP, TCP, MQTT, web pages and TLS.",
+  "modules": [
+   {
+    "name": "Net::Ethernet",
+    "about": "Ethernet frames for a board with a network card, and the cards that belong to addresses.",
+    "entries": [
+     [
+      "type Card: [u8; 6]",
+      "The six numbers that name a network card."
+     ],
+     [
+      "type Front: [u8; 14]",
+      "What stands before a packet: the card it goes to, the one it comes from, and what it is."
+     ],
+     [
+      "type Port<count: usize>: record {\n    card: Card\n    address: IP::Address\n    neighbors: [Neighbors::Neighbor; count]\n}",
+      "The board's end of a cable, with up to count neighbors."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Answer\n    Packet\n}",
+      "What a frame was. Answer: send the front and the answer that receive has filled. Packet: it carries an IP packet."
+     ],
+     [
+      "everybody: Card = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]",
+      ""
+     ],
+     [
+      "front_size: usize = 14",
+      ""
+     ],
+     [
+      "least: usize = 60",
+      "The smallest frame that a cable carries, without its sum. The driver of a card adds zeros to a shorter one."
+     ],
+     [
+      "open(change port: Port<count>, card: Card, address: IP::Address) = none",
+      ""
+     ],
+     [
+      "receive(\n    change port: Port<count>,\n    front: Front,\n    packet: [u8; ..1500],\n    now: Time::Moment,\n    change answer_front: Front,\n    change answer: Bounded<u8, room>,\n) = News",
+      "Reads a frame. A question for this board's address is answered in answer, which goes behind answer_front and needs room for 28 bytes. An IP packet stays in packet."
+     ],
+     [
+      "learn(change port: Port<count>, address: IP::Address, card: Card, now: Time::Moment) = none",
+      "Notes the card of a neighbor, in the place of the one that was quiet for longest when all are taken. Call it for the sender of a packet that came straight from it."
+     ],
+     [
+      "read_sender(front: Front) = Card",
+      ""
+     ],
+     [
+      "make_answer_front(port: Port<count>, front: Front) = Front",
+      "The front for a packet back to the card that a frame came from."
+     ],
+     [
+      "find_front(port: Port<count>, address: IP::Address, now: Time::Moment) = Maybe<Front>",
+      "The front for a packet to a neighbor or to everybody, or Nothing when the neighbor's card is not known. Then send what ask gives, and the packet again once the neighbor has answered."
+     ],
+     [
+      "ask(port: Port<count>, change question: Bounded<u8, room>, address: IP::Address) = Front",
+      "Writes a question to everybody who has an address, and gives the front for it. The question needs room for 28 bytes."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::VirtIO",
+    "about": "A driver for the network cards of virtual machines (Virtio 1.2, with registers in memory).",
+    "entries": [
+     [
+      "type Registers: layout {\n    magic: u32 at byte 0 read\n    version: u32 at byte 4 read\n    kind: u32 at byte 8 read\n    offers: u32 at byte 16 read\n    offers_part: u32 at byte 20 write\n    wants: u32 at byte 32 write\n    wants_part: u32 at byte 36 write\n    ring: u32 at byte 48 write\n    most_places: u32 at byte 52 read\n    places: u32 at byte 56 write\n    is_ready: u32 at byte 68\n    look: u32 at byte 80 write\n    events: u32 at byte 96 read\n    seen: u32 at byte 100 write\n    status: u32 at byte 112\n    table_low: u32 at byte 128 write\n    table_high: u32 at byte 132 write\n    given_low: u32 at byte 144 write\n    given_high: u32 at byte 148 write\n    back_low: u32 at byte 160 write\n    back_high: u32 at byte 164 write\n    card_low: u32 at byte 256 read\n    card_high: u32 at byte 260 read\n}",
+      ""
+     ],
+     [
+      "type Driver: record {\n    given: [u16; 2]\n    back: [u16; 2]\n}",
+      "given counts the places that the card got, for incoming and outgoing frames, and back those that it has returned and the program has seen."
+     ],
+     [
+      "type Ready: record {\n    start: usize\n}",
+      "Says that a card runs, and where its memory begins. Only start gives one, so the build refuses a program that uses a card which may not be there."
+     ],
+     [
+      "memory_size: usize = 0x1_1000",
+      "What the driver takes of the region that it shares with the card, which begins at a multiple of 16."
+     ],
+     [
+      "start(change driver: Driver, change card: Registers, change memory: Region) = Maybe<Ready>",
+      "Starts the card, and gives it all places for incoming frames. Gives Nothing when there is no card or it refuses. The region needs memory_size bytes that nothing else uses."
+     ],
+     [
+      "receive(\n    ready: Ready,\n    change driver: Driver,\n    change card: Registers,\n    change memory: Region,\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Takes the next frame that has come: its front, and what it carries into packet. Gives false when there is none. A frame that is too short or doesn't fit leaves packet empty."
+     ],
+     [
+      "send(\n    ready: Ready,\n    change driver: Driver,\n    change card: Registers,\n    change memory: Region,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n) = bool",
+      "Sends a frame with this front and what it carries. Gives false when all places still wait for the card. A frame that is shorter than 60 bytes gets zeros behind it."
+     ],
+     [
+      "answer_interrupt(change card: Registers) = none",
+      "Tells the card that its interrupt was seen."
+     ],
+     [
+      "read_name(card: Registers) = Ethernet::Card",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Net::Card::NCM",
+    "about": "The blocks of frames that a USB network card carries, by the class CDC-NCM 1.0.",
+    "entries": [
+     [
+      "most: usize = 2048",
+      "The largest block in both directions, which is the smallest that the class allows for it."
+     ],
+     [
+      "type Reader: record {\n    table: usize\n    item: usize\n    left: usize\n}",
+      "table is the place of the current table, and 0 at the end. item counts the frames in it, and left the steps that the reader may still make, so tables in a ring end."
+     ],
+     [
+      "open(block: [u8; ..2048]) = Reader",
+      "Begins to read a block that has come. One that is damaged holds no frames."
+     ],
+     [
+      "receive(\n    change reader: Reader,\n    block: [u8; ..2048],\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Takes the next frame: its front, and what it carries into packet. Gives false when there is none left. A frame that is too short, too long or outside of the block leaves packet empty."
+     ],
+     [
+      "write(\n    change block: Bounded<u8, room>,\n    number: u16,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n) = bool",
+      "Fills a block with one frame. number is another one for each block. Gives false when the block has no room for it."
+     ]
+    ]
+   },
+   {
+    "name": "Net::IP",
     "about": "The Internet Protocol, version 4, for a board with one line to the rest of the world.",
     "entries": [
      [
@@ -7687,7 +7832,7 @@
     ]
    },
    {
-    "name": "Alph::IP::Header",
+    "name": "Net::IP::Header",
     "about": "The front of an IPv4 packet (RFC 791), and the sums that IP, UDP and TCP share (RFC 1071).",
     "entries": [
      [
@@ -7745,7 +7890,7 @@
     ]
    },
    {
-    "name": "Alph::IP::Text",
+    "name": "Net::IP::Text",
     "about": "Reads an IPv4 address that is written as four numbers with dots.",
     "entries": [
      [
@@ -7755,7 +7900,7 @@
     ]
    },
    {
-    "name": "Alph::IP::SLIP",
+    "name": "Net::IP::SLIP",
     "about": "Marks where a packet ends on a serial line or a USB cable (RFC 1055).",
     "entries": [
      [
@@ -7777,7 +7922,7 @@
     ]
    },
    {
-    "name": "Alph::UDP",
+    "name": "Net::UDP",
     "about": "UDP: single messages between ports of two computers, which may get lost or come twice (RFC 768).",
     "entries": [
      [
@@ -7803,7 +7948,7 @@
     ]
    },
    {
-    "name": "Alph::TCP",
+    "name": "Net::TCP",
     "about": "TCP: a stream of bytes to a port of another computer, in order and without gaps, after RFC 9293.",
     "entries": [
      [
@@ -7901,129 +8046,383 @@
     ]
    },
    {
-    "name": "Alph::HTTP",
-    "about": "A small web server's half of HTTP 1.1 (RFC 9112): it reads what a browser asks, and answers.",
+    "name": "Net::DHCP",
+    "about": "The messages by which a computer gets its address on a network (RFC 2131 and RFC 2132).",
     "entries": [
      [
-      "type Method: choice -> u8 {\n    Get\n    Head\n    Post\n    Other\n}",
-      "What the browser wants to do. Get and Head ask for a page, and Head wants the front alone. Post sends a body."
-     ],
-     [
-      "type News: choice -> u8 {\n    NoNews\n    Asked\n    Broken\n}",
-      "Asked: the question is whole. Broken: this is no HTTP, or a name or a body is too long. Send an answer with BadQuestion then, and close the stream."
-     ],
-     [
-      "type Question<room: usize>: record {\n    method: Method\n    path: Bounded<u8, 128>\n    body: Bounded<u8, room>\n    reader: Reader::State\n}",
-      "path is what stands behind the name of the computer in the address, such as /light?on, and body holds up to room bytes that a Post sends."
-     ],
-     [
-      "type Status: choice -> u16 {\n    Fine\n    BadQuestion\n    NotFound\n    OnlyGet\n    OnlyPost\n    Failed\n}",
-      "What an answer says about the question. OnlyGet refuses every method but Get and Head for this path, and OnlyPost every one but Post. A Get may not change anything (RFC 9110, 9.2.1)."
-     ],
-     [
-      "clear(change question: Question<room>) = none",
+      "server_port: u16 = 67",
       ""
      ],
      [
-      "receive(change question: Question<room>, byte: untrusted u8) = News",
-      "Reads the next byte of a question. Bytes behind a whole or a broken one bring no news."
+      "client_port: u16 = 68",
+      ""
      ],
      [
-      "answer(\n    change page: Bounded<u8, space>,\n    question: Question<room>,\n    status: Status,\n    kind: [u8; ..64],\n    body: [u8; ..65_535],\n) = bool",
-      "Writes a whole answer into a page: its front, and the body unless the browser asked for the front alone. kind names what the body is, such as text/html. Without room the page stays empty."
+      "discover: u8 = 1",
+      "The kinds of messages. A client sends discover, request, decline, release and inform. A server sends offer, agree and refuse."
+     ],
+     [
+      "offer: u8 = 2",
+      ""
+     ],
+     [
+      "request: u8 = 3",
+      ""
+     ],
+     [
+      "decline: u8 = 4",
+      ""
+     ],
+     [
+      "agree: u8 = 5",
+      ""
+     ],
+     [
+      "refuse: u8 = 6",
+      ""
+     ],
+     [
+      "release: u8 = 7",
+      ""
+     ],
+     [
+      "inform: u8 = 8",
+      ""
+     ],
+     [
+      "nobody: IP::Address = [0, 0, 0, 0]",
+      "The address of a computer that has none yet, and what stands for a missing one in a message."
+     ],
+     [
+      "packet_size: usize = 328",
+      "The bytes of a packet with a message in it."
+     ],
+     [
+      "type Message: record {\n    kind: u8\n    is_question: bool\n    number: u32\n    card: Ethernet::Card\n    current: IP::Address\n    given: IP::Address\n    relay: IP::Address\n    wanted: IP::Address\n    server: IP::Address\n    mask: IP::Address\n    way_out: IP::Address\n    names: IP::Address\n    seconds: u32\n}",
+      "current is the address that the client has, given the one that it gets, and wanted the one that it asks for. A field that a message doesn't have is 0."
+     ],
+     [
+      "begin(kind: u8, is_question: bool, number: u32, card: Ethernet::Card) = Message",
+      "A message with nothing in it but its kind and what names the client."
+     ],
+     [
+      "read(packet: [u8; ..1500], message: UDP::Message) = Maybe<Message>",
+      "Gives Nothing for a UDP message that is none of these, has no kind, or is for a card of another sort than Ethernet."
+     ],
+     [
+      "write(\n    change host: IP::Host,\n    change packet: Bounded<u8, room>,\n    to: IP::Address,\n    message: Message,\n) = bool",
+      "Gives false when the packet has less room than packet_size."
      ]
     ]
    },
    {
-    "name": "Alph::HTTP::Client",
-    "about": "The asking half of HTTP 1.1 (RFC 9112): it writes a question to a server and reads the reply.",
+    "name": "Net::DHCP::Client",
+    "about": "Gets an address for this board and keeps it as long as the network allows (RFC 2131, 4.4).",
     "entries": [
      [
-      "type Stage: choice -> u8 {\n    InVersion\n    InStatus\n    InReason\n    InName\n    InValue\n    InBody\n    InPieceSize\n    InPieceNote\n    InPiece\n    BehindPiece\n    InTrailer\n    Over\n}",
-      "What comes next in a reply."
+      "type Stage: choice -> u8 {\n    Looking\n    Asking\n    Bound\n}",
+      "Looking: it asks everybody for an address. Asking: it has an offer and accepts it. Bound: it has an address."
      ],
      [
-      "type Length: choice -> u8 {\n    NoBody\n    BySize\n    ByPieces\n    ByEnd\n}",
-      "How the end of a body is known: there is none, by its size, by pieces with a size each, or by the end of the stream (RFC 9112, 6.3)."
+      "type Client: record {\n    stage: Stage\n    card: Ethernet::Card\n    number: u32\n    network: DHCP::Message\n    begun_at: Time::Moment\n    span: Time::Span\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n    is_waiting: bool\n}",
+      "network is what the client was told, with its address in given. It holds for span from begun_at on. asked_at, pause, tries and is_waiting, for an answer, belong to the last question."
      ],
      [
-      "type Reply<room: usize>: record {\n    status: u16\n    body: Bounded<u8, room>\n    count: u32\n    is_cut: bool\n    stage: Stage\n    length: Length\n    left: u32\n    has_digit: bool\n    is_head: bool\n    front: ReplyFront::Front\n}",
-      "status is a number such as 200 or 404, and count that of all bytes in the body. body holds the first of them, or those since the program has cleared it. is_cut says that some had no room."
+      "clear(change client: Client, change host: IP::Host, card: Ethernet::Card, seed: u32) = none",
+      "Begins to look for an address. seed should be another number after each start, so that two boards that start together don't ask in step."
      ],
      [
-      "type News: choice -> u8 {\n    NoNews\n    Whole\n    Broken\n}",
-      "Whole: the reply is there. is_cut says that body had no room for all of it. Broken: this is no HTTP, or it ended too early."
+      "has_address(client: Client, now: Time::Moment) = bool",
+      ""
      ],
      [
-      "ask(change line: Bounded<u8, space>, host: [u8; ..256], path: [u8; ..256]) = bool",
-      "Writes a question into a line. host is the name of the server, with :port when that is not 80. Gives false, and leaves the line empty, without room or when a text has a wrong letter."
+      "find_next_computer(client: Client, address: IP::Address) = IP::Address",
+      "The computer that a packet to an address goes to first. It is the router for one outside of this network, and for all when the server didn't say how large the network is."
      ],
      [
-      "send(\n    change line: Bounded<u8, space>,\n    host: [u8; ..256],\n    path: [u8; ..256],\n    kind: [u8; ..64],\n    body: [u8; ..65_535],\n) = bool",
-      "Like ask, with a body for the server. kind names what the body is, such as application/json."
+      "transmit(\n    change client: Client,\n    change host: IP::Host,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Fills a packet with room for DHCP::packet_size bytes with the next question, when one is due. Call it often. When the time of the address is over, it takes the address from the host."
      ],
      [
-      "clear(change reply: Reply<room>, is_head: bool) = none",
-      "Call it before each question. is_head says that it was a HEAD, whose reply has no body."
-     ],
-     [
-      "receive(change reply: Reply<room>, byte: untrusted u8) = News",
-      "Reads the next byte of a reply. Bytes behind a whole or a broken one bring no news."
-     ],
-     [
-      "end(change reply: Reply<room>) = News",
-      "Call it once when the stream has ended. A body without a size ends with it."
+      "receive(\n    change client: Client,\n    change host: IP::Host,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
+      "Reads a message that has come. Gives true when the address of the host has changed, so every stream that is open has lost its end here."
      ]
     ]
    },
    {
-    "name": "Alph::HTTP::WebServer",
-    "about": "A small web server over TCP: it lets visitors in, reads their questions and sends the answers.",
+    "name": "Net::DHCP::Server",
+    "about": "Gives addresses to the computers on a cable (RFC 2131, 4.3).",
     "entries": [
      [
-      "type Count: usize ? 1..32",
-      "How many visitors are there at once. A browser opens some streams together, so four are good."
+      "type Size: usize ? 1..250",
+      ""
      ],
      [
-      "type Room: usize ? 512..65_535",
-      "The bytes that a visitor's stream keeps. A whole answer with its front has to fit."
+      "type Place<count: Size>: usize ? 0..(count - 1)",
+      ""
      ],
      [
-      "type WebServer<places: Count, room: Room, body: usize>: record {\n    visitors: [Visitor::Visitor<room, body>; places]\n    backlog: TCP::Backlog<8>\n    port: u16\n    last_number: u32\n}",
-      "body is how many bytes a Post may bring."
+      "type Lease: record {\n    card: Ethernet::Card\n    is_used: bool\n    is_blocked: bool\n    begun_at: Time::Moment\n    span: Time::Span\n}",
+      "An address that is given away. A card that had one gets it again, also when its time is over, as long as nobody else needs it. is_blocked says that a stranger was seen with it."
      ],
      [
-      "type Ticket: record {\n    place: usize\n    number: u32\n}",
-      "Names the visitor who has asked, for the answer."
+      "type Server<count: Size>: record {\n    first: IP::Address\n    bits: u8 ? 0..30\n    way_out: IP::Address\n    names: IP::Address\n    span: Time::Span\n    leases: [Lease; count]\n}",
+      "The server gives count addresses from first on, in a network of bits, for span. DHCP::nobody for the router in way_out or the name server in names leaves that one out."
      ],
      [
-      "open(change server: WebServer<places, room, body>, port: u16) = none",
-      "Opens a server without visitors. Call it once before anything else here."
+      "clear(change server: Server<count>) = none",
+      ""
      ],
      [
-      "receive(\n    change server: WebServer<places, room, body>,\n    packet: [u8; ..1500],\n    part: Header::Part,\n    now: Time::Moment,\n) = bool",
-      "Gives a packet to the visitor it is for. Gives false when it is for nobody here, and TCP::refuse can say so to its sender then."
-     ],
-     [
-      "update(change server: WebServer<places, room, body>, start: u32, now: Time::Moment) = none",
-      "Lets the visitors go on, and the next one in. Call it every few milliseconds, with a random start each time, as for TCP::open."
-     ],
-     [
-      "take_question(\n    change server: WebServer<places, room, body>,\n    change question: HTTP::Question<body>,\n) = Maybe<Ticket>",
-      "Gives each question once. Call it until it gives Nothing. The answer may come later, but the visitor leaves 15 seconds after it came."
-     ],
-     [
-      "answer(\n    change server: WebServer<places, room, body>,\n    ticket: Ticket,\n    status: HTTP::Status,\n    kind: [u8; ..64],\n    page: [u8; ..65_535],\n) = bool",
-      "Sends an answer. kind names what the page is, such as text/html. Gives false when the visitor has left, or when the answer has no room and the visitor was told of a failure."
-     ],
-     [
-      "transmit(\n    change server: WebServer<places, room, body>,\n    change host: IP::Host,\n    now: Time::Moment,\n    change packet: Bounded<u8, size>,\n) = bool",
-      "Fills a packet with the next segment that is due, and gives true when there is one. Call it until it gives false."
+      "receive(\n    change server: Server<count>,\n    change host: IP::Host,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n    change answer: Bounded<u8, room>,\n) = bool",
+      "Gives true when answer holds a packet to send. A question counts for nothing when answer has less room than DHCP::packet_size."
      ]
     ]
    },
    {
-    "name": "Alph::Net",
+    "name": "Net::DNS",
+    "about": "Finds the address of a computer by its name (RFC 1035).",
+    "entries": [
+     [
+      "type Stage: choice -> u8 {\n    Idle\n    Asking\n    Known\n    Missing\n    Silent\n}",
+      "Idle: nobody has asked. Missing: the network says that no computer has this name. Silent: no server has answered."
+     ],
+     [
+      "type Finder: record {\n    stage: Stage\n    is_written: bool\n    name: Bounded<u8, 253>\n    address: IP::Address\n    number: u16\n    port: u16\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n    known_at: Time::Moment\n    span: Time::Span\n}",
+      "number and port are other ones for each question. span is how long the address is good, and is_written says that the address stood in the place of the name, so it is always good."
+     ],
+     [
+      "server_port: u16 = 53",
+      ""
+     ],
+     [
+      "clear(change finder: Finder) = none",
+      ""
+     ],
+     [
+      "find(change finder: Finder, name: [u8; ..256], seed: u32) = bool",
+      "seed has to be a number that nobody can guess. An address in the place of a name is known at once. Gives false for a text that is neither, and leaves the finder as it was."
+     ],
+     [
+      "find_address(finder: Finder, now: Time::Moment) = Maybe<IP::Address>",
+      "Gives Nothing when the address is not known or its time is over."
+     ],
+     [
+      "transmit(\n    change finder: Finder,\n    change host: IP::Host,\n    server: IP::Address,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Fills a packet with the question for a server, when it is time to ask. Call it often. Room for 300 bytes is enough for each name."
+     ],
+     [
+      "receive(\n    change finder: Finder,\n    server: IP::Address,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
+      "Gives true when the message answers the question, so stage says what is known. A server that has trouble is asked again."
+     ]
+    ]
+   },
+   {
+    "name": "Net::SNTP",
+    "about": "Gets the time of day from a server (RFC 4330), to about the time that a message takes.",
+    "entries": [
+     [
+      "type Stamp: record {\n    seconds: u64\n    thousandths: Part\n}",
+      "A time of day: the seconds since the beginning of 1970 in UTC, and the thousandths behind them."
+     ],
+     [
+      "type Part: u16 ? 0..999",
+      ""
+     ],
+     [
+      "type Clock: record {\n    is_set: bool\n    is_asking: bool\n    heard: Stamp\n    heard_at: Time::Moment\n    silent_for: u64\n    number: u64\n    port: u16\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n}",
+      "heard is the time of day at the moment heard_at, and silent_for is how many seconds before that moment the server spoke last."
+     ],
+     [
+      "server_port: u16 = 123",
+      ""
+     ],
+     [
+      "clear(change clock: Clock) = none",
+      ""
+     ],
+     [
+      "find_time(clock: Clock, now: Time::Moment) = Maybe<Stamp>",
+      "Nothing until a server has told the time. It holds for 49 days without a call of transmit."
+     ],
+     [
+      "find_age(clock: Clock, now: Time::Moment) = Maybe<u64>",
+      "The seconds since the server spoke last. A crystal drifts by up to some seconds in a day."
+     ],
+     [
+      "transmit(\n    change clock: Clock,\n    change host: IP::Host,\n    server: IP::Address,\n    seed: u64,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
+      "Gives true when packet, which needs room for 76 bytes, holds a question. Call it often, also when no server answers. seed is a number that nobody can guess, another one each time."
+     ],
+     [
+      "receive(\n    change clock: Clock,\n    server: IP::Address,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
+      "Gives true when the message has set the clock. A server that isn't sure of the time sets nothing, and one that wants to be left alone is asked as seldom as can be."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Router",
+    "about": "Decides which packets go from one cable to another, and hides a network behind one address (NAT).",
+    "entries": [
+     [
+      "type Side: record {\n    address: IP::Address\n    most: u16\n    hides: bool\n}",
+      "One cable, and the router's own address on it. most is the longest packet that it carries. With hides, all that leaves by it seems to come from that address."
+     ],
+     [
+      "type Counts: record {\n    carried: u32\n    damaged: u32\n    refused: u32\n    lost_way: u32\n    full: u32\n}",
+      ""
+     ],
+     [
+      "type Router<sides: usize, flows: Flows::Size>: record {\n    sides: [Side; sides]\n    table: Flows::Table<flows>\n    tidied_at: Time::Moment\n    host: IP::Host\n    report_pace: ReportPace::ReportPace\n    counts: Counts\n}",
+      ""
+     ],
+     [
+      "type Wish: record {\n    from_side: u8\n    to_side: u8\n    protocol: u8\n    from: IP::Address\n    to: IP::Address\n    to_port: u16\n}",
+      "A conversation that somebody wants to begin. to_port is 0 for a ping."
+     ],
+     [
+      "type Verdict: choice -> u8 {\n    Pass\n    Refuse\n    Ignore\n}",
+      "Refuse tells the sender, and Ignore stays silent."
+     ],
+     [
+      "type Decision: choice -> u8 {\n    Leave\n    Here\n    Reply\n    Carry: Routes::Way\n}",
+      "Carry: send the packet, which has changed in place, on this way. Here: it is for the router itself. Reply: send answer back where the packet came from."
+     ],
+     [
+      "open(change router: Router<sides, flows>) = none",
+      "Leaves the sides as they are. The program sets them."
+     ],
+     [
+      "forward(\n    change router: Router<sides, flows>,\n    routes: [Routes::Route; ..256],\n    from_side: u8,\n    change packet: Bounded<u8, room>,\n    change answer: Bounded<u8, space>,\n    now: Time::Moment,\n    rules: (Wish) -> Verdict,\n) = Decision",
+      "Decides about a packet that has come in by a side. The rules are asked once for each new conversation. An answer with room for 96 bytes fits every reply."
+     ],
+     [
+      "is_own(router: Router<sides, flows>, address: IP::Address) = bool",
+      ""
+     ],
+     [
+      "find_longest_packet(router: Router<sides, flows>, side: u8) = u16",
+      ""
+     ],
+     [
+      "find_address(router: Router<sides, flows>, side: u8) = IP::Address",
+      ""
+     ],
+     [
+      "is_hiding(router: Router<sides, flows>, side: u8) = bool",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Net::Router::Routes",
+    "about": "Which way a packet goes. The route that shares the longest part of the address wins.",
+    "entries": [
+     [
+      "type Route: record {\n    network: IP::Address\n    bits: IP::Bits\n    side: u8\n    next: IP::Address\n}",
+      "A route: the addresses that begin with the first bits of network lie behind side. next is the router to give the packet to, or 0.0.0.0 when the computer is on that cable itself."
+     ],
+     [
+      "type Way: record {\n    side: u8\n    next: IP::Address\n}",
+      "Where to send a packet: the side, and the computer on its cable that gets it."
+     ],
+     [
+      "direct: IP::Address = [0, 0, 0, 0]",
+      ""
+     ],
+     [
+      "find(routes: [Route; ..256], address: IP::Address) = Maybe<Way>",
+      ""
+     ],
+     [
+      "lies_behind(routes: [Route; ..256], address: IP::Address, side: u8) = bool",
+      ""
+     ],
+     [
+      "is_whole_network(routes: [Route; ..256], address: IP::Address) = bool",
+      "Tells whether an address stands for all computers on a cable of the router. A network of two computers has none (RFC 3021)."
+     ]
+    ]
+   },
+   {
+    "name": "Net::Router::Flows",
+    "about": "The conversations that go through a router, and who began each one (RFC 3022).",
+    "entries": [
+     [
+      "type Ends: record {\n    protocol: u8\n    from: IP::Address\n    from_port: u16\n    to: IP::Address\n    to_port: u16\n}",
+      "The two ends of a packet. A ping has its number as the port of the end that asks."
+     ],
+     [
+      "type Flow: record {\n    is_used: bool\n    protocol: u8\n    inner: IP::Address\n    inner_port: u16\n    outer: IP::Address\n    outer_port: u16\n    shown: u16\n    side: u8\n    has_answer: bool\n    has_inner_end: bool\n    has_outer_end: bool\n    heard_at: Time::Moment\n}",
+      "A conversation that inner began with outer from a side. shown is the port that the outer end sees when the inner network is hidden, and otherwise 0."
+     ],
+     [
+      "type Size: usize ? 1..32_768",
+      "How many conversations a table can hold. The ports that they show lie from 32,768 up."
+     ],
+     [
+      "type Table<count: Size>: record {\n    flows: [Flow; count]\n    by_ends: Links::Links<count>\n    by_port: Links::Links<count>\n    turn: Place<count>\n}",
+      "by_ends leads from both ends of a conversation to its place, and by_port from the port that it shows. turn is the place that was given out last."
+     ],
+     [
+      "type Place<count: Size>: usize ? 0..(count - 1)",
+      ""
+     ],
+     [
+      "type Known<count: Size>: record {\n    place: Place<count>\n    is_answer: bool\n}",
+      "The conversation of a packet. is_answer says that the packet comes from its outer end."
+     ],
+     [
+      "clear(change table: Table<count>) = none",
+      ""
+     ],
+     [
+      "turn_ends(ends: Ends) = Ends",
+      "The ends of a packet that goes the other way."
+     ],
+     [
+      "find_inner_ends(flow: Flow) = Ends",
+      ""
+     ],
+     [
+      "forget_old(change table: Table<count>, now: Time::Moment) = none",
+      "Forgets the conversations that are over. Without a call in 48 days an old one looks new."
+     ],
+     [
+      "is_alive(flow: Flow, now: Time::Moment) = bool",
+      ""
+     ],
+     [
+      "find_known(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Known<count>>",
+      "Finds the conversation of a packet between two ends that see each other's true addresses."
+     ],
+     [
+      "find_going_out(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Place<count>>",
+      "Finds the conversation of a packet that comes from its inner end."
+     ],
+     [
+      "find_coming_in(\n    table: Table<count>,\n    ends: Ends,\n    is_hidden: bool,\n    now: Time::Moment,\n) = Maybe<Place<count>>",
+      "Finds the conversation of a packet that comes from its outer end. is_hidden says that the packet was sent to the router's own address and to the port that it shows."
+     ],
+     [
+      "begin(\n    change table: Table<count>,\n    ends: Ends,\n    side: u8,\n    is_hidden: bool,\n    now: Time::Moment,\n) = Maybe<Place<count>>",
+      "Remembers a new conversation. Gives Nothing when the table is full of ones that are alive, so a flood of new ones never ends an old one."
+     ],
+     [
+      "note(\n    change table: Table<count>,\n    place: Place<count>,\n    is_answer: bool,\n    is_end: bool,\n    now: Time::Moment,\n) = none",
+      "Notes a packet of a conversation. is_end says that its sender has ended a stream of TCP."
+     ],
+     [
+      "cut(change table: Table<count>, place: Place<count>) = none",
+      "Notes that a stream has ended in both directions at once."
+     ],
+     [
+      "begin_again(change table: Table<count>, place: Place<count>) = none",
+      "Notes that the inner end opens a stream between the same ends again."
+     ]
+    ]
+   },
+   {
+    "name": "Linux::Sockets",
     "about": "TCP connections of a program on Linux, without ever waiting for them.",
     "entries": [
      [
@@ -8117,465 +8516,21 @@
     ]
    },
    {
-    "name": "Alph::Net::Sleep",
+    "name": "Linux::Sockets::Sleep",
     "about": "Fills a list for Linux::Handles::wait_for_any, which sleeps until something comes for a connection.",
     "entries": [
      [
-      "add_listener(change list: Bounded<Handles::Watched, 32>, listener: Net::Listener) = none",
+      "add_listener(change list: Bounded<Handles::Watched, 32>, listener: Sockets::Listener) = none",
       "Wakes the program when somebody connects."
      ],
      [
-      "add_stream(\n    change list: Bounded<Handles::Watched, 32>,\n    stream: Net::Stream<room>,\n    takes_bytes: bool,\n) = none",
+      "add_stream(\n    change list: Bounded<Handles::Watched, 32>,\n    stream: Sockets::Stream<room>,\n    takes_bytes: bool,\n) = none",
       "Wakes the program when bytes have come, unless takes_bytes says that it has no room for them, and when Linux takes bytes that wait or a connection is made."
      ]
     ]
    },
    {
-    "name": "Alph::Ethernet",
-    "about": "Ethernet frames for a board with a network card, and the cards that belong to addresses.",
-    "entries": [
-     [
-      "type Card: [u8; 6]",
-      "The six numbers that name a network card."
-     ],
-     [
-      "type Front: [u8; 14]",
-      "What stands before a packet: the card it goes to, the one it comes from, and what it is."
-     ],
-     [
-      "type Port<count: usize>: record {\n    card: Card\n    address: IP::Address\n    neighbors: [Neighbors::Neighbor; count]\n}",
-      "The board's end of a cable, with up to count neighbors."
-     ],
-     [
-      "type News: choice -> u8 {\n    NoNews\n    Answer\n    Packet\n}",
-      "What a frame was. Answer: send the front and the answer that receive has filled. Packet: it carries an IP packet."
-     ],
-     [
-      "everybody: Card = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]",
-      ""
-     ],
-     [
-      "front_size: usize = 14",
-      ""
-     ],
-     [
-      "least: usize = 60",
-      "The smallest frame that a cable carries, without its sum. The driver of a card adds zeros to a shorter one."
-     ],
-     [
-      "open(change port: Port<count>, card: Card, address: IP::Address) = none",
-      ""
-     ],
-     [
-      "receive(\n    change port: Port<count>,\n    front: Front,\n    packet: [u8; ..1500],\n    now: Time::Moment,\n    change answer_front: Front,\n    change answer: Bounded<u8, room>,\n) = News",
-      "Reads a frame. A question for this board's address is answered in answer, which goes behind answer_front and needs room for 28 bytes. An IP packet stays in packet."
-     ],
-     [
-      "learn(change port: Port<count>, address: IP::Address, card: Card, now: Time::Moment) = none",
-      "Notes the card of a neighbor, in the place of the one that was quiet for longest when all are taken. Call it for the sender of a packet that came straight from it."
-     ],
-     [
-      "read_sender(front: Front) = Card",
-      ""
-     ],
-     [
-      "find_front(port: Port<count>, address: IP::Address, now: Time::Moment) = Maybe<Front>",
-      "The front for a packet to a neighbor or to everybody, or Nothing when the neighbor's card is not known. Then send what ask gives, and the packet again once the neighbor has answered."
-     ],
-     [
-      "ask(port: Port<count>, change question: Bounded<u8, room>, address: IP::Address) = Front",
-      "Writes a question to everybody who has an address, and gives the front for it. The question needs room for 28 bytes."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Card::VirtIO",
-    "about": "A driver for the network cards of virtual machines (Virtio 1.2, with registers in memory).",
-    "entries": [
-     [
-      "type Registers: layout {\n    magic: u32 at byte 0 read\n    version: u32 at byte 4 read\n    kind: u32 at byte 8 read\n    offers: u32 at byte 16 read\n    offers_part: u32 at byte 20 write\n    wants: u32 at byte 32 write\n    wants_part: u32 at byte 36 write\n    ring: u32 at byte 48 write\n    most_places: u32 at byte 52 read\n    places: u32 at byte 56 write\n    is_ready: u32 at byte 68\n    look: u32 at byte 80 write\n    events: u32 at byte 96 read\n    seen: u32 at byte 100 write\n    status: u32 at byte 112\n    table_low: u32 at byte 128 write\n    table_high: u32 at byte 132 write\n    given_low: u32 at byte 144 write\n    given_high: u32 at byte 148 write\n    back_low: u32 at byte 160 write\n    back_high: u32 at byte 164 write\n    card_low: u32 at byte 256 read\n    card_high: u32 at byte 260 read\n}",
-      ""
-     ],
-     [
-      "type Driver: record {\n    given: [u16; 2]\n    back: [u16; 2]\n}",
-      "given counts the places that the card got, for incoming and outgoing frames, and back those that it has returned and the program has seen."
-     ],
-     [
-      "type Ready: record {\n    start: usize\n}",
-      "Says that a card runs, and where its memory begins. Only start gives one, so the build refuses a program that uses a card which may not be there."
-     ],
-     [
-      "memory_size: usize = 0x1_1000",
-      "What the driver takes of the region that it shares with the card, which begins at a multiple of 16."
-     ],
-     [
-      "start(change driver: Driver, change card: Registers, change memory: Region) = Maybe<Ready>",
-      "Starts the card, and gives it all places for incoming frames. Gives Nothing when there is no card or it refuses. The region needs memory_size bytes that nothing else uses."
-     ],
-     [
-      "receive(\n    ready: Ready,\n    change driver: Driver,\n    change card: Registers,\n    change memory: Region,\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, room>,\n) = bool",
-      "Takes the next frame that has come: its front, and what it carries into packet. Gives false when there is none. A frame that is too short or doesn't fit leaves packet empty."
-     ],
-     [
-      "send(\n    ready: Ready,\n    change driver: Driver,\n    change card: Registers,\n    change memory: Region,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n) = bool",
-      "Sends a frame with this front and what it carries. Gives false when all places still wait for the card. A frame that is shorter than 60 bytes gets zeros behind it."
-     ],
-     [
-      "answer_interrupt(change card: Registers) = none",
-      "Tells the card that its interrupt was seen."
-     ],
-     [
-      "read_name(card: Registers) = Ethernet::Card",
-      ""
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Card::NCM",
-    "about": "The blocks of frames that a USB network card carries, by the class CDC-NCM 1.0.",
-    "entries": [
-     [
-      "most: usize = 2048",
-      "The largest block in both directions, which is the smallest that the class allows for it."
-     ],
-     [
-      "type Reader: record {\n    table: usize\n    item: usize\n    left: usize\n}",
-      "table is the place of the current table, and 0 at the end. item counts the frames in it, and left the steps that the reader may still make, so tables in a ring end."
-     ],
-     [
-      "open(block: [u8; ..2048]) = Reader",
-      "Begins to read a block that has come. One that is damaged holds no frames."
-     ],
-     [
-      "receive(\n    change reader: Reader,\n    block: [u8; ..2048],\n    change front: Ethernet::Front,\n    change packet: Bounded<u8, room>,\n) = bool",
-      "Takes the next frame: its front, and what it carries into packet. Gives false when there is none left. A frame that is too short, too long or outside of the block leaves packet empty."
-     ],
-     [
-      "write(\n    change block: Bounded<u8, room>,\n    number: u16,\n    front: Ethernet::Front,\n    packet: [u8; ..1500],\n) = bool",
-      "Fills a block with one frame. number is another one for each block. Gives false when the block has no room for it."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Router",
-    "about": "Decides which packets go from one cable to another, and hides a network behind one address (NAT).",
-    "entries": [
-     [
-      "type Side: record {\n    address: IP::Address\n    most: u16\n    hides: bool\n}",
-      "One cable, and the router's own address on it. most is the longest packet that it carries. With hides, all that leaves by it seems to come from that address."
-     ],
-     [
-      "type Counts: record {\n    carried: u32\n    damaged: u32\n    refused: u32\n    lost_way: u32\n    full: u32\n}",
-      ""
-     ],
-     [
-      "type Router<sides: usize, flows: Flows::Size>: record {\n    sides: [Side; sides]\n    table: Flows::Table<flows>\n    tidied_at: Time::Moment\n    host: IP::Host\n    report_pace: ReportPace::ReportPace\n    counts: Counts\n}",
-      ""
-     ],
-     [
-      "type Wish: record {\n    from_side: u8\n    to_side: u8\n    protocol: u8\n    from: IP::Address\n    to: IP::Address\n    to_port: u16\n}",
-      "A conversation that somebody wants to begin. to_port is 0 for a ping."
-     ],
-     [
-      "type Verdict: choice -> u8 {\n    Pass\n    Refuse\n    Ignore\n}",
-      "Refuse tells the sender, and Ignore stays silent."
-     ],
-     [
-      "type Decision: choice -> u8 {\n    Leave\n    Here\n    Reply\n    Carry: Routes::Way\n}",
-      "Carry: send the packet, which has changed in place, on this way. Here: it is for the router itself. Reply: send answer back where the packet came from."
-     ],
-     [
-      "open(change router: Router<sides, flows>) = none",
-      "Leaves the sides as they are. The program sets them."
-     ],
-     [
-      "forward(\n    change router: Router<sides, flows>,\n    routes: [Routes::Route; ..256],\n    from_side: u8,\n    change packet: Bounded<u8, room>,\n    change answer: Bounded<u8, space>,\n    now: Time::Moment,\n    rules: (Wish) -> Verdict,\n) = Decision",
-      "Decides about a packet that has come in by a side. The rules are asked once for each new conversation. An answer with room for 96 bytes fits every reply."
-     ],
-     [
-      "is_own(router: Router<sides, flows>, address: IP::Address) = bool",
-      ""
-     ],
-     [
-      "find_longest_packet(router: Router<sides, flows>, side: u8) = u16",
-      ""
-     ],
-     [
-      "find_address(router: Router<sides, flows>, side: u8) = IP::Address",
-      ""
-     ],
-     [
-      "is_hiding(router: Router<sides, flows>, side: u8) = bool",
-      ""
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Router::Routes",
-    "about": "Which way a packet goes. The route that shares the longest part of the address wins.",
-    "entries": [
-     [
-      "type Route: record {\n    network: IP::Address\n    bits: IP::Bits\n    side: u8\n    next: IP::Address\n}",
-      "A route: the addresses that begin with the first bits of network lie behind side. next is the router to give the packet to, or 0.0.0.0 when the computer is on that cable itself."
-     ],
-     [
-      "type Way: record {\n    side: u8\n    next: IP::Address\n}",
-      "Where to send a packet: the side, and the computer on its cable that gets it."
-     ],
-     [
-      "direct: IP::Address = [0, 0, 0, 0]",
-      ""
-     ],
-     [
-      "find(routes: [Route; ..256], address: IP::Address) = Maybe<Way>",
-      ""
-     ],
-     [
-      "lies_behind(routes: [Route; ..256], address: IP::Address, side: u8) = bool",
-      ""
-     ],
-     [
-      "is_whole_network(routes: [Route; ..256], address: IP::Address) = bool",
-      "Tells whether an address stands for all computers on a cable of the router. A network of two computers has none (RFC 3021)."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::Router::Flows",
-    "about": "The conversations that go through a router, and who began each one (RFC 3022).",
-    "entries": [
-     [
-      "type Ends: record {\n    protocol: u8\n    from: IP::Address\n    from_port: u16\n    to: IP::Address\n    to_port: u16\n}",
-      "The two ends of a packet. A ping has its number as the port of the end that asks."
-     ],
-     [
-      "type Flow: record {\n    is_used: bool\n    protocol: u8\n    inner: IP::Address\n    inner_port: u16\n    outer: IP::Address\n    outer_port: u16\n    shown: u16\n    side: u8\n    has_answer: bool\n    has_inner_end: bool\n    has_outer_end: bool\n    heard_at: Time::Moment\n}",
-      "A conversation that inner began with outer from a side. shown is the port that the outer end sees when the inner network is hidden, and otherwise 0."
-     ],
-     [
-      "type Size: usize ? 1..32_768",
-      "How many conversations a table can hold. The ports that they show lie from 32,768 up."
-     ],
-     [
-      "type Table<count: Size>: record {\n    flows: [Flow; count]\n    by_ends: Links::Links<count>\n    by_port: Links::Links<count>\n    turn: Place<count>\n}",
-      "by_ends leads from both ends of a conversation to its place, and by_port from the port that it shows. turn is the place that was given out last."
-     ],
-     [
-      "type Place<count: Size>: usize ? 0..(count - 1)",
-      ""
-     ],
-     [
-      "type Known<count: Size>: record {\n    place: Place<count>\n    is_answer: bool\n}",
-      "The conversation of a packet. is_answer says that the packet comes from its outer end."
-     ],
-     [
-      "clear(change table: Table<count>) = none",
-      ""
-     ],
-     [
-      "turn_ends(ends: Ends) = Ends",
-      "The ends of a packet that goes the other way."
-     ],
-     [
-      "find_inner_ends(flow: Flow) = Ends",
-      ""
-     ],
-     [
-      "forget_old(change table: Table<count>, now: Time::Moment) = none",
-      "Forgets the conversations that are over. Without a call in 48 days an old one looks new."
-     ],
-     [
-      "is_alive(flow: Flow, now: Time::Moment) = bool",
-      ""
-     ],
-     [
-      "find_known(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Known<count>>",
-      "Finds the conversation of a packet between two ends that see each other's true addresses."
-     ],
-     [
-      "find_going_out(table: Table<count>, ends: Ends, now: Time::Moment) = Maybe<Place<count>>",
-      "Finds the conversation of a packet that comes from its inner end."
-     ],
-     [
-      "find_coming_in(\n    table: Table<count>,\n    ends: Ends,\n    is_hidden: bool,\n    now: Time::Moment,\n) = Maybe<Place<count>>",
-      "Finds the conversation of a packet that comes from its outer end. is_hidden says that the packet was sent to the router's own address and to the port that it shows."
-     ],
-     [
-      "begin(\n    change table: Table<count>,\n    ends: Ends,\n    side: u8,\n    is_hidden: bool,\n    now: Time::Moment,\n) = Maybe<Place<count>>",
-      "Remembers a new conversation. Gives Nothing when the table is full of ones that are alive, so a flood of new ones never ends an old one."
-     ],
-     [
-      "note(\n    change table: Table<count>,\n    place: Place<count>,\n    is_answer: bool,\n    is_end: bool,\n    now: Time::Moment,\n) = none",
-      "Notes a packet of a conversation. is_end says that its sender has ended a stream of TCP."
-     ],
-     [
-      "cut(change table: Table<count>, place: Place<count>) = none",
-      "Notes that a stream has ended in both directions at once."
-     ],
-     [
-      "begin_again(change table: Table<count>, place: Place<count>) = none",
-      "Notes that the inner end opens a stream between the same ends again."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::TLS",
-    "about": "A client for TLS 1.3 (RFC 8446) over any stream. It knows the server by a public key or a secret.",
-    "entries": [
-     [
-      "type Stage: choice -> u8 {\n    Greeting\n    Choosing\n    Naming\n    Proving\n    Ending\n    Open\n    Over\n}",
-      "Which message of the server comes next."
-     ],
-     [
-      "type Proof: choice -> u8 {\n    ByKey: Signature::Key\n    BySecret\n}",
-      "How the server proves who it is. The client reads no certificate, so it checks no chain, no name and no date. The shared secret itself goes to open_by_secret only."
-     ],
-     [
-      "type Debt: record {\n    has_certificate: bool\n    has_finish: bool\n    has_new_keys: bool\n    asks_for_keys: bool\n    has_alert: bool\n    alert: u8\n}",
-      "What the client has to send by itself, in this order. asks_for_keys goes with the new keys and wants some of the server too. alert is a number of RFC 8446, 6."
-     ],
-     [
-      "type Trouble: choice -> u8 {\n    NoTrouble\n    NoAgreement\n    NotProven\n    Damaged\n    TooLong\n    Unexpected\n    Refused\n}",
-      "Why a stream ended early. NotProven: this is not the server that you want. Refused: refusal is the number of the cause, and before Opened anybody on the way may have sent it."
-     ],
-     [
-      "type News: choice -> u8 {\n    NoNews\n    Opened\n    Arrived\n    Ended\n    Broken\n}",
-      "Opened: messages may go out. Arrived: buffer.body holds a message, which the next byte clears. Ended: the server sends nothing more. Broken: trouble says why, and the stream has to end."
-     ],
-     [
-      "type Client: record {\n    stage: Stage\n    proof: Proof\n    own_key: X25519::PrivateKey\n    root: HKDF::Root\n    sender: Traffic::Traffic\n    taker: Traffic::Traffic\n    transcript: SHA256::Hasher\n    message: Message::Message\n    digest: SHA256::Digest\n    own_proof: SHA256::Digest\n    debt: Debt\n    trouble: Trouble\n    refusal: u8\n    most: usize\n    protocol: Bounded<u8, 32>\n    has_protocol: bool\n    has_asked: bool\n    has_keys: bool\n    has_ended: bool\n}",
-      "root is the newest secret that both ends have, and most the longest message for one record. has_protocol says that the server agreed to the protocol of the wish. Many servers name none."
-     ],
-     [
-      "no_debt: Debt = Debt {\n    has_certificate = false,\n    has_finish = false,\n    has_new_keys = false,\n    asks_for_keys = false,\n    has_alert = false,\n    alert = 0,\n}",
-      ""
-     ],
-     [
-      "overhead: usize = 22",
-      "How many bytes a record has more than its message."
-     ],
-     [
-      "open_by_key(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    key: Signature::Key,\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
-      "Begins with a server that has this public key, and writes the first record into a line. seeds are 64 new random bytes, whose first half nobody else may see. A wish for a secret gives false."
-     ],
-     [
-      "open_by_secret(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    shared: secret [u8; ..64],\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
-      "Begins with a server that has the same secret, which wish.secret_name names. Fewer than 16 bytes give false, and so do bytes that are all the same, as in memory where nobody has put any."
-     ],
-     [
-      "make_closed() = Client",
-      "A client without a server, which a program holds until it opens one."
-     ],
-     [
-      "make_no_key() = X25519::PrivateKey",
-      ""
-     ],
-     [
-      "make_no_root() = HKDF::Root",
-      "A root that stands where no secret is yet."
-     ],
-     [
-      "forget(take client: Client) = none",
-      "Erases all secrets of a stream that is over."
-     ],
-     [
-      "receive(change client: Client, change buffer: Buffer::Buffer<room>, byte: untrusted u8) = News",
-      "Reads the next byte of the stream."
-     ],
-     [
-      "transmit(change client: Client, change line: Bounded<u8, room>) = bool ? room >= 80",
-      "Adds a record that the client owes to a line with 80 free bytes, and says whether there was one. Call it after each news until it gives false. With the last record it erases the last keys."
-     ],
-     [
-      "send(change client: Client, message: [u8; ..16_384], change line: Bounded<u8, room>) = bool",
-      "Adds a message to a line as one record, which has 22 bytes more. Gives false before the stream is open, while transmit has something, and without room."
-     ],
-     [
-      "end(change client: Client) = none",
-      "Says that this end sends nothing more. transmit gives the record for that. A stream that ends without one from the server may have been cut by somebody else."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::TLS::Hello",
-    "about": "Writes the first message of a client (RFC 8446, 4.1.2), as a whole record.",
-    "entries": [
-     [
-      "type Wish: record {\n    name: Bounded<u8, 255>\n    protocol: Bounded<u8, 32>\n    secret_name: Bounded<u8, 64>\n    most: u16\n}",
-      "name is that of the server, protocol what the stream carries, such as mqtt, and secret_name that of a shared secret. Each may be empty. most is the longest message that a record may bring."
-     ],
-     [
-      "front_size: usize = 5",
-      "The bytes of a record before its content."
-     ],
-     [
-      "chacha_20_poly_1305: u16 = 0x1303",
-      ""
-     ],
-     [
-      "x_25519: u16 = 0x001D",
-      ""
-     ],
-     [
-      "ed_25519: u16 = 0x0807",
-      ""
-     ],
-     [
-      "ecdsa_p_256: u16 = 0x0403",
-      ""
-     ],
-     [
-      "write(change line: Bounded<u8, room>, wish: Wish, random: [u8; 32], share: [u8; 32]) = bool",
-      "Writes the hello into a line. Gives false without room for all of it."
-     ],
-     [
-      "prove(change line: Bounded<u8, room>, root: HKDF::Root) = none",
-      "Puts the proof of a shared secret in its place. It covers all that stands before the proofs (RFC 8446, 4.2.11.2)."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::TLS::Pipe",
-    "about": "Stands between a stream and a client, so that no record is lost when the stream has no room.",
-    "entries": [
-     [
-      "type Pipe<room: Buffer::Room, space: Space>: record {\n    coming: Bounded<u8, 256>\n    read: usize\n    buffer: Buffer::Buffer<room>\n    going: Bounded<u8, space>\n}",
-      "The program reads the stream into coming, and writes all of going to it at once, so the stream needs as much room. A record of the server has up to room bytes, and one of the client space."
-     ],
-     [
-      "type Space: usize ? 600..20_000",
-      ""
-     ],
-     [
-      "clear(change pipe: Pipe<room, space>) = none",
-      "Empties the pipe and erases the last message in it. Call it before and after each talk."
-     ],
-     [
-      "go_on(change client: TLS::Client, change pipe: Pipe<room, space>) = TLS::News",
-      "Goes on with the bytes that have come, up to the next news. After Arrived read the message in pipe.buffer.body, and call this again until it gives NoNews."
-     ],
-     [
-      "send(\n    change client: TLS::Client,\n    change pipe: Pipe<room, space>,\n    message: [u8; ..16_384],\n) = bool",
-      "Seals a message into going. Gives false, and changes nothing, before the stream is open, after its end, or when going has no room for the message until the stream has taken what waits there."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::TLS::Signature",
-    "about": "How a server proves that it has the private half of a key (RFC 8446, 4.4.3).",
-    "entries": [
-     [
-      "type Key: choice -> u8 {\n    OfEd25519: [u8; 32]\n    OfP256: P256Keys::PublicKey\n}",
-      "The public key of a server."
-     ],
-     [
-      "is_right(key: Key, message: [u8; ..256], digest: SHA256::Digest) = bool",
-      "Tells whether a message holds a signature of this key over the digest."
-     ]
-    ]
-   },
-   {
-    "name": "Alph::MQTT",
+    "name": "MQTT",
     "about": "Sends messages to an MQTT 3.1.1 broker and gets those of others, over any line that keeps the order.",
     "entries": [
      [
@@ -8673,216 +8628,280 @@
     ]
    },
    {
-    "name": "Alph::DHCP",
-    "about": "The messages by which a computer gets its address on a network (RFC 2131 and RFC 2132).",
+    "name": "HTTP::WebServer",
+    "about": "A small web server over TCP: it lets visitors in, reads their questions and sends the answers.",
     "entries": [
      [
-      "server_port: u16 = 67",
-      ""
+      "type Count: usize ? 1..32",
+      "How many visitors are there at once. A browser opens some streams together, so four are good."
      ],
      [
-      "client_port: u16 = 68",
-      ""
+      "type Room: usize ? 512..65_535",
+      "The bytes that a visitor's stream keeps. A whole answer with its front has to fit."
      ],
      [
-      "discover: u8 = 1",
-      "The kinds of messages. A client sends discover, request, decline, release and inform. A server sends offer, agree and refuse."
+      "type WebServer<places: Count, room: Room, body: usize>: record {\n    visitors: [Visitor::Visitor<room, body>; places]\n    backlog: TCP::Backlog<8>\n    port: u16\n    last_number: u32\n}",
+      "body is how many bytes a Post may bring."
      ],
      [
-      "offer: u8 = 2",
-      ""
+      "type Ticket: record {\n    place: usize\n    number: u32\n}",
+      "Names the visitor who has asked, for the answer."
      ],
      [
-      "request: u8 = 3",
-      ""
+      "open(change server: WebServer<places, room, body>, port: u16) = none",
+      "Opens a server without visitors. Call it once before anything else here."
      ],
      [
-      "decline: u8 = 4",
-      ""
+      "receive(\n    change server: WebServer<places, room, body>,\n    packet: [u8; ..1500],\n    part: Header::Part,\n    now: Time::Moment,\n) = bool",
+      "Gives a packet to the visitor it is for. Gives false when it is for nobody here, and TCP::refuse can say so to its sender then."
      ],
      [
-      "agree: u8 = 5",
-      ""
+      "update(change server: WebServer<places, room, body>, start: u32, now: Time::Moment) = none",
+      "Lets the visitors go on, and the next one in. Call it every few milliseconds, with a random start each time, as for TCP::open."
      ],
      [
-      "refuse: u8 = 6",
-      ""
+      "take_question(\n    change server: WebServer<places, room, body>,\n    change question: HTTP::Question<body>,\n) = Maybe<Ticket>",
+      "Gives each question once. Call it until it gives Nothing. The answer may come later, but the visitor leaves 15 seconds after it came."
      ],
      [
-      "release: u8 = 7",
-      ""
+      "answer(\n    change server: WebServer<places, room, body>,\n    ticket: Ticket,\n    status: HTTP::Status,\n    kind: [u8; ..64],\n    page: [u8; ..65_535],\n) = bool",
+      "Sends an answer. kind names what the page is, such as text/html. Gives false when the visitor has left, or when the answer has no room and the visitor was told of a failure."
      ],
      [
-      "inform: u8 = 8",
-      ""
-     ],
-     [
-      "nobody: IP::Address = [0, 0, 0, 0]",
-      "The address of a computer that has none yet, and what stands for a missing one in a message."
-     ],
-     [
-      "packet_size: usize = 328",
-      "The bytes of a packet with a message in it."
-     ],
-     [
-      "type Message: record {\n    kind: u8\n    is_question: bool\n    number: u32\n    card: Ethernet::Card\n    current: IP::Address\n    given: IP::Address\n    relay: IP::Address\n    wanted: IP::Address\n    server: IP::Address\n    mask: IP::Address\n    way_out: IP::Address\n    names: IP::Address\n    seconds: u32\n}",
-      "current is the address that the client has, given the one that it gets, and wanted the one that it asks for. A field that a message doesn't have is 0."
-     ],
-     [
-      "begin(kind: u8, is_question: bool, number: u32, card: Ethernet::Card) = Message",
-      "A message with nothing in it but its kind and what names the client."
-     ],
-     [
-      "read(packet: [u8; ..1500], message: UDP::Message) = Maybe<Message>",
-      "Gives Nothing for a UDP message that is none of these, has no kind, or is for a card of another sort than Ethernet."
-     ],
-     [
-      "write(\n    change host: IP::Host,\n    change packet: Bounded<u8, room>,\n    to: IP::Address,\n    message: Message,\n) = bool",
-      "Gives false when the packet has less room than packet_size."
+      "transmit(\n    change server: WebServer<places, room, body>,\n    change host: IP::Host,\n    now: Time::Moment,\n    change packet: Bounded<u8, size>,\n) = bool",
+      "Fills a packet with the next segment that is due, and gives true when there is one. Call it until it gives false."
      ]
     ]
    },
    {
-    "name": "Alph::DHCP::Server",
-    "about": "Gives addresses to the computers on a cable (RFC 2131, 4.3).",
+    "name": "HTTP",
+    "about": "A small web server's half of HTTP 1.1 (RFC 9112): it reads what a browser asks, and answers.",
     "entries": [
      [
-      "type Size: usize ? 1..250",
+      "type Method: choice -> u8 {\n    Get\n    Head\n    Post\n    Other\n}",
+      "What the browser wants to do. Get and Head ask for a page, and Head wants the front alone. Post sends a body."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Asked\n    Broken\n}",
+      "Asked: the question is whole. Broken: this is no HTTP, or a name or a body is too long. Send an answer with BadQuestion then, and close the stream."
+     ],
+     [
+      "type Question<room: usize>: record {\n    method: Method\n    path: Bounded<u8, 128>\n    body: Bounded<u8, room>\n    reader: Reader::State\n}",
+      "path is what stands behind the name of the computer in the address, such as /light?on, and body holds up to room bytes that a Post sends."
+     ],
+     [
+      "type Status: choice -> u16 {\n    Fine\n    BadQuestion\n    NotFound\n    OnlyGet\n    OnlyPost\n    Failed\n}",
+      "What an answer says about the question. OnlyGet refuses every method but Get and Head for this path, and OnlyPost every one but Post. A Get may not change anything (RFC 9110, 9.2.1)."
+     ],
+     [
+      "clear(change question: Question<room>) = none",
       ""
      ],
      [
-      "type Place<count: Size>: usize ? 0..(count - 1)",
-      ""
+      "receive(change question: Question<room>, byte: untrusted u8) = News",
+      "Reads the next byte of a question. Bytes behind a whole or a broken one bring no news."
      ],
      [
-      "type Lease: record {\n    card: Ethernet::Card\n    is_used: bool\n    is_blocked: bool\n    begun_at: Time::Moment\n    span: Time::Span\n}",
-      "An address that is given away. A card that had one gets it again, also when its time is over, as long as nobody else needs it. is_blocked says that a stranger was seen with it."
-     ],
-     [
-      "type Server<count: Size>: record {\n    first: IP::Address\n    bits: u8 ? 0..30\n    way_out: IP::Address\n    names: IP::Address\n    span: Time::Span\n    leases: [Lease; count]\n}",
-      "The server gives count addresses from first on, in a network of bits, for span. DHCP::nobody for the router in way_out or the name server in names leaves that one out."
-     ],
-     [
-      "clear(change server: Server<count>) = none",
-      ""
-     ],
-     [
-      "receive(\n    change server: Server<count>,\n    change host: IP::Host,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n    change answer: Bounded<u8, room>,\n) = bool",
-      "Gives true when answer holds a packet to send. A question counts for nothing when answer has less room than DHCP::packet_size."
+      "answer(\n    change page: Bounded<u8, space>,\n    question: Question<room>,\n    status: Status,\n    kind: [u8; ..64],\n    body: [u8; ..65_535],\n) = bool",
+      "Writes a whole answer into a page: its front, and the body unless the browser asked for the front alone. kind names what the body is, such as text/html. Without room the page stays empty."
      ]
     ]
    },
    {
-    "name": "Alph::DHCP::Client",
-    "about": "Gets an address for this board and keeps it as long as the network allows (RFC 2131, 4.4).",
+    "name": "HTTP::Client",
+    "about": "The asking half of HTTP 1.1 (RFC 9112): it writes a question to a server and reads the reply.",
     "entries": [
      [
-      "type Stage: choice -> u8 {\n    Looking\n    Asking\n    Bound\n}",
-      "Looking: it asks everybody for an address. Asking: it has an offer and accepts it. Bound: it has an address."
+      "type Stage: choice -> u8 {\n    InVersion\n    InStatus\n    InReason\n    InName\n    InValue\n    InBody\n    InPieceSize\n    InPieceNote\n    InPiece\n    BehindPiece\n    InTrailer\n    Over\n}",
+      "What comes next in a reply."
      ],
      [
-      "type Client: record {\n    stage: Stage\n    card: Ethernet::Card\n    number: u32\n    network: DHCP::Message\n    begun_at: Time::Moment\n    span: Time::Span\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n    is_waiting: bool\n}",
-      "network is what the client was told, with its address in given. It holds for span from begun_at on. asked_at, pause, tries and is_waiting, for an answer, belong to the last question."
+      "type Length: choice -> u8 {\n    NoBody\n    BySize\n    ByPieces\n    ByEnd\n}",
+      "How the end of a body is known: there is none, by its size, by pieces with a size each, or by the end of the stream (RFC 9112, 6.3)."
      ],
      [
-      "clear(change client: Client, change host: IP::Host, card: Ethernet::Card, seed: u32) = none",
-      "Begins to look for an address. seed should be another number after each start, so that two boards that start together don't ask in step."
+      "type Reply<room: usize>: record {\n    status: u16\n    body: Bounded<u8, room>\n    count: u32\n    is_cut: bool\n    stage: Stage\n    length: Length\n    left: u32\n    has_digit: bool\n    is_head: bool\n    front: ReplyFront::Front\n}",
+      "status is a number such as 200 or 404, and count that of all bytes in the body. body holds the first of them, or those since the program has cleared it. is_cut says that some had no room."
      ],
      [
-      "has_address(client: Client, now: Time::Moment) = bool",
-      ""
+      "type News: choice -> u8 {\n    NoNews\n    Whole\n    Broken\n}",
+      "Whole: the reply is there. is_cut says that body had no room for all of it. Broken: this is no HTTP, or it ended too early."
      ],
      [
-      "find_next_computer(client: Client, address: IP::Address) = IP::Address",
-      "The computer that a packet to an address goes to first. It is the router for one outside of this network, and for all when the server didn't say how large the network is."
+      "ask(change line: Bounded<u8, space>, host: [u8; ..256], path: [u8; ..256]) = bool",
+      "Writes a question into a line. host is the name of the server, with :port when that is not 80. Gives false, and leaves the line empty, without room or when a text has a wrong letter."
      ],
      [
-      "transmit(\n    change client: Client,\n    change host: IP::Host,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
-      "Fills a packet with room for DHCP::packet_size bytes with the next question, when one is due. Call it often. When the time of the address is over, it takes the address from the host."
+      "send(\n    change line: Bounded<u8, space>,\n    host: [u8; ..256],\n    path: [u8; ..256],\n    kind: [u8; ..64],\n    body: [u8; ..65_535],\n) = bool",
+      "Like ask, with a body for the server. kind names what the body is, such as application/json."
      ],
      [
-      "receive(\n    change client: Client,\n    change host: IP::Host,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
-      "Reads a message that has come. Gives true when the address of the host has changed, so every stream that is open has lost its end here."
+      "clear(change reply: Reply<room>, is_head: bool) = none",
+      "Call it before each question. is_head says that it was a HEAD, whose reply has no body."
+     ],
+     [
+      "receive(change reply: Reply<room>, byte: untrusted u8) = News",
+      "Reads the next byte of a reply. Bytes behind a whole or a broken one bring no news."
+     ],
+     [
+      "end(change reply: Reply<room>) = News",
+      "Call it once when the stream has ended. A body without a size ends with it."
      ]
     ]
    },
    {
-    "name": "Alph::DNS",
-    "about": "Finds the address of a computer by its name (RFC 1035).",
+    "name": "TLS",
+    "about": "A client for TLS 1.3 (RFC 8446) over any stream. It knows the server by a public key or a secret.",
     "entries": [
      [
-      "type Stage: choice -> u8 {\n    Idle\n    Asking\n    Known\n    Missing\n    Silent\n}",
-      "Idle: nobody has asked. Missing: the network says that no computer has this name. Silent: no server has answered."
+      "type Stage: choice -> u8 {\n    Greeting\n    Choosing\n    Naming\n    Proving\n    Ending\n    Open\n    Over\n}",
+      "Which message of the server comes next."
      ],
      [
-      "type Finder: record {\n    stage: Stage\n    is_written: bool\n    name: Bounded<u8, 253>\n    address: IP::Address\n    number: u16\n    port: u16\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n    known_at: Time::Moment\n    span: Time::Span\n}",
-      "number and port are other ones for each question. span is how long the address is good, and is_written says that the address stood in the place of the name, so it is always good."
+      "type Proof: choice -> u8 {\n    ByKey: Signature::Key\n    BySecret\n}",
+      "How the server proves who it is. The client reads no certificate, so it checks no chain, no name and no date. The shared secret itself goes to open_by_secret only."
      ],
      [
-      "server_port: u16 = 53",
+      "type Debt: record {\n    has_certificate: bool\n    has_finish: bool\n    has_new_keys: bool\n    asks_for_keys: bool\n    has_alert: bool\n    alert: u8\n}",
+      "What the client has to send by itself, in this order. asks_for_keys goes with the new keys and wants some of the server too. alert is a number of RFC 8446, 6."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoTrouble\n    NoAgreement\n    NotProven\n    Damaged\n    TooLong\n    Unexpected\n    Refused\n}",
+      "Why a stream ended early. NotProven: this is not the server that you want. Refused: refusal is the number of the cause, and before Opened anybody on the way may have sent it."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Opened\n    Arrived\n    Ended\n    Broken\n}",
+      "Opened: messages may go out. Arrived: buffer.body holds a message, which the next byte clears. Ended: the server sends nothing more. Broken: trouble says why, and the stream has to end."
+     ],
+     [
+      "type Client: record {\n    stage: Stage\n    proof: Proof\n    own_key: X25519::PrivateKey\n    root: HKDF::Root\n    sender: Traffic::Traffic\n    taker: Traffic::Traffic\n    transcript: SHA256::Hasher\n    message: Message::Message\n    digest: SHA256::Digest\n    own_proof: SHA256::Digest\n    debt: Debt\n    trouble: Trouble\n    refusal: u8\n    most: usize\n    protocol: Bounded<u8, 32>\n    has_protocol: bool\n    has_asked: bool\n    has_keys: bool\n    has_ended: bool\n}",
+      "root is the newest secret that both ends have, and most the longest message for one record. has_protocol says that the server agreed to the protocol of the wish. Many servers name none."
+     ],
+     [
+      "no_debt: Debt = Debt {\n    has_certificate = false,\n    has_finish = false,\n    has_new_keys = false,\n    asks_for_keys = false,\n    has_alert = false,\n    alert = 0,\n}",
       ""
      ],
      [
-      "clear(change finder: Finder) = none",
+      "overhead: usize = 22",
+      "How many bytes a record has more than its message."
+     ],
+     [
+      "open_by_key(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    key: Signature::Key,\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
+      "Begins with a server that has this public key, and writes the first record into a line. seeds are 64 new random bytes, whose first half nobody else may see. A wish for a secret gives false."
+     ],
+     [
+      "open_by_secret(\n    change client: Client,\n    take seeds: Secrets::Held<u8, 64>,\n    wish: Hello::Wish,\n    shared: secret [u8; ..64],\n    change line: Bounded<u8, room>,\n) = bool ? room >= 600",
+      "Begins with a server that has the same secret, which wish.secret_name names. Fewer than 16 bytes give false, and so do bytes that are all the same, as in memory where nobody has put any."
+     ],
+     [
+      "make_closed() = Client",
+      "A client without a server, which a program holds until it opens one."
+     ],
+     [
+      "make_no_key() = X25519::PrivateKey",
       ""
      ],
      [
-      "find(change finder: Finder, name: [u8; ..256], seed: u32) = bool",
-      "seed has to be a number that nobody can guess. An address in the place of a name is known at once. Gives false for a text that is neither, and leaves the finder as it was."
+      "make_no_root() = HKDF::Root",
+      "A root that stands where no secret is yet."
      ],
      [
-      "find_address(finder: Finder, now: Time::Moment) = Maybe<IP::Address>",
-      "Gives Nothing when the address is not known or its time is over."
+      "forget(take client: Client) = none",
+      "Erases all secrets of a stream that is over."
      ],
      [
-      "transmit(\n    change finder: Finder,\n    change host: IP::Host,\n    server: IP::Address,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
-      "Fills a packet with the question for a server, when it is time to ask. Call it often. Room for 300 bytes is enough for each name."
+      "receive(change client: Client, change buffer: Buffer::Buffer<room>, byte: untrusted u8) = News",
+      "Reads the next byte of the stream."
      ],
      [
-      "receive(\n    change finder: Finder,\n    server: IP::Address,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
-      "Gives true when the message answers the question, so stage says what is known. A server that has trouble is asked again."
+      "transmit(change client: Client, change line: Bounded<u8, room>) = bool ? room >= 80",
+      "Adds a record that the client owes to a line with 80 free bytes, and says whether there was one. Call it after each news until it gives false. With the last record it erases the last keys."
+     ],
+     [
+      "send(change client: Client, message: [u8; ..16_384], change line: Bounded<u8, room>) = bool",
+      "Adds a message to a line as one record, which has 22 bytes more. Gives false before the stream is open, while transmit has something, and without room."
+     ],
+     [
+      "end(change client: Client) = none",
+      "Says that this end sends nothing more. transmit gives the record for that. A stream that ends without one from the server may have been cut by somebody else."
      ]
     ]
    },
    {
-    "name": "Alph::SNTP",
-    "about": "Gets the time of day from a server (RFC 4330), to about the time that a message takes.",
+    "name": "TLS::Pipe",
+    "about": "Stands between a stream and a client, so that no record is lost when the stream has no room.",
     "entries": [
      [
-      "type Stamp: record {\n    seconds: u64\n    thousandths: Part\n}",
-      "A time of day: the seconds since the beginning of 1970 in UTC, and the thousandths behind them."
+      "type Pipe<room: Buffer::Room, space: Space>: record {\n    coming: Bounded<u8, 256>\n    read: usize\n    buffer: Buffer::Buffer<room>\n    going: Bounded<u8, space>\n}",
+      "The program reads the stream into coming, and writes all of going to it at once, so the stream needs as much room. A record of the server has up to room bytes, and one of the client space."
      ],
      [
-      "type Part: u16 ? 0..999",
+      "type Space: usize ? 600..20_000",
       ""
      ],
      [
-      "type Clock: record {\n    is_set: bool\n    is_asking: bool\n    heard: Stamp\n    heard_at: Time::Moment\n    silent_for: u64\n    number: u64\n    port: u16\n    asked_at: Time::Moment\n    pause: Time::Span\n    tries: u8\n}",
-      "heard is the time of day at the moment heard_at, and silent_for is how many seconds before that moment the server spoke last."
+      "clear(change pipe: Pipe<room, space>) = none",
+      "Empties the pipe and erases the last message in it. Call it before and after each talk."
      ],
      [
-      "server_port: u16 = 123",
+      "go_on(change client: TLS::Client, change pipe: Pipe<room, space>) = TLS::News",
+      "Goes on with the bytes that have come, up to the next news. After Arrived read the message in pipe.buffer.body, and call this again until it gives NoNews."
+     ],
+     [
+      "send(\n    change client: TLS::Client,\n    change pipe: Pipe<room, space>,\n    message: [u8; ..16_384],\n) = bool",
+      "Seals a message into going. Gives false, and changes nothing, before the stream is open, after its end, or when going has no room for the message until the stream has taken what waits there."
+     ]
+    ]
+   },
+   {
+    "name": "TLS::Hello",
+    "about": "Writes the first message of a client (RFC 8446, 4.1.2), as a whole record.",
+    "entries": [
+     [
+      "type Wish: record {\n    name: Bounded<u8, 255>\n    protocol: Bounded<u8, 32>\n    secret_name: Bounded<u8, 64>\n    most: u16\n}",
+      "name is that of the server, protocol what the stream carries, such as mqtt, and secret_name that of a shared secret. Each may be empty. most is the longest message that a record may bring."
+     ],
+     [
+      "front_size: usize = 5",
+      "The bytes of a record before its content."
+     ],
+     [
+      "chacha_20_poly_1305: u16 = 0x1303",
       ""
      ],
      [
-      "clear(change clock: Clock) = none",
+      "x_25519: u16 = 0x001D",
       ""
      ],
      [
-      "find_time(clock: Clock, now: Time::Moment) = Maybe<Stamp>",
-      "Nothing until a server has told the time. It holds for 49 days without a call of transmit."
+      "ed_25519: u16 = 0x0807",
+      ""
      ],
      [
-      "find_age(clock: Clock, now: Time::Moment) = Maybe<u64>",
-      "The seconds since the server spoke last. A crystal drifts by up to some seconds in a day."
+      "ecdsa_p_256: u16 = 0x0403",
+      ""
      ],
      [
-      "transmit(\n    change clock: Clock,\n    change host: IP::Host,\n    server: IP::Address,\n    seed: u64,\n    now: Time::Moment,\n    change packet: Bounded<u8, room>,\n) = bool",
-      "Gives true when packet, which needs room for 76 bytes, holds a question. Call it often, also when no server answers. seed is a number that nobody can guess, another one each time."
+      "write(change line: Bounded<u8, room>, wish: Wish, random: [u8; 32], share: [u8; 32]) = bool",
+      "Writes the hello into a line. Gives false without room for all of it."
      ],
      [
-      "receive(\n    change clock: Clock,\n    server: IP::Address,\n    packet: [u8; ..1500],\n    message: UDP::Message,\n    now: Time::Moment,\n) = bool",
-      "Gives true when the message has set the clock. A server that isn't sure of the time sets nothing, and one that wants to be left alone is asked as seldom as can be."
+      "prove(change line: Bounded<u8, room>, root: HKDF::Root) = none",
+      "Puts the proof of a shared secret in its place. It covers all that stands before the proofs (RFC 8446, 4.2.11.2)."
+     ]
+    ]
+   },
+   {
+    "name": "TLS::Signature",
+    "about": "How a server proves that it has the private half of a key (RFC 8446, 4.4.3).",
+    "entries": [
+     [
+      "type Key: choice -> u8 {\n    OfEd25519: [u8; 32]\n    OfP256: P256Keys::PublicKey\n}",
+      "The public key of a server."
+     ],
+     [
+      "is_right(key: Key, message: [u8; ..256], digest: SHA256::Digest) = bool",
+      "Tells whether a message holds a signature of this key over the digest."
      ]
     ]
    }
