@@ -164,7 +164,7 @@ connect Motor.reports -> Display.reports
 
 ## Priority and deadlines
 
-Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.
+Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. `on every` and `on input` can do the same to an interrupt, and a program may use four such levels. Reactions of one reactor wait for each other.
 
 `deadline` limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:
 
@@ -192,7 +192,7 @@ Deadlines, from the trigger to the end
     73  the interrupt of the clock
 ```
 
-Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.
+76 is the whole of `on every 10ms`, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 
@@ -260,4 +260,4 @@ interrupt tach {
 }
 ```
 
-`atomic` is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).
+The build turns the line on at boot, and it clears the edge each time the interrupt runs. `atomic` is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain `var` stops the build with [V1502](errors.html#V1502).

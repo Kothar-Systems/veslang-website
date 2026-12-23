@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Contracts</h1>
@@ -128,7 +131,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">elapsed</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> <span class="fn">ordered</span><span class="op">(</span>earlier<span class="op">,</span> later<span class="op">)</span> <span class="op">-&gt;</span> later <span class="op">-</span> earlier
 </span></code></pre></figure>
-<p>A rule may be an expression or a pure function that gives a <code class="s">bool</code>. The build checks it at each call. A call with known values that breaks it stops at once:</p>
+<p>A rule may be an expression or a pure function that gives a <code class="s">bool</code>. At the level <code class="s">Errors</code>, which <code class="s">ves new</code> writes, the build proves it at each call. <a href="proofs.html">Proof levels</a> has the others. A call with known values that breaks it stops at once:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">midpoint</span><span class="op">(</span>low<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> high<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="mark">?</span> low <span class="op">&lt;=</span> high <span class="mark">!</span> low<span class="op">..</span>high <span class="op">-&gt;</span> low <span class="op">+</span> <span class="op">(</span><span class="op">(</span>high <span class="op">-</span> low<span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span>
 </span><span class="ln">
 </span><span class="ln hit">middle<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="fn">midpoint</span><span class="op">(</span><span class="num">40</span><span class="op">,</span> <span class="num">20</span><span class="op">)</span>
@@ -149,7 +152,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <h2 id="what-the-function-promises"><a href="#what-the-function-promises">What the function promises</a></h2>
-<p><code class="s">!</code> after the result type is a promise about the result. Callers may rely on it, and the build checks it against the body.</p>
+<p><code class="s">!</code> after the result type is a promise about the result. Callers may rely on it. From the level <code class="s">Contracts</code> on the build proves it from the body, and below that the program checks it as it runs.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Percent</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">100</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">headroom</span><span class="op">(</span>level<span class="op">:</span> <span class="type">Percent</span><span class="op">)</span> <span class="op">=</span> <span class="type">Percent</span> <span class="mark">!</span> result <span class="op">+</span> level <span class="op">==</span> <span class="num">100</span> <span class="op">-&gt;</span> <span class="num">100</span> <span class="op">-</span> level
@@ -192,8 +195,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

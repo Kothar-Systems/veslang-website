@@ -11,7 +11,7 @@ ordered(earlier: u32, later: u32) = bool -> later >= earlier
 elapsed(earlier: u32, later: u32) = u32 ? ordered(earlier, later) -> later - earlier
 ```
 
-A rule may be an expression or a pure function that gives a `bool`. The build checks it at each call. A call with known values that breaks it stops at once:
+A rule may be an expression or a pure function that gives a `bool`. At the level `Errors`, which `ves new` writes, the build proves it at each call. [Proof levels](proofs.html) has the others. A call with known values that breaks it stops at once:
 
 ```ves stop=V0413:3
 midpoint(low: u32, high: u32) = u32 ? low <= high ! low..high -> low + ((high - low) / 2)
@@ -39,7 +39,7 @@ reactor Halfway {
 
 ## What the function promises
 
-`!` after the result type is a promise about the result. Callers may rely on it, and the build checks it against the body.
+`!` after the result type is a promise about the result. Callers may rely on it. From the level `Contracts` on the build proves it from the body, and below that the program checks it as it runs.
 
 ```ves
 type Percent: u8 ? 0..100

@@ -30,7 +30,7 @@ parse(bytes: [u8; ..8]) = Maybe<Packet> {
 check Packet::size == 5
 ```
 
-`Packet::view` checks the length, every field and the checksum, copies the bytes and gives `Ok` or `Bad`. After `Ok`, the packet is an ordinary value.
+`Packet::view` checks the length, every field and the checksum, copies the bytes and gives `Ok` or `Bad`. After `Ok`, the packet is an ordinary value. A checksum finds bytes that went wrong on the way. It doesn't say who sent them, and [Crypto](crypto.html) does.
 
 A field may hold the count of an array that follows it:
 
@@ -92,8 +92,8 @@ tags_match(expected: secret [u8; 16], given: [u8; 16]) = secret bool {
     difference == 0
 }
 
-accept(key: secret [u8; 16], tag: [u8; 16]) = bool {
-    declassify(tags_match(key, tag))
+accept(expected: secret [u8; 16], given: [u8; 16]) = bool {
+    declassify(tags_match(expected, given))
 } $ {
     public
 }

@@ -18,8 +18,7 @@
     right: 0;
     padding: 1.125rem 1.25rem 0.5rem;
     border: 0;
-    border-bottom-left-radius: 0.625rem;
-    background: var(--panel);
+    background: none;
     color: var(--dim);
     font: 0.9375rem/1.4 var(--small);
     cursor: pointer;
@@ -27,6 +26,18 @@
 
 .copy:hover {
     color: var(--ink);
+}
+
+/* The first line of a listing with no title makes room for the button. */
+.code:has(> .copy):not(:has(> figcaption)) > pre::before {
+    content: "";
+    float: right;
+    width: 4.75rem;
+    height: 1.5rem;
+}
+
+.tabs .code:has(> .copy) > pre::before {
+    content: none;
 }
 
 pre {

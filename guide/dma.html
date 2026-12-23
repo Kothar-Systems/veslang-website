@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>DMA</h1>
@@ -183,13 +186,13 @@ height="40"></a>
 </span><span class="ln"><span class="fn">fill</span><span class="op">(</span><span class="kw">change</span> channel<span class="op">:</span> <span class="type">DMAChannel</span><span class="op">,</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span> <span class="kw">take</span> frame<span class="op">:</span> <span class="type">Frame</span><span class="op">)</span> <span class="op">=</span> <span class="type">Frame</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">10_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln hit" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">dma [u8; 64]</code> is a buffer that DMA may write, aligned to the cache line.</p>
+<p>At 115,200 baud a byte takes 87 µs, so these 5 need 6,944 cycles at 16 MHz. <code class="s">dma [u8; 64]</code> is a buffer that DMA may write, aligned to the cache line. It has to lie in a region that DMA reaches, or the build stops with <a href="errors.html#V1005">V1005</a>.</p>
 <p><code class="s">ref usart.data</code> is the address of the register that DMA reads. <code class="s">DMA::start</code> moves <code class="s">frame</code> into a token. From that line the name <code class="s">frame</code> is gone. Two things give the buffer back: a <code class="s">wait</code> that ends in <code class="s">Done</code>, or <code class="s">DMA::abort</code>. The STM32F405 has no data cache, and we haven’t written the cache cleaning for chips that do.</p>
 <p>Reading the buffer while the token holds it stops the build:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Frame</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
@@ -200,7 +203,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 4">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">10_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
@@ -245,11 +248,11 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 37 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+</span></code></pre></figure>
 <p><code class="s">lower</code> is a view of the first half, lent for that one reaction. <code class="s">receive</code> holds the token as state, so the ring stays with DMA for as long as the reactor runs. <code class="s">DMA::left(receive)</code> says how many items are still to come before the ring starts again.</p>
-<p>This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn’t suit a person typing.</p>
+<p>This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn’t suit a person typing. <a href="program-console.html">A serial receiver by DMA</a> is a whole program with it.</p>
 <h2 id="sending-and-receiving-at-once"><a href="#sending-and-receiving-at-once">Sending and receiving at once</a></h2>
-<p>A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so what came in goes out:</p>
+<p>A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so the first 16 bytes that came in go out next. It sends all 16 each time, also when fewer came:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Page</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
@@ -301,7 +304,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">10_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            first <span class="op">=</span> <span class="fn">validate</span><span class="op">(</span>bytes<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Pool</span><span class="op">::</span><span class="fn">give</span><span class="op">(</span>frames<span class="op">,</span> bytes<span class="op">)</span>
@@ -324,8 +327,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

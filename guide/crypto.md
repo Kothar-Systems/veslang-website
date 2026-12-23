@@ -18,19 +18,31 @@ The crypto library is written in Ves alone. The types carry most of the rules, s
 
 ## Sealing a message
 
-`Counters` hands out numbers that are never used again, also after a power cut. `make_from_number` makes one into a nonce.
+`Counters` hands out numbers that are never used again, also after a power cut, as long as your function keeps the limit it is given. Here a [journal](journals.html) keeps it. `make_from_number` makes a number into a nonce.
 
 ```ves
 use Crypto::ChaCha20Poly1305
 use Crypto::Counters
 use Crypto::Nonces
 
+type Reached: journal in flash version 1 {
+    limit: u64 = 0
+}
+
+keep_limit(change storage: Region, limit: u64) = bool {
+    when Reached::commit(Reached { limit = limit }, storage) {
+        Kept -> true
+        _ -> false
+    }
+}
+
 seal_next(
     key: ChaCha20Poly1305::Key,
     change counter: Counters::Counter,
+    change storage: Region,
     change message: secret [u8; ..64],
 ) = Maybe<ChaCha20Poly1305::Seal> {
-    when Counters::take_next(counter, (_) -> true) {
+    when Counters::take_next(counter, (limit) -> keep_limit(storage, limit)) {
         Some(number) -> {
             nonce = Nonces::make_from_number([0, 0, 0, 1], number)
             Some(ChaCha20Poly1305::seal(key, nonce, "station 1", message))
@@ -40,7 +52,7 @@ seal_next(
 }
 ```
 
-`(_) -> true` stands for the function that writes the counter to flash. The text `station 1` is sealed with the message, so nobody can pass it on to station 2.
+After a reset, `Counters::resume` goes on from the limit in the journal. When nothing could be kept, `take_next` gives `Nothing`, and no message goes out. The text `station 1` is sealed with the message, so nobody can pass it on to station 2.
 
 ## What the build refuses
 
@@ -81,9 +93,9 @@ seal_wrong(
 
 - A key is erased where its owner's path ends, on every path.
 - `open` changes nothing when the tag is wrong.
-- A secret can't reach a branch, an index or a division.
+- A secret can't reach a branch, an index or a division. So the library works out AES with no table, and its time doesn't depend on the key. [Outside data and secrets](outside-data.html#secrets) says what that rests on.
 
-We tried 71 kinds of misuse, and the build refused all of them.
+We tried 71 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.
 
 ## All modules
 

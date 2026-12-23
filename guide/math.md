@@ -15,7 +15,7 @@ The math library is written in Ves and uses whole numbers inside, so it needs no
 
 ## Floats
 
-Each function of `Math::Float32` gives the `f32` closest to the true answer. We tried all 24 on every input they take. [The results](../math.html) are beside those of C.
+24 functions of `Math::Float32` take one number and give the `f32` closest to the true answer. We tried them on every input they take. `length` and `angle_of` take two numbers, which is too many pairs to try, and we tested those on random ones. [The results](../math.html) are beside those of C.
 
 ```ves
 use Math::Float32
@@ -24,6 +24,8 @@ check Float32::square_root(16.0) == 4.0
 
 height(angle: f32) = f32 -> Float32::sine(angle)
 ```
+
+Angles are in radians here.
 
 A function says which inputs it takes, as `exponential(x)` does with `x <= 88.72283`, and the build proves it at each call.
 

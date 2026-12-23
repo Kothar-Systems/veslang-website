@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -117,11 +117,14 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>A Linux program</h1>
 <p class="about">The same language as a process on x86-64 Linux.</p>
-<p><code class="s">target = LinuxX86_64</code> builds a program that runs as a process. It has no board and no interrupt lines. <code class="s">ves new hex</code> makes a project for one, and these are its two files. The target gives <code class="s">stdout</code> and the <code class="s">Linux</code> module.</p>
+<p><code class="s">target = LinuxX86_64</code> builds a program that runs as a process. It has no board and no interrupt lines. <code class="s">ves new hex</code> makes a project for one. Put these two files in it. The target gives <code class="s">stdout</code> and the <code class="s">Linux</code> module.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="fn">hex_digit</span><span class="op">(</span>nibble<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u8</span> <span class="mark">?</span> nibble <span class="op">&lt;=</span> <span class="num">15</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> nibble <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="num">0</span><span class="op">..</span><span class="num">9</span> <span class="op">-&gt;</span> <span class="num">0x30</span> <span class="op">+</span> nibble
@@ -166,8 +169,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

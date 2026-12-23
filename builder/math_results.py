@@ -35,7 +35,7 @@ def count_faster_c():
     ves = {row["title"]: count_work(row) for row in rows if row["language"] == "Ves"}
     unit = {row["title"]: count_work(row) for row in rows if "hardware" in row["mode"]}
 
-    return f"{sum(unit[title] < ves[title] for title in unit)} of the {len(unit)}"
+    return f"{sum(round(unit[title]) < round(ves[title]) for title in unit)} of the {len(unit)}"
 
 
 def make_math_table(titles=()):

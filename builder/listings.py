@@ -65,7 +65,8 @@ def make_listing(
 
         if today.get("says"):
             words = make_tool_lines(today["says"]).replace(code, link, 1)
-            foot = f'<div class="said"><b>The build stops on line {line}.</b>{words}</div>'
+            here = " of this listing" if "needs" in today else ""
+            foot = f'<div class="said"><b>The build stops on line {line}{here}.</b>{words}</div>'
 
     if said:
         foot = f'<div class="said">{SAID[said]}</div>'
@@ -83,7 +84,7 @@ def make_listing(
             "for this one.</p>"
         )
 
-    if "needs" in today:
+    if "needs" in today and not title:
         names = [f"<code>{html.escape(one)}</code>" for one in today["needs"]]
         several = "s" if len(names) > 1 else ""
         joined = " and ".join(filter(None, [", ".join(names[:-1]), names[-1]]))

@@ -12,7 +12,7 @@
   var heads = document.querySelectorAll("#index th button");
   var step = 60;
   var shown = step;
-  var sort = { key: "work", up: true };
+  var sort = { key: "program", up: true };
 
   var rows = data.rows.map(function (row) {
     var kind = data.kinds[row[2]];
@@ -73,7 +73,8 @@
       : key === "language" ? first.language + first.mode : first[key];
     var right = key === "program" ? second.order : key === "platform" ? second.platform[1]
       : key === "language" ? second.language + second.mode : second[key];
-    var tie = first.order - second.order || first.work - second.work;
+    var place = (second.language === "Ves") - (first.language === "Ves");
+    var tie = first.order - second.order || place || first.work - second.work;
     var order = left < right ? -1 : left > right ? 1 : tie;
 
     return sort.up ? order : -order;

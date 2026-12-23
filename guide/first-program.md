@@ -3,7 +3,7 @@
 
 ## Blinky
 
-This page uses the Adafruit Feather STM32F405. For a Raspberry Pi Pico 2, start with [The first ten minutes](start.html). Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
+This page uses the Adafruit Feather STM32F405, a small board with an Arm chip. For a Raspberry Pi Pico 2, start with [The first ten minutes](start.html). Type `ves new blinky FeatherF405`. It makes a folder `blinky` with the two files of this page, a small `src/main.ves` and a `build.ves`. Put this in `src/main.ves`:
 
 ```ves title=src/main.ves
 reactor Blinky {
@@ -48,21 +48,21 @@ build: Project = Project {
 }
 ```
 
-`ves build` in the folder `blinky` writes the image to `build/program`. When it works it prints a count of functions and operations and the file it made. The image is an ELF file.
+`ves build` in the folder `blinky` writes the image to `build/program`. When it works it prints a count of functions and operations and the file it made. The image is an ELF file, the form in which debuggers and loaders take a program.
 
 With no board you can still start it: `ves run` runs it in the emulator QEMU. Blinky prints nothing there, and Ctrl+C ends it.
 
-To load it on a board, connect an SWD probe to the pads under the Feather and give the file to OpenOCD:
+To load it on a board, connect a debug probe such as an ST-Link to the two SWD pads under the Feather, and give the file to the program OpenOCD:
 
 ```sh
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
 ```
 
-Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The vector table gets lost, and the chip won't start. [Projects](projects.html) explains each line of `build.ves`.
+Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The table of addresses that the chip starts from gets lost, and it won't start. [Projects](projects.html) explains each line of `build.ves`.
 
 ## Echo
 
-This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with `ves new echo FeatherF405`. In `ves run`, what you type goes to the UART, and what comes back is on your screen.
+A serial port, or UART, sends bytes over one wire and gets them over another. This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with `ves new echo FeatherF405`. In `ves run`, what you type goes to the UART, and what comes back is on your screen.
 
 ```ves title=src/main.ves
 reactor Echo {
@@ -90,11 +90,11 @@ reactor Echo {
 
 `on start` runs once at boot, and again after the reactor restarts. Assigning a field of `uart` writes the register, at its own width, once and in order.
 
-`on interrupt usart3` runs on that interrupt line. The build makes the vector table from these lines.
+`on interrupt usart3` runs each time the serial port calls for the processor, here when a byte has come.
 
 `wait uart.status.received within 100 cycles` polls the flag for at most 100 cycles. It gives `Done` when the flag was set and `Late` when the time ran out. A wait with no limit does not exist in Ves.
 
-The register layout says that `data` may be read only after `status.received`. Reading it with no wait stops the build. Put this function below `Echo` to see it:
+The register layout says that `data` may be read only after `status.received`. Reading it with no wait stops the build. Put this function in the same file to see it:
 
 ```ves stop=V0901:1
 read_now(change usart: USART in On) = untrusted u8 -> usart.data
@@ -104,4 +104,4 @@ read_now(change usart: USART in On) = untrusted u8 -> usart.data
 
 ## Next
 
-[Projects](projects.html) covers the folder a program lives in and the file that replaces the linker script.
+[Projects](projects.html) covers the folder a program lives in and the file that says where in the chip each part goes.

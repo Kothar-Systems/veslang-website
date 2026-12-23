@@ -1,7 +1,7 @@
 # Memory
 > Static values, pools, one bounded allocator, things that must be given back, and raw addresses.
 
-Ves has no heap. Memory is the stack, static values, fixed pools and one allocator with a size you set. `ves report` adds up the flash, the RAM and the worst stack, and it says `unknown` for a stack it can't work out.
+Memory is the stack, static values, fixed pools and one allocator whose size you set. No function takes from it unless the allocator is one of its parameters. `ves report` adds up the flash, the RAM and the worst stack, and it says `unknown` for a stack it can't work out.
 
 ## What goes wrong in C
 

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Math</h1>
@@ -162,13 +165,14 @@ height="40"></a>
 </tbody>
 </table></div>
 <h2 id="floats"><a href="#floats">Floats</a></h2>
-<p>Each function of <code class="s">Math::Float32</code> gives the <code class="s">f32</code> closest to the true answer. We tried all 24 on every input they take. <a href="../math.html">The results</a> are beside those of C.</p>
+<p>24 functions of <code class="s">Math::Float32</code> take one number and give the <code class="s">f32</code> closest to the true answer. We tried them on every input they take. <code class="s">length</code> and <code class="s">angle_of</code> take two numbers, which is too many pairs to try, and we tested those on random ones. <a href="../math.html">The results</a> are beside those of C.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Math</span><span class="op">::</span><span class="type">Float32</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">square_root</span><span class="op">(</span><span class="num">16.0</span><span class="op">)</span> <span class="op">==</span> <span class="num">4.0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="fn">height</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">-&gt;</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">sine</span><span class="op">(</span>angle<span class="op">)</span>
 </span></code></pre></figure>
+<p>Angles are in radians here.</p>
 <p>A function says which inputs it takes, as <code class="s">exponential(x)</code> does with <code class="s">x &lt;= 88.72283</code>, and the build proves it at each call.</p>
 <h2 id="angles"><a href="#angles">Angles</a></h2>
 <p><code class="s">angle_of</code> gives the angle of a vector in all four quarters, like <code class="s">atan2f</code> in C. A boat that stands still has no course, so the build makes you write that row:</p>
@@ -279,8 +283,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

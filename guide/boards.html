@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,15 +118,16 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Chips and boards</h1>
 <p class="about">Where device names come from, naming your own wiring, and a chip with no chip module.</p>
 <h2 id="the-chip-module"><a href="#the-chip-module">The chip module</a></h2>
-<p><code class="s">ves import</code> will read the SVD file that a chip maker publishes and write a chip module. A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.</p>
-<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">import</span> <span class="arg">STM32F405.svd</span>
-</span></code></pre></figure>
-<p>The target library ships the chip module of each chip it supports. Its names, such as <code class="s">usart1</code>, <code class="s">pc1</code> and <code class="s">dma2_stream5</code>, are visible in every file.</p>
+<p>A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device. The library has one for the STM32F405 and one for the RP2350 of the Pico 2. Their names, such as <code class="s">usart1</code>, <code class="s">pc1</code> and <code class="s">dma2_stream5</code>, are visible in every file.</p>
+<p>A Ves program runs the STM32F405 at 16 MHz, its speed after a reset. There’s no way to set 168 MHz yet. <code class="s">Clock::hertz</code> gives the speed of a clock. <code class="s">ves import</code> will write a chip module from the SVD file of a chip maker, and it isn’t there yet.</p>
 <h2 id="the-board-module"><a href="#the-board-module">The board module</a></h2>
 <p>A board module names what is wired to what. This is part of the one for the Feather, which comes with the library:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Boards</span><span class="op">::</span><span class="type">FeatherF405</span> <span class="op">{</span>
@@ -258,8 +259,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

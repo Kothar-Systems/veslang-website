@@ -20,14 +20,14 @@ type Frame: dma [u8; 64] $ {
 fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame {
     token = DMA::start(channel, frame, ref usart.data, 5)
 
-    when wait token within 2000 cycles {
+    when wait token within 10_000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
     }
 }
 ```
 
-`dma [u8; 64]` is a buffer that DMA may write, aligned to the cache line.
+At 115,200 baud a byte takes 87 µs, so these 5 need 6,944 cycles at 16 MHz. `dma [u8; 64]` is a buffer that DMA may write, aligned to the cache line. It has to lie in a region that DMA reaches, or the build stops with [V1005](errors.html#V1005).
 
 `ref usart.data` is the address of the register that DMA reads. `DMA::start` moves `frame` into a token. From that line the name `frame` is gone. Two things give the buffer back: a `wait` that ends in `Done`, or `DMA::abort`. The STM32F405 has no data cache, and we haven't written the cache cleaning for chips that do.
 
@@ -42,7 +42,7 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
     token = DMA::start(channel, frame, ref usart.data, 5)
     head: u8 = frame[0]
 
-    when wait token within 2000 cycles {
+    when wait token within 10_000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
     }
@@ -95,11 +95,11 @@ reactor Receiver {
 
 `lower` is a view of the first half, lent for that one reaction. `receive` holds the token as state, so the ring stays with DMA for as long as the reactor runs. `DMA::left(receive)` says how many items are still to come before the ring starts again.
 
-This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing.
+This suits a steady stream, such as a GPS. Nothing runs until half the ring, 16 bytes, has come, so it doesn't suit a person typing. [A serial receiver by DMA](program-console.html) is a whole program with it.
 
 ## Sending and receiving at once
 
-A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so what came in goes out:
+A reactor can keep one transfer for each direction. Every 10 ms the two buffers here change places, so the first 16 bytes that came in go out next. It sends all 16 each time, also when fewer came:
 
 ```ves title=src/main.ves
 type Page: dma [u8; 16] $ {
@@ -158,7 +158,7 @@ first_byte(
 ) = Maybe<u8> {
     token = DMA::start(channel, frame, ref usart.data, 5)
 
-    when wait token within 2000 cycles {
+    when wait token within 10_000 cycles {
         Done(bytes) -> {
             first = validate(bytes[0])
             Pool::give(frames, bytes)

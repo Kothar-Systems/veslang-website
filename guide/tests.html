@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,13 +118,16 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Tests</h1>
 <p class="about"><code class="s">ves test</code> runs your tests with values of its own, and names what they miss.</p>
 <p>A <code class="s">check</code> line runs in the build. A test runs on your computer, so it can try millions of values.</p>
 <h2 id="writing-a-test"><a href="#writing-a-test">Writing a test</a></h2>
-<p>This module turns the way a pedal moves into brake pressure. The first 20 steps do nothing, and the pressure never goes over 180:</p>
+<p>Make a project with <code class="s">ves new brake</code>. This module turns the way a pedal moves into brake pressure. The first 20 steps do nothing, and the pressure never goes over 180:</p>
 <figure class="code"><figcaption>src/pressure.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Pressure</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    greatest<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> <span class="num">180</span>
 </span><span class="ln">
@@ -153,8 +156,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><p class="yet">This goes on from the listing of <code class="s">Pressure</code> above.</p></figure>
-<p>A test with no parameters runs once. A parameter gets a new value in each try, and the tries go on for one second:</p>
+</span></code></pre></figure>
+<p>A test with no parameters runs once. A parameter gets a new value in each try, and the tries go on for one second. A <code class="s">u8</code> has only 256 values, so here each came up many times:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">$ ves test brake
 </span><span class="ln">right  rests without a foot
 </span><span class="ln">right  never goes over, in 52098944 tries
@@ -170,7 +173,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 7">       it gives false
 </span><span class="ln" style="--in: 7">       at src/pressure/tests.ves:8
 </span></code></pre></figure>
-<p><code>ves test brake <span class="s">--seed</span> 793551</code> tries the same values again. The seed stands in the last line of each run.</p>
+<p><code>ves test brake <span class="s">--seed</span> 793591</code> tries the same values again. The seed stands in the last line of each run.</p>
 <h2 id="gaps-in-the-tests"><a href="#gaps-in-the-tests">Gaps in the tests</a></h2>
 <p><code class="s">--plant</code> changes one thing at a time in your code and runs the tests again. It names each change that no test noticed:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">$ ves test brake --plant
@@ -202,8 +205,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

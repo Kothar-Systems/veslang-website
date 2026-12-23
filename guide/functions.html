@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Functions</h1>
@@ -188,7 +191,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0523">V0523</a>]: total is passed as change and again as another argument</span></code></pre></div></figure>
 <h2 id="calls"><a href="#calls">Calls</a></h2>
-<p>Every call has parentheses. There are no default arguments, no named arguments and no overloading. A function that belongs to a type is reached through the type, as <code class="s">Clock::hertz(clock)</code>. A dot only reads a field, so Ves has no methods.</p>
+<p>Every call has parentheses. There are no default arguments, no named arguments and no overloading. A function that belongs to a type is reached through the type, as <code class="s">Clock::hertz(clock)</code>. A dot reaches a field and nothing else, so Ves has no methods. A call doesn’t show which arguments the function changes. The function says so with <code class="s">change</code> in its first line.</p>
 <h2 id="function-arguments"><a href="#function-arguments">Function arguments</a></h2>
 <p>A function may take another function. The argument is a named function, or one written in place as <code class="s">(a, b) -&gt; expression</code>.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Reading</span><span class="op">:</span> <span class="kw">record</span> <span class="op">{</span>
@@ -209,7 +212,7 @@ height="40"></a>
 <p>A function with no hardware in its parameters and no <code class="s">change</code> or <code class="s">take</code> can have no effect. The build marks it pure and may run it during the build. Pass a device, a pin or a region of memory as a parameter, so the signature names what the function uses.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">baud_divisor</span><span class="op">(</span>clock<span class="op">:</span> <span class="type">Clock</span><span class="op">,</span> baud<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> baud <span class="op">&gt;</span> <span class="num">0</span> <span class="op">-&gt;</span> <span class="fn">clamp</span><span class="op">(</span><span class="type">Clock</span><span class="op">::</span><span class="fn">hertz</span><span class="op">(</span>clock<span class="op">)</span> <span class="op">/</span> baud<span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
 </span></code></pre></figure>
-<p><code class="s">Log</code> is the exception. It writes only to the debug trace, so a function that logs is still pure.</p>
+<p><code class="s">Log</code> is the exception. It writes only to the debug trace, so the build counts a function that logs as pure.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="types.html"><span>Previous</span>Types</a>
 <a class="next" href="contracts.html"><span>Next</span>Contracts</a>
@@ -217,8 +220,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

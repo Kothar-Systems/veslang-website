@@ -334,20 +334,20 @@
   {
    "part": "Refusing wrong programs",
    "works on": "every target",
-   "proven by": "two readers wrote programs against each rule, and each case they found is a test",
+   "proven by": "two separate reviews wrote programs against each rule, and each case they found is a test",
    "missing": "Some wrong programs still build: a loop over the counted list of a layout that changes the count, the lost updates above, a number that does not fit its type in a loop that never runs, and a row that names a number outside the rule of its type. The report calls a stack proven when it rests on `depth N`, which is checked as the program runs"
   },
   {
    "part": "Values the compiler works out itself",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong",
+   "proven by": "a third review compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong",
    "missing": "Of the refused ones most index or divide with a number that is always wrong. Some are right programs"
   },
   {
    "part": "Right machine code",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind",
-   "missing": "The reader ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
+   "proven by": "a second review read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind",
+   "missing": "The review ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
   }
  ]
 }

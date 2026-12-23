@@ -5,7 +5,7 @@ A `check` line runs in the build. A test runs on your computer, so it can try mi
 
 ## Writing a test
 
-This module turns the way a pedal moves into brake pressure. The first 20 steps do nothing, and the pressure never goes over 180:
+Make a project with `ves new brake`. This module turns the way a pedal moves into brake pressure. The first 20 steps do nothing, and the pressure never goes over 180:
 
 ```ves title=src/pressure.ves
 module Pressure {
@@ -41,7 +41,7 @@ module Pressure::Tests {
 }
 ```
 
-A test with no parameters runs once. A parameter gets a new value in each try, and the tries go on for one second:
+A test with no parameters runs once. A parameter gets a new value in each try, and the tries go on for one second. A `u8` has only 256 values, so here each came up many times:
 
 ```text
 $ ves test brake
@@ -65,7 +65,7 @@ WRONG  never goes over
        at src/pressure/tests.ves:8
 ```
 
-`ves test brake --seed 793551` tries the same values again. The seed stands in the last line of each run.
+`ves test brake --seed 793591` tries the same values again. The seed stands in the last line of each run.
 
 ## Gaps in the tests
 

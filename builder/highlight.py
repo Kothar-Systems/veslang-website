@@ -325,10 +325,13 @@ def highlight(source, language, marked=()):
 
 
 def whole_switch(body):
-    """The switch under a listing that would fill a screen, which opens all of its lines."""
+    """The switch under a listing that would fill a screen, which opens all of its lines.
+
+    A listing with a marked line stays open, since the fold would hide the line it is about.
+    """
     lines = body.count('<span class="ln')
 
-    if lines <= 28:
+    if lines <= 28 or '<span class="ln hit' in body:
         return ""
 
     return (

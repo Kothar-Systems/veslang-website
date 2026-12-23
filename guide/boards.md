@@ -3,13 +3,9 @@
 
 ## The chip module
 
-`ves import` will read the SVD file that a chip maker publishes and write a chip module. A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device.
+A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device. The library has one for the STM32F405 and one for the RP2350 of the Pico 2. Their names, such as `usart1`, `pc1` and `dma2_stream5`, are visible in every file.
 
-```sh
-ves import STM32F405.svd
-```
-
-The target library ships the chip module of each chip it supports. Its names, such as `usart1`, `pc1` and `dma2_stream5`, are visible in every file.
+A Ves program runs the STM32F405 at 16 MHz, its speed after a reset. There's no way to set 168 MHz yet. `Clock::hertz` gives the speed of a clock. `ves import` will write a chip module from the SVD file of a chip maker, and it isn't there yet.
 
 ## The board module
 

@@ -44,6 +44,8 @@ These are on the way:
 
 ## The debugger
 
+It works for programs on Linux and for the Feather in the emulator. It can't hold a program on a physical board yet.
+
 `ves debug` builds a program and holds it before its first statement. Here it goes through the brake program of [Tests](tests.html):
 
 ```text

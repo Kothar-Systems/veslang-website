@@ -5,6 +5,8 @@
 
 `proof` in `build.ves` sets the level the build must reach. Each level includes the ones before it.
 
+`ves new` writes `Errors`, and the listings of this guide build at that level unless a line under one says otherwise.
+
 | Level | The build proves |
 |---|---|
 | `Flow` | Nothing is read before it is written, and untrusted and secret data stay where they belong. |
@@ -72,10 +74,10 @@ error[V0420]: scale can take 18 cycles, and its limit is 12
 | `cycles` | The longest path through the function and what it calls. |
 | `stack` | The deepest chain of calls, with the interrupts that may land on top. |
 | `bytes` | The machine code of the function. |
-| `energy` | A model of the board. |
+| `energy` | A model of the board. No board has one yet. |
 | `deadline` | The time from the trigger of a reaction to its end. |
 
-The cycle count adds the longest time of each instruction on the longest path. `deadline` uses the same table of cycles, and [Priority and deadlines](reactors.html#priority-and-deadlines) has an example. `energy` needs the energy file of your board.
+The cycle count adds the longest time of each instruction on the longest path. `deadline` uses the same table of cycles, and [Priority and deadlines](reactors.html#priority-and-deadlines) has an example. The time that a failed check takes isn't counted. Cycles are counted for the Cortex-M4 only, so a limit on them stops the build for other chips. The prover has had faults of its own, and [What works](../works.html) has the wrong programs that still build.
 
 ## The report
 
@@ -94,22 +96,16 @@ Stack at its worst
         8 bytes for the tick of the clock, which runs Bare::count_tick
       460 bytes in all, with 36 for the registers each interrupt saves
    114144 bytes are left for it
-
-Functions, largest first
-Cycles leave out the time of interrupts that arrive in between.
-An atomic change counts one more round for each interrupt line, cut once each.
-    bytes    stack              cycles
-      496      144  proven        4564  untested Receiver on start
-      462      256  proven     unknown           the schedule
-      296       44  proven     unknown           Bare::take_exception
-      232       52  proven        4335  untested Receiver on dma half receive
-      212        8  proven         372  untested Bare::count_tick
-      124       32  proven         221  proven   Faults::may_restart
-      104       16  proven     unknown           Bare::prepare_core
-       96       16  proven     unknown           Bare::end_by_policy
-       92       28  proven     unknown           Bare::report_fault
-       68       16  proven         131  untested DMA::clear_flags
-       64       12  proven         106  untested DMA::let_ask
 ```
 
-It says `unknown` where it can't tell, and it lists each `validate` and `declassify` and each release the build added.
+Then come all functions, the largest first. These are some of them:
+
+| Function | Bytes | Stack | Cycles |
+|---|---|---|---|
+| `Receiver on start` | 496 | 144 | 4564, untested |
+| the schedule | 462 | 256 | unknown |
+| `Receiver on dma half receive` | 232 | 52 | 4335, untested |
+| `Bare::count_tick` | 212 | 8 | 372, untested |
+| `Faults::may_restart` | 124 | 32 | 221, proven |
+
+`untested` means that the function reaches a device, and no manual gives the time of that. `unknown` means that the build can't tell. The report also lists each `validate` and `declassify` and each release the build added.

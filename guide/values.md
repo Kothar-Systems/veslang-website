@@ -11,9 +11,13 @@ greeting: text = "ready"
 banner: text = "limit {limit}"
 ```
 
-A value outside a function always writes its type and is worked out during the build. `limit` takes no storage, since the build puts 1000 into each instruction that uses it. This is the job `#define` does in C, with a type and a scope.
+A value outside a function writes its type and is worked out during the build. Only a [pattern](branching.html) that takes a result apart leaves the types to the build. `limit` takes no storage, since the build puts 1000 into each instruction that uses it. This is the job `#define` does in C, with a type and a scope.
 
 `banner` is `limit 1000` in the image. Braces in text take a value known during the build.
+
+## Whole numbers
+
+`u8` is a whole number from 0 to 255, and the 8 says how many bits it takes. `u16` ends at 65,535 and `u32` at 4,294,967,295. `i8`, `i16` and `i32` have a sign, so `i8` goes from -128 to 127. [Numbers](numbers.html) has the rest.
 
 ## State
 

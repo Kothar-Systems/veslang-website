@@ -1,7 +1,7 @@
 # A Linux program
 > The same language as a process on x86-64 Linux.
 
-`target = LinuxX86_64` builds a program that runs as a process. It has no board and no interrupt lines. `ves new hex` makes a project for one, and these are its two files. The target gives `stdout` and the `Linux` module.
+`target = LinuxX86_64` builds a program that runs as a process. It has no board and no interrupt lines. `ves new hex` makes a project for one. Put these two files in it. The target gives `stdout` and the `Linux` module.
 
 ```ves file=hex.ves title=src/main.ves
 ```

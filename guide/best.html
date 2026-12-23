@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,10 +118,14 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Best features</h1>
 <p class="about">What Ves checks and does for you, with the code and what the build says.</p>
+<p>Ves isn’t released yet, so you can read this and not try it. <a href="../why.html#languages">Thirteen bugs</a> has what C, C++, Rust and Ada do with the common ones. Their compilers don’t work out deadlines, how long flash lasts or whether a board can take over from another.</p>
 <h2 id="safety-rules-for-every-case"><a href="#safety-rules-for-every-case">Safety rules for every case</a></h2>
 <p>A washing machine heats only when there’s water in it. The drum turns only behind a locked door, and the door opens only when the water is gone. <code class="s">is_safe</code> says so in three lines, and <code class="s">! is_safe(result, now)</code> promises it for whatever <code class="s">drive</code> gives back.</p>
 <p>This version turns the heater on in every wash:</p>
@@ -154,7 +158,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Draining</span> <span class="op">-&gt;</span> <span class="kw">ret</span> <span class="type">Outputs</span> <span class="op">{</span> lock <span class="op">=</span> <span class="kw">true</span><span class="op">,</span> heater <span class="op">=</span> <span class="kw">false</span><span class="op">,</span> motor <span class="op">=</span> <span class="kw">false</span> <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
+</span></code></pre><div class="said"><b>The build stops on line 23.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0411">V0411</a>]: ! is_safe(result, now) is not proven for drive</span></code></pre></div><p class="yet">Write <code class="s">proof = Contracts</code> in <code class="s">build.ves</code> for this one.</p></figure>
 <p>If the water runs out halfway, that heater burns dry. With <code class="s">heater = now.is_full</code> it builds. The build proves the rule for every phase and every sensor, so nobody has to think of the case first. <a href="contracts.html">Contracts</a> has more on promises.</p>
 <h2 id="a-simulated-motor-move"><a href="#a-simulated-motor-move">A simulated motor move</a></h2>
 <p>A stepper motor speeds up, runs and slows down again. If the sum is wrong it stops one step late. <code class="s">too_far</code> plays a whole move, and the <code class="s">check</code> lines do that each time you build:</p>
@@ -187,7 +191,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3200</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
 </span><span class="ln hit"><span class="kw">check</span> <span class="fn">too_far</span><span class="op">(</span><span class="num">3199</span><span class="op">)</span> <span class="op">==</span> <span class="num">0</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label><div class="said"><b>The build stops on line 29.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
+</span></code></pre><div class="said"><b>The build stops on line 29.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V1703">V1703</a>]: this check is false</span><span class="tl">too_far(3199) is 1.</span></code></pre></div></figure>
 <p>An even move is right, and an odd one goes a step too far. The mistake is <code class="s">left &gt; speed</code>, and <code class="s">left &gt; speed + 1</code> cures it. On a machine you’d find this weeks later. None of the <code class="s">check</code> lines take up room on the chip.</p>
 <h2 id="shared-work-between-boards"><a href="#shared-work-between-boards">Shared work between boards</a></h2>
 <p>Three boards share a motor, a camera and a map. The plan says who does what and who takes over. The <code class="s">check</code> line tries every way to lose one board, and the build stops when a board would get more than it can do.</p>
@@ -246,7 +250,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    token <span class="op">=</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>channel<span class="op">,</span> frame<span class="op">,</span> <span class="kw">ref</span> usart<span class="op">.</span>data<span class="op">,</span> <span class="num">5</span><span class="op">)</span>
 </span><span class="ln hit" style="--in: 4">    head<span class="op">:</span> <span class="type">u8</span> <span class="op">=</span> frame<span class="op">[</span><span class="num">0</span><span class="op">]</span>
 </span><span class="ln">
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">2000</span> <span class="kw">cycles</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> token <span class="kw">within</span> <span class="num">10_000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>bytes<span class="op">)</span> <span class="op">-&gt;</span> bytes
 </span><span class="ln" style="--in: 8">        <span class="type">Late</span> <span class="op">-&gt;</span> <span class="type">DMA</span><span class="op">::</span><span class="fn">abort</span><span class="op">(</span>token<span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
@@ -388,8 +392,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

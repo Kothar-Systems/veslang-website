@@ -125,6 +125,13 @@ def find_mean_time():
     return f"{math.exp(sum(logs) / len(logs)):.1f}"
 
 
+def find_mean_behind_best():
+    """How much longer Ves takes than the fastest build, as the geometric mean over the jobs."""
+    logs = [math.log(held["Ves"] / min(held.values())) for held in TIMES.values()]
+
+    return f"{math.exp(sum(logs) / len(logs)):.1f}"
+
+
 COSTS = read_rows("library_cost.json")
 HERTZ = 16_000_000
 

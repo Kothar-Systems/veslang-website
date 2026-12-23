@@ -33,7 +33,7 @@
   "part": "Machine code that computes something wrong",
   "field": "missing",
   "was": "It ran no floats, no interrupts and no restarts on RISC-V, and none of its programs on a Cortex-M33",
-  "now": "The reader ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
+  "now": "The review ran no floats, no interrupts and no restarts on RISC-V, and nothing on a Cortex-M33"
  },
  {
   "part": "`ves check`, `ves build`, `ves fmt`, `ves report`, `ves value`",
@@ -44,8 +44,8 @@
  {
   "part": "Machine code that computes something wrong",
   "field": "proven by",
-  "was": "a second reader read the backends and ran random programs against Python. All of its 19 findings are mended, and 14 of them gave wrong results or stopped the program. Three more came to light on 23 December and were mended by 14:38. A loop that read a Maybe and filled it behind the read got the value of its own round, on every processor, and Arm 64 could take the wrong row where a large number was compared twice (both found by the Pre-emptive session, `tests/reference/116`, `117` and `123`). A list or record that a pattern named read the wrong bytes after its owner went to a function by `take` (`tests/reference/115`). `tests/tools` holds a random test for loops, one for cases over paths and one for numbers compared twice, each against Python on all five processors",
-  "now": "a second reader read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind"
+  "was": "a second review read the backends and ran random programs against Python. All of its 19 findings are mended, and 14 of them gave wrong results or stopped the program. Three more came to light on 23 December and were mended by 14:38. A loop that read a Maybe and filled it behind the read got the value of its own round, on every processor, and Arm 64 could take the wrong row where a large number was compared twice (both found by the Pre-emptive session, `tests/reference/116`, `117` and `123`). A list or record that a pattern named read the wrong bytes after its owner went to a function by `take` (`tests/reference/115`). `tests/tools` holds a random test for loops, one for cases over paths and one for numbers compared twice, each against Python on all five processors",
+  "now": "a second review read the code for each processor and ran random programs against Python. All of the 19 faults it found are mended. We found three more on 23 December and mended them the same day. One gave a loop the value of this round where it needed the one before, one took a wrong row on Arm 64, and one read the wrong bytes after a value was handed over. A random test now runs for each kind"
  },
  {
   "part": "Floats, `f32` and `f64`, the same bits on every processor",
@@ -212,8 +212,8 @@
  {
   "part": "Programs that build and should be refused",
   "field": "proven by",
-  "was": "two readers wrote programs against each rule. The first numbered its findings up to 84, and number 38 was no fault. The second found 32 between 06:01 and 07:40, and all of them are cured. Both wrote a case for each",
-  "now": "two readers wrote programs against each rule, and each case they found is a test"
+  "was": "two separate reviews wrote programs against each rule. The first numbered its findings up to 84, and number 38 was no fault. The second found 32 between 06:01 and 07:40, and all of them are cured. Both wrote a case for each",
+  "now": "two separate reviews wrote programs against each rule, and each case they found is a test"
  },
  {
   "part": "Programs that build and should be refused",
@@ -224,8 +224,8 @@
  {
   "part": "Values the compiler works out itself",
   "field": "proven by",
-  "was": "a third reader compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. Two generators of its own then made 14,096 programs over the five processors with the compiler of 07:50: 13,464 were right, 632 refused and 0 wrong",
-  "now": "a third reader compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong"
+  "was": "a third review compared what the build works out with what the program works out. It found 11 faults after 06:01, and all are mended. Two generators of its own then made 14,096 programs over the five processors with the compiler of 07:50: 13,464 were right, 632 refused and 0 wrong",
+  "now": "a third review compared what the build works out with what the program works out. All of the 11 faults it found are mended. Then came 14,096 random programs over the five processors: 13,464 were right, 632 were refused and 0 were wrong"
  },
  {
   "part": "Values the compiler works out itself",

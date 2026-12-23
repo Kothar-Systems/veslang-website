@@ -1,9 +1,9 @@
 # Introduction
 > What Ves is for, how a program is put together, and how to read this guide.
 
-Ves is a language for firmware, drivers, kernels and boot code. It is for anything with a chip in it, and for places where nobody can attach a debugger.
+Ves is a language for firmware, the programs inside things with a chip. It suits drivers, kernels and boot code too.
 
-You can't download it yet. There's no release, and the compiler is closed source for now. This guide has the whole language, so you can read it and judge it today.
+You can't download it yet. There's no release, and the compiler is closed source for now. This guide has the whole language, so you can read it and judge it.
 
 This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.
 
@@ -49,7 +49,7 @@ Every contract in Ves is written with one of three marks. You will meet them on 
 
 This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and RISC-V, and for two boards, the Feather STM32F405 and the Raspberry Pi Pico 2. It also builds for the RISC-V machine `virt` of the emulator QEMU. Nobody has run one on a physical board yet.
 
-It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. The rest use parts we haven't built yet. They follow the version 6 reference.
+It builds TODAY_BUILDS of the listings here, and it refuses TODAY_STOPS of the ones that must not build, with the same error on the same line. One needs an x86 processor with no operating system, which has no target yet, and it says so.
 
 ## Reading order
 

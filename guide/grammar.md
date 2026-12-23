@@ -1,5 +1,5 @@
 # Grammar
-> The whole syntax as rules, for people who write tools.
+> The main rules of the syntax, for people who write tools.
 
 A rule is written `name = parts`. Text in double quotes stands as shown. `a | b` means either, `[ a ]` means `a` or nothing, and `{ a }` means `a` any number of times. `NL` is the end of a line.
 

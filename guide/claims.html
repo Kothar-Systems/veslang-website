@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,11 +118,14 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Claims</h1>
 <p class="about">Every entry of a <code class="s">$</code> block, what it claims and where it may stand.</p>
-<p>A <code class="s">$</code> block follows a body, a type, a value or a placement. It holds one entry on each line. The build checks every entry, and stops at one that fails, has no effect or stands in the wrong place.</p>
+<p>A <code class="s">$</code> block follows a body, a type, a value or a placement. It holds one entry on each line. The build checks each entry against the program, and stops at one that fails, has no effect or stands in the wrong place. It takes two on trust, since it can’t see what they speak of: <code class="s">gap</code>, and the <code class="s">stack</code> of a C function.</p>
 <h2 id="on-functions"><a href="#on-functions">On functions</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -146,7 +149,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">stack 8</code></td>
-<td data-in="What it claims">It uses at most 8 bytes of stack.</td>
+<td data-in="What it claims">It uses at most 8 bytes of stack, with all it calls and the interrupts that may land on top.</td>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">bytes 120</code></td>
@@ -178,7 +181,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">kernel</code></td>
-<td data-in="What it claims">It runs on the GPU.</td>
+<td data-in="What it claims">It runs on a GPU. No target has one yet, so it stops the build.</td>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">naked</code></td>
@@ -209,7 +212,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">gap 1ms</code></td>
-<td data-in="What it claims">The least time between two triggers.</td>
+<td data-in="What it claims">The least time between two triggers. That’s for you to know, and the build relies on it.</td>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">overrun drop</code></td>
@@ -318,7 +321,7 @@ height="40"></a>
 <tbody>
 <tr>
 <td data-in="Entry"><code class="s">stack 312</code></td>
-<td data-in="What it claims">The stack the C function uses. Every import needs one.</td>
+<td data-in="What it claims">The stack the C function uses. Every import needs one, and the build relies on it.</td>
 </tr>
 <tr>
 <td data-in="Entry"><code class="s">name "HAL_Delay"</code></td>
@@ -333,8 +336,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

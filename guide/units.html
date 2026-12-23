@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Units, frames and age</h1>
@@ -248,7 +251,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">speed</code> arrived with this reaction, so it is fresh. Passing a reading kept from an earlier reaction stops the build with <a href="errors.html#V0620">V0620</a> when it may be older than 5 ms.</p>
+<p><code class="s">speed</code> arrived with this reaction, so it counts as fresh. The age starts when the reaction is triggered, so the sender has to send a reading as soon as it has it. Passing a reading kept from an earlier reaction stops the build with <a href="errors.html#V0620">V0620</a> when it may be older than 5 ms.</p>
 <h2 id="fractions"><a href="#fractions">Fractions</a></h2>
 <p><code class="s">fraction16</code> and <code class="s">fraction32</code> hold values from -1 up to 1, for filters on chips with no FPU. A sum of fractions gives a <code class="s">fixed32</code>, and <code class="s">clamp</code> brings it back.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">levels<span class="op">:</span> <span class="op">[</span><span class="type">fraction16</span><span class="op">;</span> <span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">0.5</span><span class="op">,</span> <span class="num">0.25</span><span class="op">,</span> <span class="op">-</span><span class="num">0.25</span><span class="op">,</span> <span class="num">0.75</span><span class="op">]</span>
@@ -267,8 +270,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

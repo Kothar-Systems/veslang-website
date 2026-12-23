@@ -8,8 +8,8 @@ A layout places every field by byte or bit. It describes a register block, a pac
 ```ves
 type USARTStatus: layout {
     ready: bool at bit 7 read
-    overrun: bool at bit 3 acknowledge
-    received: bool at bit 5 consume
+    overrun: bool at bit 3 read
+    received: bool at bit 5 read
 }
 
 type USARTControl: layout {
@@ -52,16 +52,16 @@ Every access happens once, in the order written, at the width of the register. R
 `uart.control.enable = true` is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:
 
 ```ves stop=V0902:6
-type LineStatus: layout {
-    overrun: bool at bit 3 acknowledge
+type UARTForget: layout {
+    overrun: bool at bit 10 acknowledge
 }
 
-clear_overrun(change status: LineStatus) = none {
-    status.overrun = not status.overrun
+forget_overrun(change forget: UARTForget) = none {
+    forget.overrun = not forget.overrun
 }
 ```
 
-`status.overrun = true` clears it.
+This is how the Pico 2 forgets a lost byte. `forget.overrun = true` does it, and the build writes nothing else to that register.
 
 Writing a device needs the right to change it. A plain parameter only reads:
 

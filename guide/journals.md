@@ -45,7 +45,7 @@ reactor Governor {
 }
 ```
 
-`Settings::recover` gives the last record that was kept, or the defaults when there is none. `Settings::commit` writes at the line where you call it and nowhere else. It gives `Kept`, `Full` or `Failed`. When nothing was kept and the program doesn't look at the answer, that's a fault.
+`Settings::recover` gives the last record that was kept, or the defaults when there is none. `Settings::commit` writes at the line where you call it and nowhere else. The records lie in the last sectors of the region, away from the program. It gives `Kept`, `Full` or `Failed`. When nothing was kept and the program doesn't look at the answer, that's a fault.
 
 ## How long the flash lasts
 
@@ -73,6 +73,10 @@ reactor Meter {
     }
 }
 ```
+
+## The time it takes
+
+On the STM32F405 the program stands still while its flash works: up to 100 µs for a word, up to 500 ms to erase 16 KiB and up to 2 s for 128 KiB. On the Pico 2 it's up to 2 ms for 16 bytes and 240 ms for a sector. A commit never erases. `Journal::prepare` does, so call it at a moment that can wait.
 
 ## Tests
 

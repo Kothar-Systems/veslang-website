@@ -18,11 +18,11 @@ module Format::Hex {
 }
 ```
 
-Only members with `public` in their `$` block can be reached from outside. A public function writes every rule its callers must meet, so its signature is the whole contract.
+Only members with `public` in their `$` block can be reached from outside. A function on one line takes the block behind it, as in `double(value: u8) = u16 -> value * 2 $ {`. A public function writes every rule its callers must meet, so its signature is the whole contract.
 
 ## Using a module
 
-`::` reaches a member. `use` names a module and lets you drop the front of its path.
+`::` reaches a member. `use` names a module, and from there on its last name is enough. `Format::Hex` becomes `Hex`.
 
 ```ves title=src/debug/port.ves
 module Debug::Port {
@@ -46,7 +46,7 @@ The library is modules too, such as `DMA`, `Memory`, `Log` and `GPIO`. The names
 
 ## Documentation
 
-Ves has no comments. Four tags hold documentation, each above the thing it describes.
+Ves has no comments inside a body. A magic number gets a name, and a reason goes above the function. Four tags hold documentation, each above the thing it describes.
 
 ```ves title=src/sensors/analog.ves
 @module """

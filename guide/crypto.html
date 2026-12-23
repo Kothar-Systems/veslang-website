@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Crypto</h1>
@@ -167,17 +170,29 @@ height="40"></a>
 </tbody>
 </table></div>
 <h2 id="sealing-a-message"><a href="#sealing-a-message">Sealing a message</a></h2>
-<p><code class="s">Counters</code> hands out numbers that are never used again, also after a power cut. <code class="s">make_from_number</code> makes one into a nonce.</p>
+<p><code class="s">Counters</code> hands out numbers that are never used again, also after a power cut, as long as your function keeps the limit it is given. Here a <a href="journals.html">journal</a> keeps it. <code class="s">make_from_number</code> makes a number into a nonce.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Counters</span>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">Nonces</span>
 </span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Reached</span><span class="op">:</span> <span class="kw">journal</span> <span class="kw">in</span> flash <span class="kw">version</span> <span class="num">1</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    limit<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">keep_limit</span><span class="op">(</span><span class="kw">change</span> storage<span class="op">:</span> <span class="type">Region</span><span class="op">,</span> limit<span class="op">:</span> <span class="type">u64</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Reached</span><span class="op">::</span><span class="fn">commit</span><span class="op">(</span><span class="type">Reached</span> <span class="op">{</span> limit <span class="op">=</span> limit <span class="op">}</span><span class="op">,</span> storage<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Kept</span> <span class="op">-&gt;</span> <span class="kw">true</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln"><span class="fn">seal_next</span><span class="op">(</span>
 </span><span class="ln" style="--in: 4">    key<span class="op">:</span> <span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Key</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> counter<span class="op">:</span> <span class="type">Counters</span><span class="op">::</span><span class="type">Counter</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> storage<span class="op">:</span> <span class="type">Region</span><span class="op">,</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">change</span> message<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
 </span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="type">Seal</span><span class="op">&gt;</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Counters</span><span class="op">::</span><span class="fn">take_next</span><span class="op">(</span>counter<span class="op">,</span> <span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">true</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Counters</span><span class="op">::</span><span class="fn">take_next</span><span class="op">(</span>counter<span class="op">,</span> <span class="op">(</span>limit<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">keep_limit</span><span class="op">(</span>storage<span class="op">,</span> limit<span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>number<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            nonce <span class="op">=</span> <span class="type">Nonces</span><span class="op">::</span><span class="fn">make_from_number</span><span class="op">(</span><span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="num">1</span><span class="op">]</span><span class="op">,</span> number<span class="op">)</span>
 </span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span><span class="type">ChaCha20Poly1305</span><span class="op">::</span><span class="fn">seal</span><span class="op">(</span>key<span class="op">,</span> nonce<span class="op">,</span> <span class="str">"station 1"</span><span class="op">,</span> message<span class="op">)</span><span class="op">)</span>
@@ -185,8 +200,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="type">Nothing</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre></figure>
-<p><code class="s">(_) -&gt; true</code> stands for the function that writes the counter to flash. The text <code class="s">station 1</code> is sealed with the message, so nobody can pass it on to station 2.</p>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 29 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>After a reset, <code class="s">Counters::resume</code> goes on from the limit in the journal. When nothing could be kept, <code class="s">take_next</code> gives <code class="s">Nothing</code>, and no message goes out. The text <code class="s">station 1</code> is sealed with the message, so nobody can pass it on to station 2.</p>
 <h2 id="what-the-build-refuses"><a href="#what-the-build-refuses">What the build refuses</a></h2>
 <p>Two messages under one nonce break the seal of both. <code class="s">seal</code> takes the nonce, so its name is gone after one use:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">ChaCha20Poly1305</span>
@@ -220,9 +235,9 @@ height="40"></a>
 <ul>
 <li>A key is erased where its owner’s path ends, on every path.</li>
 <li><code class="s">open</code> changes nothing when the tag is wrong.</li>
-<li>A secret can’t reach a branch, an index or a division.</li>
+<li>A secret can’t reach a branch, an index or a division. So the library works out AES with no table, and its time doesn’t depend on the key. <a href="outside-data.html#secrets">Outside data and secrets</a> says what that rests on.</li>
 </ul>
-<p>We tried 71 kinds of misuse, and the build refused all of them.</p>
+<p>We tried 71 kinds of misuse, and the build refused all of them. Attacks through power use, radio noise or a disturbed chip are outside what it checks.</p>
 <h2 id="all-modules"><a href="#all-modules">All modules</a></h2>
 <p>A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>
@@ -298,8 +313,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

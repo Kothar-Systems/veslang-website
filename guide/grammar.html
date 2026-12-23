@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="The whole syntax as rules, for people who write tools.">
+<meta name="description" content="The main rules of the syntax, for people who write tools.">
 <meta property="og:title" content="Grammar, Ves guide">
-<meta property="og:description" content="The whole syntax as rules, for people who write tools.">
+<meta property="og:description" content="The main rules of the syntax, for people who write tools.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Grammar, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,10 +118,13 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Grammar</h1>
-<p class="about">The whole syntax as rules, for people who write tools.</p>
+<p class="about">The main rules of the syntax, for people who write tools.</p>
 <p>A rule is written <code class="s">name = parts</code>. Text in double quotes stands as shown. <code class="s">a | b</code> means either, <code class="s">[ a ]</code> means <code class="s">a</code> or nothing, and <code class="s">{ a }</code> means <code class="s">a</code> any number of times. <code class="s">NL</code> is the end of a line.</p>
 <h2 id="files-and-modules"><a href="#files-and-modules">Files and modules</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">file</span> <span class="op">=</span> <span class="op">{</span> NL <span class="op">}</span> <span class="op">{</span> doc_tag NL <span class="op">}</span> <span class="op">(</span> module_decl <span class="op">|</span> <span class="op">{</span> item <span class="op">}</span> <span class="op">)</span>
@@ -271,8 +274,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

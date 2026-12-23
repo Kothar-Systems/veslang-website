@@ -6,9 +6,9 @@
 | You wrote | It says | Write |
 |---|---|---|
 | `f(count: u8 ? 0..4)` | expected a comma or ), found ? | `type Count: u8 ? 0..4` first, then `count: Count`. Only a field of a record takes a rule in place. |
-| `if a > 4 { ... }` | expected a value, found if | `when`, which is the only [branch](branching.html). |
+| `if a > 4 { ... }` | expected a value, found if | `when a > 4 {`, with a row `true -> ...` and a row `false -> ...`, each on its own line. It is the only [branch](branching.html). |
 | `return a` | expected the end of the line, found a | `ret a`, or `a` alone as the last line. |
-| `// a comment` | Ves has no notes that start with // or /* | There are no comments. Text for a reader goes in a [documentation block](modules.html). |
+| `// a comment` | Ves has no notes that start with // or /* | There are no comments. A note goes in the [documentation block](modules.html) above the function, or into a name: `errata_delay = 3`. |
 | `[0; 64]` | expected a comma or ], found ; | `map(0..63, (_) -> 0)` |
 | `collect(a: u8)` | collect is a keyword and can't be a name | Another name. [Keywords](keywords.html) has the list. |
 | `Some(byte) -> _ = put(byte)` | a row that drops a result needs braces | Braces around it: `Some(byte) -> { _ = put(byte) }`, on three lines. |
@@ -38,6 +38,6 @@
 ## While it runs
 
 - A reactor that prints its first line over and over is restarting after a fault.
-- `ves run` prints the lines of `Log`, for a Linux program and for one in the emulator. On the Feather they go to a debugger.
+- `ves run` prints the lines of `Log`, for a Linux program and for one in the emulator. On the Feather they go to a debugger that takes semihosting, such as OpenOCD.
 - `Log::info("{held}")` takes a name or a field between the braces. For a sum, give it a name first.
 - A `bool` comes out of the log as 1 or 0.

@@ -45,7 +45,9 @@ JOBS = {
 CHECKED = {
     "crc32": "Python's zlib gives the same answers.",
     "sha256": "Python's hashlib gives the same answers.",
-    "aes128": "The first block is the test vector of FIPS 197.",
+    "aes128": "The first block is the test vector of FIPS 197. This AES looks up a table by bytes "
+    "of the key, so its time can give the key away through a cache. The one in our library uses "
+    "no table.",
     "chacha20": "The first block is the test vector of RFC 8439.",
 }
 PLATFORMS = {

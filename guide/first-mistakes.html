@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>First mistakes</h1>
@@ -140,7 +143,7 @@ height="40"></a>
 <tr>
 <td data-in="You wrote"><code class="s">if a &gt; 4 { ... }</code></td>
 <td data-in="It says">expected a value, found if</td>
-<td data-in="Write"><code class="s">when</code>, which is the only <a href="branching.html">branch</a>.</td>
+<td data-in="Write"><code class="s">when a &gt; 4 {</code>, with a row <code class="s">true -&gt; ...</code> and a row <code class="s">false -&gt; ...</code>, each on its own line. It is the only <a href="branching.html">branch</a>.</td>
 </tr>
 <tr>
 <td data-in="You wrote"><code class="s">return a</code></td>
@@ -150,7 +153,7 @@ height="40"></a>
 <tr>
 <td data-in="You wrote"><code class="s">// a comment</code></td>
 <td data-in="It says">Ves has no notes that start with // or /*</td>
-<td data-in="Write">There are no comments. Text for a reader goes in a <a href="modules.html">documentation block</a>.</td>
+<td data-in="Write">There are no comments. A note goes in the <a href="modules.html">documentation block</a> above the function, or into a name: <code class="s">errata_delay = 3</code>.</td>
 </tr>
 <tr>
 <td data-in="You wrote"><code class="s">[0; 64]</code></td>
@@ -256,7 +259,7 @@ height="40"></a>
 <h2 id="while-it-runs"><a href="#while-it-runs">While it runs</a></h2>
 <ul>
 <li>A reactor that prints its first line over and over is restarting after a fault.</li>
-<li><code class="s">ves run</code> prints the lines of <code class="s">Log</code>, for a Linux program and for one in the emulator. On the Feather they go to a debugger.</li>
+<li><code class="s">ves run</code> prints the lines of <code class="s">Log</code>, for a Linux program and for one in the emulator. On the Feather they go to a debugger that takes semihosting, such as OpenOCD.</li>
 <li><code class="s">Log::info("{held}")</code> takes a name or a field between the braces. For a sum, give it a name first.</li>
 <li>A <code class="s">bool</code> comes out of the log as 1 or 0.</li>
 </ul>
@@ -267,8 +270,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Repetition</h1>
@@ -157,7 +160,16 @@ height="40"></a>
 </span></code></pre></figure>
 <p><code class="s">1..7</code> is the list of numbers from 1 to 7, both ends included. The library has <code class="s">map</code>, <code class="s">each</code>, <code class="s">reduce</code>, <code class="s">keep</code>, <code class="s">find</code>, <code class="s">any</code>, <code class="s">all</code>, <code class="s">count</code>, <code class="s">sum</code>, <code class="s">min</code>, <code class="s">max</code>, <code class="s">zip</code> and <code class="s">enumerate</code>. All of them compile to a plain loop. <code class="s">zip</code> and <code class="s">enumerate</code> stand only where a list goes: after <code class="s">in</code>, or inside the call of another one.</p>
 <h2 id="for"><a href="#for">for</a></h2>
-<p>A longer body, or one with a <code class="s">when</code> in it, uses <code class="s">for</code>.</p>
+<p>This prints three lines, and <code class="s">1..3</code> includes both ends:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Counter</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> turn <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">3</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"turn </span><span class="hole">{turn}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>A <code class="s">for</code> can carry a total through its rounds and give it back at the end:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">MemoryKind</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u32</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Usable</span> <span class="op">=</span> <span class="num">1</span>
 </span><span class="ln" style="--in: 4">    <span class="type">Reserved</span> <span class="op">=</span> <span class="num">2</span>
@@ -255,7 +267,7 @@ height="40"></a>
 </span></code></pre></figure>
 <p>It runs in constant stack. Without <code class="s">decreases</code> the build stops with <a href="errors.html#V0801">V0801</a>.</p>
 <h2 id="waiting-on-hardware"><a href="#waiting-on-hardware">Waiting on hardware</a></h2>
-<p><code class="s">wait</code> polls a condition for at most a given number of cycles. Use it to poll hardware.</p>
+<p><code class="s">wait</code> polls a condition of the hardware for at most a given number of cycles.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">read_byte</span><span class="op">(</span><span class="kw">change</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="kw">in</span> <span class="type">On</span><span class="op">)</span> <span class="op">=</span> <span class="type">Waited</span><span class="op">&lt;</span><span class="kw">untrusted</span> <span class="type">u8</span><span class="op">&gt;</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="kw">wait</span> usart<span class="op">.</span>status<span class="op">.</span>received <span class="kw">within</span> <span class="num">1000</span> <span class="kw">cycles</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">Done</span><span class="op">(</span>_<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Done</span><span class="op">(</span>usart<span class="op">.</span>data<span class="op">)</span>
@@ -271,8 +283,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

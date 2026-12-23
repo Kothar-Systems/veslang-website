@@ -1,7 +1,7 @@
 # Lists and text
 > Queues, sorting, maps, sets and lines of text, each with a size you set.
 
-None of these needs a `use` line, and none takes memory while the program runs. A queue, a map and a set are all `Bounded` lists. So `length`, `each`, `find` and patterns work on them too.
+None of these needs a `use` line, and none takes more memory while the program runs. The number in the type is the room it has from the start. A queue, a map and a set are all `Bounded` lists. So `length`, `each`, `find` and patterns work on them too.
 
 The `check` lines below run in the build.
 

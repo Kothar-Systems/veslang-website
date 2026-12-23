@@ -7,6 +7,10 @@
     const narrow = matchMedia("(max-width: 800px)");
     const tables = [...document.querySelectorAll(".scroll > table:not(.index)")];
 
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.getElementById("find").placeholder = "Press / to search";
+    }
+
     const placeContents = () => {
         contents.open = !narrow.matches;
 
@@ -35,6 +39,15 @@
         return [...table.querySelectorAll("td:first-child")].some(isSentence) ? 480 : 0;
     };
 
+    const isBrief = (table) => {
+        const values = [...table.querySelectorAll("td + td")];
+
+        return (
+            Boolean(table.querySelector("th:nth-child(3)")) &&
+            values.every((cell) => cell.textContent.length <= 24)
+        );
+    };
+
     const foldTables = () => {
         for (const table of tables) {
             table.classList.remove("fold");
@@ -44,6 +57,7 @@
         }
     };
 
+    tables.forEach((table) => table.classList.toggle("brief", isBrief(table)));
     placeContents();
     narrow.addEventListener("change", placeContents);
 

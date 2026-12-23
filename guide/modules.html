@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Modules</h1>
@@ -135,9 +138,9 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>Only members with <code class="s">public</code> in their <code class="s">$</code> block can be reached from outside. A public function writes every rule its callers must meet, so its signature is the whole contract.</p>
+<p>Only members with <code class="s">public</code> in their <code class="s">$</code> block can be reached from outside. A function on one line takes the block behind it, as in <code>double(value: u8) = u16 -&gt; value * 2 $ {</code>. A public function writes every rule its callers must meet, so its signature is the whole contract.</p>
 <h2 id="using-a-module"><a href="#using-a-module">Using a module</a></h2>
-<p><code class="s">::</code> reaches a member. <code class="s">use</code> names a module and lets you drop the front of its path.</p>
+<p><code class="s">::</code> reaches a member. <code class="s">use</code> names a module, and from there on its last name is enough. <code class="s">Format::Hex</code> becomes <code class="s">Hex</code>.</p>
 <figure class="code"><figcaption>src/debug/port.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Debug</span><span class="op">::</span><span class="type">Port</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">Format</span><span class="op">::</span><span class="type">Hex</span>
 </span><span class="ln">
@@ -155,7 +158,7 @@ height="40"></a>
 <p><code class="s">use</code> names a module and never a single item. A reader of <code class="s">Hex::digit</code> can always see where it came from.</p>
 <p>The library is modules too, such as <code class="s">DMA</code>, <code class="s">Memory</code>, <code class="s">Log</code> and <code class="s">GPIO</code>. The names in <code class="s">build.ves</code>, the chip module and <code class="s">Board</code> are visible in every file.</p>
 <h2 id="documentation"><a href="#documentation">Documentation</a></h2>
-<p>Ves has no comments. Four tags hold documentation, each above the thing it describes.</p>
+<p>Ves has no comments inside a body. A magic number gets a name, and a reason goes above the function. Four tags hold documentation, each above the thing it describes.</p>
 <figure class="code"><figcaption>src/sensors/analog.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
 </span><span class="ln"><span class="doc">Reads analog inputs through ADC1, one channel at a time.</span>
 </span><span class="ln"><span class="doc">"""</span>
@@ -184,8 +187,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

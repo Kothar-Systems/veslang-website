@@ -37,7 +37,7 @@ def make_job_table(job, what, say):
     heads = [name for name, _, _ in LANGUAGES]
 
     if SIX:
-        heads = ["Ves 6", "Ves, first", *heads[1:]]
+        heads = ["Ves", "Ves, old", *heads[1:]]
 
     out += [f'<th class="num">{name}</th>' for name in heads]
     out.append("</tr>")
@@ -85,10 +85,18 @@ def make_job_times(job):
 
 
 PLACES = ["first", "second", "third", "fourth", "fifth", "sixth", "last"]
+SPREAD = 1.07
+
+
+def describe_build(name):
+    language, note = name_build(name)
+    build = f"{language} from {note}" if language in ("C", "C++") else language
+
+    return re.sub(r"(-O\d)", r"<code>\1</code>", build)
 
 
 def describe_place(job):
-    """Where Ves comes among the seven builds, and how far it is from the first."""
+    """Where Ves comes among the seven builds. Times within the spread of the runs are level."""
     ranked = rank_times(job)
 
     if is_tie(job):
@@ -100,14 +108,18 @@ def describe_place(job):
     if spent == fastest:
         return "Ves is the fastest of the seven."
 
-    place = PLACES[sum(time < spent for time, _ in ranked)]
-    language, note = name_build(winner)
-    build = f"{language} from {note}" if language in ("C", "C++") else language
-    build = re.sub(r"(-O\d)", r"<code>\1</code>", build)
-
+    place = PLACES[sum(time * SPREAD < spent for time, _ in ranked)]
+    level = [
+        describe_build(name) for time, name in ranked
+        if name != "Ves" and max(time, spent) <= min(time, spent) * SPREAD
+    ]
+    beside = f", level with {' and '.join(level)}" if level else ""
     longer = f"{spent / fastest:.1f}"
 
-    return f"{build} is the fastest. Ves comes {place} of seven and takes {longer} times as long."
+    return (
+        f"{describe_build(winner)} is the fastest. Ves comes {place} of seven{beside}, and takes "
+        f"{longer} times as long."
+    )
 
 
 def make_job_page(job):
@@ -145,10 +157,13 @@ six passes. Two halves of the passes lie within 7 % of each other.</p>
 
 <h2>Work for one round</h2>
 <p class="say">Instructions for the fastest build in each language, counted one by one. On the two
-Arduinos it's clock cycles, at 16 MHz. Less is better.</p>
+Arduinos it's clock cycles, at 16 MHz. Less is better. All of this ran in an emulator. <b>Ves</b>
+ran as a Linux program with the instruction set of that row, and the others ran on a simulated
+board, except on x86-64. <b>Ves, old</b> is our first compiler. An empty place means that we have no
+number.</p>
 {make_job_table(job, count_work, format_steps)}
 
-<h2>Size on the chip</h2>
+<h2>Size</h2>
 <p class="say">The smallest build in each language, with the start-up code and the code that prints
 the answer. 1 KB is 1,000 bytes.</p>
 {make_job_table(job, lambda row: row["bytes"], lambda count, _: format_bytes(count))}

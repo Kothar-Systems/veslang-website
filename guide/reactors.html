@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Reactors</h1>
@@ -346,7 +349,7 @@ height="40"></a>
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
-<p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. A timer or an input can do the same to an interrupt, on at most four levels. Reactions of one reactor wait for each other.</p>
+<p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. <code class="s">on every</code> and <code class="s">on input</code> can do the same to an interrupt, and a program may use four such levels. Reactions of one reactor wait for each other.</p>
 <p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
@@ -367,7 +370,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    168  a round of the schedule that moves the time on
 </span><span class="ln" style="--in: 4">    73  the interrupt of the clock
 </span></code></pre></figure>
-<p>Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven’t measured one on a chip. A program that writes its flash can’t have one yet. The time a failed check takes isn’t counted.</p>
+<p>76 is the whole of <code class="s">on every 10ms</code>, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven’t measured one on a chip. A program that writes its flash can’t have one yet. The time a failed check takes isn’t counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
@@ -417,7 +420,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p><code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>.</p>
+<p>The build turns the line on at boot, and it clears the edge each time the interrupt runs. <code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>
 <a class="next" href="dma.html"><span>Next</span>DMA</a>
@@ -425,8 +428,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Boards and networks</h1>
@@ -205,7 +208,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Frame</code></td>
-<td data-in="What it does">Makes one message into bytes with a check. It finds up to 5 wrong bits.</td>
+<td data-in="What it does">Makes one message into bytes with a check. It finds up to 5 wrong bits in a message.</td>
 </tr>
 </tbody>
 </table></div>
@@ -354,7 +357,7 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 78 lines</span><span class="fewer-lines">Show fewer lines</span></label><p class="yet">This is a program for your computer. Make its project with <code class="s">ves new</code> and a name, and no board.</p></figure>
-<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn’t confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
+<p>The client keeps up to 40 messages until the broker has them. When the line is cut, <code class="s">on every 1s</code> opens it again, and what wasn’t confirmed goes out once more. So an <code class="s">AtLeastOnce</code> message arrives, and it may come twice. With 40 waiting, <code class="s">publish</code> gives <code class="s">Full</code> and keeps no more. This program ignores that, so it loses reports when the line is down for more than 40 seconds. Put a <a href="#commands-that-run-once">command</a> inside it when it must act only once.</p>
 <p><code class="s">Net</code> is for Linux. On a board, give <code class="s">MQTT</code> the bytes of a serial port or the USB cable. The topic is in <code class="s">client.reader.topic</code>. MQTT keeps nothing secret, so seal what others may not read.</p>
 <h2 id="a-web-server-on-a-board"><a href="#a-web-server-on-a-board">A web server on a board</a></h2>
 <p><code class="s">HTTP</code> turns a question from a browser into an answer:</p>
@@ -401,7 +404,7 @@ height="40"></a>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">check</span> <span class="kw">for</span> <span class="kw">every</span> port<span class="op">:</span> <span class="type">u16</span> <span class="op">{</span> <span class="fn">rules</span><span class="op">(</span><span class="fn">from_outside</span><span class="op">(</span>port<span class="op">)</span><span class="op">)</span> <span class="op">!=</span> <span class="type">Pass</span> <span class="op">}</span>
 </span></code></pre></figure>
-<p>The last line tries all 65,536 TCP ports. Let one of them in, and the build stops.</p>
+<p>The last line tries all 65,536 TCP ports from one address outside. Let one of them in, and the build stops.</p>
 <h2 id="commands-that-run-once"><a href="#commands-that-run-once">Commands that run once</a></h2>
 <p>A command carries a ticket. The board that acts looks it up in its ledger first, and the ledger knows seven answers:</p>
 <div class="scroll"><table>
@@ -501,8 +504,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

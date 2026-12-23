@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="web/style.css?v=2a2625b1">
 </head>
 <body class="page-why">
 <a class="skip" href="#main">Skip to the text</a>
@@ -45,9 +45,9 @@ height="40"></a>
 <section class="lead scene">
 <div class="film"><picture><source type="image/avif" media="(max-width: 800px)" srcset="web/img/terzan-narrow.avif"><source type="image/avif" srcset="web/img/terzan-1920.avif 1920w, web/img/terzan-3840.avif 3840w" sizes="100vw"><img src="web/img/terzan-1920.webp" alt="Tens of thousands of stars crowd together in the star cluster Terzan 5"></picture><p class="by"><a target="_blank" rel="noopener" href="https://esawebb.org/images/weic2611a/">NASA, ESA, CSA, STScI, G. Zullo (University of Bologna), F. R. Ferraro (University of Bologna). Image Processing: A. Pagan (STScI)</a></p></div>
 <div class="wrap">
-<h1>Eight more bugs</h1>
-<p>The <a href="index.html">front page</a> has the first six. <a href="#languages">A table</a> below has
-what C, C++, Rust and Ada do with thirteen of the fourteen.</p>
+<h1>Why Ves</h1>
+<p>C builds programs with these bugs in them. Ves stops at the build. The <a href="index.html">front page</a> has
+six, here are eight more, and <a href="#languages">a table</a> has what C++, Rust and Ada do.</p>
 </div>
 </section>
 
@@ -282,8 +282,6 @@ guess the key one letter at a time.</p>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> true<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span><span class="ln">
-</span><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">int</span> argc<span class="op">,</span> <span class="kw">char</span> <span class="op">*</span><span class="op">*</span>argv<span class="op">)</span>
 </span></code></pre><div class="said"><b>It builds. The key is tulip42:</b><pre><code><span class="tl">aaaaaaa 1 steps</span><span class="tl">taaaaaa 2 steps</span><span class="tl">tulaaaa 4 steps</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="key" id="key-stop" checked><label for="key-stop">Ves</label><input type="radio" name="key" id="key-fix"><label for="key-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">opens</span><span class="op">(</span>guess<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">,</span> key<span class="op">:</span> <span class="kw">secret</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span>one<span class="op">,</span> two<span class="op">)</span> <span class="kw">in</span> <span class="fn">zip</span><span class="op">(</span>guess<span class="op">,</span> key<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> one <span class="op">==</span> two <span class="op">{</span>
@@ -434,7 +432,7 @@ type. In Ves the type itself says how it’s given back.</p>
 <div class="wrap">
 <div class="intro">
 <h2>The same bugs elsewhere</h2>
-<p>Four numbers too big for their type, and one index past the end.</p>
+<p>Three numbers too big for their type, one index past the end, and one that nobody has explained.</p>
 </div>
 <table class="rows same">
 <tr><th>Where</th><th>What happened</th><th>Ves</th></tr>
@@ -467,7 +465,7 @@ bit number ends at 32,767.</td>
 <div class="wrap">
 <div class="intro">
 <h2>Thirteen bugs in five languages</h2>
-<p>We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
+<p>These are all of them but the clamp, which has its own tabs above. We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
 “Builds” means nothing stopped it and nothing warned us. The code and the script are <a
 href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
@@ -486,8 +484,9 @@ href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitH
 <tr><td><a href="#watch">A light left on</a></td><td class="let" data-in="C">Builds</td><td class="got" data-in="C++">Cleans up</td><td class="got" data-in="Rust">Cleans up</td><td class="got" data-in="Ada">Cleans up</td><td class="got" data-in="Ves">Cleans up</td></tr>
 <tr><td><a href="#flags">Two operators in the wrong order</a></td><td class="got" data-in="C">Warns</td><td class="got" data-in="C++">Warns</td><td class="got" data-in="Rust">Gets it right</td><td class="got" data-in="Ada">Won’t build</td><td class="got" data-in="Ves">Won’t build</td></tr></table>
 <p class="note">GCC and G++ 14.2 with <code class="s">-Wall</code>, <code class="s">-Wextra</code> and
-<code class="s">-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 at
-the Errors level. Stricter settings catch more. <code class="s">-Werror</code> stops the warned C and C++. Overflow
+<code class="s">-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with
+<code class="s">proof = Errors</code>, which <code class="s">ves new</code> writes. We ran the compilers alone, with no separate analyser
+and no MISRA checker. Stricter settings catch more. <code class="s">-Werror</code> stops the warned C and C++. Overflow
 checks stop the Rust counter as it runs, and <code class="s">-fhardened</code> stops the C++ length. SPARK can check
 more of the Ada, and we haven’t run it. C can have a type for each unit too, with a struct. The light needs a
 guard type in all four languages that clean it up. You have to mark the key <code class="s">secret</code>.</p>
@@ -497,7 +496,7 @@ guard type in all four languages that clean it up. You have to mark the key <cod
 </main>
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
-<script src="web/front.js?v=09f7445d" defer></script>
+<script src="web/front.js?v=3bf08840" defer></script>
 <script src="web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

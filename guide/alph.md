@@ -23,7 +23,7 @@ Boards lose bytes, get reset and go quiet. This part of the standard library dea
 | `SNTP` | Gets the time of day from a server. |
 | `Router` | Sends packets from one cable to another, with a firewall. |
 | `Readings` | Keeps measurements while nobody is there to take them, and hands them over in order. |
-| `Frame` | Makes one message into bytes with a check. It finds up to 5 wrong bits. |
+| `Frame` | Makes one message into bytes with a check. It finds up to 5 wrong bits in a message. |
 
 ## How a program uses it
 
@@ -183,7 +183,7 @@ reactor Main {
 }
 ```
 
-The client keeps up to 40 messages until the broker has them. When the line is cut, `on every 1s` opens it again, and what wasn't confirmed goes out once more. So an `AtLeastOnce` message arrives, and it may come twice. Put a [command](#commands-that-run-once) inside it when it must act only once.
+The client keeps up to 40 messages until the broker has them. When the line is cut, `on every 1s` opens it again, and what wasn't confirmed goes out once more. So an `AtLeastOnce` message arrives, and it may come twice. With 40 waiting, `publish` gives `Full` and keeps no more. This program ignores that, so it loses reports when the line is down for more than 40 seconds. Put a [command](#commands-that-run-once) inside it when it must act only once.
 
 `Net` is for Linux. On a board, give `MQTT` the bytes of a serial port or the USB cable. The topic is in `client.reader.topic`. MQTT keeps nothing secret, so seal what others may not read.
 
@@ -242,7 +242,7 @@ from_outside(port: u16) = Router::Wish {
 check for every port: u16 { rules(from_outside(port)) != Pass }
 ```
 
-The last line tries all 65,536 TCP ports. Let one of them in, and the build stops.
+The last line tries all 65,536 TCP ports from one address outside. Let one of them in, and the build stops.
 
 ## Commands that run once
 

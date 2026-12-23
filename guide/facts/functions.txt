@@ -51,7 +51,7 @@ stops V0202
 half(level: u8) = u8 -> level / 2
 
 half(level: u16) = u16 -> level / 2
-=== A dot only reads a field, so Ves has no methods.
+=== A dot reaches a field and nothing else, so Ves has no methods.
 stops V0114
 half(level: u8) = u8 -> level / 2
 
@@ -69,7 +69,7 @@ builds
 apply(level: u8, change_it: (u8) -> u8) = u8 -> change_it(level)
 
 check apply(4, (level) -> level / 2) == 2
-=== so a function that logs is still pure.
+=== so the build counts a function that logs as pure.
 builds
 half(level: u8) = u8 {
     Log::info("level {level}")

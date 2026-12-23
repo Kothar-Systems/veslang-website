@@ -4,9 +4,9 @@
 <section class="lead scene">
 {{picture terzan Tens of thousands of stars crowd together in the star cluster Terzan 5}}
 <div class="wrap">
-<h1>Eight more bugs</h1>
-<p>The <a href="index.html">front page</a> has the first six. <a href="#languages">A table</a> below has
-what C, C++, Rust and Ada do with thirteen of the fourteen.</p>
+<h1>Why Ves</h1>
+<p>C builds programs with these bugs in them. Ves stops at the build. The <a href="index.html">front page</a> has
+six, here are eight more, and <a href="#languages">a table</a> has what C++, Rust and Ada do.</p>
 </div>
 </section>
 
@@ -122,7 +122,7 @@ type. In Ves the type itself says how it's given back.</p>
 <div class="wrap">
 <div class="intro">
 <h2>The same bugs elsewhere</h2>
-<p>Four numbers too big for their type, and one index past the end.</p>
+<p>Three numbers too big for their type, one index past the end, and one that nobody has explained.</p>
 </div>
 <table class="rows same">
 <tr><th>Where</th><th>What happened</th><th>Ves</th></tr>
@@ -155,14 +155,15 @@ bit number ends at 32,767.</td>
 <div class="wrap">
 <div class="intro">
 <h2>Thirteen bugs in five languages</h2>
-<p>We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
+<p>These are all of them but the clamp, which has its own tabs above. We wrote each bug in each language, built it, ran what a PC can run and wrote down what happened.
 "Builds" means nothing stopped it and nothing warned us. The code and the script are <a
 href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p>
 </div>
 {{verdicts why}}
 <p class="note">GCC and G++ 14.2 with <code>-Wall</code>, <code>-Wextra</code> and
-<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 at
-the Errors level. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
+<code>-Wconversion</code>, Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with
+<code>proof = Errors</code>, which <code>ves new</code> writes. We ran the compilers alone, with no separate analyser
+and no MISRA checker. Stricter settings catch more. <code>-Werror</code> stops the warned C and C++. Overflow
 checks stop the Rust counter as it runs, and <code>-fhardened</code> stops the C++ length. SPARK can check
 more of the Ada, and we haven't run it. C can have a type for each unit too, with a struct. The light needs a
 guard type in all four languages that clean it up. You have to mark the key <code>secret</code>.</p>

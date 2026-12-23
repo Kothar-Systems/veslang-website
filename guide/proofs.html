@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,12 +118,16 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Proof levels</h1>
 <p class="about">How far a build must prove, what is left for run time, and limits on cycles, stack and energy.</p>
 <h2 id="the-four-levels"><a href="#the-four-levels">The four levels</a></h2>
 <p><code class="s">proof</code> in <code class="s">build.ves</code> sets the level the build must reach. Each level includes the ones before it.</p>
+<p><code class="s">ves new</code> writes <code class="s">Errors</code>, and the listings of this guide build at that level unless a line under one says otherwise.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -210,7 +214,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Limit"><code class="s">energy</code></td>
-<td data-in="Counted over">A model of the board.</td>
+<td data-in="Counted over">A model of the board. No board has one yet.</td>
 </tr>
 <tr>
 <td data-in="Limit"><code class="s">deadline</code></td>
@@ -218,7 +222,7 @@ height="40"></a>
 </tr>
 </tbody>
 </table></div>
-<p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">deadline</code> uses the same table of cycles, and <a href="reactors.html#priority-and-deadlines">Priority and deadlines</a> has an example. <code class="s">energy</code> needs the energy file of your board.</p>
+<p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">deadline</code> uses the same table of cycles, and <a href="reactors.html#priority-and-deadlines">Priority and deadlines</a> has an example. The time that a failed check takes isn’t counted. Cycles are counted for the Cortex-M4 only, so a limit on them stops the build for other chips. The prover has had faults of its own, and <a href="../works.html">What works</a> has the wrong programs that still build.</p>
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
@@ -233,24 +237,51 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        8 bytes for the tick of the clock, which runs Bare::count_tick
 </span><span class="ln" style="--in: 6">      460 bytes in all, with 36 for the registers each interrupt saves
 </span><span class="ln" style="--in: 3">   114144 bytes are left for it
-</span><span class="ln">
-</span><span class="ln">Functions, largest first
-</span><span class="ln">Cycles leave out the time of interrupts that arrive in between.
-</span><span class="ln">An atomic change counts one more round for each interrupt line, cut once each.
-</span><span class="ln" style="--in: 4">    bytes    stack              cycles
-</span><span class="ln" style="--in: 6">      496      144  proven        4564  untested Receiver on start
-</span><span class="ln" style="--in: 6">      462      256  proven     unknown           the schedule
-</span><span class="ln" style="--in: 6">      296       44  proven     unknown           Bare::take_exception
-</span><span class="ln" style="--in: 6">      232       52  proven        4335  untested Receiver on dma half receive
-</span><span class="ln" style="--in: 6">      212        8  proven         372  untested Bare::count_tick
-</span><span class="ln" style="--in: 6">      124       32  proven         221  proven   Faults::may_restart
-</span><span class="ln" style="--in: 6">      104       16  proven     unknown           Bare::prepare_core
-</span><span class="ln" style="--in: 7">       96       16  proven     unknown           Bare::end_by_policy
-</span><span class="ln" style="--in: 7">       92       28  proven     unknown           Bare::report_fault
-</span><span class="ln" style="--in: 7">       68       16  proven         131  untested DMA::clear_flags
-</span><span class="ln" style="--in: 7">       64       12  proven         106  untested DMA::let_ask
 </span></code></pre></figure>
-<p>It says <code class="s">unknown</code> where it can’t tell, and it lists each <code class="s">validate</code> and <code class="s">declassify</code> and each release the build added.</p>
+<p>Then come all functions, the largest first. These are some of them:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Bytes</th>
+<th>Stack</th>
+<th>Cycles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Function"><code class="s">Receiver on start</code></td>
+<td data-in="Bytes">496</td>
+<td data-in="Stack">144</td>
+<td data-in="Cycles">4564, untested</td>
+</tr>
+<tr>
+<td data-in="Function">the schedule</td>
+<td data-in="Bytes">462</td>
+<td data-in="Stack">256</td>
+<td data-in="Cycles">unknown</td>
+</tr>
+<tr>
+<td data-in="Function"><code>Receiver on dma half receive</code></td>
+<td data-in="Bytes">232</td>
+<td data-in="Stack">52</td>
+<td data-in="Cycles">4335, untested</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">Bare::count_tick</code></td>
+<td data-in="Bytes">212</td>
+<td data-in="Stack">8</td>
+<td data-in="Cycles">372, untested</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">Faults::may_restart</code></td>
+<td data-in="Bytes">124</td>
+<td data-in="Stack">32</td>
+<td data-in="Cycles">221, proven</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">untested</code> means that the function reaches a device, and no manual gives the time of that. <code class="s">unknown</code> means that the build can’t tell. The report also lists each <code class="s">validate</code> and <code class="s">declassify</code> and each release the build added.</p>
 <nav class="turn" aria-label="Chapters">
 <a class="prev" href="build-time.html"><span>Previous</span>Build time</a>
 <a class="next" href="tests.html"><span>Next</span>Tests</a>
@@ -258,8 +289,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

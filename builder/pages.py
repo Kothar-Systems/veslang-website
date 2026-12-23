@@ -35,6 +35,7 @@ from builder.paths import BENCH, ROOT, WEB, read_json
 from builder.pictures import credit_picture, show_film, show_picture
 from builder.results import count_results
 from builder.speed import (
+    find_mean_behind_best,
     find_mean_time,
     make_cost_table,
     make_since_table,
@@ -68,6 +69,7 @@ PARTS = {
         "s",
         is_speed=True,
     ),
+    "time-mean-best": find_mean_behind_best,
     "build-ves": lambda: f'{BUILD_TIMES["Ves"]:.2f}',
     "build-gcc": lambda: f'{BUILD_TIMES["C GCC -O2"]:.2f}',
     "build-rust": lambda: f'{BUILD_TIMES["Rust opt-level=3"]:.2f}',

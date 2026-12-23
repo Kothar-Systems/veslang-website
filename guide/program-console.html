@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>A serial receiver by DMA</h1>
@@ -133,21 +136,21 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    usart
+</span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">start_usart</code> takes the UART in <code class="s">Off</code> and gives it back in <code class="s">On</code>. The rule <code class="s">baud &gt; 0</code> tells the build that the division is safe.</p>
 <h2 id="the-ring"><a href="#the-ring">The ring</a></h2>
-<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">
-</span><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">32</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Ring</span><span class="op">:</span> <span class="kw">dma</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">32</span><span class="op">]</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">region</span> sram
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln">stream_ring<span class="op">:</span> <span class="type">Ring</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">dma</code> aligns the ring to the cache line, and <code class="s">region sram</code> puts it in memory that DMA can reach. <code class="s">zeroed</code> keeps 32 zero bytes out of flash.</p>
 <h2 id="the-reactor"><a href="#the-reactor">The reactor</a></h2>
-<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">
-</span><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> usart<span class="op">:</span> <span class="type">USART</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>console
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> apb1_clock
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> channel<span class="op">:</span> <span class="type">DMAChannel</span> <span class="op">=</span> dma1_stream1
@@ -167,12 +170,12 @@ height="40"></a>
 </span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">dma</span> <span class="kw">full</span> <span class="fn">receive</span><span class="op">(</span>upper<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">each</span><span class="op">(</span>upper<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="fn">send</span><span class="op">(</span>bytes<span class="op">,</span> byte<span class="op">)</span><span class="op">)</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">DMA::circular</code> gives a token that the reactor keeps as state. Each reaction gets one half of the ring as a view and sends its bytes on the <code class="s">bytes</code> port. They stay <code class="s">untrusted</code>, so whatever receives them must check them before using one as an index or a size.</p>
 <p><code class="s">DMA::left(receive)</code> says how many bytes the ring still has to go before it starts again.</p>
 <p>Another reactor takes the bytes, and <code class="s">connect</code> joins its port to the first one:</p>
-<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">
-</span><span class="ln"><span class="kw">reactor</span> <span class="type">Parser</span> <span class="op">{</span>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Parser</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">var</span> seen<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">input</span> bytes<span class="op">:</span> <span class="kw">untrusted</span> <span class="type">u8</span>
 </span><span class="ln">
@@ -182,6 +185,8 @@ height="40"></a>
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">fault</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">connect</span> <span class="type">Receiver</span><span class="op">.</span>bytes <span class="op">-&gt;</span> <span class="type">Parser</span><span class="op">.</span>bytes
 </span></code></pre></figure>
 <p>The build can’t tell how long <code class="s">Parser</code> may be held up, so <code class="s">Parser</code> says what happens when it falls behind. <code class="s">overrun fault</code> restarts it. <code class="s">overrun latest</code> and <code class="s">overrun drop</code> go on and lose bytes.</p>
 <p>Nobody has run this on a physical board yet, and QEMU has no DMA for this chip.</p>
@@ -192,8 +197,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

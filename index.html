@@ -15,7 +15,7 @@
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="web/style.css?v=2a2625b1">
 </head>
 <body class="page-index">
 <a class="skip" href="#main">Skip to the text</a>
@@ -47,7 +47,7 @@ height="40"></a>
 <div class="wrap">
 <h1>The language for embedded systems</h1>
 <p>Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of
-it. Here are six of them, and what Ves does about each one.</p>
+it. Here are six of them, and what Ves does about each one. There’s no release yet.</p>
 <p class="go"><a class="button" href="#get">What you get</a>
 <a href="guide/index.html">Read the guide</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button>
@@ -297,7 +297,7 @@ in memory. That was <a target="_blank" rel="noopener" href="https://heartbleed.c
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. A claim of 32 sends nothing. A claim of 4 sends:</b><pre><code><span class="tl">bird</span></code></pre></div></figure></div></div></div>
-<p class="note">Our own first fix sent one byte too many. Ves refused that too, at the Errors level:
+<p class="note">Our own first fix sent one byte too many. Ves refused that too:
 <code>V0504: message[0..size] may end past the list</code>.</p>
 </div>
 </section>
@@ -370,8 +370,8 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 <div class="wrap">
 <div class="intro">
 <h2>What the build knows</h2>
-<p>This rover slows down in front of a wall and stops 30 cm away. The numbers beside it come from the build, before
-anything runs. Pick a tab to break the program, and read what the build says.</p>
+<p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
+runs. Pick a tab to break the program, and read what the build says.</p>
 </div>
 <div class="knows">
 <div class="tabs many" role="group" aria-label="The program"><input type="radio" name="rover" id="rover-fix" checked><label for="rover-fix">It builds</label><input type="radio" name="rover" id="rover-range"><label for="rover-range">Stop later</label><input type="radio" name="rover" id="rover-value"><label for="rover-value">Miss a value</label><input type="radio" name="rover" id="rover-age"><label for="rover-age">Old reading</label><input type="radio" name="rover" id="rover-time"><label for="rover-time">50 µs</label><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln"><span class="kw">type</span> <span class="type">Millimetres</span><span class="op">:</span> <span class="type">u16</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">4000</span>
@@ -540,13 +540,14 @@ href="guide/best.html">Best features</a> has fourteen more.</p>
 <tr><td>Bugs that stop at the build</td><td>We wrote thirteen of these bugs in five languages. C built all thirteen.
 Ves refused twelve and cleans up after the other one. <a href="why.html#languages">The table</a> has every result.</td></tr>
 <tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
-in cycles, and every place where somebody took outside data on trust.</td></tr>
+in cycles on a Cortex-M4, and every place where somebody took outside data on trust.</td></tr>
 <tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a
-product at a time. Floats don’t cross over yet.</td></tr>
+product at a time. Floats and records passed by value can’t
+cross over yet, and we haven’t tried the archive of a chip maker.</td></tr>
 <tr><td>One tool to look after</td><td>The compiler and its libraries take 5.7 MB. There’s no LLVM,
 assembler, linker or libc to keep in step.</td></tr>
-<tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> keeps the motor
-turning when a board dies. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
+<tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> hands
+the work of a dead board to another one. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
 firmware you signed. <a href="ecosystem.html#math">Math</a> gives the closest answer every time.</td></tr>
 <tr><td>Fast builds</td><td>Twelve test programs take 0.22 s. GCC needs 0.36 s and Rust 1.17 s. <a
 href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
@@ -558,15 +559,15 @@ href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
 <div class="wrap">
 <div class="intro">
 <h2>Where it’s at</h2>
-<p>There’s no release yet. We need boards and time. <a
-href="sponsor.html">Sponsoring</a> isn’t open yet.</p>
+<p>There’s no release and no date for one. Ves is closed source for now. We need boards and time, and <a
+href="sponsor.html">sponsoring</a> isn’t open yet.</p>
 </div>
 <table class="rows two">
 <tr><td>Works now</td><td>Version 6 builds itself, byte for byte. It builds programs for Linux on x86-64,
 Arm and RISC-V, for the Feather STM32F405 and for the Raspberry Pi Pico 2. <a href="works.html">What
-works</a> lists each part and how we checked it.</td></tr>
-<tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has certified the compiler or audited
-the crypto. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
+works</a> lists each part of the compiler and how we checked it.</td></tr>
+<tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has audited the crypto or certified
+the compiler for a standard such as ISO 26262. We still find faults in the compiler, and What works names them. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
 STM32F405 runs at 16 MHz so far, and it can do 168. The debugger works on Linux and in the emulator, and not yet on a
 board.</td></tr>
 <tr><td>Next</td><td>Our first program on a physical board, then drivers. After that the rest of the <a
@@ -625,7 +626,7 @@ compiler said, are <a target="_blank" rel="noopener" href="https://github.com/ko
 <script src="web/menu.js?v=564e2da2" defer></script>
 <script src="web/stars.js?v=9aa95e5b" defer></script>
 <script src="web/globe.js?v=1dac15c6" defer></script>
-<script src="web/front.js?v=09f7445d" defer></script>
+<script src="web/front.js?v=3bf08840" defer></script>
 <footer class="foot">
 <div class="wrap">
 <div>

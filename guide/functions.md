@@ -63,7 +63,7 @@ reactor Doubler {
 
 ## Calls
 
-Every call has parentheses. There are no default arguments, no named arguments and no overloading. A function that belongs to a type is reached through the type, as `Clock::hertz(clock)`. A dot only reads a field, so Ves has no methods.
+Every call has parentheses. There are no default arguments, no named arguments and no overloading. A function that belongs to a type is reached through the type, as `Clock::hertz(clock)`. A dot reaches a field and nothing else, so Ves has no methods. A call doesn't show which arguments the function changes. The function says so with `change` in its first line.
 
 ## Function arguments
 
@@ -95,4 +95,4 @@ A function with no hardware in its parameters and no `change` or `take` can have
 baud_divisor(clock: Clock, baud: u32) = u16 ? baud > 0 -> clamp(Clock::hertz(clock) / baud, u16)
 ```
 
-`Log` is the exception. It writes only to the debug trace, so a function that logs is still pure.
+`Log` is the exception. It writes only to the debug trace, so the build counts a function that logs as pure.

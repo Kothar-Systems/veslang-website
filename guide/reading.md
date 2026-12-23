@@ -251,6 +251,12 @@ Add a field to `Reading`, and the next build logs it too. [Build time](build-tim
 |---|---|
 | `if` and `else` | `when`, with a row for `true` and one for `false`. |
 | `while` | `for` with a limit, or `wait` for hardware. |
+| `break` | `ret`, which leaves the function, or `find` for the first item that fits. |
+| `fn largest<T>` | `largest(first: T, second: T) = T`. A type of one capital letter stands for any type. |
+| Traits and classes | None. Pass a function, or write a [generator](#generators). |
+| A closure | `(level) -> level + step`. It may use any name around it, and it can't be stored. |
+| `?` after a call in Rust | A `when` with a row for `Bad(fault)`. |
+| `async` and tasks | [Reactors](reactors.html). `on` says what a reaction waits for. |
 | `#define` and macros | A named value, a function, or a [generator](#generators). |
 | `null` | `Maybe<T>`, which is `Some(value)` or `Nothing`. |
 | `//` comments | A [documentation block](modules.html) above the item. |

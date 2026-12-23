@@ -54,7 +54,7 @@ count_down(left: u32) = u32 {
         _ -> count_down(left - 1)
     }
 }
-=== `wait` polls a condition for at most a given number of cycles.
+=== `wait` polls a condition of the hardware for at most a given number of cycles.
 builds
 read(change usart: USART in On) = u8 {
     when wait usart.status.received within 1000 cycles {

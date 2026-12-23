@@ -26,7 +26,19 @@ total: u64 = sum(gaps)
 
 ## for
 
-A longer body, or one with a `when` in it, uses `for`.
+This prints three lines, and `1..3` includes both ends:
+
+```ves
+reactor Counter {
+    on start {
+        for turn in 1..3 {
+            Log::info("turn {turn}")
+        }
+    }
+}
+```
+
+A `for` can carry a total through its rounds and give it back at the end:
 
 ```ves
 type MemoryKind: choice -> u32 {
@@ -86,7 +98,7 @@ It runs in constant stack. Without `decreases` the build stops with [V0801](erro
 
 ## Waiting on hardware
 
-`wait` polls a condition for at most a given number of cycles. Use it to poll hardware.
+`wait` polls a condition of the hardware for at most a given number of cycles.
 
 ```ves
 read_byte(change usart: USART in On) = Waited<untrusted u8> {

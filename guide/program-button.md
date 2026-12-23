@@ -1,14 +1,14 @@
 # A button and a light
 > Debounce a button, tell a short press from a long one, and test it with no board.
 
-A short press steps the light through off, slow and fast. Holding for a second switches it off.
+A short press steps the light through off, slow and fast. Holding for a second switches it off. The library has a `Button` too. This page writes its own, and a module of your project stands in place of the library's.
 
 ## The button
 
 ```ves project=button file=programs/button/button.ves title=src/button.ves
 ```
 
-A level counts once four readings in a row agree. The rules on `steady` and `held` say how far each may count, so the last step of both has to be written down. Take out the row for 199 and `button.held + 1` no longer fits.
+A level counts once four readings in a row agree. The rules on `steady` and `held` say how far each may count, so the last step of both has to be written down. Let the first row run to 200, and `button.held + 1` no longer fits.
 
 ## The light
 
@@ -17,7 +17,7 @@ This is the program for the board. Make its project with `ves new light FeatherF
 ```ves project=button file=programs/button/board.ves title=src/main.ves
 ```
 
-The build turns on the clock of each port and sets the pins up before `on start`. There's no pull-up setting yet, so the button needs its own resistor. Nobody has run this on a physical board yet.
+The build turns on the clock of each port and sets the pins up before `on start`. There's no pull-up setting yet, so the button needs its own resistor: 10 kΩ from the pin to 3.3 V, with the button between the pin and ground. `pc7` is the pin marked 5 on the Feather. Nobody has run this on a physical board yet.
 
 ## The test
 

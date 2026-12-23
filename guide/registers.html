@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Registers</h1>
@@ -126,8 +129,8 @@ height="40"></a>
 <p>A layout places every field by byte or bit. It describes a register block, a packet, a DMA descriptor or a page table entry.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">USARTStatus</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    ready<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">7</span> <span class="lay">read</span>
-</span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span> <span class="lay">acknowledge</span>
-</span><span class="ln" style="--in: 4">    received<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span> <span class="lay">consume</span>
+</span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span> <span class="lay">read</span>
+</span><span class="ln" style="--in: 4">    received<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">5</span> <span class="lay">read</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">type</span> <span class="type">USARTControl</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -184,15 +187,15 @@ height="40"></a>
 </table></div>
 <p>Every access happens once, in the order written, at the width of the register. Reserved bits keep their value.</p>
 <p><code>uart.control.enable = true</code> is a read, a change of one bit and a write. That is wrong for a flag that clears when written, so the build refuses it:</p>
-<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">LineStatus</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
-</span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">3</span> <span class="lay">acknowledge</span>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">UARTForget</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    overrun<span class="op">:</span> <span class="type">bool</span> <span class="lay">at</span> <span class="lay">bit</span> <span class="num">10</span> <span class="lay">acknowledge</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
-</span><span class="ln"><span class="fn">clear_overrun</span><span class="op">(</span><span class="kw">change</span> status<span class="op">:</span> <span class="type">LineStatus</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
-</span><span class="ln hit" style="--in: 4">    status<span class="op">.</span>overrun <span class="op">=</span> <span class="kw">not</span> status<span class="op">.</span>overrun
+</span><span class="ln"><span class="fn">forget_overrun</span><span class="op">(</span><span class="kw">change</span> forget<span class="op">:</span> <span class="type">UARTForget</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    forget<span class="op">.</span>overrun <span class="op">=</span> <span class="kw">not</span> forget<span class="op">.</span>overrun
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0902">V0902</a>]: status.overrun clears when 1 is written, so it is never read and written back</span></code></pre></div></figure>
-<p><code class="s">status.overrun = true</code> clears it.</p>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0902">V0902</a>]: forget.overrun clears when 1 is written, so it is never read and written back</span></code></pre></div></figure>
+<p>This is how the Pico 2 forgets a lost byte. <code class="s">forget.overrun = true</code> does it, and the build writes nothing else to that register.</p>
 <p>Writing a device needs the right to change it. A plain parameter only reads:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">turn_on</span><span class="op">(</span>usart<span class="op">:</span> <span class="type">USART</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    usart<span class="op">.</span>control<span class="op">.</span>enable <span class="op">=</span> <span class="kw">true</span>
@@ -237,8 +240,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

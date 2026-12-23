@@ -15,7 +15,7 @@
 <link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2"
 crossorigin>
 <link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../web/style.css?v=de2acfb0">
+<link rel="stylesheet" href="../web/style.css?v=2a2625b1">
 </head>
 <body class="page-guide">
 <a class="skip" href="#main">Skip to the text</a>
@@ -43,7 +43,7 @@ height="40"></a>
 <aside class="side">
 <div class="find">
 <label for="find">Search the guide</label>
-<input id="find" type="search" placeholder="Press / to search" autocomplete="off">
+<input id="find" type="search" placeholder="Search" autocomplete="off">
 <ol id="found" hidden></ol>
 </div>
 <details class="toc" open>
@@ -118,6 +118,9 @@ height="40"></a>
 </ul>
 </nav>
 </details>
+<script>
+document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
+</script>
 </aside>
 <main id="main">
 <h1>Reading Ves</h1>
@@ -397,6 +400,30 @@ height="40"></a>
 <td data-in="In Ves"><code class="s">for</code> with a limit, or <code class="s">wait</code> for hardware.</td>
 </tr>
 <tr>
+<td data-in="You may look for"><code class="s">break</code></td>
+<td data-in="In Ves"><code class="s">ret</code>, which leaves the function, or <code class="s">find</code> for the first item that fits.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">fn largest&lt;T&gt;</code></td>
+<td data-in="In Ves"><code>largest(first: T, second: T) = T</code>. A type of one capital letter stands for any type.</td>
+</tr>
+<tr>
+<td data-in="You may look for">Traits and classes</td>
+<td data-in="In Ves">None. Pass a function, or write a <a href="#generators">generator</a>.</td>
+</tr>
+<tr>
+<td data-in="You may look for">A closure</td>
+<td data-in="In Ves"><code>(level) -&gt; level + step</code>. It may use any name around it, and it can’t be stored.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">?</code> after a call in Rust</td>
+<td data-in="In Ves">A <code class="s">when</code> with a row for <code class="s">Bad(fault)</code>.</td>
+</tr>
+<tr>
+<td data-in="You may look for"><code class="s">async</code> and tasks</td>
+<td data-in="In Ves"><a href="reactors.html">Reactors</a>. <code class="s">on</code> says what a reaction waits for.</td>
+</tr>
+<tr>
 <td data-in="You may look for"><code class="s">#define</code> and macros</td>
 <td data-in="In Ves">A named value, a function, or a <a href="#generators">generator</a>.</td>
 </tr>
@@ -433,8 +460,8 @@ height="40"></a>
 </main>
 </div>
 <script src="../web/menu.js?v=564e2da2" defer></script>
-<script src="../web/guide.js?v=46d0de02" defer></script>
-<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=525a8386" defer></script>
+<script src="../web/guide.js?v=b73a3f9b" defer></script>
+<script src="../web/find.js?v=474b232c" data-index="../web/search.js?v=9f741016" defer></script>
 <script src="../web/copy.js?v=128d74d0" defer></script>
 <footer class="foot">
 <div class="wrap">

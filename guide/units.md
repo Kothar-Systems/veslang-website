@@ -119,7 +119,7 @@ reactor Governor {
 }
 ```
 
-`speed` arrived with this reaction, so it is fresh. Passing a reading kept from an earlier reaction stops the build with [V0620](errors.html#V0620) when it may be older than 5 ms.
+`speed` arrived with this reaction, so it counts as fresh. The age starts when the reaction is triggered, so the sender has to send a reading as soon as it has it. Passing a reading kept from an earlier reaction stops the build with [V0620](errors.html#V0620) when it may be older than 5 ms.
 
 ## Fractions
 

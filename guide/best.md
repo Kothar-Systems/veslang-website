@@ -1,6 +1,8 @@
 # Best features
 > What Ves checks and does for you, with the code and what the build says.
 
+Ves isn't released yet, so you can read this and not try it. [Thirteen bugs](../why.html#languages) has what C, C++, Rust and Ada do with the common ones. Their compilers don't work out deadlines, how long flash lasts or whether a board can take over from another.
+
 ## Safety rules for every case
 
 A washing machine heats only when there's water in it. The drum turns only behind a locked door, and the door opens only when the water is gone. `is_safe` says so in three lines, and `! is_safe(result, now)` promises it for whatever `drive` gives back.
@@ -156,7 +158,7 @@ fill(change channel: DMAChannel, usart: USART in On, take frame: Frame) = Frame 
     token = DMA::start(channel, frame, ref usart.data, 5)
     head: u8 = frame[0]
 
-    when wait token within 2000 cycles {
+    when wait token within 10_000 cycles {
         Done(bytes) -> bytes
         Late -> DMA::abort(token)
     }

@@ -6,7 +6,7 @@
 <div class="wrap">
 <h1>The language for embedded systems</h1>
 <p>Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of
-it. Here are six of them, and what Ves does about each one.</p>
+it. Here are six of them, and what Ves does about each one. There's no release yet.</p>
 <p class="go"><a class="button" href="#get">What you get</a>
 <a href="guide/index.html">Read the guide</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button>
@@ -99,7 +99,7 @@ in memory. That was <a href="https://heartbleed.com/">Heartbleed</a>.</p>
 </div>
 <div class="wrap after">
 {{case server}}
-<p class="note">Our own first fix sent one byte too many. Ves refused that too, at the Errors level:
+<p class="note">Our own first fix sent one byte too many. Ves refused that too:
 <code>V0504: message[0..size] may end past the list</code>.</p>
 </div>
 </section>
@@ -125,8 +125,8 @@ wears out and takes the screen and the rear camera with it. Ves does the sum bef
 <div class="wrap">
 <div class="intro">
 <h2>What the build knows</h2>
-<p>This rover slows down in front of a wall and stops 30 cm away. The numbers beside it come from the build, before
-anything runs. Pick a tab to break the program, and read what the build says.</p>
+<p>This rover slows down in front of a wall and stops 30 cm away. The numbers come from the build, before anything
+runs. Pick a tab to break the program, and read what the build says.</p>
 </div>
 <div class="knows">
 {{exhibit rover}}
@@ -153,13 +153,14 @@ href="guide/best.html">Best features</a> has fourteen more.</p>
 <tr><td>Bugs that stop at the build</td><td>We wrote thirteen of these bugs in five languages. C built all thirteen.
 Ves refused {{refused}}. <a href="why.html#languages">The table</a> has every result.</td></tr>
 <tr><td>A report with every build</td><td>It lists the deepest stack, the longest way through each function
-in cycles, and every place where somebody took outside data on trust.</td></tr>
+in cycles on a Cortex-M4, and every place where somebody took outside data on trust.</td></tr>
 <tr><td>Your C stays</td><td>Ves links C archives on Linux and on Cortex-M chips, so you can move one part of a
-product at a time. Floats don't cross over yet.</td></tr>
+product at a time. Floats and records passed by value can't
+cross over yet, and we haven't tried the archive of a chip maker.</td></tr>
 <tr><td>One tool to look after</td><td>The compiler and its libraries take {{compiler-mb}} MB. There's no LLVM,
 assembler, linker or libc to keep in step.</td></tr>
-<tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> keeps the motor
-turning when a board dies. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
+<tr><td><a href="ecosystem.html#do">A standard library</a> with the hard parts in it</td><td><a href="ecosystem.html#alph">Alph</a> hands
+the work of a dead board to another one. <a href="ecosystem.html#crypto">Crypto</a> signs, seals and starts only the
 firmware you signed. <a href="ecosystem.html#math">Math</a> gives the closest answer every time.</td></tr>
 <tr><td>Fast builds</td><td>Twelve test programs take {{build-ves}} s. GCC needs {{build-gcc}} s and Rust {{build-rust}} s. <a
 href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
@@ -171,15 +172,15 @@ href="benchmarks.html#build">Benchmarks</a> has all six compilers.</td></tr>
 <div class="wrap">
 <div class="intro">
 <h2>Where it's at</h2>
-<p>There's no release yet. We need boards and time. <a
-href="sponsor.html">Sponsoring</a> isn't open yet.</p>
+<p>There's no release and no date for one. Ves is closed source for now. We need boards and time, and <a
+href="sponsor.html">sponsoring</a> isn't open yet.</p>
 </div>
 <table class="rows two">
 <tr><td>Works now</td><td>Version 6 builds itself, byte for byte. It builds programs for Linux on x86-64,
 Arm and RISC-V, for the Feather STM32F405 and for the Raspberry Pi Pico 2. <a href="works.html">What
-works</a> lists each part and how we checked it.</td></tr>
-<tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has certified the compiler or audited
-the crypto. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
+works</a> lists each part of the compiler and how we checked it.</td></tr>
+<tr><td>Not yet</td><td>Nothing has run on a physical board. Nobody outside has audited the crypto or certified
+the compiler for a standard such as ISO 26262. We still find faults in the compiler, and What works names them. C is <a href="benchmarks.html">faster</a> on most jobs, and our programs are 2 to 4 times as big. An
 STM32F405 runs at 16 MHz so far, and it can do 168. The debugger works on Linux and in the emulator, and not yet on a
 board.</td></tr>
 <tr><td>Next</td><td>Our first program on a physical board, then drivers. After that the rest of the <a

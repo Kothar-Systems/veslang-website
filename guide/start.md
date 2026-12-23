@@ -1,7 +1,7 @@
 # The first ten minutes
 > From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.
 
-You need a Linux PC, a Pico 2 and a USB cable. There's no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.
+You need a Linux PC, a Pico 2 and a USB cable. Ves doesn't run on Windows or a Mac. There's no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.
 
 ## Make a project
 

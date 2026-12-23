@@ -31,6 +31,7 @@
     }, { rootMargin: "25%" });
 
     const top = document.querySelector(".page-index .top");
+    const credit = document.querySelector(".hero > .by");
 
     /* The menu stands on a picture with no ground, and gets one when text runs under it. */
     const groundMenu = () => {
@@ -45,6 +46,7 @@
             return start < half && end > half && !scene.classList.contains("deep");
         });
         top.classList.toggle("over", scrollY > 80 && !isOnPicture);
+        credit.classList.toggle("gone", credit.getBoundingClientRect().top < top.offsetHeight);
     };
 
     addEventListener("scroll", groundMenu, { passive: true });
