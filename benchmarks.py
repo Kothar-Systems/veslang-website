@@ -4,6 +4,7 @@ import html
 import json
 import math
 import pathlib
+import re
 
 from highlight import highlight
 
@@ -367,6 +368,34 @@ def math_work():
             out.append(f'<td class="{mark}">{round(work(r)) if r else "none"}</td>')
         out.append("</tr>")
     return "".join(out) + "</table></div>"
+
+
+TEXTS = rows_of("number_text.json")
+
+
+def text_work(numbers):
+    """One row for each way between a number and its text, with the instructions of one call."""
+    rows = [r for r in TEXTS if r.get("numbers") == numbers]
+    kinds = list(dict.fromkeys(r["language"] for r in rows))
+    out = ['<div class="scroll"><table class="figures four"><tr><th>Call</th>']
+    out += [f'<th class="num">{kind}</th>' for kind in kinds]
+    out.append("</tr>")
+    for job in dict.fromkeys(r["job"] for r in rows):
+        here = [r["instructions"] for r in rows if r["job"] == job]
+        cells = "".join(
+            f'<td class="num{" low" if count == min(here) else ""}">{number(count)}</td>'
+            for count in here
+        )
+        name = re.sub(r"[fu]\d\d", lambda kind: f"<code>{kind.group()}</code>", job)
+        out.append(f"<tr><td>{name.replace('text to', 'Text to')}</td>{cells}</tr>")
+    return "".join(out) + "</table></div>"
+
+
+def text_size():
+    """What a program grows by when it uses all six calls."""
+    about = {"Ves": "", "C": "newlib", "C++": "std::to_chars", "Rust": "core"}
+    held = [(r["language"], about[r["language"]], r["bytes"]) for r in TEXTS if "bytes" in r]
+    return bars(sorted(held, key=lambda bar: bar[2]), "bytes")
 
 
 def math_count():

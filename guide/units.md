@@ -87,7 +87,7 @@ sensor_to_world(
 
 `from_rows` takes only a rotation. Leave out the minus sign and the rows describe a mirror image, so the build stops with [V0410](errors.html#V0410).
 
-Each join rounds a little. After a few dozen to a few thousand joins in a row the result is no longer close enough to a rotation, and we have no function yet that puts it right.
+Each join rounds a little, so a long chain of joins drifts away from a rotation. `Transform::straightened` turns it back into one. Call it at least every 50 joins. It can't bring back the direction that the rounding lost.
 
 Two angles in different frames don't add up either:
 

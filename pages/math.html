@@ -27,8 +27,24 @@ float unit. Without one, Ves takes the fewest instructions on every function bot
 <p class="say">Ves is slower than glibc here on 22 of 24 functions when many calls run side by side, and on 7
 of 24 when each call waits for the last one. Other programs were running when we timed it, so we don't print the times.</p>
 
+<h2 id="text">Numbers to text and back</h2>
+<p class="say">A float becomes the shortest decimal that reads back as the same number. We wrote every <code>f32</code>
+as text and read every one back on x86-64, and none came out wrong. It needs no heap.</p>
+<p class="say">These are the instructions for one call on an emulated Cortex-M4, averaged over 200 random numbers of any
+size. C is newlib with <code>printf</code>, <code>strtof</code> and <code>strtod</code>. C++ is
+<code>std::to_chars</code> and <code>std::from_chars</code>, and Rust is its core library. C writes 9 or 17 digits, and
+the others write the shortest text. GCC built C and C++ at <code>-O2</code>, and Rust is at
+<code>opt-level=3</code>.</p>
+{{text-any}}
+<p class="say after">The same calls with numbers like 23.47, and whole numbers below 100,000:</p>
+{{text-short}}
+<p class="say after">Ves takes the fewest instructions on whole numbers. C++ and Rust read floats faster, and C reads
+short ones faster too. C++ also writes most floats faster. A program that makes all six calls grows by:</p>
+{{text-size}}
+
 <h2 id="how">The data</h2>
 <p class="say">All {{math-count}} results are in <a
 href="https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json">one file</a>, with what each
-was judged on.</p>
+was judged on. The test of numbers and text is in <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/number_text">its own folder</a>.</p>
 </main>

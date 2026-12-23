@@ -204,7 +204,7 @@ height="40"></a>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><p class="stop">The build stops on line 9 with <a href="../guide/errors.html#V0611">V0611</a>, values of different frames mixed without a transform, or a transform between other frames.</p></figure>
 <p><code class="s">from_rows</code> takes only a rotation. Leave out the minus sign and the rows describe a mirror image, so the build stops with <a href="errors.html#V0410">V0410</a>.</p>
-<p>Each join rounds a little. After a few dozen to a few thousand joins in a row the result is no longer close enough to a rotation, and we have no function yet that puts it right.</p>
+<p>Each join rounds a little, so a long chain of joins drifts away from a rotation. <code class="s">Transform::straightened</code> turns it back into one. Call it at least every 50 joins. It can't bring back the direction that the rounding lost.</p>
 <p>Two angles in different frames don't add up either:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">frame</span> body
 </span><span class="ln"><span class="kw">frame</span> world

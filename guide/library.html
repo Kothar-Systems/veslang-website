@@ -91,7 +91,7 @@ height="40"></a>
 <li><a href="operators.html">Operators</a></li>
 <li><a href="claims.html">Claims</a></li>
 <li><a href="library.html" aria-current="page">Library</a>
-<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#math">Math</a></li><li><a href="#cryptography">Cryptography</a></li></ul></li>
+<ul><li><a href="#types-with-no-module">Types with no module</a></li><li><a href="#functions-with-no-module">Functions with no module</a></li><li><a href="#modules">Modules</a></li><li><a href="#math">Math</a></li><li><a href="#numbers-and-text">Numbers and text</a></li><li><a href="#cryptography">Cryptography</a></li></ul></li>
 <li><a href="errors.html">Error codes</a></li>
 <li><a href="grammar.html">Grammar</a></li>
 </ul>
@@ -274,7 +274,7 @@ height="40"></a>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Transform</code></td>
-<td data-in="Members"><code class="s">from_rows</code> <code class="s">from_tested_rows</code> <code class="s">from_quaternion</code> <code class="s">around_first</code> <code class="s">around_second</code> <code class="s">around_third</code> <code class="s">turn</code> <code class="s">join</code> <code class="s">inverse</code></td>
+<td data-in="Members"><code class="s">from_rows</code> <code class="s">from_tested_rows</code> <code class="s">from_quaternion</code> <code class="s">around_first</code> <code class="s">around_second</code> <code class="s">around_third</code> <code class="s">turn</code> <code class="s">join</code> <code class="s">inverse</code> <code class="s">straightened</code></td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Memory</code></td>
@@ -308,6 +308,48 @@ height="40"></a>
 </span><span class="ln"><span class="fn">height</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span> <span class="op">-&gt;</span> <span class="type">Float32</span><span class="op">::</span><span class="fn">sine</span><span class="op">(</span>angle<span class="op">)</span>
 </span></code></pre></figure>
 <p>A function says which inputs it takes, as <code class="s">exponential(x)</code> does with <code class="s">x &lt;= 88.72283</code>, and the build proves it at each call. <code class="s">Math::Float64</code> has e to the power x, 2 to the power x and 10 to the power x so far. <code class="s">Math::Whole</code>, <code class="s">Math::Fixed32</code>, <code class="s">Math::Fraction16</code>, <code class="s">Math::Fraction32</code> and <code class="s">Math::Turn</code> work on whole numbers and fixed point.</p>
+<h2 id="numbers-and-text"><a href="#numbers-and-text">Numbers and text</a></h2>
+<p><code class="s">Text::NumberText</code> turns numbers into text and text into numbers, with no heap.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Text</span><span class="op">::</span><span class="type">NumberText</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">gain_of</span><span class="op">(</span>line<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">32</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">fixed32</span> <span class="op">{</span>
+</span><span class="ln">    <span class="kw">when</span> <span class="type">NumberText</span><span class="op">::</span><span class="fn">to_fixed32</span><span class="op">(</span>line<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln">        <span class="type">Some</span><span class="op">(</span>gain<span class="op">)</span> <span class="op">-&gt;</span> gain
+</span><span class="ln">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="num">1.0</span>
+</span><span class="ln">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Function"><code class="s">from_f32</code> <code class="s">from_f64</code> <code class="s">from_fixed32</code> <code class="s">from_fraction16</code> <code class="s">from_fraction32</code></td>
+<td data-in="What it does">The shortest decimal that reads back as the same number.</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">from_u64</code> <code class="s">from_i64</code></td>
+<td data-in="What it does">A whole number in base 10.</td>
+</tr>
+<tr>
+<td data-in="Function"><code>hexadecimal(value, least)</code> <code class="s">binary(value, least)</code></td>
+<td data-in="What it does">Base 16 or 2, with zeros in front up to <code class="s">least</code> digits.</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">to_f32</code> <code class="s">to_f64</code> <code class="s">to_fixed32</code> <code class="s">to_fraction16</code> <code class="s">to_fraction32</code></td>
+<td data-in="What it does">The number nearest to a decimal such as <code class="s">-12</code>, <code class="s">.5</code> or <code class="s">2.5e-7</code>.</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">to_u64</code> <code class="s">to_i64</code> <code class="s">to_hexadecimal</code> <code class="s">to_binary</code></td>
+<td data-in="What it does">A whole number from its digits.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A text that is no number gives <code class="s">Nothing</code>, and so does a number outside the type. <a href="../math.html#text">The tests and the speed</a> are beside those of C, C++ and Rust.</p>
 <h2 id="cryptography"><a href="#cryptography">Cryptography</a></h2>
 <p><code class="s">library/crypto</code> is written in Ves alone and runs on every target from one source. A program names the module it uses, with <code class="s">Crypto::</code> in front:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Crypto</span><span class="op">::</span><span class="type">SHA256</span>

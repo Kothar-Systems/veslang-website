@@ -60,10 +60,26 @@ float unit. Without one, Ves takes the fewest instructions on every function bot
 <p class="say">Ves is slower than glibc here on 22 of 24 functions when many calls run side by side, and on 7
 of 24 when each call waits for the last one. Other programs were running when we timed it, so we don't print the times.</p>
 
+<h2 id="text">Numbers to text and back</h2>
+<p class="say">A float becomes the shortest decimal that reads back as the same number. We wrote every <code class="s">f32</code>
+as text and read every one back on x86-64, and none came out wrong. It needs no heap.</p>
+<p class="say">These are the instructions for one call on an emulated Cortex-M4, averaged over 200 random numbers of any
+size. C is newlib with <code class="s">printf</code>, <code class="s">strtof</code> and <code class="s">strtod</code>. C++ is
+<code class="s">std::to_chars</code> and <code class="s">std::from_chars</code>, and Rust is its core library. C writes 9 or 17 digits, and
+the others write the shortest text. GCC built C and C++ at <code class="s">-O2</code>, and Rust is at
+<code class="s">opt-level=3</code>.</p>
+<div class="scroll"><table class="figures four"><tr><th>Call</th><th class="num">Ves</th><th class="num">C</th><th class="num">C++</th><th class="num">Rust</th></tr><tr><td data-in="Call"><code class="s">f32</code> to text</td><td data-in="Ves" class="num">832</td><td data-in="C" class="num">4,061</td><td data-in="C++" class="num low">460</td><td data-in="Rust" class="num">1,347</td></tr><tr><td data-in="Call"><code class="s">f64</code> to text</td><td data-in="Ves" class="num">1,342</td><td data-in="C" class="num">12,493</td><td data-in="C++" class="num low">852</td><td data-in="Rust" class="num">1,776</td></tr><tr><td data-in="Call"><code class="s">u64</code> to text</td><td data-in="Ves" class="num low">448</td><td data-in="C" class="num">879</td><td data-in="C++" class="num">888</td><td data-in="Rust" class="num">512</td></tr><tr><td data-in="Call">Text to <code class="s">f32</code></td><td data-in="Ves" class="num">1,200</td><td data-in="C" class="num">1,437</td><td data-in="C++" class="num low">512</td><td data-in="Rust" class="num">525</td></tr><tr><td data-in="Call">Text to <code class="s">f64</code></td><td data-in="Ves" class="num">1,922</td><td data-in="C" class="num">5,933</td><td data-in="C++" class="num">592</td><td data-in="Rust" class="num low">577</td></tr><tr><td data-in="Call">Text to <code class="s">u64</code></td><td data-in="Ves" class="num low">460</td><td data-in="C" class="num">659</td><td data-in="C++" class="num">526</td><td data-in="Rust" class="num">487</td></tr></table></div>
+<p class="say after">The same calls with numbers like 23.47, and whole numbers below 100,000:</p>
+<div class="scroll"><table class="figures four"><tr><th>Call</th><th class="num">Ves</th><th class="num">C</th><th class="num">C++</th><th class="num">Rust</th></tr><tr><td data-in="Call"><code class="s">f32</code> to text</td><td data-in="Ves" class="num">757</td><td data-in="C" class="num">4,084</td><td data-in="C++" class="num low">527</td><td data-in="Rust" class="num">1,181</td></tr><tr><td data-in="Call"><code class="s">f64</code> to text</td><td data-in="Ves" class="num low">998</td><td data-in="C" class="num">4,014</td><td data-in="C++" class="num">1,608</td><td data-in="Rust" class="num">1,186</td></tr><tr><td data-in="Call"><code class="s">u64</code> to text</td><td data-in="Ves" class="num low">211</td><td data-in="C" class="num">460</td><td data-in="C++" class="num">321</td><td data-in="Rust" class="num">319</td></tr><tr><td data-in="Call">Text to <code class="s">f32</code></td><td data-in="Ves" class="num">927</td><td data-in="C" class="num">881</td><td data-in="C++" class="num low">292</td><td data-in="Rust" class="num">403</td></tr><tr><td data-in="Call">Text to <code class="s">f64</code></td><td data-in="Ves" class="num">1,082</td><td data-in="C" class="num">833</td><td data-in="C++" class="num">910</td><td data-in="Rust" class="num low">442</td></tr><tr><td data-in="Call">Text to <code class="s">u64</code></td><td data-in="Ves" class="num low">125</td><td data-in="C" class="num">339</td><td data-in="C++" class="num">158</td><td data-in="Rust" class="num">134</td></tr></table></div>
+<p class="say after">Ves takes the fewest instructions on whole numbers. C++ and Rust read floats faster, and C reads
+short ones faster too. C++ also writes most floats faster. A program that makes all six calls grows by:</p>
+<div class="bars"><div class="line ves"><p>Ves<span></span></p><div><i style="--n: 0.0419"></i><b>7,816 bytes</b></div></div><div class="line"><p>C<span>newlib</span></p><div><i style="--n: 0.1716"></i><b>31,968 bytes</b></div></div><div class="line"><p>Rust<span>core</span></p><div><i style="--n: 0.3014"></i><b>56,157 bytes</b></div></div><div class="line"><p>C++<span>std::to_chars</span></p><div><i style="--n: 1.0000"></i><b>186,340 bytes</b></div></div></div>
+
 <h2 id="how">The data</h2>
 <p class="say">All 108 results are in <a
 href="https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json">one file</a>, with what each
-was judged on.</p>
+was judged on. The test of numbers and text is in <a
+href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench/number_text">its own folder</a>.</p>
 </main>
 <script src="stars.js" defer></script>
 <footer class="foot">

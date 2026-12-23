@@ -4,7 +4,7 @@
   {
    "part": "Types with rules, proofs, `when`, loops, promises",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "212 programs on x86-64 and 207 on each of the other four processors, 3,676 cases of the reference, 602 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
+   "proven by": "214 programs on x86-64 and 209 on each of the other four processors, 3,682 cases of the reference, 606 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out",
    "missing": "The prover does not know most tests joined by `or`, so it refuses some right programs. Of 1,096 random programs it refused 48 that are right and 176 that are not, and 104 were skipped. A list that a row knows to be empty still asks for `ret` there"
   },
   {
@@ -17,7 +17,7 @@
    "part": "Units and frames of reference, `Transform` between frames",
    "works on": "every target",
    "proven by": "the cases of the reference. More than 17,000 numbers of `Transform` are equal to exact fractions, through chains of 1,000 joins. Of 1,800 random lines of joined turns the build stopped all 816 wrong ones and no right one",
-   "missing": "One item of a vector has no frame. Each join rounds, so the rows drift away from a rotation. Joining the same small turn again and again, 62 to 126 joins were too many for `from_tested_rows`, and with a new random turn each time 964 to 3,656. A function that straightens the rows is still missing"
+   "missing": "One item of a vector has no frame. Each join rounds, so a long chain drifts away from a rotation. `Transform::straightened` brings it back, in at most 1,330 cycles on the STM32F405, and 62,000 random chains of up to 400 joins gave 0 wrong"
   },
   {
    "part": "Single owner values, release, lists of them",
@@ -113,6 +113,12 @@
    "part": "Whole number and fixed point math",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
    "proven by": "1,470 runs with 100,000 random inputs each, 0 wrong, and the worst inputs of 45 functions on x86-64 and Thumb, 0 wrong",
+   "missing": ""
+  },
+  {
+   "part": "Numbers to text and text to numbers",
+   "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
+   "proven by": "every `f32` written and read back on x86-64, 0 wrong, and 140 runs of random and hard numbers over the five processors against C++ and exact arithmetic, 0 wrong",
    "missing": ""
   },
   {
