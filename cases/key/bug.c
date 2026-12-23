@@ -7,10 +7,12 @@ bool opens(const char *guess, const char *key)
 {
     for (int i = 0; i < 7; i++) {
         steps++;
+
         if (guess[i] != key[i]) {
             return false;
         }
     }
+
     return true;
 }
 
@@ -24,5 +26,6 @@ int main(int argc, char **argv)
         opens(guesses[i], key);
         printf("%s %d steps\n", guesses[i], steps);
     }
+
     return 0;
 }

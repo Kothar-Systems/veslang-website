@@ -9,9 +9,11 @@ static int32_t clamp(int32_t v, int32_t limit)
     if (v > limit) {
         return limit;
     }
+
     if (v < -limit) {
         return -limit;
     }
+
     return v;
 }
 
@@ -38,5 +40,6 @@ uint32_t bench(uint32_t reps)
             sum = sum * 31 + (uint32_t)position;
         }
     }
+
     return sum;
 }

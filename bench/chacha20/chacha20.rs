@@ -31,9 +31,11 @@ fn block(input: &[u32; 16]) -> [u32; 16] {
         quarter(&mut x, 2, 7, 8, 13);
         quarter(&mut x, 3, 4, 9, 14);
     }
+
     for (out, start) in x.iter_mut().zip(input) {
         *out = out.wrapping_add(*start);
     }
+
     x
 }
 
@@ -46,6 +48,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
         out = block(&input);
         input[4..12].copy_from_slice(&out[..8]);
     }
+
     out[0]
 }
 

@@ -527,7 +527,7 @@
   },
   "cpp": {
    "verdict": "Won't build",
-   "warnings": "cases/orbiter/bug.cpp: In function \u2018int main()\u2019:\ncases/orbiter/bug.cpp:26:11: error: no match for \u2018operator+=\u2019 (operand types are \u2018NewtonSeconds\u2019 and \u2018const PoundSeconds\u2019)\n   26 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\ncases/orbiter/bug.cpp:6:20: note: candidate: \u2018NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\ncases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from \u2018const PoundSeconds\u2019 to \u2018NewtonSeconds\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
+   "warnings": "cases/orbiter/bug.cpp: In function \u2018int main()\u2019:\ncases/orbiter/bug.cpp:27:11: error: no match for \u2018operator+=\u2019 (operand types are \u2018NewtonSeconds\u2019 and \u2018const PoundSeconds\u2019)\n   27 |     total += firing.impulse;\n      |     ~~~~~~^~~~~~~~~~~~~~~~~\ncases/orbiter/bug.cpp:6:20: note: candidate: \u2018NewtonSeconds& NewtonSeconds::operator+=(NewtonSeconds)\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                    ^~~~~~~~\ncases/orbiter/bug.cpp:6:45: note:   no known conversion for argument 1 from \u2018const PoundSeconds\u2019 to \u2018NewtonSeconds\u2019\n    6 |     NewtonSeconds& operator+=(NewtonSeconds other)\n      |                               ~~~~~~~~~~~~~~^~~~~"
   },
   "fix": {
    "code": 0,

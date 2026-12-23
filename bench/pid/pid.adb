@@ -13,6 +13,7 @@ package body Pid is
    begin
       for R in 1 .. Reps loop
          Target := (if R mod 2 = 1 then 8000 else -8000);
+
          for Step in 1 .. 100 loop
             Error := Target - Position;
             Integral := Clamp (Integral + Error, 200_000);
@@ -24,6 +25,7 @@ package body Pid is
             Sum := Sum * 31 + Unsigned_32'Mod (Position);
          end loop;
       end loop;
+
       return Sum;
    end Bench;
 

@@ -29,20 +29,25 @@ extern "C" uint32_t bench(uint32_t reps)
         for (uint8_t i = 0; i < 16; i++) {
             x[i] = input[i];
         }
+
         for (uint8_t i = 0; i < 10; i++) {
             for (uint8_t c = 0; c < 4; c++) {
                 quarter(x[c], x[4 + c], x[8 + c], x[12 + c]);
             }
+
             for (uint8_t c = 0; c < 4; c++) {
                 quarter(x[c], x[4 + (c + 1) % 4], x[8 + (c + 2) % 4], x[12 + (c + 3) % 4]);
             }
         }
+
         for (uint8_t i = 0; i < 16; i++) {
             x[i] += input[i];
         }
+
         for (uint8_t i = 0; i < 8; i++) {
             input[4 + i] = x[i];
         }
     }
+
     return x[0];
 }

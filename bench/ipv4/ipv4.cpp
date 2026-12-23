@@ -11,6 +11,7 @@ public:
     {
         high = static_cast<uint8_t>(v >> 8);
         low = static_cast<uint8_t>(v);
+
         return *this;
     }
 
@@ -39,8 +40,10 @@ struct Ipv4 {
         for (uint8_t i = 0; i < 10; i++) {
             sum += *word++;
         }
+
         sum = (sum & 0xFFFF) + (sum >> 16);
         sum = (sum & 0xFFFF) + (sum >> 16);
+
         return static_cast<uint16_t>(~sum);
     }
 
@@ -55,8 +58,10 @@ struct Ipv4 {
         if (version_and_length != 0x45 || total < 20 || checksum() != 0 || ttl < 2) {
             return false;
         }
+
         ttl--;
         seal();
+
         return true;
     }
 };
@@ -77,15 +82,18 @@ extern "C" uint32_t bench(uint32_t reps)
             for (uint8_t j = 0; j < 20; j++) {
                 bytes[j] = static_cast<uint8_t>(j * 13 + i);
             }
+
             p.version_and_length = 0x45;
             p.id = static_cast<uint16_t>(sum);
             p.ttl = i == 5 ? 1 : 64;
             p.seal();
         }
+
         for (Ipv4 &p : packets) {
             sum = sum * 31 + p.forward();
             sum += p.check;
         }
     }
+
     return sum;
 }

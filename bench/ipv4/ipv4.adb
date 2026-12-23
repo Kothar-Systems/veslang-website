@@ -19,8 +19,10 @@ package body Ipv4 is
       for I in Unsigned_8 range 0 .. 9 loop
          Sum := Sum + Unsigned_32 (Get (P, I * 2));
       end loop;
+
       Sum := (Sum and 16#FFFF#) + Shift_Right (Sum, 16);
       Sum := (Sum and 16#FFFF#) + Shift_Right (Sum, 16);
+
       return not Unsigned_16 (Sum);
    end Checksum;
 
@@ -49,17 +51,20 @@ package body Ipv4 is
             for J in Packet'Range loop
                Packets (I) (J) := J * 13 + I;
             end loop;
+
             Packets (I) (0) := 16#45#;
             Put (Packets (I), 4, Unsigned_16 (Sum and 16#FFFF#));
             Packets (I) (8) := (if I = 5 then 1 else 64);
             Seal (Packets (I));
          end loop;
+
          for P of Packets loop
             Forward (P, Sent);
             Sum := Sum * 31 + (if Sent then 1 else 0);
             Sum := Sum + Unsigned_32 (Get (P, 10));
          end loop;
       end loop;
+
       return Sum;
    end Bench;
 

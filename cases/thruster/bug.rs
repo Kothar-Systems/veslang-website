@@ -5,8 +5,10 @@ static SENSOR: AtomicU32 = AtomicU32::new(0);
 
 fn main() {
     println!("thruster on");
+
     while SENSOR.load(Ordering::Acquire) & 1 == 0 {
         spin_loop();
     }
+
     println!("thruster off");
 }

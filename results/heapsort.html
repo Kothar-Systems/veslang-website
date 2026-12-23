@@ -162,12 +162,15 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>child <span class="op">+</span> <span class="num">1</span> <span class="op">&lt;</span> count <span class="op">&amp;</span><span class="op">&amp;</span> data<span class="op">[</span>child <span class="op">+</span> <span class="num">1</span><span class="op">]</span> <span class="op">&gt;</span> data<span class="op">[</span>child<span class="op">]</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            child<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>data<span class="op">[</span>child<span class="op">]</span> <span class="op">&lt;</span><span class="op">=</span> value<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> data<span class="op">[</span>child<span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        root <span class="op">=</span> child<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    data<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> value<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -176,6 +179,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> N <span class="op">/</span> <span class="num">2</span><span class="op">;</span> i <span class="op">&gt;</span> <span class="num">0</span><span class="op">;</span> i<span class="op">-</span><span class="op">-</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">sift</span><span class="op">(</span><span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>i <span class="op">-</span> <span class="num">1</span><span class="op">)</span><span class="op">,</span> N<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> end <span class="op">=</span> N <span class="op">-</span> <span class="num">1</span><span class="op">;</span> end <span class="op">&gt;</span> <span class="num">0</span><span class="op">;</span> end<span class="op">-</span><span class="op">-</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="type">uint16_t</span> top <span class="op">=</span> data<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        data<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> data<span class="op">[</span>end<span class="op">]</span><span class="op">;</span>
@@ -194,14 +198,17 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            seed <span class="op">=</span> seed <span class="op">*</span> <span class="num">1103515245</span> <span class="op">+</span> <span class="num">12345</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            data<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="fn">sort</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> N<span class="op">;</span> i <span class="op">+</span><span class="op">=</span> <span class="num">16</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> data<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 55 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 62 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">typename</span> T<span class="op">&gt;</span>
 </span><span class="ln"><span class="kw">static</span> <span class="kw">void</span> <span class="fn">swap</span><span class="op">(</span>T <span class="op">&amp;</span>a<span class="op">,</span> T <span class="op">&amp;</span>b<span class="op">)</span>
@@ -222,15 +229,19 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>child <span class="op">&gt;</span><span class="op">=</span> count<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>child <span class="op">+</span> <span class="num">1</span> <span class="op">&lt;</span> count <span class="op">&amp;</span><span class="op">&amp;</span> heap<span class="op">[</span>child<span class="op">]</span> <span class="op">&lt;</span> heap<span class="op">[</span>child <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            child<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>value <span class="op">&lt;</span> heap<span class="op">[</span>child<span class="op">]</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        heap<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> heap<span class="op">[</span>child<span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        root <span class="op">=</span> child<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    heap<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> value<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -240,6 +251,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> N <span class="op">/</span> <span class="num">2</span><span class="op">;</span> i<span class="op">-</span><span class="op">-</span> <span class="op">&gt;</span> <span class="num">0</span><span class="op">;</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">sift</span><span class="op">(</span>heap<span class="op">,</span> i<span class="op">,</span> N<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> end <span class="op">=</span> N<span class="op">;</span> <span class="op">-</span><span class="op">-</span>end <span class="op">&gt;</span> <span class="num">0</span><span class="op">;</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">swap</span><span class="op">(</span>heap<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">,</span> heap<span class="op">[</span>end<span class="op">]</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">sift</span><span class="op">(</span>heap<span class="op">,</span> <span class="num">0</span><span class="op">,</span> end<span class="op">)</span><span class="op">;</span>
@@ -258,14 +270,17 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            seed <span class="op">=</span> seed <span class="op">*</span> <span class="num">1103515245</span> <span class="op">+</span> <span class="num">12345</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            v <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="fn">sort</span><span class="op">(</span>data<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">128</span><span class="op">;</span> i <span class="op">+</span><span class="op">=</span> <span class="num">16</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> data<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 64 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 72 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">use</span> core<span class="op">:</span><span class="op">:</span>panic<span class="op">:</span><span class="op">:</span><span class="type">PanicInfo</span><span class="op">;</span>
 </span><span class="ln">
@@ -274,18 +289,23 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">let</span> <span class="kw">mut</span> child <span class="op">=</span> root <span class="op">*</span> <span class="num">2</span> <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> child <span class="op">&gt;</span><span class="op">=</span> heap<span class="op">.</span><span class="fn">len</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> child <span class="op">+</span> <span class="num">1</span> <span class="op">&lt;</span> heap<span class="op">.</span><span class="fn">len</span><span class="op">(</span><span class="op">)</span> <span class="op">&amp;</span><span class="op">&amp;</span> heap<span class="op">[</span>child <span class="op">+</span> <span class="num">1</span><span class="op">]</span> <span class="op">&gt;</span> heap<span class="op">[</span>child<span class="op">]</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            child <span class="op">+</span><span class="op">=</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> heap<span class="op">[</span>child<span class="op">]</span> <span class="op">&lt;</span><span class="op">=</span> value <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">break</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        heap<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> heap<span class="op">[</span>child<span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        root <span class="op">=</span> child<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    heap<span class="op">[</span>root<span class="op">]</span> <span class="op">=</span> value<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -293,6 +313,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> i <span class="kw">in</span> <span class="op">(</span><span class="num">0</span><span class="op">.</span><span class="op">.</span>heap<span class="op">.</span><span class="fn">len</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">2</span><span class="op">)</span><span class="op">.</span><span class="fn">rev</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">sift</span><span class="op">(</span>heap<span class="op">,</span> i<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> end <span class="kw">in</span> <span class="op">(</span><span class="num">1</span><span class="op">.</span><span class="op">.</span>heap<span class="op">.</span><span class="fn">len</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">.</span><span class="fn">rev</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        heap<span class="op">.</span><span class="fn">swap</span><span class="op">(</span><span class="num">0</span><span class="op">,</span> end<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">sift</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> heap<span class="op">[</span><span class="op">.</span><span class="op">.</span>end<span class="op">]</span><span class="op">,</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
@@ -310,11 +331,14 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            seed <span class="op">=</span> seed<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">1103515245</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="num">12345</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="op">*</span>v <span class="op">=</span> <span class="op">(</span>seed <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span> <span class="kw">as</span> <span class="type">u16</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="fn">sort</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> data<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">&amp;</span>v <span class="kw">in</span> data<span class="op">.</span><span class="fn">iter</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">step_by</span><span class="op">(</span><span class="num">16</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>v<span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    sum
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -322,7 +346,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 57 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Heapsort <span class="kw">is</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 66 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Heapsort <span class="kw">is</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 3">   Data <span class="op">:</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">127</span><span class="op">)</span> <span class="kw">of</span> <span class="type">Unsigned_16</span><span class="op">;</span>
 </span><span class="ln">
@@ -333,13 +357,16 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 3">   <span class="kw">begin</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">while</span> Root <span class="op">*</span> <span class="num">2</span> <span class="op">+</span> <span class="num">1</span> <span class="op">&lt;</span><span class="op">=</span> Last <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Child <span class="op">:</span><span class="op">=</span> Root <span class="op">*</span> <span class="num">2</span> <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 9">         <span class="kw">if</span> Child <span class="op">&lt;</span> Last <span class="kw">and</span> <span class="kw">then</span> Data <span class="op">(</span>Child <span class="op">+</span> <span class="num">1</span><span class="op">)</span> <span class="op">&gt;</span> Data <span class="op">(</span>Child<span class="op">)</span> <span class="kw">then</span>
 </span><span class="ln" style="--in: 12">            Child <span class="op">:</span><span class="op">=</span> Child <span class="op">+</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">if</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 9">         <span class="kw">exit</span> <span class="kw">when</span> Data <span class="op">(</span>Child<span class="op">)</span> <span class="op">&lt;</span><span class="op">=</span> Value<span class="op">;</span>
 </span><span class="ln" style="--in: 9">         Data <span class="op">(</span>Root<span class="op">)</span> <span class="op">:</span><span class="op">=</span> Data <span class="op">(</span>Child<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         Root <span class="op">:</span><span class="op">=</span> Child<span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      Data <span class="op">(</span>Root<span class="op">)</span> <span class="op">:</span><span class="op">=</span> Value<span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">end</span> Sift<span class="op">;</span>
 </span><span class="ln">
@@ -349,6 +376,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> <span class="kw">reverse</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">63</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Sift <span class="op">(</span>I<span class="op">,</span> <span class="num">127</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">for</span> Last <span class="kw">in</span> <span class="kw">reverse</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">1</span> <span class="op">.</span><span class="op">.</span> <span class="num">127</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Top <span class="op">:</span><span class="op">=</span> Data <span class="op">(</span><span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         Data <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> Data <span class="op">(</span>Last<span class="op">)</span><span class="op">;</span>
@@ -366,16 +394,19 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            Seed <span class="op">:</span><span class="op">=</span> Seed <span class="op">*</span> <span class="num">1_103_515_245</span> <span class="op">+</span> <span class="num">12_345</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            V <span class="op">:</span><span class="op">=</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Shift_Right <span class="op">(</span>Seed<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 9">         Sort<span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 9">         <span class="kw">for</span> I <span class="kw">in</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">7</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Data <span class="op">(</span>I <span class="op">*</span> <span class="num">16</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">return</span> Sum<span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">end</span> Bench<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">end</span> Heapsort<span class="op">;</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 53 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 60 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div>
 </div>
 <p class="say after">A separate Python version gives the same answers.</p>
 
@@ -402,7 +433,7 @@ the answer. 1 KB is 1,000 bytes.</p>
 </main>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=51b9f4cf" data-up="../" defer></script>
 <script src="../web/scripts/race.js?v=9859dffc" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>
 <footer class="foot">

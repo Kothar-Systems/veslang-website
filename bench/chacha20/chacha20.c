@@ -30,6 +30,7 @@ uint32_t bench(uint32_t reps)
         for (uint8_t i = 0; i < 16; i++) {
             x[i] = input[i];
         }
+
         for (uint8_t i = 0; i < 10; i++) {
             quarter(0, 4, 8, 12);
             quarter(1, 5, 9, 13);
@@ -40,12 +41,15 @@ uint32_t bench(uint32_t reps)
             quarter(2, 7, 8, 13);
             quarter(3, 4, 9, 14);
         }
+
         for (uint8_t i = 0; i < 16; i++) {
             x[i] += input[i];
         }
+
         for (uint8_t i = 0; i < 8; i++) {
             input[i + 4] = x[i];
         }
     }
+
     return x[0];
 }

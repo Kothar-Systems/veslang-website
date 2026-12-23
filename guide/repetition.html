@@ -137,9 +137,12 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster on"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln hit" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster off"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">thruster on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="thruster" id="thruster-stop" checked><label for="thruster-stop">Ves</label><input type="radio" name="thruster" id="thruster-fix"><label for="thruster-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -227,9 +230,11 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span><span class="op">*</span>text<span class="op">+</span><span class="op">+</span> <span class="op">!</span><span class="op">=</span> <span class="str">'['</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> text<span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">*</span>text <span class="op">&amp;</span><span class="op">&amp;</span> <span class="op">*</span>text <span class="op">!</span><span class="op">=</span> <span class="str">']'</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln hit" style="--in: 8">        text <span class="op">=</span> <span class="fn">skip</span><span class="op">(</span>text<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">*</span>text <span class="op">?</span> text <span class="op">+</span> <span class="num">1</span> <span class="op">:</span> text<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. Ten million brackets:</b><pre><code><span class="tl">Segmentation fault</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="brackets" id="brackets-stop" checked><label for="brackets-stop">Ves</label><input type="radio" name="brackets" id="brackets-fix"><label for="brackets-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="fn">skip</span><span class="op">(</span>message<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">65535</span><span class="op">]</span><span class="op">,</span> start<span class="op">:</span> <span class="type">usize</span><span class="op">)</span> <span class="op">=</span> <span class="type">usize</span> <span class="op">{</span>
@@ -290,7 +295,7 @@ document.querySelector(".toc").open = !matchMedia("(max-width: 800px)").matches;
 </div>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=51b9f4cf" data-up="../" defer></script>
 <script src="../web/scripts/guide_contents.js?v=9edc5863" defer></script>
 <script src="../web/scripts/guide_tables.js?v=ac963274" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>

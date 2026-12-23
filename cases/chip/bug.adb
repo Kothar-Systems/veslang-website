@@ -10,9 +10,11 @@ procedure Bug is
 begin
    Start_Receive (Frame'Access, 64);
    Last := Frame (63);
+
    while not Done loop
       null;
    end loop;
+
    if Last = 1 then
       raise Program_Error;
    end if;

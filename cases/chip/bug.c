@@ -9,5 +9,6 @@ uint8_t receive(void)
 
     while (!transfer_done(DMA2_Stream5)) {
     }
+
     return last;
 }

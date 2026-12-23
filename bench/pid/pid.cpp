@@ -16,6 +16,7 @@ public:
         int32_t out = (Kp * error + Ki * integral + Kd * (error - last)) >> 10;
 
         last = error;
+
         return clamp<4000>(out);
     }
 
@@ -52,5 +53,6 @@ extern "C" uint32_t bench(uint32_t reps)
             sum = sum * 31 + static_cast<uint32_t>(motor.position);
         }
     }
+
     return sum;
 }

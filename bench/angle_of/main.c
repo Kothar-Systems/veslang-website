@@ -11,6 +11,7 @@ static uint32_t bits_of(float value)
     uint32_t bits;
 
     memcpy(&bits, &value, sizeof bits);
+
     return bits;
 }
 
@@ -29,6 +30,7 @@ int main(void)
         printf("%lu\n", (unsigned long)bits);
 #endif
     }
+
     fflush(stdout);
     _Exit(0);
 }

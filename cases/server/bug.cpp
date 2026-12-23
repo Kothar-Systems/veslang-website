@@ -9,6 +9,7 @@ static const std::array<char, 64> memory = {"\x20" "bird\npassword: tulip42"};
 std::string reply(std::span<const char> message, std::uint8_t claimed)
 {
     const auto part = message.first(claimed);
+
     return {part.begin(), part.end()};
 }
 

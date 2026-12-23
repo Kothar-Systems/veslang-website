@@ -10,6 +10,7 @@ int power_for(Command command, int power)
     case Command::Forward:
         return 200;
     }
+
     return power;
 }
 

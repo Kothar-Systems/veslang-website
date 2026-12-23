@@ -17,6 +17,7 @@ procedure Bug is
          Erases (Sector) := Erases (Sector) + 1;
          Used := 0;
       end if;
+
       Used := Used + Record_Bytes;
    end Save;
 begin
@@ -24,6 +25,7 @@ begin
       Total := Total + 1;
       Save (Total);
    end loop;
+
    Ada.Text_IO.Put_Line
      ("day" & Integer'Image (Total / 86_400) & ": the flash is worn out");
 end Bug;

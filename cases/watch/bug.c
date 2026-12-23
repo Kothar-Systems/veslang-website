@@ -8,15 +8,19 @@ static void light(int on)
 int read_pulse(int sample)
 {
     light(1);
+
     if (sample == 0) {
         return 0;
     }
+
     light(0);
+
     return sample;
 }
 
 int main(void)
 {
     read_pulse(0);
+
     return 0;
 }

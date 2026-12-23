@@ -26,11 +26,14 @@ int main(void)
 
     signal(SIGALRM, on_interrupt);
     setitimer(ITIMER_REAL, &beat, NULL);
+
     while (happened < 20000) {
         every_second();
     }
+
     signal(SIGALRM, SIG_IGN);
     every_second();
     printf("happened %u\ncounted  %u\n", happened, counted);
+
     return 0;
 }

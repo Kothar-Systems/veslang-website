@@ -10,5 +10,6 @@ bool ready(uint8_t flags)
 int main(void)
 {
     printf("ready: %s\n", ready(0x80) ? "yes" : "no");
+
     return 0;
 }

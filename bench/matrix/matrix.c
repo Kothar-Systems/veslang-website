@@ -15,6 +15,7 @@ static void multiply(void)
             for (uint8_t k = 0; k < N; k++) {
                 sum += (int64_t)a[i][k] * b[k][j];
             }
+
             c[i][j] = (int32_t)(sum >> 16);
         }
     }
@@ -30,8 +31,10 @@ uint32_t bench(uint32_t reps)
             b[i][j] = i == j ? 65536 : 0;
         }
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         multiply();
+
         for (uint8_t i = 0; i < N; i++) {
             for (uint8_t j = 0; j < N; j++) {
                 b[i][j] = c[i][j] + (i == j ? 65536 : 0);
@@ -39,5 +42,6 @@ uint32_t bench(uint32_t reps)
             }
         }
     }
+
     return sum;
 }

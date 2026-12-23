@@ -6,6 +6,7 @@ procedure Bug is
 begin
    loop
       Ticks := Ticks + 1;
+
       if Ticks mod 864_000_000 = 0 then
          Ada.Text_IO.Put_Line ("day" & Tick_Count'Image (Ticks / 8_640_000));
       end if;

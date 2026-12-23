@@ -24,8 +24,10 @@ static uint8_t encode(void)
             run++;
         }
     }
+
     coded[mark] = run;
     coded[to] = 0;
+
     return to;
 }
 
@@ -38,16 +40,19 @@ static uint8_t decode(void)
         uint8_t run = coded[from];
 
         from++;
+
         for (uint8_t i = 1; i < run; i++) {
             back[to] = coded[from];
             to++;
             from++;
         }
+
         if (coded[from] != 0) {
             back[to] = 0;
             to++;
         }
     }
+
     return to;
 }
 
@@ -59,11 +64,14 @@ uint32_t bench(uint32_t reps)
         for (uint8_t i = 0; i < N; i++) {
             data[i] = (uint8_t)((i * 37 + (sum & 0xFF)) & 0x1F);
         }
+
         sum = sum * 31 + encode();
         sum = sum * 31 + decode();
+
         for (uint8_t i = 0; i < N; i++) {
             sum += (uint8_t)(coded[i] ^ back[i]);
         }
     }
+
     return sum;
 }

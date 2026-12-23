@@ -20,5 +20,6 @@ int main(void)
 {
     apply(BRAKE);
     printf("power: %d\n", power);
+
     return 0;
 }

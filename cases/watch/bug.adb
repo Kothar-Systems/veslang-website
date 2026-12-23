@@ -29,6 +29,7 @@ procedure Bug is
       if Sample = 0 then
          return 0;
       end if;
+
       return Sample;
    end Read_Pulse;
 

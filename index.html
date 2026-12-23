@@ -130,9 +130,12 @@ Clementine’s own.</p>
 <div class="pair proof"><div class="tabs"><span class="tab">C</span><div class="pane open"><figure class="code"><pre tabindex="0" role="region" aria-label="C code"><code><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
 </span><span class="ln"><span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster on"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln hit" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="op">(</span>sensor <span class="op">&amp;</span> <span class="num">1</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="fn">puts</span><span class="op">(</span><span class="str">"thruster off"</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. We gave up waiting after 5 seconds:</b><pre><code><span class="tl">thruster on</span></code></pre></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="thruster" id="thruster-stop" checked><label for="thruster-stop">Ves</label><input type="radio" name="thruster" id="thruster-fix"><label for="thruster-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">type</span> <span class="type">Sensor</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
@@ -173,6 +176,7 @@ arrived, at 115,200 baud on a 168 MHz chip.</p>
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="op">!</span><span class="fn">transfer_done</span><span class="op">(</span><span class="type">DMA2_Stream5</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> last<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. The last byte arrives 933,000 cycles after this reads it.</b></div></figure></div></div><div class="tabs" role="group" aria-label="Ves"><input type="radio" name="chip" id="chip-stop" checked><label for="chip-stop">Ves</label><input type="radio" name="chip" id="chip-fix"><label for="chip-fix">The fix</label><div class="pane"><figure class="code stopped"><pre tabindex="0" role="region" aria-label="Ves code"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Receiver</span> <span class="op">{</span>
@@ -761,7 +765,7 @@ part and how we checked it, and you can <a target="_blank" rel="noopener" href="
 </main>
 <script src="web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="web/scripts/search_box.js?v=9881f47d" data-index="web/scripts/search_data.js?v=fa7cfc2e" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=9881f47d" data-index="web/scripts/search_data.js?v=51b9f4cf" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=e829f870" defer></script>
 <script src="web/scripts/webgl.js?v=74b4bfd2" defer></script>
 <script src="web/scripts/stars.js?v=abdde166" defer></script>

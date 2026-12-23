@@ -16,6 +16,7 @@ static uint32_t crc32(const uint8_t *p, uint16_t n)
         crc = (crc >> 4) ^ table[crc & 15];
         crc = (crc >> 4) ^ table[crc & 15];
     }
+
     return ~crc;
 }
 
@@ -26,9 +27,11 @@ uint32_t bench(uint32_t reps)
     for (uint16_t i = 0; i < 256; i++) {
         data[i] = (uint8_t)(i * 7 + 3);
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         data[0] = (uint8_t)crc;
         crc = crc32(data, 256);
     }
+
     return crc;
 }

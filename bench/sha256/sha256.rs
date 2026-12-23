@@ -45,9 +45,11 @@ fn compress(w: &mut [u32; 64]) -> [u32; 8] {
     }
 
     let mut out = [a, b, c, d, e, f, g, h];
+
     for (v, start) in out.iter_mut().zip(START) {
         *v = v.wrapping_add(start);
     }
+
     out
 }
 
@@ -63,6 +65,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
         w[15] = 256;
         digest = compress(&mut w);
     }
+
     digest[0]
 }
 

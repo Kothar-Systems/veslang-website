@@ -11,8 +11,10 @@ static uint16_t checksum(const uint8_t *p)
     for (uint8_t i = 0; i < 20; i += 2) {
         sum += ((uint32_t)p[i] << 8) | p[i + 1];
     }
+
     sum = (sum & 0xFFFF) + (sum >> 16);
     sum = (sum & 0xFFFF) + (sum >> 16);
+
     return (uint16_t)~sum;
 }
 
@@ -34,8 +36,10 @@ static uint8_t forward(uint8_t *p)
     if (p[0] != 0x45 || total < 20 || checksum(p) != 0 || p[8] < 2) {
         return 0;
     }
+
     p[8]--;
     seal(p);
+
     return 1;
 }
 
@@ -50,12 +54,14 @@ uint32_t bench(uint32_t reps)
             for (uint8_t j = 0; j < 20; j++) {
                 p[j] = (uint8_t)(j * 13 + i);
             }
+
             p[0] = 0x45;
             p[4] = (uint8_t)(sum >> 8);
             p[5] = (uint8_t)sum;
             p[8] = i == 5 ? 1 : 64;
             seal(p);
         }
+
         for (uint8_t i = 0; i < COUNT; i++) {
             uint8_t *p = packets[i];
 
@@ -63,5 +69,6 @@ uint32_t bench(uint32_t reps)
             sum += ((uint32_t)p[10] << 8) | p[11];
         }
     }
+
     return sum;
 }

@@ -21,6 +21,7 @@ void *memcpy(void *to, const void *from, size_t n)
     while (n--) {
         *t++ = *f++;
     }
+
     return to;
 }
 
@@ -32,9 +33,11 @@ void *memmove(void *to, const void *from, size_t n)
     if (t < f) {
         return memcpy(to, from, n);
     }
+
     while (n--) {
         t[n] = f[n];
     }
+
     return to;
 }
 
@@ -45,6 +48,7 @@ void *memset(void *to, int v, size_t n)
     while (n--) {
         *t++ = (uint8_t)v;
     }
+
     return to;
 }
 
@@ -71,9 +75,11 @@ static long call(long n, long a, long b, long c)
 {
 #if defined(__x86_64__)
     __asm__ volatile("syscall" : "+a"(n) : "D"(a), "S"(b), "d"(c) : "rcx", "r11", "memory");
+
     return n;
 #elif defined(__i386__)
     __asm__ volatile("int $0x80" : "+a"(n) : "b"(a), "c"(b), "d"(c) : "memory");
+
     return n;
 #elif defined(__aarch64__)
     register long x8 __asm__("x8") = n;
@@ -81,6 +87,7 @@ static long call(long n, long a, long b, long c)
     register long x1 __asm__("x1") = b;
     register long x2 __asm__("x2") = c;
     __asm__ volatile("svc 0" : "+r"(x0) : "r"(x8), "r"(x1), "r"(x2) : "memory");
+
     return x0;
 #elif defined(__arm__)
     register long r0 __asm__("r0") = a;
@@ -89,6 +96,7 @@ static long call(long n, long a, long b, long c)
     __asm__ volatile(
         "push {r7}\n mov r7, %3\n svc 0\n pop {r7}" : "+r"(r0) : "r"(r1), "r"(r2), "r"(n) : "memory"
     );
+
     return r0;
 #else
     register long a7 __asm__("a7") = n;
@@ -96,6 +104,7 @@ static long call(long n, long a, long b, long c)
     register long a1 __asm__("a1") = b;
     register long a2 __asm__("a2") = c;
     __asm__ volatile("ecall" : "+r"(a0) : "r"(a7), "r"(a1), "r"(a2) : "memory");
+
     return a0;
 #endif
 }
@@ -119,6 +128,7 @@ static void put(const char *text, uint8_t n)
 static void stop(void)
 {
     call(EXIT, 0, 0, 0);
+
     for (;;) {
     }
 }
@@ -171,6 +181,7 @@ static void stop(void)
 static void put(const char *text, uint8_t n)
 {
     SETUP();
+
     for (uint8_t i = 0; i < n; i++) {
         PUT(text[i]);
     }
@@ -197,6 +208,7 @@ static void show(uint32_t v)
         uint8_t digit = (uint8_t)(v >> (28 - i * 4)) & 15;
         line[i] = (char)(digit < 10 ? digit + '0' : digit + 'A' - 10);
     }
+
     line[8] = '\n';
     put(line, 9);
 }
@@ -247,6 +259,7 @@ __attribute__((used)) void run(void)
     for (uint8_t *to = data_start; to < data_end; to++) {
         *to = *from++;
     }
+
     for (uint8_t *to = bss_start; to < bss_end; to++) {
         *to = 0;
     }

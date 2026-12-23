@@ -39,16 +39,20 @@ impl Aes128 {
         let mut rcon = 1;
 
         keys[..16].copy_from_slice(&key);
+
         for i in (16..176).step_by(4) {
             let mut t = [keys[i - 4], keys[i - 3], keys[i - 2], keys[i - 1]];
+
             if i % 16 == 0 {
                 t = [sub(t[1]) ^ rcon, sub(t[2]), sub(t[3]), sub(t[0])];
                 rcon = twice(rcon);
             }
+
             for (j, byte) in t.into_iter().enumerate() {
                 keys[i + j] = keys[i + j - 16] ^ byte;
             }
         }
+
         Self { keys }
     }
 
@@ -60,11 +64,13 @@ impl Aes128 {
 
     fn encrypt(&self, state: &mut [u8; 16]) {
         self.add_key(state, 0);
+
         for round in 1..10 {
             shift_and_substitute(state);
             mix_columns(state);
             self.add_key(state, round);
         }
+
         shift_and_substitute(state);
         self.add_key(state, 10);
     }
@@ -72,6 +78,7 @@ impl Aes128 {
 
 fn shift_and_substitute(state: &mut [u8; 16]) {
     let from = *state;
+
     for (i, byte) in state.iter_mut().enumerate() {
         *byte = sub(from[i * 5 % 16]);
     }
@@ -81,6 +88,7 @@ fn mix_columns(state: &mut [u8; 16]) {
     for column in state.chunks_exact_mut(4) {
         let s = [column[0], column[1], column[2], column[3]];
         let all = s[0] ^ s[1] ^ s[2] ^ s[3];
+
         for (i, byte) in column.iter_mut().enumerate() {
             *byte = s[i] ^ all ^ twice(s[i] ^ s[(i + 1) % 4]);
         }
@@ -95,6 +103,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
     for _ in 0..reps {
         aes.encrypt(&mut state);
     }
+
     u32::from_be_bytes([state[0], state[1], state[2], state[3]])
 }
 

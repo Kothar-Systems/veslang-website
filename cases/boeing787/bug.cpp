@@ -15,5 +15,6 @@ int main()
     for (std::uint32_t call = 0; call < calls; ++call) {
         every_10ms();
     }
+
     std::cout << "day " << calls / 8640000 << ": ticks is " << ticks << '\n';
 }

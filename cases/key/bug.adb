@@ -9,10 +9,12 @@ procedure Bug is
    begin
       for Place in Guess'Range loop
          Steps := Steps + 1;
+
          if Guess (Place) /= Key (Place) then
             return False;
          end if;
       end loop;
+
       return True;
    end Opens;
 

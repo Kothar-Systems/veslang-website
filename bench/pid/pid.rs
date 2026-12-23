@@ -38,11 +38,13 @@ pub extern "C" fn bench(reps: u32) -> u32 {
 
     for r in 0..reps {
         let target = if r % 2 == 0 { 8000 } else { -8000 };
+
         for _ in 0..100 {
             motor.run(pid.drive(target - motor.position));
             sum = sum.wrapping_mul(31).wrapping_add(motor.position as u32);
         }
     }
+
     sum
 }
 

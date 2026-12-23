@@ -16,9 +16,11 @@ package body Matrix is
       for I in Index loop
          for J in Index loop
             Sum := 0;
+
             for K in Index loop
                Sum := Sum + Int64 (A (I, K)) * Int64 (B (K, J));
             end loop;
+
             C (I, J) := Fixed (Shift_Right_Arithmetic (Sum, 16));
          end loop;
       end loop;
@@ -33,8 +35,10 @@ package body Matrix is
             B (I, J) := (if I = J then One else 0);
          end loop;
       end loop;
+
       for R in 1 .. Reps loop
          Multiply;
+
          for I in Index loop
             for J in Index loop
                B (I, J) := C (I, J) + (if I = J then One else 0);
@@ -42,6 +46,7 @@ package body Matrix is
             end loop;
          end loop;
       end loop;
+
       return Sum;
    end Bench;
 

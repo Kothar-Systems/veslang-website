@@ -42,6 +42,7 @@ static uint64_t home, since;
 static void on_insn(unsigned int cpu, void *data)
 {
     uint64_t at = (uint64_t)(uintptr_t)data;
+
     if (cpu || done)
         return;
     if (at + 16 < home || at > home + 16) {
@@ -50,13 +51,16 @@ static void on_insn(unsigned int cpu, void *data)
     } else if (count - since > 20000) {
         count = since;
         report();
+
         return;
     }
+
     count++;
 }
 static void on_tb(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
 {
     size_t n = qemu_plugin_tb_n_insns(tb);
+
     for (size_t i = 0; i < n; i++) {
         struct qemu_plugin_insn *insn = qemu_plugin_tb_get_insn(tb, i);
         void *at = (void *)(uintptr_t)qemu_plugin_insn_vaddr(insn);
@@ -72,7 +76,9 @@ int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_t *info, int argc, 
         if (!strncmp(argv[i], "out=", 4))
             path = strdup(argv[i] + 4);
     }
+
     qemu_plugin_register_vcpu_tb_trans_cb(id, on_tb);
     qemu_plugin_register_atexit_cb(id, on_exit_cb, NULL);
+
     return 0;
 }

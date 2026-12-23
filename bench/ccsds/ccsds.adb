@@ -11,6 +11,7 @@ package body Ccsds is
    begin
       for I in 0 .. Count - 1 loop
          Crc := Crc xor Shift_Left (Unsigned_16 (Packet (I)), 8);
+
          for K in 1 .. 8 loop
             if (Crc and 16#8000#) /= 0 then
                Crc := Shift_Left (Crc, 1) xor 16#1021#;
@@ -19,6 +20,7 @@ package body Ccsds is
             end if;
          end loop;
       end loop;
+
       return Crc;
    end Crc16;
 
@@ -36,9 +38,11 @@ package body Ccsds is
       Put (0, 16#0800# or Apid);
       Put (2, 16#C000# or (Sequence and 16#3FFF#));
       Put (4, Payload + 1);
+
       for I in Unsigned_8 range 0 .. Payload - 1 loop
          Packet (6 + I) := I * 5 + Seed;
       end loop;
+
       Put (Size - 2, Crc16 (Size - 2));
    end Build;
 
@@ -59,6 +63,7 @@ package body Ccsds is
          Sum := Sum * 31 + Unsigned_32 (Accepted (Sequence));
          Sequence := Sequence + 1;
       end loop;
+
       return Sum;
    end Bench;
 

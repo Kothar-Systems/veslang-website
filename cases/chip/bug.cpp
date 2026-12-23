@@ -13,5 +13,6 @@ std::uint8_t receive()
 
     while (!stream_done) {
     }
+
     return last;
 }

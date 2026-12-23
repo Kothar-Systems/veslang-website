@@ -20,6 +20,7 @@ package body Cordic is
       for I in Angles'Range loop
          Dx := Shift_Right_Arithmetic (Y, I);
          Dy := Shift_Right_Arithmetic (X, I);
+
          if Angle >= 0 then
             X := X - Dx;
             Y := Y + Dy;
@@ -30,6 +31,7 @@ package body Cordic is
             Angle := Angle + Angles (I);
          end if;
       end loop;
+
       return Y;
    end Sine;
 
@@ -39,11 +41,13 @@ package body Cordic is
    begin
       for R in 1 .. Reps loop
          Angle := -400_000_000 + Int32 (Sum and 16#FFFF#);
+
          for I in 1 .. 16 loop
             Sum := Sum * 31 + Unsigned_32'Mod (Sine (Angle));
             Angle := Angle + 50_000_000;
          end loop;
       end loop;
+
       return Sum;
    end Bench;
 

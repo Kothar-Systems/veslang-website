@@ -8,6 +8,7 @@ bool opens(std::string_view guess, std::string_view key)
 {
     return std::ranges::equal(guess, key, [](char one, char two) {
         ++steps;
+
         return one == two;
     });
 }

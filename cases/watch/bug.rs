@@ -15,9 +15,11 @@ impl Drop for Light {
 
 fn read_pulse(sample: u8) -> u8 {
     let _light = Light::on();
+
     if sample == 0 {
         return 0;
     }
+
     sample
 }
 

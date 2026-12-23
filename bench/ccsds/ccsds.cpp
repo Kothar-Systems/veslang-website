@@ -5,6 +5,7 @@ public:
     void add(uint8_t byte)
     {
         crc ^= static_cast<uint16_t>(byte << 8);
+
         for (uint8_t k = 0; k < 8; k++) {
             uint16_t twice = static_cast<uint16_t>(crc << 1);
             crc = crc & 0x8000 ? twice ^ 0x1021 : twice;
@@ -56,6 +57,7 @@ private:
         for (uint8_t i = 0; i < n; i++) {
             sum.add(bytes[i]);
         }
+
         return sum.value();
     }
 
@@ -81,8 +83,10 @@ extern "C" uint32_t bench(uint32_t reps)
         for (uint8_t i = 0; i < 48; i++) {
             packet.payload(i) = static_cast<uint8_t>(i * 5 + sum);
         }
+
         packet.seal(0x123, static_cast<uint16_t>(r));
         sum = sum * 31 + packet.accept(0x123, static_cast<uint16_t>(r));
     }
+
     return sum;
 }

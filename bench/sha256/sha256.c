@@ -33,9 +33,11 @@ static void compress(uint32_t h[8])
         uint32_t s1 = rotr(b, 17) ^ rotr(b, 19) ^ (b >> 10);
         w[i] = w[i - 16] + s0 + w[i - 7] + s1;
     }
+
     for (uint8_t i = 0; i < 8; i++) {
         v[i] = h[i];
     }
+
     for (uint8_t i = 0; i < 64; i++) {
         uint32_t s1 = rotr(v[4], 6) ^ rotr(v[4], 11) ^ rotr(v[4], 25);
         uint32_t ch = (v[4] & v[5]) ^ (~v[4] & v[6]);
@@ -51,6 +53,7 @@ static void compress(uint32_t h[8])
         v[1] = v[0];
         v[0] = t1 + s0 + maj;
     }
+
     for (uint8_t i = 0; i < 8; i++) {
         h[i] += v[i];
     }
@@ -66,9 +69,11 @@ uint32_t bench(uint32_t reps)
             w[i + 8] = 0;
             digest[i] = start[i];
         }
+
         w[8] = 0x80000000;
         w[15] = 256;
         compress(digest);
     }
+
     return digest[0];
 }

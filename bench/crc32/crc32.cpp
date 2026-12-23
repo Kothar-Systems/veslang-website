@@ -11,6 +11,7 @@ struct Table {
             for (int k = 0; k < 4; k++) {
                 v = v & 1 ? v >> 1 ^ 0xEDB88320 : v >> 1;
             }
+
             entry[i] = v;
         }
     }
@@ -28,6 +29,7 @@ static uint32_t crc32(const uint8_t (&data)[N])
         crc = crc >> 4 ^ table.entry[crc & 15];
         crc = crc >> 4 ^ table.entry[crc & 15];
     }
+
     return ~crc;
 }
 
@@ -42,9 +44,11 @@ extern "C" uint32_t bench(uint32_t reps)
         byte = next;
         next += 7;
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         data[0] = static_cast<uint8_t>(crc);
         crc = crc32(data);
     }
+
     return crc;
 }

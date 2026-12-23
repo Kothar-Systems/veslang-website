@@ -15,9 +15,11 @@ static int16_t saturate(int32_t v)
     if (v > 32767) {
         return 32767;
     }
+
     if (v < -32768) {
         return -32768;
     }
+
     return (int16_t)v;
 }
 
@@ -29,6 +31,7 @@ static void filter(void)
         for (uint8_t t = 0; t < TAPS; t++) {
             sum += (int32_t)taps[t] * in[n + t];
         }
+
         out[n] = saturate(sum >> 15);
     }
 }
@@ -42,12 +45,16 @@ uint32_t bench(uint32_t reps)
         seed = seed * 1103515245 + 12345;
         in[i] = (int16_t)((int32_t)(seed >> 16 & 0x7FFF) - 16384);
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         filter();
+
         for (uint8_t i = 0; i < SAMPLES; i++) {
             sum = sum * 31 + (uint16_t)out[i];
         }
+
         in[r % SAMPLES] = out[(r + 7) % SAMPLES];
     }
+
     return sum;
 }

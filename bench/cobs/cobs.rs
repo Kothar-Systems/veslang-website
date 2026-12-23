@@ -18,8 +18,10 @@ fn encode(data: &[u8; N], coded: &mut [u8; N + 2]) -> usize {
             coded[to] = byte;
             run += 1;
         }
+
         to += 1;
     }
+
     coded[mark] = run;
     coded[to] = 0;
     to
@@ -35,11 +37,13 @@ fn decode(coded: &[u8; N + 2], back: &mut [u8; N]) -> usize {
         back[to..to + run].copy_from_slice(&coded[from..from + run]);
         from += run;
         to += run;
+
         if coded[from] != 0 {
             back[to] = 0;
             to += 1;
         }
     }
+
     to
 }
 
@@ -54,12 +58,15 @@ pub extern "C" fn bench(reps: u32) -> u32 {
         for (i, byte) in data.iter_mut().enumerate() {
             *byte = (i as u8).wrapping_mul(37).wrapping_add(sum as u8) & 0x1F;
         }
+
         sum = sum.wrapping_mul(31).wrapping_add(encode(&data, &mut coded) as u32);
         sum = sum.wrapping_mul(31).wrapping_add(decode(&coded, &mut back) as u32);
+
         for (a, b) in coded.iter().zip(&back) {
             sum = sum.wrapping_add(u32::from(a ^ b));
         }
     }
+
     sum
 }
 

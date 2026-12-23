@@ -35,6 +35,7 @@ public:
         for (uint8_t i = 0; i < 16; i++) {
             keys[i] = from[i];
         }
+
         for (uint8_t i = 16; i < 176; i += 4) {
             uint8_t t[4] = { keys[i - 4], keys[i - 3], keys[i - 2], keys[i - 1] };
 
@@ -46,6 +47,7 @@ public:
                 t[3] = sbox[first];
                 rcon = twice(rcon);
             }
+
             for (uint8_t j = 0; j < 4; j++) {
                 keys[i + j] = keys[i + j - 16] ^ t[j];
             }
@@ -55,11 +57,13 @@ public:
     void encrypt()
     {
         add_key(0);
+
         for (uint8_t round = 1; round < 10; round++) {
             shift_and_substitute();
             mix_columns();
             add_key(round);
         }
+
         shift_and_substitute();
         add_key(10);
     }
@@ -83,6 +87,7 @@ private:
         for (uint8_t i = 0; i < 16; i++) {
             t[i] = sbox[state[i * 5 % 16]];
         }
+
         for (uint8_t i = 0; i < 16; i++) {
             state[i] = t[i];
         }
@@ -113,7 +118,9 @@ extern "C" uint32_t bench(uint32_t reps)
         key[i] = i;
         aes.state[i] = static_cast<uint8_t>(i * 17);
     }
+
     aes.key(key);
+
     for (uint32_t r = 0; r < reps; r++) {
         aes.encrypt();
     }
@@ -123,5 +130,6 @@ extern "C" uint32_t bench(uint32_t reps)
     for (uint8_t i = 0; i < 4; i++) {
         out = out << 8 | aes.state[i];
     }
+
     return out;
 }

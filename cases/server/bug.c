@@ -18,5 +18,6 @@ int main(void)
 
     reply(memory, out);
     puts((const char *)out);
+
     return 0;
 }

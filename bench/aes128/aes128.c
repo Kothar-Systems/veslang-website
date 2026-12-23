@@ -34,12 +34,14 @@ static void expand(void)
     for (uint8_t i = 0; i < 16; i++) {
         round_keys[i] = i;
     }
+
     for (uint8_t i = 16; i < 176; i += 4) {
         uint8_t t[4];
 
         for (uint8_t j = 0; j < 4; j++) {
             t[j] = round_keys[i - 4 + j];
         }
+
         if (i % 16 == 0) {
             uint8_t first = t[0];
             t[0] = sbox[t[1]] ^ rcon;
@@ -48,6 +50,7 @@ static void expand(void)
             t[3] = sbox[first];
             rcon = twice(rcon);
         }
+
         for (uint8_t j = 0; j < 4; j++) {
             round_keys[i + j] = round_keys[i - 16 + j] ^ t[j];
         }
@@ -68,6 +71,7 @@ static void shift_and_substitute(void)
     for (uint8_t i = 0; i < 16; i++) {
         t[i] = sbox[state[(i * 5) % 16]];
     }
+
     for (uint8_t i = 0; i < 16; i++) {
         state[i] = t[i];
     }
@@ -91,11 +95,13 @@ static void mix_columns(void)
 static void encrypt(void)
 {
     add_key(0);
+
     for (uint8_t round = 1; round < 10; round++) {
         shift_and_substitute();
         mix_columns();
         add_key(round);
     }
+
     shift_and_substitute();
     add_key(10);
 }
@@ -103,12 +109,15 @@ static void encrypt(void)
 uint32_t bench(uint32_t reps)
 {
     expand();
+
     for (uint8_t i = 0; i < 16; i++) {
         state[i] = (uint8_t)(i * 17);
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         encrypt();
     }
+
     return ((uint32_t)state[0] << 24) | ((uint32_t)state[1] << 16) | ((uint32_t)state[2] << 8)
         | state[3];
 }

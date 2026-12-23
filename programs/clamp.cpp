@@ -1,9 +1,9 @@
 #include <cstdint>
 
 template <typename T>
-constexpr T clamp(T v, T limit)
+constexpr T clamp(T value, T limit)
 {
-    return v > limit ? limit : v < -limit ? -limit : v;
+    return value > limit ? limit : value < -limit ? -limit : value;
 }
 
 template int32_t clamp(int32_t, int32_t);

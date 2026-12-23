@@ -8,9 +8,11 @@ std::size_t skip(std::string_view text, std::size_t at)
     if (text[at++] != '[') {
         return at;
     }
+
     while (at < text.size() && text[at] != ']') {
         at = skip(text, at);
     }
+
     return at < text.size() ? at + 1 : at;
 }
 

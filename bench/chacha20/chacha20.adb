@@ -26,6 +26,7 @@ package body Chacha20 is
    begin
       for R in 1 .. Reps loop
          X := Input;
+
          for Double_Round in 1 .. 10 loop
             Quarter (X (0), X (4), X (8), X (12));
             Quarter (X (1), X (5), X (9), X (13));
@@ -36,13 +37,16 @@ package body Chacha20 is
             Quarter (X (2), X (7), X (8), X (13));
             Quarter (X (3), X (4), X (9), X (14));
          end loop;
+
          for I in X'Range loop
             X (I) := X (I) + Input (I);
          end loop;
+
          for I in Unsigned_8 range 0 .. 7 loop
             Input (I + 4) := X (I);
          end loop;
       end loop;
+
       return X (0);
    end Bench;
 

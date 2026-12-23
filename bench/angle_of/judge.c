@@ -15,6 +15,7 @@ int main(void)
     mpfr_t one, two, angle;
 
     mpfr_inits2(24, one, two, angle, (mpfr_ptr)0);
+
     while (scanf("%lu", &given) == 1) {
         float up = next_number(&state);
         float across = next_number(&state);
@@ -30,6 +31,8 @@ int main(void)
         wrong_here += here != right;
         lines++;
     }
+
     printf("%ld %ld %ld\n", lines, wrong, wrong_here);
+
     return 0;
 }

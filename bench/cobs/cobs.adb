@@ -20,10 +20,13 @@ package body Cobs is
             Coded (To) := Byte;
             Run := Run + 1;
          end if;
+
          To := To + 1;
       end loop;
+
       Coded (Mark) := Run;
       Coded (To) := 0;
+
       return To;
    end Encode;
 
@@ -35,16 +38,19 @@ package body Cobs is
       while Coded (From) /= 0 loop
          Run := Coded (From);
          From := From + 1;
+
          for I in 2 .. Run loop
             Decoded (To) := Coded (From);
             To := To + 1;
             From := From + 1;
          end loop;
+
          if Coded (From) /= 0 then
             Decoded (To) := 0;
             To := To + 1;
          end if;
       end loop;
+
       return To;
    end Decode;
 
@@ -54,15 +60,19 @@ package body Cobs is
    begin
       for R in 1 .. Reps loop
          First := Unsigned_8 (Sum and 16#FF#);
+
          for I in Data'Range loop
             Data (I) := (I * 37 + First) and 16#1F#;
          end loop;
+
          Sum := Sum * 31 + Unsigned_32 (Encode);
          Sum := Sum * 31 + Unsigned_32 (Decode);
+
          for I in Data'Range loop
             Sum := Sum + Unsigned_32 (Coded (I) xor Decoded (I));
          end loop;
       end loop;
+
       return Sum;
    end Bench;
 

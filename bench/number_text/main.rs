@@ -37,24 +37,31 @@ const fn runs(job: u8) -> bool {
 
 fn call(at: usize, text: &mut Text) -> u64 {
     let mut found = 0;
+
     if runs(1) {
         let _ = write!(text, "{:e}", f32::from_bits(SINGLES[at]));
     }
+
     if runs(2) {
         let _ = write!(text, "{:e}", f64::from_bits(DOUBLES[at]));
     }
+
     if runs(3) {
         let _ = write!(text, "{}", WHOLES[at]);
     }
+
     if runs(4) {
         found += SINGLE_TEXTS[at].parse::<f32>().map_or(0, |x| x.to_bits() as u64);
     }
+
     if runs(5) {
         found += DOUBLE_TEXTS[at].parse::<f64>().map_or(0, |x| x.to_bits());
     }
+
     if runs(6) {
         found += WHOLE_TEXTS[at].parse::<u64>().unwrap_or(0);
     }
+
     found
 }
 
@@ -64,20 +71,25 @@ pub extern "C" fn _start() -> ! {
         let mut text = Text { bytes: [0; 64], used: 0 };
         let found = black_box(call(black_box(at), &mut text));
         black_box(&text);
+
         if SHOW {
             if JOB > 3 {
                 let _ = write!(text, "{}", found);
             }
+
             let _ = text.write_str("\n");
             system(4, 1, text.bytes.as_ptr() as usize, text.used);
         }
     }
+
     system(1, 0, 0, 0);
+
     loop {}
 }
 
 #[panic_handler]
 fn stop(_: &core::panic::PanicInfo) -> ! {
     system(1, 1, 0, 0);
+
     loop {}
 }

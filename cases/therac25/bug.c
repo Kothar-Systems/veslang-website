@@ -6,6 +6,7 @@ static uint8_t class3;
 static int position_is_checked(void)
 {
     class3++;
+
     return class3 != 0;
 }
 
@@ -16,5 +17,6 @@ int main(void)
             printf("pass %d: check skipped\n", pass);
         }
     }
+
     return 0;
 }

@@ -45,10 +45,12 @@ package body Aes128 is
       for I in Unsigned_8 range 0 .. 15 loop
          Keys (I) := I;
       end loop;
+
       while Place < 176 loop
          for J in T'Range loop
             T (J) := Keys (Place - 4 + J);
          end loop;
+
          if Place mod 16 = 0 then
             First := T (0);
             T (0) := Sbox (T (1)) xor Rcon;
@@ -57,9 +59,11 @@ package body Aes128 is
             T (3) := Sbox (First);
             Rcon := Twice (Rcon);
          end if;
+
          for J in T'Range loop
             Keys (Place + J) := Keys (Place + J - 16) xor T (J);
          end loop;
+
          Place := Place + 4;
       end loop;
    end Expand;
@@ -100,11 +104,13 @@ package body Aes128 is
    procedure Encrypt is
    begin
       Add_Key (0);
+
       for Round in Unsigned_8 range 1 .. 9 loop
          Shift_And_Substitute;
          Mix_Columns;
          Add_Key (Round);
       end loop;
+
       Shift_And_Substitute;
       Add_Key (10);
    end Encrypt;
@@ -113,15 +119,19 @@ package body Aes128 is
       Result : Unsigned_32 := 0;
    begin
       Expand;
+
       for I in State'Range loop
          State (I) := I * 17;
       end loop;
+
       for R in 1 .. Reps loop
          Encrypt;
       end loop;
+
       for I in Unsigned_8 range 0 .. 3 loop
          Result := Shift_Left (Result, 8) or Unsigned_32 (State (I));
       end loop;
+
       return Result;
    end Bench;
 

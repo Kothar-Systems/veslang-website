@@ -15,6 +15,7 @@ impl Flash {
             self.erases[self.sector] += 1;
             self.used = 0;
         }
+
         self.used += RECORD_BYTES;
     }
 
@@ -26,9 +27,11 @@ impl Flash {
 fn main() {
     let mut flash = Flash::default();
     let mut total = 0;
+
     while !flash.is_worn() {
         total += 1;
         flash.save(total);
     }
+
     println!("day {}: the flash is worn out", total / 86_400);
 }

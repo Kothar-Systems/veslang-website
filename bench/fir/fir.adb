@@ -17,9 +17,11 @@ package body Fir is
    begin
       for N in Output'Range loop
          Sum := 2 ** 14;
+
          for T in Taps'Range loop
             Sum := Sum + Int32 (Taps (T)) * Int32 (Input (N + T));
          end loop;
+
          Sum := Shift_Right_Arithmetic (Sum, 15);
          Output (N) := Int16 (Int32'Max (-32768, Int32'Min (32767, Sum)));
       end loop;
@@ -33,13 +35,17 @@ package body Fir is
          Seed := Seed * 1_103_515_245 + 12_345;
          S := Int16 (Int32 (Shift_Right (Seed, 16) and 16#7FFF#) - 16_384);
       end loop;
+
       for R in 1 .. Reps loop
          Filter;
+
          for V of Output loop
             Sum := Sum * 31 + Unsigned_32 (Unsigned_16'Mod (V));
          end loop;
+
          Input (Unsigned_8 ((R - 1) mod 64)) := Output (Unsigned_8 ((R + 6) mod 64));
       end loop;
+
       return Sum;
    end Bench;
 

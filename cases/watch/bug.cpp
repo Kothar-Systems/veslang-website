@@ -15,6 +15,7 @@ int read_pulse(int sample)
     if (sample == 0) {
         return 0;
     }
+
     return sample;
 }
 

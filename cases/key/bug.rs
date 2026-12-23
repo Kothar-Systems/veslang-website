@@ -7,6 +7,7 @@ fn opens(guess: &str, key: &str, steps: &mut u32) -> bool {
 
 fn main() {
     let key = std::env::args().nth(1).unwrap_or("tulip42".into());
+
     for guess in ["aaaaaaa", "taaaaaa", "tulaaaa"] {
         let mut steps = 0;
         opens(guess, &key, &mut steps);

@@ -28,9 +28,11 @@ impl Ipv4 {
 
     fn forward(&mut self) -> bool {
         let ttl = self.0[8];
+
         if self.0[0] != 0x45 || self.get16(2) < 20 || self.checksum() != 0 || ttl < 2 {
             return false;
         }
+
         self.0[8] = ttl - 1;
         self.seal();
         true
@@ -47,16 +49,19 @@ pub extern "C" fn bench(reps: u32) -> u32 {
             for (j, byte) in p.0.iter_mut().enumerate() {
                 *byte = (j * 13 + i) as u8;
             }
+
             p.0[0] = 0x45;
             p.put16(4, sum as u16);
             p.0[8] = if i == 5 { 1 } else { 64 };
             p.seal();
         }
+
         for p in &mut packets {
             sum = sum.wrapping_mul(31).wrapping_add(u32::from(p.forward()));
             sum = sum.wrapping_add(u32::from(p.get16(10)));
         }
     }
+
     sum
 }
 

@@ -9,5 +9,6 @@ static float next_number(uint64_t *state)
     *state = *state * 6364136223846793005u + 1442695040888963407u;
     bits = 0x3C000000 + ((uint32_t)(*state >> 32) & 0x07FFFFFF);
     memcpy(&value, &bits, sizeof value);
+
     return *state >> 63 ? -value : value;
 }

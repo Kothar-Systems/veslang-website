@@ -19,5 +19,6 @@ int main(void)
     add_firing(&file);
     printf("counted  %.1f\n", total);
     printf("happened %.1f\n", file.impulse * 4.448);
+
     return 0;
 }

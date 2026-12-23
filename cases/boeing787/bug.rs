@@ -11,8 +11,10 @@ impl Generator {
 fn main() {
     let calls: u32 = 1 << 31;
     let mut generator = Generator { ticks: 0 };
+
     for _ in 0..calls {
         generator.every_10ms();
     }
+
     println!("day {}: ticks is {}", calls / 8_640_000, generator.ticks);
 }

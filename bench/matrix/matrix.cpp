@@ -27,6 +27,7 @@ struct Matrix {
                 for (uint8_t k = 0; k < N; k++) {
                     sum += static_cast<int64_t>(a.at[i][k].raw) * b.at[k][j].raw;
                 }
+
                 at[i][j] = { static_cast<int32_t>(sum >> 16) };
             }
         }
@@ -47,8 +48,10 @@ extern "C" uint32_t bench(uint32_t reps)
             b.at[i][j] = Fixed::whole(i == j);
         }
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         c.product(a, b);
+
         for (uint8_t i = 0; i < 6; i++) {
             for (uint8_t j = 0; j < 6; j++) {
                 b.at[i][j] = c.at[i][j] + Fixed::whole(i == j);
@@ -56,5 +59,6 @@ extern "C" uint32_t bench(uint32_t reps)
             }
         }
     }
+
     return sum;
 }

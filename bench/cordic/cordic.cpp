@@ -28,8 +28,10 @@ static Vector rotate(int32_t angle)
             v = { v.x + d.x, v.y - d.y };
             angle += step;
         }
+
         i++;
     }
+
     return v;
 }
 
@@ -45,5 +47,6 @@ extern "C" uint32_t bench(uint32_t reps)
             angle += 50000000;
         }
     }
+
     return sum;
 }

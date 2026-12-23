@@ -11,10 +11,12 @@ fn crc16(data: &[u8]) -> u16 {
 
     for &byte in data {
         crc ^= u16::from(byte) << 8;
+
         for _ in 0..8 {
             crc = if crc & 0x8000 != 0 { crc << 1 ^ 0x1021 } else { crc << 1 };
         }
     }
+
     crc
 }
 
@@ -33,9 +35,11 @@ impl SpacePacket {
         self.put(0, 0x0800 | APID);
         self.put(2, 0xC000 | sequence & 0x3FFF);
         self.put(4, PAYLOAD as u16 + 1);
+
         for (i, byte) in self.0[6..6 + PAYLOAD].iter_mut().enumerate() {
             *byte = (i as u8 * 5).wrapping_add(seed);
         }
+
         self.put(6 + PAYLOAD, crc16(&self.0[..6 + PAYLOAD]));
     }
 
@@ -59,6 +63,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
         let crc = packet.accept(r as u16).unwrap_or(0);
         sum = sum.wrapping_mul(31).wrapping_add(u32::from(crc));
     }
+
     sum
 }
 

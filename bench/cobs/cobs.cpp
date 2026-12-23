@@ -47,8 +47,10 @@ static uint8_t encode()
             run++;
         }
     }
+
     *mark = run;
     out.put(0);
+
     return static_cast<uint8_t>(out.size() - 1);
 }
 
@@ -61,10 +63,12 @@ static uint8_t decode()
         while (--run) {
             out.put(*from++);
         }
+
         if (*from != 0) {
             out.put(0);
         }
     }
+
     return out.size();
 }
 
@@ -79,11 +83,14 @@ extern "C" uint32_t bench(uint32_t reps)
             byte = next & 0x1F;
             next += 37;
         }
+
         sum = sum * 31 + encode();
         sum = sum * 31 + decode();
+
         for (uint8_t i = 0; i < 128; i++) {
             sum += static_cast<uint8_t>(coded[i] ^ back[i]);
         }
     }
+
     return sum;
 }

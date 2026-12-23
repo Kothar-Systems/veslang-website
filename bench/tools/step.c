@@ -20,17 +20,23 @@ int main(int argc, char **argv)
         execv(argv[1], argv + 1);
         _exit(127);
     }
+
     waitpid(child, &status, 0);
+
     while (WIFSTOPPED(status)) {
         long at = ptrace(PTRACE_PEEKUSER, child, offsetof(struct user_regs_struct, rip), 0);
 
         count += at != before;
         before = at;
+
         if (ptrace(PTRACE_SINGLESTEP, child, 0, 0) < 0) {
             break;
         }
+
         waitpid(child, &status, 0);
     }
+
     fprintf(stderr, "%llu\n", count);
+
     return argc < 2;
 }

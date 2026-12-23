@@ -26,6 +26,7 @@ static void filter(
         for (int16_t weight : weights) {
             sum += static_cast<int32_t>(weight) * *sample++;
         }
+
         to = saturate<int16_t, -32768, 32767>(sum >> 15);
     }
 }
@@ -42,12 +43,16 @@ extern "C" uint32_t bench(uint32_t reps)
         seed = seed * 1103515245 + 12345;
         sample = static_cast<int16_t>(static_cast<int32_t>(seed >> 16 & 0x7FFF) - 16384);
     }
+
     for (uint32_t r = 0; r < reps; r++) {
         filter<16, 64>(taps, in, out);
+
         for (int16_t v : out) {
             sum = sum * 31 + static_cast<uint16_t>(v);
         }
+
         in[r % 64] = out[(r + 7) % 64];
     }
+
     return sum;
 }

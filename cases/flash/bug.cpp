@@ -11,6 +11,7 @@ public:
             ++erases[sector];
             used = 0;
         }
+
         used += record_bytes;
     }
 
@@ -26,9 +27,11 @@ int main()
 {
     Flash flash;
     std::uint32_t total = 0;
+
     while (!flash.is_worn()) {
         ++total;
         flash.save(total);
     }
+
     std::cout << "day " << total / 86400 << ": the flash is worn out" << std::endl;
 }

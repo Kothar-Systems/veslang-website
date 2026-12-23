@@ -17,5 +17,6 @@ int main(void)
     run_motor();
     lamp_off();
     printf("motor pin: %d\n", pin);
+
     return 0;
 }

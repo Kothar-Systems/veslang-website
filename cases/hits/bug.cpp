@@ -19,9 +19,11 @@ int main()
 
     std::signal(SIGALRM, on_interrupt);
     setitimer(ITIMER_REAL, &beat, nullptr);
+
     while (happened < 20000) {
         counted += hits;
         hits = 0;
     }
+
     std::cout << "happened " << happened << "\ncounted  " << counted << '\n';
 }

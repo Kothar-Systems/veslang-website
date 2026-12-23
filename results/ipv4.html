@@ -159,8 +159,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> i <span class="op">+</span><span class="op">=</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span>i<span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span>i <span class="op">+</span> <span class="num">1</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="op">(</span><span class="type">uint16_t</span><span class="op">)</span><span class="op">~</span>sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -182,8 +184,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="kw">if</span> <span class="op">(</span>p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span>p<span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="num">0</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    p<span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">-</span><span class="op">-</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -198,12 +202,14 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                p<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span><span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">5</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="type">uint8_t</span><span class="op">)</span>sum<span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="fn">seal</span><span class="op">(</span>p<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="type">COUNT</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="type">uint8_t</span> <span class="op">*</span>p <span class="op">=</span> packets<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
 </span><span class="ln">
@@ -211,9 +217,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> <span class="op">(</span><span class="op">(</span><span class="type">uint32_t</span><span class="op">)</span>p<span class="op">[</span><span class="num">10</span><span class="op">]</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">8</span><span class="op">)</span> <span class="op">|</span> p<span class="op">[</span><span class="num">11</span><span class="op">]</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 67 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 74 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">class</span> <span class="type">Net16</span> <span class="op">{</span>
 </span><span class="ln"><span class="kw">public</span><span class="op">:</span>
@@ -226,6 +233,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 4">    <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        high <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">8</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        low <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>v<span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="op">*</span><span class="kw">this</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
@@ -254,8 +262,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="num">10</span><span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> <span class="op">*</span>word<span class="op">+</span><span class="op">+</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        sum <span class="op">=</span> <span class="op">(</span>sum <span class="op">&amp;</span> <span class="num">0xFFFF</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>sum <span class="op">&gt;</span><span class="op">&gt;</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span><span class="op">~</span>sum<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln">
@@ -270,8 +280,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="op">(</span>version_and_length <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> total <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        ttl<span class="op">-</span><span class="op">-</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">return</span> <span class="kw">true</span><span class="op">;</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span><span class="op">;</span>
@@ -292,19 +304,22 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span><span class="type">uint8_t</span> j <span class="op">=</span> <span class="num">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="num">20</span><span class="op">;</span> j<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                bytes<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint8_t</span><span class="op">&gt;</span><span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span>version_and_length <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span>id <span class="op">=</span> <span class="kw">static_cast</span><span class="op">&lt;</span><span class="type">uint16_t</span><span class="op">&gt;</span><span class="op">(</span>sum<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span>ttl <span class="op">=</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">?</span> <span class="num">1</span> <span class="op">:</span> <span class="num">64</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> <span class="op">(</span><span class="type">Ipv4</span> <span class="op">&amp;</span>p <span class="op">:</span> packets<span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">+</span><span class="op">=</span> p<span class="op">.</span>check<span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">return</span> sum<span class="op">;</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 91 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 99 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="mark">#![no_std]</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">use</span> core<span class="op">:</span><span class="op">:</span>panic<span class="op">:</span><span class="op">:</span><span class="type">PanicInfo</span><span class="op">;</span>
 </span><span class="ln">
@@ -334,9 +349,11 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln">
 </span><span class="ln" style="--in: 4">    <span class="kw">fn</span> <span class="fn">forward</span><span class="op">(</span><span class="op">&amp;</span><span class="kw">mut</span> <span class="kw">self</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="type">bool</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">let</span> ttl <span class="op">=</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">if</span> <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">!</span><span class="op">=</span> <span class="num">0x45</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">2</span><span class="op">)</span> <span class="op">&lt;</span> <span class="num">20</span> <span class="op">|</span><span class="op">|</span> <span class="kw">self</span><span class="op">.</span><span class="fn">checksum</span><span class="op">(</span><span class="op">)</span> <span class="op">!</span><span class="op">=</span> <span class="num">0</span> <span class="op">|</span><span class="op">|</span> ttl <span class="op">&lt;</span> <span class="num">2</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">return</span> <span class="kw">false</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> ttl <span class="op">-</span> <span class="num">1</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">self</span><span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="kw">true</span>
@@ -353,16 +370,19 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            <span class="kw">for</span> <span class="op">(</span>j<span class="op">,</span> byte<span class="op">)</span> <span class="kw">in</span> p<span class="op">.</span><span class="num">0</span><span class="op">.</span><span class="fn">iter_mut</span><span class="op">(</span><span class="op">)</span><span class="op">.</span><span class="fn">enumerate</span><span class="op">(</span><span class="op">)</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 16">                <span class="op">*</span>byte <span class="op">=</span> <span class="op">(</span>j <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> i<span class="op">)</span> <span class="kw">as</span> <span class="type">u8</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> <span class="num">0x45</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">put16</span><span class="op">(</span><span class="num">4</span><span class="op">,</span> sum <span class="kw">as</span> <span class="type">u16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="num">0</span><span class="op">[</span><span class="num">8</span><span class="op">]</span> <span class="op">=</span> <span class="kw">if</span> i <span class="op">=</span><span class="op">=</span> <span class="num">5</span> <span class="op">{</span> <span class="num">1</span> <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span> <span class="num">64</span> <span class="op">}</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            p<span class="op">.</span><span class="fn">seal</span><span class="op">(</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 8">        <span class="kw">for</span> p <span class="kw">in</span> <span class="op">&amp;</span><span class="kw">mut</span> packets <span class="op">{</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_mul</span><span class="op">(</span><span class="num">31</span><span class="op">)</span><span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">forward</span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            sum <span class="op">=</span> sum<span class="op">.</span><span class="fn">wrapping_add</span><span class="op">(</span><span class="type">u32</span><span class="op">:</span><span class="op">:</span><span class="fn">from</span><span class="op">(</span>p<span class="op">.</span><span class="fn">get16</span><span class="op">(</span><span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 8">        <span class="op">}</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 4">    sum
 </span><span class="ln"><span class="op">}</span>
 </span><span class="ln">
@@ -370,7 +390,7 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln"><span class="kw">fn</span> <span class="fn">panic</span><span class="op">(</span>_<span class="op">:</span> <span class="op">&amp;</span><span class="type">PanicInfo</span><span class="op">)</span> <span class="op">-</span><span class="op">&gt;</span> <span class="op">!</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">loop</span> <span class="op">{</span><span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 66 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Ipv4 <span class="kw">is</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 71 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div><div class="pane"><figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">package</span> <span class="kw">body</span> Ipv4 <span class="kw">is</span>
 </span><span class="ln">
 </span><span class="ln" style="--in: 3">   <span class="kw">type</span> Packet <span class="kw">is</span> <span class="kw">array</span> <span class="op">(</span><span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">19</span><span class="op">)</span> <span class="kw">of</span> <span class="type">Unsigned_8</span><span class="op">;</span>
 </span><span class="ln">
@@ -391,8 +411,10 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 6">      <span class="kw">for</span> I <span class="kw">in</span> <span class="type">Unsigned_8</span> <span class="kw">range</span> <span class="num">0</span> <span class="op">.</span><span class="op">.</span> <span class="num">9</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 9">         Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> I <span class="op">*</span> <span class="num">2</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      Sum <span class="op">:</span><span class="op">=</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span> <span class="op">+</span> Shift_Right <span class="op">(</span>Sum<span class="op">,</span> <span class="num">16</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">return</span> <span class="kw">not</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">end</span> Checksum<span class="op">;</span>
 </span><span class="ln">
@@ -421,22 +443,25 @@ type="button">DMA</button><button type="button">GPIO::high</button><button type=
 </span><span class="ln" style="--in: 12">            <span class="kw">for</span> J <span class="kw">in</span> Packet<span class="op">'</span><span class="kw">Range</span> <span class="kw">loop</span>
 </span><span class="ln" style="--in: 15">               Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span>J<span class="op">)</span> <span class="op">:</span><span class="op">=</span> J <span class="op">*</span> <span class="num">13</span> <span class="op">+</span> I<span class="op">;</span>
 </span><span class="ln" style="--in: 12">            <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 12">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">0</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="num">16</span><span class="op">#</span><span class="num">45</span><span class="op">#</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            Put <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">,</span> <span class="num">4</span><span class="op">,</span> <span class="type">Unsigned_16</span> <span class="op">(</span>Sum <span class="kw">and</span> <span class="num">16</span><span class="op">#</span>FFFF<span class="op">#</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            Packets <span class="op">(</span>I<span class="op">)</span> <span class="op">(</span><span class="num">8</span><span class="op">)</span> <span class="op">:</span><span class="op">=</span> <span class="op">(</span><span class="kw">if</span> I <span class="op">=</span> <span class="num">5</span> <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">64</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            Seal <span class="op">(</span>Packets <span class="op">(</span>I<span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 9">         <span class="kw">for</span> P <span class="kw">of</span> Packets <span class="kw">loop</span>
 </span><span class="ln" style="--in: 12">            Forward <span class="op">(</span>P<span class="op">,</span> Sent<span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">*</span> <span class="num">31</span> <span class="op">+</span> <span class="op">(</span><span class="kw">if</span> Sent <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="num">0</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 12">            Sum <span class="op">:</span><span class="op">=</span> Sum <span class="op">+</span> <span class="type">Unsigned_32</span> <span class="op">(</span>Get <span class="op">(</span>P<span class="op">,</span> <span class="num">10</span><span class="op">)</span><span class="op">)</span><span class="op">;</span>
 </span><span class="ln" style="--in: 9">         <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
 </span><span class="ln" style="--in: 6">      <span class="kw">end</span> <span class="kw">loop</span><span class="op">;</span>
+</span><span class="ln">
 </span><span class="ln" style="--in: 6">      <span class="kw">return</span> Sum<span class="op">;</span>
 </span><span class="ln" style="--in: 3">   <span class="kw">end</span> Bench<span class="op">;</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">end</span> Ipv4<span class="op">;</span>
-</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 66 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 71 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure></div>
 </div>
 <p class="say after">A separate Python version gives the same answers.</p>
 
@@ -463,7 +488,7 @@ the answer. 1 KB is 1,000 bytes.</p>
 </main>
 <script src="../web/scripts/menu.js?v=564e2da2" defer></script>
 <script src="../web/scripts/search_index.js?v=fc198ec8" defer></script>
-<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=fa7cfc2e" data-up="../" defer></script>
+<script src="../web/scripts/search_box.js?v=9881f47d" data-index="../web/scripts/search_data.js?v=51b9f4cf" data-up="../" defer></script>
 <script src="../web/scripts/race.js?v=9859dffc" defer></script>
 <script src="../web/scripts/copy.js?v=d81d5815" defer></script>
 <footer class="foot">

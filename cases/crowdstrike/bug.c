@@ -20,6 +20,8 @@ int main(void)
     for (int i = 0; i < 20; i++) {
         inputs[i] = "input";
     }
+
     printf("match: %d\n", matches(inputs, downloaded));
+
     return 0;
 }

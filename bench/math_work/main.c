@@ -24,6 +24,8 @@ int main(void)
         memcpy(&bits, &value, sizeof bits);
         total ^= bits;
     }
+
     printf("%lu\n", (unsigned long)total);
+
     return 0;
 }

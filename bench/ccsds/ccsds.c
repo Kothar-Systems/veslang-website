@@ -12,6 +12,7 @@ static uint16_t crc16(const uint8_t *p, uint8_t n)
 
     for (uint8_t i = 0; i < n; i++) {
         crc ^= (uint16_t)(p[i] << 8);
+
         for (uint8_t k = 0; k < 8; k++) {
             if (crc & 0x8000) {
                 crc = (uint16_t)((crc << 1) ^ 0x1021);
@@ -20,6 +21,7 @@ static uint16_t crc16(const uint8_t *p, uint8_t n)
             }
         }
     }
+
     return crc;
 }
 
@@ -39,9 +41,11 @@ static void build(uint16_t sequence, uint8_t seed)
     put16(0, 0x0800 | APID);
     put16(2, 0xC000 | (sequence & 0x3FFF));
     put16(4, PAYLOAD + 2 - 1);
+
     for (uint8_t i = 0; i < PAYLOAD; i++) {
         packet[6 + i] = (uint8_t)(i * 5 + seed);
     }
+
     put16(6 + PAYLOAD, crc16(packet, 6 + PAYLOAD));
 }
 
@@ -50,12 +54,15 @@ static uint16_t accept(uint16_t sequence)
     if (crc16(packet, SIZE) != 0) {
         return 0;
     }
+
     if (packet[0] >> 5 != 0 || (get16(0) & 0x7FF) != APID) {
         return 0;
     }
+
     if ((get16(2) & 0x3FFF) != (sequence & 0x3FFF) || get16(4) != PAYLOAD + 1) {
         return 0;
     }
+
     return get16(6 + PAYLOAD);
 }
 
@@ -67,5 +74,6 @@ uint32_t bench(uint32_t reps)
         build((uint16_t)r, (uint8_t)sum);
         sum = sum * 31 + accept((uint16_t)r);
     }
+
     return sum;
 }

@@ -90,9 +90,11 @@ extern "C" uint32_t bench(uint32_t reps)
             sha.w[i] = sha.digest()[i];
             sha.w[i + 8] = 0;
         }
+
         sha.w[8] = 0x80000000;
         sha.w[15] = 256;
         sha.block();
     }
+
     return sha.digest()[0];
 }

@@ -23,6 +23,7 @@ static uint64_t read(const char *from)
     uint64_t found = 0;
     std::from_chars(from, from + std::strlen(from), value);
     std::memcpy(&found, &value, sizeof value);
+
     return found;
 }
 
@@ -64,5 +65,6 @@ int main()
         ::write(1, text, std::strlen(text));
 #endif
     }
+
     std::_Exit(0);
 }

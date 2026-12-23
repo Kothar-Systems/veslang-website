@@ -6,6 +6,7 @@ struct NewtonSeconds {
     NewtonSeconds& operator+=(NewtonSeconds other)
     {
         value += other.value;
+
         return *this;
     }
 };

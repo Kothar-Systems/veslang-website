@@ -15,6 +15,8 @@ int main(void)
     for (uint32_t call = 0; call < calls; call++) {
         every_10ms();
     }
+
     printf("day %u: ticks is %d\n", calls / 8640000u, ticks);
+
     return 0;
 }

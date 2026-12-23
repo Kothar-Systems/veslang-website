@@ -10,9 +10,11 @@ procedure Bug is
       if Text (Start) /= '[' then
          return Place;
       end if;
+
       while Place <= Text'Last and then Text (Place) /= ']' loop
          Place := Skip (Place);
       end loop;
+
       return Place + 1;
    end Skip;
 begin

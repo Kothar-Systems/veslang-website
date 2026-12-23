@@ -30,6 +30,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
 
     for _ in 0..reps {
         let c = product(&a, &b);
+
         for i in 0..N {
             for j in 0..N {
                 b[i][j] = c[i][j] + identity(i, j);
@@ -37,6 +38,7 @@ pub extern "C" fn bench(reps: u32) -> u32 {
             }
         }
     }
+
     sum
 }
 

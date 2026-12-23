@@ -19,15 +19,19 @@ static void sift(T *heap, uint8_t root, uint8_t count)
         if (child >= count) {
             break;
         }
+
         if (child + 1 < count && heap[child] < heap[child + 1]) {
             child++;
         }
+
         if (!(value < heap[child])) {
             break;
         }
+
         heap[root] = heap[child];
         root = child;
     }
+
     heap[root] = value;
 }
 
@@ -37,6 +41,7 @@ static void sort(T (&heap)[N])
     for (uint8_t i = N / 2; i-- > 0;) {
         sift(heap, i, N);
     }
+
     for (uint8_t end = N; --end > 0;) {
         swap(heap[0], heap[end]);
         sift(heap, 0, end);
@@ -55,10 +60,13 @@ extern "C" uint32_t bench(uint32_t reps)
             seed = seed * 1103515245 + 12345;
             v = static_cast<uint16_t>(seed >> 16);
         }
+
         sort(data);
+
         for (uint8_t i = 0; i < 128; i += 16) {
             sum = sum * 31 + data[i];
         }
     }
+
     return sum;
 }

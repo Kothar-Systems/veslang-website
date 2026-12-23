@@ -27,13 +27,17 @@ pub extern "C" fn bench(reps: u32) -> u32 {
         seed = seed.wrapping_mul(1103515245).wrapping_add(12345);
         *sample = ((seed >> 16 & 0x7FFF) as i32 - 16384) as i16;
     }
+
     for r in 0..reps {
         filter(&input, &mut output);
+
         for &v in &output {
             sum = sum.wrapping_mul(31).wrapping_add(u32::from(v as u16));
         }
+
         input[(r % 64) as usize] = output[(r.wrapping_add(7) % 64) as usize];
     }
+
     sum
 }
 

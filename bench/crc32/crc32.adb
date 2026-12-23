@@ -15,10 +15,12 @@ package body Crc32 is
    begin
       for Byte of Data loop
          Crc := Crc xor Unsigned_32 (Byte);
+
          for Half in 1 .. 2 loop
             Crc := Shift_Right (Crc, 4) xor Table (Crc and 15);
          end loop;
       end loop;
+
       return not Crc;
    end Sum;
 
@@ -28,10 +30,12 @@ package body Crc32 is
       for I in Data'Range loop
          Data (I) := I * 7 + 3;
       end loop;
+
       for R in 1 .. Reps loop
          Data (0) := Unsigned_8 (Crc and 16#FF#);
          Crc := Sum (Data);
       end loop;
+
       return Crc;
    end Bench;
 

@@ -39,18 +39,22 @@ package body Sha256 is
          S1 := Rotate_Right (B, 17) xor Rotate_Right (B, 19) xor Shift_Right (B, 10);
          W (I) := W (I - 16) + S0 + W (I - 7) + S1;
       end loop;
+
       for I in W'Range loop
          S1 := Rotate_Right (V (4), 6) xor Rotate_Right (V (4), 11) xor Rotate_Right (V (4), 25);
          Choose := (V (4) and V (5)) xor ((not V (4)) and V (6));
          T := V (7) + S1 + Choose + K (I) + W (I);
          S0 := Rotate_Right (V (0), 2) xor Rotate_Right (V (0), 13) xor Rotate_Right (V (0), 22);
          Major := (V (0) and V (1)) xor (V (0) and V (2)) xor (V (1) and V (2));
+
          for J in reverse Unsigned_8 range 1 .. 7 loop
             V (J) := V (J - 1);
          end loop;
+
          V (4) := V (4) + T;
          V (0) := T + S0 + Major;
       end loop;
+
       for I in H'Range loop
          H (I) := H (I) + V (I);
       end loop;
@@ -64,10 +68,12 @@ package body Sha256 is
             W (I + 8) := 0;
             H (I) := Start (I);
          end loop;
+
          W (8) := 16#8000_0000#;
          W (15) := 256;
          Compress;
       end loop;
+
       return H (0);
    end Bench;
 

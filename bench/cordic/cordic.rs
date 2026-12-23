@@ -15,6 +15,7 @@ fn sine(mut angle: i32) -> i32 {
 
     for (i, step) in ANGLES.iter().enumerate() {
         let (dx, dy) = (y >> i, x >> i);
+
         if angle >= 0 {
             (x, y) = (x - dx, y + dy);
             angle -= step;
@@ -23,6 +24,7 @@ fn sine(mut angle: i32) -> i32 {
             angle += step;
         }
     }
+
     y
 }
 
@@ -32,11 +34,13 @@ pub extern "C" fn bench(reps: u32) -> u32 {
 
     for _ in 0..reps {
         let mut angle = -400_000_000 + (sum & 0xFFFF) as i32;
+
         for _ in 0..16 {
             sum = sum.wrapping_mul(31).wrapping_add(sine(angle) as u32);
             angle += 50_000_000;
         }
     }
+
     sum
 }
 

@@ -28,6 +28,7 @@ static int32_t sine(int32_t angle)
             angle += angles[i];
         }
     }
+
     return y;
 }
 
@@ -43,5 +44,6 @@ uint32_t bench(uint32_t reps)
             angle += 50000000;
         }
     }
+
     return sum;
 }
