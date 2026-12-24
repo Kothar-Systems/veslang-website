@@ -21,6 +21,7 @@
   (:import-from #:ves-website/tests/search)
   (:import-from #:ves-website/tests/sideways)
   (:import-from #:ves-website/tests/site-server #:find-address #:start-server #:stop-server)
+  (:import-from #:ves-website/tests/stars)
   (:import-from #:ves-website/tests/stillness)
   (:import-from #:ves-website/tests/tabs)
   (:import-from #:ves-website/tools/threads #:map-in-parallel)
@@ -30,7 +31,8 @@
 
 (defparameter *files*
   '("charts" "cluster" "links" "menu" "motion" "overlaps" "padding" "pairs" "parts"
-    "pictures" "recovery" "results" "scenes" "scripts" "search" "sideways" "stillness" "tabs"))
+    "pictures" "recovery" "results" "scenes" "scripts" "search" "sideways" "stars" "stillness"
+    "tabs"))
 
 (defparameter *browsers-at-once* 3)
 

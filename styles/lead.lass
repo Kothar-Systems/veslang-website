@@ -13,7 +13,7 @@
 (".lead .film:not(.globe)::before"
  :background
   "linear-gradient(to bottom, rgb(7 8 10 / 76%), rgb(7 8 10 / 0%) 17%),"
-  "linear-gradient(to top, rgb(7 8 10 / 92%), rgb(7 8 10 / 0%) 74%),"
+  "linear-gradient(to top, var(--ground), rgb(7 8 10 / 0%) 74%),"
   "linear-gradient(to right, rgb(7 8 10 / 74%), rgb(7 8 10 / 0%) 62%)")
 
 (".lead .disc"
@@ -63,4 +63,9 @@
  (".lead p"
   :max-width 32em
   :margin-top 1rem
-  :font-size 1.1875rem))
+  :font-size 1.1875rem)
+
+ ;; Here the text stands below the picture, on the stars.
+ ((:or ".lead .wrap > h1" ".lead .wrap > p")
+  :background (var --ground)
+  :box-shadow 0 0 0.5rem 0.25rem (var --ground)))

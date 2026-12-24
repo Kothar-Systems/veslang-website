@@ -909,12 +909,7 @@ tr:last-child > td{
     }
 }
 
-.page-index,
-.page-why,
-.page-benchmarks,
-.page-sponsor,
-.page-works,
-.page-math{
+body:has(> #stars){
     background: none;
 }
 
@@ -933,6 +928,12 @@ tr:last-child > td{
     visibility: visible;
     opacity: 1;
     transition: opacity 2s;
+}
+
+:where(#stars ~ main :is(h1, h2, h3, p, ul, ol, dl, table, .bars, .filters, summary):not(
+  :is(.scene, .hero, .code, .tabs, .beside) *)){
+    background: var(--ground);
+    box-shadow: 0 0 0.5rem 0.25rem var(--ground);
 }
 
 .scene{
@@ -1064,10 +1065,11 @@ tr:last-child > td{
 
 .film > .by{
     position: absolute;
-    right: 1.25rem;
+    right: min(50vw - var(--page) / 2, 2.5rem);
     bottom: 1rem;
-    max-width: calc(100% - 2.5rem);
+    max-width: calc(var(--half) - var(--gap));
     text-align: right;
+    text-wrap: balance;
     z-index: 3;
     margin: 0;
     color: var(--dim);
@@ -1134,6 +1136,14 @@ tr:last-child > td{
     font: 1.0625rem/1.5 var(--small);
 }
 
+@media (min-width: 801px), (max-aspect-ratio: 3/5){
+    .globe ~ .ask > div > p,
+    .globe ~ .wrap > p:not(.reading){
+        background: var(--ground);
+        box-shadow: 0 0 0.5rem 0.25rem var(--ground);
+    }
+}
+
 @media (max-width: 800px){
     #stars.ready{
         opacity: 0.55;
@@ -1156,6 +1166,10 @@ tr:last-child > td{
     }
     .after{
         padding: 5vh 0 26vh;
+    }
+    .film > .by{
+        right: 1.25rem;
+        max-width: calc(100% - 2.5rem);
     }
     .scene:not(.lead) .film picture,
     .scene:not(.lead) .film video{
@@ -2243,7 +2257,7 @@ pre code{
 }
 
 .lead .film:not(.globe)::before{
-    background: linear-gradient(to bottom, rgb(7 8 10 / 76%), rgb(7 8 10 / 0%) 17%), linear-gradient(to top, rgb(7 8 10 / 92%), rgb(7 8 10 / 0%) 74%), linear-gradient(to right, rgb(7 8 10 / 74%), rgb(7 8 10 / 0%) 62%);
+    background: linear-gradient(to bottom, rgb(7 8 10 / 76%), rgb(7 8 10 / 0%) 17%), linear-gradient(to top, var(--ground), rgb(7 8 10 / 0%) 74%), linear-gradient(to right, rgb(7 8 10 / 74%), rgb(7 8 10 / 0%) 62%);
 }
 
 .lead .disc{
@@ -2299,6 +2313,11 @@ pre code{
         max-width: 32em;
         margin-top: 1rem;
         font-size: 1.1875rem;
+    }
+    .lead .wrap > h1,
+    .lead .wrap > p{
+        background: var(--ground);
+        box-shadow: 0 0 0.5rem 0.25rem var(--ground);
     }
 }
 
