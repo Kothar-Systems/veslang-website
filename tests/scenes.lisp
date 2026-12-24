@@ -56,18 +56,14 @@
              (ask page '(@ (select "#thruster .film") scroll-left))
              0)))
 
-(defun read-counter (page)
-  (ask page '(@ (select "[data-reading=ticks]") text-content)))
-
 (defun check-counter (site)
   (let ((page (open-page site "index.html")))
     (scroll-to page "#boeing787")
-    (rest-in-page page 0.6)
 
-    (let ((earlier (read-counter page)))
-      (rest-in-page page 0.4)
+    (let ((earlier (ask page '(@ (select "[data-reading=ticks]") text-content))))
+      (wait-until page `(/= (@ (select "[data-reading=ticks]") text-content) ,earlier)))
 
-      (expect (string/= earlier (read-counter page)) "the counter stands at ~a" earlier))))
+    '()))
 
 (defun check-recall (site)
   (let ((page (open-page site "index.html")))

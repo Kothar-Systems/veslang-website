@@ -83,8 +83,8 @@
         while facts
         do (send-to-page page "Fetch.continueRequest" "requestId" (field facts "requestId"))))
 
-(defun measure-late-fonts (site name)
-  (let ((page (open-tab (site-browser site))))
+(defun measure-late-fonts (site size name)
+  (let ((page (open-tab (site-browser site) :size size)))
     (hold-fonts page)
     (add-script page *record-shifts*)
     (send-to-page page "Page.navigate" "url" (uiop:strcat (site-address site) name))
@@ -98,10 +98,15 @@
     (prog1 (read-score page)
       (close-page page))))
 
-(defun check-late-fonts (site)
+(defun check-late-size (site size)
   (loop for name in *pages*
-        for score = (measure-late-fonts site name)
-        append (expect (<= score *largest-shift*) "~a shifts by ~,3f" name score)))
+        for score = (measure-late-fonts site size name)
+        append (expect (<= score *largest-shift*)
+                       "~a at ~d shifts by ~,3f" name (size-width size) score)))
+
+(defun check-late-fonts (site)
+  (append (check-late-size site *phone*)
+          (check-late-size site *desktop*)))
 
 (defparameter *tests*
   '(("nothing jumps while a page loads and scrolls" . check-scrolling)

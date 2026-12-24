@@ -1,4 +1,4 @@
-;;;; Curly quotes, and numbers that stay on one line with their unit, outside of code.
+;;;; Curly quotes, and numbers and names that stay on one line, outside of code.
 
 (defpackage #:ves-website/builder/typeset
   (:use #:common-lisp)
@@ -15,6 +15,13 @@
 (defparameter *units* "%|ns|µs|ms|s|min|bytes|KB|MB|GB|Hz|MHz|km|rpm|cycles|instr\\.")
 (defparameter *measure* (create-scanner (format nil "(\\d) (?=(?:~a)(?![\\w-]))" *units*)))
 (defparameter *joined-measure* (format nil "\\1~c" (code-char 160)))
+
+;; A browser may break a line behind any hyphen.
+(defparameter *names-with-hyphens* (create-scanner "RISC-V"))
+(defparameter *unbroken-name* "<span class=\"unbroken\">\\&</span>")
+
+;; These hold text and no elements.
+(defparameter *text-only* '("title" "option"))
 
 (defun is-quote-open (letter-before)
   "NIL stands for the start of a block."
@@ -39,6 +46,9 @@
 (defun join-measures (text)
   (regex-replace-all *measure* text *joined-measure*))
 
+(defun join-names (text)
+  (regex-replace-all *names-with-hyphens* text *unbroken-name*))
+
 (defun read-tag-name (tag)
   (string-downcase (aref (nth-value 1 (scan-to-strings "^</?\\s*([a-zA-Z0-9]*)" tag)) 0)))
 
@@ -62,11 +72,13 @@
 
 (defun typeset (page)
   (let ((open-code '())
-        (letter-before nil))
+        (letter-before nil)
+        (last-tag-name nil))
     (flet ((typeset-piece (piece)
              (cond ((starts-with "<" piece)
                     (setf open-code (update-open-code open-code piece)
-                          letter-before (find-letter-before piece letter-before))
+                          letter-before (find-letter-before piece letter-before)
+                          last-tag-name (read-tag-name piece))
                     piece)
 
                    (open-code piece)
@@ -74,5 +86,8 @@
                    (t
                     (let ((text (join-measures (curl-quotes piece letter-before))))
                       (setf letter-before (char text (1- (length text))))
-                      text)))))
+
+                      (if (is-one-of *text-only* last-tag-name)
+                          text
+                          (join-names text)))))))
       (join-texts "" (mapcar #'typeset-piece (split-around "<[^>]+>" page))))))

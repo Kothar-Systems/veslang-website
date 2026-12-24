@@ -49,6 +49,7 @@
     tables.forEach(function (table) {
         return markBriefTable(table);
     });
+    foldTables();
     window.addEventListener('resize', foldTables);
     return document.fonts.ready.then(foldTables);
 })();

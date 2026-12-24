@@ -44,6 +44,32 @@
     line-gap-override: 0%;
 }
 
+@font-face{
+    font-family: 'Fitted Menlo';
+    src: local('Menlo'), local('DejaVu Sans Mono');
+    size-adjust: 99.66%;
+    ascent-override: 102.8%;
+    descent-override: 27.6%;
+    line-gap-override: 0%;
+}
+
+@font-face{
+    font-family: 'Fitted Consolas';
+    src: local('Consolas');
+    size-adjust: 109.1%;
+    ascent-override: 94%;
+    descent-override: 25.2%;
+    line-gap-override: 0%;
+}
+
+@font-face{
+    font-family: 'Fitted Courier';
+    src: local('Liberation Mono'), local('Courier New');
+    ascent-override: 102.5%;
+    descent-override: 27.5%;
+    line-gap-override: 0%;
+}
+
 :root{
     color-scheme: dark;
     --ground: #07080a;
@@ -64,7 +90,7 @@
     --bar: 4.5rem;
     --serif: 'Geist Serif', 'Fitted Times', 'Fitted Noto Serif', Times, serif;
     --small: 'Roboto', 'Fitted Arial', system-ui, sans-serif;
-    --mono: 'IBM Plex Mono', ui-monospace, Consolas, Menlo, monospace;
+    --mono: 'IBM Plex Mono', 'Fitted Menlo', 'Fitted Consolas', 'Fitted Courier', monospace;
 }
 
 *{
@@ -77,7 +103,7 @@
 }
 
 html{
-    font-size: max(100%, min(100% + (100vw - 1350px) * 0.0075, 127%), min(1.056vw, 2.13vh));
+    font-size: max(100%, min(100% + (100vw - 1350px) * 0.0028, 110%), 110% + (100vw - 3440px) * 0.0015);
     background: var(--ground);
     scroll-padding-top: calc(var(--bar) + 1.5rem);
     -webkit-text-size-adjust: 100%;
@@ -194,7 +220,8 @@ code{
     font-size: max(0.82em, 0.875rem);
 }
 
-.s{
+.s,
+.unbroken{
     white-space: nowrap;
 }
 
@@ -978,7 +1005,7 @@ tr:last-child > td{
     top: 50%;
     width: 118vh;
     height: 118vh;
-    transform: translate(-18%, -56%);
+    transform: translate(max(-18%, -12rem), -56%);
 }
 
 .disc canvas{
@@ -1576,7 +1603,7 @@ td:last-child{
     visibility: visible;
 }
 
-.tabs .code:has(> .copy) > pre::before{
+.with-copy .tabs .code:not(.output) > pre::before{
     content: none;
 }
 
@@ -1848,7 +1875,7 @@ figcaption{
     color: var(--ink);
 }
 
-.code:has(> .copy):not(:has(> figcaption)) > pre::before{
+.with-copy .code:not(.output):not(:has(> figcaption)) > pre::before{
     content: "";
     float: right;
     width: 4.75rem;

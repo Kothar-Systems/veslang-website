@@ -48,5 +48,6 @@
 (do-each (table tables)
   (mark-brief-table table))
 
+(fold-tables)
 (listen window "resize" fold-tables)
 (chain document fonts ready (then fold-tables))
