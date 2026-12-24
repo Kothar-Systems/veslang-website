@@ -1,7 +1,7 @@
 (function () {
     var canvas = document.getElementById('stars');
     var gl = canvas && canvas.getContext('webgl', { antialias : false });
-    var program = gl && buildProgram(gl, 'attribute vec3 place;\nattribute vec2 look;\nattribute vec3 tint;\n\nuniform vec2 turn;\nuniform vec2 lean;\nuniform vec2 span;\nuniform float scale;\nuniform float dots;\nuniform vec4 planet[2];\n\nvarying vec4 colour;\nvarying float soft;\n\nvoid main() {\n    float across = place.z * turn.x - place.x * turn.y;\n    float deep = place.x * turn.x + place.z * turn.y;\n    float tall = place.y * lean.x - deep * lean.y;\n    float away = deep * lean.x + place.y * lean.y;\n\n    vec2 at = span / 2.0 - vec2(across, tall) / max(away, 0.01) * scale;\n    bool hidden = away < 0.3;\n\n    for (int i = 0; i < 2; i++) {\n        vec2 far = (at - planet[i].xy) / max(planet[i].zw, vec2(0.001));\n        hidden = hidden || dot(far, far) < 1.0;\n    }\n\n    float size = look.x * dots;\n\n    gl_Position = hidden\n        ? vec4(2.0, 2.0, 2.0, 1.0)\n        : vec4(at.x / span.x * 2.0 - 1.0, 1.0 - at.y / span.y * 2.0, 0.0, 1.0);\n    gl_PointSize = size + 1.0;\n\n    colour = vec4(tint, look.y);\n    soft = 1.0 / (size + 1.0);\n}\n', 'precision mediump float;\n\nvarying vec4 colour;\nvarying float soft;\n\nvoid main() {\n    float far = length(gl_PointCoord - 0.5);\n    float light = colour.a * (1.0 - smoothstep(0.5 - soft, 0.5, far));\n\n    gl_FragColor = vec4(colour.rgb * light, light);\n}\n');
+    var program = null;
     var degree = Math.PI / 180;
     var degreesInASecond = 0.22;
     var startDegrees = 84;
@@ -121,25 +121,48 @@
         };
         return requestAnimationFrame(runSky);
     };
-    function startSky(buffer) {
-        uploadStars(readStars(buffer));
-        fitCanvas();
-        paintSky(0);
-        canvas.classList.add('ready');
-        return hasGraphicsChip && !isMotionReduced() ? requestAnimationFrame(runSky) : null;
-    };
     function refitSky() {
         fitCanvas();
         return paintSky(performance.now() / 1000);
     };
-    function loadSky() {
-        gl.useProgram(program);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        window.addEventListener('resize', refitSky);
+    /** Gives false when the browser can't build the shaders. */
+    function prepareSky() {
+        program = buildProgram(gl, 'attribute vec3 place;\nattribute vec2 look;\nattribute vec3 tint;\n\nuniform vec2 turn;\nuniform vec2 lean;\nuniform vec2 span;\nuniform float scale;\nuniform float dots;\nuniform vec4 planet[2];\n\nvarying vec4 colour;\nvarying float soft;\n\nvoid main() {\n    float across = place.z * turn.x - place.x * turn.y;\n    float deep = place.x * turn.x + place.z * turn.y;\n    float tall = place.y * lean.x - deep * lean.y;\n    float away = deep * lean.x + place.y * lean.y;\n\n    vec2 at = span / 2.0 - vec2(across, tall) / max(away, 0.01) * scale;\n    bool hidden = away < 0.3;\n\n    for (int i = 0; i < 2; i++) {\n        vec2 far = (at - planet[i].xy) / max(planet[i].zw, vec2(0.001));\n        hidden = hidden || dot(far, far) < 1.0;\n    }\n\n    float size = look.x * dots;\n\n    gl_Position = hidden\n        ? vec4(2.0, 2.0, 2.0, 1.0)\n        : vec4(at.x / span.x * 2.0 - 1.0, 1.0 - at.y / span.y * 2.0, 0.0, 1.0);\n    gl_PointSize = size + 1.0;\n\n    colour = vec4(tint, look.y);\n    soft = 1.0 / (size + 1.0);\n}\n', 'precision mediump float;\n\nvarying vec4 colour;\nvarying float soft;\n\nvoid main() {\n    float far = length(gl_PointCoord - 0.5);\n    float light = colour.a * (1.0 - smoothstep(0.5 - soft, 0.5, far));\n\n    gl_FragColor = vec4(colour.rgb * light, light);\n}\n');
+        if (program) {
+            gl.useProgram(program);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        };
+        return Boolean(program);
+    };
+    /** The graphics chip may have gone away while the stars were on their way. */
+    function showStars(stars) {
+        if (!gl.isContextLost()) {
+            uploadStars(stars);
+            refitSky();
+            return canvas.classList.add('ready');
+        };
+    };
+    function fetchStars() {
         return fetch(canvas.dataset.src).then(function (answer) {
             return answer.arrayBuffer();
-        }).then(startSky);
+        }).then(readStars);
     };
-    return program ? loadSky() : null;
+    function drawAgain() {
+        return prepareSky() ? fetchStars().then(showStars) : null;
+    };
+    function startTurning() {
+        window.addEventListener('resize', refitSky);
+        return hasGraphicsChip && !isMotionReduced() ? requestAnimationFrame(runSky) : null;
+    };
+    function startSky() {
+        followGraphicsChip(canvas, function () {
+            return view.count = 0;
+        }, drawAgain);
+        return fetchStars().then(function (stars) {
+            showStars(stars);
+            return startTurning();
+        });
+    };
+    return gl && prepareSky() ? startSky() : null;
 })();

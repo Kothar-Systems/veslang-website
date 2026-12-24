@@ -1,4 +1,4 @@
-;;;; Builds a WebGL program out of its two shaders.
+;;;; Builds a WebGL program out of its two shaders, and follows what happens to the graphics chip.
 
 (defun find-graphics-chip ()
   (let ((canvas (chain document (create-element "canvas"))))
@@ -22,6 +22,15 @@
         program
         nil)))
 
+(defun follow-graphics-chip (canvas forget-drawing draw-again)
+  "A reset of the chip empties a canvas. It comes back only for a page that prevents the default."
+  (listen canvas "webglcontextlost" (lambda (event)
+                                      (chain event (prevent-default))
+                                      (remove-class canvas "ready")
+                                      (forget-drawing)))
+
+  (listen canvas "webglcontextrestored" draw-again))
+
 (var has-graphics-chip (find-graphics-chip))
 
-(share build-program has-graphics-chip)
+(share build-program follow-graphics-chip has-graphics-chip)

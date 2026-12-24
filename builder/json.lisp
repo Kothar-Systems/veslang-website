@@ -24,7 +24,8 @@
         (t value)))
 
 (defun parse-json (text)
-  (simplify (parse text)))
+  "Takes strings of any length, since a picture from the browser is one string."
+  (simplify (parse text :max-string-length nil)))
 
 (defun read-json (path)
   (parse-json (read-text path)))

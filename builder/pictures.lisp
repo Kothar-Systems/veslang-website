@@ -7,7 +7,7 @@
   (:import-from #:ves-website/builder/html #:element #:escape-quoted #:open-tag)
   (:import-from #:ves-website/builder/json #:field #:read-json)
   (:import-from #:ves-website/builder/texts #:holds)
-  (:export #:credit-picture #:show-film #:show-picture))
+  (:export #:credit-picture #:show-film #:show-globe #:show-picture))
 
 (in-package #:ves-website/builder/pictures)
 
@@ -59,6 +59,21 @@
                                 :srcset (list-cuts image name)
                                 :sizes "100vw")
                       (open-tag "img" :src (uiop:strcat image "-1920.webp") :alt about))
+             (credit-picture name))))
+
+(defun show-globe (name about)
+  "The still picture stays when the browser can't draw the canvas above it."
+  (let ((image (uiop:strcat "web/img/" name)))
+    (element "div" (list :class (uiop:strcat "film globe " name))
+             (element "div" (list :class "disc" :role "img" :aria-label about)
+                      (open-tag "img"
+                                :src (uiop:strcat image "-still.webp")
+                                :alt ""
+                                :loading "lazy")
+                      (element "canvas"
+                               (list :id name
+                                     :data-big (uiop:strcat image "-map-4096.avif")
+                                     :data-small (uiop:strcat image "-map-2048.avif"))))
              (credit-picture name))))
 
 (defun show-film (name about)

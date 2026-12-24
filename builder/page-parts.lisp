@@ -22,7 +22,8 @@
                 #:count-faster-c #:count-math-functions #:count-missed-angles #:count-right-c
                 #:describe-math-time #:make-angle-bars #:make-math-table #:make-math-times
                 #:make-math-work #:make-short-math-table #:make-text-sizes #:make-text-table)
-  (:import-from #:ves-website/builder/pictures #:credit-picture #:show-film #:show-picture)
+  (:import-from #:ves-website/builder/pictures
+                #:credit-picture #:show-film #:show-globe #:show-picture)
   (:import-from #:ves-website/builder/programs #:read-program)
   (:import-from #:ves-website/builder/results #:count-results)
   (:import-from #:ves-website/builder/targets
@@ -50,7 +51,8 @@
     ("build-ves" format-ves-build-time) ("by" credit-picture) ("case" make-case)
     ("cluster" make-cluster) ("compiler-mb" format-compiler-megabytes)
     ("compiler-size" make-compiler-size-bars) ("count" count-results) ("exhibit" make-exhibit)
-    ("film" show-film) ("hello-size" make-hello-size-bars) ("jobs" make-job-list)
+    ("film" show-film) ("globe" show-globe) ("hello-size" make-hello-size-bars)
+    ("jobs" make-job-list)
     ("library-cost" make-cost-table) ("library-count" count-modules)
     ("machine" show-machine-code) ("machine-bytes" count-code-bytes)
     ("math-c-faster" count-faster-c)

@@ -788,12 +788,14 @@ tr:last-child > td{
     width: 100%;
     height: 100vh;
     height: 100lvh;
+    visibility: hidden;
     opacity: 0;
-    transition: opacity 2s;
 }
 
 #stars.ready{
+    visibility: visible;
     opacity: 1;
+    transition: opacity 2s;
 }
 
 .scene{
@@ -807,6 +809,7 @@ tr:last-child > td{
     height: 100vh;
     height: 100svh;
     overflow: hidden;
+    overflow: clip;
     background: #000000;
 }
 
@@ -859,23 +862,25 @@ tr:last-child > td{
     background: linear-gradient(to bottom, rgb(7 8 10 / 76%), rgb(7 8 10 / 0%) 17%), linear-gradient(to top, rgb(7 8 10 / 80%), rgb(7 8 10 / 0%) 46%);
 }
 
-.globe canvas{
+.disc{
     position: absolute;
     left: calc(50% + var(--quarter) / 2);
     top: 50%;
     width: 118vh;
     height: 118vh;
-    opacity: 0;
-    transform: translate(-28%, -56%);
-    transition: opacity 1.6s;
-}
-
-.scene:not(.lead) #moon{
     transform: translate(-18%, -56%);
 }
 
-.globe canvas.ready{
-    opacity: 1;
+.disc canvas{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+}
+
+.disc canvas.ready{
+    visibility: visible;
 }
 
 .ask{
@@ -955,6 +960,11 @@ tr:last-child > td{
     letter-spacing: -0.05em;
 }
 
+.reading b:not([data-reading]){
+    font-family: var(--serif);
+    letter-spacing: -0.02em;
+}
+
 .reading i{
     color: var(--dim);
     font-style: normal;
@@ -1020,8 +1030,7 @@ tr:last-child > td{
         position: absolute;
         inset: 0;
     }
-    .globe canvas,
-    .scene:not(.lead) #moon{
+    .disc{
         left: 50%;
         top: calc(var(--bar) + 43vw);
         width: 84vw;
@@ -2100,7 +2109,7 @@ pre code{
     background: linear-gradient(to bottom, rgb(7 8 10 / 76%), rgb(7 8 10 / 0%) 17%), linear-gradient(to top, rgb(7 8 10 / 92%), rgb(7 8 10 / 0%) 74%), linear-gradient(to right, rgb(7 8 10 / 74%), rgb(7 8 10 / 0%) 62%);
 }
 
-.lead .globe canvas{
+.lead .disc{
     top: 50%;
     width: min(38.75rem, 46vw);
     height: min(38.75rem, 46vw);
@@ -2138,7 +2147,7 @@ pre code{
     .lead .film::before{
         background: linear-gradient(to top, var(--ground), rgb(7 8 10 / 0%) 60%);
     }
-    .lead .globe canvas{
+    .lead .disc{
         width: 19.375rem;
         height: 19.375rem;
         transform: translate(-50%, -52%);

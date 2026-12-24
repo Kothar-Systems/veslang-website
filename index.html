@@ -12,7 +12,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=79a5a1cb">
+<link rel="stylesheet" href="web/style.css?v=1809f28e">
 </head>
 <body class="page-index"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="why.html">Why Ves</a>
 <a href="benchmarks.html">Benchmarks</a>
@@ -62,8 +62,7 @@
 </span><span class="ln hit"><span class="fn">find_elapsed</span><span class="op">(</span>now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span> then<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> now <span class="op">-%</span> then
 </span></code></pre><div class="said"><b>It builds. +% says the count wraps, and a time taken with -% stays right when it does.</b></div></figure></div></div></div></div>
 </section>
-<section class="scene" id="thruster"><div class="film globe"><canvas id="moon" data-big="web/img/moon-map-4096.avif" data-small="web/img/moon-map-2048.avif" role="img" aria-label="The Moon, turning"></canvas><p class="by"><a target="_blank" rel="noopener" href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div>
-<div class="wrap ask"><div><h2>A wait with no end</h2>
+<section class="scene" id="thruster"><div class="film globe moon"><div class="disc" role="img" aria-label="The Moon, turning"><img src="web/img/moon-still.webp" alt="" loading="lazy"><canvas id="moon" data-big="web/img/moon-map-4096.avif" data-small="web/img/moon-map-2048.avif"></canvas></div><p class="by"><a target="_blank" rel="noopener" href="https://astrogeology.usgs.gov/search/map/moon_clementine_uvvis_global_mosaic_118m">Clementine, NASA/USGS</a></p></div><div class="wrap ask"><div><h2>A wait with no end</h2>
 <p>This program opens a thruster and waits for a sensor that never answers. The Moon probe Clementine lost its fuel in 1994 because its computer froze and its thrusters <a target="_blank" rel="noopener" href="https://ntrs.nasa.gov/api/citations/20070032801/downloads/20070032801.pdf">fired on</a>. The map on this Moon is Clementine’s own.</p>
 <p class="learn"><a href="guide/repetition.html#waiting-on-hardware">Waiting in the guide</a></p>
 </div>
@@ -153,8 +152,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>It builds. You read the byte once DMA says it’s done. If it’s late, you don’t.</b></div></figure></div></div></div></div>
 </section>
-<section class="scene" id="orbiter"><div class="film globe"><canvas id="mars" data-big="web/img/mars-map-4096.avif" data-small="web/img/mars-map-2048.avif" role="img" aria-label="Mars, turning"></canvas><p class="by"><a target="_blank" rel="noopener" href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div>
-<div class="wrap ask"><div><h2>One file, two units</h2>
+<section class="scene" id="orbiter"><div class="film globe mars"><div class="disc" role="img" aria-label="Mars, turning"><img src="web/img/mars-still.webp" alt="" loading="lazy"><canvas id="mars" data-big="web/img/mars-map-4096.avif" data-small="web/img/mars-map-2048.avif"></canvas></div><p class="by"><a target="_blank" rel="noopener" href="https://trek.nasa.gov/mars/">NASA/JPL/USGS</a></p></div><div class="wrap ask"><div><h2>One file, two units</h2>
 <p>One program wrote pound seconds. The next one read newton seconds. That’s how <a target="_blank" rel="noopener" href="https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf">NASA lost Mars Climate Orbiter</a>.</p>
 <p class="learn"><a href="guide/units.html">Units in the guide</a></p>
 </div>
@@ -627,11 +625,11 @@
 <script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
 <script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=a1c242b4" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
-<script src="web/scripts/webgl.js?v=95b8bb60" defer></script>
-<script src="web/scripts/stars.js?v=8e25817e" defer></script>
-<script src="web/scripts/globe.js?v=4aef7697" defer></script>
+<script src="web/scripts/webgl.js?v=3a73bc9d" defer></script>
+<script src="web/scripts/stars.js?v=3ce855de" defer></script>
+<script src="web/scripts/globe.js?v=a8be7e95" defer></script>
 <script src="web/scripts/films.js?v=3fdf24bf" defer></script>
-<script src="web/scripts/scenes.js?v=93b27416" defer></script>
+<script src="web/scripts/scenes.js?v=f725eef9" defer></script>
 <script src="web/scripts/readings.js?v=e329e509" defer></script>
 <script src="web/scripts/renew.js?v=51a6c7a5" defer></script>
 <footer class="foot"><div class="wrap"><div><img src="web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>

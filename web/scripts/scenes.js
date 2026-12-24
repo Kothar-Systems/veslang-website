@@ -2,6 +2,7 @@
     var scenes = Array.from(document.querySelectorAll('.scene'));
     var header = document.querySelector('.page-index .top');
     var credit = document.querySelector('.hero > .by');
+    var shareOfWindow = 1.02;
     function findTop(element) {
         return element.getBoundingClientRect().top;
     };
@@ -21,10 +22,10 @@
             return credit.classList.toggle('gone', isCreditHidden);
         };
     };
-    function darkenScene(entry) {
-        var isAbove = findTop(entry.target) < 0;
-        var scene = entry.target.closest('.scene');
-        return scene.classList.toggle('deep', entry.isIntersecting || isAbove);
+    /** Measures on each step, since a jump over the code gives a watcher nothing to report. */
+    function darkenScene(scene) {
+        var proof = scene.querySelector('.proof');
+        return proof ? scene.classList.toggle('deep', findTop(proof) < innerHeight * shareOfWindow) : null;
     };
     function showProof(entry) {
         if (entry.isIntersecting) {
@@ -32,22 +33,18 @@
             return proofWatcher.unobserve(entry.target);
         };
     };
-    function noteScenes(entries) {
-        entries.forEach(function (entry) {
-            return darkenScene(entry);
-        });
+    function updateScenes() {
+        scenes.forEach(darkenScene);
         return updateHeader();
     };
-    var sceneWatcher = new IntersectionObserver(noteScenes, { rootMargin : '0px 0px 2% 0px' });
     var proofWatcher = new IntersectionObserver(function (entries) {
         return entries.forEach(showProof);
     }, { rootMargin : '0px 0px -22% 0px' });
     document.documentElement.classList.add('moves');
-    Array.from(document.querySelectorAll('.scene .proof')).forEach(function (proof) {
-        return sceneWatcher.observe(proof);
-    });
     Array.from(document.querySelectorAll('.proof')).forEach(function (proof) {
         return proofWatcher.observe(proof);
     });
-    return window.addEventListener('scroll', updateHeader, { passive : true });
+    updateScenes();
+    window.addEventListener('scroll', updateScenes, { passive : true });
+    return window.addEventListener('resize', updateScenes);
 })();

@@ -74,37 +74,52 @@
     (chain globe gl (viewport 0 0 side side))
     (chain globe gl (uniform1f (find-uniform globe "pixel") (/ 2.5 side)))))
 
-(defun paint-globe (globe seconds)
+(defun paint-globe (globe)
   (let ((gl (@ globe gl))
-        (turn (+ (@ globe look start) (/ seconds seconds-of-a-turn))))
+        (turn (+ (@ globe look start) (/ (@ globe turned-seconds) seconds-of-a-turn))))
     (chain gl (uniform1f (find-uniform globe "turn") turn))
     (chain gl (draw-arrays (@ gl +triangles+) 0 3))))
 
-(defun run-globe (globe now)
-  (setf (@ globe is-running) (and (@ globe is-near) (@ globe is-ready)))
+(defun is-wanted (globe)
+  (and (@ globe is-near) (@ globe is-ready)))
+
+(defun turn-globe (globe passed-milliseconds)
+  (incf (@ globe turned-seconds) (/ passed-milliseconds 1000))
+  (paint-globe globe))
+
+(defun run-globe (globe earlier now)
+  (setf (@ globe is-running) (is-wanted globe))
 
   (when (@ globe is-running)
     (unless (is-motion-halted)
-      (paint-globe globe (/ now 1000)))
+      (turn-globe globe (- now earlier)))
 
-    (request-animation-frame (lambda (later) (run-globe globe later)))))
+    (request-animation-frame (lambda (later) (run-globe globe now later)))))
 
 (defun start-turning (globe)
-  (when (and has-graphics-chip (not (is-motion-reduced)))
-    (request-animation-frame (lambda (now) (run-globe globe now)))))
+  (when (and (is-wanted globe)
+             (not (@ globe is-running))
+             has-graphics-chip
+             (not (is-motion-reduced)))
+    (setf (@ globe is-running) t)
+
+    (request-animation-frame (lambda (now) (run-globe globe now now)))))
 
 (defun show-map (globe picture)
-  (upload-map (@ globe gl) picture)
-  (chain picture (close))
-  (setf (@ globe is-ready) t)
+  "The chip may have gone away while the map was on its way."
+  (unless (chain globe gl (is-context-lost))
+    (upload-map (@ globe gl) picture)
+    (setf (@ globe is-ready) t)
 
-  (fit-canvas globe)
-  (paint-globe globe 0)
-  (add-class (@ globe canvas) "ready")
+    (fit-canvas globe)
+    (paint-globe globe)
+    (add-class (@ globe canvas) "ready")
 
-  (start-turning globe))
+    (start-turning globe))
 
-(defun load-globe (globe)
+  (chain picture (close)))
+
+(defun load-map (globe)
   (setf (@ globe is-asked) t)
 
   (chain (fetch-map (@ globe canvas))
@@ -113,46 +128,66 @@
 (defun note-near (globe is-near)
   (setf (@ globe is-near) is-near)
 
-  (cond ((and is-near (not (@ globe is-asked)))
-         (load-globe globe))
-
-        ((and is-near (@ globe is-ready) (not (@ globe is-running)))
-         (start-turning globe))))
+  (if (and is-near (not (@ globe is-asked)))
+      (load-map globe)
+      (start-turning globe)))
 
 (defun refit-globe (globe)
   (when (@ globe is-ready)
     (fit-canvas globe)
-    (paint-globe globe (/ (chain performance (now)) 1000))))
+    (paint-globe globe)))
 
-(defun make-globe (canvas)
-  "Gives null when the browser has no WebGL."
-  (let* ((gl (chain canvas (get-context "webgl" (create antialias t premultiplied-alpha t))))
-         (program (and gl (build-program gl
-                                         (read-shader "globe.vert")
-                                         (read-shader "globe.frag")))))
-    (if program
-        (create canvas canvas
-                gl gl
-                program program
-                look (getprop globes (@ canvas id))
-                is-near false
-                is-asked false
-                is-ready false
-                is-running false)
-        nil)))
+(defun make-globe (canvas gl)
+  (create canvas canvas
+          gl gl
+          program nil
+          look (getprop globes (@ canvas id))
+          turned-seconds 0
+          is-near false
+          is-asked false
+          is-ready false
+          is-running false))
 
-(defun start-globe (globe)
-  (chain globe gl (use-program (@ globe program)))
-  (upload-corners globe)
-  (set-look globe)
+(defun prepare-globe (globe)
+  "Gives false when the browser can't build the shaders."
+  (let ((program (build-program (@ globe gl)
+                                (read-shader "globe.vert")
+                                (read-shader "globe.frag"))))
+    (when program
+      (setf (@ globe program) program)
+      (chain globe gl (use-program program))
+      (upload-corners globe)
+      (set-look globe))
 
+    (*boolean program)))
+
+(defun forget-map (globe)
+  "The globe turns on from the still picture, which stands there until it is drawn again."
+  (setf (@ globe is-ready) false
+        (@ globe is-asked) false
+        (@ globe turned-seconds) 0))
+
+(defun draw-again (globe)
+  (when (prepare-globe globe)
+    (note-near globe (@ globe is-near))))
+
+(defun follow-globe (globe)
   (let ((watcher (make-watcher (lambda (entry) (note-near globe (@ entry is-intersecting)))
                                root-margin "60%")))
     (chain watcher (observe (@ globe canvas))))
 
+  (follow-graphics-chip (@ globe canvas)
+                        (lambda () (forget-map globe))
+                        (lambda () (draw-again globe)))
+
   (listen window "resize" (lambda () (refit-globe globe))))
 
+(defun start-globe (canvas)
+  "A browser without WebGL keeps the still picture."
+  (let* ((gl (chain canvas (get-context "webgl" (create antialias t premultiplied-alpha t))))
+         (globe (make-globe canvas gl)))
+    (when (and gl (prepare-globe globe))
+      (follow-globe globe))))
+
 (do-each (canvas (select-all ".globe canvas"))
-  (let ((globe (make-globe canvas)))
-    (when globe
-      (start-globe globe))))
+  (start-globe canvas))

@@ -3,8 +3,7 @@
 (var canvas (find-by-id "stars"))
 (var gl (and canvas (chain canvas (get-context "webgl" (create antialias false)))))
 
-(var program
-     (and gl (build-program gl (read-shader "stars.vert") (read-shader "stars.frag"))))
+(var program nil)
 
 (var degree (/ pi 180))
 (var degrees-in-a-second 0.22)
@@ -141,30 +140,50 @@
 
   (request-animation-frame run-sky))
 
-(defun start-sky (buffer)
-  (upload-stars (read-stars buffer))
-  (fit-canvas)
-  (paint-sky 0)
-
-  (add-class canvas "ready")
-
-  (when (and has-graphics-chip (not (is-motion-reduced)))
-    (request-animation-frame run-sky)))
-
 (defun refit-sky ()
   (fit-canvas)
   (paint-sky (/ (chain performance (now)) 1000)))
 
-(defun load-sky ()
-  (chain gl (use-program program))
-  (chain gl (enable (@ gl +blend+)))
-  (chain gl (blend-func (@ gl +one+) (@ gl +one_minus_src_alpha+)))
+(defun prepare-sky ()
+  "Gives false when the browser can't build the shaders."
+  (setf program (build-program gl (read-shader "stars.vert") (read-shader "stars.frag")))
 
-  (listen window "resize" refit-sky)
+  (when program
+    (chain gl (use-program program))
+    (chain gl (enable (@ gl +blend+)))
+    (chain gl (blend-func (@ gl +one+) (@ gl +one_minus_src_alpha+))))
 
+  (*boolean program))
+
+(defun show-stars (stars)
+  "The graphics chip may have gone away while the stars were on their way."
+  (unless (chain gl (is-context-lost))
+    (upload-stars stars)
+    (refit-sky)
+    (add-class canvas "ready")))
+
+(defun fetch-stars ()
   (chain (fetch (@ canvas dataset src))
          (then (lambda (answer) (chain answer (array-buffer))))
-         (then start-sky)))
+         (then read-stars)))
 
-(when program
-  (load-sky))
+(defun draw-again ()
+  (when (prepare-sky)
+    (chain (fetch-stars) (then show-stars))))
+
+(defun start-turning ()
+  (listen window "resize" refit-sky)
+
+  (when (and has-graphics-chip (not (is-motion-reduced)))
+    (request-animation-frame run-sky)))
+
+(defun start-sky ()
+  (follow-graphics-chip canvas (lambda () (setf (@ view count) 0)) draw-again)
+
+  (chain (fetch-stars)
+         (then (lambda (stars)
+                 (show-stars stars)
+                 (start-turning)))))
+
+(when (and gl (prepare-sky))
+  (start-sky))

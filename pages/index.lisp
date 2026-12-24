@@ -33,10 +33,7 @@
   (:div :class "wrap after" (case "boeing787")))
 
  (:section :class "scene" :id "thruster"
-  (:div :class "film globe"
-   (:canvas :id "moon" :data-big "web/img/moon-map-4096.avif"
-            :data-small "web/img/moon-map-2048.avif" :role "img" :aria-label "The Moon, turning")
-   (by "moon"))
+  (globe "moon" "The Moon, turning")
   (:div :class "wrap ask"
    (:div
     (:h2 "A wait with no end")
@@ -66,10 +63,7 @@
   (:div :class "wrap after" (case "chip")))
 
  (:section :class "scene" :id "orbiter"
-  (:div :class "film globe"
-   (:canvas :id "mars" :data-big "web/img/mars-map-4096.avif"
-            :data-small "web/img/mars-map-2048.avif" :role "img" :aria-label "Mars, turning")
-   (by "mars"))
+  (globe "mars" "Mars, turning")
   (:div :class "wrap ask"
    (:div
     (:h2 "One file, two units")

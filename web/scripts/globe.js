@@ -61,38 +61,51 @@
         globe.gl.viewport(0, 0, side, side);
         return globe.gl.uniform1f(findUniform(globe, 'pixel'), 2.5 / side);
     };
-    function paintGlobe(globe, seconds) {
+    function paintGlobe(globe) {
         var gl5 = globe.gl;
-        var turn = globe.look.start + seconds / secondsOfATurn;
+        var turn = globe.look.start + globe.turnedSeconds / secondsOfATurn;
         gl5.uniform1f(findUniform(globe, 'turn'), turn);
         return gl5.drawArrays(gl5.TRIANGLES, 0, 3);
     };
-    function runGlobe(globe, now) {
-        globe.isRunning = globe.isNear && globe.isReady;
+    function isWanted(globe) {
+        return globe.isNear && globe.isReady;
+    };
+    function turnGlobe(globe, passedMilliseconds) {
+        globe.turnedSeconds += passedMilliseconds / 1000;
+        return paintGlobe(globe);
+    };
+    function runGlobe(globe, earlier, now) {
+        globe.isRunning = isWanted(globe);
         if (globe.isRunning) {
             if (!isMotionHalted()) {
-                paintGlobe(globe, now / 1000);
+                turnGlobe(globe, now - earlier);
             };
             return requestAnimationFrame(function (later) {
-                return runGlobe(globe, later);
+                return runGlobe(globe, now, later);
             });
         };
     };
     function startTurning(globe) {
-        return hasGraphicsChip && !isMotionReduced() ? requestAnimationFrame(function (now) {
-            return runGlobe(globe, now);
-        }) : null;
+        if (isWanted(globe) && !globe.isRunning && hasGraphicsChip && !isMotionReduced()) {
+            globe.isRunning = true;
+            return requestAnimationFrame(function (now) {
+                return runGlobe(globe, now, now);
+            });
+        };
     };
+    /** The chip may have gone away while the map was on its way. */
     function showMap(globe, picture) {
-        uploadMap(globe.gl, picture);
-        picture.close();
-        globe.isReady = true;
-        fitCanvas(globe);
-        paintGlobe(globe, 0);
-        globe.canvas.classList.add('ready');
-        return startTurning(globe);
+        if (!globe.gl.isContextLost()) {
+            uploadMap(globe.gl, picture);
+            globe.isReady = true;
+            fitCanvas(globe);
+            paintGlobe(globe);
+            globe.canvas.classList.add('ready');
+            startTurning(globe);
+        };
+        return picture.close();
     };
-    function loadGlobe(globe) {
+    function loadMap(globe) {
         globe.isAsked = true;
         return fetchMap(globe.canvas).then(function (picture) {
             return showMap(globe, picture);
@@ -100,48 +113,69 @@
     };
     function noteNear(globe, isNear) {
         globe.isNear = isNear;
-        if (isNear && !globe.isAsked) {
-            return loadGlobe(globe);
-        } else if (isNear && globe.isReady && !globe.isRunning) {
-            return startTurning(globe);
-        };
+        return isNear && !globe.isAsked ? loadMap(globe) : startTurning(globe);
     };
     function refitGlobe(globe) {
         if (globe.isReady) {
             fitCanvas(globe);
-            return paintGlobe(globe, performance.now() / 1000);
+            return paintGlobe(globe);
         };
     };
-    /** Gives null when the browser has no WebGL. */
-    function makeGlobe(canvas) {
-        var gl = canvas.getContext('webgl', { antialias : true, premultipliedAlpha : true });
-        var program = gl && buildProgram(gl, 'attribute vec2 corner;\nvarying vec2 at;\n\nvoid main() {\n    at = corner;\n    gl_Position = vec4(corner, 0.0, 1.0);\n}\n', 'precision highp float;\n\nvarying vec2 at;\n\nuniform sampler2D map;\nuniform float turn;\nuniform float pixel;\nuniform float gamma;\nuniform float gain;\nuniform vec3 rimColour;\nuniform vec3 glowColour;\n\nconst float PI = 3.14159265;\nconst float LEAN = 0.32;\n\nvoid main() {\n    vec2 point = at * 1.04;\n    float far = length(point);\n    float edge = 1.0 - smoothstep(1.0 - pixel, 1.0 + pixel, far);\n\n    vec3 sun = normalize(vec3(-0.72, 0.34, 0.52));\n    float height = sqrt(max(0.0, 1.0 - far * far));\n    vec3 normal = vec3(point, height);\n\n    float up = normal.y * cos(LEAN) + normal.z * sin(LEAN);\n    vec3 spot = vec3(normal.x, up, normal.z * cos(LEAN) - normal.y * sin(LEAN));\n\n    float across = atan(spot.x, spot.z) / (2.0 * PI) + turn;\n    float down = 0.5 - asin(clamp(spot.y, -1.0, 1.0)) / PI;\n\n    vec3 ground = pow(texture2D(map, vec2(across, down), -0.6).rgb, vec3(gamma));\n    float light = smoothstep(-0.12, 0.9, dot(normal, sun));\n    vec3 colour = ground * light * gain;\n\n    float rim = pow(1.0 - height, 3.0) * max(0.0, dot(normal, sun) + 0.25);\n    colour += rimColour * rim;\n\n    colour = pow(colour, vec3(1.0 / 2.1));\n\n    float glow = (1.0 - edge) * exp(-max(far - 1.0, 0.0) * 90.0)\n        * max(0.0, dot(normalize(vec3(point, 0.15)), sun));\n    vec3 air = glowColour * glow;\n\n    gl_FragColor = vec4(colour * edge + air, max(edge, max(air.r, max(air.g, air.b))));\n}\n');
-        return program ? { canvas : canvas,
-                           gl : gl,
-                           program : program,
-                           look : globes[canvas.id],
-                           isNear : false,
-                           isAsked : false,
-                           isReady : false,
-                           isRunning : false
-                         } : null;
+    function makeGlobe(canvas, gl) {
+        return { canvas : canvas,
+                 gl : gl,
+                 program : null,
+                 look : globes[canvas.id],
+                 turnedSeconds : 0,
+                 isNear : false,
+                 isAsked : false,
+                 isReady : false,
+                 isRunning : false
+               };
     };
-    function startGlobe(globe) {
-        globe.gl.useProgram(globe.program);
-        uploadCorners(globe);
-        setLook(globe);
+    /** Gives false when the browser can't build the shaders. */
+    function prepareGlobe(globe) {
+        var program = buildProgram(globe.gl, 'attribute vec2 corner;\nvarying vec2 at;\n\nvoid main() {\n    at = corner;\n    gl_Position = vec4(corner, 0.0, 1.0);\n}\n', 'precision highp float;\n\nvarying vec2 at;\n\nuniform sampler2D map;\nuniform float turn;\nuniform float pixel;\nuniform float gamma;\nuniform float gain;\nuniform vec3 rimColour;\nuniform vec3 glowColour;\n\nconst float PI = 3.14159265;\nconst float LEAN = 0.32;\n\nvoid main() {\n    vec2 point = at * 1.04;\n    float far = length(point);\n    float edge = 1.0 - smoothstep(1.0 - pixel, 1.0 + pixel, far);\n\n    vec3 sun = normalize(vec3(-0.72, 0.34, 0.52));\n    float height = sqrt(max(0.0, 1.0 - far * far));\n    vec3 normal = vec3(point, height);\n\n    float up = normal.y * cos(LEAN) + normal.z * sin(LEAN);\n    vec3 spot = vec3(normal.x, up, normal.z * cos(LEAN) - normal.y * sin(LEAN));\n\n    float across = atan(spot.x, spot.z) / (2.0 * PI) + turn;\n    float down = 0.5 - asin(clamp(spot.y, -1.0, 1.0)) / PI;\n\n    vec3 ground = pow(texture2D(map, vec2(across, down), -0.6).rgb, vec3(gamma));\n    float light = smoothstep(-0.12, 0.9, dot(normal, sun));\n    vec3 colour = ground * light * gain;\n\n    float rim = pow(1.0 - height, 3.0) * max(0.0, dot(normal, sun) + 0.25);\n    colour += rimColour * rim;\n\n    colour = pow(colour, vec3(1.0 / 2.1));\n\n    float glow = (1.0 - edge) * exp(-max(far - 1.0, 0.0) * 90.0)\n        * max(0.0, dot(normalize(vec3(point, 0.15)), sun));\n    vec3 air = glowColour * glow;\n\n    gl_FragColor = vec4(colour * edge + air, max(edge, max(air.r, max(air.g, air.b))));\n}\n');
+        if (program) {
+            globe.program = program;
+            globe.gl.useProgram(program);
+            uploadCorners(globe);
+            setLook(globe);
+        };
+        return Boolean(program);
+    };
+    /** The globe turns on from the still picture, which stands there until it is drawn again. */
+    function forgetMap(globe) {
+        globe.isReady = false;
+        globe.isAsked = false;
+        return globe.turnedSeconds = 0;
+    };
+    function drawAgain(globe) {
+        return prepareGlobe(globe) ? noteNear(globe, globe.isNear) : null;
+    };
+    function followGlobe(globe) {
         var watcher = new IntersectionObserver(function (entries) {
             return entries.forEach(function (entry) {
                 return noteNear(globe, entry.isIntersecting);
             });
         }, { rootMargin : '60%' });
         watcher.observe(globe.canvas);
+        followGraphicsChip(globe.canvas, function () {
+            return forgetMap(globe);
+        }, function () {
+            return drawAgain(globe);
+        });
         return window.addEventListener('resize', function () {
             return refitGlobe(globe);
         });
     };
+    /** A browser without WebGL keeps the still picture. */
+    function startGlobe(canvas) {
+        var gl = canvas.getContext('webgl', { antialias : true, premultipliedAlpha : true });
+        var globe = makeGlobe(canvas, gl);
+        return gl && prepareGlobe(globe) ? followGlobe(globe) : null;
+    };
     return Array.from(document.querySelectorAll('.globe canvas')).forEach(function (canvas) {
-        var globe = makeGlobe(canvas);
-        return globe ? startGlobe(globe) : null;
+        return startGlobe(canvas);
     });
 })();

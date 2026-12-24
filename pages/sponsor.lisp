@@ -2,10 +2,7 @@
 
 (:main :id "main"
  (:section :class "lead scene"
-  (:div :class "film globe"
-   (:canvas :id "mars" :data-big "web/img/mars-map-4096.avif"
-            :data-small "web/img/mars-map-2048.avif" :role "img" :aria-label "Mars, turning")
-   (by "mars"))
+  (globe "mars" "Mars, turning")
   (:div :class "wrap"
    (:h1 "Sponsor Ves")
    (:p

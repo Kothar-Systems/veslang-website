@@ -1,7 +1,7 @@
 # Styles, scripts, fonts and pictures
 
-`site.lisp` writes `style.css` from the files in `styles/`, and `search_data.js` and `results_data.js`
-in `scripts/`. The other scripts are written by hand. `fonts/` holds Geist Serif, Roboto and IBM Plex
+`site.lisp` writes `style.css` from `styles/`, and `scripts/` from `scripts/` one folder up and from
+the data of the site. `fonts/` holds Geist Serif, Roboto and IBM Plex
 Mono with their licences, and `tools/logo.lisp` draws the marks in `logo/`.
 
 ## Pictures
@@ -28,5 +28,5 @@ no claim that NASA endorses anything.
   [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html).
 
 `film/` is cut from Pexels videos under the [Pexels licence](https://www.pexels.com/license/).
-`film/credits.json` names the maker and the page of each film and picture, and `{{by NAME}}` puts
-the credit into the corner of the picture.
+`film/credits.json` names the maker and the page of each film and picture, and `(by "NAME")` in a page
+puts the credit into the corner of the picture.

@@ -17,7 +17,17 @@
         gl.linkProgram(program);
         return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
     };
+    /** A reset of the chip empties a canvas. It comes back only for a page that prevents the default. */
+    function followGraphicsChip(canvas, forgetDrawing, drawAgain) {
+        canvas.addEventListener('webglcontextlost', function (event) {
+            event.preventDefault();
+            canvas.classList.remove('ready');
+            return forgetDrawing();
+        });
+        return canvas.addEventListener('webglcontextrestored', drawAgain);
+    };
     var hasGraphicsChip = findGraphicsChip();
     window.buildProgram = buildProgram;
+    window.followGraphicsChip = followGraphicsChip;
     return window.hasGraphicsChip = hasGraphicsChip;
 })();
