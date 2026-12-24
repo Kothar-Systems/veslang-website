@@ -163,7 +163,15 @@
                 "button" "left"
                 "clickCount" 1))
 
+(defun wait-for-paint (page)
+  "A browser drops every click that comes before a page has painted something."
+  (wait-until page '(> (length (chain performance
+                                      (get-entries-by-name "first-contentful-paint")))
+                       0)))
+
 (defun click (page selector)
+  (wait-for-paint page)
+
   (destructuring-bind (x y) (find-resting-middle page selector)
     (dolist (kind '("mouseMoved" "mousePressed" "mouseReleased"))
       (move-mouse page kind x y))))
