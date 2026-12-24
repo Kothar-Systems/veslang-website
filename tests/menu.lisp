@@ -47,7 +47,7 @@
 
     (append (compare "the links in the open menu"
                      (ask page '(length (select-all "#menu:popover-open a")))
-                     6)
+                     7)
             (progn
               (click page ".menu-button")
               (expect (ask page '(not (select "#menu:popover-open")))

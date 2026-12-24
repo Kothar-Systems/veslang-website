@@ -13,7 +13,7 @@
 ;; The label of a list, its title, and the address and the words of each link.
 (defparameter *lists*
   `(("Ves" "Ves"
-     ("index.html" "Front page") ("why.html" "Why Ves") ("sponsor.html" "Sponsor")
+     ("index.html" "Home") ("why.html" "Why Ves") ("sponsor.html" "Sponsor")
      (,*issues* "Contact"))
     ("Technical" "Technical"
      ("benchmarks.html" "Benchmarks") ("ecosystem.html" "Ecosystem") ("targets.html" "Targets")

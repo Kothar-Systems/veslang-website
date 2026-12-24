@@ -290,4 +290,4 @@
      (:li
       (:a :href "guide/start.html" "The first ten minutes")
       (:span "From an empty folder to a light on a board"))
-     (:li (:a :href "why.html" "Why Ves") (:span "Eight more bugs, in five languages")))))))
+     (:li (:a :href "why.html" "Why Ves") (:span "Thirteen bugs beside C, C++, Rust and Ada")))))))

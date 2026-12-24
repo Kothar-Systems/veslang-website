@@ -6,11 +6,49 @@
   (:div :class "wrap"
    (:h1 "Why Ves")
    (:p
-    "C builds programs with these bugs in them. Ves stops at the build. The "
+    "We wrote thirteen bugs in C, C++, Rust, Ada and Ves. The table has what each compiler did.
+     Below it is "
+    (:a :href "#motor" "the code")
+    " of seven, and the other six are on the "
     (:a :href "index.html" "front page")
-    " has six, here are eight more, and "
-    (:a :href "#languages" "a table")
-    " has what C++, Rust and Ada do.")))
+    ".")))
+
+ (:section :class "room" :id "languages"
+  (:div :class "wrap"
+   (:div :class "intro"
+    (:h2 "Thirteen bugs in five languages")
+    (:p
+     "We built each one, ran what a PC can run and wrote down what happened. \"Builds\" means
+      nothing stopped it and nothing warned us. The code and the script are "
+     (:a :href "https://github.com/kothar-systems/veslang-website/tree/main/cases" "on GitHub")
+     "."))
+   (verdicts "why")
+   (:details :class "more"
+    (:summary "How we ran them")
+    (:p
+     "GCC and G++ 14.2 with "
+     (:code "-Wall")
+     ", "
+     (:code "-Wextra")
+     " and "
+     (:code "-Wconversion")
+     ", Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with "
+     (:code "proof = Errors")
+     ", which "
+     (:code "ves new")
+     " writes. We also ran the C through three checkers: GCC's "
+     (:code "-fanalyzer")
+     ", Clang's analyzer, and clang-tidy 19 with its bugprone, cert and misc checks. clang-tidy
+      names the recursion, and they found none of the other twelve. We have no MISRA checker.
+      Stricter settings catch more. "
+     (:code "-Werror")
+     " stops the warned C and C++. Overflow checks stop the Rust counter as it runs, and "
+     (:code "-fhardened")
+     " stops the C++ length. SPARK can check more of the Ada, and we haven't run it. C can have a
+      type for each unit too, with a struct. The light needs a guard type in all four languages
+      that clean it up. You have to mark the key "
+     (:code "secret")
+     "."))))
 
  (:section :class "room" :id "motor"
   (:div :class "wrap"
@@ -164,42 +202,4 @@
       "Some solid state drives died at 32,768 hours switched on ("
       (:a :href "https://www.hpe.com/us/en/services/sas-ssd-advisory.html" "HPE")
       "). They don't say why. A signed 16 bit number ends at 32,767.")
-     (:td "A 16 bit count won't build")))))
-
- (:section :class "room" :id "languages"
-  (:div :class "wrap"
-   (:div :class "intro"
-    (:h2 "Thirteen bugs in five languages")
-    (:p
-     "These are all of them but the clamp, which has its own tabs above. We wrote each bug in each
-      language, built it, ran what a PC can run and wrote down what happened. \"Builds\" means
-      nothing stopped it and nothing warned us. The code and the script are "
-     (:a :href "https://github.com/kothar-systems/veslang-website/tree/main/cases" "on GitHub")
-     "."))
-   (verdicts "why")
-   (:details :class "more"
-    (:summary "How we ran them")
-    (:p
-     "GCC and G++ 14.2 with "
-     (:code "-Wall")
-     ", "
-     (:code "-Wextra")
-     " and "
-     (:code "-Wconversion")
-     ", Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with "
-     (:code "proof = Errors")
-     ", which "
-     (:code "ves new")
-     " writes. We also ran the C through three checkers: GCC's "
-     (:code "-fanalyzer")
-     ", Clang's analyzer, and clang-tidy 19 with its bugprone, cert and misc checks. clang-tidy
-      names the recursion, and they found none of the other twelve. We have no MISRA checker.
-      Stricter settings catch more. "
-     (:code "-Werror")
-     " stops the warned C and C++. Overflow checks stop the Rust counter as it runs, and "
-     (:code "-fhardened")
-     " stops the C++ length. SPARK can check more of the Ada, and we haven't run it. C can have a
-      type for each unit too, with a struct. The light needs a guard type in all four languages
-      that clean it up. You have to mark the key "
-     (:code "secret")
-     ".")))))
+     (:td "A 16 bit count won't build"))))))

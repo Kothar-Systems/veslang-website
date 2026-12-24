@@ -6,6 +6,7 @@
 (var open-button (select ".search-button"))
 (var input (find-by-id "find"))
 (var hints (find-by-id "hints"))
+(var side-input (find-by-id "side-find"))
 
 (defun find-cut (text words)
   "Where to start, so that the first word stands in what is shown."
@@ -40,6 +41,15 @@
   (chain box (show-modal))
   (chain input (select)))
 
+(defun is-drawn (element)
+  (> (@ element offset-width) 0))
+
+(defun start-search ()
+  "A wide page of the guide has a field in its side and no button."
+  (if (is-drawn open-button)
+      (open-box)
+      (chain side-input (focus))))
+
 (defun is-typing ()
   (chain document active-element (matches "input, textarea, select")))
 
@@ -52,7 +62,7 @@
 (defun handle-shortcut (event)
   (when (and (is-shortcut event) (not (@ box open)))
     (chain event (prevent-default))
-    (open-box)))
+    (start-search)))
 
 (defun handle-click (event)
   (when (or (= (@ event target) box)

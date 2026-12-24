@@ -4,6 +4,7 @@
     var openButton = document.querySelector('.search-button');
     var input = document.getElementById('find');
     var hints = document.getElementById('hints');
+    var sideInput = document.getElementById('side-find');
     /** Where to start, so that the first word stands in what is shown. */
     function findCut(text, words) {
         var found = Math.max(0, text.toLowerCase().indexOf(words[0]));
@@ -34,6 +35,13 @@
         box.showModal();
         return input.select();
     };
+    function isDrawn(element) {
+        return element.offsetWidth > 0;
+    };
+    /** A wide page of the guide has a field in its side and no button. */
+    function startSearch() {
+        return isDrawn(openButton) ? openBox() : sideInput.focus();
+    };
     function isTyping() {
         return document.activeElement.matches('input, textarea, select');
     };
@@ -43,7 +51,7 @@
     function handleShortcut(event) {
         if (isShortcut(event) && !box.open) {
             event.preventDefault();
-            return openBox();
+            return startSearch();
         };
     };
     function handleClick(event) {

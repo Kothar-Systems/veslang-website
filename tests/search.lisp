@@ -5,7 +5,7 @@
   (:import-from #:ves-website/builder/browser-forms #:select)
   (:import-from #:ves-website/tests/faults #:compare)
   (:import-from #:ves-website/tests/page
-                #:ask #:click #:fill-in #:open-page #:press-key #:wait-until)
+                #:*phone* #:ask #:click #:fill-in #:open-page #:press-key #:wait-until)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/search)
@@ -22,7 +22,7 @@
   (ask page '(@ (select "#found a > :first-child") text-content)))
 
 (defun check-answers (site)
-  (let ((page (open-page site "guide/dma.html")))
+  (let ((page (open-page site "targets.html")))
     (click page ".search-button")
 
     (loop for (words title) in *answers*
@@ -41,15 +41,14 @@
 (defun check-keys (site)
   (let ((page (open-page site "why.html")))
     (press-key page "/")
-    (find-first-title page "GPIO::high")
-    (press-key page "Enter")
-    (wait-until page '(chain location href (includes "calls-chips.html#gpio")))
-    (wait-until page '(= (@ document ready-state) "complete"))
-
-    (press-key page "/")
     (wait-until page '(select "#site-search[open]"))
     (press-key page "Escape")
     (wait-until page '(select "#site-search:not([open])"))
+
+    (press-key page "/")
+    (find-first-title page "GPIO::high")
+    (press-key page "Enter")
+    (wait-until page '(chain location href (includes "calls-chips.html#gpio")))
 
     '()))
 
@@ -82,6 +81,18 @@
               (press-key page "Escape")
               (compare "the contents after Escape" (is-shown page ".toc") t)))))
 
+(defun check-one-search (site)
+  "The side is not there to search from once a phone has scrolled, so a phone keeps the button."
+  (let ((page (open-page site "guide/dma.html"))
+        (phone-page (open-page site "guide/dma.html" :size *phone*)))
+    (press-key page "/")
+
+    (append (compare "the button beside the side" (is-shown page ".search-button") nil)
+            (compare "the button on a phone" (is-shown phone-page ".search-button") t)
+            (compare "the field that the slash picks"
+                     (ask page '(@ document active-element id))
+                     "side-find"))))
+
 (defun check-side-link (site)
   (let ((page (open-page site "guide/dma.html")))
     (click page "#side-find")
@@ -95,5 +106,6 @@
   '(("the first answer is the one a reader wants" . check-answers)
     ("the side of the guide finds titles, words, commands, calls and errors" . check-side)
     ("Enter follows an answer in the side of the guide" . check-side-link)
+    ("a page of the guide shows one search" . check-one-search)
     ("it says so when nothing matches" . check-nothing)
-    ("the slash opens it, Enter follows an answer and Escape closes it" . check-keys)))
+    ("the slash opens it, Escape closes it and Enter follows an answer" . check-keys)))

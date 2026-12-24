@@ -8,9 +8,10 @@
 
 ;; The name of a page, its file and its words in the menu.
 (defparameter *menu*
-  '(("why" "why.html" "Why Ves") ("benchmarks" "benchmarks.html" "Benchmarks")
-    ("ecosystem" "ecosystem.html" "Ecosystem") ("targets" "targets.html" "Targets")
-    ("guide" "guide/index.html" "Guide") ("sponsor" "sponsor.html" "Sponsor")))
+  '(("index" "index.html" "Home") ("why" "why.html" "Why Ves")
+    ("benchmarks" "benchmarks.html" "Benchmarks") ("ecosystem" "ecosystem.html" "Ecosystem")
+    ("targets" "targets.html" "Targets") ("guide" "guide/index.html" "Guide")
+    ("sponsor" "sponsor.html" "Sponsor")))
 
 (defparameter *hints* '("pattern" "register" "DMA" "GPIO::high" "V0501"))
 
@@ -38,15 +39,16 @@
                          ,label))))
 
 (defun make-top (current path-to-root)
-  "CURRENT is the name of the page that the reader is on, if the menu has it."
+  "CURRENT is the name of the page that the reader is on, if the menu has it. The guide hides the
+search button, so it stands left of the links and they keep their places."
   `(:header :class "top"
     (:div :class "wrap"
      (:a :class "brand" :href ,(uiop:strcat path-to-root "index.html")
       (:img :src ,(uiop:strcat path-to-root "web/logo/ves-word.svg")
             :alt "Ves" :width 88 :height 40))
+     ,*search-button*
      ,*menu-button*
-     ,(make-menu current path-to-root)
-     ,*search-button*)))
+     ,(make-menu current path-to-root))))
 
 (defun make-search-box ()
   `(:dialog :id "site-search" :aria-label "Search the site"
