@@ -8,9 +8,7 @@
   (:import-from #:ves-website/builder/frame #:frame-page)
   (:import-from #:ves-website/builder/highlight #:highlight #:make-code-box #:make-fold-switch)
   (:import-from #:ves-website/builder/html #:element)
-  (:import-from #:ves-website/builder/job-ranks #:describe-place)
   (:import-from #:ves-website/builder/job-tables #:make-job-sizes #:make-job-work)
-  (:import-from #:ves-website/builder/job-times #:make-job-times)
   (:import-from #:ves-website/builder/tabs #:make-tab)
   (:import-from #:ves-website/builder/texts #:join-texts)
   (:export #:write-job-pages))
@@ -59,16 +57,11 @@
     (:p :class "say after"
      ,(or (cdr (assoc job *checks* :test #'string=)) *common-check*))))
 
-(defun make-time-part (job)
-  `((:h2 "Time for one round")
+(defun make-time-part ()
+  '((:h2 "Time for one round")
     (:p :class "say"
-     "A round is the whole job once, as the line at the top says. "
-     (:raw ,(describe-place job))
-     " Shorter is faster.")
-    (:p :class "say"
-     "We timed them on one core of a Ryzen 7 8845HS and kept the best of 45 turns, taken in three
-      passes.")
-    (:raw ,(make-job-times job))))
+     "We're measuring the times again. "
+     (:a :href "../benchmarks.html#speed" "What went wrong"))))
 
 (defun make-work-part (job)
   `((:h2 "Work for one round")
@@ -99,7 +92,7 @@
        (:h1 ,(job-title job))
        (:p :class "about" ,(job-about job))
        ,@(make-code-part name)
-       ,@(make-time-part name)
+       ,@(make-time-part)
        ,@(make-work-part name)
        ,@(make-size-part name)))))
 

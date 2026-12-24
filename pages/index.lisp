@@ -224,14 +224,11 @@
       (:a :href "ecosystem.html#math" "exact math")
       " come with it."))
     (:li
-     (:h3 "About as fast as C")
+     (:h3 "Speed beside C")
      (:p
-      "On a PC, twelve firmware jobs take "
-      (time-mean "C" "GCC -O2")
-      " times as long as with GCC at "
-      (:code "-O2")
-      ", on average. Rust is still faster. "
-      (:a :href "benchmarks.html#speed" "All seven builds"))))))
+      "We're timing our twelve firmware jobs again, because a mistake of ours slowed the C programs
+       down. "
+      (:a :href "benchmarks.html#speed" "What went wrong"))))))
 
  (:section :class "room" :id "state"
   (:div :class "wrap"

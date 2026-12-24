@@ -13,37 +13,15 @@
 
  (:h2 :id "speed" "Speed on a PC")
  (:p :class "say"
-  "Ves beside the fastest of the other six builds, on one core of a Ryzen 7 8845HS. Each bar is
-   the time of one round, so shorter is faster. Over all twelve, Ves takes "
-  (time-mean "C" "GCC -O2")
-  " times as long as GCC at "
-  (:code "-O2")
-  ", "
-  (time-mean "C" "Clang -O3")
-  " times as long as Clang at "
+  "We took our times down on 24 December 2026 and are measuring them again. They made C, C++ and
+   Ada look slower than they are. We had 15,638 ns for Heapsort from Clang at "
   (:code "-O3")
-  " and "
-  (time-mean "Rust" "opt-level=3")
-  " times as long as Rust. Beside the fastest build of each job it takes "
-  (time-mean-best)
-  " times as long.")
- (time-pairs)
- (:details :class "more"
-  (:summary "All seven builds in ns")
-  (:p :class "say"
-   "Less is better, and the fastest in each row is marked. All seven tie on CRC-32, so it has no
-    mark.")
-  (time))
- (:p :class "say after"
-  "Each time is the best of 45 turns, taken in three passes on 24 December 2026. From pass to pass
-   half of the times change by 2 % or less, and those of ChaCha20 by up to 10 %.")
- (:p :class "say after"
-  "Every program works out the CRC of the space packets bit by bit. Ves and Rust turn that loop
-   into a table by themselves. Without this job Ves takes "
-  (time-mean-without "ccsds")
-  " times as long as GCC at "
-  (:code "-O2")
-  ".")
+  ", and it takes about 3,100 ns.")
+ (:p :class "say"
+  "The mistake was ours. Our link script put the code and the data of those programs on one page of
+   memory. When a program writes to the page its code runs from, the processor drops the
+   instructions it has read and starts over. The data of the Ves programs lay on another page. The
+   instruction counts below don't change by this.")
 
  (:h2 :id "work" "Speed on other processors")
  (:p :class "say"
@@ -123,9 +101,6 @@
   (:li
    "Every program prints an answer. A separate version in Common Lisp works out what it should be,
     and a result only counts when they match after one round and again after several.")
-  (:li
-   "Times in ns are the best of 45 turns in three passes. All builds ran the same number of rounds
-    on the same core, one after the other, and the time to start a program is taken off.")
   (:li
    "Work is the number of instructions in one round, counted one by one. The start-up code and the
     printing are left out. Flash wait states and caches aren't counted.")
