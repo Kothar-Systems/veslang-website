@@ -93,7 +93,7 @@
   },
   {
    "part": "Vector loops",
-   "works on": "x86-64 at 128, 256 and 512 bits, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
+   "works on": "x86-64 at 128, 256 and 512 bits, Arm 64 at 128 bits under Linux, Cortex-M4, M7 and M33 with 4 bytes or 2 halves in one register",
    "proven by": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong",
    "missing": "RISC-V has no vector loops, and Arm 64 has them only under Linux. Elsewhere `vectorized` stops with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
   },

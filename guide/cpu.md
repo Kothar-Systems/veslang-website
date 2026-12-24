@@ -1,5 +1,5 @@
 # The CPU, C and the GPU
-> Single instructions as functions, reserved registers, assembly, C libraries and kernels.
+> Single instructions as functions, SIMD, reserved registers, assembly, C libraries and kernels.
 
 ## Instructions
 
@@ -16,6 +16,58 @@ check reverse_bits(1) == 0x8000_0000
 ```
 
 An instruction with no effect is a pure function, so the build can run it, as the `check` line does. One with an effect takes what it touches: `wfi` needs the core.
+
+## SIMD
+
+A SIMD instruction works on several numbers at once. The compiler uses them for loops over lists, and `+|` between two lists is such a loop:
+
+```ves
+mix(voice: [i16; 64], song: [i16; 64]) = [i16; 64] {
+    voice +| song
+} $ {
+    cycles 600
+}
+```
+
+On the Feather each `qadd16` adds two samples and holds both sums inside `i16`. The build counts 564 cycles for the 64 samples. With `lanes = 0` in `build.ves`, which turns SIMD off, it counts 1,746, and `cycles 600` stops the build.
+
+| Processor | Bits at once |
+|---|---|
+| x86-64 | 128, or 256 and 512 with `lanes = 256` and `lanes = 512` |
+| Arm 64 under Linux | 128 |
+| Cortex-M4, M7 and M33 | 32, as 4 bytes or 2 halves |
+| RISC-V and Cortex-M0+ | None |
+
+`vectorized` says that a loop must use SIMD. The build stops when it can't, and says why:
+
+```ves stop=V0421:4
+digest_of(bytes: [u8; 64]) = u32 {
+    reduce(bytes, 0, (digest, byte) -> (digest *% 31) +% byte)
+} $ {
+    vectorized
+}
+
+reactor Checker {
+    var bytes: [u8; 64] = map(1..64, (place) -> place as u8)
+
+    on every 1s {
+        bytes[0] = bytes[0] +% 1
+        digest = digest_of(bytes)
+
+        Log::info("digest {digest}")
+    }
+}
+```
+
+You can also call one yourself. `Arm::smlad` multiplies two pairs of halves and adds both products to a total:
+
+```ves
+multiply_pairs(left: [u32; 16], right: [u32; 16]) = i32 {
+    reduce(zip(left, right), 0, (total, (one, other)) -> Arm::smlad(one, other, total))
+}
+```
+
+It's the only SIMD instruction for arithmetic that has a function so far. Ves has no type for a SIMD register, and it doesn't use Helium or the RISC-V vector instructions.
 
 ## Reserved registers
 

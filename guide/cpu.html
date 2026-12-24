@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Single instructions as functions, reserved registers, assembly, C libraries and kernels.">
+<meta name="description" content="Single instructions as functions, SIMD, reserved registers, assembly, C libraries and kernels.">
 <meta property="og:title" content="The CPU, C and the GPU, Ves guide">
-<meta property="og:description" content="Single instructions as functions, reserved registers, assembly, C libraries and kernels.">
+<meta property="og:description" content="Single instructions as functions, SIMD, reserved registers, assembly, C libraries and kernels.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>The CPU, C and the GPU, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -58,7 +58,7 @@
 <li><a href="units.html">Units, frames and age</a></li>
 <li><a href="journals.html">Journals</a></li>
 <li><a href="cpu.html" aria-current="page">The CPU, C and the GPU</a>
-<ul><li><a href="#instructions">Instructions</a></li><li><a href="#reserved-registers">Reserved registers</a></li><li><a href="#assembly">Assembly</a></li><li><a href="#c">C</a></li><li><a href="#the-gpu">The GPU</a></li></ul></li></ul></details>
+<ul><li><a href="#instructions">Instructions</a></li><li><a href="#simd">SIMD</a></li><li><a href="#reserved-registers">Reserved registers</a></li><li><a href="#assembly">Assembly</a></li><li><a href="#c">C</a></li><li><a href="#the-gpu">The GPU</a></li></ul></li></ul></details>
 <details><summary>Standard library</summary>
 <ul><li><a href="library.html">The standard library</a></li>
 <li><a href="data.html">Lists and text</a></li>
@@ -102,7 +102,7 @@
 <script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
 </aside>
 <main id="main"><h1>The CPU, C and the GPU</h1>
-<p class="about">Single instructions as functions, reserved registers, assembly, C libraries and kernels.</p>
+<p class="about">Single instructions as functions, SIMD, reserved registers, assembly, C libraries and kernels.</p>
 <h2 id="instructions"><a href="#instructions">Instructions</a></h2>
 <p>Many of the target’s instructions are typed functions. The compiler emits that instruction.</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">reverse_bits</span><span class="op">(</span>word<span class="op">:</span> <span class="type">u32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">rbit</span><span class="op">(</span>word<span class="op">)</span>
@@ -114,6 +114,65 @@
 </span><span class="ln"><span class="kw">check</span> <span class="fn">reverse_bits</span><span class="op">(</span><span class="num">1</span><span class="op">)</span> <span class="op">==</span> <span class="num">0x8000_0000</span>
 </span></code></pre></figure>
 <p>An instruction with no effect is a pure function, so the build can run it, as the <code class="s">check</code> line does. One with an effect takes what it touches: <code class="s">wfi</code> needs the core.</p>
+<h2 id="simd"><a href="#simd">SIMD</a></h2>
+<p>A SIMD instruction works on several numbers at once. The compiler uses them for loops over lists, and <code class="s">+|</code> between two lists is such a loop:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">mix</span><span class="op">(</span>voice<span class="op">:</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">,</span> song<span class="op">:</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">i16</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    voice <span class="op">+|</span> song
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">cycles</span> <span class="num">600</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>On the Feather each <code class="s">qadd16</code> adds two samples and holds both sums inside <code class="s">i16</code>. The build counts 564 cycles for the 64 samples. With <code class="s">lanes = 0</code> in <code class="s">build.ves</code>, which turns SIMD off, it counts 1,746, and <code class="s">cycles 600</code> stops the build.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Processor</th>
+<th>Bits at once</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Processor">x86-64</td>
+<td data-in="Bits at once">128, or 256 and 512 with <code class="s">lanes = 256</code> and <code class="s">lanes = 512</code></td>
+</tr>
+<tr>
+<td data-in="Processor">Arm 64 under Linux</td>
+<td data-in="Bits at once">128</td>
+</tr>
+<tr>
+<td data-in="Processor">Cortex-M4, M7 and M33</td>
+<td data-in="Bits at once">32, as 4 bytes or 2 halves</td>
+</tr>
+<tr>
+<td data-in="Processor"><span class="unbroken">RISC-V</span> and Cortex-M0+</td>
+<td data-in="Bits at once">None</td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="s">vectorized</code> says that a loop must use SIMD. The build stops when it can’t, and says why:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">digest_of</span><span class="op">(</span>bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">reduce</span><span class="op">(</span>bytes<span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="op">(</span>digest<span class="op">,</span> byte<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">(</span>digest <span class="op">*%</span> <span class="num">31</span><span class="op">)</span> <span class="op">+%</span> byte<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    <span class="claim">vectorized</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Checker</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="num">64</span><span class="op">]</span> <span class="op">=</span> <span class="fn">map</span><span class="op">(</span><span class="num">1</span><span class="op">..</span><span class="num">64</span><span class="op">,</span> <span class="op">(</span>place<span class="op">)</span> <span class="op">-&gt;</span> place <span class="kw">as</span> <span class="type">u8</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        bytes<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">=</span> bytes<span class="op">[</span><span class="num">0</span><span class="op">]</span> <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 8">        digest <span class="op">=</span> <span class="fn">digest_of</span><span class="op">(</span>bytes<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"digest </span><span class="hole">{digest}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 4.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0421">V0421</a>]: vectorized in the $ block of digest_of, but on line 2 one item needs a result of the item before it</span></code></pre></div></figure>
+<p>You can also call one yourself. <code class="s">Arm::smlad</code> multiplies two pairs of halves and adds both products to a total:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">multiply_pairs</span><span class="op">(</span>left<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">,</span> right<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">16</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">i32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">reduce</span><span class="op">(</span><span class="fn">zip</span><span class="op">(</span>left<span class="op">,</span> right<span class="op">)</span><span class="op">,</span> <span class="num">0</span><span class="op">,</span> <span class="op">(</span>total<span class="op">,</span> <span class="op">(</span>one<span class="op">,</span> other<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Arm</span><span class="op">::</span><span class="fn">smlad</span><span class="op">(</span>one<span class="op">,</span> other<span class="op">,</span> total<span class="op">)</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>It’s the only SIMD instruction for arithmetic that has a function so far. Ves has no type for a SIMD register, and it doesn’t use Helium or the <span class="unbroken">RISC-V</span> vector instructions.</p>
 <h2 id="reserved-registers"><a href="#reserved-registers">Reserved registers</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">reserve</span> r10
 </span><span class="ln"><span class="kw">reserve</span> r9 <span class="kw">as</span> frame_base<span class="op">:</span> <span class="type">addr</span>
@@ -218,7 +277,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=252c92f1" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=00349797" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=06a8a940" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

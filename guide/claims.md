@@ -13,7 +13,7 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | `stack 8` | It uses at most 8 bytes of stack, with all it calls and the interrupts that may land on top. |
 | `bytes 120` | Its machine code takes at most 120 bytes. |
 | `energy 2uJ` | It uses at most 2 microjoules. It needs the energy file of your board. |
-| `vectorized` | Its loops use vector instructions. See [for](repetition.html#for) for the targets that have them. |
+| `vectorized` | Its loops use [SIMD](cpu.html#simd) instructions. |
 | `unroll 4` `tile 8` | The shape of its loops. No target acts on them yet, so they stop the build. |
 | `decreases fields` | That parameter falls on every recursive call. |
 | `depth 8` | At most 8 calls of a recursive function are open at once. One more is a fault. |

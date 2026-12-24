@@ -34,6 +34,11 @@
  (:p :class "say"
   "Ves proves while it builds that every index is in range. Rust and Ada check an index at run time
    when their compilers can't prove it, and C and C++ check none.")
+ (:p :class "say"
+  "Ves runs the FIR filter with "
+  (:a :href "guide/cpu.html#simd" "SIMD")
+  ". One round takes 2,445 instructions on x86-64, and 9,484 with SIMD turned off. On the Cortex-M4
+   it takes 3,533 and 6,672, and on Arm 64 1,868 and 8,460.")
  (speed)
 
  (:h2 :id "size" "Size")
