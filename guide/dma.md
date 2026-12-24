@@ -176,4 +176,4 @@ The registers of the DMA controller belong to the `DMA` module. A program that w
 
 ## Tests
 
-Transfers have run in our own simulator of the Pico 2. QEMU has no DMA for the STM32F405, so nobody has seen a transfer there yet, and none has run on a physical chip.
+Transfers have run in our own simulator of the Pico 2. Nobody has seen one on the STM32F405 yet, and none has run on a physical chip.

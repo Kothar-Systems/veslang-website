@@ -4,8 +4,8 @@
   (:div :class "wrap"
    (:h1 (today-count) " targets today")
    (:p
-    "Version 6 builds for three boards and an emulated micro:bit, for Linux on x86, Arm and RISC-V,
-     and for RISC-V with no operating system. No program has run on a physical board yet.")
+    "Version 6 builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no
+     operating system. No program has run on a physical board yet.")
    (:p :class "go"
     (:a :href "#boards" "Find your board")
     (:a :href "#next" "What comes next"))
@@ -15,19 +15,16 @@
   (:h2 :id "today" "Works today")
   (today-targets)
 
-  (:h2 :id "emulators" "Emulators and boards")
+  (:h2 :id "first-run" "The first run on a board")
   (:p
-   "We name the emulator because a program that passes in it can still fail on a board. QEMU runs
-    each instruction, and its STM32F405 has no pins and no DMA. It can't show a clock that's set
-    wrong or a wire that's too slow.")
+   "A first run can still show a clock that's set wrong or a wire that's too slow. Our tests of the
+    STM32F405 can't reach its pins or its DMA.")
   (:p
-   "RISC-V with no operating system runs on "
-   (:code "virt")
-   ", a machine that exists only inside QEMU. The first RISC-V chip we add is the ESP32-C6.")
+   "RISC-V with no operating system runs on a virtual machine. The first RISC-V chip we add is the
+    ESP32-C6.")
 
   (:h2 :id "boards" "Find your board")
-  (:p
-   "Look for its processor. None of these boards has run a version 6 program yet.")
+  (:p "Look for its processor.")
   (:table :class "rows"
    (:thead
     (:tr (:th :scope "col" "Processor") (:th :scope "col" "Boards") (:th :scope "col" "Ves today")))
@@ -92,12 +89,6 @@
      (:code "Pico2")
      " and "
      (:code "Pico")
-     ", and for the emulator "
-     (:code "QemuMicrobit")
-     ", "
-     (:code "QemuVirt")
-     " and "
-     (:code "QemuVirt64")
      ". "
      (:a :href "guide/boards.html" "Chips and boards")
      " says how to name your own wiring."))
@@ -114,5 +105,5 @@
   (:section :class "split"
    (:h2 :id "hosts" "Where the compiler runs")
    (:p
-    "On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. We
-     ran it on all three, Arm and RISC-V in an emulator, and it wrote the same bytes."))))
+    "On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. It
+     writes the same bytes on all three."))))

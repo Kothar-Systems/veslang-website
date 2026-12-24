@@ -33,7 +33,7 @@ module Boards::FeatherF405 {
 
 `build.ves` picks the board with `board = FeatherF405`, and code reaches it as `Board`. A program that uses `Board::led` builds for every board that names a `led`.
 
-The library has the boards `FeatherF405`, `Pico2` and `Pico`. It also has two machines of the emulator QEMU: `virt` with a RISC-V core, as `QemuVirt` and `QemuVirt64`, and `microbit` with a Cortex-M0, as `QemuMicrobit`.
+The library has the boards `FeatherF405`, `Pico2` and `Pico`. Three more are virtual, for work without a board: `QemuVirt` and `QemuVirt64` with a RISC-V core, and `QemuMicrobit` with a Cortex-M0.
 
 At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
 

@@ -32,7 +32,8 @@
   (:import-from #:ves-website/builder/verdict-table #:count-refused #:make-verdict-table)
   (:import-from #:ves-website/builder/verdicts #:find-verdict #:keep-message)
   (:import-from #:ves-website/builder/work-tables
-                #:describe-work-without #:make-since-table #:make-size-table #:make-speed-table)
+                #:describe-fixed-part #:describe-job-code #:describe-work-without
+                #:make-since-table #:make-size-table #:make-speed-table)
   (:import-from #:ves-website/builder/works
                 #:count-parts #:make-figure #:make-jump-list #:make-part-list)
   (:import-from #:ves-website/builder/works-groups #:read-works-date)
@@ -49,8 +50,8 @@
     ("cluster" make-cluster) ("coming-targets" make-coming-table)
     ("compiler-mb" format-compiler-megabytes)
     ("compiler-size" make-compiler-size-bars) ("count" count-results) ("exhibit" make-exhibit)
-    ("film" show-film) ("globe" show-globe) ("hello-size" make-hello-size-bars)
-    ("jobs" make-job-list)
+    ("film" show-film) ("fixed-part" describe-fixed-part) ("globe" show-globe)
+    ("hello-size" make-hello-size-bars) ("job-code" describe-job-code) ("jobs" make-job-list)
     ("library-cost" make-cost-table) ("library-count" count-modules)
     ("machine" show-machine-code) ("machine-bytes" count-code-bytes)
     ("math-c-faster" count-faster-c)

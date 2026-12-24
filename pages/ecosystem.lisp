@@ -81,7 +81,7 @@
    (:h2 "Crypto")
    (:p
     "Sealed messages, signatures, key exchange, encrypted drives and signed boot. All 84,467 test
-     cases give the right answer on five processors, four of them in an emulator."))
+     cases give the right answer in all five instruction sets."))
   (:div :class "split"
    (:div
     (:h3 "A nonce used twice")

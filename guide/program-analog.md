@@ -52,4 +52,4 @@ show(level: Level) = none {
 
 `cycles 400` and `stack 16` are [limits](proofs.html#limits). A change to `convert` that takes longer stops the build.
 
-Nobody has run this on a physical board yet, and we haven't seen a conversion in the emulator.
+Nobody has run this on a physical board yet, and our tests haven't seen a conversion.

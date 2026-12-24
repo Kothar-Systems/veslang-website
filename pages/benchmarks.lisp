@@ -25,9 +25,8 @@
 
  (:h2 :id "work" "Speed on other processors")
  (:p :class "say"
-  "We have no chips to time yet, so this counts instructions in an emulator. The Ves programs run
-   on Linux there. So do the others on x86-64 and 64 bit Arm, and the rest of theirs run on a
-   simulated board with the same instruction set. 1.1× means 1.1 times as many as GCC at "
+  "We have no chips to time yet, so this counts instructions. 1.1× means 1.1 times as many as GCC
+   at "
   (:code "-O2")
   ", over all twelve jobs. Without the space packets Ves takes "
   (work-without "ccsds")
@@ -40,9 +39,16 @@
  (:h2 :id "size" "Size")
  (:p :class "say"
   "All twelve programs together, with every byte that gets loaded. 1 KB is 1,000 bytes. We lose
-   this one. A Ves program with nothing in it is already 1,122 to 1,538 bytes, since each one
-   carries the code that reports a fault. The start-up file of the others has none. The smallest
-   in each row is marked.")
+   this one. Every program carries a part that starts it and prints the answer, and in Ves it
+   reports faults too. That part is "
+  (fixed-part "Ves")
+  " bytes in Ves and "
+  (fixed-part "C")
+  " in C, and these twelve small programs carry it twelve times. Without it, Ves takes "
+  (job-code)
+  " times the bytes of GCC at "
+  (:code "-Os")
+  ". The smallest in each row is marked.")
  (program-size)
 
  (:h2 :id "library" "What the library costs on a chip")

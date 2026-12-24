@@ -275,7 +275,7 @@
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 55 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
-<p><code class="s">Boot::entry</code> gives <code class="s">Nothing</code> when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. <code class="s">Boot::jump</code> takes only an entry that it has tested. <code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In an emulator it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
+<p><code class="s">Boot::entry</code> gives <code class="s">Nothing</code> when the address is not aligned, or when the first instruction lies outside the region or is no Thumb code. <code class="s">Boot::jump</code> takes only an entry that it has tested. <code class="s">ImageHeader::view</code> checks the length, and the program checks the rest: the magic number, a size inside the range, and the checksum over every byte of the image. In our tests it starts a good image, and it halts on a damaged one, a wrong magic number, a size of 0, a size that is too large, and erased flash.</p>
 <p>An address outside every region in <code class="s">build.ves</code> and every device of the chip stops the build with <a href="errors.html#V0906">V0906</a>.</p>
 <h2 id="virtual-memory"><a href="#virtual-memory">Virtual memory</a></h2>
 <p>Page table entries are layouts, as below. Mapping a page isn’t built yet.</p>
@@ -295,7 +295,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4c40f21a" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

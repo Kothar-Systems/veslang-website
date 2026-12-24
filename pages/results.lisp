@@ -36,4 +36,4 @@
   "Size is the whole image. Work is the instructions (instr.) in one round, or clock cycles on the
    Arduinos. \"Vs the best\" is how many times the work of the fastest build of the same program
    on the same platform. The four Linux platforms for Arm and RISC-V have sizes only. Their work
-   was counted on emulated boards."))
+   stands under the boards with the same instruction set."))

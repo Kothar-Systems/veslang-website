@@ -12,6 +12,7 @@ sbcl --script site.lisp bench/run WORK out=results.json
   and counts its work. It keeps a few gigabytes of images in `WORK`.
 - `version6.lisp` counts the instructions of version 6 of Ves, and `time.lisp` and `buildtime.lisp`
   take the times. Run them on a computer that does nothing else.
+- `fixed-part.lisp` measures what a program takes when its job does nothing.
 - `tools/count.c` is a QEMU plugin that counts instructions, `tools/step.c` counts them on x86, and
   `tools/cycles.c` counts AVR cycles with simavr.
 - `GNAT` names the folder of the Alire project's GNAT toolchains for bare boards.

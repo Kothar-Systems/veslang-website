@@ -1,0 +1,20 @@
+module Job {
+    type State: record {
+        unused: u32
+    } $ {
+        public
+    }
+
+    store: State $ {
+        public
+        zeroed
+    }
+
+    bench(change state: State, rounds: u32) = u32 {
+        _ = state
+
+        rounds
+    } $ {
+        public
+    }
+}

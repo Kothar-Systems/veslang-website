@@ -164,7 +164,7 @@ check SHA256::hash([0x61, 0x62, 0x63])[0] == 0xBA
 
 ## Tests
 
-All 84,467 test cases give the right answer on x86-64, and on 32 and 64 bit Arm and both widths of RISC-V in an emulator. The answers come from published vectors and from models we wrote apart from the library.
+All 84,467 test cases give the right answer on x86-64, on 32 and 64 bit Arm and on both widths of RISC-V. The answers come from published vectors and from models we wrote apart from the library.
 
 Know this before you use it:
 

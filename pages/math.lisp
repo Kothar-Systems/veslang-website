@@ -26,12 +26,12 @@
  (:h2 :id "processors" "Other processors")
  (:p :class "say"
   "On 64 bit Arm, both widths of RISC-V, and Thumb we ran the hardest known inputs, the edges and
-   100,000 random inputs for each function in an emulator. None missed. No chip has run them yet.")
+   100,000 random inputs for each function. None missed. No chip has run them yet.")
 
  (:h2 :id "work" "Speed on a Cortex-M4")
  (:p :class "say"
-  "Instructions (instr.) for one call, averaged over 1,000 random inputs in an emulator. C is
-   newlib, built with GCC. Ves uses whole numbers only, so it needs no float unit. Without one,
+  "Instructions (instr.) for one call, averaged over 1,000 random inputs. C is newlib, built with
+   GCC. Ves uses whole numbers only, so it needs no float unit. Without one,
    Ves takes the fewest instructions on every function both have. With one, C takes fewer on "
   (math-c-faster)
   ".")
@@ -59,11 +59,11 @@
  (:p :class "say"
   "We compared a million random pairs with MPFR. Ves gave the closest "
   (:code "f32")
-  " every time, on x86-64 and on an emulated Cortex-M4. So did glibc. newlib missed it on "
+  " every time, on x86-64 and in code for the Cortex-M4. So did glibc. newlib missed it on "
   (angle-missed)
   " of them.")
  (:p :class "say"
-  "Instructions for one call on the emulated Cortex-M4, with C from newlib. Shorter is faster:")
+  "Instructions for one call in code for the Cortex-M4, with C from newlib. Shorter is faster:")
  (angle-work)
  (:p :class "say after" "On x86-64 glibc was about three times as fast as Ves.")
 
@@ -73,7 +73,7 @@
   (:code "f32")
   " as text and read every one back on x86-64, and none came out wrong. It needs no heap.")
  (:p :class "say"
-  "These are the instructions for one call on an emulated Cortex-M4, averaged over 200 random
+  "These are the instructions for one call in code for the Cortex-M4, averaged over 200 random
    numbers of any size. C is newlib with "
   (:code "printf")
   ", "

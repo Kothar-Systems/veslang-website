@@ -82,7 +82,7 @@
   {
    "part": "Regions for values, types and functions, memory that survives a reset",
    "works on": "STM32F405, Pico 2, bare RISC-V of 32 bits",
-   "proven by": "board programs in the emulator, the simulator and QEMU's `virt`",
+   "proven by": "board programs in the emulator, the simulator and a virtual machine",
    "missing": ""
   },
   {
@@ -142,7 +142,7 @@
   {
    "part": "Secrets are cleared from registers, every stack, ports, DMA buffers and the copy a restart uses, and from memory that they move out of",
    "works on": "x86-64, Arm 64, Thumb, RISC-V 64, RISC-V 32",
-   "proven by": "139 of 139 runs with two keys end alike. On the emulated STM32F405 an interrupt at each of 720 places, a hardware fault at each of 240 and a reset at each of 103 leave nothing, and the crash record holds nothing at 233 places. On the two RISC-V boards of QEMU an interrupt at each of 949 and 1,156 places, a hardware fault at each of 700 and a reset at each of 301 leave nothing. 23 planted mistakes are all found",
+   "proven by": "139 of 139 runs with two keys end alike. On the emulated STM32F405 an interrupt at each of 720 places, a hardware fault at each of 240 and a reset at each of 103 leave nothing, and the crash record holds nothing at 233 places. On two virtual RISC-V boards an interrupt at each of 949 and 1,156 places, a hardware fault at each of 700 and a reset at each of 301 leave nothing. 23 planted mistakes are all found",
    "missing": "The registers that an interrupt saved stay on the stack until the call on secrets returns. The runs with interrupts cover two small programs, and none ran on the Pico 2"
   },
   {
@@ -219,7 +219,7 @@
   },
   {
    "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
-   "works on": "the machine `virt` of QEMU",
+   "works on": "a virtual machine",
    "proven by": "46 board programs at 32 bits, and random programs with interrupts, like the model",
    "missing": "The 46 programs have no run at 64 bits. No RISC-V chip yet, and no DMA, flash journal or watchdog there"
   },
@@ -328,7 +328,7 @@
   {
    "part": "The compiler starts on a computer with 3 GB of memory",
    "works on": "x86-64",
-   "proven by": "a Linux kernel with 3 GB in QEMU",
+   "proven by": "a Linux kernel with 3 GB in a virtual machine",
    "missing": "We kept no record of this run. The compiler names 6.4 GB of addresses, so under `ulimit -v` below that Linux ends it with signal 11 before its first instruction"
   },
   {

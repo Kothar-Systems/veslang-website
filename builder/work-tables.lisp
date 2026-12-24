@@ -6,10 +6,14 @@
   (:import-from #:ves-website/builder/figures
                 #:format-bytes #:format-times #:make-figure-cell #:make-figure-row
                 #:make-figure-table)
-  (:import-from #:ves-website/builder/numbers #:divide #:find-geometric-mean #:format-fixed)
+  (:import-from #:ves-website/builder/json #:field)
+  (:import-from #:ves-website/builder/numbers
+                #:divide #:find-geometric-mean #:format-count #:format-fixed)
   (:import-from #:ves-website/builder/platforms #:*instruction-sets*)
-  (:import-from #:ves-website/builder/results #:count-bytes #:count-work #:pick-rows)
-  (:export #:describe-work-without #:make-since-table #:make-size-table #:make-speed-table))
+  (:import-from #:ves-website/builder/results
+                #:count-bytes #:count-work #:pick-rows #:read-rows)
+  (:export #:describe-fixed-part #:describe-job-code #:describe-work-without #:make-since-table
+           #:make-size-table #:make-speed-table))
 
 (in-package #:ves-website/builder/work-tables)
 
@@ -19,6 +23,7 @@
 
 (defparameter *version-6* (make-build "Ves" "Ves" "version 6"))
 (defparameter *measure* (make-build "GCC -O2" "C" "GCC -O2"))
+(defparameter *small-c* (make-build "GCC -Os" "C" "GCC -Os"))
 
 (defparameter *fast-builds*
   (list *version-6*
@@ -31,7 +36,7 @@
 
 (defparameter *small-builds*
   (list *version-6*
-        (make-build "GCC -Os" "C" "GCC -Os")
+        *small-c*
         *measure*
         (make-build "Clang -Oz" "C" "Clang -Oz")
         (make-build "C++ -Os" "C++" "GCC -Os")
@@ -43,6 +48,9 @@
         (make-build "Version 6" "Ves" "version 6")))
 
 (defparameter *job-names* (mapcar #'job-name *jobs*))
+
+;; The bytes of a program whose job does nothing, by platform and language.
+(defparameter *fixed-parts* (read-rows "fixed_part.json"))
 
 (defun find-row (job platform build)
   (first (pick-rows :job job
@@ -56,14 +64,22 @@
                              collect (divide (count-work (find-row job platform build))
                                              (count-work (find-row job platform *measure*))))))
 
-(defun describe-work-without (left-out-job)
-  "The least and the most work of Ves over the instruction sets, without one program."
-  (let* ((jobs (remove left-out-job *job-names* :test #'string=))
-         (factors (loop for (platform) in *instruction-sets*
-                        collect (compare-work platform *version-6* jobs))))
+(defun describe-range (format-number measure-platform)
+  "The least and the most of a number over the instruction sets."
+  (let ((numbers (loop for (platform) in *instruction-sets*
+                       collect (funcall measure-platform platform))))
     (format nil "~a to ~a"
-            (format-fixed (reduce #'min factors) 1)
-            (format-fixed (reduce #'max factors) 1))))
+            (funcall format-number (reduce #'min numbers))
+            (funcall format-number (reduce #'max numbers)))))
+
+(defun format-factor (factor)
+  (format-fixed factor 1))
+
+(defun describe-work-without (left-out-job)
+  "The work of Ves beside GCC, without one program."
+  (let ((jobs (remove left-out-job *job-names* :test #'string=)))
+    (describe-range #'format-factor
+                    (lambda (platform) (compare-work platform *version-6* jobs)))))
 
 (defun make-work-cells (platform builds is-best-marked)
   "Factors that read the same are both the best, whatever digits lie behind them."
@@ -90,6 +106,25 @@
   "The bytes of all the programs together."
   (loop for job in *job-names*
         sum (count-bytes (find-row job platform build))))
+
+(defun find-fixed-part (platform language)
+  (field (field *fixed-parts* platform) language))
+
+(defun describe-fixed-part (language)
+  (describe-range #'format-count
+                  (lambda (platform) (find-fixed-part platform language))))
+
+(defun add-job-code (platform build)
+  "The bytes of all the programs without the part that each of them carries."
+  (- (add-sizes platform build)
+     (* (length *job-names*) (find-fixed-part platform (build-language build)))))
+
+(defun describe-job-code ()
+  "The size of the jobs alone in Ves beside GCC at -Os."
+  (describe-range #'format-factor
+                  (lambda (platform)
+                    (divide (add-job-code platform *version-6*)
+                            (add-job-code platform *small-c*)))))
 
 (defun make-size-cells (platform)
   (let* ((totals (mapcar (lambda (build) (add-sizes platform build)) *small-builds*))

@@ -23,7 +23,7 @@ The modules under `Net::Card` drive a card, and `Linux::Sockets` calls Linux. Th
 
 ## Answer pings with no operating system
 
-This program starts on a bare RISC-V machine of 32 bits, drives its network card and answers pings. It takes 9,962 bytes. In the emulator QEMU we sent it 200 pings, and it answered all of them.
+This program starts on a bare RISC-V machine of 32 bits, drives its network card and answers pings. It takes 9,962 bytes. We sent it 200 pings, and it answered all of them.
 
 ```ves project=pings file=programs/pings/main.ves lines=1-37 title=src/main.ves
 ```
@@ -159,7 +159,7 @@ answer(question: HTTP::Question<64>) = Bounded<u8, 1024> {
 
 `HTTP::WebServer` does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. `Net::TCP` carries the bytes, and your program gives them to a network card, a serial line or a USB cable.
 
-One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page in the emulator QEMU, and it answered.
+One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page, and it answered.
 
 A web page of a board has no TLS, so one that switches something belongs on a line you trust.
 

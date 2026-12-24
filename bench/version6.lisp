@@ -13,7 +13,7 @@
   (:import-from #:ves-website/builder/json #:field #:make-object #:read-json #:write-json)
   (:import-from #:ves-website/builder/numbers #:find-geometric-mean)
   (:import-from #:ves-website/builder/results #:count-work #:pick-rows)
-  (:export #:main))
+  (:export #:*platforms* #:main))
 
 (in-package #:ves-website/bench/version6)
 

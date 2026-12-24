@@ -67,12 +67,12 @@
   `((:h2 "Work for one round")
     (:p :class "say"
      "Instructions for the fastest build in each language, counted one by one. On the two Arduinos
-      it's clock cycles, at 16 MHz. Less is better. All of this ran in an emulator. "
+      it's clock cycles, at 16 MHz. Less is better. "
      (:b "Ves")
-     " ran as a Linux program with the instruction set of that row, and the others ran on a
-      simulated board, except on x86-64. "
+     " ran as a Linux program with the instruction set of that row. "
      (:b "Ves, old")
-     " is our first compiler. An empty place means that we have no number.")
+     " is our first compiler. An empty place means that we have no number. "
+     (:a :href "../benchmarks.html#how" "How we measured"))
     (:raw ,(make-job-work job))))
 
 (defun make-size-part (job)

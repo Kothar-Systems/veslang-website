@@ -167,7 +167,7 @@
 </table></div>
 <p>The modules under <code class="s">Net::Card</code> drive a card, and <code class="s">Linux::Sockets</code> calls Linux. The others touch no device and no clock: your reactor gives them bytes and the time. So the same code runs on a board and in a test on your computer.</p>
 <h2 id="answer-pings-with-no-operating-system"><a href="#answer-pings-with-no-operating-system">Answer pings with no operating system</a></h2>
-<p>This program starts on a bare <span class="unbroken">RISC-V</span> machine of 32 bits, drives its network card and answers pings. It takes 9,962 bytes. In the emulator QEMU we sent it 200 pings, and it answered all of them.</p>
+<p>This program starts on a bare <span class="unbroken">RISC-V</span> machine of 32 bits, drives its network card and answers pings. It takes 9,962 bytes. We sent it 200 pings, and it answered all of them.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">Card</span><span class="op">::</span><span class="type">VirtIO</span>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">Ethernet</span>
 </span><span class="ln"><span class="kw">use</span> <span class="type">Net</span><span class="op">::</span><span class="type">IP</span>
@@ -372,7 +372,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">HTTP::WebServer</code> does the rest for up to 32 visitors at once. It lets them in, gives your program each question once and sends the answers. <code class="s">Net::TCP</code> carries the bytes, and your program gives them to a network card, a serial line or a USB cable.</p>
-<p>One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page in the emulator QEMU, and it answered.</p>
+<p>One of our examples is a web server for the same bare machine as above. It takes 25,168 bytes. We asked it for its page, and it answered.</p>
 <p>A web page of a board has no TLS, so one that switches something belongs on a line you trust.</p>
 <h2 id="ask-a-server-over-tls"><a href="#ask-a-server-over-tls">Ask a server over TLS</a></h2>
 <p><code class="s">TLS</code> is a client for TLS 1.3. Your program can ask a web server for a page or report to an MQTT broker with it. Nobody outside of this project has checked it yet, and it checks less than a browser does:</p>
@@ -421,7 +421,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4c40f21a" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

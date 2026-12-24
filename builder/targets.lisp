@@ -41,46 +41,62 @@
   "Keeps a name with a hyphen on one line."
   (regex-replace-all "\\b\\w+-\\w+\\b\\+?" text "<span class=\"s\">\\&</span>"))
 
-(defun make-target-row (target make-run-cell)
-  (element "tr" nil
-           (element "td" nil (field target "name"))
-           (element "td" nil (keep-names-whole (field target "chip")))
-           (funcall make-run-cell target)))
+(defstruct column
+  heading make-cell)
 
-(defun make-family-body (family targets make-run-cell)
-  (element "tbody" nil
-           (element "tr" nil
-                    (element "th" '(:colspan "3" :scope "rowgroup") (field family "title")))
-           (string #\Newline)
-           (loop for target in targets
-                 collect (make-target-row target make-run-cell)
-                 collect (string #\Newline))))
+(defun make-name-cell (target)
+  (element "td" nil (field target "name")))
 
-(defun make-table (is-wanted run-head make-run-cell)
-  "One group of rows for each family. RUN-HEAD is the head of the last column."
-  (element "table" '(:class "rows kinds")
-           (element "thead" nil
-                    (element "tr" nil
-                             (loop for head in (list "Target" "Processor" run-head)
-                                   collect (element "th" '(:scope "col") head))))
-           (join-lines (loop for family in (field *targets* "families")
-                             for targets = (list-targets family is-wanted)
-                             when targets
-                               collect (make-family-body family targets make-run-cell)))))
-
-(defun make-test-cell (target)
-  (element "td" nil (field target "ran")))
+(defun make-chip-cell (target)
+  (element "td" nil (keep-names-whole (field target "chip"))))
 
 (defun make-old-run-cell (target)
   (if (has-value target "state" "ran")
-      (element "td" nil "Ran in an emulator")
+      (element "td" nil "Built and ran")
       (element "td" '(:class "never") "Built, never run")))
 
+(defparameter *columns*
+  (list (make-column :heading "Target" :make-cell #'make-name-cell)
+        (make-column :heading "Processor" :make-cell #'make-chip-cell)))
+
+(defparameter *old-run-column*
+  (make-column :heading "Our first compiler" :make-cell #'make-old-run-cell))
+
+(defun make-target-row (target columns)
+  (element "tr" nil
+           (loop for column in columns
+                 collect (funcall (column-make-cell column) target))))
+
+(defun make-family-body (family targets columns)
+  (element "tbody" nil
+           (element "tr" nil
+                    (element "th"
+                             (list :colspan (format nil "~d" (length columns)) :scope "rowgroup")
+                             (field family "title")))
+           (string #\Newline)
+           (loop for target in targets
+                 collect (make-target-row target columns)
+                 collect (string #\Newline))))
+
+(defun make-table (is-wanted columns)
+  "One group of rows for each family."
+  (element "table" '(:class "rows kinds")
+           (element "thead" nil
+                    (element "tr" nil
+                             (loop for column in columns
+                                   collect (element "th"
+                                                    '(:scope "col")
+                                                    (column-heading column)))))
+           (join-lines (loop for family in (field *targets* "families")
+                             for targets = (list-targets family is-wanted)
+                             when targets
+                               collect (make-family-body family targets columns)))))
+
 (defun make-today-table ()
-  (make-table #'is-today "How we test it" #'make-test-cell))
+  (make-table #'is-today *columns*))
 
 (defun make-coming-table ()
-  (make-table (complement #'is-today) "Our first compiler" #'make-old-run-cell))
+  (make-table (complement #'is-today) (append *columns* (list *old-run-column*))))
 
 (defun make-planned-section (title anchor rows)
   (element "section" nil

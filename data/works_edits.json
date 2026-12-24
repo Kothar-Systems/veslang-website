@@ -1,5 +1,29 @@
 [
  {
+  "part": "Regions for values, types and functions, memory that survives a reset",
+  "field": "proven by",
+  "was": "board programs in the emulator, the simulator and QEMU's `virt`",
+  "now": "board programs in the emulator, the simulator and a virtual machine"
+ },
+ {
+  "part": "Secrets are cleared from registers, every stack, ports, DMA buffers and the copy a restart uses, and from memory that they move out of",
+  "field": "proven by",
+  "was": "139 of 139 runs with two keys end alike. On the emulated STM32F405 an interrupt at each of 720 places, a hardware fault at each of 240 and a reset at each of 103 leave nothing, and the crash record holds nothing at 233 places. On the two RISC-V boards of QEMU an interrupt at each of 949 and 1,156 places, a hardware fault at each of 700 and a reset at each of 301 leave nothing. 23 planted mistakes are all found",
+  "now": "139 of 139 runs with two keys end alike. On the emulated STM32F405 an interrupt at each of 720 places, a hardware fault at each of 240 and a reset at each of 103 leave nothing, and the crash record holds nothing at 233 places. On two virtual RISC-V boards an interrupt at each of 949 and 1,156 places, a hardware fault at each of 700 and a reset at each of 301 leave nothing. 23 planted mistakes are all found"
+ },
+ {
+  "part": "Bare RISC-V of 32 and 64 bits: startup, timers, interrupts at levels, faults and restarts, crash record",
+  "field": "works on",
+  "was": "the machine `virt` of QEMU",
+  "now": "a virtual machine"
+ },
+ {
+  "part": "The compiler starts on a computer with 3 GB of memory",
+  "field": "proven by",
+  "was": "a Linux kernel with 3 GB in QEMU",
+  "now": "a Linux kernel with 3 GB in a virtual machine"
+ },
+ {
   "part": "`ves show` with five forms: ir, ast, rows, stack and layout",
   "field": "proven by",
   "was": "62 of 62 tests in tests/tools/show",

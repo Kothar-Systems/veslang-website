@@ -126,7 +126,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has the boards <code class="s">FeatherF405</code>, <code class="s">Pico2</code> and <code class="s">Pico</code>. It also has two machines of the emulator QEMU: <code class="s">virt</code> with a <span class="unbroken">RISC-V</span> core, as <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>, and <code class="s">microbit</code> with a Cortex-M0, as <code class="s">QemuMicrobit</code>.</p>
+<p>The library has the boards <code class="s">FeatherF405</code>, <code class="s">Pico2</code> and <code class="s">Pico</code>. Three more are virtual, for work without a board: <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> with a <span class="unbroken">RISC-V</span> core, and <code class="s">QemuMicrobit</code> with a Cortex-M0.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
 <p>The code uses the names of the chip, and the board has other names printed on it. This is <a target="_blank" rel="noopener" href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit’s list</a>:</p>
@@ -293,7 +293,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4c40f21a" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
