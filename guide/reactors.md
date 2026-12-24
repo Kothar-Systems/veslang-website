@@ -61,7 +61,7 @@ reactor Motor {
 | Line | What it does |
 |---|---|
 | `owns` | Takes a device, pin, region or DMA channel. One reactor owns each. |
-| `var` | State that lasts between reactions. After a restart it has its first value again. |
+| `var` | State that lasts between reactions, and through a restart. |
 | `input`, `output` | Ports for messages. |
 | `?` | A rule that must hold after every reaction. |
 | `on` | A reaction. |
@@ -223,6 +223,8 @@ Deadlines, from the trigger to the end
 ## When a reaction faults
 
 A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, `on start` runs again and its journal is read back. The other reactors keep running.
+
+The state then holds what it held before the reaction that failed. Set in `on start` what has to begin again.
 
 A write to a pin or a device happens at once, so a later fault in the same reaction doesn't take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. `output high` sets that level, and `fault high` or `fault low` names another one for after a fault:
 

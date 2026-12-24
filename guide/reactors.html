@@ -198,7 +198,7 @@
 </tr>
 <tr>
 <td data-in="Line"><code class="s">var</code></td>
-<td data-in="What it does">State that lasts between reactions. After a restart it has its first value again.</td>
+<td data-in="What it does">State that lasts between reactions, and through a restart.</td>
 </tr>
 <tr>
 <td data-in="Line"><code class="s">input</code>, <code class="s">output</code></td>
@@ -367,6 +367,7 @@
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
+<p>The state then holds what it held before the reaction that failed. Set in <code class="s">on start</code> what has to begin again.</p>
 <p>A write to a pin or a device happens at once, so a later fault in the same reaction doesn’t take it back. Before the reactor starts again, each of its output pins goes back to the level it had at boot. <code class="s">output high</code> sets that level, and <code class="s">fault high</code> or <code class="s">fault low</code> names another one for after a fault:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">power_latch<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">output</span>
@@ -418,7 +419,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=8073c586" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
