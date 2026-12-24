@@ -123,4 +123,4 @@ What has no counterpart in Ves becomes a gap, and the build stops there with [V0
 gap("board.c:38: this line calls HAL_UART_Transmit, which is not in this folder")
 ```
 
-Memory from the heap, unions, functions kept as values and most assembly end that way, and so do calls of functions that are not in the folder. The command lists every gap. To keep a C library as it is, [link it](cpu.html#c).
+Memory from the heap, unions, functions kept as values, casts that show data as another type and most assembly end that way, and so do calls of functions that are not in the folder. The command lists every gap. To keep a C library as it is, [link it](cpu.html#c).

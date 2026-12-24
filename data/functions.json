@@ -1094,6 +1094,10 @@
     "about": "Functions on f64. Each gives the f64 nearest to the true result, ties to even, with the same bits on every chip. The rule of a function says which inputs it takes, and the build proves it at each call.",
     "entries": [
      [
+      "type Ratio: f64 ? -1.0..1.0",
+      "A number from -1 to 1, such as a sine."
+     ],
+     [
       "square_root(value: f64) = f64 ? value >= 0.0",
       "Gives the square root of value."
      ],
@@ -1116,6 +1120,26 @@
      [
       "exponential_ten(value: f64) = f64 ? value <= 308.254715559916718",
       "Gives 10^value."
+     ],
+     [
+      "sine(value: f64) = f64 ! -1.0..1.0",
+      "Gives the sine of an angle in radians."
+     ],
+     [
+      "cosine(value: f64) = f64 ! -1.0..1.0",
+      "Gives the cosine of an angle in radians."
+     ],
+     [
+      "tangent(value: f64) = f64",
+      "Gives the tangent of an angle in radians."
+     ],
+     [
+      "sine_of_half_turns(value: f64) = f64 ! -1.0..1.0",
+      "Gives the sine of pi * value, so 1 is half a turn."
+     ],
+     [
+      "cosine_of_half_turns(value: f64) = f64 ! -1.0..1.0",
+      "Gives the cosine of pi * value, so 1 is half a turn."
      ]
     ]
    },
@@ -3627,7 +3651,65 @@
      [
       "uf2_family: u32",
       "The kind of program in a UF2 file, which the USB drive of the boot ROM takes: RP2350, Arm, Secure."
+     ]
+    ],
+    "chip": "RP2350"
+   },
+   {
+    "name": "Chips::RP2040",
+    "about": "The RP2040: its devices, pins and clocks. Its names are visible in every file of a project whose board carries this chip.",
+    "entries": [
+     [
+      "UART` names: `uart0` to `uart1",
+      ""
      ],
+     [
+      "SPI` names: `spi0` to `spi1",
+      ""
+     ],
+     [
+      "I2C` names: `i2c0` to `i2c1",
+      ""
+     ],
+     [
+      "PWM` names: `pwm0` to `pwm7",
+      ""
+     ],
+     [
+      "ADC` names: `adc",
+      ""
+     ],
+     [
+      "Clock` names: `core_clock`, `serial_clock",
+      ""
+     ],
+     [
+      "Pin` names: `gp0` to `gp29",
+      ""
+     ],
+     [
+      "DMAChannel` names: `dma0` to `dma7",
+      ""
+     ],
+     [
+      "Core` names: `main_core",
+      ""
+     ],
+     [
+      "processor: text",
+      "The processor, by the name of its folder among the targets."
+     ],
+     [
+      "uf2_family: u32",
+      "The kind of program in a UF2 file, which the USB drive of the boot ROM takes."
+     ]
+    ],
+    "chip": "RP2040"
+   },
+   {
+    "name": "Chips::RP2",
+    "about": "The types of the devices that the RP2040 and the RP2350 share. Every register is read and written as a whole word, because both chips repeat a smaller store over the whole word.",
+    "entries": [
      [
       "type UARTLevels: layout { send: u8, receive: u8 }",
       "How full the two buffers of 32 bytes are when they ask for an interrupt."
@@ -3748,8 +3830,7 @@
       "type ADCControl: layout { enable: bool, measures_warmth: bool, begins: bool, ready: bool, channel: u8 }",
       ""
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "GPIO",
@@ -3803,8 +3884,7 @@
       "take_interrupt(pin: Pin) = none",
       "Clears the edges that a pin's interrupt waits with."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "UART",
@@ -3866,8 +3946,7 @@
       "trouble(change port: UART in On) = Trouble",
       "Tells what went wrong since the last call."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "I2C",
@@ -3901,8 +3980,7 @@
       "write_read(change bus: I2C in On, address: Address, sent: [u8; ..256], change received: untrusted [u8; ..256]) = bool",
       "Sends bytes and reads the answer in one transfer, as devices with registers ask for it."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "SPI",
@@ -3928,12 +4006,11 @@
       "set_mode(change bus: SPI, mode: Mode) = none",
       "Sets the mode of a bus, which the data sheet of the device names."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "DMA",
-    "about": "Transfers between memory and devices that run beside the cores. A transfer takes its buffer, and its token gives the buffer back. Any of the 16 channels serves any device in the table. These faults have codes of their own: V1004, the device asks for no transfers or its items have another width; V1005, DMA can't reach the memory; V1006, the channel still runs; V1007, the bus refused the transfer.",
+    "about": "Transfers between memory and devices that run beside the cores. A transfer takes its buffer, and its token gives the buffer back. Any channel serves any device in the table. These faults have codes of their own: V1004, the device asks for no transfers or its items have another width; V1005, DMA can't reach the memory; V1006, the channel still runs; V1007, the bus refused the transfer.",
     "entries": [
      [
       "serves(channel: usize, device: usize, sends: bool, item: usize) = bool",
@@ -3991,8 +4068,7 @@
       "interrupt_line(channel: DMAChannel) = u32",
       "Gives the interrupt line of a channel."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "USBSerial",
@@ -4026,8 +4102,7 @@
       "read() = Maybe<u8>",
       "Gives the next byte that the host sent."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "Crashlog",
@@ -4037,8 +4112,7 @@
       "send(records: Region, change port: UART in On) = none",
       "Sends the record that the region noinit holds as one line of text, and clears it once all of it has gone out."
      ]
-    ],
-    "chip": "RP2350"
+    ]
    },
    {
     "name": "BMP280",
@@ -5678,6 +5752,156 @@
      [
       "find_short(bit_time: u32) = u32",
       ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Ramp",
+    "about": "Moves a stepper motor from place to place without losing a step: it works out the pause before each step, so that the motor gets faster and slower evenly and stops on the wanted step.",
+    "entries": [
+     [
+      "type Place: i32 ? -1_000_000_000..1_000_000_000",
+      "In steps from the home place, or in microsteps when the driver makes them."
+     ],
+     [
+      "type Speed: u32 ? 1..50_000",
+      "In steps a second."
+     ],
+     [
+      "type Gain: u32 ? 10..10_000_000",
+      "By how many steps a second the motor gets faster in each second."
+     ],
+     [
+      "type Pause: u32 ? 20_000..2_000_000_000",
+      "Nanoseconds from one step to the next."
+     ],
+     [
+      "type Climb: u32 ? 0..200_000_000",
+      "How many steps the motor has climbed up its ramp. It needs as many to stop."
+     ],
+     [
+      "type Ramp: record {\n    first: First\n    fewest: Pause\n    most: Climb\n    climb: Climb\n    place: Place\n    target: Place\n    is_forward: bool\n    is_known: bool\n}",
+      "first is the pause before the first step out of rest, fewest the pause at full speed, and most how many steps it takes to get there. is_known says that place counts from the home place, which nobody knows after the driver was without power."
+     ],
+     [
+      "type Step: record {\n    pause: Pause\n    is_forward: bool\n}",
+      "The step comes after the pause. The wire for the direction has to be steady before it."
+     ],
+     [
+      "make_ramp(fastest: Speed, gain: Gain) = Ramp",
+      ""
+     ],
+     [
+      "set_fastest(change ramp: Ramp, fastest: Speed, gain: Gain) = none",
+      "Changes the full speed. A motor that turns faster than that comes down its ramp to it. gain stays the one of make_ramp."
+     ],
+     [
+      "go_to(change ramp: Ramp, place: Place) = bool",
+      "Sends the motor to a place, also while it turns. Gives false when nobody knows where it is."
+     ],
+     [
+      "move_by(change ramp: Ramp, steps: Place) = none",
+      "Moves the motor by so many steps from where it is, with or without a known place."
+     ],
+     [
+      "halt(change ramp: Ramp) = none",
+      "Lets the motor come to rest as soon as its ramp allows."
+     ],
+     [
+      "is_resting(ramp: Ramp) = bool",
+      ""
+     ],
+     [
+      "stand_at(change ramp: Ramp, place: Place) = none",
+      "Says at which place the motor stands. Call it only while it rests."
+     ],
+     [
+      "forget_place(change ramp: Ramp) = none",
+      "Lets nobody send the motor to a place any more. It goes on as before."
+     ],
+     [
+      "let_go(change ramp: Ramp) = none",
+      "Call it when the driver loses its power. The motor falls into its nearest full step then, and an axis that hangs falls down."
+     ],
+     [
+      "take_step(change ramp: Ramp) = Maybe<Step>",
+      "Gives the next step, or Nothing at the target. place counts it from then on."
+     ],
+     [
+      "type Scale: record {\n    steps: u32 ? 1..10_000_000\n    units: u32 ? 1..10_000_000\n}",
+      "So many steps for so many units, such as 3200 steps for 40,640 micrometres."
+     ],
+     [
+      "find_place(scale: Scale, way: i32) = Place",
+      "The nearest step for a way in your own unit. Work out each place from its whole way, and no error adds up over many moves."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Stepper",
+    "about": "The two wires to a driver for a stepper motor, such as the A4988, the DRV8825 or the TMC2209: one edge for each step, and a level for the direction.",
+    "entries": [
+     [
+      "type Moment: u64",
+      "In nanoseconds, as Bare::time_now gives it."
+     ],
+     [
+      "type Levels: record {\n    step: bool\n    forward: bool\n}",
+      ""
+     ],
+     [
+      "type Stepper: record {\n    ramp: Ramp::Ramp\n    stage: Stage\n    due: Moment\n    pause: Ramp::Pause\n    is_forward: bool\n}",
+      "due is when the next step belongs, or when the last one came."
+     ],
+     [
+      "make_stepper(fastest: Ramp::Speed, gain: Ramp::Gain) = Stepper",
+      ""
+     ],
+     [
+      "update(change stepper: Stepper, now: Moment) = Levels",
+      "Gives the levels of both wires. Call it from a timer with overrun drop, at least five times in each pause at full speed. Each level lasts from one call to the next, so calls at least 2 microseconds apart suit every driver."
+     ],
+     [
+      "is_resting(stepper: Stepper) = bool",
+      "Tells whether the motor stands at its target and the wire for the steps is low."
+     ],
+     [
+      "find_place(stepper: Stepper) = Ramp::Place",
+      "Where the motor is. The ramp counts a step as soon as its pause begins."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Home",
+    "about": "Finds the home place of a stepper motor with a switch at the lower end of its way. The switch is closed at rest and opens when something presses it, so a broken wire looks like a pressed one.",
+    "entries": [
+     [
+      "type Way: i32 ? 1..500_000_000",
+      "In steps."
+     ],
+     [
+      "type Settings: record {\n    longest: Way\n    away: Way\n    fast: Ramp::Speed\n    slow: Ramp::Speed\n    gain: Ramp::Gain\n}",
+      "longest is more than the whole way of the motor, and away surely frees the switch again. The search is fast at first and then slow, and gain is the one of the ramp. Two visits have to find the switch within a sixteenth of away."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoSwitch\n    StuckSwitch\n    NoisySwitch\n}",
+      "NoSwitch means that nothing pressed the switch on the longest way, StuckSwitch that it stays pressed although the motor has moved away, and NoisySwitch that two visits found it at two places."
+     ],
+     [
+      "type Stage: choice -> u8 {\n    Listening\n    Searching\n    Stopping\n    BackingOff\n    Approaching\n    Ending\n    Found\n    Failed\n}",
+      ""
+     ],
+     [
+      "type Home: record {\n    settings: Settings\n    stage: Stage\n    switch: Switch\n    seen: Maybe<Ramp::Place>\n    was_known: bool\n    trouble: Maybe<Trouble>\n    lost: Maybe<i32>\n}",
+      "seen is where the visit before found the switch, and was_known whether the place was known before this search. lost is how many steps the motor had missed since the last one."
+     ],
+     [
+      "make_search(settings: Settings) = Home",
+      "Begin with a motor that rests. A new search finds lost steps as well."
+     ],
+     [
+      "search(change home: Home, change stepper: Stepper::Stepper, is_pressed: bool) = none",
+      "Call it about once a millisecond with what the switch says, until the stage is Found or Failed. Ramp::go_to does nothing meanwhile, and after a search that failed."
      ]
     ]
    },

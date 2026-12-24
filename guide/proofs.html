@@ -203,16 +203,16 @@
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
-</span><span class="ln" style="--in: 5">     3616 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln" style="--in: 5">     3560 of 1048576 bytes of flash for code, constants and first values
 </span><span class="ln" style="--in: 6">      256 of 114688 bytes of sram for values
 </span><span class="ln">
 </span><span class="ln">Stack at its worst
 </span><span class="ln" style="--in: 6">      228 bytes for the schedule and all it runs
-</span><span class="ln" style="--in: 7">       76 bytes for interrupt line 12, which runs Receiver on dma half receive
+</span><span class="ln" style="--in: 7">       68 bytes for interrupt line 12, which runs Receiver on dma half receive
 </span><span class="ln" style="--in: 8">        0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        8 bytes for the tick of the clock, which runs Bare::count_tick
-</span><span class="ln" style="--in: 6">      456 bytes in all, with 36 for the registers each interrupt saves
+</span><span class="ln" style="--in: 6">      448 bytes in all, with 36 for the registers each interrupt saves
 </span><span class="ln" style="--in: 3">   114112 bytes are left for it
 </span></code></pre></figure>
 <p>Then come all functions, the largest first. These are some of them:</p>
@@ -228,21 +228,21 @@
 <tbody>
 <tr>
 <td data-in="Function">the schedule</td>
-<td data-in="Bytes">1166</td>
+<td data-in="Bytes">1170</td>
 <td data-in="Stack">228</td>
 <td data-in="Cycles">unknown</td>
 </tr>
 <tr>
 <td data-in="Function"><code>Receiver on dma half receive</code></td>
-<td data-in="Bytes">228</td>
-<td data-in="Stack">76</td>
-<td data-in="Cycles">4335, untested</td>
+<td data-in="Bytes">216</td>
+<td data-in="Stack">68</td>
+<td data-in="Cycles">4254, untested</td>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">Bare::count_tick</code></td>
-<td data-in="Bytes">200</td>
+<td data-in="Bytes">208</td>
 <td data-in="Stack">8</td>
-<td data-in="Cycles">402, untested</td>
+<td data-in="Cycles">427, untested</td>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">DMA::facts_of</code></td>
@@ -264,7 +264,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

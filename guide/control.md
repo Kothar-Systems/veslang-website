@@ -115,7 +115,7 @@ reactor Echo {
 }
 ```
 
-The Pico 2 counts whole microseconds. The reaction reads the time when it runs, so a more urgent one in front of it adds its own time. On Linux the call is `Linux::time_now`.
+Both Picos count whole microseconds. The reaction reads the time when it runs, so a more urgent one in front of it adds its own time. On Linux the call is `Linux::time_now`.
 
 ## Dates
 

@@ -33,8 +33,9 @@
                    :title "Chip calls"
                    :about (uiop:strcat "Pins, buses, DMA, sensors, files on a card, satellite "
                                        "receivers, ovens, Linux and single instructions.")
-                   :sources '(("library.md" "On a chip" "The STM32F405" "The RP2350" "Sensors"
-                               "Files on a card" "A Linux process" "Instructions")
+                   :sources '(("library.md" "On a chip" "The STM32F405" "The RP2350" "The RP2040"
+                               "The RP2350 and the RP2040" "Sensors" "Files on a card"
+                               "A Linux process" "Instructions")
                               ("nmea.md") ("appliance.md")))
         (make-book :slug "calls-motion"
                    :title "Motion calls"

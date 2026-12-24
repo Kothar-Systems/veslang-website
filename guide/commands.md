@@ -10,8 +10,8 @@ These work today. Leave the folder out to use the one you're in.
 | `ves check blinky` | Finds types and proofs. Writes no code. |
 | `ves build blinky` | Writes the program to `blinky/build/program`. |
 | `ves run hello` | Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU, and one for the Pico 2 goes onto the board. |
-| `ves put blinky` | Copies a program to a Pico 2 over USB, as [The first ten minutes](start.html) shows for `ves run`. |
-| `ves listen` | Shows the log of the program on a Pico 2, and sends it what you type. |
+| `ves put blinky` | Copies a program to a Pico 2 or a Pico over USB, as [The first ten minutes](start.html) shows for `ves run`. |
+| `ves listen` | Shows the log of the program on a Pico 2 or a Pico, and sends it what you type. |
 | `ves test brake` | Runs the [tests](tests.html) of a project. |
 | `ves trace turns` | Runs a program and keeps all it reads. See [recording a run](#recording-a-run). |
 | `ves replay turns` | Runs it again with the same input. |

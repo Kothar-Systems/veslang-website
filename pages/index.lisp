@@ -251,7 +251,7 @@
      (:ul
       (:li "The compiler, written in Ves, builds itself")
       (:li "Linux on x86-64, Arm and RISC-V")
-      (:li "Feather STM32F405 and Pico 2, in simulators")
+      (:li "Feather STM32F405, Pico and Pico 2, in simulators")
       (:li "Tests, a debugger and an editor server")))
     (:div
      (:h3 "Not yet")

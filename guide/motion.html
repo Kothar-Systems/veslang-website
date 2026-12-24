@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.">
+<meta name="description" content="Controllers for drones, motors and rockets, with the sensors and receivers they need.">
 <meta property="og:title" content="Drones, motors and rockets, Ves guide">
-<meta property="og:description" content="Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.">
+<meta property="og:description" content="Controllers for drones, motors and rockets, with the sensors and receivers they need.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>Drones, motors and rockets, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -64,7 +64,7 @@
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="motion.html" aria-current="page">Drones, motors and rockets</a>
-<ul><li><a href="#a-spirit-level">A spirit level</a></li><li><a href="#a-motor-needs-a-permission">A motor needs a permission</a></li><li><a href="#why-a-drone-stands-still">Why a drone stands still</a></li><li><a href="#when-a-parachute-opens">When a parachute opens</a></li></ul></li>
+<ul><li><a href="#a-spirit-level">A spirit level</a></li><li><a href="#a-motor-needs-a-permission">A motor needs a permission</a></li><li><a href="#a-stepper-motor">A stepper motor</a></li><li><a href="#why-a-drone-stands-still">Why a drone stands still</a></li><li><a href="#when-a-parachute-opens">When a parachute opens</a></li></ul></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -101,7 +101,7 @@
 <script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
 </aside>
 <main id="main"><h1>Drones, motors and rockets</h1>
-<p class="about">Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.</p>
+<p class="about">Controllers for drones, motors and rockets, with the sensors and receivers they need.</p>
 <p>The library holds whole controllers, and each one says why it stands still.</p>
 <p>Nobody has flown or driven anything with them yet. They’ve run in simulators only. Take the propellers off before you try a drone, and tie it down for its first start.</p>
 <div class="scroll"><table>
@@ -122,7 +122,7 @@
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Motor</code></td>
-<td data-in="What it does">Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller.</td>
+<td data-in="What it does">Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller, and moves a stepper motor from place to place.</td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Lidar</code></td>
@@ -190,6 +190,49 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0218">V0218</a>]: Permission is linear, so only the module that declares it builds or changes one</span><span class="tl">help: the functions of its module Motor::Guard build and change it</span></code></pre></div></figure>
 <p>After a fault the motor stays off until somebody has switched it off once. <code class="s">drive.reason</code> says what was wrong.</p>
+<h2 id="a-stepper-motor"><a href="#a-stepper-motor">A stepper motor</a></h2>
+<p>A stepper motor loses steps when they come unevenly. <code class="s">Ramp</code> works out the pause before each step, so the motor speeds up and slows down gently.</p>
+<p>This turns a shaft once every 4 seconds. The driver, such as an A4988, a DRV8825 or a TMC2209, makes 3,200 steps of a turn:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Ramp</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Stepper</span>
+</span><span class="ln">
+</span><span class="ln">step_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp2 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">direction_pin<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp3 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">steps_in_turn<span class="op">:</span> <span class="type">Ramp</span><span class="op">::</span><span class="type">Place</span> <span class="op">=</span> <span class="num">3200</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> step<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> step_pin
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> direction<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> direction_pin
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> stepper<span class="op">:</span> <span class="type">Stepper</span><span class="op">::</span><span class="type">Stepper</span> <span class="op">=</span> <span class="type">Stepper</span><span class="op">::</span><span class="fn">make_stepper</span><span class="op">(</span><span class="num">1600</span><span class="op">,</span> <span class="num">3200</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">20us</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        levels <span class="op">=</span> <span class="type">Stepper</span><span class="op">::</span><span class="fn">update</span><span class="op">(</span>stepper<span class="op">,</span> <span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>direction<span class="op">,</span> levels<span class="op">.</span>forward<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>step<span class="op">,</span> levels<span class="op">.</span>step<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">drop</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">4s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Ramp</span><span class="op">::</span><span class="fn">move_by</span><span class="op">(</span>stepper<span class="op">.</span>ramp<span class="op">,</span> steps_in_turn<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">set_level</span><span class="op">(</span><span class="kw">change</span> pin<span class="op">:</span> <span class="type">Pin</span><span class="op">,</span> is_high<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> is_high <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>pin<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>pin<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 37 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">make_stepper(1600, 3200)</code> allows 1,600 steps a second and adds 3,200 to the speed in each second. A turn takes 2.5 seconds that way.</p>
+<p>A stepper motor can’t tell when something holds it. <code class="s">Motor::Home</code> finds a switch at the end of the way, and <code class="s">Ramp::go_to</code> does nothing before that. A second search says how many steps were lost.</p>
 <h2 id="why-a-drone-stands-still"><a href="#why-a-drone-stands-still">Why a drone stands still</a></h2>
 <p>The propellers turn once the switch was off and then on, with the throttle down, and with a sensor that answers from a machine that lies level. <code class="s">flight.reason</code> says what’s missing:</p>
 <div class="scroll"><table>
@@ -241,7 +284,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

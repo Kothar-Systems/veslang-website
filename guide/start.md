@@ -3,6 +3,8 @@
 
 You need a Linux PC, a Pico 2 and a USB cable. Ves doesn't run on Windows or a Mac. There's no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.
 
+For the first Pico, write `Pico` in place of `Pico2`, and `ves put . listen` in place of `ves run`. Its drive is called RPI-RP2. [Chips and boards](boards.html#the-first-raspberry-pi-pico) says what else differs.
+
 ## Make a project
 
 ```sh

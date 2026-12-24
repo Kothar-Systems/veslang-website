@@ -3,7 +3,7 @@
 
 ## The chip module
 
-A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device. The library has one for the STM32F405 and one for the RP2350 of the Pico 2. Their names, such as `usart1`, `pc1` and `dma2_stream5`, are visible in every file.
+A chip module holds a layout for each kind of device, a placement for each device, every pin, every interrupt line, every DMA stream and the clock bit that powers each device. The library has one for the STM32F405, one for the RP2350 of the Pico 2 and one for the RP2040 of the first Pico. Their names, such as `usart1`, `pc1` and `dma2_stream5`, are visible in every file.
 
 A Ves program runs the STM32F405 at 16 MHz, its speed after a reset. There's no way to set 168 MHz yet. `Clock::hertz` gives the speed of a clock. `ves import` will write a chip module from the SVD file of a chip maker, and it isn't there yet.
 
@@ -33,7 +33,7 @@ module Boards::FeatherF405 {
 
 `build.ves` picks the board with `board = FeatherF405`, and code reaches it as `Board`. A program that uses `Board::led` builds for every board that names a `led`.
 
-The library has the boards `FeatherF405` and `Pico2`, and the machine `virt` of QEMU as `QemuVirt` and `QemuVirt64`.
+The library has the boards `FeatherF405`, `Pico2` and `Pico`. It also has two machines of the emulator QEMU: `virt` with a RISC-V core, as `QemuVirt` and `QemuVirt64`, and `microbit` with a Cortex-M0, as `QemuMicrobit`.
 
 At boot, before any `on start` runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.
 
@@ -54,6 +54,21 @@ The code uses the names of the chip, and the board has other names printed on it
 
 Pin 13 is also the red LED.
 
+## The first Raspberry Pi Pico
+
+`ves new blinky Pico` makes a project for it, and `ves put` copies the program onto the board. It has run in our simulator of the chip, and on no physical Pico yet.
+
+Most programs for the Pico 2 build for it once `build.ves` names the board `Pico`, 2 MiB of flash and 256 KiB of memory. Its core is a Cortex-M0+, which has fewer instructions, so some things differ:
+
+| On the Pico | What it means |
+|---|---|
+| Floats, division and products of 64 bits | The library works them out, so they take longer. |
+| Limits on cycles and energy, and deadlines | The build doesn't know the cycles of this core yet, so they stop it with [V0420](errors.html#V0420), [V0426](errors.html#V0426) and [V0427](errors.html#V0427). Limits on stack and size work. |
+| `vectorized` | The core has no vector instructions, so it stops the build with [V0421](errors.html#V0421). |
+| `ves run`, `ves debug` and `ves trace` | They don't know the Pico. `ves put . listen` copies the program and shows its log. |
+
+On a Pico W the light hangs on the radio chip, so Blinky leaves it dark.
+
 ## Your own wiring
 
 A program names extra wiring the same way.
@@ -73,7 +88,7 @@ tach_pin: Pin = pa0 $ {
 }
 ```
 
-Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. A register block that the chip module leaves out gets a [layout](registers.html) and an address of your own. The build turns on no clock for it, so your program has to. There's no pull-up setting yet. An input of the Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.
+Each pin needs a mode such as `input` or `output`, or the build stops with [V0915](errors.html#V0915). `interrupt tach rising` names an interrupt line called `tach` for the rising edges of `pa0`. A reaction then says `on interrupt tach`. A register block that the chip module leaves out gets a [layout](registers.html) and an address of your own. The build turns on no clock for it, so your program has to. There's no pull-up setting yet. An input of a Pico or a Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.
 
 ## A board of your own
 

@@ -1,0 +1,37 @@
+use Motor::Ramp
+use Motor::Stepper
+
+step_pin: Pin = gp2 $ {
+    output low
+}
+
+direction_pin: Pin = gp3 $ {
+    output low
+}
+
+steps_in_turn: Ramp::Place = 3200
+
+reactor Main {
+    owns step: Pin = step_pin
+    owns direction: Pin = direction_pin
+    var stepper: Stepper::Stepper = Stepper::make_stepper(1600, 3200)
+
+    on every 20us {
+        levels = Stepper::update(stepper, Bare::time_now())
+        set_level(direction, levels.forward)
+        set_level(step, levels.step)
+    } $ {
+        overrun drop
+    }
+
+    on every 4s {
+        Ramp::move_by(stepper.ramp, steps_in_turn)
+    }
+}
+
+set_level(change pin: Pin, is_high: bool) = none {
+    when is_high {
+        true -> GPIO::high(pin)
+        false -> GPIO::low(pin)
+    }
+}

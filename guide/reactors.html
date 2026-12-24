@@ -345,7 +345,7 @@
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
 <p>Priority 0 is the most urgent. An interrupt, a timer or an input with a smaller number interrupts a reaction of another reactor with a larger one. A timer or an input without a number is less urgent than all that have one. Reactions of one reactor wait for each other. Timers and inputs may use four such levels in a program.</p>
-<p>A timer that interrupts others costs more. On the Pico 2 each beat takes 800 to 1,100 cycles, and one without a number takes about 90. Under Linux the numbers only put timers and inputs in order.</p>
+<p>A timer that interrupts others costs a little more. On the Pico 2 each beat takes about 120 cycles, and one without a number takes about 80. Both Picos have alarms for three levels with timers. A fourth level, and each one on the Feather, starts up to 9 µs early and waits for the exact time, and what is less urgent waits with it. Under Linux the numbers only put timers and inputs in order.</p>
 <p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
@@ -421,7 +421,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b047d48f" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

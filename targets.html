@@ -26,15 +26,17 @@
 <div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
 <ol id="found"></ol>
 </dialog>
-<main id="main"><section class="lead scene"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div><div class="wrap"><h1>Nine targets today</h1>
-<p>Version 6 builds for two boards, for Linux on x86, Arm and <span class="unbroken">RISC-V</span>, and for <span class="unbroken">RISC-V</span> with no operating system. No program has run on a physical board yet.</p>
+<main id="main"><section class="lead scene"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div><div class="wrap"><h1>Eleven targets today</h1>
+<p>Version 6 builds for three boards and an emulated micro:bit, for Linux on x86, Arm and <span class="unbroken">RISC-V</span>, and for <span class="unbroken">RISC-V</span> with no operating system. No program has run on a physical board yet.</p>
 <p class="go"><a href="#boards">Find your board</a><a href="#next">What comes next</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button></div>
 </section>
 <div class="wrap plain"><h2 id="today">Works today</h2>
 <table class="rows kinds"><thead><tr><th scope="col">Target</th><th scope="col">Processor</th><th scope="col">How we test it</th></tr></thead><tbody><tr><th colspan="3" scope="rowgroup">Arm</th></tr>
 <tr><td>Raspberry Pi Pico 2</td><td>RP2350, <span class="s">Cortex-M33</span></td><td>Runs in our simulator of the chip</td></tr>
+<tr><td>Raspberry Pi Pico</td><td>RP2040, <span class="s">Cortex-M0+</span></td><td>Runs in our simulator of the chip</td></tr>
 <tr><td>Adafruit Feather STM32F405</td><td>STM32F405, <span class="s">Cortex-M4F</span></td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>BBC micro:bit, emulated</td><td>nRF51, <span class="s">Cortex-M0</span></td><td>Runs in the emulator QEMU</td></tr>
 <tr><td>Linux, 32 bit</td><td>Thumb code</td><td>Runs in the emulator QEMU</td></tr>
 <tr><td>Linux, 64 bit</td><td><span class="s">Armv8-A</span></td><td>Runs in the emulator QEMU</td></tr>
 </tbody>
@@ -55,7 +57,7 @@
 </thead>
 <tbody><tr><td>Cortex-M4</td><td>nRF52840 DK, micro:bit v2, Arduino UNO R4, STM32F411 Black Pill</td><td>Write <code class="s">target = CortexM4</code> and name the registers yourself, as in <a href="guide/boards.html#a-chip-with-no-chip-module">A chip with no chip module</a>.</td></tr>
 <tr><td>Cortex-M33</td><td>nRF5340 DK, Nucleo-U575ZI-Q</td><td>Not yet. The Pico 2 is the only board with this core that works.</td></tr>
-<tr><td>Cortex-M0, Cortex-M0+</td><td>Raspberry Pi Pico, Arduino Zero, the first micro:bit</td><td>Not yet. We’ve begun the work on the Cortex-M0+, and it has no date.</td></tr>
+<tr><td>Cortex-M0, Cortex-M0+</td><td>Arduino Zero, Nucleo-G071RB</td><td>Write <code class="s">target = CortexM0</code> and name the registers yourself, in the same way.</td></tr>
 <tr><td>Cortex-M3, Cortex-M7</td><td>STM32F103 Blue Pill, Arduino Due, Teensy 4.1</td><td>Not yet.</td></tr>
 <tr><td>Cortex-A53, A72, A76</td><td>Raspberry Pi 3, 4 and 5</td><td>Programs for 64 bit Linux build. Without an operating system, not yet.</td></tr>
 <tr><td><span class="unbroken">RISC-V</span>, 32 bit</td><td>ESP32-C6, ESP32-C3</td><td>Not yet. The ESP32-C6 is the next chip we add.</td></tr>
@@ -65,7 +67,7 @@
 </table>
 <section class="split" id="board"><div><h2>Picking a board</h2>
 <p><code class="s">build.ves</code> picks the board, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has <code class="s">FeatherF405</code>, <code class="s">Pico2</code>, and <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> for <span class="unbroken">RISC-V</span> in the emulator. <a href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
+<p>The library has <code class="s">FeatherF405</code>, <code class="s">Pico2</code> and <code class="s">Pico</code>, and for the emulator <code class="s">QemuMicrobit</code>, <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code>. <a href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
 </div>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
@@ -79,10 +81,8 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></section>
 <h2 id="next">What comes next</h2>
-<p>Our first compiler built for these, and version 6 can’t yet. The ESP32-C6 comes first, then the Raspberry Pi Pico and the ESP32-C3.</p>
+<p>Our first compiler built for these, and version 6 can’t yet. The ESP32-C6 comes first, then the ESP32-C3.</p>
 <table class="rows kinds"><thead><tr><th scope="col">Target</th><th scope="col">Processor</th><th scope="col">Our first compiler</th></tr></thead><tbody><tr><th colspan="3" scope="rowgroup">Arm</th></tr>
-<tr><td>Raspberry Pi Pico</td><td>RP2040, <span class="s">Cortex-M0+</span></td><td class="never">Built, never run</td></tr>
-<tr><td>BBC micro:bit</td><td>nRF51, <span class="s">Cortex-M0</span></td><td>Ran in an emulator</td></tr>
 <tr><td>STM32F100</td><td><span class="s">Cortex-M3</span></td><td>Ran in an emulator</td></tr>
 <tr><td>Arm MPS2 AN505</td><td><span class="s">Cortex-M33</span></td><td>Ran in an emulator</td></tr>
 <tr><td>Arm MPS3 AN547</td><td><span class="s">Cortex-M55</span></td><td>Ran in an emulator</td></tr>
@@ -119,7 +119,7 @@
 </div>
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="web/scripts/search_index.js?v=06ac2dfe" data-index="web/scripts/search_data.js?v=38f4ac0c" data-up="" defer></script>
+<script src="web/scripts/search_index.js?v=06ac2dfe" data-index="web/scripts/search_data.js?v=b047d48f" data-up="" defer></script>
 <script src="web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>

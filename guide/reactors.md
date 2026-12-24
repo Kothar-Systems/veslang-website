@@ -188,7 +188,7 @@ connect Motor.reports -> Display.reports
 
 Priority 0 is the most urgent. An interrupt, a timer or an input with a smaller number interrupts a reaction of another reactor with a larger one. A timer or an input without a number is less urgent than all that have one. Reactions of one reactor wait for each other. Timers and inputs may use four such levels in a program.
 
-A timer that interrupts others costs more. On the Pico 2 each beat takes 800 to 1,100 cycles, and one without a number takes about 90. Under Linux the numbers only put timers and inputs in order.
+A timer that interrupts others costs a little more. On the Pico 2 each beat takes about 120 cycles, and one without a number takes about 80. Both Picos have alarms for three levels with timers. A fourth level, and each one on the Feather, starts up to 9 µs early and waits for the exact time, and what is less urgent waits with it. Under Linux the numbers only put timers and inputs in order.
 
 `deadline` limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:
 

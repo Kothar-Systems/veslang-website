@@ -1,5 +1,5 @@
 # Drones, motors and rockets
-> Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.
+> Controllers for drones, motors and rockets, with the sensors and receivers they need.
 
 The library holds whole controllers, and each one says why it stands still.
 
@@ -9,7 +9,7 @@ Nobody has flown or driven anything with them yet. They've run in simulators onl
 |---|---|
 | `Flight` | Flies a drone with four motors. It holds the angle that the sticks ask for, and comes down by itself when the radio falls silent. |
 | `RadioControl` | Reads the sticks and switches of a CRSF, ExpressLRS or SBUS receiver. |
-| `Motor` | Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller. |
+| `Motor` | Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller, and moves a stepper motor from place to place. |
 | `Lidar` | Reads the LD19, LD06, TF-Luna and TFmini, and says whether the way is free. |
 | `Sensor` | Reads the MPU-6050, ICM-42688-P, BMP388, MS5611 and AS5047P. |
 | `Rocket` | Knows the parts of a flight, and opens a small parachute at the top and a large one near the ground. It doesn't steer. |
@@ -40,6 +40,19 @@ push_on(levels: [Field::Level; 3], supply: Field::Voltage) = [Bridge::Share; 3] 
 ```
 
 After a fault the motor stays off until somebody has switched it off once. `drive.reason` says what was wrong.
+
+## A stepper motor
+
+A stepper motor loses steps when they come unevenly. `Ramp` works out the pause before each step, so the motor speeds up and slows down gently.
+
+This turns a shaft once every 4 seconds. The driver, such as an A4988, a DRV8825 or a TMC2209, makes 3,200 steps of a turn:
+
+```ves project=turntable file=programs/turntable/main.ves title=src/main.ves
+```
+
+`make_stepper(1600, 3200)` allows 1,600 steps a second and adds 3,200 to the speed in each second. A turn takes 2.5 seconds that way.
+
+A stepper motor can't tell when something holds it. `Motor::Home` finds a switch at the end of the way, and `Ramp::go_to` does nothing before that. A second search says how many steps were lost.
 
 ## Why a drone stands still
 

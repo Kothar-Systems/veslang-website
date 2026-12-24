@@ -32,6 +32,7 @@
 
 (defparameter *seconds-to-wait* 30)
 (defparameter *seconds-between-looks* 0.02)
+(defparameter *seconds-at-rest* 0.1)
 
 (defun send-to-page (page method &rest names-and-values)
   (send-command (page-browser page)
@@ -144,6 +145,16 @@
                    (list (/ (+ (@ box left) (@ box right)) 2)
                          (/ (+ (@ box top) (@ box bottom)) 2)))))))
 
+(defun find-resting-middle (page selector)
+  "Pictures that load late can still move an element that is in view."
+  (loop repeat (ceiling *seconds-to-wait* *seconds-at-rest*)
+        for earlier-middle = nil then middle
+        for middle = (find-middle page selector)
+        when (equal middle earlier-middle)
+          return middle
+        do (rest-in-page page *seconds-at-rest*)
+        finally (error "~a never stands still" selector)))
+
 (defun move-mouse (page kind x y)
   (send-to-page page "Input.dispatchMouseEvent"
                 "type" kind
@@ -153,7 +164,7 @@
                 "clickCount" 1))
 
 (defun click (page selector)
-  (destructuring-bind (x y) (find-middle page selector)
+  (destructuring-bind (x y) (find-resting-middle page selector)
     (dolist (kind '("mouseMoved" "mousePressed" "mouseReleased"))
       (move-mouse page kind x y))))
 

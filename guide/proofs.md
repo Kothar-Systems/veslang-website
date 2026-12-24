@@ -85,16 +85,16 @@ The cycle count adds the longest time of each instruction on the longest path. `
 
 ```text
 Memory
-     3616 of 1048576 bytes of flash for code, constants and first values
+     3560 of 1048576 bytes of flash for code, constants and first values
       256 of 114688 bytes of sram for values
 
 Stack at its worst
       228 bytes for the schedule and all it runs
-       76 bytes for interrupt line 12, which runs Receiver on dma half receive
+       68 bytes for interrupt line 12, which runs Receiver on dma half receive
         0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
         0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
         8 bytes for the tick of the clock, which runs Bare::count_tick
-      456 bytes in all, with 36 for the registers each interrupt saves
+      448 bytes in all, with 36 for the registers each interrupt saves
    114112 bytes are left for it
 ```
 
@@ -102,9 +102,9 @@ Then come all functions, the largest first. These are some of them:
 
 | Function | Bytes | Stack | Cycles |
 |---|---|---|---|
-| the schedule | 1166 | 228 | unknown |
-| `Receiver on dma half receive` | 228 | 76 | 4335, untested |
-| `Bare::count_tick` | 200 | 8 | 402, untested |
+| the schedule | 1170 | 228 | unknown |
+| `Receiver on dma half receive` | 216 | 68 | 4254, untested |
+| `Bare::count_tick` | 208 | 8 | 427, untested |
 | `DMA::facts_of` | 56 | 12 | 2029, proven |
 | `Registers::write_all` | 48 | 16 | 668, untested |
 

@@ -19,12 +19,12 @@
 
   (:h2 :id "boards" "Boards")
   (:p
-   "Version 6 builds for two boards: the Raspberry Pi Pico 2 and the Adafruit Feather STM32F405
+   "Version 6 builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405
     Express. We test on emulators and simulators, and nobody has run a program on a physical board
     yet.")
   (:p
-   "Our first compiler also writes images for the Raspberry Pi Pico, the ESP32-C3 and the
-    ESP32-C6. Nobody has run those either.")
+   "Our first compiler also writes images for the ESP32-C3 and the ESP32-C6. Nobody has run those
+    either.")
 
   (:h2 :id "next" "What comes next")
   (:ol

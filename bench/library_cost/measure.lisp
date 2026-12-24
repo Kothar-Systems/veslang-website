@@ -21,6 +21,7 @@
     ("find_in_16" "Map::find" "Finds a value among 16 keys")
     ("has_in_16" "Set::has" "Looks for an item among 16")
     ("smooth_one" "Filter::smooth" "Smooths one reading")
+    ("median_of_5" "Filter::median" "Gives the middle of 5 readings")
     ("pid_step" "PID::step" "Works out the next output")
     ("date_of" "Date::from_seconds" "Turns seconds into a date")
     ("number_to_line" "Text::add_number" "Writes a number into a line of text")

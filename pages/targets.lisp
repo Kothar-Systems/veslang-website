@@ -4,8 +4,8 @@
   (:div :class "wrap"
    (:h1 (today-count) " targets today")
    (:p
-    "Version 6 builds for two boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no
-     operating system. No program has run on a physical board yet.")
+    "Version 6 builds for three boards and an emulated micro:bit, for Linux on x86, Arm and RISC-V,
+     and for RISC-V with no operating system. No program has run on a physical board yet.")
    (:p :class "go"
     (:a :href "#boards" "Find your board")
     (:a :href "#next" "What comes next"))
@@ -47,8 +47,11 @@
      (:td "Not yet. The Pico 2 is the only board with this core that works."))
     (:tr
      (:td "Cortex-M0, Cortex-M0+")
-     (:td "Raspberry Pi Pico, Arduino Zero, the first micro:bit")
-     (:td "Not yet. We've begun the work on the Cortex-M0+, and it has no date."))
+     (:td "Arduino Zero, Nucleo-G071RB")
+     (:td
+      "Write "
+      (:code "target = CortexM0")
+      " and name the registers yourself, in the same way."))
     (:tr
      (:td "Cortex-M3, Cortex-M7")
      (:td "STM32F103 Blue Pill, Arduino Due, Teensy 4.1")
@@ -87,11 +90,15 @@
      (:code "FeatherF405")
      ", "
      (:code "Pico2")
-     ", and "
+     " and "
+     (:code "Pico")
+     ", and for the emulator "
+     (:code "QemuMicrobit")
+     ", "
      (:code "QemuVirt")
      " and "
      (:code "QemuVirt64")
-     " for RISC-V in the emulator. "
+     ". "
      (:a :href "guide/boards.html" "Chips and boards")
      " says how to name your own wiring."))
    (ves "build.ves" :title "build.ves" :mark "6"))
@@ -99,7 +106,7 @@
   (:h2 :id "next" "What comes next")
   (:p
    "Our first compiler built for these, and version 6 can't yet. The ESP32-C6 comes first, then the
-    Raspberry Pi Pico and the ESP32-C3.")
+    ESP32-C3.")
   (coming-targets)
 
   (planned-targets)
