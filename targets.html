@@ -30,30 +30,30 @@
 <p>Version 6 is the Ves of today. Our first compiler built for all 32, and we’re moving them over one at a time. No version 6 program has run on a physical board yet.</p>
 <button class="halt" type="button" hidden>Stop the motion</button></div>
 </section>
-<div class="wrap plain"><table class="matrix"><thead><tr><th scope="col"><span class="unseen">Processor family</span></th><th scope="col"><b class="six">Version 6</b><span>9 targets</span><p>The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator for the Pico 2.</p></th><th scope="col"><b class="works">First compiler</b><span>18 targets</span><p>Our first compiler built programs for it, and we ran them in an emulator and checked what they print.</p></th><th scope="col"><b class="builds">Never run</b><span>5 targets</span><p>Our first compiler wrote the image, and nobody has run it.</p></th></tr></thead><tbody>
+<div class="wrap plain"><table class="matrix"><thead><tr><th scope="col"><span class="unseen">Processor family</span></th><th scope="col"><b class="six">Version 6</b><span>9 targets</span><p>The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator for the Pico 2.</p></th><th scope="col"><b class="works">First compiler only</b><span>18 targets</span><p>Version 6 can’t build for it yet. Our first compiler did, and we ran the programs in an emulator and checked what they print.</p></th><th scope="col"><b class="builds">Never run</b><span>5 targets</span><p>Version 6 can’t build for it yet. Our first compiler wrote the image, and nobody has run it.</p></th></tr></thead><tbody>
 <tr id="arm-cortex-m"><th scope="row">Arm <span class="s">Cortex-M</span></th>
 <td class="six"><b class="six">Version 6</b><ul><li>STM32F405<span>Cortex-M4F (ELF)</span></li><li>Raspberry Pi Pico 2<span>RP2350, Cortex-M33 (UF2)</span></li></ul></td>
-<td class="works"><b class="works">First compiler</b><ul><li>BBC micro:bit<span>nRF51, Cortex-M0 (ELF)</span></li><li>STM32F100<span>Cortex-M3 (ELF)</span></li><li>Arm MPS2 AN505<span>Cortex-M33 (ELF)</span></li><li>Arm MPS3 AN547<span>Cortex-M55 (ELF)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>BBC micro:bit<span>nRF51, Cortex-M0 (ELF)</span></li><li>STM32F100<span>Cortex-M3 (ELF)</span></li><li>Arm MPS2 AN505<span>Cortex-M33 (ELF)</span></li><li>Arm MPS3 AN547<span>Cortex-M55 (ELF)</span></li></ul></td>
 <td class="builds"><b class="builds">Never run</b><ul><li>Raspberry Pi Pico<span>RP2040, Cortex-M0+ (UF2)</span></li></ul></td>
 </tr>
 <tr id="risc-v--32-bit"><th scope="row"><span class="s">RISC-V</span>, 32 bit</th>
 <td class="six"><b class="six">Version 6</b><ul><li>Linux<span>RV32 (ELF)</span></li><li>QEMU virt<span>RV32 (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler</b><ul><li>SiFive E<span>FE310 (ELF)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>SiFive E<span>FE310 (ELF)</span></li></ul></td>
 <td class="builds"><b class="builds">Never run</b><ul><li>ESP32-C3<span>RV32IMC (ESP image)</span></li><li>ESP32-C6<span>RV32IMAC (ESP image)</span></li><li>Raspberry Pi Pico 2<span>RP2350, Hazard3 (UF2)</span></li></ul></td>
 </tr>
 <tr id="avr"><th scope="row">AVR</th>
 <td class="six"></td>
-<td class="works"><b class="works">First compiler</b><ul><li>Arduino Uno<span>ATmega328P (flat, Intel HEX)</span></li><li>Arduino Mega<span>ATmega2560 (flat, Intel HEX)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>Arduino Uno<span>ATmega328P (flat, Intel HEX)</span></li><li>Arduino Mega<span>ATmega2560 (flat, Intel HEX)</span></li></ul></td>
 <td class="builds"></td>
 </tr>
 <tr id="arm-cortex-a-and-cortex-r--32-bit"><th scope="row">Arm <span class="s">Cortex-A</span> and <span class="s">Cortex-R</span>, 32 bit</th>
 <td class="six"><b class="six">Version 6</b><ul><li>Linux<span>Arm, Thumb code (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler</b><ul><li>Raspberry Pi 2<span>BCM2836, Cortex-A7 (flat)</span></li><li>Zynq-7000<span>Cortex-A9 (ELF)</span></li><li>Arm MPS3 AN536<span>Cortex-R52 (ELF)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>Raspberry Pi 2<span>BCM2836, Cortex-A7 (flat)</span></li><li>Zynq-7000<span>Cortex-A9 (ELF)</span></li><li>Arm MPS3 AN536<span>Cortex-R52 (ELF)</span></li></ul></td>
 <td class="builds"></td>
 </tr>
 <tr id="aarch64"><th scope="row">AArch64</th>
 <td class="six"><b class="six">Version 6</b><ul><li>Linux<span>ARMv8-A (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler</b><ul><li>UEFI<span>ARMv8-A (PE)</span></li><li>Raspberry Pi 4<span>BCM2711, Cortex-A72 (flat)</span></li><li>Generic board<span>Cortex-A53 (ELF)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>UEFI<span>ARMv8-A (PE)</span></li><li>Raspberry Pi 4<span>BCM2711, Cortex-A72 (flat)</span></li><li>Generic board<span>Cortex-A53 (ELF)</span></li></ul></td>
 <td class="builds"></td>
 </tr>
 <tr id="risc-v--64-bit"><th scope="row"><span class="s">RISC-V</span>, 64 bit</th>
@@ -63,12 +63,13 @@
 </tr>
 <tr id="x86"><th scope="row">x86</th>
 <td class="six"><b class="six">Version 6</b><ul><li>Linux, 64 bit<span>x86-64 (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler</b><ul><li>Linux, 32 bit<span>i686 (ELF)</span></li><li>UEFI<span>x86-64 (PE)</span></li><li>BIOS, long mode<span>x86-64 (disk)</span></li><li>BIOS, protected mode<span>i686 (disk)</span></li><li>BIOS, real mode<span>8086, 16 bit (disk)</span></li></ul></td>
+<td class="works"><b class="works">First compiler only</b><ul><li>Linux, 32 bit<span>i686 (ELF)</span></li><li>UEFI<span>x86-64 (PE)</span></li><li>BIOS, long mode<span>x86-64 (disk)</span></li><li>BIOS, protected mode<span>i686 (disk)</span></li><li>BIOS, real mode<span>8086, 16 bit (disk)</span></li></ul></td>
 <td class="builds"></td>
 </tr>
 </tbody></table><section class="split" id="board"><div><h2>Picking a board</h2>
 <p><code class="s">build.ves</code> picks the board, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
 <p>The library has <code class="s">FeatherF405</code> for the Adafruit Feather STM32F405 Express, <code class="s">Pico2</code> for the Raspberry Pi Pico 2, and <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> for the RISC-V machine <code class="s">virt</code> of QEMU. <a href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
+<p>The first Raspberry Pi Pico doesn’t work yet, because version 6 has no code for the Cortex-M0+ in its RP2040. We’ve begun that work, and it has no date.</p>
 </div>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
@@ -91,7 +92,7 @@
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
 <script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=a1c242b4" data-up="" defer></script>
+<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=09ef5739" data-up="" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
 <script src="web/scripts/films.js?v=3fdf24bf" defer></script>
 <script src="web/scripts/scenes.js?v=f725eef9" defer></script>

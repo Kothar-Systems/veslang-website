@@ -38,7 +38,10 @@
      (:code "virt")
      " of QEMU. "
      (:a :href "guide/boards.html" "Chips and boards")
-     " says how to name your own wiring."))
+     " says how to name your own wiring.")
+    (:p
+     "The first Raspberry Pi Pico doesn't work yet, because version 6 has no code for the
+      Cortex-M0+ in its RP2040. We've begun that work, and it has no date."))
    (ves "build.ves" :title "build.ves" :mark "6"))
 
   (planned-targets)
