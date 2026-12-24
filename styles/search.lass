@@ -145,7 +145,93 @@
  :text-overflow ellipsis
  :white-space nowrap)
 
+(.seek
+ :position sticky
+ :top 0
+ :z-index 1
+ :padding 1.75rem 0 1rem
+ :background (var --ground))
+
+(".seek label"
+ :display flex
+ :align-items center
+ :gap 0.625rem
+ :padding 0 0.75rem
+ :border 1px solid (var --line)
+ :border-radius 0.5rem
+ :color (var --dim)
+ :cursor text)
+
+(".seek label:focus-within"
+ :border-color (var --blue))
+
+(".seek svg"
+ :flex none
+ :width 1rem
+ :height 1rem
+ :fill none
+ :stroke "currentColor"
+ :stroke-width 2)
+
+(".seek input"
+ :flex 1
+ :min-width 0
+ :height 2.625rem
+ :padding 0
+ :border 0
+ :outline 0
+ :background none
+ :color (var --ink)
+ :font 1rem/1.2 (var --small))
+
+(".seek input::placeholder"
+ :color (var --dim))
+
+("#side-found"
+ :margin 0
+ :padding 0
+ :list-style none)
+
+("#side-found li"
+ :margin 0)
+
+((:or "#side-found a" "#side-found .none")
+ :display block
+ :width auto
+ :margin 0 -0.5rem
+ :padding 0.5rem 0.5rem 0.5625rem
+ :border-radius 0.375rem
+ :font 1rem/1.4 (var --small)
+ :text-decoration none)
+
+((:or "#side-found a:hover" "#side-found a.on")
+ :background (var --raise))
+
+((:or "#side-found b" "#side-found code")
+ :color (var --ink))
+
+("#side-found b"
+ :display block
+ :font-weight 400)
+
+("#side-found code"
+ :display block
+ :font 0.9375rem/1.45 (var --mono)
+ :overflow-wrap anywhere)
+
+("#side-found i"
+ :color (var --dim)
+ :font-size 0.9375rem
+ :font-style normal)
+
 (:media "(max-width: 800px)"
+ (.seek
+  :position static
+  :padding 1rem 0 0)
+
+ ("#side-found"
+  :margin-top 0.75rem)
+
  (.search-button
   :padding 0.8125rem 0.75rem)
 

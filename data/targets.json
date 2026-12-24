@@ -1,188 +1,140 @@
 {
  "families": [
   {
-   "title": "Arm Cortex-M",
+   "title": "Arm",
    "targets": [
     {
-     "board": "BBC micro:bit",
-     "chip": "nRF51, Cortex-M0",
-     "image": "ELF",
-     "state": "works"
-    },
-    {
-     "board": "STM32F100",
-     "chip": "Cortex-M3",
-     "image": "ELF",
-     "state": "works"
-    },
-    {
-     "board": "STM32F405",
-     "chip": "Cortex-M4F",
-     "image": "ELF",
-     "state": "six"
-    },
-    {
-     "board": "Arm MPS2 AN505",
-     "chip": "Cortex-M33",
-     "image": "ELF",
-     "state": "works"
-    },
-    {
-     "board": "Arm MPS3 AN547",
-     "chip": "Cortex-M55",
-     "image": "ELF",
-     "state": "works"
-    },
-    {
-     "board": "Raspberry Pi Pico",
-     "chip": "RP2040, Cortex-M0+",
-     "image": "UF2",
-     "state": "builds"
-    },
-    {
-     "board": "Raspberry Pi Pico 2",
+     "name": "Raspberry Pi Pico 2",
      "chip": "RP2350, Cortex-M33",
-     "image": "UF2",
-     "state": "six"
-    }
-   ]
-  },
-  {
-   "title": "RISC-V, 32 bit",
-   "targets": [
-    {
-     "board": "Linux",
-     "chip": "RV32",
-     "image": "ELF",
-     "state": "six"
+     "state": "today",
+     "ran": "Runs in our simulator of the chip"
     },
     {
-     "board": "SiFive E",
-     "chip": "FE310",
-     "image": "ELF",
-     "state": "works"
+     "name": "Adafruit Feather STM32F405",
+     "chip": "STM32F405, Cortex-M4F",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
     },
     {
-     "board": "QEMU virt",
-     "chip": "RV32",
-     "image": "ELF",
-     "state": "six"
+     "name": "Linux, 32 bit",
+     "chip": "Thumb code",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
     },
     {
-     "board": "ESP32-C3",
-     "chip": "RV32IMC",
-     "image": "ESP image",
-     "state": "builds"
+     "name": "Linux, 64 bit",
+     "chip": "Armv8-A",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
     },
     {
-     "board": "ESP32-C6",
-     "chip": "RV32IMAC",
-     "image": "ESP image",
-     "state": "builds"
+     "name": "Raspberry Pi Pico",
+     "chip": "RP2040, Cortex-M0+",
+     "state": "built"
     },
     {
-     "board": "Raspberry Pi Pico 2",
-     "chip": "RP2350, Hazard3",
-     "image": "UF2",
-     "state": "builds"
-    }
-   ]
-  },
-  {
-   "title": "AVR",
-   "targets": [
-    {
-     "board": "Arduino Uno",
-     "chip": "ATmega328P",
-     "image": "Flat, Intel HEX",
-     "state": "works"
+     "name": "BBC micro:bit",
+     "chip": "nRF51, Cortex-M0",
+     "state": "ran"
     },
     {
-     "board": "Arduino Mega",
-     "chip": "ATmega2560",
-     "image": "Flat, Intel HEX",
-     "state": "works"
-    }
-   ]
-  },
-  {
-   "title": "Arm Cortex-A and Cortex-R, 32 bit",
-   "targets": [
-    {
-     "board": "Linux",
-     "chip": "Arm, Thumb code",
-     "image": "ELF",
-     "state": "six"
+     "name": "STM32F100",
+     "chip": "Cortex-M3",
+     "state": "ran"
     },
     {
-     "board": "Raspberry Pi 2",
-     "chip": "BCM2836, Cortex-A7",
-     "image": "Flat",
-     "state": "works"
+     "name": "Arm MPS2 AN505",
+     "chip": "Cortex-M33",
+     "state": "ran"
     },
     {
-     "board": "Zynq-7000",
-     "chip": "Cortex-A9",
-     "image": "ELF",
-     "state": "works"
+     "name": "Arm MPS3 AN547",
+     "chip": "Cortex-M55",
+     "state": "ran"
     },
     {
-     "board": "Arm MPS3 AN536",
+     "name": "Arm MPS3 AN536",
      "chip": "Cortex-R52",
-     "image": "ELF",
-     "state": "works"
-    }
-   ]
-  },
-  {
-   "title": "AArch64",
-   "targets": [
-    {
-     "board": "Linux",
-     "chip": "ARMv8-A",
-     "image": "ELF",
-     "state": "six"
+     "state": "ran"
     },
     {
-     "board": "UEFI",
-     "chip": "ARMv8-A",
-     "image": "PE",
-     "state": "works"
+     "name": "Zynq-7000",
+     "chip": "Cortex-A9",
+     "state": "ran"
     },
     {
-     "board": "Raspberry Pi 4",
+     "name": "Raspberry Pi 2",
+     "chip": "BCM2836, Cortex-A7",
+     "state": "ran"
+    },
+    {
+     "name": "Raspberry Pi 4",
      "chip": "BCM2711, Cortex-A72",
-     "image": "Flat",
-     "state": "works"
+     "state": "ran"
     },
     {
-     "board": "Generic board",
+     "name": "Generic board",
      "chip": "Cortex-A53",
-     "image": "ELF",
-     "state": "works"
+     "state": "ran"
+    },
+    {
+     "name": "UEFI",
+     "chip": "Armv8-A",
+     "state": "ran"
     }
    ]
   },
   {
-   "title": "RISC-V, 64 bit",
+   "title": "RISC-V",
    "targets": [
     {
-     "board": "Linux",
-     "chip": "RV64",
-     "image": "ELF",
-     "state": "six"
+     "name": "No operating system, 32 bit",
+     "chip": "RV32IMAC",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
     },
     {
-     "board": "QEMU virt",
-     "chip": "RV64",
-     "image": "ELF",
-     "state": "six"
+     "name": "No operating system, 64 bit",
+     "chip": "RV64IMAC",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
     },
     {
-     "board": "UEFI",
+     "name": "Linux, 32 bit",
+     "chip": "RV32",
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
+    },
+    {
+     "name": "Linux, 64 bit",
      "chip": "RV64",
-     "image": "PE",
-     "state": "builds"
+     "state": "today",
+     "ran": "Runs in the emulator QEMU"
+    },
+    {
+     "name": "ESP32-C6",
+     "chip": "RV32IMAC",
+     "state": "built"
+    },
+    {
+     "name": "ESP32-C3",
+     "chip": "RV32IMC",
+     "state": "built"
+    },
+    {
+     "name": "Raspberry Pi Pico 2",
+     "chip": "RP2350, its Hazard3 cores",
+     "state": "built"
+    },
+    {
+     "name": "SiFive E",
+     "chip": "FE310, 32 bit",
+     "state": "ran"
+    },
+    {
+     "name": "UEFI",
+     "chip": "RV64",
+     "state": "built"
     }
    ]
   },
@@ -190,48 +142,100 @@
    "title": "x86",
    "targets": [
     {
-     "board": "Linux, 64 bit",
+     "name": "Linux, 64 bit",
      "chip": "x86-64",
-     "image": "ELF",
-     "state": "six"
+     "state": "today",
+     "ran": "Runs on a PC"
     },
     {
-     "board": "Linux, 32 bit",
+     "name": "Linux, 32 bit",
      "chip": "i686",
-     "image": "ELF",
-     "state": "works"
+     "state": "ran"
     },
     {
-     "board": "UEFI",
+     "name": "UEFI",
      "chip": "x86-64",
-     "image": "PE",
-     "state": "works"
+     "state": "ran"
     },
     {
-     "board": "BIOS, long mode",
+     "name": "BIOS, long mode",
      "chip": "x86-64",
-     "image": "Disk",
-     "state": "works"
+     "state": "ran"
     },
     {
-     "board": "BIOS, protected mode",
+     "name": "BIOS, protected mode",
      "chip": "i686",
-     "image": "Disk",
-     "state": "works"
+     "state": "ran"
     },
     {
-     "board": "BIOS, real mode",
+     "name": "BIOS, real mode",
      "chip": "8086, 16 bit",
-     "image": "Disk",
-     "state": "works"
+     "state": "ran"
+    }
+   ]
+  },
+  {
+   "title": "AVR",
+   "targets": [
+    {
+     "name": "Arduino Uno",
+     "chip": "ATmega328P",
+     "state": "ran"
+    },
+    {
+     "name": "Arduino Mega",
+     "chip": "ATmega2560",
+     "state": "ran"
     }
    ]
   }
  ],
+ "boards": [
+  {
+   "chip": "Cortex-M4",
+   "names": "nRF52840 DK, micro:bit v2, Arduino UNO R4, STM32F411 Black Pill",
+   "today": "Write `target = CortexM4`, and name the registers yourself, as [A chip with no chip module](guide/boards.html#a-chip-with-no-chip-module) shows."
+  },
+  {
+   "chip": "Cortex-M33",
+   "names": "nRF5340 DK, Nucleo-U575ZI-Q",
+   "today": "Not yet. The Pico 2 is the only chip with this core that works."
+  },
+  {
+   "chip": "Cortex-M0, Cortex-M0+",
+   "names": "Raspberry Pi Pico, Arduino Zero, the first micro:bit",
+   "today": "Not yet. We've begun the work on these cores, and it has no date."
+  },
+  {
+   "chip": "Cortex-M3, Cortex-M7",
+   "names": "STM32F103 Blue Pill, Arduino Due, Teensy 4.1",
+   "today": "Not yet."
+  },
+  {
+   "chip": "Cortex-A53, A72, A76",
+   "names": "Raspberry Pi 3, 4 and 5",
+   "today": "Programs for 64 bit Linux build. Without an operating system, not yet."
+  },
+  {
+   "chip": "RISC-V, 32 bit",
+   "names": "ESP32-C6, ESP32-C3",
+   "today": "Not yet. The ESP32-C6 is the next chip we add."
+  },
+  {
+   "chip": "Xtensa",
+   "names": "ESP32, ESP32-S3",
+   "today": "Not yet. It's on the plan below."
+  },
+  {
+   "chip": "AVR",
+   "names": "Arduino Uno, Mega and Nano",
+   "today": "Not yet. Our first compiler built for the Uno and the Mega."
+  }
+ ],
  "planned": [
   {
-   "name": "Xtensa",
-   "about": "ESP32, ESP32-S3"
+   "name": "Xtensa, HiFi",
+   "about": "ESP32, ESP32-S3 and audio processors"
   },
   {
    "name": "RISC-V RV32E",
@@ -285,28 +289,11 @@
   },
   {
    "name": "SVE2",
-   "about": "Vectors on AArch64"
+   "about": "Vectors on 64 bit Arm"
   },
   {
    "name": "PIE",
    "about": "Vectors on the ESP32-S3 and ESP32-P4"
-  }
- ],
- "states": [
-  {
-   "name": "six",
-   "title": "Version 6",
-   "about": "The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator for the Pico 2."
-  },
-  {
-   "name": "works",
-   "title": "First compiler only",
-   "about": "Version 6 can't build for it yet. Our first compiler did, and we ran the programs in an emulator and checked what they print."
-  },
-  {
-   "name": "builds",
-   "title": "Never run",
-   "about": "Version 6 can't build for it yet. Our first compiler wrote the image, and nobody has run it."
   }
  ]
 }

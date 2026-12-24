@@ -172,7 +172,14 @@
 (:media "(max-width: 800px)"
  (":root"
   :--bar 4rem
-  :--page "calc(100vw - 2.5rem)"))
+  :--page "calc(100vw - 2.5rem)")
+
+ ;; A line of text holds more words. An iPhone zooms into a field with text below 16 pixels.
+ (html
+  :font-size 90%)
+
+ ((:or input select)
+  :font-size "max(1rem, 16px) !important"))
 
 (:media "(max-height: 420px)"
  (":root"

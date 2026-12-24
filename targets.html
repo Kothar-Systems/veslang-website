@@ -12,7 +12,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=1809f28e">
+<link rel="stylesheet" href="web/style.css?v=50f8e20d">
 </head>
 <body class="page-targets"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="why.html">Why Ves</a>
 <a href="benchmarks.html">Benchmarks</a>
@@ -26,50 +26,46 @@
 <div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
 <ol id="found"></ol>
 </dialog>
-<main id="main"><section class="lead scene"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div><div class="wrap"><h1>32 targets, nine on version 6</h1>
-<p>Version 6 is the Ves of today. Our first compiler built for all 32, and we’re moving them over one at a time. No version 6 program has run on a physical board yet.</p>
+<main id="main"><section class="lead scene"><div class="film"><video muted loop playsinline preload="none" aria-hidden="true" data-wide="web/film/chip.mp4" data-tall="web/film/chip-tall.mp4"></video><picture><source media="(max-width: 800px)" srcset="web/film/chip-tall.webp"><img src="web/film/chip.webp" alt="Light moving across the contacts of a small chip" loading="lazy"></picture><p class="by"><a target="_blank" rel="noopener" href="https://www.pexels.com/video/6755158/">by Tima Miroshnichenko, Pexels</a></p></div><div class="wrap"><h1>Nine targets today</h1>
+<p>Version 6 builds for two boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no operating system. No program has run on a physical board yet.</p>
+<p class="go"><a href="#boards">Find your board</a><a href="#next">What comes next</a></p>
 <button class="halt" type="button" hidden>Stop the motion</button></div>
 </section>
-<div class="wrap plain"><table class="matrix"><thead><tr><th scope="col"><span class="unseen">Processor family</span></th><th scope="col"><b class="six">Version 6</b><span>9 targets</span><p>The version 6 compiler builds for it. The programs run on Linux, in an emulator, or in our own simulator for the Pico 2.</p></th><th scope="col"><b class="works">First compiler only</b><span>18 targets</span><p>Version 6 can’t build for it yet. Our first compiler did, and we ran the programs in an emulator and checked what they print.</p></th><th scope="col"><b class="builds">Never run</b><span>5 targets</span><p>Version 6 can’t build for it yet. Our first compiler wrote the image, and nobody has run it.</p></th></tr></thead><tbody>
-<tr id="arm-cortex-m"><th scope="row">Arm <span class="s">Cortex-M</span></th>
-<td class="six"><b class="six">Version 6</b><ul><li>STM32F405<span>Cortex-M4F (ELF)</span></li><li>Raspberry Pi Pico 2<span>RP2350, Cortex-M33 (UF2)</span></li></ul></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>BBC micro:bit<span>nRF51, Cortex-M0 (ELF)</span></li><li>STM32F100<span>Cortex-M3 (ELF)</span></li><li>Arm MPS2 AN505<span>Cortex-M33 (ELF)</span></li><li>Arm MPS3 AN547<span>Cortex-M55 (ELF)</span></li></ul></td>
-<td class="builds"><b class="builds">Never run</b><ul><li>Raspberry Pi Pico<span>RP2040, Cortex-M0+ (UF2)</span></li></ul></td>
-</tr>
-<tr id="risc-v--32-bit"><th scope="row"><span class="s">RISC-V</span>, 32 bit</th>
-<td class="six"><b class="six">Version 6</b><ul><li>Linux<span>RV32 (ELF)</span></li><li>QEMU virt<span>RV32 (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>SiFive E<span>FE310 (ELF)</span></li></ul></td>
-<td class="builds"><b class="builds">Never run</b><ul><li>ESP32-C3<span>RV32IMC (ESP image)</span></li><li>ESP32-C6<span>RV32IMAC (ESP image)</span></li><li>Raspberry Pi Pico 2<span>RP2350, Hazard3 (UF2)</span></li></ul></td>
-</tr>
-<tr id="avr"><th scope="row">AVR</th>
-<td class="six"></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>Arduino Uno<span>ATmega328P (flat, Intel HEX)</span></li><li>Arduino Mega<span>ATmega2560 (flat, Intel HEX)</span></li></ul></td>
-<td class="builds"></td>
-</tr>
-<tr id="arm-cortex-a-and-cortex-r--32-bit"><th scope="row">Arm <span class="s">Cortex-A</span> and <span class="s">Cortex-R</span>, 32 bit</th>
-<td class="six"><b class="six">Version 6</b><ul><li>Linux<span>Arm, Thumb code (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>Raspberry Pi 2<span>BCM2836, Cortex-A7 (flat)</span></li><li>Zynq-7000<span>Cortex-A9 (ELF)</span></li><li>Arm MPS3 AN536<span>Cortex-R52 (ELF)</span></li></ul></td>
-<td class="builds"></td>
-</tr>
-<tr id="aarch64"><th scope="row">AArch64</th>
-<td class="six"><b class="six">Version 6</b><ul><li>Linux<span>ARMv8-A (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>UEFI<span>ARMv8-A (PE)</span></li><li>Raspberry Pi 4<span>BCM2711, Cortex-A72 (flat)</span></li><li>Generic board<span>Cortex-A53 (ELF)</span></li></ul></td>
-<td class="builds"></td>
-</tr>
-<tr id="risc-v--64-bit"><th scope="row"><span class="s">RISC-V</span>, 64 bit</th>
-<td class="six"><b class="six">Version 6</b><ul><li>Linux<span>RV64 (ELF)</span></li><li>QEMU virt<span>RV64 (ELF)</span></li></ul></td>
-<td class="works"></td>
-<td class="builds"><b class="builds">Never run</b><ul><li>UEFI<span>RV64 (PE)</span></li></ul></td>
-</tr>
-<tr id="x86"><th scope="row">x86</th>
-<td class="six"><b class="six">Version 6</b><ul><li>Linux, 64 bit<span>x86-64 (ELF)</span></li></ul></td>
-<td class="works"><b class="works">First compiler only</b><ul><li>Linux, 32 bit<span>i686 (ELF)</span></li><li>UEFI<span>x86-64 (PE)</span></li><li>BIOS, long mode<span>x86-64 (disk)</span></li><li>BIOS, protected mode<span>i686 (disk)</span></li><li>BIOS, real mode<span>8086, 16 bit (disk)</span></li></ul></td>
-<td class="builds"></td>
-</tr>
-</tbody></table><section class="split" id="board"><div><h2>Picking a board</h2>
+<div class="wrap plain"><h2 id="today">Works today</h2>
+<table class="rows kinds"><thead><tr><th scope="col">Target</th><th scope="col">Processor</th><th scope="col">How we test it</th></tr></thead><tbody><tr><th colspan="3" scope="rowgroup">Arm</th></tr>
+<tr><td>Raspberry Pi Pico 2</td><td>RP2350, <span class="s">Cortex-M33</span></td><td>Runs in our simulator of the chip</td></tr>
+<tr><td>Adafruit Feather STM32F405</td><td>STM32F405, <span class="s">Cortex-M4F</span></td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>Linux, 32 bit</td><td>Thumb code</td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>Linux, 64 bit</td><td><span class="s">Armv8-A</span></td><td>Runs in the emulator QEMU</td></tr>
+</tbody>
+<tbody><tr><th colspan="3" scope="rowgroup">RISC-V</th></tr>
+<tr><td>No operating system, 32 bit</td><td>RV32IMAC</td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>No operating system, 64 bit</td><td>RV64IMAC</td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>Linux, 32 bit</td><td>RV32</td><td>Runs in the emulator QEMU</td></tr>
+<tr><td>Linux, 64 bit</td><td>RV64</td><td>Runs in the emulator QEMU</td></tr>
+</tbody>
+<tbody><tr><th colspan="3" scope="rowgroup">x86</th></tr>
+<tr><td>Linux, 64 bit</td><td><span class="s">x86-64</span></td><td>Runs on a PC</td></tr>
+</tbody></table><h2 id="emulators">Emulators and boards</h2>
+<p>We name the emulator because a program that passes in it can still fail on a board. QEMU runs each instruction, and its STM32F405 has no pins and no DMA. It can’t show a clock that’s set wrong or a wire that’s too slow.</p>
+<p>RISC-V with no operating system runs on <code class="s">virt</code>, a machine that exists only inside QEMU. The first RISC-V chip we add is the ESP32-C6.</p>
+<h2 id="boards">Find your board</h2>
+<p>Look for its processor. None of these boards has run a version 6 program yet.</p>
+<table class="rows"><thead><tr><th scope="col">Processor</th><th scope="col">Boards</th><th scope="col">Ves today</th></tr>
+</thead>
+<tbody><tr><td>Cortex-M4</td><td>nRF52840 DK, micro:bit v2, Arduino UNO R4, STM32F411 Black Pill</td><td>Write <code class="s">target = CortexM4</code> and name the registers yourself, as in <a href="guide/boards.html#a-chip-with-no-chip-module">A chip with no chip module</a>.</td></tr>
+<tr><td>Cortex-M33</td><td>nRF5340 DK, Nucleo-U575ZI-Q</td><td>Not yet. The Pico 2 is the only board with this core that works.</td></tr>
+<tr><td>Cortex-M0, Cortex-M0+</td><td>Raspberry Pi Pico, Arduino Zero, the first micro:bit</td><td>Not yet. We’ve begun the work on the Cortex-M0+, and it has no date.</td></tr>
+<tr><td>Cortex-M3, Cortex-M7</td><td>STM32F103 Blue Pill, Arduino Due, Teensy 4.1</td><td>Not yet.</td></tr>
+<tr><td>Cortex-A53, A72, A76</td><td>Raspberry Pi 3, 4 and 5</td><td>Programs for 64 bit Linux build. Without an operating system, not yet.</td></tr>
+<tr><td>RISC-V, 32 bit</td><td>ESP32-C6, ESP32-C3</td><td>Not yet. The ESP32-C6 is the next chip we add.</td></tr>
+<tr><td>Xtensa</td><td>ESP32, ESP32-S3</td><td>Not yet. It’s <a href="#planned">planned</a>.</td></tr>
+<tr><td>AVR</td><td>Arduino Uno, Mega and Nano</td><td>Not yet. Our first compiler built for the Uno and the Mega.</td></tr>
+</tbody>
+</table>
+<section class="split" id="board"><div><h2>Picking a board</h2>
 <p><code class="s">build.ves</code> picks the board, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has <code class="s">FeatherF405</code> for the Adafruit Feather STM32F405 Express, <code class="s">Pico2</code> for the Raspberry Pi Pico 2, and <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> for the RISC-V machine <code class="s">virt</code> of QEMU. <a href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
-<p>The first Raspberry Pi Pico doesn’t work yet, because version 6 has no code for the Cortex-M0+ in its RP2040. We’ve begun that work, and it has no date.</p>
+<p>The library has <code class="s">FeatherF405</code>, <code class="s">Pico2</code>, and <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> for RISC-V in the emulator. <a href="guide/boards.html">Chips and boards</a> says how to name your own wiring.</p>
 </div>
 <figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0800_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">1MiB</span> <span class="op">}</span>
 </span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x2000_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">112KiB</span> <span class="op">}</span>
@@ -82,17 +78,50 @@
 </span><span class="ln" style="--in: 4">    faults <span class="op">=</span> <span class="type">Restart</span> <span class="op">{</span> limit <span class="op">=</span> <span class="num">3</span><span class="op">,</span> within <span class="op">=</span> <span class="num">1s</span><span class="op">,</span> then <span class="op">=</span> <span class="type">ResetBoard</span> <span class="op">}</span><span class="op">,</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure></section>
-<div class="split planned-lists">
-<section><h2 id="planned">Planned architectures</h2><dl><div><dt>Xtensa</dt><dd>ESP32, <span class="s">ESP32-S3</span></dd></div><div><dt>RISC-V RV32E</dt><dd>CH32V003</dd></div><div><dt>TriCore</dt><dd>Infineon AURIX</dd></div><div><dt>RH850, RX, RL78</dt><dd>Renesas car and factory controllers</dd></div><div><dt>MSP430</dt><dd>TI low power controllers</dd></div><div><dt>dsPIC, PIC24</dt><dd>Microchip 16 bit controllers</dd></div><div><dt>C2000</dt><dd>TI motor and power control</dd></div><div><dt>ARC, Hexagon</dt><dd>Synopsys and Qualcomm signal processors</dd></div><div><dt>8051, 8 bit PIC, STM8</dt><dd>The smallest chips</dd></div><div><dt>Holtek, Padauk</dt><dd>Low cost 8 bit controllers</dd></div><div><dt>PTX, SPIR-V</dt><dd>Jetson GPUs, and Vulkan compute</dd></div></dl></section>
-<section><h2 id="features">Planned processor features</h2><dl><div><dt>Helium</dt><dd>Vectors on <span class="s">Cortex-M55</span></dd></div><div><dt>RISC-V V, Zve32x, Zve32f and P</dt><dd>Vectors and packed arithmetic</dd></div><div><dt>SVE2</dt><dd>Vectors on AArch64</dd></div><div><dt>PIE</dt><dd>Vectors on the <span class="s">ESP32-S3</span> and <span class="s">ESP32-P4</span></dd></div></dl></section>
+<h2 id="next">What comes next</h2>
+<p>Our first compiler built for these, and version 6 can’t yet. The ESP32-C6 comes first, then the Raspberry Pi Pico and the ESP32-C3.</p>
+<table class="rows kinds"><thead><tr><th scope="col">Target</th><th scope="col">Processor</th><th scope="col">Our first compiler</th></tr></thead><tbody><tr><th colspan="3" scope="rowgroup">Arm</th></tr>
+<tr><td>Raspberry Pi Pico</td><td>RP2040, <span class="s">Cortex-M0+</span></td><td class="never">Built, never run</td></tr>
+<tr><td>BBC micro:bit</td><td>nRF51, <span class="s">Cortex-M0</span></td><td>Ran in an emulator</td></tr>
+<tr><td>STM32F100</td><td><span class="s">Cortex-M3</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Arm MPS2 AN505</td><td><span class="s">Cortex-M33</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Arm MPS3 AN547</td><td><span class="s">Cortex-M55</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Arm MPS3 AN536</td><td><span class="s">Cortex-R52</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Zynq-7000</td><td><span class="s">Cortex-A9</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Raspberry Pi 2</td><td>BCM2836, <span class="s">Cortex-A7</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Raspberry Pi 4</td><td>BCM2711, <span class="s">Cortex-A72</span></td><td>Ran in an emulator</td></tr>
+<tr><td>Generic board</td><td><span class="s">Cortex-A53</span></td><td>Ran in an emulator</td></tr>
+<tr><td>UEFI</td><td><span class="s">Armv8-A</span></td><td>Ran in an emulator</td></tr>
+</tbody>
+<tbody><tr><th colspan="3" scope="rowgroup">RISC-V</th></tr>
+<tr><td>ESP32-C6</td><td>RV32IMAC</td><td class="never">Built, never run</td></tr>
+<tr><td>ESP32-C3</td><td>RV32IMC</td><td class="never">Built, never run</td></tr>
+<tr><td>Raspberry Pi Pico 2</td><td>RP2350, its Hazard3 cores</td><td class="never">Built, never run</td></tr>
+<tr><td>SiFive E</td><td>FE310, 32 bit</td><td>Ran in an emulator</td></tr>
+<tr><td>UEFI</td><td>RV64</td><td class="never">Built, never run</td></tr>
+</tbody>
+<tbody><tr><th colspan="3" scope="rowgroup">x86</th></tr>
+<tr><td>Linux, 32 bit</td><td>i686</td><td>Ran in an emulator</td></tr>
+<tr><td>UEFI</td><td><span class="s">x86-64</span></td><td>Ran in an emulator</td></tr>
+<tr><td>BIOS, long mode</td><td><span class="s">x86-64</span></td><td>Ran in an emulator</td></tr>
+<tr><td>BIOS, protected mode</td><td>i686</td><td>Ran in an emulator</td></tr>
+<tr><td>BIOS, real mode</td><td>8086, 16 bit</td><td>Ran in an emulator</td></tr>
+</tbody>
+<tbody><tr><th colspan="3" scope="rowgroup">AVR</th></tr>
+<tr><td>Arduino Uno</td><td>ATmega328P</td><td>Ran in an emulator</td></tr>
+<tr><td>Arduino Mega</td><td>ATmega2560</td><td>Ran in an emulator</td></tr>
+</tbody></table><div class="split planned-lists">
+<section><h2 id="planned">Planned architectures</h2><dl><div><dt>Xtensa, HiFi</dt><dd>ESP32, <span class="s">ESP32-S3</span> and audio processors</dd></div><div><dt>RISC-V RV32E</dt><dd>CH32V003</dd></div><div><dt>TriCore</dt><dd>Infineon AURIX</dd></div><div><dt>RH850, RX, RL78</dt><dd>Renesas car and factory controllers</dd></div><div><dt>MSP430</dt><dd>TI low power controllers</dd></div><div><dt>dsPIC, PIC24</dt><dd>Microchip 16 bit controllers</dd></div><div><dt>C2000</dt><dd>TI motor and power control</dd></div><div><dt>ARC, Hexagon</dt><dd>Synopsys and Qualcomm signal processors</dd></div><div><dt>8051, 8 bit PIC, STM8</dt><dd>The smallest chips</dd></div><div><dt>Holtek, Padauk</dt><dd>Low cost 8 bit controllers</dd></div><div><dt>PTX, SPIR-V</dt><dd>Jetson GPUs, and Vulkan compute</dd></div></dl></section>
+<section><h2 id="features">Planned processor features</h2><dl><div><dt>Helium</dt><dd>Vectors on <span class="s">Cortex-M55</span></dd></div><div><dt>RISC-V V, Zve32x, Zve32f and P</dt><dd>Vectors and packed arithmetic</dd></div><div><dt>SVE2</dt><dd>Vectors on 64 bit Arm</dd></div><div><dt>PIE</dt><dd>Vectors on the <span class="s">ESP32-S3</span> and <span class="s">ESP32-P4</span></dd></div></dl></section>
 </div><section class="split"><h2 id="hosts">Where the compiler runs</h2>
 <p>On 64 bit Linux on x86-64, Arm and RISC-V. It needs no LLVM, assembler, linker or libc. We ran it on all three, Arm and RISC-V in an emulator, and it wrote the same bytes.</p>
 </section>
 </div>
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="web/scripts/search_index.js?v=c82ac9a2" defer></script>
-<script src="web/scripts/search_box.js?v=df5947cd" data-index="web/scripts/search_data.js?v=09ef5739" data-up="" defer></script>
+<script src="web/scripts/search_index.js?v=06ac2dfe" data-index="web/scripts/search_data.js?v=3c0712e6" data-up="" defer></script>
+<script src="web/scripts/search_list.js?v=2d7c89c6" defer></script>
+<script src="web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>
 <script src="web/scripts/films.js?v=3fdf24bf" defer></script>
 <script src="web/scripts/scenes.js?v=f725eef9" defer></script>

@@ -53,7 +53,47 @@
 
     '()))
 
+;; What somebody types into the side of the guide, and the title that has to come first.
+(defparameter *side-answers*
+  '(("journals" "Journals") ("owns" "owns") ("ves report" "ves report blinky")
+    ("wait" "Waiting on hardware") ("V0302" "V0302") ("DMA::start" "DMA::start")
+    ("saturat" "Wrapping and saturating")))
+
+(defun find-first-side-title (page words)
+  (fill-in page "#side-find" words)
+  (wait-until page '(select "#side-found li"))
+
+  (ask page '(@ (select "#side-found a > :first-child") text-content)))
+
+(defun is-shown (page selector)
+  (ask page `(> (@ (select ,selector) offset-height) 0)))
+
+(defun check-side (site)
+  (let ((page (open-page site "guide/dma.html")))
+    (click page "#side-find")
+
+    (append (loop for (words title) in *side-answers*
+                  append (compare (format nil "the first answer in the side for ~a" words)
+                                  (find-first-side-title page words)
+                                  title))
+            (compare "the contents beside answers" (is-shown page ".toc") nil)
+            (compare "the field above answers" (is-shown page ".seek") t)
+            (progn
+              (press-key page "Escape")
+              (compare "the contents after Escape" (is-shown page ".toc") t)))))
+
+(defun check-side-link (site)
+  (let ((page (open-page site "guide/dma.html")))
+    (click page "#side-find")
+    (find-first-side-title page "journals")
+    (press-key page "Enter")
+    (wait-until page '(chain location href (includes "guide/journals.html")))
+
+    '()))
+
 (defparameter *tests*
   '(("the first answer is the one a reader wants" . check-answers)
+    ("the side of the guide finds titles, words, commands, calls and errors" . check-side)
+    ("Enter follows an answer in the side of the guide" . check-side-link)
     ("it says so when nothing matches" . check-nothing)
     ("the slash opens it, Enter follows an answer and Escape closes it" . check-keys)))

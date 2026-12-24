@@ -15,11 +15,11 @@
 (defun make-script-tag (name path-to-root)
   (format nil "~a~%" (element "script" (list :src (find-script name path-to-root) :defer t))))
 
-(defun make-search-box-tag (path-to-root)
-  "The script of the search loads its index only when a reader opens the box."
+(defun make-search-index-tag (path-to-root)
+  "The script loads the rows of the index only when a reader comes to a field."
   (format nil "~a~%"
           (element "script"
-                   (list :src (find-script "search_box" path-to-root)
+                   (list :src (find-script "search_index" path-to-root)
                          :data-index (find-script "search_data" path-to-root)
                          :data-up path-to-root
                          :defer t))))
@@ -27,6 +27,6 @@
 (defun make-script-tags (names path-to-root)
   (flet ((make-tag (name)
            (make-script-tag name path-to-root)))
-    (join-texts "" (append (mapcar #'make-tag '("menu" "search_index"))
-                           (list (make-search-box-tag path-to-root))
+    (join-texts "" (append (list (make-tag "menu") (make-search-index-tag path-to-root))
+                           (mapcar #'make-tag '("search_list" "search_box"))
                            (mapcar #'make-tag names)))))

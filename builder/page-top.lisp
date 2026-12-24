@@ -2,7 +2,7 @@
 
 (defpackage #:ves-website/builder/page-top
   (:use #:common-lisp)
-  (:export #:make-search-box #:make-top))
+  (:export #:*lens* #:make-search-box #:make-top))
 
 (in-package #:ves-website/builder/page-top)
 

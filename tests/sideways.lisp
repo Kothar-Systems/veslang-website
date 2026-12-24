@@ -1,4 +1,4 @@
-;;;; Tests that nothing scrolls sideways, on small phones and on very wide windows.
+;;;; Tests that pages fit small phones and very wide windows.
 
 (defpackage #:ves-website/tests/sideways
   (:use #:common-lisp #:parenscript)
@@ -27,6 +27,20 @@
 
     (chain document fonts ready (then list-wide-boxes))))
 
+(defparameter *find-small-fields*
+  '((defun describe-small-field (field)
+      (let ((size (parse-float (@ (get-computed-style field) font-size))))
+        (if (< size 16)
+            (+ "an iPhone zooms into " (or (@ field id) (@ field name)) ", whose text has " size)
+            nil)))
+
+    (chain (select-all "input:not([type=radio], [type=checkbox]), select")
+           (map describe-small-field)
+           (filter *boolean))))
+
+(defun check-fields (site)
+  (check-pages site *main-pages* (list *phone*) *find-small-fields*))
+
 (defun check-phone (site)
   (check-pages site *all-pages* (list *phone*) *find-wide-boxes*))
 
@@ -34,5 +48,6 @@
   (check-pages site *main-pages* (list *small-phone* *zoomed-out*) *find-wide-boxes*))
 
 (defparameter *tests*
-  '(("no page scrolls sideways on a phone" . check-phone)
+  '(("no field makes a phone zoom in" . check-fields)
+    ("no page scrolls sideways on a phone" . check-phone)
     ("the main pages fit the smallest phone and a page zoomed far out" . check-extremes)))

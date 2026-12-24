@@ -1,14 +1,20 @@
 (function () {
+    var indexAddress = document.currentScript.dataset.index;
+    var rootAddress = document.currentScript.dataset.up;
     var kindPoints = { page : 5,
                        section : 2,
                        module : 3,
                        call : 0,
+                       word : 0,
+                       rule : 0,
                        error : 0
                      };
+    var kindsWithCommonNames = ['word', 'rule'];
     var namePoints = 20;
     var mostHits = 30;
     var fillers = new Set('a an and do does how i in is of on the to what where with'.split(' '));
     var rows = [];
+    var waiting = null;
     /** Words stand between spaces, so " str" finds the start of a word and " str " all of it. */
     function spreadWords(text) {
         var plain = text.toLowerCase().replace(/[\s(),;"'“”‘’`{}[\]]+/g, ' ');
@@ -45,6 +51,8 @@
             return 6;
         } else if (row.otherWords.includes(start)) {
             return 4;
+        } else if (word.length > 2 && row.titleWords.includes(word)) {
+            return 3;
         } else if (row.textWords.includes(whole)) {
             return 2;
         } else if (row.textWords.includes(start)) {
@@ -58,7 +66,7 @@
         var points = words.map(function (word) {
             return rateWord(row, word);
         });
-        var isName = row.title.toLowerCase() === query;
+        var isName = !kindsWithCommonNames.includes(row.kind) && row.title.toLowerCase() === query;
         if (points.includes(0)) {
             return 0;
         } else {
@@ -86,19 +94,37 @@
             return hit.row;
         });
     };
-    function loadRows(address, onLoad) {
-        var script = document.createElement('script');
-        script.src = address;
-        script.addEventListener('load', function () {
-            rows = window.VES_INDEX.map(readRow);
-            return onLoad();
-        });
-        return document.head.append(script);
+    function findAddress(row) {
+        return rootAddress + row.link;
     };
     function isLoaded() {
         return rows.length > 0;
     };
+    function takeRows() {
+        rows = window.VES_INDEX.map(readRow);
+        return waiting.forEach(function (onLoad) {
+            return onLoad();
+        });
+    };
+    function fetchIndex() {
+        var script = document.createElement('script');
+        script.src = indexAddress;
+        script.addEventListener('load', takeRows);
+        return document.head.append(script);
+    };
+    /** Fetches the index once, however many fields ask for it. */
+    function loadRows(onLoad) {
+        if (isLoaded()) {
+            return onLoad();
+        } else if (waiting) {
+            return waiting.push(onLoad);
+        } else {
+            waiting = [onLoad];
+            return fetchIndex();
+        };
+    };
     var searchIndex = { loadRows : loadRows,
+                        findAddress : findAddress,
                         pickWords : pickWords,
                         findRows : findRows,
                         isLoaded : isLoaded

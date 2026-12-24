@@ -14,6 +14,7 @@
   (:import-from #:ves-website/builder/matches #:find-matches #:found-groups #:split-at-matches)
   (:import-from #:ves-website/builder/search-row #:make-search-row)
   (:import-from #:ves-website/builder/texts #:join-texts #:split-words)
+  (:import-from #:ves-website/builder/word-rows #:has-words #:make-word-rows)
   (:export #:list-word-links #:make-chapter-rows #:make-error-rows #:make-job-rows
            #:make-page-rows))
 
@@ -42,7 +43,7 @@
 (defun make-section-row (chapter anchor body)
   (let* ((address (format nil "~a.html#~a" (chapter-name chapter) anchor))
          (title (cdr (assoc anchor (chapter-sections chapter) :test #'string=))))
-    (make-search-row :kind "section"
+    (make-search-row :kind (if (string= (chapter-name chapter) "grammar") "rule" "section")
                      :page (chapter-title chapter)
                      :title (unescape-text title)
                      :link (uiop:strcat "guide/" address)
@@ -66,7 +67,9 @@
           (loop for heading in headings
                 for body in (rest bodies)
                 for (anchor) = (found-groups heading)
-                collect (make-section-row chapter anchor body)))))
+                collect (make-section-row chapter anchor body)
+                when (has-words chapter)
+                  append (make-word-rows chapter anchor body)))))
 
 (defun make-chapter-rows (chapter)
   (or (chapter-search-rows chapter)
@@ -90,6 +93,10 @@
                        :text (cut-plain-text section-body)
                        :other-words (find-other-words (uiop:strcat "../" link))))))
 
+(defun name-place (name title)
+  "What an answer says of its page."
+  (if (string= name "index") "Front page" title))
+
 (defun make-page-rows (name title body)
   "One row for the opening of a page outside the guide and one for each of its headings."
   (multiple-value-bind (bodies headings) (split-at-matches "(?s)<h2([^>]*)>(.*?)</h2>" body)
@@ -103,7 +110,11 @@
             (loop for body-before in bodies
                   for heading in headings
                   for section-body in (rest bodies)
-                  collect (make-heading-row page title body-before heading section-body))))))
+                  collect (make-heading-row page
+                                            (name-place name title)
+                                            body-before
+                                            heading
+                                            section-body))))))
 
 (defun make-job-rows ()
   (loop for job in *jobs*

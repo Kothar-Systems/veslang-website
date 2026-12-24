@@ -9,7 +9,7 @@
  :top (var --bar)
  :height "calc(100vh - var(--bar))"
  :margin-left -0.5rem
- :padding 1.75rem 1rem 3rem 0.5rem
+ :padding 0 1rem 3rem 0.5rem
  :overflow-y auto
  :scrollbar-width thin
  :scrollbar-color (var --line) transparent)
@@ -18,28 +18,42 @@
  :display none)
 
 (".toc details summary"
- :display flex
- :align-items baseline
- :justify-content space-between
- :padding 0.4375rem 0
+ :position relative
+ :width fit-content
+ :margin-bottom 0.25rem
+ :padding 0.25rem 0.5rem 0.25rem 1.25rem
  :list-style none
  :cursor pointer)
 
 (".toc details summary::-webkit-details-marker"
  :display none)
 
-(".toc details summary::after"
- :content "+"
- :color (var --dim))
+(".toc details summary::before"
+ :content ""
+ :position absolute
+ :top 0.75rem
+ :left 0.125rem
+ :width 0.4375rem
+ :height 0.4375rem
+ :border-right 1.5px solid (var --dim)
+ :border-bottom 1.5px solid (var --dim)
+ :transform "rotate(-45deg)")
 
-(".toc details[open] summary::after"
- :content "−")
+(".toc details[open] summary::before"
+ :top 0.625rem
+ :transform "rotate(45deg)")
+
+(".toc :focus-visible"
+ :outline-offset 0)
 
 (".toc details summary:hover"
  :color (var --blue))
 
 (".toc details[open]"
  :padding-bottom 0.75rem)
+
+(".toc details > ul"
+ :padding-left 1.25rem)
 
 (".toc ul"
  :margin 0
@@ -51,6 +65,7 @@
 
 (".toc a"
  :display block
+ :width fit-content
  :padding 0.1875rem 0
  :color (var --soft)
  :text-decoration none)
@@ -64,6 +79,12 @@
 (".toc li ul"
  :margin 2px 0 0.5rem
  :padding-left 1rem)
+
+(".side.seeking .toc"
+ :display none)
+
+(".side:not(.seeking) #side-found"
+ :display none)
 
 (".book main"
  :padding 3rem 0 7rem)
@@ -145,7 +166,7 @@
   :position static
   :margin-left 0
   :height auto
-  :padding 1rem 0 0)
+  :padding 0)
 
  (.toc
   :margin-top 0.875rem

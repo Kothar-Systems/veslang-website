@@ -9,12 +9,13 @@
   (:import-from #:ves-website/builder/forms #:render)
   (:import-from #:ves-website/builder/frame #:frame-page)
   (:import-from #:ves-website/builder/html #:element #:mark-code)
+  (:import-from #:ves-website/builder/page-top #:*lens*)
   (:import-from #:ves-website/builder/texts #:join-lines)
   (:export #:list-chapters #:write-guide))
 
 (in-package #:ves-website/builder/guide)
 
-(defparameter *scripts* '("guide_contents" "guide_tables" "copy"))
+(defparameter *scripts* '("guide_contents" "guide_tables" "side_search" "copy"))
 
 ;; Runs before the page is drawn, so the contents never fold in front of the reader.
 (defparameter *fold-contents*
@@ -61,10 +62,19 @@
                (chapter-title chapter))
       "<span></span>"))
 
+(defparameter *side-field*
+  `(:div :class "seek"
+    (:label
+     ,*lens*
+     (:input :id "side-find" :type "search" :placeholder "Search titles, calls, errors"
+             :autocomplete "off" :spellcheck "false" :aria-label "Search the guide"))))
+
 (defun make-guide-body (groups chapter previous-chapter next-chapter)
   (render
    `(:div :class "book wrap"
      (:aside :class "side"
+      ,*side-field*
+      (:ol :id "side-found")
       (:details :class "toc" :open t
        (:summary "Contents")
        (:nav :aria-label "Guide" (:raw ,(make-contents groups chapter))))

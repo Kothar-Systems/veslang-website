@@ -27,7 +27,7 @@
   (:import-from #:ves-website/builder/programs #:read-program)
   (:import-from #:ves-website/builder/results #:count-results)
   (:import-from #:ves-website/builder/targets
-                #:count-targets #:make-planned-lists #:make-target-table #:spell-target-count)
+                #:make-coming-table #:make-planned-lists #:make-today-table #:spell-today-count)
   (:import-from #:ves-website/builder/tasks #:make-task-list)
   (:import-from #:ves-website/builder/verdict-table #:count-refused #:make-verdict-table)
   (:import-from #:ves-website/builder/verdicts #:find-verdict #:keep-message)
@@ -40,16 +40,14 @@
 
 (in-package #:ves-website/builder/page-parts)
 
-(defun count-all-targets ()
-  (format nil "~d" (count-targets)))
-
 ;; The name of a part, the function that makes it, and words that it always takes. The words
 ;; behind the name go along.
 (defparameter *makers*
-  '(("all-targets" make-target-table) ("angle-missed" count-missed-angles)
+  '(("angle-missed" count-missed-angles)
     ("angle-work" make-angle-bars) ("build-time" make-build-time-bars)
     ("build-ves" format-ves-build-time) ("by" credit-picture) ("case" make-case)
-    ("cluster" make-cluster) ("compiler-mb" format-compiler-megabytes)
+    ("cluster" make-cluster) ("coming-targets" make-coming-table)
+    ("compiler-mb" format-compiler-megabytes)
     ("compiler-size" make-compiler-size-bars) ("count" count-results) ("exhibit" make-exhibit)
     ("film" show-film) ("globe" show-globe) ("hello-size" make-hello-size-bars)
     ("jobs" make-job-list)
@@ -63,12 +61,12 @@
     ("planned-targets" make-planned-lists) ("program-size" make-size-table)
     ("refused-count" count-refused) ("report" read-report) ("shown" show-program)
     ("since" make-since-table) ("slip" show-mistake) ("speed" make-speed-table)
-    ("target-count" count-all-targets) ("target-count-six" spell-target-count "six")
     ("tasks" make-task-list) ("text-any" make-text-table "any")
     ("text-short" make-text-table "short") ("text-size" make-text-sizes)
     ("time" make-time-table) ("time-mean" find-mean-time)
     ("time-mean-best" find-mean-behind-best) ("time-mean-without" find-mean-time-without)
-    ("time-pairs" make-time-pairs) ("verdicts" make-verdict-table)
+    ("time-pairs" make-time-pairs) ("today-count" spell-today-count)
+    ("today-targets" make-today-table) ("verdicts" make-verdict-table)
     ("work-without" describe-work-without) ("works-count" count-parts)
     ("works-count-gap" count-parts "gap") ("works-count-none" count-parts "none")
     ("works-count-whole" count-parts "whole") ("works-figure" make-figure)

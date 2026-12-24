@@ -1,5 +1,6 @@
 ;;;; Takes a picture of one part of a built page. The words are the folder for the picture, the
 ;;;; page, the part as a selector, the size of the window such as 1350x800, and what to click first.
+;;;; A step such as #find=register types a word into a field.
 
 (defpackage #:ves-website/tools/picture
   (:use #:common-lisp #:parenscript)
@@ -10,7 +11,7 @@
   (:import-from #:ves-website/builder/texts #:make-slug #:split-at-first)
   (:import-from #:ves-website/tests/browser #:start-browser #:stop-browser)
   (:import-from #:ves-website/tests/page
-                #:click #:make-site #:make-size #:open-page #:rest-in-page #:run-forms
+                #:click #:fill-in #:make-site #:make-size #:open-page #:rest-in-page #:run-forms
                 #:send-to-page)
   (:import-from #:ves-website/tests/site-server #:find-address #:start-server #:stop-server)
   (:export #:main))
@@ -51,16 +52,23 @@
   (merge-pathnames (format nil "~a-~a.png" (make-slug (uiop:strcat name " " part)) size)
                    (uiop:ensure-directory-pathname folder)))
 
+(defun take-step (page step)
+  (multiple-value-bind (selector words) (split-at-first "=" step)
+    (if (string= words "")
+        (click page selector)
+        (fill-in page selector words))))
+
 (defun main (words)
-  (destructuring-bind (folder name part size &rest clicked-parts) words
+  (destructuring-bind (folder name part size &rest steps) words
     (let ((path (name-picture folder name part size))
           (server (start-server))
           (browser (start-browser)))
       (unwind-protect
            (let* ((site (make-site :browser browser :address (find-address server)))
                   (page (open-page site name :size (read-size size) :is-still t)))
-             (dolist (clicked-part clicked-parts)
-               (click page clicked-part))
+             (dolist (step steps)
+               (take-step page step)
+               (rest-in-page page 0.5))
 
              (take-picture page part path)
              (format t "~a~%" (namestring path)))

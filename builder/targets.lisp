@@ -7,27 +7,33 @@
   (:import-from #:ves-website/builder/html #:element)
   (:import-from #:ves-website/builder/json #:field #:read-json)
   (:import-from #:ves-website/builder/results #:has-value)
-  (:import-from #:ves-website/builder/texts #:join-lines #:replace-text #:split-words)
-  (:export #:count-targets #:make-planned-lists #:make-target-table #:spell-target-count))
+  (:import-from #:ves-website/builder/texts #:join-lines #:split-words)
+  (:export #:count-targets #:make-coming-table #:make-planned-lists #:make-today-table
+           #:spell-today-count))
 
 (in-package #:ves-website/builder/targets)
 
 (defparameter *targets* (read-json (locate "data/targets.json")))
 
 (defparameter *number-words*
-  (split-words "none one two three four five six seven eight nine ten eleven twelve"))
+  (split-words "None One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve"))
 
-(defun is-in-state (target state)
-  (has-value target "state" state))
+(defun is-today (target)
+  "Whether version 6 builds for it."
+  (has-value target "state" "today"))
 
-(defun count-targets (&optional state)
-  "Counts the targets in a state, or all of them."
+(defun list-targets (family is-wanted)
+  (remove-if-not is-wanted (field family "targets")))
+
+(defun count-wanted (is-wanted)
   (loop for family in (field *targets* "families")
-        sum (count-if (lambda (target) (or (null state) (is-in-state target state)))
-                      (field family "targets"))))
+        sum (length (list-targets family is-wanted))))
 
-(defun spell-target-count (state)
-  (let ((number (count-targets state)))
+(defun count-targets ()
+  (count-wanted (constantly t)))
+
+(defun spell-today-count ()
+  (let ((number (count-wanted #'is-today)))
     (or (nth number *number-words*)
         (format nil "~d" number))))
 
@@ -35,53 +41,46 @@
   "Keeps a name with a hyphen on one line."
   (regex-replace-all "\\b\\w+-\\w+\\b\\+?" text "<span class=\"s\">\\&</span>"))
 
-(defun name-image (target)
-  (replace-text (replace-text (field target "image") "Flat" "flat") "Disk" "disk"))
+(defun make-target-row (target make-run-cell)
+  (element "tr" nil
+           (element "td" nil (field target "name"))
+           (element "td" nil (keep-names-whole (field target "chip")))
+           (funcall make-run-cell target)))
 
-(defun make-target-item (target)
-  (element "li" nil
-           (field target "board")
-           (element "span" nil (format nil "~a (~a)" (field target "chip") (name-image target)))))
+(defun make-family-body (family targets make-run-cell)
+  (element "tbody" nil
+           (element "tr" nil
+                    (element "th" '(:colspan "3" :scope "rowgroup") (field family "title")))
+           (string #\Newline)
+           (loop for target in targets
+                 collect (make-target-row target make-run-cell)
+                 collect (string #\Newline))))
 
-(defun make-state-head (state)
-  (let ((name (field state "name")))
-    (element "th" '(:scope "col")
-             (element "b" (list :class name) (field state "title"))
-             (element "span" nil (format nil "~d targets" (count-targets name)))
-             (element "p" nil (field state "about")))))
+(defun make-table (is-wanted run-head make-run-cell)
+  "One group of rows for each family. RUN-HEAD is the head of the last column."
+  (element "table" '(:class "rows kinds")
+           (element "thead" nil
+                    (element "tr" nil
+                             (loop for head in (list "Target" "Processor" run-head)
+                                   collect (element "th" '(:scope "col") head))))
+           (join-lines (loop for family in (field *targets* "families")
+                             for targets = (list-targets family is-wanted)
+                             when targets
+                               collect (make-family-body family targets make-run-cell)))))
 
-(defun make-state-cell (state targets)
-  (let* ((name (field state "name"))
-         (present-targets (remove-if-not (lambda (target) (is-in-state target name)) targets)))
-    (element "td" (list :class name)
-             (when present-targets
-               (list (element "b" (list :class name) (field state "title"))
-                     (element "ul" nil (mapcar #'make-target-item present-targets)))))))
+(defun make-test-cell (target)
+  (element "td" nil (field target "ran")))
 
-(defun make-family-row (family)
-  (let* ((title (field family "title"))
-         (anchor (regex-replace-all "[^a-z0-9]" (string-downcase title) "-"))
-         (cells (loop for state in (field *targets* "states")
-                      collect (make-state-cell state (field family "targets")))))
-    (element "tr" (list :id anchor)
-             (element "th" '(:scope "row") (keep-names-whole title))
-             (string #\Newline)
-             (loop for cell in cells
-                   collect cell
-                   collect (string #\Newline)))))
+(defun make-old-run-cell (target)
+  (if (has-value target "state" "ran")
+      (element "td" nil "Ran in an emulator")
+      (element "td" '(:class "never") "Built, never run")))
 
-(defun make-target-table ()
-  "One row for each processor family and one column for each state."
-  (let ((heads (mapcar #'make-state-head (field *targets* "states")))
-        (rows (mapcar #'make-family-row (field *targets* "families")))
-        (corner (element "th" '(:scope "col")
-                         (element "span" '(:class "unseen") "Processor family"))))
-    (element "table" '(:class "matrix")
-             (element "thead" nil (element "tr" nil corner heads))
-             (element "tbody" nil
-                      (string #\Newline)
-                      (join-lines rows)
-                      (string #\Newline)))))
+(defun make-today-table ()
+  (make-table #'is-today "How we test it" #'make-test-cell))
+
+(defun make-coming-table ()
+  (make-table (complement #'is-today) "Our first compiler" #'make-old-run-cell))
 
 (defun make-planned-section (title anchor rows)
   (element "section" nil
