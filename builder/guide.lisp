@@ -20,7 +20,7 @@
 ;; Runs before the page is drawn, so the contents never fold in front of the reader.
 (defparameter *fold-contents*
   (ps (setf (@ (chain document (query-selector ".toc")) open)
-            (not (@ (match-media "(max-width: 800px)") matches)))))
+            (not (@ (match-media "(max-width: 1000px)") matches)))))
 
 (defun name-page (chapter)
   (uiop:strcat (chapter-name chapter) ".html"))

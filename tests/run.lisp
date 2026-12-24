@@ -6,6 +6,7 @@
   (:import-from #:ves-website/tests/charts)
   (:import-from #:ves-website/tests/cluster)
   (:import-from #:ves-website/tests/links)
+  (:import-from #:ves-website/tests/menu)
   (:import-from #:ves-website/tests/motion)
   (:import-from #:ves-website/tests/overlaps)
   (:import-from #:ves-website/tests/padding)
@@ -28,8 +29,8 @@
 (in-package #:ves-website/tests/run)
 
 (defparameter *files*
-  '("charts" "cluster" "links" "motion" "overlaps" "padding" "pairs" "parts" "pictures" "recovery"
-    "results" "scenes" "scripts" "search" "sideways" "stillness" "tabs"))
+  '("charts" "cluster" "links" "menu" "motion" "overlaps" "padding" "pairs" "parts"
+    "pictures" "recovery" "results" "scenes" "scripts" "search" "sideways" "stillness" "tabs"))
 
 (defparameter *browsers-at-once* 3)
 

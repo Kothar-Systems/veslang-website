@@ -3,7 +3,7 @@
 (var contents (select ".toc"))
 (var column (select ".side"))
 (var current-link (select ".toc a[aria-current=\"page\"]"))
-(var narrow (match-media "(max-width: 800px)"))
+(var narrow (match-media "(max-width: 1000px)"))
 
 (defun place-contents ()
   (setf (@ contents open) (not (@ narrow matches)))

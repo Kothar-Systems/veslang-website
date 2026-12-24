@@ -2,7 +2,7 @@
     var contents = document.querySelector('.toc');
     var column = document.querySelector('.side');
     var currentLink = document.querySelector('.toc a[aria-current=\"page\"]');
-    var narrow = matchMedia('(max-width: 800px)');
+    var narrow = matchMedia('(max-width: 1000px)');
     function placeContents() {
         contents.open = !narrow.matches;
         return currentLink && contents.open ? (column.scrollTop = currentLink.offsetTop - column.clientHeight / 3) : null;
