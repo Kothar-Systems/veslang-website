@@ -2,8 +2,8 @@
 
 (defpackage #:ves-website/tests/pairs
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:do-each #:select #:select-all)
-  (:import-from #:ves-website/tests/page #:*desktop* #:check-pages)
+  (:import-from #:ves-website/builder/browser/browser-forms #:do-each #:select #:select-all)
+  (:import-from #:ves-website/tests/browser/page #:*desktop* #:check-pages)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/pairs)

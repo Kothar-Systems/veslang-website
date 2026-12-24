@@ -3,9 +3,9 @@
 (defpackage #:ves-website/cases/machine-code
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:regex-replace-all #:scan #:split)
-  (:import-from #:ves-website/builder/texts
+  (:import-from #:ves-website/builder/common/texts
                 #:cut-end #:cut-start #:split-at-first #:split-lines)
-  (:import-from #:ves-website/tools/commands #:run-or-stop)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop)
   (:export #:read-loop-code))
 
 (in-package #:ves-website/cases/machine-code)

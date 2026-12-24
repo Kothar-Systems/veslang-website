@@ -20,13 +20,15 @@
 <a href="../ecosystem.html">Ecosystem</a>
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../sponsor.html">Sponsor</a></nav>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
 <ol id="side-found"></ol>
 <details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
 <ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
 <li><a href="start.html">The first ten minutes</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
@@ -71,6 +73,7 @@
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -81,6 +84,17 @@
 <li><a href="commands.html" aria-current="page">Commands</a>
 <ul><li><a href="#the-tool">The tool</a></li><li><a href="#the-debugger">The debugger</a></li><li><a href="#recording-a-run">Recording a run</a></li><li><a href="#logs">Logs</a></li><li><a href="#reading-an-error">Reading an error</a></li></ul></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -119,7 +133,15 @@
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves run hello</code></td>
-<td data-in="What it does">Builds a Linux program and starts it. A program for the Feather runs in the emulator QEMU, and one for the Pico 2 goes onto the board.</td>
+<td data-in="What it does">Builds a Linux program and starts it. A program for the Feather, a PC or a <span class="unbroken">RISC-V</span> board runs in the emulator QEMU, and one for a Pico or a Pico 2 goes onto the board.</td>
+</tr>
+<tr>
+<td data-in="Command"><code>ves run system <span class="s">--disk</span> disk</code></td>
+<td data-in="What it does">Gives a <a href="kernel-disk.html">PC in the emulator</a> a disk, from an image or a folder.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">ves run system --uefi</code></td>
+<td data-in="What it does">Starts it through the firmware of a PC.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves put blinky</code></td>
@@ -179,11 +201,15 @@
 </tr>
 <tr>
 <td data-in="Command"><code>ves new blinky FeatherF405</code></td>
-<td data-in="What it does">Makes a project that builds at once.</td>
+<td data-in="What it does">Makes a project that builds at once. Its <code class="s">.gitignore</code> leaves out the folder <code class="s">build</code>.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves translate firmware</code></td>
 <td data-in="What it does">Writes the C files of a folder in Ves, and compares both. See <a href="translate.html">Firmware in C</a>.</td>
+</tr>
+<tr>
+<td data-in="Command"><code class="s">ves journals governor</code></td>
+<td data-in="What it does">Keeps the fields of each <a href="journals.html">journal</a> in <code class="s">journals.txt</code>, so that a later version can read it.</td>
 </tr>
 <tr>
 <td data-in="Command"><code class="s">ves explain V0302</code></td>
@@ -229,7 +255,7 @@
 </tbody>
 </table></div>
 <h2 id="the-debugger"><a href="#the-debugger">The debugger</a></h2>
-<p>It works for programs on Linux and for the Feather in the emulator. It can’t hold a program on a physical board yet.</p>
+<p>It works for programs on Linux, and in the emulator for the Feather, a PC and a <span class="unbroken">RISC-V</span> board. It can’t hold a program on a physical board yet.</p>
 <p><code class="s">ves debug</code> builds a program and holds it before its first statement. Here it goes through the brake program of <a href="tests.html">Tests</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">$ ves debug brake
 </span><span class="ln">src/main.ves:7 in Main on start
@@ -289,7 +315,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>It runs programs for Linux, and programs for the Feather in the emulator. A Pico 2 needs a debug server in between, and so far we’ve only tried that with a simulated one.</p>
+<p><code>ves debug system <span class="s">--disk</span> disk --uefi</code> takes the same words as <code class="s">ves run</code>. A Pico or a Pico 2 needs a debug server in between, and so far we’ve only tried that with a simulated one.</p>
 <h2 id="recording-a-run"><a href="#recording-a-run">Recording a run</a></h2>
 <p>A bug that shows up once in a hundred runs is hard to catch. <code class="s">ves trace</code> keeps everything a program reads: the keyboard, files, connections and the clock. This one reads turns per minute:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
@@ -356,13 +382,13 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 
@@ -379,6 +405,7 @@
 <a href="../math.html">Math results</a></nav>
 <nav aria-label="Developers"><p>Developers</p>
 
+<a href="../guide/install.html">Install</a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>

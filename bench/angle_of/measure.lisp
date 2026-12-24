@@ -1,14 +1,14 @@
 ;;;; Judges the answers of angle_of in Ves and in C, counts its instructions, and writes
-;;;; bench/angle_of.json. The word is a folder for the programs.
+;;;; bench/numbers/angle_of.json. The word is a folder for the programs.
 
 (defpackage #:ves-website/bench/angle_of/measure
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/projects
+  (:import-from #:ves-website/bench/build/projects
                 #:*arm-emulator* #:build-target-project #:count-instructions #:fill-program)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:make-object #:write-json)
-  (:import-from #:ves-website/builder/texts #:split-words)
-  (:import-from #:ves-website/tools/commands #:run-or-stop)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:make-object #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:split-words)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop)
   (:export #:main))
 
 (in-package #:ves-website/bench/angle_of/measure)
@@ -106,7 +106,7 @@
   (let ((work-folder (uiop:ensure-directory-pathname (first words))))
     (ensure-directories-exist work-folder)
 
-    (write-json (locate "bench/angle_of.json")
+    (write-json (locate "bench/numbers/angle_of.json")
                 (make-object "pairs" *all*
                              "missed" (count-missed work-folder)
                              "instructions" (count-all-calls work-folder)))

@@ -1,0 +1,11 @@
+rounds: atomic u32 = 0
+
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        Linux::write_bytes(out, "I count for ever.\n")
+
+        each(1..0xFFFF_FFFF_FFFF, (_) -> Atomic::add(rounds, 1))
+    }
+}

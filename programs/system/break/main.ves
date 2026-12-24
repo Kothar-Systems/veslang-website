@@ -1,0 +1,18 @@
+reactor Main {
+    owns out: Stdout = stdout
+
+    on start {
+        Linux::write_bytes(out, "I write into the system.\n")
+        write_into_system()
+    }
+}
+
+write_into_system() = never {
+    asm touches rax, memory {
+        mov rax, 0x2400000
+        mov [rax], rax
+        ud2
+    }
+} $ {
+    naked
+}

@@ -4,8 +4,9 @@
   (:div :class "wrap"
    (:h1 (today-count) " targets today")
    (:p
-    "Version 6 builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no
-     operating system. No program has run on a physical board yet.")
+    (version)
+    " builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no operating
+     system. No program has run on a physical board yet.")
    (:p :class "go"
     (:a :href "#boards" "Find your board")
     (:a :href "#next" "What comes next"))
@@ -96,8 +97,9 @@
 
   (:h2 :id "next" "What comes next")
   (:p
-   "Our first compiler built for these, and version 6 can't yet. The ESP32-C6 comes first, then the
-    ESP32-C3.")
+   "Our first compiler built for these, and "
+   (version)
+   " can't yet. The ESP32-C6 comes first, then the ESP32-C3.")
   (coming-targets)
 
   (planned-targets)

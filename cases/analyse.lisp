@@ -2,9 +2,9 @@
 
 (defpackage #:ves-website/cases/analyse
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/matches #:find-matches #:found-groups)
-  (:import-from #:ves-website/tools/commands #:run-command)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/matches #:find-matches #:found-groups)
+  (:import-from #:ves-website/tools/running/commands #:run-command)
   (:export #:main))
 
 (in-package #:ves-website/cases/analyse)

@@ -62,7 +62,8 @@
       "step(change button: State, is_down: bool, enough: u8) = Event ? enough > 0",
       "Takes one reading."
      ]
-    ]
+    ],
+    "example": "key: Pin = gp15 $ {\n    input\n}\n\nreactor Main {\n    owns led: Pin = Board::led\n    owns key_pin: Pin = key\n    var state: Button::State = Button::open\n\n    on every 1ms {\n        is_down = not GPIO::read(key_pin)\n\n        when Button::step(state, is_down, 5) {\n            Pressed -> GPIO::toggle(led)\n            _ -> none\n        }\n    }\n}\n"
    },
    {
     "name": "Checksum",
@@ -336,7 +337,8 @@
       "read_f32(line: [u8; ..count], place: usize) = Maybe<f32>",
       "Reads the word at a place as a decimal, such as 2.5e-7, and gives the nearest f32."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        var line: Bounded<u8, 32> = Bounded()\n        Text::add(line, \"speed \")\n        Text::add_number(line, 400)\n\n        when Text::read_number(line, 1) {\n            Some(speed) -> Log::info(\"{speed}\")\n            Nothing -> none\n        }\n    }\n}\n"
    },
    {
     "name": "List",
@@ -362,7 +364,8 @@
       "around(list: [T; ..size], is_before: (T) -> bool) = (Maybe<T>, Maybe<T>)",
       "Gives the two items of a sorted list between which a place lies: the last one that is_before holds for, and the first one that it does not hold for."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        var heights: [u16; 4] = [40, 10, 30, 20]\n        List::sort(heights, (one, two) -> one < two)\n        lowest = heights[0]\n        Log::info(\"{lowest}\")\n    }\n}\n"
    },
    {
     "name": "Queue",
@@ -388,7 +391,8 @@
       "is_full(queue: Bounded<T, size>) = bool",
       "Tells whether push has no room left."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        var waiting: Bounded<u16, 8> = Bounded()\n        is_kept = Queue::push(waiting, 40)\n        Log::info(\"{is_kept}\")\n\n        when Queue::pop(waiting) {\n            Some(next) -> Log::info(\"{next}\")\n            Nothing -> none\n        }\n    }\n}\n"
    },
    {
     "name": "Map",
@@ -406,7 +410,8 @@
       "remove(change map: Bounded<(K, V), size>, key: K) = none",
       "Forgets a key and its value."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        var prices: Bounded<(u8, u16), 16> = Bounded()\n        is_kept = Map::put(prices, 3, 250)\n        Log::info(\"{is_kept}\")\n\n        when Map::find(prices, 3) {\n            Some(price) -> Log::info(\"{price}\")\n            Nothing -> none\n        }\n    }\n}\n"
    },
    {
     "name": "Set",
@@ -424,7 +429,8 @@
       "remove(change set: Bounded<T, size>, item: T) = none",
       "Takes an item out of the set."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        var seen: Bounded<u32, 16> = Bounded()\n        is_kept = Set::add(seen, 7)\n        is_known = Set::has(seen, 7)\n        Log::info(\"{is_kept} {is_known}\")\n    }\n}\n"
    },
    {
     "name": "Filter",
@@ -566,7 +572,8 @@
       "weekday(seconds: Seconds) = Weekday",
       "The day of the week."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    on start {\n        moment = Date::from_seconds(1_766_620_800)\n        Log::info(\"{moment.year}-{moment.month}-{moment.day}\")\n    }\n}\n"
    },
    {
     "name": "Pattern",
@@ -1032,6 +1039,14 @@
       "Gives ln(1 + value), with full precision near 0."
      ],
      [
+      "power(base: f32, exponent: f32) = f32 ? base > 0.0 or (base >= 0.0 and exponent >= 0.0)",
+      "Gives base^exponent, 1 for 0^0, and the largest f32 for a result past it, as clamp does."
+     ],
+     [
+      "power_whole(base: f32, exponent: i32) = f32 ? base != 0.0 or exponent >= 0",
+      "Gives base^exponent for a base of either sign, and the largest f32 with its sign for a result past it."
+     ],
+     [
       "sine(value: f32) = f32 ! -1.0..1.0",
       "Gives the sine of an angle in radians."
      ],
@@ -1120,6 +1135,30 @@
      [
       "exponential_ten(value: f64) = f64 ? value <= 308.254715559916718",
       "Gives 10^value."
+     ],
+     [
+      "logarithm(value: f64) = f64 ? value > 0.0",
+      "Gives ln value."
+     ],
+     [
+      "logarithm_two(value: f64) = f64 ? value > 0.0",
+      "Gives the logarithm of value to base 2."
+     ],
+     [
+      "logarithm_ten(value: f64) = f64 ? value > 0.0",
+      "Gives the logarithm of value to base 10."
+     ],
+     [
+      "logarithm_plus_one(value: f64) = f64 ? value > -1.0",
+      "Gives ln(1 + value), also where 1 + value would lose the last bits of value."
+     ],
+     [
+      "power(base: f64, exponent: f64) = f64 ? base > 0.0 or (base >= 0.0 and exponent >= 0.0)",
+      "Gives base^exponent, 1 for 0^0, and the largest f64 for a result past it, as clamp does."
+     ],
+     [
+      "power_whole(base: f64, exponent: i32) = f64 ? base != 0.0 or exponent >= 0",
+      "Gives base^exponent for a base of either sign, and the largest f64 with its sign for a result past it."
      ],
      [
       "sine(value: f64) = f64 ! -1.0..1.0",
@@ -1491,7 +1530,8 @@
       "to_f64(text: [u8; ..count]) = Maybe<f64>",
       "Reads an f64."
      ]
-    ]
+    ],
+    "example": "use Text::NumberText\n\nreactor Main {\n    on start {\n        digits = NumberText::from_u64(1200)\n        count = length(digits)\n        Log::info(\"{count}\")\n    }\n}\n"
    },
    {
     "name": "Random::Carry",
@@ -1951,6 +1991,10 @@
       "A number from -2 up to 2 in steps of 2^-30."
      ],
      [
+      "one: i64",
+      "The number 1 as the filter counts, with 30 bits behind the point."
+     ],
+     [
       "type Biquad: record { ahead: [Weight; 3], back: [Weight; 2] }",
       "ahead weighs the last three samples, the newest one first, and back the last two results."
      ],
@@ -2005,8 +2049,20 @@
       "How sharp a filter is."
      ],
      [
+      "flattest: Quality",
+      "The quality of a filter that passes all it lets through at nearly the same strength, one over the root of two."
+     ],
+     [
       "find_pitch(frequency: u32, rate: u32) = Pitch ? rate > 0",
       "The pitch of a frequency at this many samples each second."
+     ],
+     [
+      "design_low_pass(pitch: Pitch, quality: Quality) = Biquad::Biquad",
+      "Gives a filter that lets slow changes through and holds fast ones back."
+     ],
+     [
+      "design_high_pass(pitch: Pitch, quality: Quality) = Biquad::Biquad",
+      "Gives a filter that lets fast changes through and holds slow ones back."
      ],
      [
       "design_band_pass(pitch: Pitch, quality: Quality) = Biquad::Biquad",
@@ -2031,8 +2087,16 @@
       "count is how many samples in a row have said the opposite of is_high."
      ],
      [
+      "type Change: choice -> u8 { Still, Rose, Fell }",
+      "What a sample did: it stayed on its side, rose over the upper limit, or fell under the lower one."
+     ],
+     [
       "low: State",
       "Where a level begins, before the first sample."
+     ],
+     [
+      "step(change state: State, limits: Limits<T>, sample: T) = Change",
+      "Takes the next sample and says whether it crossed a limit."
      ]
     ]
    },
@@ -2043,6 +2107,10 @@
      [
       "type Weight: i16",
       "A weight in steps of 1/32768."
+     ],
+     [
+      "type Size: usize ? 3..512",
+      "How many samples a filter looks at."
      ],
      [
       "type State<size: Size>: record { samples: [i16; size], place: usize ? 0..(size - 1) }",
@@ -2091,6 +2159,10 @@
      [
       "nothing_yet: Finder",
       "Where a finder begins, before the first sample."
+     ],
+     [
+      "step(change finder: Finder, rule: Rule, sample: i16) = Maybe<Peak>",
+      "Takes the next sample."
      ]
     ]
    },
@@ -2129,8 +2201,16 @@
     "about": "Turns the steps of a converter into a unit, by two points or a table (calibration, interpolation).",
     "entries": [
      [
-      "type Raw: i32 ? -8_388_608..8_388_607 { raw: Raw, value: Value }",
+      "type Raw: i32 ? -8_388_608..8_388_607",
       "The steps of a converter with up to 24 bits."
+     ],
+     [
+      "type Value: i32 ? -1_073_741_824..1_073_741_823",
+      "What a reading means, in the unit that the points of the scale use."
+     ],
+     [
+      "type Point: record { raw: Raw, value: Value }",
+      "A reading and the value that belongs to it."
      ],
      [
       "find_on_line(first: Point, second: Point, raw: Raw) = Value",
@@ -2149,6 +2229,10 @@
      [
       "type Pair: record { across: i32, up: i32 }",
       "The sums of the samples times the cosine and the sine of one frequency."
+     ],
+     [
+      "is_size(size: usize) = bool",
+      "Says whether a spectrum can have so many samples: a power of two from 4 to 4096."
      ],
      [
       "lay(change pairs: [Pair; size], samples: [i16; size]) = none ? is_size(size)",
@@ -2177,8 +2261,8 @@
       "A comb of the third order (Hogenauer, 1981)."
      ],
      [
-      "type Gain: i64 ? 1..32_768 begin()",
-      "The third power of the factor."
+      "begin() = Thinner<factor> ? factor >= 2 and factor <= 32",
+      "Gives a thinner that has seen no sample yet."
      ],
      [
       "add(change thinner: Thinner<factor>, sample: i16) = Maybe<i16>",
@@ -2265,6 +2349,18 @@
       "Items follow a List, a Map with twice its count, and a Tag."
      ],
      [
+      "make_empty() = Writer<room>",
+      "Gives a writer that holds nothing."
+     ],
+     [
+      "write_number(change writer: Writer<room>, value: i64) = none",
+      "Writes a whole number, which takes 1 to 9 bytes."
+     ],
+     [
+      "write_bytes(change writer: Writer<room>, bytes: [u8; ..65_535]) = none",
+      "Writes a run of up to 65,535 bytes."
+     ],
+     [
       "write_text(change writer: Writer<room>, text: [u8; ..65_535]) = none",
       "The text has to be UTF-8."
      ],
@@ -2285,8 +2381,24 @@
       "Begins a map whose pairs are not counted yet."
      ],
      [
+      "close_open(change writer: Writer<room>) = none",
+      "Ends a list or a map that was begun without its size."
+     ],
+     [
       "write_tag(change writer: Writer<room>, tag: u64) = none",
       "Says what the next item means, such as 1 for a time in seconds since 1970."
+     ],
+     [
+      "write_truth(change writer: Writer<room>, value: bool) = none",
+      "Writes true or false, which takes one byte."
+     ],
+     [
+      "write_null(change writer: Writer<room>) = none",
+      "Writes that there is no value, which takes one byte."
+     ],
+     [
+      "write_float(change writer: Writer<room>, value: f32) = none",
+      "Writes an f32, which takes 5 bytes."
      ],
      [
       "read(bytes: [u8; ..65_535], change place: usize) = Item",
@@ -2355,6 +2467,10 @@
       "field is 0 at the end and in a damaged message."
      ],
      [
+      "make_empty() = Writer<room>",
+      "Gives a writer that holds nothing."
+     ],
+     [
       "write_number(change writer: Writer<room>, field: Field, value: u64) = none",
       "Writes an int32, int64, uint32, uint64, bool or enum."
      ],
@@ -2383,6 +2499,10 @@
       "Begins a message inside of this one."
      ],
      [
+      "end_message(change writer: Writer<room>, first: usize) = none",
+      "Ends a message inside another one and puts its size in front of it."
+     ],
+     [
       "take_all(bytes: [u8; ..65_535]) = Span",
       "The whole of a message, to read from its beginning."
      ],
@@ -2405,6 +2525,10 @@
       "patience, the timeout, has to be longer than the slowest answer, since a late one names no question."
      ],
      [
+      "type Stage: choice -> u8 { Idle, Waiting, Asked }",
+      "Whether a question is under way: none, one that waits for a quiet line, or one that was sent."
+     ],
+     [
       "type Asker: record { stage: Stage, address: Line::Address, question: Bounded<u8, 253>, answer: Bounded<u8, 253>, reader: Line::Reader, asked_at: Time::Moment, tries: u8, rests_since: Time::Moment, rest: Time::Span }",
       "The line rests from rests_since on, so late answers to the last question pass by."
      ],
@@ -2421,6 +2545,10 @@
       "Adds the question to a line when it is due."
      ],
      [
+      "receive(change asker: Asker, byte: untrusted u8, now: Time::Moment) = none",
+      "Takes a byte that came in on the line."
+     ],
+     [
       "look(change asker: Asker, pace: Pace, now: Time::Moment) = News",
       "Says what has become of the question."
      ]
@@ -2435,12 +2563,32 @@
       "The longest message without what a line or a network puts around it."
      ],
      [
+      "put(change list: Bounded<u8, room>, byte: u8) = none",
+      "Puts a byte behind a list, or drops it when the list is full."
+     ],
+     [
+      "put_word(change list: Bounded<u8, room>, word: u16) = none",
+      "Puts a word of 16 bits behind a list, its high byte first."
+     ],
+     [
       "read_byte(bytes: [u8; ..512], place: usize) = u8",
       "Gives 0 behind the end."
      ],
      [
+      "read_word(bytes: [u8; ..512], place: usize) = u16",
+      "Reads the word of 16 bits that begins at a place, its high byte first."
+     ],
+     [
+      "count_bytes(count: u16) = u16",
+      "Gives how many bytes so many switches take, 8 in each."
+     ],
+     [
       "read_truth(bytes: [u8; ..512], first: usize, number: usize) = bool",
       "The lowest bit of the first byte stands for the first truth."
+     ],
+     [
+      "put_truths(change list: Bounded<u8, room>, truths: [bool; ..2000]) = none",
+      "Puts switches behind a list, 8 in a byte, the first one in the lowest bit."
      ]
     ]
    },
@@ -2451,6 +2599,10 @@
      [
       "type Device<truths: Size, numbers: Size>: record { switches: [bool; truths], inputs: [bool; truths], settings: [u16; numbers], readings: [u16; numbers] }",
       "Tables with truths places for truths and numbers places for numbers."
+     ],
+     [
+      "type Size: usize ? 1..65_536",
+      "How many switches or registers a table has."
      ],
      [
       "type News: choice -> u8 { Read, Set: Job::Range, Refused: Job::Refusal }",
@@ -2479,12 +2631,56 @@
       "Why a device refuses."
      ],
      [
+      "find_code(refusal: Refusal) = u8",
+      "Gives the number that a refusal has on the wire."
+     ],
+     [
+      "find_refusal(code: u8) = Refusal",
+      "Gives the refusal that a number on the wire stands for."
+     ],
+     [
       "refused_bit: u8",
       "The bit in the number of a job that says that the device refuses it."
      ],
      [
+      "set_one_switch: u8",
+      "The number of the job that sets one switch."
+     ],
+     [
+      "set_one_setting: u8",
+      "The number of the job that writes one register."
+     ],
+     [
+      "set_switches: u8",
+      "The number of the job that sets several switches."
+     ],
+     [
+      "set_settings: u8",
+      "The number of the job that writes several registers."
+     ],
+     [
+      "find_reading_job(table: Table) = u8",
+      "Gives the number of the job that reads a table."
+     ],
+     [
+      "find_table(job: u8) = Maybe<Table>",
+      "Gives the table that a job reads, or Nothing for a job that reads none."
+     ],
+     [
+      "holds_truths(table: Table) = bool",
+      "Says whether a table holds switches of one bit, where the others hold registers of 16 bits."
+     ],
+     [
       "find_most_read(table: Table) = u16",
       "How many places fit into one answer."
+     ],
+     [
+      "most_switches_set: u16",
+      "The most switches that one question can set."
+     ],
+     [
+      "most_settings_set: u16",
+      "The most registers that one question can write."
      ]
     ]
    },
@@ -2497,6 +2693,10 @@
       "The address of a device."
      ],
      [
+      "everybody: Address",
+      "The address of a question that goes to every device, which none of them answers."
+     ],
+     [
       "longest: usize",
       "The longest frame: an address, a message and a sum."
      ],
@@ -2505,8 +2705,16 @@
       "Zeroed memory is a reader that waits for its first frame."
      ],
      [
+      "make_empty() = Reader",
+      "Gives a reader that has heard nothing yet."
+     ],
+     [
       "clear(change reader: Reader) = none",
       "Forgets what has come so far."
+     ],
+     [
+      "type Frame: record { address: u8, message: Bounded<u8, 253> }",
+      "What came in on the line: the address of a device, and the message for it or from it."
      ],
      [
       "write(change line: Bounded<u8, room>, address: Address, message: [u8; ..253]) = bool",
@@ -2527,6 +2735,10 @@
     "about": "Messages in a stream of TCP to port 502, each with its length in front (Modbus TCP).",
     "entries": [
      [
+      "port: u16",
+      "The port of TCP where devices listen for Modbus."
+     ],
+     [
       "longest: usize",
       "The longest packet: 7 bytes in front and a message."
      ],
@@ -2537,6 +2749,14 @@
      [
       "type Packet: record { number: u16, unit: u8, message: Bounded<u8, 253> }",
       "number is the same in a question and its answer."
+     ],
+     [
+      "make_empty() = Reader",
+      "Gives a reader that has heard nothing yet."
+     ],
+     [
+      "clear(change reader: Reader) = none",
+      "Forgets what came in, so that the next message can begin."
      ],
      [
       "write(change list: Bounded<u8, room>, number: u16, unit: u8, message: [u8; ..253]) = bool",
@@ -2557,6 +2777,10 @@
       "Gives Nothing when no place or more than Job::find_most_read places are asked for."
      ],
      [
+      "set_setting(place: u16, value: u16) = Bounded<u8, 253>",
+      "Gives the question that writes value into one register of a device."
+     ],
+     [
       "set_switches(first: u16, values: [bool; ..2000]) = Maybe<Bounded<u8, 253>>",
       "Gives Nothing for no value, and for more than one message carries."
      ],
@@ -2573,6 +2797,10 @@
      [
       "type Finding: choice -> u8 { Fits, Refused: Job::Refusal, Wrong }",
       "Fits: the device has done what the question asks."
+     ],
+     [
+      "look_at(question: [u8; ..253], answer: [u8; ..253]) = Finding",
+      "Compares an answer with its question: whether it fits, what is wrong with it, or why the device refused."
      ],
      [
       "read_number(answer: [u8; ..253], place: usize) = u16",
@@ -3091,12 +3319,17 @@
       "hertz(clock: Clock) = u32",
       "Gives how often a clock ticks in a second."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    owns clock: Clock = core_clock\n\n    on start {\n        speed = Clock::hertz(clock)\n        Log::info(\"{speed}\")\n    }\n}\n"
    },
    {
     "name": "FlashPages",
     "about": "Writes a region of flash in pages of 256 bytes, such as a new program that has come over a line. The region is one that build.ves names, so a program writes only what it owns. The region from which the program runs is refused. A page must be erased before it is written, and an erase takes a whole sector of many pages. After a loss of power erase the sector again, since a page that was cut off can read as an empty one. The processor waits meanwhile, and on some chips no interrupt runs: up to 2 ms for a page and 240 ms for a sector on a Pico 2. So let the sender of the bytes wait for an answer after each page.",
     "entries": [
+     [
+      "page_size: usize",
+      "The bytes of a page, the most that one write covers."
+     ],
      [
       "type Sector: record { start: usize, size: usize }",
       "A sector of the flash."
@@ -3407,6 +3640,7 @@
       "Clears the edge that a pin's interrupt line waits with."
      ]
     ],
+    "example": "reactor Main {\n    owns led: Pin = Board::led\n\n    on every 500ms {\n        GPIO::toggle(led)\n    }\n}\n",
     "chip": "STM32F405"
    },
    {
@@ -3470,6 +3704,7 @@
       "Tells what went wrong up to the byte that waits."
      ]
     ],
+    "example": "reactor Main {\n    owns port: USART = Board::console\n    owns clock: Clock = apb1_clock\n\n    on start {\n        port = UART::start(port, clock, 115_200)\n        _ = UART::send_text(port, \"ready\\r\\n\")\n    }\n}\n",
     "chip": "STM32F405"
    },
    {
@@ -3505,6 +3740,7 @@
       "Sends bytes to a device and then fills a list from it, with no stop in between."
      ]
     ],
+    "example": "wires: I2C = i2c1 $ {\n    pins pb6, pb7\n}\n\nreactor Main {\n    owns bus: I2C = wires\n    owns clock: Clock = apb1_clock\n\n    on start {\n        bus = I2C::start(bus, clock)\n        is_there = I2C::write(bus, 0x68, [0x6B, 0])\n        Log::info(\"{is_there}\")\n    }\n}\n",
     "chip": "STM32F405"
    },
    {
@@ -3532,6 +3768,7 @@
       "Sets the mode of a bus, which the data sheet of the device names."
      ]
     ],
+    "example": "wires: SPI = spi1 $ {\n    pins pa5, pa6, pa7\n}\n\nreactor Main {\n    owns bus: SPI = wires\n\n    on start {\n        SPI::set_speed(bus, 400_000)\n        answer = SPI::transfer(bus, 0x8F)\n        Log::info(\"{answer}\")\n    }\n}\n",
     "chip": "STM32F405"
    },
    {
@@ -3643,6 +3880,10 @@
      [
       "Core` names: `main_core",
       ""
+     ],
+     [
+      "uses_double_unit: bool",
+      "Whether f64 goes through the coprocessor of DoubleUnit."
      ],
      [
       "runs_v8_code: bool",
@@ -3884,7 +4125,8 @@
       "take_interrupt(pin: Pin) = none",
       "Clears the edges that a pin's interrupt waits with."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    owns led: Pin = Board::led\n\n    on every 500ms {\n        GPIO::toggle(led)\n    }\n}\n"
    },
    {
     "name": "UART",
@@ -3946,7 +4188,8 @@
       "trouble(change port: UART in On) = Trouble",
       "Tells what went wrong since the last call."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    owns port: UART = Board::console\n    owns clock: Clock = serial_clock\n\n    on start {\n        port = UART::start(port, clock, 115_200)\n        _ = UART::send_text(port, \"ready\\r\\n\")\n    }\n}\n"
    },
    {
     "name": "I2C",
@@ -3980,7 +4223,8 @@
       "write_read(change bus: I2C in On, address: Address, sent: [u8; ..256], change received: untrusted [u8; ..256]) = bool",
       "Sends bytes and reads the answer in one transfer, as devices with registers ask for it."
      ]
-    ]
+    ],
+    "example": "wires: I2C = i2c0 $ {\n    pins gp4, gp5\n}\n\nreactor Main {\n    owns bus: I2C = wires\n    owns clock: Clock = core_clock\n\n    on start {\n        bus = I2C::start(bus, clock)\n        is_there = I2C::write(bus, 0x68, [0x6B, 0])\n        Log::info(\"{is_there}\")\n    }\n}\n"
    },
    {
     "name": "SPI",
@@ -4006,7 +4250,8 @@
       "set_mode(change bus: SPI, mode: Mode) = none",
       "Sets the mode of a bus, which the data sheet of the device names."
      ]
-    ]
+    ],
+    "example": "wires: SPI = spi0 $ {\n    pins gp16, gp18, gp19\n}\n\nreactor Main {\n    owns bus: SPI = wires\n\n    on start {\n        SPI::set_speed(bus, 400_000)\n        answer = SPI::transfer(bus, 0x8F)\n        Log::info(\"{answer}\")\n    }\n}\n"
    },
    {
     "name": "DMA",
@@ -4072,11 +4317,11 @@
    },
    {
     "name": "USBSerial",
-    "about": "A serial port over the USB cable. Output waits in a ring of 4096 bytes until a program on the host opens the port. When the ring is full, the oldest lines give way, so a program never waits for the host, and the host reads how many are lost. Input waits in a ring of 256 bytes, and the host waits while it is full. Opening and closing the port at 1200 baud starts the USB loader of the chip, which shows the drive RP2350.",
+    "about": "A serial port over the USB cable. Output waits in a ring of 4096 bytes until a program on the host opens the port. When the ring is full, the oldest lines give way, so a program never waits for the host, and the host reads how many are lost. Input waits in a ring of 256 bytes, and the host waits while it is full. Opening and closing the port at 1200 baud starts the USB loader of the chip, which shows the drive RP2350. The interrupt of the port alone talks to the host and to the controller. A program only writes into one ring and reads from the other, and then asks for that interrupt.",
     "entries": [
      [
       "serve() = none",
-      "Does what the bus asks for."
+      "Does what the bus asks for, and sends what waits."
      ],
      [
       "start() = none",
@@ -4115,7 +4360,7 @@
     ]
    },
    {
-    "name": "BMP280",
+    "name": "Sensor::BMP280",
     "about": "The BMP280, a sensor for air pressure and temperature on an I2C bus. Its address is 0x76, or 0x77 when its pin SDO is high.",
     "entries": [
      [
@@ -4145,7 +4390,7 @@
     ]
    },
    {
-    "name": "LIS3DH",
+    "name": "Sensor::LIS3DH",
     "about": "The LIS3DH, a sensor for acceleration on an SPI bus. The bus takes mode 0 and up to 10 MHz. Its select pin is an output that the program puts high at the start.",
     "entries": [
      [
@@ -4176,7 +4421,7 @@
    },
    {
     "name": "FAT",
-    "about": "Files on a card that every computer can read, in the forms FAT16 and FAT32, with long names.",
+    "about": "Files on a card that every computer can read, in the forms FAT16 and FAT32, with long names. Each function begins a job, and take_step says which block the program reads or writes next. So a volume can lie on an SD card, a flash chip or a disk. SDCard::Files and BlockCache::Files do the steps for a card and for a cache. A file keeps all bytes from before its last save or close that finished, also when the power fails later. A cut may leave clusters that belong to no file, which cost room and harm nothing. This rests on a device that keeps either the old block or the new one when its power fails. It makes no folders, deletes and renames nothing, and writes only behind the end of a file. A new name has 1 to 195 letters of ASCII. Cards of 64 GB and more come with exFAT, which it refuses, so format them as FAT32.",
     "entries": [
      [
       "type Answer: choice -> u8 { Finished, AtEnd, NotFound, NoRoom, WrongName, WrongKind, Locked, Damaged, NoVolume, Failed, Unready }",
@@ -4253,8 +4498,26 @@
     ]
    },
    {
+    "name": "FAT::Formatting",
+    "about": "Makes an empty volume on all of a device, which FAT::mount takes then. All files on it are lost. The first block is emptied first and written last, so a loss of power in between leaves no volume.",
+    "entries": [
+     [
+      "type Form: choice -> u8 { BySize, As16, As32 }",
+      "The form of a new volume."
+     ],
+     [
+      "begin(change volume: FAT::Volume, blocks: u32, form: Form) = none",
+      "Begins to make a volume on a device with a number of blocks."
+     ],
+     [
+      "take_step(change volume: FAT::Volume, was_done: bool) = FAT::Step",
+      "Gives the next step, as FAT::take_step does for all other jobs."
+     ]
+    ]
+   },
+   {
     "name": "SDCard",
-    "about": "SD cards on an SPI bus: blocks of 512 bytes, with a sum over each command and block.",
+    "about": "SD cards on an SPI bus: blocks of 512 bytes, with a sum over each command and block. A job that came to harm on the wire begins again up to two times. A card starts at 100 to 400 kHz. So set the bus to 400 kHz with SPI::set_speed before start, and to a faster speed once the card has started. set_speed tells the module the new one. Each wait ends: after 200 ms for a block to read, 500 ms for one to write, and 1 second for the start. The limits count bytes on the bus, so they need no clock.",
     "entries": [
      [
       "type Answer: choice -> u8 { Finished, NoCard, Damaged, TooSlow, Refused, Unfit, Locked, Unready }",
@@ -4295,6 +4558,10 @@
      [
       "give_up(change card: Card) = none",
       "Ends a job for a bus that does not get on."
+     ],
+     [
+      "ask(change card: Card, order: Order::Order, argument: u32) = none",
+      "Sends an order to the card, for the parts of this library that talk to it."
      ]
     ]
    },
@@ -4314,7 +4581,7 @@
    },
    {
     "name": "SDCard::Files",
-    "about": "Joins a volume to the card that holds it.",
+    "about": "Joins a volume to the card that holds it. SDCard::start and SDCard::Bus::finish start the card, FAT::mount with card.blocks finds the volume, and finish here does each job of the volume. After Failed start the card and mount the volume again. A job on a card or a volume that is not ready ends with Unready, so the last answer tells about all of them.",
     "entries": [
      [
       "work(change bus: SPI, change select: Pin, change card: SDCard::Card, change volume: FAT::Volume, bytes: u32) = Maybe<FAT::Answer>",
@@ -4357,6 +4624,10 @@
      [
       "raise_stack() = bool",
       "Lets the stack of this process grow as far as the computer allows."
+     ],
+     [
+      "most_stack() = u64",
+      "The bytes that Linux lets the stack of this process take, or 0 when it does not say."
      ],
      [
       "exit(code: u8) = never",
@@ -4407,10 +4678,15 @@
       "Adds the path of the folder that holds this program, with a slash at its end."
      ],
      [
+      "program_path(disk: Files, change list: Bounded<u8, n>) = bool",
+      "Adds the whole path of this program, without the links that lead to it."
+     ],
+     [
       "list_folder(disk: Files, path: [u8; ..4096], change list: Bounded<u8, n>) = bool",
       "Adds the names in a folder to a list, in order, each followed by a new line."
      ]
-    ]
+    ],
+    "example": "reactor Main {\n    owns out: Stdout = stdout\n\n    on start {\n        Linux::write_bytes(out, \"Hello from Ves.\\n\")\n        Linux::exit(0)\n    }\n}\n"
    },
    {
     "name": "Arm",
@@ -4423,6 +4699,54 @@
      [
       "type UnsignedWidth: u32 ? 1..31",
       "How many bits an unsigned number keeps."
+     ],
+     [
+      "reversed(word: u32) = u32",
+      "Turns the order of the 32 bits around."
+     ],
+     [
+      "bytes_reversed(word: u32) = u32",
+      "Turns the order of the 4 bytes around."
+     ],
+     [
+      "halves_reversed(word: u32) = u32",
+      "Turns the 2 bytes around in each half of a word."
+     ],
+     [
+      "zeros_above(word: u32) = u32",
+      "Counts the zeros above the highest bit that is one."
+     ],
+     [
+      "saturated(value: i32, width: SignedWidth) = i32",
+      "Holds a number to the range of a signed one with so many bits."
+     ],
+     [
+      "saturated_unsigned(value: i32, width: UnsignedWidth) = i32",
+      "Holds a number to the range of an unsigned one with so many bits, so what lies below 0 gives 0."
+     ],
+     [
+      "sum_held(left: i32, right: i32) = i32",
+      "Adds two numbers and stops at the ends of an i32."
+     ],
+     [
+      "difference_held(left: i32, right: i32) = i32",
+      "Takes one number from another and stops at the ends of an i32."
+     ],
+     [
+      "products_added(left: u32, right: u32, total: i32) = i32",
+      "Multiplies the halves of two words with a sign, and adds both products to a total that wraps."
+     ],
+     [
+      "product_above(left: i32, right: i32) = i32",
+      "Gives the upper 32 bits of a product."
+     ],
+     [
+      "product_rounded(left: i32, right: i32, total: i32) = i32",
+      "Adds the upper 32 bits of a product, rounded, to a total that wraps."
+     ],
+     [
+      "product_taken(left: i32, right: i32, total: i32) = i32",
+      "Takes a product from a total, and rounds its upper 32 bits."
      ],
      [
       "rbit(word: u32) = u32",
@@ -4463,6 +4787,18 @@
      [
       "smmul(left: i32, right: i32) = i32",
       "Gives the upper 32 bits of the product."
+     ],
+     [
+      "smmulr(left: i32, right: i32) = i32",
+      "Gives the upper 32 bits of the product, rounded to the nearest."
+     ],
+     [
+      "smmlar(left: i32, right: i32, total: i32) = i32",
+      "Adds the upper 32 bits of the product, rounded to the nearest, to a total that wraps around."
+     ],
+     [
+      "smmlsr(left: i32, right: i32, total: i32) = i32",
+      "Takes the upper 32 bits of the product from a total, rounded to the nearest."
      ],
      [
       "wfi(change core: Core) = none",
@@ -4527,8 +4863,28 @@
     "about": "The instructions of an x86-64 processor, each as a function. A call becomes that one instruction. An instruction with an effect takes the capability it touches. The text of an instruction is its bytes. Its operands lie in rax, rdx and rcx, in this order, and its result lies in rax.",
     "entries": [
      [
-      "polynomial: u32",
-      "The Castagnoli polynomial with its bits in the opposite order."
+      "with_byte(crc: u32, value: u8) = u32",
+      "Takes 8 bits into a CRC with the polynomial of Castagnoli."
+     ],
+     [
+      "with_half(crc: u32, value: u16) = u32",
+      "Takes 16 bits into a CRC with the polynomial of Castagnoli."
+     ],
+     [
+      "with_word(crc: u32, value: u32) = u32",
+      "Takes 32 bits into a CRC with the polynomial of Castagnoli."
+     ],
+     [
+      "with_long(crc: u32, value: u64) = u32",
+      "Takes 64 bits into a CRC with the polynomial of Castagnoli."
+     ],
+     [
+      "bytes_reversed(value: u32) = u32",
+      "Turns the order of the 4 bytes around."
+     ],
+     [
+      "ones_of(value: u64) = u64",
+      "Counts the bits that are one."
      ],
      [
       "crc32c(crc: u32, word: u32) = u32",
@@ -4573,6 +4929,46 @@
      [
       "sti(change core: Core) = none",
       "Lets interrupts through again."
+     ],
+     [
+      "outw(change ports: IOPorts, port: u16, half: u16) = none",
+      "Writes 16 bits to a port."
+     ],
+     [
+      "inw(change ports: IOPorts, port: u16) = untrusted u16",
+      "Reads 16 bits from a port."
+     ],
+     [
+      "outl(change ports: IOPorts, port: u16, word: u32) = none",
+      "Writes 32 bits to a port."
+     ],
+     [
+      "inl(change ports: IOPorts, port: u16) = untrusted u32",
+      "Reads 32 bits from a port."
+     ],
+     [
+      "rdmsr(core: Core, number: u32) = u64",
+      "Reads a register of the model by its number."
+     ],
+     [
+      "wrmsr(change core: Core, number: u32, value: u64) = none",
+      "Writes a register of the model by its number."
+     ],
+     [
+      "read_cr2(core: Core) = u64",
+      "Reads the address that the last page fault was about."
+     ],
+     [
+      "read_cr3(core: Core) = u64",
+      "Reads the physical address of the map of memory."
+     ],
+     [
+      "write_cr3(change core: Core, map: u64) = none",
+      "Gives the core another map of memory by the physical address of its first table."
+     ],
+     [
+      "invlpg(change core: Core, address: u64) = none",
+      "Forgets what the core has kept of the page at an address, after a change of its map."
      ]
     ]
    },
@@ -5120,6 +5516,14 @@
       "In g. A machine that stands still is pushed up by the ground, so it measures -1 downward."
      ],
      [
+      "type Part: f32 ? -1.0..1.0",
+      ""
+     ],
+     [
+      "type Down: [Part; 3]",
+      "How much of each axis of the machine points to the ground. Together they are 1 long."
+     ],
+     [
       "type Motion: record {\n    turning: [Rate; 3]\n    push: [Push; 3]\n}",
       ""
      ]
@@ -5176,6 +5580,10 @@
       "In degrees. A roll to the right, a nose above the horizon and a turn to the right are above 0."
      ],
      [
+      "type Heading: f32 ? 0.0..360.0",
+      "In degrees, from north by way of east, as a compass gives it."
+     ],
+     [
       "type Period: f32 ? 0.0001..0.05",
       "The time from one measurement to the next, in seconds."
      ],
@@ -5192,8 +5600,16 @@
       "Points the machine to where the push says that down is, at once. Call it with the mean of a machine that stands still, before the first follow."
      ],
      [
-      "find_down(attitude: Attitude) = [Part; 3]",
-      "Where down is, seen from the machine: a list of how much of each axis points there."
+      "look_to(change attitude: Attitude, heading: Heading) = none",
+      "Turns the machine on the spot until its nose has this heading. Call it once, with the first heading that comes."
+     ],
+     [
+      "follow_heading(change attitude: Attitude, heading: Heading, period: Period) = none",
+      "Draws the yaw to a heading, and leaves roll and pitch as they are. Call it with each heading. period is the time since the last one, or the longest one when that is longer."
+     ],
+     [
+      "find_down(attitude: Attitude) = Motion::Down",
+      "Where the ground is, seen from the machine."
      ],
      [
       "find_angles(attitude: Attitude) = Angles",
@@ -5906,6 +6322,156 @@
     ]
    },
    {
+    "name": "Motor::Line",
+    "about": "Moves several stepper motors along a straight line, so that all of them begin and arrive together, as the axes of a plotter or a mill have to.",
+    "entries": [
+     [
+      "type Line<count: usize>: record {\n    leader: Stepper::Stepper\n    axes: [Axis; count]\n    longest: Way\n    is_known: bool\n    clock: Stepper::Moment\n    called_at: Stepper::Moment\n}",
+      "There is one ramp for all motors, and it counts the steps of the one with the longest way. clock goes on as long as the calls of update come in time, and stands still for a call that is late."
+     ],
+     [
+      "type Answer: choice -> u8 {\n    Goes\n    IsMoving\n    IsUnknown\n    TooFar\n}",
+      "IsMoving means that the motors are still on a line, IsUnknown that nobody named their places, and TooFar that one of them has more than a billion steps to go."
+     ],
+     [
+      "make_line(fastest: Ramp::Speed, gain: Ramp::Gain) = Line<count> ? count > 0",
+      "fastest and gain are those of the motor with the longest way, so each motor has to bear them."
+     ],
+     [
+      "stand_at(change line: Line<count>, places: [Ramp::Place; count]) = none ? count > 0",
+      "Says where the motors stand, as after a search of each one with Home. Call it while they rest."
+     ],
+     [
+      "let_go(change line: Line<count>) = none ? count > 0",
+      "Call it when a driver loses its power."
+     ],
+     [
+      "go_to(change line: Line<count>, places: [Ramp::Place; count]) = Answer ? count > 0",
+      "Sends all motors to their places on the shortest way."
+     ],
+     [
+      "halt(change line: Line<count>) = none",
+      "Lets the motors come to rest on their line as soon as the ramp allows."
+     ],
+     [
+      "is_resting(line: Line<count>) = bool",
+      ""
+     ],
+     [
+      "find_place(line: Line<count>, index: usize) = Ramp::Place ? index < count",
+      ""
+     ],
+     [
+      "update(change line: Line<count>, now: Stepper::Moment) = [Stepper::Levels; count] ? count > 0",
+      "Gives the levels for the wires of each motor. Call it at least five times in each pause at full speed, as Stepper::update. With fewer calls no step is lost, and the line takes longer."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Geared",
+    "about": "Holds the speed of a motor with brushes and an encoder, such as a geared one at a wheel, and notices when it is held or joined the wrong way round.",
+    "entries": [
+     [
+      "type Power: i16 ? -1000..1000",
+      "In thousandths of what the motor has. Below zero it turns backward."
+     ],
+     [
+      "type Speed: f32 ? -1.0e7..1.0e7",
+      "In steps of the encoder a second. Below zero it turns backward."
+     ],
+     [
+      "type TopSpeed: f32 ? 1.0..1.0e7",
+      ""
+     ],
+     [
+      "type Lag: f32 ? 0.02..2.0",
+      "In seconds: 0.1 for a motor with a light load, and 0.6 for one that moves as much as it can bear."
+     ],
+     [
+      "type Kind: record {\n    top_speed: TopSpeed\n    lag: Lag\n    play: History::Path\n}",
+      "top_speed is that at full power, and lag the time until the motor comes close to its speed. play is how many steps it can tremble within 300 milliseconds while something holds it. Rough numbers are enough."
+     ],
+     [
+      "type Fault: choice -> u8 {\n    Held\n    Backward\n}",
+      "Held means that the motor stands with much power on it. Backward means that the encoder counts against the power, so the motor or the encoder has two wires crossed."
+     ],
+     [
+      "type Motor: record {\n    kind: Kind\n    loop: PID::Loop<Correction>\n    history: History::History\n    count: Maybe<i32>\n    power: Power\n    due: Speed\n    before: History::Steps\n    pushed: Ticks\n    opposed: Ticks\n}",
+      "count is what the encoder said last. pushed and opposed count the looks in a row with much power, and with steps against it. before is what the last ten looks gave together one look ago. due is the speed that a motor of its kind has reached by then."
+     ],
+     [
+      "make_motor(kind: Kind) = Motor",
+      "A heavy load follows the power late, and with a coarse encoder the speed comes late. Both need a softer loop."
+     ],
+     [
+      "look(change motor: Motor, count: i32) = History::Turned",
+      "Gives how many steps the motor has turned since the last look. The count may run over its end. Call it every 10 milliseconds, also while the motor has no power."
+     ],
+     [
+      "hold(change motor: Motor, speed: Speed) = Power",
+      "Gives the power that brings the motor to a speed. Call it right after look."
+     ],
+     [
+      "release(change motor: Motor) = none",
+      "Takes the power away and forgets how hard the motor was pushed. A motor that still rolls is held again from the speed that it has."
+     ],
+     [
+      "find_fault(motor: Motor) = Maybe<Fault>",
+      "Call it after hold, and take the power away when it names a fault."
+     ],
+     [
+      "is_standing(motor: Motor) = bool",
+      "Whether the motor has stood for the last 100 milliseconds. A single step can come from one that trembles."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Geared::History",
+    "about": "How a motor has turned in the last 300 milliseconds. A coarse encoder gives no step in most looks, so one look alone says little.",
+    "entries": [
+     [
+      "type Turned: i32 ? -100_000..100_000",
+      "The steps of an encoder from one look to the next."
+     ],
+     [
+      "type History: record {\n    looks: [Turned; room]\n    next: Index\n}",
+      "next is where the next look goes."
+     ],
+     [
+      "type Count: usize ? 1..room",
+      ""
+     ],
+     [
+      "type Steps: i32 ? -3_000_000..3_000_000",
+      ""
+     ],
+     [
+      "type Path: i32 ? 0..3_000_000",
+      ""
+     ],
+     [
+      "empty: History = History { looks = map(0..(room - 1), (_) -> 0), next = 0 }",
+      ""
+     ],
+     [
+      "add(change history: History, turned: Turned) = none",
+      ""
+     ],
+     [
+      "find_steps(history: History, looks: Count) = Steps",
+      "The steps of the last looks together."
+     ],
+     [
+      "find_path(history: History) = Path",
+      "All steps in the history, forward and back alike. They tell a motor that stands from one that has turned round just then."
+     ],
+     [
+      "find_speed(history: History) = f32",
+      "In steps a second. The slower the motor or the coarser its encoder, the longer it looks back, up to 200 milliseconds."
+     ]
+    ]
+   },
+   {
     "name": "Motor::Bridge",
     "about": "Turns the voltages of three windings into how long each half bridge is on.",
     "entries": [
@@ -6262,6 +6828,178 @@
     ]
    },
    {
+    "name": "Sensor::Compass",
+    "about": "The way that a machine looks, from the magnetic field around it. It holds while the machine leans.",
+    "entries": [
+     [
+      "type Heading: f32 ? 0.0..360.0",
+      "In degrees, from north by way of east."
+     ],
+     [
+      "type View: choice -> u8 {\n    Toward: Heading\n    Disturbed\n    Unclear\n}",
+      "Disturbed means that a magnet, iron or the wire of a motor is near. Nobody can tell when it turns the field and leaves its strength and its angle to the ground as they are. Unclear means that the nose points to the sky or to the ground, or that a magnetic pole is near."
+     ],
+     [
+      "find_heading(\n    correction: Correction::Correction,\n    field: Field::Field,\n    down: Motion::Down,\n) = View",
+      "down comes from Attitude::find_down, or from find_down while the machine rests."
+     ],
+     [
+      "type Declination: f32 ? -180.0..180.0",
+      "How far magnetic north lies east of true north, in degrees. Maps name it for each place, such as 4 in Berlin and -13 in New York."
+     ],
+     [
+      "find_true_heading(heading: Heading, declination: Declination) = Heading",
+      "The heading from true north, as maps and satellites count it."
+     ],
+     [
+      "find_down(push: [Motion::Push; 3]) = Maybe<Motion::Down>",
+      "Where down is for a machine that rests, from what pushes it. Gives nothing while it falls or is thrown."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::QMC5883",
+    "about": "The QMC5883L and the QMC5883P, compass chips on I2C. Shops sell boards with either one under the same name, GY-271, so the driver looks for both.",
+    "entries": [
+     [
+      "type Chip: choice -> u8 {\n    L\n    P\n}",
+      "The last letter of the name."
+     ],
+     [
+      "type Address: u8 ? 0x0D..0x2C",
+      ""
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoAnswer\n    OtherChip: u8\n    TooStrong\n}",
+      "NoAnswer stands for a wire or the supply. OtherChip holds what a chip says that has the address of a compass and is none. TooStrong means that a magnet or the wire of a motor is so near that the chip can't measure it."
+     ],
+     [
+      "type Sensor: record {\n    placing: Placing::Placing\n    chip: Chip\n    stage: Stage\n    since: Time::Moment\n    setting: SettingNumber\n    silences: u8 ? 0..2\n    trouble: Maybe<Trouble>\n}",
+      "since is the moment in which the stage began, or in which the last measurement came. silences counts the addresses in a row where nobody answered. trouble says why no measurement comes."
+     ],
+     [
+      "make_sensor(placing: Placing::Placing) = Sensor ? Placing::is_possible(placing)",
+      "placing says how the chip sits in the machine, such as Placing::flat."
+     ],
+     [
+      "find_address(sensor: Sensor) = Address",
+      "The address for the next order. It changes while the driver looks for the chip."
+     ],
+     [
+      "find_order(sensor: Sensor, now: Time::Moment) = Order::Order",
+      "Says what to do on the bus. Give the answer to hear."
+     ],
+     [
+      "hear(change sensor: Sensor, answer: Order::Answer, now: Time::Moment) = Maybe<Field::Field>",
+      "Takes the answer to the last order, and gives each measurement once. Call both every 5 milliseconds or more often."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Learning",
+    "about": "Learns what a machine does to its compass, while somebody turns it around in all directions. GroundLearning is for machines that nobody can lift.",
+    "entries": [
+     [
+      "type Learning: record {\n    spread: Spread::Spread<Fit::needed>\n    radius: Fit::Radius\n    waited: Waited\n}",
+      "When all places are taken, the gap between the points grows. So they spread over all directions. waited counts the measurements since the last point."
+     ],
+     [
+      "type Share: u8 ? 0..99",
+      "In percent."
+     ],
+     [
+      "type Progress: choice -> u8 {\n    Turning: Share\n    Learned: Correction::Correction\n    BeganAgain\n    WrongPlacing\n}",
+      "Turning says how much is done. BeganAgain means that iron moved near the machine, or that no new side of it came for 6000 measurements. WrongPlacing means that the compass and the sensor of down don't agree on where the front of the machine is, so look at the placing of both."
+     ],
+     [
+      "make_learning() = Learning",
+      ""
+     ],
+     [
+      "add(change learning: Learning, field: Field::Field, down: Motion::Down) = Progress",
+      "Takes one measurement, with where the ground is meanwhile. A person needs two or three minutes until all sides of the machine have pointed to the ground. When it takes much longer, iron or a magnet sits too near to the chip."
+     ],
+     [
+      "find_missing_side(learning: Learning) = Maybe<Side::Side>",
+      "The side that has to point to the ground next, while the machine turns around the line to the ground."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::GroundLearning",
+    "about": "Learns what a cart or a boat does to its compass, while it turns around once on flat ground or calm water. The heading holds then as long as it leans by a few degrees only.",
+    "entries": [
+     [
+      "type GroundLearning: record {\n    spread: Spread::Spread<Ring::room>\n    angle: Ring::GroundAngle\n    empty: Ring::Arc\n    waited: Waited\n}",
+      "empty is the widest arc without a point, and waited counts the measurements since the last one."
+     ],
+     [
+      "make_learning(angle: Ring::GroundAngle) = GroundLearning",
+      "angle is the one between the field and the ground, which maps name for each place."
+     ],
+     [
+      "add(\n    change learning: GroundLearning,\n    field: Field::Field,\n    down: Motion::Down,\n) = Learning::Progress",
+      "Takes one measurement, with where the ground is meanwhile. What comes on a slope is left out."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Correction",
+    "about": "What the iron and the magnets of a machine do to its compass, and how to take it out again.",
+    "entries": [
+     [
+      "type Correction: record {\n    centre: Field::Field\n    shape: Symmetric::Symmetric\n    along: Along\n}",
+      "centre is the field of the machine itself. shape makes the field of the Earth 1 long, whichever way the machine looks, and along is how much of it points down. Learning finds all three. They hold until a part of the machine moves or the machine goes to another country."
+     ],
+     [
+      "type Along: f32 ? -1.0..1.0",
+      "1.0 at the magnetic pole in the north, 0.0 at the equator, and below it in the south."
+     ],
+     [
+      "type EarthStrength: f32 ? 20.0..70.0",
+      "In microtesla."
+     ],
+     [
+      "type Angle: f32 ? -90.0..90.0",
+      "The angle between the field and the ground in degrees, above 0 where it goes down."
+     ],
+     [
+      "make_plain(strength: EarthStrength, angle: Angle) = Correction",
+      "For a chip with no iron near it. Maps name both for each place, such as 50 and 68 in Berlin, and 42 and -14 in Singapore."
+     ],
+     [
+      "correct(correction: Correction, field: Field::Field) = Symmetric::Row",
+      "Gives the field in lengths of that of the Earth."
+     ],
+     [
+      "find_along(field: Symmetric::Row, down: Motion::Down) = Symmetric::Cell",
+      "How much of a corrected field points down."
+     ],
+     [
+      "pack(correction: Correction) = [f32; 10]",
+      "Ten numbers that a journal can keep: the centre, the shape and along."
+     ],
+     [
+      "unpack(numbers: [f32; 10]) = Maybe<Correction>",
+      "Gives nothing for a journal in which ten zeros still stand."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Side",
+    "about": "Which sides of a machine have pointed to the ground in a lesson, and which one has not.",
+    "entries": [
+     [
+      "type Side: choice -> u8 {\n    Nose\n    Tail\n    Right\n    Left\n    Top\n    Belly\n}",
+      ""
+     ],
+     [
+      "find_missing(downs: [Motion::Down; Fit::needed], count: usize) = Maybe<Side>",
+      "The first count of downs hold a point."
+     ]
+    ]
+   },
+   {
     "name": "Sensor::BMP388",
     "about": "The BMP388 and the BMP390, barometers that measure 50 times a second over I2C or SPI. Over SPI they send one byte before the first register.",
     "entries": [
@@ -6370,6 +7108,24 @@
      [
       "read(change encoder: Encoder, change bus: SPI, change select: Pin) = Maybe<Turn::Turn16>",
       "Gives the angle that the shaft had at the last call, or Nothing when the sensor does not answer. The bus has to run in mode 1, at 10 MHz at most."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Encoder",
+    "about": "Counts the steps of an encoder with two outputs, A and B, as in knobs, motors and measuring wheels. It is for chips without a counter of their own for that. The STM32F405 has one in Encoder.",
+    "entries": [
+     [
+      "type Encoder: record {\n    count: i32\n    phase: Phase\n    skips: u32\n}",
+      "count grows while A leads B, with four steps for each pulse of A. Most knobs make four steps from one click to the next. skips counts how often both outputs changed at once, which means that a step came too soon after another one."
+     ],
+     [
+      "make_encoder(first: bool, second: bool) = Encoder",
+      "Takes the levels of both outputs, as they are at the start."
+     ],
+     [
+      "note(change encoder: Encoder, first: bool, second: bool) = none",
+      "Takes the levels of A and B. Call it in an interrupt for both edges of each of them. The count goes on from its other end when it runs over."
      ]
     ]
    },
@@ -6606,6 +7362,212 @@
      [
       "convert(numbers: Numbers, pressure: Raw, warmth: Raw) = Maybe<Air::Air>",
       "Gives Nothing outside of what the sensor can measure: 10 to 1200 hectopascals, and -40 to 85 degrees."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Field",
+    "about": "The magnetic field around a sensor.",
+    "entries": [
+     [
+      "type Strength: f32 ? -1100.0..1100.0",
+      "In microtesla. The Earth has 22 to 67 of them."
+     ],
+     [
+      "type Field: [Strength; 3]",
+      "How much of the field points forward, to the right and down, as seen from the machine."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Fit",
+    "about": "Lays an ellipsoid through points. Without iron they would lie on a sphere around zero, and what the machine adds moves it and stretches it.",
+    "entries": [
+     [
+      "needed: usize = 48",
+      "How many points a fit takes."
+     ],
+     [
+      "type Radius: f32 ? 0.1..2000.0",
+      "In microtesla, from the centre to the surface."
+     ],
+     [
+      "type Fit: record {\n    correction: Correction::Correction\n    radius: Radius\n    worst: Fault\n    aside: Fault\n}",
+      "In parts of the radius. worst is how far one of the points lies beside the surface, and aside how far their middle lies from the centre: 0 for a whole sphere, and 0.5 for half of one."
+     ],
+     [
+      "type Fault: f32 ? 0.0..1000.0",
+      ""
+     ],
+     [
+      "fit(points: [Field::Field; needed]) = Maybe<Fit>",
+      "Gives nothing for points that leave the shape open, as those of a machine that turns flat on the ground do. fit_ring is for them."
+     ],
+     [
+      "fit_ring(points: [Field::Field; needed]) = Maybe<Fit>",
+      "Lays an ellipse through points on flat ground. The centre has their mean height, and the shape makes the ring 1 wide."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Equations",
+    "about": "Finds the nine numbers that fit many equations as well as they can, by the method of Gauss.",
+    "entries": [
+     [
+      "type Cell: f32 ? -1.0e9..1.0e9",
+      ""
+     ],
+     [
+      "type Equation: [Cell; 10]",
+      "What stands before each of the nine numbers, and then what they have to add up to."
+     ],
+     [
+      "type Numbers: [Cell; 9]",
+      ""
+     ],
+     [
+      "type Sums: [Equation; 9]",
+      ""
+     ],
+     [
+      "make_sums() = Sums",
+      ""
+     ],
+     [
+      "add(change sums: Sums, equation: Equation) = none",
+      ""
+     ],
+     [
+      "solve(sums: Sums) = Maybe<Numbers>",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Symmetric",
+    "about": "Matrices of three rows that are the same across their diagonal.",
+    "entries": [
+     [
+      "type Cell: f32 ? -1.0e6..1.0e6",
+      ""
+     ],
+     [
+      "type Row: [Cell; 3]",
+      ""
+     ],
+     [
+      "type Symmetric: [Cell; 6]",
+      "The cells XX, YY, ZZ, XY, XZ and YZ."
+     ],
+     [
+      "one: Symmetric = [1.0, 1.0, 1.0, 0.0, 0.0, 0.0]",
+      ""
+     ],
+     [
+      "scale(matrix: Symmetric, factor: Cell) = Symmetric",
+      ""
+     ],
+     [
+      "apply(matrix: Symmetric, row: Row) = Row",
+      ""
+     ],
+     [
+      "invert(matrix: Symmetric) = Maybe<Symmetric>",
+      "Gives nothing for a matrix that maps the space to a plane, or nearly so."
+     ],
+     [
+      "find_root(matrix: Symmetric) = Maybe<Symmetric>",
+      "The matrix that gives this one when it is applied twice, by the method of Newton. It is for a matrix that stretches no direction more than four times as much as another."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Dip",
+    "about": "How steeply the field of the Earth goes into the ground, from points whose down is known.",
+    "entries": [
+     [
+      "type Dip: record {\n    along: Correction::Along\n    scatter: Scatter\n}",
+      "along is how much of the field points down, and scatter how far the points are from that on average, both in lengths of the field. Every point says the same when the compass and the sensor of down agree on where the front of the machine is."
+     ],
+     [
+      "find_dip(\n    correction: Correction::Correction,\n    points: [Field::Field; Fit::needed],\n    downs: [Motion::Down; Fit::needed],\n) = Dip",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Spread",
+    "about": "Points of a lesson that lie apart, so that a machine that stands still adds nothing.",
+    "entries": [
+     [
+      "type Point: record {\n    field: Field::Field\n    down: Motion::Down\n}",
+      "down is where the ground was while the compass measured the field."
+     ],
+     [
+      "type Gap: f32 ? 3.0..200.0",
+      "In microtesla."
+     ],
+     [
+      "type Spread<room: usize>: record {\n    points: Bounded<Point, room>\n    gap: Gap\n}",
+      "Any two points are at least gap apart."
+     ],
+     [
+      "make_spread() = Spread<room>",
+      ""
+     ],
+     [
+      "is_full(spread: Spread<room>) = bool",
+      ""
+     ],
+     [
+      "add(change spread: Spread<room>, point: Point) = bool",
+      "Tells whether the point lies apart from the others and was kept."
+     ],
+     [
+      "widen(change spread: Spread<room>) = none",
+      "Lets the gap grow by a tenth, and leaves out the points that are too near to others then."
+     ],
+     [
+      "list_fields(spread: Spread<room>) = [Field::Field; room] ? room > 0",
+      "Zeros stand in the places that are still empty."
+     ],
+     [
+      "list_downs(spread: Spread<room>) = [Motion::Down; room] ? room > 0",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Compass::Ring",
+    "about": "The ring that the field makes around a machine which turns on flat ground.",
+    "entries": [
+     [
+      "room: usize = 16",
+      "How many points a ring takes."
+     ],
+     [
+      "type Arc: f32 ? 0.0..360.0",
+      "In degrees."
+     ],
+     [
+      "type GroundAngle: f32 ? -80.0..80.0",
+      "The angle between the field and the ground in degrees, as maps name it for each place: 68 in Berlin, and -14 in Singapore."
+     ],
+     [
+      "fit(points: [Field::Field; room], count: Count) = Maybe<Fit::Fit>",
+      "Lays an ellipse through the first count points. They fill the places of a fit several times."
+     ],
+     [
+      "type Count: usize ? 1..room",
+      ""
+     ],
+     [
+      "find_empty_arc(fit: Fit::Fit, points: [Field::Field; room], count: Count) = Arc",
+      "The widest arc without a point, as seen from the centre of a fit."
+     ],
+     [
+      "raise(fit: Fit::Fit, angle: GroundAngle) = Correction::Correction",
+      "A ring says nothing about the height of its centre. The angle to the ground does: the field of the Earth is as much longer than the ring is wide as the angle asks for."
      ]
     ]
    },
@@ -6888,6 +7850,431 @@
   ]
  },
  {
+  "slug": "calls-kernels",
+  "title": "Kernel calls",
+  "about": "Disks, pages of memory, programs of users and what the firmware tells.",
+  "modules": [
+   {
+    "name": "ATADisk",
+    "about": "An ATA disk behind the ports of a PC, as a kernel finds it in QEMU and in older computers. The module says which port comes next, and the program reads or writes it. So the module runs anywhere, and a kernel can do something else between two ports. The processor moves every word, one block for each command, so it suits a first kernel. The disk raises no interrupt. It has to know addresses of 48 bits and blocks of 512 bytes. QEMU has such a disk with: -M pc -drive if=ide,format=raw,file=disk.img ATADisk::Files keeps files on it, and examples/kernel_disk is a kernel that does so.",
+    "entries": [
+     [
+      "first_channel: u16",
+      "The first port of the two channels of a PC."
+     ],
+     [
+      "second_channel: u16",
+      "The first port of the second pair of disks in a PC."
+     ],
+     [
+      "type Answer: choice -> u8 { Finished, NoDisk, Unfit, TooSlow, Broken, Unready }",
+      "How a job ended."
+     ],
+     [
+      "type Step: choice -> u8 { ReadByte: u16, ReadWord: u16, WriteByte: (u16, u8), WriteWord: (u16, u16), Over: Answer }",
+      "What the program does next: read a port and give its value to the next call, write a value to a port, or take the answer."
+     ],
+     [
+      "type Job: choice -> u8 { Identify, ReadBlock, WriteBlock, Flush }",
+      "What a disk is asked to do."
+     ],
+     [
+      "type Stage: choice -> u8 { Resting, Quieting, Selecting, Pausing, WaitingForIdle, Commanding, WaitingForData, Moving, WaitingForEnd }",
+      "How far the disk has come with its job."
+     ],
+     [
+      "type Disk: record { blocks: u64, number: u64, channel: u16, is_second: bool, job: Job, stage: Stage, next: Stage, place: u16, waits: u32, answer: Answer }",
+      "A disk."
+     ],
+     [
+      "start(change disk: Disk, channel: u16, is_second: bool) = none",
+      "Begins to look for a disk on a channel, as the first or the second one there, and asks its size."
+     ],
+     [
+      "read(change disk: Disk, number: u64) = none",
+      "Begins to read a block into the block that take_step gets."
+     ],
+     [
+      "write(change disk: Disk, number: u64) = none",
+      "Begins to write the block that take_step gets."
+     ],
+     [
+      "flush(change disk: Disk) = none",
+      "Begins to make the disk keep all that it was given."
+     ],
+     [
+      "is_resting(disk: Disk) = bool",
+      "Says whether the disk has no job, so that a new one can begin."
+     ],
+     [
+      "take_step(change disk: Disk, change block: [u8; 512], heard: u16) = Step",
+      "Gives the next step of the job."
+     ]
+    ]
+   },
+   {
+    "name": "ATADisk::Files",
+    "about": "Files on the ATA disk of a PC, with a cache of 64 blocks between the disk and its FAT volume. Each function works to the end of its job, so it suits a kernel that starts. What add writes may wait in the cache until save_all has finished. After Failed start the disk again. A volume has one open file, so save a file that you opened with FAT before add or read_all.",
+    "entries": [
+     [
+      "type Storage: record { disk: ATADisk::Disk, cache: BlockCache::Cache<64>, volume: FAT::Volume }",
+      "A disk, its cache and its volume, 37,000 bytes."
+     ],
+     [
+      "finish(change ports: IOPorts, change storage: Storage) = FAT::Answer",
+      "Does the job that a function of FAT has begun on the volume, such as FAT::list, to its end."
+     ],
+     [
+      "save_all(change ports: IOPorts, change storage: Storage) = bool",
+      "Brings all that waits in the cache to the disk, and makes the disk keep it."
+     ],
+     [
+      "start(change ports: IOPorts, change storage: Storage, channel: u16, is_second: bool) = FAT::Answer",
+      "Finds a disk and mounts its volume."
+     ],
+     [
+      "add(change ports: IOPorts, change storage: Storage, path: [u8; ..255], bytes: [u8; ..512]) = FAT::Answer",
+      "Puts bytes behind a file, which is made when it is not there, and closes it."
+     ],
+     [
+      "read_all(change ports: IOPorts, change storage: Storage, path: [u8; ..255], change list: Bounded<u8, most>) = FAT::Answer",
+      "Reads a whole file into a list, in place of what the list held."
+     ]
+    ]
+   },
+   {
+    "name": "BlockCache",
+    "about": "Keeps blocks of a drive in memory, between a file system and the driver of the drive. A block that was read comes from memory the next time. A written block waits in memory until flush, or until its place is needed. The drive gets the writes in the order in which the file system made them, so a loss of power leaves the drive as it was between two of them. A drive with a write cache of its own may change the order between two Settles, and settles_each asks for one behind every Store.",
+    "entries": [
+     [
+      "type Size: usize ? 2..4096",
+      "How many blocks a cache holds."
+     ],
+     [
+      "type Place<count: Size>: usize ? 0..(count - 1)",
+      "The number of a block in the cache."
+     ],
+     [
+      "type State: choice -> u8 { Empty, Clean, Waiting }",
+      "Whether a place holds a block, and whether the drive still has to get it."
+     ],
+     [
+      "type Slot: record { number: u64, state: State, touched: u64, written: u64 }",
+      "What a place holds."
+     ],
+     [
+      "type Job: choice -> u8 { Resting, Reading, Writing, Flushing }",
+      "What the cache does with its device at the moment."
+     ],
+     [
+      "type Asked: choice -> u8 { NothingAsked, LoadAsked, StoreAsked, SettleAsked }",
+      "What the program has asked the cache for."
+     ],
+     [
+      "type Answer: choice -> u8 { Finished, Failed, Unready }",
+      "How a job ended."
+     ],
+     [
+      "type Step: choice -> u8 { Load: u64, Store: u64, Settle, Over: Answer }",
+      "What the program does next: read a block of the drive into blocks[place], write blocks[place] to it, make the drive keep all it was given, or take the answer."
+     ],
+     [
+      "type Cache<count: Size>: record { blocks: [[u8; 512]; count], slots: [Slot; count], incoming: [u8; 512], place: Place<count>, number: u64, job: Job, asked: Asked, jobs: u64, writes: u64, hits: u64, misses: u64, is_unsettled: bool, settles_each: bool }",
+      "A cache of count blocks."
+     ],
+     [
+      "is_resting(cache: Cache<count>) = bool",
+      "Says whether the cache has nothing to do with its device."
+     ],
+     [
+      "read(change cache: Cache<count>, number: u64) = none",
+      "Begins to fetch a block."
+     ],
+     [
+      "write(change cache: Cache<count>, number: u64, block: [u8; 512]) = none",
+      "Begins to keep a block."
+     ],
+     [
+      "flush(change cache: Cache<count>) = none",
+      "Begins to bring every write that waits to the drive."
+     ],
+     [
+      "forget(change cache: Cache<count>) = none",
+      "Empties the cache, for a drive that was changed."
+     ],
+     [
+      "count_waiting(cache: Cache<count>) = usize",
+      "Counts the blocks that were changed and do not stand on the device yet."
+     ],
+     [
+      "take_step(change cache: Cache<count>, was_done: bool) = Step",
+      "Gives the next step of the job that was begun last."
+     ]
+    ]
+   },
+   {
+    "name": "BlockCache::Files",
+    "about": "Joins a volume to a cache, so that a program moves blocks only between the cache and the drive. examples/kernel_files does so with a disk in memory.",
+    "entries": [
+     [
+      "type Step: choice -> u8 { Load: u64, Store: u64, Settle, Over: FAT::Answer }",
+      "What the program does next, as in BlockCache, with the answer of the volume."
+     ],
+     [
+      "take_step(change cache: BlockCache::Cache<count>, change volume: FAT::Volume, was_done: bool) = Step",
+      "Gives the next step of the volume's job."
+     ]
+    ]
+   },
+   {
+    "name": "Pages",
+    "about": "Page tables of x86-64 with four levels, for a kernel or a boot loader. They map virtual addresses to physical ones in pages of 2 MB where both addresses allow it, and of 4 KB elsewhere. No page can be written and run at once. The bit for that needs EFER.NXE, which the kernel sets before CR3. After unmap the kernel has to run INVLPG for each page, or load CR3 again. A map that a kernel loads keeps the first 4 GB mapped to themselves, since the program and the interrupt controller lie there.",
+    "entries": [
+     [
+      "page_size: u64",
+      "The bytes of a page."
+     ],
+     [
+      "large_size: u64",
+      "The bytes of a large page, 2 MiB."
+     ],
+     [
+      "type Size: usize ? 1..262_144",
+      "How many tables there is room for."
+     ],
+     [
+      "type Caching: choice -> u8 { WriteBack, WriteThrough, Uncached }",
+      "How the processor caches a page."
+     ],
+     [
+      "type Use: choice -> u8 { Constants, Code, Data }",
+      "What a page is for."
+     ],
+     [
+      "type Rights: record { use_as: Use, is_for_user: bool, caching: Caching }",
+      "What a page is for, whether programs of a user may reach it, and how the processor caches it."
+     ],
+     [
+      "type Answer: choice -> u8 { Finished, NoRoom, Taken, Misplaced }",
+      "Misplaced means an address or a size that is no multiple of 4 KB, that x86-64 does not have, or that cuts a large page."
+     ],
+     [
+      "type Tables<count: Size>: record { tables: [[u64; 512]; count], start: u64, used: usize ? 0..count }",
+      "The tables, of which the first is the outermost one."
+     ],
+     [
+      "find_start(change tables: Tables<count>) = none",
+      "Notes where the tables lie, for memory that is mapped to itself, as it is after a start."
+     ],
+     [
+      "forget_all(change tables: Tables<count>) = none",
+      "Takes every page out of the tables."
+     ],
+     [
+      "use_now(change core: Core, tables: Tables<count>) = none",
+      "Gives the tables to the core, which walks them from the next instruction on."
+     ],
+     [
+      "map_range(change tables: Tables<count>, virtual: u64, physical: u64, size: u64, rights: Rights) = Answer",
+      "Maps size bytes from a virtual address on to those from a physical one on."
+     ],
+     [
+      "unmap(change tables: Tables<count>, virtual: u64, size: u64) = Answer",
+      "Takes size bytes from a virtual address on out of the tables."
+     ],
+     [
+      "find(tables: Tables<count>, virtual: u64) = Maybe<u64>",
+      "Gives the physical address behind a virtual one, or Nothing when no page is there."
+     ],
+     [
+      "find_for_user(tables: Tables<count>, virtual: u64, is_written: bool) = Maybe<u64>",
+      "Gives the physical address behind a virtual one where a program of a user may read, or may also write."
+     ]
+    ]
+   },
+   {
+    "name": "Pages::Frames",
+    "about": "The free physical memory of a kernel, in frames of 4 KB with one bit for each. Zeroed memory has no free frame, so a kernel gives it what the memory map of the firmware calls free.",
+    "entries": [
+     [
+      "type Size: usize ? 1..4_194_304",
+      "Each word stands for 64 frames, which are 256 KB."
+     ],
+     [
+      "type Frames<words: Size>: record { free: [u64; words], first: u64 }",
+      "A bit is 1 when its frame is free."
+     ],
+     [
+      "give(change frames: Frames<words>, start: u64, size: u64) = none",
+      "Makes the whole frames in a stretch of memory free, also those that take_row gave before."
+     ],
+     [
+      "reserve_all(change frames: Frames<words>, start: u64, size: u64) = none",
+      "Keeps each frame that a stretch of memory touches from being taken, as those of the kernel."
+     ],
+     [
+      "take_row(change frames: Frames<words>, wanted: u64) = Maybe<u64>",
+      "Takes a number of frames in a row, and gives the address of the first, or Nothing when there is no such row."
+     ],
+     [
+      "count_free(frames: Frames<words>) = u64",
+      "Counts the frames that nobody has taken."
+     ]
+    ]
+   },
+   {
+    "name": "Pages::UserSpace",
+    "about": "The memory of one program of a user: its map, and the frames behind it. A kernel maps its own ranges into the tables first, then loads a program, runs it with UserMode, and empties the space when the program has ended. The kernel runs with a map that leads each address of RAM to the place with the same number.",
+    "entries": [
+     [
+      "type Room: usize ? 1..65_536",
+      "How many frames a program can have."
+     ],
+     [
+      "type Space<count: Pages::Size, room: Room>: record { tables: Pages::Tables<count>, frames: Bounded<u64, room> }",
+      "A map and the frames of a program."
+     ],
+     [
+      "type Answer: choice -> u8 { Finished, NoMemory, Taken, Misplaced, NoProgram }",
+      "Misplaced means an address or a size that no program can have."
+     ],
+     [
+      "add(change space: Space<count, room>, change frames: Frames::Frames<words>, address: u64, size: u64, use_as: Pages::Use) = Answer",
+      "Gives a program memory of its own, filled with 0, from the page of an address to the page of the last byte."
+     ],
+     [
+      "load(change space: Space<count, room>, change frames: Frames::Frames<words>, file: [u8; ..size]) = Answer",
+      "Puts a program from a file into its space."
+     ],
+     [
+      "empty(change space: Space<count, room>, change frames: Frames::Frames<words>) = none",
+      "Takes all of a program out of memory, its map as well."
+     ]
+    ]
+   },
+   {
+    "name": "Pages::UserMemory",
+    "about": "Memory of a program that a kernel reads or writes for it, such as the text behind the pointer of a system call. Each page is looked up in the map of the program first, so a wrong pointer gives false and never a fault in the kernel. The kernel runs with a map that leads each address of RAM to the place with the same number.",
+    "entries": [
+     [
+      "read_into(tables: Pages::Tables<count>, address: untrusted u64, size: untrusted u64, change into: Bounded<u8, room>) = bool",
+      "Copies size bytes from the memory of a program behind a list."
+     ],
+     [
+      "write(change tables: Pages::Tables<count>, address: untrusted u64, bytes: [u8; ..1_048_576]) = bool",
+      "Copies bytes into the memory of a program, only where it may write itself."
+     ]
+    ]
+   },
+   {
+    "name": "ELF",
+    "about": "Programs in the ELF format, as ves build makes them for LinuxX86_64: where a program begins, and which parts of the file go to which addresses. For a kernel or a boot loader that reads a program from a disk. The file may come from anywhere. read_head refuses all but a program for x86-64 with fixed addresses, and read_part gives a part only when it lies inside the file.",
+    "entries": [
+     [
+      "type Head: record { entry: u64, table: u64, part_count: u32 }",
+      "Where the first instruction of a program is, and how many parts its file tells of."
+     ],
+     [
+      "type Part: record { address: u64, load_address: u64, size: u64, first: u64, filled: u64, is_code: bool, is_written: bool }",
+      "A part of a program."
+     ],
+     [
+      "type Entry: choice -> u8 { Loaded: Part, NotLoaded, Damaged }",
+      "What an entry in the table of a file is."
+     ],
+     [
+      "read_head(file: [u8; ..count]) = Maybe<Head>",
+      "Reads the head of a file."
+     ],
+     [
+      "read_part(file: [u8; ..count], head: Head, number: u32) = Entry",
+      "Reads the entry with a number, from 0 up to part_count, which is left out."
+     ],
+     [
+      "copy_into(change room: Region, file: [u8; ..count]) = Maybe<addr>",
+      "Puts a program that runs without a system into a region, where its own build.ves places it, and gives the address where it begins."
+     ]
+    ]
+   },
+   {
+    "name": "Firmware",
+    "about": "What the firmware of a PC tells before the program takes over the machine: which memory is free, where the screen lies in memory, and where the ACPI tables begin. The build calls take_over before the first reaction. A program that starts from UEFI gets all three, one that starts through PVH gets the memory and the tables, and one that another program of Ves starts with Boot::jump gets what that one had.",
+    "entries": [
+     [
+      "type Range: record { start: u64, size: u64, is_free: bool }",
+      "A range of memory."
+     ],
+     [
+      "type Screen: record { start: u64, width: u32, height: u32, line: u32, is_red_first: bool }",
+      "The screen: 4 bytes for each point, and line points from the start of one line to the next."
+     ],
+     [
+      "range_count() = u32",
+      "How many ranges of memory the firmware has told of."
+     ],
+     [
+      "range(number: u32) = Maybe<Range>",
+      "The range with a number, from 0 on."
+     ],
+     [
+      "is_free(start: u64, size: u64) = bool",
+      "Tells whether all of a stretch of memory is free."
+     ],
+     [
+      "screen() = Maybe<Screen>",
+      "The screen, when the firmware has set one up."
+     ],
+     [
+      "acpi_tables() = Maybe<u64>",
+      "The address of the first ACPI table, the RSDP."
+     ]
+    ]
+   },
+   {
+    "name": "UserMode",
+    "about": "Programs of users on a PC: code that the kernel does not trust and that reaches only the pages its map gives it. run enters a program and comes back with what the program needs, so a kernel with several programs is a loop that runs one, answers it and goes on to the next. The map of a program is a value of Pages::Tables. It holds the pages of the program with is_for_user = true, and with false what the kernel itself needs while the program runs: its code, its memory and the devices that its interrupt reactions use. Interrupts stay on in a program.",
+    "entries": [
+     [
+      "type Program: record { words: [u64; 84] }",
+      "The registers of a program that does not run right now, and the map it runs with."
+     ],
+     [
+      "type Fault: record { number: u8, code: u64, place: u64, wanted: u64 }",
+      "What the core refused to a program: the number of the exception, such as 14 for a page it may not use and 13 for an instruction it may not run, the error code, the address of the instruction, and the address that it wanted when the number is 14."
+     ],
+     [
+      "type Reason: choice -> u8 { Asks, Paused, Broke: Fault }",
+      "Why a program stands still."
+     ],
+     [
+      "type Call: record { number: untrusted u64, values: [untrusted u64; 6] }",
+      "A system call as the program made it, with the instruction syscall: the number in rax, and the values in rdi, rsi, rdx, r10, r8 and r9."
+     ],
+     [
+      "start_at(change program: Program, map: u64, place: u64, stack: u64) = none",
+      "Makes a program that begins at an address with a stack, both of its own map, and with 0 in all other registers."
+     ],
+     [
+      "run(change core: Core, change program: Program) = Reason",
+      "Runs a program until it makes a system call, does what it may not, or pause is called."
+     ],
+     [
+      "call_of(program: Program) = Call",
+      "The system call that a program waits in."
+     ],
+     [
+      "answer(change program: Program, value: u64) = none",
+      "Gives a program the answer to its system call, in rax."
+     ],
+     [
+      "pause() = none",
+      "Lets run come back with Paused once the interrupt reactions have ended."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "slug": "calls-crypto",
   "title": "Crypto calls",
   "about": "Each module of the crypto library.",
@@ -7046,7 +8433,7 @@
      ],
      [
       "type Reading: record",
-      "An image that is still being hashed."
+      "An image that is still being hashed, by two hashers with the same bytes."
      ],
      [
       "type Verified: record",

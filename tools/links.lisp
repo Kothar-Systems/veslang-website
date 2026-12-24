@@ -3,10 +3,10 @@
 (defpackage #:ves-website/tools/links
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:scan)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/json #:field #:list-pairs)
-  (:import-from #:ves-website/builder/matches #:find-matches #:found-groups)
-  (:import-from #:ves-website/builder/texts #:split-at-first)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/json #:field #:list-pairs)
+  (:import-from #:ves-website/builder/common/matches #:find-matches #:found-groups)
+  (:import-from #:ves-website/builder/common/texts #:split-at-first)
   (:export #:main))
 
 (in-package #:ves-website/tools/links)

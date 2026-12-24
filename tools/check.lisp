@@ -3,22 +3,22 @@
 
 (defpackage #:ves-website/tools/check
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:read-text)
-  (:import-from #:ves-website/builder/json #:field)
-  (:import-from #:ves-website/builder/matches #:find-matches #:found-groups)
-  (:import-from #:ves-website/builder/texts #:holds #:join-lines #:split-lines)
-  (:import-from #:ves-website/tools/grammar-reference #:find-grammar-faults)
-  (:import-from #:ves-website/tools/guide-listings
-                #:find-chapters #:is-empty #:listing-name #:listing-source #:read-listings
-                #:read-stop)
-  (:import-from #:ves-website/tools/listing-form #:find-form-faults #:is-error-code)
-  (:import-from #:ves-website/tools/page-programs #:find-page-programs)
+  (:import-from #:ves-website/builder/common/files #:read-text)
+  (:import-from #:ves-website/builder/common/json #:field)
+  (:import-from #:ves-website/builder/common/matches #:find-matches #:found-groups)
+  (:import-from #:ves-website/builder/common/texts #:holds #:join-lines #:split-lines)
+  (:import-from #:ves-website/builder/guide/sources #:list-chapter-files)
+  (:import-from #:ves-website/tools/grammar/reference #:find-grammar-faults)
+  (:import-from #:ves-website/tools/listings/form #:find-form-faults #:is-error-code)
+  (:import-from #:ves-website/tools/listings/guide-listings
+                #:is-empty #:listing-name #:listing-source #:read-listings #:read-stop)
+  (:import-from #:ves-website/tools/listings/page-programs #:find-page-programs)
   (:export #:main))
 
 (in-package #:ves-website/tools/check)
 
 (defun find-guide-listings ()
-  (remove-if #'is-empty (mapcan #'read-listings (find-chapters))))
+  (remove-if #'is-empty (mapcan #'read-listings (list-chapter-files))))
 
 (defun read-cases (docs)
   "The programs of the documents, each with the sentence behind it that says what happens."

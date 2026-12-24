@@ -2,11 +2,11 @@
 
 (defpackage #:ves-website/tests/search
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select)
-  (:import-from #:ves-website/tests/faults #:compare)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:select)
+  (:import-from #:ves-website/tests/browser/page
                 #:*desktop* #:*phone* #:ask #:click #:fill-in #:open-page #:press-key
                 #:wait-until)
+  (:import-from #:ves-website/tests/faults #:compare)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/search)

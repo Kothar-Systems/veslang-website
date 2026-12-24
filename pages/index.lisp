@@ -7,9 +7,16 @@
    (:h1 "The language for embedded systems")
    (:p
     "Rockets, planes, watches and laptops run firmware, and C lets the same bugs into all of it.
-     Here are six of them, and what Ves does about each one. There's no release yet.")
+     Here are six of them, and what Ves does about each one.")
+   (:p
+    (version)
+    " is invite only. An invited GitHub account can read the source and download the setup. To ask
+     for an invitation, "
+    (:a :href "https://github.com/Kothar-Systems/veslang-website/issues"
+     "open a public issue on GitHub")
+    " with your GitHub name and what you want to build.")
    (:p :class "go"
-    (:a :class "button" :href "#get" "What you get")
+    (:a :class "button" :href "guide/install.html" "Install Ves")
     " "
     (:a :href "guide/index.html" "Read the guide"))
    (:button :class "halt" :type "button" :hidden t "Stop the motion"))
@@ -228,11 +235,14 @@
       (:a :href "guide/motion.html" "drones and motors")
       " come with it."))
     (:li
-     (:h3 "Speed beside C")
+     (:h3 "About as fast as C")
      (:p
-      "We're timing our twelve firmware jobs again, because a mistake of ours slowed the C programs
-       down. "
-      (:a :href "benchmarks.html#speed" "What went wrong"))))))
+      "On a PC, twelve firmware jobs take "
+      (time-mean "C" "GCC -O2")
+      " times as long as with GCC at "
+      (:code "-O2")
+      ", on average. Rust is still faster. "
+      (:a :href "benchmarks.html#speed" "All seven builds"))))))
 
  (:section :class "room" :id "state"
   (:div :class "wrap"
@@ -256,7 +266,7 @@
     (:div
      (:h3 "Not yet")
      (:ul
-      (:li "A release. It's closed source for now")
+      (:li "A public download. Ves is invite only")
       (:li "A run on a physical board")
       (:li "An audit or a certificate from outside")
       (:li (:a :href "benchmarks.html" "Speed and size") " like C")))
@@ -283,6 +293,7 @@
    (:div
     (:h2 "For developers")
     (:ul
+     (:li (:a :href "guide/install.html" "Install") (:span "One file, and what it changes"))
      (:li (:a :href "guide/index.html" "Guide") (:span "From a first LED to a proven deadline"))
      (:li
       (:a :href "guide/best.html" "Best features")

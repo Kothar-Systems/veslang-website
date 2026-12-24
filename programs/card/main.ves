@@ -26,8 +26,12 @@ reactor Logger {
     owns volume: FAT::Volume = volume_memory
 
     on start {
-        SDCard::start(card, 1_000_000)
+        SPI::set_speed(bus, 400_000)
+        SDCard::start(card, 400_000)
         _ = SDCard::Bus::finish(bus, select, card, volume.block)
+
+        SPI::set_speed(bus, 12_500_000)
+        SDCard::set_speed(card, 12_500_000)
 
         FAT::mount(volume, card.blocks)
         _ = SDCard::Files::finish(bus, select, card, volume)

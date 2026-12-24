@@ -2,10 +2,10 @@
 
 (defpackage #:ves-website/tests/scenes
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:has-class #:select #:select-all)
-  (:import-from #:ves-website/tests/faults #:compare #:expect)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:has-class #:select #:select-all)
+  (:import-from #:ves-website/tests/browser/page
                 #:*phone* #:ask #:open-page #:rest-in-page #:run-forms #:scroll-to #:wait-until)
+  (:import-from #:ves-website/tests/faults #:compare #:expect)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/scenes)

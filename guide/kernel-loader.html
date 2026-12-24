@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="What a boot loader has to do, and the functions of the library for each step.">
+<meta property="og:title" content="A boot loader, Ves guide">
+<meta property="og:description" content="What a boot loader has to do, and the functions of the library for each step.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>A boot loader, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details open><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html" aria-current="page">A boot loader</a>
+<ul><li><a href="#what-uefi-starts">What UEFI starts</a></li><li><a href="#room-for-both">Room for both</a></li><li><a href="#read-the-file">Read the file</a></li><li><a href="#put-it-in-its-place">Put it in its place</a></li><li><a href="#jump">Jump</a></li><li><a href="#the-steps-in-order">The steps in order</a></li><li><a href="#start-it">Start it</a></li><li><a href="#when-it-doesn-t-start">When it doesn’t start</a></li></ul></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>A boot loader</h1>
+<p class="about">What a boot loader has to do, and the functions of the library for each step.</p>
+<p>UEFI starts a small program, the loader. The loader brings your system from the disk into memory and jumps to it. The system is then a file on the disk, which you can replace without touching the loader.</p>
+<p>This page has the parts, and you put them together. A whole loader is about 60 lines long.</p>
+<h2 id="what-uefi-starts"><a href="#what-uefi-starts">What UEFI starts</a></h2>
+<p>A loader is a project of its own:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">loader</span> <span class="arg">QemuPC</span>
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">build</span> <span class="arg">loader</span>
+</span></code></pre></figure>
+<p>The build writes <code class="s">loader/build/program.efi</code>. UEFI looks for the file <code class="s">EFI/BOOT/BOOTX64.EFI</code> in a FAT volume on the disk, so that’s where it has to lie on a machine. <code class="s">ves run loader --uefi</code> does this for the emulator.</p>
+<h2 id="room-for-both"><a href="#room-for-both">Room for both</a></h2>
+<p>The loader and the system are in memory at the same time, so each needs a place of its own. A system from <code class="s">ves new</code> lies at 32 MiB, from <code class="s">0x0200_0000</code> to <code class="s">0x0340_0000</code>. Give the loader a place behind that, and name the room of the system as a third region in the <code class="s">build.ves</code> of the loader:</p>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0400_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">4MiB</span> <span class="op">}</span>
+</span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0440_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">16MiB</span> <span class="op">}</span>
+</span><span class="ln">system_room<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0200_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">20MiB</span> <span class="op">}</span>
+</span></code></pre></figure>
+<p>All three belong into <code>regions = [flash, sram, system_room]</code>. A reactor owns the room with <code>owns room: Region = system_room</code>, and no other one can write there.</p>
+<p>UEFI keeps some memory for itself, and that differs from one machine to the next. So ask before you write:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">_ <span class="op">=</span> <span class="type">Firmware</span><span class="op">::</span><span class="fn">is_free</span><span class="op">(</span>room<span class="op">.</span>start<span class="op">,</span> room<span class="op">.</span>size<span class="op">)</span> <span class="kw">or</span> <span class="fn">stop</span><span class="op">(</span><span class="type">NoRoom</span><span class="op">)</span>
+</span></code></pre></figure>
+<p><code class="s">stop</code> and <code class="s">NoRoom</code> are your own. Name each thing that can go wrong in a choice, and give each one a line in the log:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">type</span> <span class="type">Trouble</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">NoRoom</span>
+</span><span class="ln" style="--in: 4">    <span class="type">NoDisk</span>
+</span><span class="ln" style="--in: 4">    <span class="type">NoFile</span>
+</span><span class="ln" style="--in: 4">    <span class="type">NoSystem</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">stop</span><span class="op">(</span>trouble<span class="op">:</span> <span class="type">Trouble</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> trouble <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">NoRoom</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the memory for the system is taken"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">NoDisk</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the first disk has no volume"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">NoFile</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the disk has no file named system"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">NoSystem</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the file is no program for this room"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="type">Bare</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">1</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>The type <code class="s">never</code> says that <code class="s">stop</code> doesn’t come back.</p>
+<p><code class="s">Log</code> prints the text that stands in the call, and numbers and truth values in braces. It takes no name of a text, so <code class="s">Log::error("{why}")</code> doesn’t build. That’s why each row has a text of its own. A text that comes from a file goes out byte by byte, with a reactor that <code>owns port: SerialPort = serial0</code>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">print</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">SerialPort</span><span class="op">,</span> <span class="type">text</span><span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">512</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> byte <span class="kw">in</span> <span class="type">text</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Serial</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>port<span class="op">,</span> byte<span class="op">)</span> <span class="kw">or</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="read-the-file"><a href="#read-the-file">Read the file</a></h2>
+<p><code class="s">ATADisk::Files</code> reads the disk, as on the page <a href="kernel-disk.html">Files on a disk</a>. <code class="s">read_all</code> puts a whole file into a list with a limit. A system of these pages is smaller than 1 MiB:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="kw">var</span> file_memory<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">1_048_576</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<figure class="code"><pre tabindex="0"><code><span class="ln">found <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">,</span> <span class="type">ATADisk</span><span class="op">::</span>first_channel<span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln">read <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">read_all</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">,</span> <span class="str">"system"</span><span class="op">,</span> file<span class="op">)</span>
+</span></code></pre></figure>
+<p>Both answer <code class="s">Finished</code> when all went well, so <code>_ = read == Finished or stop(NoFile)</code> ends the loader when the file isn’t there.</p>
+<h2 id="put-it-in-its-place"><a href="#put-it-in-its-place">Put it in its place</a></h2>
+<p><code class="s">ves build system</code> writes <code class="s">build/program</code>, a file in the ELF format. It says which part goes to which address. <code class="s">ELF::copy_into</code> checks the file, copies each part, and gives the address where the program begins:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">place</span><span class="op">(</span><span class="kw">change</span> room<span class="op">:</span> <span class="type">Region</span><span class="op">,</span> file<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">1_048_576</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">addr</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">ELF</span><span class="op">::</span><span class="fn">copy_into</span><span class="op">(</span>room<span class="op">,</span> file<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>address<span class="op">)</span> <span class="op">-&gt;</span> address
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="fn">stop</span><span class="op">(</span><span class="type">NoSystem</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>It gives <code class="s">Nothing</code> when the file is cut off, is no program without a system, or has a part outside the room.</p>
+<h2 id="jump"><a href="#jump">Jump</a></h2>
+<p><code class="s">Boot::entry</code> looks at that address and gives a value of the type <code class="s">Entry</code>, or <code class="s">Nothing</code> when no Ves program begins there. Nothing else makes such a value, and <code class="s">Boot::jump</code> takes only that. So a jump to a wrong number doesn’t build.</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">leave</span><span class="op">(</span><span class="kw">change</span> core<span class="op">:</span> <span class="type">Core</span><span class="op">,</span> room<span class="op">:</span> <span class="type">Region</span><span class="op">,</span> address<span class="op">:</span> <span class="type">addr</span><span class="op">)</span> <span class="op">=</span> <span class="kw">never</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">entry</span><span class="op">(</span>room<span class="op">,</span> address<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Some</span><span class="op">(</span>entry<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Boot</span><span class="op">::</span><span class="fn">jump</span><span class="op">(</span>core<span class="op">,</span> entry<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="fn">stop</span><span class="op">(</span><span class="type">NoSystem</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">core</code> is <code>owns core: Core = main_core</code>. The jump turns the interrupts off, clears every <a href="outside-data.html">secret</a> in memory and starts the system. It hands on what the firmware told, so <code class="s">Firmware::range</code> works in the system as well.</p>
+<h2 id="the-steps-in-order"><a href="#the-steps-in-order">The steps in order</a></h2>
+<ol>
+<li>Ask whether the room is free.</li>
+<li>Start the disk and read the file.</li>
+<li>Copy its parts into the room.</li>
+<li>Test the address, and jump.</li>
+</ol>
+<p>All of it fits into <code class="s">on start</code> of one reactor.</p>
+<h2 id="start-it"><a href="#start-it">Start it</a></h2>
+<p><code class="s">ves run</code> takes a folder for the disk. Put the system in it, beside the programs of <a href="kernel-programs.html">the page before</a>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">build</span> <span class="arg">system</span>
+</span><span class="ln">cp system/build/program disk/system
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">loader</span> <span class="num">--uefi</span> <span class="num">--disk</span> <span class="arg">disk</span>
+</span></code></pre></figure>
+<p>The system says <code class="s">ready, type help</code>, as it does without a loader.</p>
+<p>In the editor, open the project <code class="s">loader</code> and put <code class="s">--uefi --disk ../disk</code> into “Program arguments” under Debug. <code class="s">F5</code> starts it then. The system gets into the folder <code class="s">disk</code> <a href="kernel-programs.html#from-the-editor">through the terminal</a>.</p>
+<p>A disk of a machine holds both. It needs a FAT volume with the loader as <code class="s">EFI/BOOT/BOOTX64.EFI</code>, and the file <code class="s">system</code> beside the folder <code class="s">EFI</code>.</p>
+<p>None of these functions checks who made the file. The loader starts any Ves program that fits.</p>
+<h2 id="when-it-doesn-t-start"><a href="#when-it-doesn-t-start">When it doesn’t start</a></h2>
+<ul>
+<li>The UEFI shell appears. The firmware couldn’t place the loader, because it uses that memory itself. In the emulator, 16 MiB is such a place and 64 MiB is free.</li>
+<li><code class="s">Firmware::is_free</code> gives <code class="s">false</code>. Move <code class="s">flash</code> and <code class="s">sram</code> of the system to another place, and <code class="s">system_room</code> with them.</li>
+<li><code class="s">ELF::copy_into</code> gives <code class="s">Nothing</code>. The regions in the <code class="s">build.ves</code> of the system have to lie inside <code class="s">system_room</code>.</li>
+<li><code class="s">read_all</code> answers <code class="s">NotFound</code>. Names on the disk are those in the folder, and the file has to lie at the top.</li>
+</ul><nav class="turn" aria-label="Chapters"><a class="prev" href="kernel-programs.html"><span>Previous</span>Programs and system calls</a>
+<a class="next" href="program-button.html"><span>Next</span>A button and a light</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

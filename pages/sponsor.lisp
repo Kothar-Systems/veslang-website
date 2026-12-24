@@ -19,8 +19,9 @@
 
   (:h2 :id "boards" "Boards")
   (:p
-   "Version 6 builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405
-    Express. Nobody has run a program on a physical board yet.")
+   (version)
+   " builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405 Express.
+    Nobody has run a program on a physical board yet.")
   (:p
    "Our first compiler also writes images for the ESP32-C3 and the ESP32-C6. Nobody has run those
     either.")
@@ -29,7 +30,7 @@
   (:ol
    (:li "A program on a physical Pico 2, then on a Feather.")
    (:li "Drivers for both.")
-   (:li "The ESP32-C6 in version 6.")
+   (:li "Programs for the ESP32-C6.")
    (:li "Deadlines on more chips than the STM32F405.")
    (:li "Debugging on the board.")
    (:li
@@ -40,7 +41,9 @@
   (:h2 :id "done" "What works today")
   (:ul
    (:li
-    "The version 6 compiler. It's written in Ves and builds itself, byte for byte. "
+    "The compiler of "
+    (version)
+    ". It's written in Ves and builds itself, byte for byte. "
     (:a :href "works.html" "What works")
     " lists each part and how we checked it.")
    (:li "Programs for Linux on x86-64, Arm and RISC-V, with no LLVM, assembler, linker or libc.")

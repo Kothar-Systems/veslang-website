@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="List files, print them, and add lines that are still there after the next start.">
+<meta property="og:title" content="Files on a disk, Ves guide">
+<meta property="og:description" content="List files, print them, and add lines that are still there after the next start.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Files on a disk, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details open><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html" aria-current="page">Files on a disk</a>
+<ul><li><a href="#the-files">The files</a></li><li><a href="#make-a-disk">Make a disk</a></li><li><a href="#what-the-disk-keeps">What the disk keeps</a></li><li><a href="#which-disks">Which disks</a></li></ul></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Files on a disk</h1>
+<p class="about">List files, print them, and add lines that are still there after the next start.</p>
+<p><code class="s">ATADisk::Files</code> reads and writes a disk with a FAT volume, which every computer can open. It keeps 64 blocks of the disk in memory, so it doesn’t fetch the same block twice.</p>
+<h2 id="the-files"><a href="#the-files">The files</a></h2>
+<p><code class="s">src/storage.ves</code> is new:</p>
+<figure class="code"><figcaption>src/storage.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">The files on the first disk, for the console.</span>
+</span><span class="ln"><span class="doc">"""</span>
+</span><span class="ln"><span class="kw">module</span> <span class="type">Storage</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">ATADisk</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">FAT</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    Finds the volume on the first disk.</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    """</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">start</span><span class="op">(</span><span class="kw">change</span> ports<span class="op">:</span> <span class="type">IOPorts</span><span class="op">,</span> <span class="kw">change</span> storage<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">,</span> <span class="type">ATADisk</span><span class="op">::</span>first_channel<span class="op">,</span> <span class="kw">false</span><span class="op">)</span> <span class="op">==</span> <span class="type">Finished</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    Prints the name of each file in the outermost folder.</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    """</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">list</span><span class="op">(</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> ports<span class="op">:</span> <span class="type">IOPorts</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> port<span class="op">:</span> <span class="type">SerialPort</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> storage<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">list</span><span class="op">(</span>storage<span class="op">.</span>volume<span class="op">,</span> <span class="str">""</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">==</span> <span class="type">Finished</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"there is no disk"</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">1000</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">FAT</span><span class="op">::</span><span class="fn">read_name</span><span class="op">(</span>storage<span class="op">.</span>volume<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">==</span> <span class="type">Finished</span> <span class="kw">or</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">print</span><span class="op">(</span>port<span class="op">,</span> storage<span class="op">.</span>volume<span class="op">.</span><span class="type">text</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">print</span><span class="op">(</span>port<span class="op">,</span> <span class="str">"\n"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    Prints a file.</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    """</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">show</span><span class="op">(</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> ports<span class="op">:</span> <span class="type">IOPorts</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> port<span class="op">:</span> <span class="type">SerialPort</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> storage<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        name<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">FAT</span><span class="op">::</span><span class="fn">open</span><span class="op">(</span>storage<span class="op">.</span>volume<span class="op">,</span> name<span class="op">,</span> <span class="type">ToRead</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="op">(</span><span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">==</span> <span class="type">Finished</span> <span class="kw">or</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">ret</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"there is no such file"</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">10_000</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">FAT</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>storage<span class="op">.</span>volume<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">finish</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">==</span> <span class="type">Finished</span> <span class="kw">or</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 12">            <span class="fn">print</span><span class="op">(</span>port<span class="op">,</span> storage<span class="op">.</span>volume<span class="op">.</span><span class="type">text</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    Adds a line to notes.txt and makes the disk keep it.</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    """</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">add_note</span><span class="op">(</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> ports<span class="op">:</span> <span class="type">IOPorts</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">change</span> storage<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span><span class="op">,</span>
+</span><span class="ln" style="--in: 8">        line<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">64</span><span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">var</span> note<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">65</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Bounded</span><span class="op">::</span><span class="fn">append_all</span><span class="op">(</span>note<span class="op">,</span> line<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Bounded</span><span class="op">::</span><span class="fn">append</span><span class="op">(</span>note<span class="op">,</span> <span class="num">0x0A</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        added <span class="op">=</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">,</span> <span class="str">"notes.txt"</span><span class="op">,</span> note<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> added <span class="op">==</span> <span class="type">Finished</span> <span class="kw">and</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="fn">save_all</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"kept"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"the disk did not keep it"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">print</span><span class="op">(</span><span class="kw">change</span> port<span class="op">:</span> <span class="type">SerialPort</span><span class="op">,</span> bytes<span class="op">:</span> <span class="op">[</span><span class="type">u8</span><span class="op">;</span> <span class="op">..</span><span class="num">512</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> byte <span class="kw">in</span> bytes <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">=</span> <span class="type">Serial</span><span class="op">::</span><span class="fn">send</span><span class="op">(</span>port<span class="op">,</span> byte<span class="op">)</span> <span class="kw">or</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 89 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">src/commands.ves</code> gets three commands:</p>
+<figure class="code"><figcaption>src/commands.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="doc">@module</span> <span class="doc">"""</span>
+</span><span class="ln"><span class="doc">The commands of the console.</span>
+</span><span class="ln"><span class="doc">"""</span>
+</span><span class="ln"><span class="kw">module</span> <span class="type">Commands</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">use</span> <span class="type">Text</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">Command</span><span class="op">:</span> <span class="kw">choice</span> <span class="op">-&gt;</span> <span class="type">u8</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Help</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Memory</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Time</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Crash</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">Files</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">Show</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">Note</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Off</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Unknown</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="doc">@function</span> <span class="doc">"""</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    Finds the command that a line begins with.</span>
+</span><span class="ln" style="--in: 4"><span class="doc">    """</span>
+</span><span class="ln" style="--in: 4">    <span class="fn">read</span><span class="op">(</span>line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="type">Command</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        word <span class="op">=</span> <span class="type">Text</span><span class="op">::</span><span class="fn">word</span><span class="op">(</span>line<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"help"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Help</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"memory"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Memory</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"time"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Time</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"crash"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Crash</span>
+</span><span class="ln hit" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"files"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Files</span>
+</span><span class="ln hit" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"show"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Show</span>
+</span><span class="ln hit" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"note"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Note</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> word <span class="op">!=</span> <span class="str">"off"</span> <span class="kw">or</span> <span class="kw">ret</span> <span class="type">Off</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">Unknown</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">src/main.ves</code> starts the disk and carries them out:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln hit"><span class="kw">use</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Commands</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Pages</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Pages</span><span class="op">::</span><span class="type">Frames</span>
+</span><span class="ln hit"><span class="kw">use</span> <span class="type">Storage</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">SystemMemory</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Text</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> tables_memory<span class="op">:</span> <span class="type">Pages</span><span class="op">::</span><span class="type">Tables</span><span class="op">&lt;</span><span class="num">16</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">var</span> frames_memory<span class="op">:</span> <span class="type">Frames</span><span class="op">::</span><span class="type">Frames</span><span class="op">&lt;</span><span class="num">512</span><span class="op">&gt;</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit"><span class="kw">var</span> storage_memory<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    <span class="claim">zeroed</span>
+</span><span class="ln hit"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">System</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> core<span class="op">:</span> <span class="type">Core</span> <span class="op">=</span> main_core
+</span><span class="ln hit" style="--in: 4">    <span class="kw">owns</span> ports<span class="op">:</span> <span class="type">IOPorts</span> <span class="op">=</span> io_ports
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> port<span class="op">:</span> <span class="type">SerialPort</span> <span class="op">=</span> serial0
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> empty<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> hole
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> tables<span class="op">:</span> <span class="type">Pages</span><span class="op">::</span><span class="type">Tables</span><span class="op">&lt;</span><span class="num">16</span><span class="op">&gt;</span> <span class="op">=</span> tables_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> frames<span class="op">:</span> <span class="type">Frames</span><span class="op">::</span><span class="type">Frames</span><span class="op">&lt;</span><span class="num">512</span><span class="op">&gt;</span> <span class="op">=</span> frames_memory
+</span><span class="ln hit" style="--in: 4">    <span class="kw">owns</span> storage<span class="op">:</span> <span class="type">ATADisk</span><span class="op">::</span><span class="type">Files</span><span class="op">::</span><span class="type">Storage</span> <span class="op">=</span> storage_memory
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> asked<span class="op">:</span> <span class="type">Bounded</span><span class="op">&lt;</span><span class="type">u8</span><span class="op">,</span> <span class="num">64</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Bounded</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">SystemMemory</span><span class="op">::</span><span class="fn">find_free</span><span class="op">(</span>frames<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">SystemMemory</span><span class="op">::</span><span class="fn">map_all</span><span class="op">(</span>tables<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Pages</span><span class="op">::</span><span class="fn">use_now</span><span class="op">(</span>core<span class="op">,</span> tables<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the map has no room"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln hit" style="--in: 8">        <span class="kw">when</span> <span class="type">Storage</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"the disk is there"</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"there is no disk"</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="type">Bounded</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>asked<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Serial</span><span class="op">::</span><span class="fn">listen</span><span class="op">(</span>port<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"ready, type help"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> serial0 <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="num">16</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            byte <span class="op">=</span> <span class="kw">when</span> <span class="type">Serial</span><span class="op">::</span><span class="fn">take_byte</span><span class="op">(</span>port<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Some</span><span class="op">(</span>byte<span class="op">)</span> <span class="op">-&gt;</span> byte
+</span><span class="ln" style="--in: 16">                <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="kw">when</span> <span class="type">Text</span><span class="op">::</span><span class="fn">receive</span><span class="op">(</span>line<span class="op">,</span> byte<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 20">                    asked <span class="op">=</span> line
+</span><span class="ln" style="--in: 20">                    <span class="type">Bounded</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>line<span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="op">}</span>
+</span><span class="ln" style="--in: 16">                <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">priority</span> <span class="num">4</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="fn">length</span><span class="op">(</span>asked<span class="op">)</span> <span class="op">&gt;</span> <span class="num">0</span> <span class="kw">or</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 8">        command <span class="op">=</span> <span class="type">Commands</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>asked<span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        name <span class="op">=</span> <span class="type">Text</span><span class="op">::</span><span class="fn">word</span><span class="op">(</span>asked<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Bounded</span><span class="op">::</span><span class="fn">clear</span><span class="op">(</span>asked<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> command <span class="op">{</span>
+</span><span class="ln hit" style="--in: 12">            <span class="type">Help</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"help, memory, time, crash, files, show NAME, note WORD, off"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Memory</span> <span class="op">-&gt;</span> <span class="fn">show_memory</span><span class="op">(</span>frames<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Time</span> <span class="op">-&gt;</span> <span class="fn">show_time</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Crash</span> <span class="op">-&gt;</span> <span class="type">Memory</span><span class="op">::</span><span class="fn">write</span><span class="op">(</span>empty<span class="op">,</span> <span class="num">0x10</span><span class="op">,</span> <span class="num">1</span> <span class="kw">as</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 12">            <span class="type">Files</span> <span class="op">-&gt;</span> <span class="type">Storage</span><span class="op">::</span><span class="fn">list</span><span class="op">(</span>ports<span class="op">,</span> port<span class="op">,</span> storage<span class="op">)</span>
+</span><span class="ln hit" style="--in: 12">            <span class="type">Show</span> <span class="op">-&gt;</span> <span class="type">Storage</span><span class="op">::</span><span class="fn">show</span><span class="op">(</span>ports<span class="op">,</span> port<span class="op">,</span> storage<span class="op">,</span> name<span class="op">)</span>
+</span><span class="ln hit" style="--in: 12">            <span class="type">Note</span> <span class="op">-&gt;</span> <span class="type">Storage</span><span class="op">::</span><span class="fn">add_note</span><span class="op">(</span>ports<span class="op">,</span> storage<span class="op">,</span> name<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Off</span> <span class="op">-&gt;</span> <span class="type">Bare</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Unknown</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"no such command, type help"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">show_memory</span><span class="op">(</span>frames<span class="op">:</span> <span class="type">Frames</span><span class="op">::</span><span class="type">Frames</span><span class="op">&lt;</span><span class="num">512</span><span class="op">&gt;</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    count<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="type">Frames</span><span class="op">::</span><span class="fn">count_free</span><span class="op">(</span>frames<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{count}</span><span class="str"> frames of 4 KiB are free"</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">show_time</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    seconds<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000_000</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"up for </span><span class="hole">{seconds}</span><span class="str"> s"</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="make-a-disk"><a href="#make-a-disk">Make a disk</a></h2>
+<p>An image is a file that the emulator takes for a disk. These two commands make one of 64 MB and format it:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">truncate -s 64M disk.img
+</span><span class="ln">/sbin/mkfs.fat disk.img
+</span></code></pre></figure>
+<p>Start the system with it. The dot stands for the project in this folder:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">.</span> <span class="num">--disk</span> <span class="arg">disk.img</span>
+</span></code></pre></figure>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">the disk is there
+</span><span class="ln">ready, type help
+</span><span class="ln">note first
+</span><span class="ln">kept
+</span><span class="ln">note second
+</span><span class="ln">kept
+</span><span class="ln">files
+</span><span class="ln">notes.txt
+</span><span class="ln">show notes.txt
+</span><span class="ln">first
+</span><span class="ln">second
+</span><span class="ln">off
+</span></code></pre></figure>
+<p>Start it again, and <code class="s">show notes.txt</code> still prints both lines.</p>
+<h2 id="what-the-disk-keeps"><a href="#what-the-disk-keeps">What the disk keeps</a></h2>
+<p>A line that <code class="s">ATADisk::Files::add</code> wrote may still wait in memory. <code class="s">ATADisk::Files::save_all</code> brings it to the disk and answers <code class="s">true</code> once the disk has kept it. The system prints <code class="s">kept</code> only after that.</p>
+<p><code class="s">FAT</code> makes files and no folders, and it doesn’t delete or rename. It opens a file in a folder that is there, as in <code class="s">docs/readme.txt</code>. <a href="cards.html">Files on an SD card</a> has the other calls.</p>
+<h2 id="which-disks"><a href="#which-disks">Which disks</a></h2>
+<p><code class="s">ATADisk</code> drives a disk at the old ports of a PC, where the emulator puts it. The processor moves each word itself, so it is slow. PCs of today have SATA and NVMe disks, which need a driver that the library doesn’t have.</p>
+<p><code class="s">FAT</code> and <code class="s">BlockCache</code> don’t depend on the disk. They tell your program which block to read or write next, so they work with a driver of your own as well.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="kernel-memory.html"><span>Previous</span>Memory and pages</a>
+<a class="next" href="kernel-programs.html"><span>Next</span>Programs and system calls</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

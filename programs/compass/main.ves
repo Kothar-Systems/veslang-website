@@ -1,0 +1,95 @@
+use Flight::Motion
+use Sensor::Compass
+use Sensor::Compass::Correction
+use Sensor::Compass::Learning
+use Sensor::Field
+use Sensor::MPU6050
+use Sensor::OverI2C
+use Sensor::Placing
+use Sensor::QMC5883
+
+sensor_bus: I2C = i2c0 $ {
+    pins gp4, gp5
+}
+
+reactor Main {
+    owns bus: I2C = sensor_bus
+    owns clock: Clock = core_clock
+    var weight: MPU6050::Sensor = MPU6050::make_sensor(Placing::flat)
+    var compass: QMC5883::Sensor = QMC5883::make_sensor(Placing::flat)
+    var down: Maybe<Motion::Down> = Nothing
+    var learning: Learning::Learning = Learning::make_learning()
+    var correction: Maybe<Correction::Correction> = Nothing
+    var view: Compass::View = Unclear
+
+    on start {
+        bus = I2C::start(bus, clock)
+    }
+
+    on every 5ms {
+        now = wrap(Bare::time_now() / 1_000_000, u32)
+
+        when ask_weight(bus, weight, now) {
+            Some(motion) -> down = Compass::find_down(motion.push)
+            Nothing -> none
+        }
+
+        when (ask_compass(bus, compass, now), down, correction) {
+            (Some(field), Some(ground), Some(known)) -> {
+                view = Compass::find_heading(known, field, ground)
+            }
+            (Some(field), Some(ground), Nothing) -> {
+                correction = learn(learning, field, ground)
+            }
+            _ -> none
+        }
+    }
+
+    on every 1s {
+        when (correction, view) {
+            (Nothing, _) -> Log::info("turn the board around in all directions")
+            (Some(_), Toward(heading)) -> {
+                degrees = heading as u16
+                Log::info("{degrees} degrees")
+            }
+            (Some(_), Disturbed) -> Log::warn("iron or a magnet is near")
+            (Some(_), Unclear) -> Log::warn("the board points up or down")
+        }
+    }
+}
+
+ask_weight(
+    change bus: I2C in On,
+    change weight: MPU6050::Sensor,
+    now: u32,
+) = Maybe<Motion::Motion> {
+    order = MPU6050::find_order(weight, now)
+
+    MPU6050::hear(weight, OverI2C::obey(bus, MPU6050::usual_address, order), now)
+}
+
+ask_compass(
+    change bus: I2C in On,
+    change compass: QMC5883::Sensor,
+    now: u32,
+) = Maybe<Field::Field> {
+    order = QMC5883::find_order(compass, now)
+
+    QMC5883::hear(compass, OverI2C::obey(bus, QMC5883::find_address(compass), order), now)
+}
+
+learn(
+    change learning: Learning::Learning,
+    field: Field::Field,
+    down: Motion::Down,
+) = Maybe<Correction::Correction> {
+    when Learning::add(learning, field, down) {
+        Learned(found) -> Some(found)
+        WrongPlacing -> {
+            Log::error("the X arrows of the two sensors differ")
+
+            Nothing
+        }
+        _ -> Nothing
+    }
+}

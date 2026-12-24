@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="One file with the compiler, the standard library, the tools and the editor.">
+<meta property="og:title" content="Install Ves, Ves guide">
+<meta property="og:description" content="One file with the compiler, the standard library, the tools and the editor.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Install Ves, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details open><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html" aria-current="page">Install Ves</a>
+<ul><li><a href="#what-it-changes">What it changes</a></li><li><a href="#try-it">Try it</a></li><li><a href="#programs-for-another-processor">Programs for another processor</a></li><li><a href="#the-editor">The editor</a></li><li><a href="#update-or-remove">Update or remove</a></li></ul></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Install Ves</h1>
+<p class="about">One file with the compiler, the standard library, the tools and the editor.</p>
+<p>Ves is invite only. An invited GitHub account can read all of its source and download the setup. There is no public download, and GitHub shows others a missing page in place of the repositories.</p>
+<p>To ask for an invitation, <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">open an issue on GitHub</a> with your GitHub name and what you want to build. Everyone can read the issue.</p>
+<p>Ves 0.5 runs on Linux with an x86-64 processor. With an invitation:</p>
+<ol>
+<li>Sign in to GitHub and accept it. The account needs two factor sign in.</li>
+<li>Download <code class="s">ves-setup</code> from the releases of <code class="s">veslang-installer</code>, or fetch it with the GitHub program <code class="s">gh</code>. The first line below does that.</li>
+<li>Start it in the folder with the file:</li>
+</ol>
+<figure class="code"><pre tabindex="0"><code><span class="ln">gh release download -R Kothar-Systems/veslang-installer -p ves-setup
+</span><span class="ln">chmod +x ves-setup
+</span><span class="ln">./ves-setup
+</span></code></pre></figure>
+<p>Setup needs no network.</p>
+<p>It opens a window, or asks in the terminal where there is no screen.</p>
+<h2 id="what-it-changes"><a href="#what-it-changes">What it changes</a></h2>
+<p>You choose the parts and the folder. Setup then lists each change to your computer, and makes none before you agree.</p>
+<ul>
+<li>The crypto and math libraries of Ves have not been professionally audited. They may hold mistakes that their tests do not find. Have them reviewed before you rely on them for safety, money or secrets. An audit is planned before version 1.0. Setup asks you to tick that you have read this.</li>
+<li>Ves goes into <code class="s">~/.local/share/ves</code>, or into a folder that you name. It needs no root.</li>
+<li>Your shell finds <code class="s">ves</code> through one line in its settings or through links in <code class="s">~/.local/bin</code>. You can also do that yourself.</li>
+<li>The editor can stand in the menu of your desktop and open <code class="s">.ves</code> files.</li>
+</ul>
+<p>Only the files of Ves have to be there. You can leave out all the rest.</p>
+<h2 id="try-it"><a href="#try-it">Try it</a></h2>
+<p>Open a new terminal and type:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">hello</span>
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">hello</span>
+</span></code></pre></figure>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">Hello from Ves.
+</span></code></pre></figure>
+<p><a href="start.html">The first ten minutes</a> goes on from here with a board.</p>
+<h2 id="programs-for-another-processor"><a href="#programs-for-another-processor">Programs for another processor</a></h2>
+<p>They run in the emulator QEMU on your computer. Setup offers to install it from the packages of your system, and leaves it out unless you tick it. Your system asks for the password, and setup never sees it.</p>
+<p>Without QEMU everything builds, and programs for your own computer run. <code class="s">ves run</code>, <code class="s">ves live</code>, <code class="s">ves debug</code> and <code class="s">ves test</code> need it for another processor, and they name the program that is missing.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Packages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="System">Debian 13</td>
+<td data-in="Packages"><code class="s">qemu-system-x86</code> <code class="s">qemu-system-arm</code> <code class="s">qemu-system-riscv</code> <code class="s">qemu-user</code> <code class="s">ovmf</code></td>
+</tr>
+<tr>
+<td data-in="System">Debian 12, Ubuntu 24.04</td>
+<td data-in="Packages"><code class="s">qemu-system-x86</code> <code class="s">qemu-system-arm</code> <code class="s">qemu-system-misc</code> <code class="s">qemu-user</code> <code class="s">ovmf</code></td>
+</tr>
+<tr>
+<td data-in="System">Fedora</td>
+<td data-in="Packages"><code class="s">qemu-system-x86-core</code> <code class="s">qemu-system-arm-core</code> <code class="s">qemu-system-riscv-core</code> <code class="s">qemu-user</code> <code class="s">edk2-ovmf</code></td>
+</tr>
+<tr>
+<td data-in="System">Arch</td>
+<td data-in="Packages"><code class="s">qemu-system-x86</code> <code class="s">qemu-system-arm</code> <code class="s">qemu-system-riscv</code> <code class="s">qemu-user</code> <code class="s">edk2-ovmf</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Setup knows the packages of openSUSE, Alpine, Void and Solus as well. On other systems it names what is missing, and you install it.</p>
+<h2 id="the-editor"><a href="#the-editor">The editor</a></h2>
+<p>The editor needs glibc 2.34 or later, and X11 or Xwayland. Debian 12, Ubuntu 22.04, Fedora 35 and later ones have that. On Alpine and older systems setup installs all but the editor, and says so.</p>
+<h2 id="update-or-remove"><a href="#update-or-remove">Update or remove</a></h2>
+<p>A newer setup replaces the parts and keeps your files and settings. This lists what it takes back, and then does it:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">./ves-setup --remove
+</span></code></pre></figure>
+<p><code class="s">./ves-setup --help</code> lists the options for a setup without questions.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="index.html"><span>Previous</span>Introduction</a>
+<a class="next" href="start.html"><span>Next</span>The first ten minutes</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

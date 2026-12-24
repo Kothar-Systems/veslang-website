@@ -20,7 +20,8 @@
 <a href="../ecosystem.html">Ecosystem</a>
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../sponsor.html">Sponsor</a></nav>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
@@ -28,6 +29,7 @@
 <details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details open><summary>Start</summary>
 <ul><li><a href="index.html" aria-current="page">Introduction</a>
 <ul><li><a href="#what-the-build-checks">What the build checks</a></li><li><a href="#learn-it-in-this-order">Learn it in this order</a></li><li><a href="#the-three-marks">The three marks</a></li><li><a href="#state-of-the-compiler">State of the compiler</a></li><li><a href="#trying-a-listing">Trying a listing</a></li></ul></li>
+<li><a href="install.html">Install Ves</a></li>
 <li><a href="start.html">The first ten minutes</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -81,6 +84,17 @@
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -100,7 +114,7 @@
 <main id="main"><h1>Introduction</h1>
 <p class="about">What Ves is for, how a program is put together, and how to read this guide.</p>
 <p>Ves is a language for firmware, the programs inside things with a chip. It suits drivers, kernels and boot code too.</p>
-<p>You can’t download it yet. <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes it, there’s no release, and the compiler is closed source for now. <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">Ask us on GitHub</a> if you have a question. This guide has the whole language, so you can read it and judge it.</p>
+<p>Ves 0.5 runs on Linux with an x86-64 processor. It’s <a href="install.html">invite only</a>, and an invited GitHub account can read all of its source. <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems">Kothar Systems</a> makes it. <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/issues">Ask us on GitHub</a> if you have a question. This guide has the whole language.</p>
 <p>This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
@@ -208,22 +222,22 @@
 </tbody>
 </table></div>
 <h2 id="state-of-the-compiler"><a href="#state-of-the-compiler">State of the compiler</a></h2>
-<p>This guide is for version 6. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and <span class="unbroken">RISC-V</span>, and for three boards: the Feather STM32F405, the Raspberry Pi Pico 2 and the first Pico. It also builds for virtual boards with a <span class="unbroken">RISC-V</span> core or a Cortex-M0. Nobody has run a program on a physical board yet.</p>
-<p>It builds 159 of the listings here, and it refuses 57 of the ones that must not build, with the same error on the same line. One needs an x86 processor with no operating system, which has no target yet, and it says so.</p>
+<p>This guide is for Ves 0.5. Its compiler is written in Ves and builds itself. Today it builds programs for Linux on x86-64, Arm and <span class="unbroken">RISC-V</span>, and for three boards: the Feather STM32F405, the Raspberry Pi Pico 2 and the first Pico. It also builds for virtual boards with a <span class="unbroken">RISC-V</span> core or a Cortex-M0. Nobody has run a program on a physical board yet.</p>
+<p>It builds 181 of the listings here, and it refuses 59 of the ones that must not build, with the same error on the same line. One needs an x86 processor with no operating system, which has no target yet, and it says so.</p>
 <h2 id="trying-a-listing"><a href="#trying-a-listing">Trying a listing</a></h2>
 <p>To try a listing, type <code class="s">ves new try FeatherF405</code> and put the listing in <code class="s">try/src/main.ves</code>, in place of what is there. <code class="s">ves build try</code> builds it. A listing that says it goes on from another one goes below that one in the same file. A listing that starts with <code class="s">module</code> goes in the file named above it. A line under a listing says when it needs another project.</p>
 <p>The listings under “What goes wrong in C” are cut from longer programs, so some of them don’t build alone. The whole programs are <a target="_blank" rel="noopener" href="https://github.com/kothar-systems/veslang-website/tree/main/cases">on GitHub</a>.</p><nav class="turn" aria-label="Chapters"><span></span>
-<a class="next" href="start.html"><span>Next</span>The first ten minutes</a></nav>
+<a class="next" href="install.html"><span>Next</span>Install Ves</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 
@@ -240,6 +254,7 @@
 <a href="../math.html">Math results</a></nav>
 <nav aria-label="Developers"><p>Developers</p>
 
+<a href="../guide/install.html">Install</a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>

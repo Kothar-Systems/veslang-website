@@ -2,12 +2,12 @@
 
 (defpackage #:ves-website/tests/scripts
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/json #:field)
-  (:import-from #:ves-website/tests/browser #:take-event)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/common/json #:field)
+  (:import-from #:ves-website/tests/browser/devtools #:take-event)
+  (:import-from #:ves-website/tests/browser/page
                 #:ask #:close-page #:open-tab #:page-browser #:page-session #:rest-in-page
                 #:send-to-page #:site-address #:site-browser #:visit)
-  (:import-from #:ves-website/tests/site-pages #:*all-pages*)
+  (:import-from #:ves-website/tests/browser/site-pages #:*all-pages*)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/scripts)

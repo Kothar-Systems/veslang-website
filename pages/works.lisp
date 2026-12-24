@@ -5,7 +5,8 @@
   (:div
    (:h1 "What works and what's missing")
    (:p
-    "Version 6 of the compiler on "
+    (version)
+    " on "
     (works-when)
     ". Of its "
     (works-count)

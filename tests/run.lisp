@@ -2,7 +2,10 @@
 
 (defpackage #:ves-website/tests/run
   (:use #:common-lisp)
-  (:import-from #:ves-website/tests/browser #:start-browser #:stop-browser)
+  (:import-from #:ves-website/tests/browser/devtools #:start-browser #:stop-browser)
+  (:import-from #:ves-website/tests/browser/page #:make-site)
+  (:import-from #:ves-website/tests/browser/site-server
+                #:find-address #:start-server #:stop-server)
   (:import-from #:ves-website/tests/charts)
   (:import-from #:ves-website/tests/cluster)
   (:import-from #:ves-website/tests/links)
@@ -10,7 +13,6 @@
   (:import-from #:ves-website/tests/motion)
   (:import-from #:ves-website/tests/overlaps)
   (:import-from #:ves-website/tests/padding)
-  (:import-from #:ves-website/tests/page #:make-site)
   (:import-from #:ves-website/tests/pairs)
   (:import-from #:ves-website/tests/parts)
   (:import-from #:ves-website/tests/pictures)
@@ -20,11 +22,10 @@
   (:import-from #:ves-website/tests/scripts)
   (:import-from #:ves-website/tests/search)
   (:import-from #:ves-website/tests/sideways)
-  (:import-from #:ves-website/tests/site-server #:find-address #:start-server #:stop-server)
   (:import-from #:ves-website/tests/stars)
   (:import-from #:ves-website/tests/stillness)
   (:import-from #:ves-website/tests/tabs)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
   (:export #:main))
 
 (in-package #:ves-website/tests/run)

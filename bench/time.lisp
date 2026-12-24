@@ -1,26 +1,29 @@
 ;;;; Times one round of each job on this computer, in nanoseconds. The first word is the folder for
-;;;; the programs. The others name jobs. Without them it times all and writes bench/time.json.
+;;;; the programs. The others name jobs. Without them it times all and writes
+;;;; bench/numbers/time.json.
 
 (defpackage #:ves-website/bench/time
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/builds #:name-kind)
-  (:import-from #:ves-website/bench/compilers
+  (:import-from #:ves-website/bench/build/builds #:name-kind)
+  (:import-from #:ves-website/bench/build/compilers
                 #:build-for-this-machine #:build-ves-job #:pick-kinds)
-  (:import-from #:ves-website/bench/expect #:*job-names*)
-  (:import-from #:ves-website/bench/runtimes #:write-ada-runtimes)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:make-object #:write-json)
-  (:import-from #:ves-website/builder/results #:count-work #:pick-rows)
-  (:import-from #:ves-website/tools/commands #:run-or-stop #:write-word)
+  (:import-from #:ves-website/bench/build/runtimes #:write-ada-runtimes)
+  (:import-from #:ves-website/bench/expected/answers #:*job-names*)
+  (:import-from #:ves-website/builder/benchmarks/results #:count-work #:pick-rows)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:make-object #:write-json)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop #:write-word)
   (:export #:main))
 
 (in-package #:ves-website/bench/time)
 
-(defparameter *turns* 15)
+(defparameter *turns* 5)
 
 ;; The number of CLOCK_MONOTONIC on Linux.
 (defparameter *steady-clock* 1)
-(defparameter *instructions* 80000000)
+
+;; A run lasts 15 ms or more, so that the time to start a program hardly counts.
+(defparameter *instructions* 800000000)
 (defparameter *modes* '("GCC -O2" "GCC -O3" "Clang -O3" "opt-level=3" "GNAT -O2"))
 
 ;; A build with the words that run all rounds, those that run a single one, and the shortest time
@@ -117,6 +120,6 @@ The programs that this one starts stay on the same core."
         (setf (gethash job results) times)))
 
     (unless (rest words)
-      (write-json (locate "bench/time.json") results))
+      (write-json (locate "bench/numbers/time.json") results))
 
     t))

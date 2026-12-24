@@ -2,14 +2,14 @@
 
 (defpackage #:ves-website/tests/recovery
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:do-each #:listen #:select)
-  (:import-from #:ves-website/builder/json #:make-object)
-  (:import-from #:ves-website/tests/browser #:send-command)
-  (:import-from #:ves-website/tests/faults #:compare #:expect)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:do-each #:listen #:select)
+  (:import-from #:ves-website/builder/common/json #:make-object)
+  (:import-from #:ves-website/tests/browser/devtools #:send-command)
+  (:import-from #:ves-website/tests/browser/page
                 #:add-script #:ask #:open-page #:open-tab #:run-forms #:scroll-to #:site-address
                 #:site-browser #:visit #:wait-until)
-  (:import-from #:ves-website/tests/page-tools #:*page-tools*)
+  (:import-from #:ves-website/tests/browser/page-tools #:*page-tools*)
+  (:import-from #:ves-website/tests/faults #:compare #:expect)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/recovery)

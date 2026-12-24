@@ -1,0 +1,62 @@
+@module """
+The free frames of the machine and the map of the system.
+"""
+module SystemMemory {
+    use Pages
+    use Pages::Frames
+
+    code_start: u64 = 0x0200_0000
+
+    data_start: u64 = 0x0240_0000
+
+    data_end: u64 = 0x0340_0000
+
+    devices_start: u64 = 0xE000_0000
+
+    devices_end: u64 = 0x1_0000_0000
+
+    @function """
+    Notes every free frame that the firmware names, without those of the system itself.
+    """
+    find_free(change frames: Frames::Frames<512>) = none {
+        for number in 1..Firmware::range_count() {
+            when Firmware::range(number - 1) {
+                Some(range) if range.is_free -> Frames::give(frames, range.start, range.size)
+                _ -> none
+            }
+        }
+
+        Frames::reserve_all(frames, 0, Pages::page_size)
+        Frames::reserve_all(frames, code_start, data_end - code_start)
+    } $ {
+        public
+    }
+
+    @function """
+    Maps the first 4 GiB, each address to the place with the same number, without page 0. After a
+    restart of the reactor the map is still there.
+    """
+    map_all(change tables: Pages::Tables<16>) = bool {
+        _ = tables.used == 0 or ret true
+        Pages::find_start(tables)
+
+        (map_range(tables, Pages::page_size, code_start, Data, WriteBack) and
+            map_range(tables, code_start, data_start, Code, WriteBack) and
+            map_range(tables, data_start, devices_start, Data, WriteBack) and
+            map_range(tables, devices_start, devices_end, Data, Uncached))
+    } $ {
+        public
+    }
+
+    map_range(
+        change tables: Pages::Tables<16>,
+        start: u64,
+        end: u64,
+        use_as: Pages::Use,
+        caching: Pages::Caching,
+    ) = bool {
+        rights = Pages::Rights { use_as = use_as, is_for_user = false, caching = caching }
+
+        Pages::map_range(tables, start, start, end -| start, rights) == Finished
+    }
+}

@@ -1,0 +1,1558 @@
+{
+ "260b8cae3a13": {
+  "chapter": "clamp6",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: -limit may not fit in i32",
+   "-limit can be anything from -2147483647 to 2147483648.",
+   "The result of clamp is an i32, which goes from -2147483648 to 2147483647.",
+   "help: clamp stays an i32, and stops at 2147483647",
+   "    clamp(-limit, i32)",
+   "help: clamp gives a type with room for 2147483648",
+   "    clamp(value: i32, limit: i32) = i64"
+  ]
+ },
+ "6df7b5d8f634": {
+  "chapter": "crypto",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: nonce was moved away by take, so its name has ended",
+   "nonce goes into seal on line 12, and that call keeps it.",
+   "help: the lines before line 12 can still use nonce"
+  ]
+ },
+ "206ba20db055": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5c23bc5f508c": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "15d255fc430c": {
+  "chapter": "alph",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5e83335bc970": {
+  "chapter": "appliance",
+  "verdict": "builds",
+  "first": ""
+ },
+ "ae9bdd715a7a": {
+  "chapter": "appliance",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: shut was moved away by take, so its name has ended",
+   "shut goes into keep_on on line 5, and that call keeps it.",
+   "help: the lines before line 5 can still use shut"
+  ]
+ },
+ "755aa1a97830": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0411]: ! is_safe(result, now) is not proven for drive",
+   "help: drive promises nothing",
+   "    drive(phase: Phase, now: Inputs) = Outputs"
+  ]
+ },
+ "e7f96085fbef": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1703]: this check is false",
+   "too_far(3199) is 1."
+  ]
+ },
+ "51c11e4597e2": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1703]: this check is false",
+   "Plan::find_worst_load(plan, 3, 1) is 110."
+  ]
+ },
+ "47311b152f02": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches InDoubt",
+   "help: one more row takes what is left",
+   "    InDoubt -> none"
+  ]
+ },
+ "c843dfa4e39c": {
+  "chapter": "reactors",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0427]: Blinky on every 10ms can take 34 cycles by itself, and its deadline leaves 16",
+   "This adds the longest time of each instruction on the longest way."
+  ]
+ },
+ "970d43a68d09": {
+  "chapter": "dma",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1001]: frame is held by a DMA transfer, and its token gives it back",
+   "help: the wait gives frame back when the transfer is done",
+   "    frame = when wait token within 20_000 cycles {",
+   "        Done(bytes) -> bytes",
+   "        Late -> DMA::abort(token)",
+   "    }",
+   "    head: u8 = frame[0]",
+   "help: the transfer ends at once, and gives frame back",
+   "    frame = DMA::abort(token)",
+   "    head: u8 = frame[0]"
+  ]
+ },
+ "f43c55d21b4e": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1513]: pulses is read on line 7 and written here, and a change by another reaction between is lost",
+   "help: Atomic::add and Atomic::swap read and write in one step"
+  ]
+ },
+ "ed7a2e8e3664": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5a65b2267616": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: full * level may not fit in u16",
+   "full * level can be anything from 0 to 6553500.",
+   "The result of scale is a u16, which goes from 0 to 65535.",
+   "For example, full = 65535 and level = 100 give 6553500.",
+   "help: scale stays a u16, and stops at 65535",
+   "    full *| level",
+   "help: scale gives a type with room for 6553500",
+   "    scale(level: Percent, full: u16) = u32"
+  ]
+ },
+ "1a14ae492836": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6d172fe8e7b8": {
+  "chapter": "best",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0504]: at may be outside the list",
+   "at can be anything from 1 to 8 after some rounds of the loop on line 4.",
+   "levels has 8 items, and the last one is item 7.",
+   "help: loudest_of gives 0 when at is outside levels",
+   "    _ = at < length(levels) or ret 0"
+  ]
+ },
+ "bea186cdc07b": {
+  "chapter": "units",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0611]: mount is Transform<sensor, body>, and Transform<world, body> goes here"
+  ]
+ },
+ "1458e47da15c": {
+  "chapter": "outside-data",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1102]: this branches on a secret",
+   "help: Secrets::is_equal compares two secret lists without a branch",
+   "help: the value is no secret from here on, and ves report lists this line",
+   "    declassify(0)"
+  ]
+ },
+ "f88208b3894d": {
+  "chapter": "journals",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0429]: Totals wears its flash out in 3 years, and lifetime asks for 10",
+   "Its region stands 109120000 commits: 2 sectors, each erased 10000 times, for 5456 commits each time."
+  ]
+ },
+ "3c9ad43b3295": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7d9a039bbdda": {
+  "chapter": "best",
+  "verdict": "builds",
+  "first": ""
+ },
+ "73a44d1b737a": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "27ccfedc5fd6": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1ae39b9bc133": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "915b65fc20f1": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "267707cd7718": {
+  "chapter": "boards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "237936a34304": {
+  "chapter": "branching",
+  "verdict": "builds",
+  "first": ""
+ },
+ "a62f7f575690": {
+  "chapter": "branching",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches Ready",
+   "help: one more row takes what is left",
+   "    Ready -> 0"
+  ]
+ },
+ "739ed51ff5b0": {
+  "chapter": "branching",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3f634e2e58c0": {
+  "chapter": "branching",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f0d940e4800b": {
+  "chapter": "branching",
+  "verdict": "builds",
+  "first": ""
+ },
+ "45cfa712542e": {
+  "chapter": "branching",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f2d7e496377f": {
+  "chapter": "build-time",
+  "verdict": "builds",
+  "first": ""
+ },
+ "81dd309dbdde": {
+  "chapter": "build-time",
+  "verdict": "builds",
+  "first": ""
+ },
+ "73b4f4cab675": {
+  "chapter": "build-time",
+  "verdict": "builds",
+  "first": ""
+ },
+ "37face4ff6d5": {
+  "chapter": "build-time",
+  "verdict": "builds",
+  "first": ""
+ },
+ "a9e042ed8dc0": {
+  "chapter": "cards",
+  "verdict": "builds",
+  "first": ""
+ },
+ "db7545054509": {
+  "chapter": "commands",
+  "verdict": "builds",
+  "first": ""
+ },
+ "042a17adcfad": {
+  "chapter": "contracts",
+  "verdict": "builds",
+  "first": ""
+ },
+ "53c60cc58e66": {
+  "chapter": "contracts",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0413]: midpoint(40, 20) breaks ? low <= high on line 1"
+  ]
+ },
+ "bacf6a75b18a": {
+  "chapter": "contracts",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cf1f62fddbf2": {
+  "chapter": "contracts",
+  "verdict": "builds",
+  "first": ""
+ },
+ "93bd639d503f": {
+  "chapter": "proofs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "ca12daab8cb2": {
+  "chapter": "contracts",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1505]: target <= 3000 on line 7 is not proven when this reaction ends",
+   "target can be anything from 0 to 4000, worked out on line 11."
+  ]
+ },
+ "d2444f40ada8": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8f178105107c": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8f078d7db3a6": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6d6ab0d028ec": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "a4fc59c5d0cf": {
+  "chapter": "control",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b772cb489c1d": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f8a420187c5a": {
+  "chapter": "cpu",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1517]: this reaction can end while interrupts are held back, and then no other one runs",
+   "Every reaction starts from an interrupt.",
+   "help: a line that lets them through belongs to every way out",
+   "    Arm::cpsie(core)",
+   "help: a program that should stop here for good says so",
+   "    Boot::halt(core)"
+  ]
+ },
+ "c0d2c7e31b47": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "4eb9aee64b33": {
+  "chapter": "cpu",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0421]: vectorized in the $ block of digest_of, but on line 2 one item needs a result of the item before it"
+  ]
+ },
+ "888fddc679e9": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "21acdf6a4447": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "ad4a1abaea76": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0c96ae8c895f": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "67283cbff48c": {
+  "chapter": "cpu",
+  "verdict": "builds",
+  "first": ""
+ },
+ "d6c1d63e27c9": {
+  "chapter": "cpu",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1401]: to_grey has kernel in its $ block, but ProcessMemory has no GPU"
+  ]
+ },
+ "8dfe6ebd4715": {
+  "chapter": "crypto",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7e953405011e": {
+  "chapter": "crypto",
+  "verdict": "builds",
+  "first": ""
+ },
+ "98b6ab30b2c7": {
+  "chapter": "crypto",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0510]: key is SigningKey, and Key goes here"
+  ]
+ },
+ "5c1378414a0d": {
+  "chapter": "crypto",
+  "verdict": "builds",
+  "first": ""
+ },
+ "fcf16941ed3f": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2e48d3befb0e": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "c0f2a72e4482": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "4cfef2055baa": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "d5b9cea0bc88": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "9207927dcb82": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Speed"
+  ]
+ },
+ "387c2adf5ba5": {
+  "chapter": "data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5d0b5c3bf416": {
+  "chapter": "dma",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5c2902609135": {
+  "chapter": "dma",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0d360e37942c": {
+  "chapter": "dma",
+  "verdict": "builds",
+  "first": ""
+ },
+ "41db6a88350b": {
+  "chapter": "dma",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2002fe382a19": {
+  "chapter": "index",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6b12a832b567": {
+  "chapter": "first-program",
+  "verdict": "builds",
+  "first": ""
+ },
+ "40f0840b4a74": {
+  "chapter": "first-program",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8849d5fac3c9": {
+  "chapter": "first-program",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0901]: usart.data is read before a wait on status.received or status.overrun",
+   "help: read_now gives 0 when the wait takes too long",
+   "    read_now(change usart: USART in On) = untrusted u8 {",
+   "        when wait usart.status.received within 1000 cycles {",
+   "            Done(_) -> usart.data",
+   "            Late -> 0",
+   "        }",
+   "    }"
+  ]
+ },
+ "7a8c63fccdba": {
+  "chapter": "functions",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6a3df58089ff": {
+  "chapter": "functions",
+  "verdict": "builds",
+  "first": ""
+ },
+ "72af70096947": {
+  "chapter": "functions",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0523]: total is passed as change and again as another argument",
+   "help: a name keeps the value that total has before the call",
+   "    earlier: u32 = total",
+   "    add_to(total, earlier)"
+  ]
+ },
+ "2d9161868b7c": {
+  "chapter": "functions",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3a62861f22f0": {
+  "chapter": "functions",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b1e5c12f25cc": {
+  "chapter": "journals",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2bb934af7eb0": {
+  "chapter": "journals",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Speed"
+  ]
+ },
+ "7a8303e65445": {
+  "chapter": "kernel",
+  "verdict": "builds",
+  "first": ""
+ },
+ "eb38664cf7ce": {
+  "chapter": "kernel",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1338035bc291": {
+  "chapter": "kernel-console",
+  "verdict": "builds",
+  "first": ""
+ },
+ "ba0a82828908": {
+  "chapter": "kernel-console",
+  "verdict": "builds",
+  "first": ""
+ },
+ "74fe7c20cc50": {
+  "chapter": "kernel-console",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0df70d01b5ba": {
+  "chapter": "kernel-console",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0d9340482fbc": {
+  "chapter": "kernel-disk",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3ddcf2d49b36": {
+  "chapter": "kernel-disk",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b4922223abcf": {
+  "chapter": "kernel-disk",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0a323cc86cd6": {
+  "chapter": "kernel-memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "15779e5212c3": {
+  "chapter": "kernel-memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "23314766085e": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "19c663dd882d": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "a634a74c49ee": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "be18c7107b3d": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b35c61833b75": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "81f2033dbb25": {
+  "chapter": "kernel-programs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8b2456bb37c5": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "074d2a258381": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "56eff40c218e": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "baa39ddf421b": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "fb2f019d0122": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "d22d3981b49c": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "42550f56f696": {
+  "chapter": "math",
+  "verdict": "builds",
+  "first": ""
+ },
+ "30b32a5728f5": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1556c914f78f": {
+  "chapter": "memory",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0701]: frame is still held when this path ends",
+   "help: Pool::give takes frame before the end",
+   "    Pool::give(frames, frame)"
+  ]
+ },
+ "d457ae4d02d7": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2032664c857a": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2d1da1e1987a": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "d5360cf84dbd": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "07e9c815db86": {
+  "chapter": "memory",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cd15ded9ef52": {
+  "chapter": "modules",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cce24898658a": {
+  "chapter": "modules",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Format::Hex"
+  ]
+ },
+ "fee2de5d7239": {
+  "chapter": "modules",
+  "verdict": "builds",
+  "first": ""
+ },
+ "95d32e223817": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1387ead8ce67": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "11debfad8533": {
+  "chapter": "motion",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0218]: Permission is linear, so only the module that declares it builds or changes one",
+   "help: the functions of its module Motor::Guard build and change it"
+  ]
+ },
+ "e9a9e65873e3": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "2412944dade5": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "72abfe21480c": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "847b2d905092": {
+  "chapter": "network",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b13971ddd057": {
+  "chapter": "network",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cb11224765d9": {
+  "chapter": "network",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f190085526b1": {
+  "chapter": "network",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f64f425e4cb9": {
+  "chapter": "network",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f208744a5417": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "309cdef77846": {
+  "chapter": "numbers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: first + second may not fit in u8",
+   "first + second can be anything from 0 to 510.",
+   "The result of add is a u8, which goes from 0 to 255.",
+   "For example, first = 255 and second = 255 give 510.",
+   "help: add stays a u8, and stops at 255",
+   "    first +| second",
+   "help: add gives a type with room for 510",
+   "    add(first: u8, second: u8) = u16"
+  ]
+ },
+ "4594a6cfc9e3": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "c71db4df6c0e": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "044eb521da67": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0f6c910ee979": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "309681b66280": {
+  "chapter": "numbers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0507]: count +% 200 wraps at 8 bits before it goes into u16",
+   "help: the wrap stays at 8 bits, and the result is a u16",
+   "    (count +% 200) as u16",
+   "help: nothing wraps, and every bit stays",
+   "    count + 200"
+  ]
+ },
+ "74103d3c2e6b": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7c42e92359b5": {
+  "chapter": "numbers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0502]: count may be zero, and nothing divides by zero",
+   "count can be anything from 0 to 65535, from its type u16.",
+   "help: share is 0 when count is 0",
+   "    share = when count > 0 {",
+   "        true -> 1000 / count",
+   "        false -> 0",
+   "    }"
+  ]
+ },
+ "2f00407c281a": {
+  "chapter": "numbers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cc47c832fab9": {
+  "chapter": "operators",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0505]: != and & are mixed without parentheses",
+   "help: & is worked out first",
+   "    (flags & 0x80) != 0",
+   "help: != is worked out first",
+   "    flags & (0x80 != 0)"
+  ]
+ },
+ "199834612d2f": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "96abc41b42d3": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "515ca160b062": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Packet",
+   "Frame"
+  ]
+ },
+ "87d072716517": {
+  "chapter": "outside-data",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1101]: table is indexed by slot, which is untrusted",
+   "help: slot is trusted from here on",
+   "    validate(slot)"
+  ]
+ },
+ "86319a8d4f11": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f074f767a57d": {
+  "chapter": "outside-data",
+  "verdict": "builds",
+  "first": ""
+ },
+ "36a1fd85130f": {
+  "chapter": "pins",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5badaf9e34c8": {
+  "chapter": "pins",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0413]: PWM::set_pulse(servo, 20ms, 21ms) breaks ? high <= period on line 70 of targets/Bare/pwm.ves"
+  ]
+ },
+ "814f7f2eeb37": {
+  "chapter": "pins",
+  "verdict": "builds",
+  "first": ""
+ },
+ "52a7d0ef1d99": {
+  "chapter": "pins",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: data was moved away by take, so its name has ended",
+   "data goes into drive on line 9, and that call keeps it.",
+   "help: the lines before line 9 can still use data"
+  ]
+ },
+ "8eba1bc3defb": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0213]: speed is fixed, so it can't be assigned",
+   "help: speed_up changes a copy of its own, and the speed of the caller stays",
+   "    speed_up(copy speed: u16) = u16",
+   "help: speed_up changes the speed of the caller",
+   "    speed_up(change speed: u16) = u16"
+  ]
+ },
+ "5cb7db9a8ee4": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f57017fa816b": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: low + ((high - low) / 2) may not fit in u32",
+   "low + ((high - low) / 2) can be anything from -2147483647 to 6442450942.",
+   "The result of middle is a u32, which goes from 0 to 4294967295.",
+   "help: middle stays a u32, and stops at 0 and at 4294967295",
+   "    low +| ((high - low) / 2)",
+   "help: middle gives a type with room for -2147483647 to 6442450942",
+   "    middle(low: u32, high: u32) = i64"
+  ]
+ },
+ "8a1157416bdd": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0501]: level + 10 may not fit in Percent",
+   "level + 10 can be anything from 10 to 110.",
+   "The result of brighter is a Percent, which goes from 0 to 100.",
+   "help: brighter stays a Percent, and stops at 100",
+   "    level +| 10",
+   "help: brighter gives a type with room for 110",
+   "    brighter(level: Percent) = u8"
+  ]
+ },
+ "e785bb99fcfe": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0302]: no row matches 200",
+   "help: one more row takes what is left",
+   "    200 -> 0"
+  ]
+ },
+ "bb8b5df1c7e6": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8af58dcf0fc4": {
+  "chapter": "practice",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5680a14fe0f5": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1503]: led takes what the reactor Heartbeat owns already",
+   "help: one reactor owns it, and the other sends it values through a port"
+  ]
+ },
+ "9ed033a7e268": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0110]: expected within and a number of cycles, found the end of the line"
+  ]
+ },
+ "b21f27f41917": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0901]: port.data is read before a wait on status.received or status.overrun",
+   "help: first_byte gives 0 when the wait takes too long",
+   "    first_byte(change port: USART in On) = u8 {",
+   "        when wait port.status.received within 1000 cycles {",
+   "            Done(_) -> validate(port.data)",
+   "            Late -> 0",
+   "        }",
+   "    }"
+  ]
+ },
+ "1b6e4a275dd5": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0610]: way / speed has the unit s, and what goes here has the unit m"
+  ]
+ },
+ "03fbe56b6c46": {
+  "chapter": "practice",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0510]: find(list, (one) -> one > 100) is Maybe<u8>, and u8 goes here",
+   "help: find_first gives 0 when find(list, (one) -> one > 100) is Nothing",
+   "    find_first(list: [u8; ..8]) = u8 {",
+   "        when find(list, (one) -> one > 100) {",
+   "            Some(value) -> value",
+   "            Nothing -> 0",
+   "        }",
+   "    }",
+   "help: find_first gives a Maybe<u8>",
+   "    find_first(list: [u8; ..8]) = Maybe<u8>"
+  ]
+ },
+ "de720a9e872a": {
+  "chapter": "program-analog",
+  "verdict": "builds",
+  "first": ""
+ },
+ "aac039bdd919": {
+  "chapter": "program-analog",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Sensors::Analog"
+  ]
+ },
+ "b8b4a49b096c": {
+  "chapter": "program-button",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8da5add81d0d": {
+  "chapter": "program-button",
+  "verdict": "builds",
+  "first": ""
+ },
+ "be2a6b4fdc14": {
+  "chapter": "program-button",
+  "verdict": "builds",
+  "first": ""
+ },
+ "73d8dafa97b7": {
+  "chapter": "program-console",
+  "verdict": "builds",
+  "first": ""
+ },
+ "23b8d6098b7e": {
+  "chapter": "program-hex",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b750ae434091": {
+  "chapter": "program-hex",
+  "verdict": "builds",
+  "first": ""
+ },
+ "dccd4b8cbea0": {
+  "chapter": "program-motor",
+  "verdict": "builds",
+  "first": ""
+ },
+ "fcd7290008b3": {
+  "chapter": "program-motor",
+  "verdict": "builds",
+  "first": ""
+ },
+ "56ca66612a97": {
+  "chapter": "program-motor",
+  "verdict": "builds",
+  "first": ""
+ },
+ "c2b8936e20bc": {
+  "chapter": "program-sensor",
+  "verdict": "builds",
+  "first": ""
+ },
+ "fe08ed335a7f": {
+  "chapter": "projects",
+  "verdict": "builds",
+  "first": ""
+ },
+ "c864be5c6866": {
+  "chapter": "proofs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "a5ed9435d906": {
+  "chapter": "proofs",
+  "verdict": "builds",
+  "first": ""
+ },
+ "0f72d030f875": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "145414f2cd2f": {
+  "chapter": "reactors",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V1503]: uart takes what the reactor Reader owns already",
+   "help: one reactor owns it, and the other sends it values through a port"
+  ]
+ },
+ "851394b758eb": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1ad3a0d434b5": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6638c3c5c8ec": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "c4a89bbfd75a": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3d24dc7a91c8": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7384a2319a4c": {
+  "chapter": "reactors",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8d8e17b7c08a": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "cb67ccf2b5ed": {
+  "chapter": "reading",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0306]: this pattern is not proven to match",
+   "help: a when has a row for the values that match, and a row _"
+  ]
+ },
+ "c6b3f37a5280": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "388f9990a4de": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f44ca3c7003b": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3b6a9081da8a": {
+  "chapter": "reading",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0301]: rows overlap, both match (20, 4034)",
+   "The other row is (20, 4034) on line 3.",
+   "help: a row of its own for each value, and the last row takes the rest"
+  ]
+ },
+ "af6c4447b49b": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1e8af9b513fe": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5e7c2716bc74": {
+  "chapter": "reading",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0506]: first + second has no type of its own, so it needs one written",
+   "first + second can be anything from 0 to 510.",
+   "help: total is a u16",
+   "    total: u16 = first + second"
+  ]
+ },
+ "98b8b8f79b7b": {
+  "chapter": "reading",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0215]: twice(4) gives u16, and nothing uses it",
+   "help: the call runs, and its result is dropped",
+   "    _ = twice(4)"
+  ]
+ },
+ "2b498efe3560": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "3f9a63842dc3": {
+  "chapter": "reading",
+  "verdict": "builds",
+  "first": ""
+ },
+ "82b562b18bd3": {
+  "chapter": "registers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "8a856493d978": {
+  "chapter": "registers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0902]: forget.overrun clears when 1 is written, so it is never read and written back"
+  ]
+ },
+ "50684eed4e3c": {
+  "chapter": "registers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0917]: status.update clears when 0 is written, so this leaves the flag as it is",
+   "help: this clears it",
+   "    status.update = false",
+   "help: on a chip where a 1 clears it, the layout says",
+   "    update: bool at bit 0 acknowledge "
+  ]
+ },
+ "2558191b33a6": {
+  "chapter": "registers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0909]: usart.control.enable is a register of a device that is only lent for reading here",
+   "help: turn_on changes the usart of the caller",
+   "    turn_on(change usart: USART) = none"
+  ]
+ },
+ "a5a75612c4dd": {
+  "chapter": "registers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "4e5d534ac75d": {
+  "chapter": "registers",
+  "verdict": "builds",
+  "first": ""
+ },
+ "027cb3ba89f2": {
+  "chapter": "registers",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0905]: start_usart needs USART in Off, and usart is in On",
+   "Off needs control.enable == false on line 72 of chips/STM32F405/stm32f405.ves."
+  ]
+ },
+ "8845102798ed": {
+  "chapter": "repetition",
+  "verdict": "builds",
+  "first": ""
+ },
+ "1c395ffea7e3": {
+  "chapter": "repetition",
+  "verdict": "builds",
+  "first": ""
+ },
+ "932c7330459c": {
+  "chapter": "repetition",
+  "verdict": "builds",
+  "first": ""
+ },
+ "9608cb19acf8": {
+  "chapter": "repetition",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f62cad507d32": {
+  "chapter": "repetition",
+  "verdict": "builds",
+  "first": ""
+ },
+ "05c4cf9ffa0a": {
+  "chapter": "start",
+  "verdict": "builds",
+  "first": ""
+ },
+ "29e37ef17f88": {
+  "chapter": "start",
+  "verdict": "builds",
+  "first": ""
+ },
+ "59a61785225f": {
+  "chapter": "start",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0110]: a period is a time, as 10ms"
+  ]
+ },
+ "80a229b3e19b": {
+  "chapter": "start",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0201]: togle is declared nowhere",
+   "help: the nearest name is toggle",
+   "    GPIO::toggle(led)"
+  ]
+ },
+ "e3bc9b4c2c24": {
+  "chapter": "tests",
+  "verdict": "builds",
+  "first": ""
+ },
+ "e74cfb456c82": {
+  "chapter": "tests",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Pressure"
+  ]
+ },
+ "42ba394a254a": {
+  "chapter": "translate",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0504]: i may be outside the list",
+   "i can be anything from 0 to 2147483646 after some rounds of the loop on line 4.",
+   "data has room for at most 4096.",
+   "help: total is 0 when i is outside data",
+   "    total = when i < length(data) {",
+   "        true -> total +% data[i]",
+   "        false -> 0",
+   "    }"
+  ]
+ },
+ "70cc953ab4bb": {
+  "chapter": "translate",
+  "verdict": "builds",
+  "first": ""
+ },
+ "20c4476ed353": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": ""
+ },
+ "33bc8762f7f7": {
+  "chapter": "types",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0412]: 5000 breaks the rule of Speed",
+   "too_fast is a Speed, which goes from 0 to 4000.",
+   "help: this is the nearest value that fits",
+   "    4000"
+  ]
+ },
+ "118c74c7fd97": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": "",
+  "needs": [
+   "Speed"
+  ]
+ },
+ "c67fd200593d": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": ""
+ },
+ "319e6559565f": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": ""
+ },
+ "62f3d76de4ce": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": ""
+ },
+ "f6c090c426d0": {
+  "chapter": "types",
+  "verdict": "builds",
+  "first": ""
+ },
+ "b2adf0cd8771": {
+  "chapter": "units",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6d758d59dd09": {
+  "chapter": "units",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0610]: cannot add fixed32 of rpm to fixed32 of volt"
+  ]
+ },
+ "9c73e9980a42": {
+  "chapter": "units",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0610]: east has no unit, and what goes here has the unit m per s",
+   "help: clamp, as and bits give a number a unit, or take it away"
+  ]
+ },
+ "fa7decfc951d": {
+  "chapter": "units",
+  "verdict": "builds",
+  "first": ""
+ },
+ "efa6a1215731": {
+  "chapter": "units",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0611]: the left side lies in the frame body, and the right side lies in the frame world",
+   "help: Transform::turn takes a Transform and pitch + heading, and gives the same vector in another frame"
+  ]
+ },
+ "f75ffba3adb3": {
+  "chapter": "units",
+  "verdict": "builds",
+  "first": ""
+ },
+ "27793a0409bf": {
+  "chapter": "units",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5a7f3e1c3d64": {
+  "chapter": "units",
+  "verdict": "builds",
+  "first": ""
+ },
+ "db578a86ab2f": {
+  "chapter": "values",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5c0b86294af4": {
+  "chapter": "values",
+  "verdict": "builds",
+  "first": ""
+ },
+ "7c98c79f74cd": {
+  "chapter": "values",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0213]: level is fixed, so it can't be assigned",
+   "help: halve changes a copy of its own, and the level of the caller stays",
+   "    halve(copy level: u16) = u16",
+   "help: halve changes the level of the caller",
+   "    halve(change level: u16) = u16"
+  ]
+ },
+ "c9886a3b2a99": {
+  "chapter": "values",
+  "verdict": "builds",
+  "first": ""
+ },
+ "6c3479859ebb": {
+  "chapter": "values",
+  "verdict": "builds",
+  "first": ""
+ }
+}

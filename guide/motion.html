@@ -20,13 +20,15 @@
 <a href="../ecosystem.html">Ecosystem</a>
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../sponsor.html">Sponsor</a></nav>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
 <ol id="side-found"></ol>
 <details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
 <ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
 <li><a href="start.html">The first ten minutes</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
@@ -61,7 +63,7 @@
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
 <li><a href="motion.html" aria-current="page">Drones, motors and rockets</a>
-<ul><li><a href="#a-spirit-level">A spirit level</a></li><li><a href="#a-motor-needs-a-permission">A motor needs a permission</a></li><li><a href="#a-stepper-motor">A stepper motor</a></li><li><a href="#why-a-drone-stands-still">Why a drone stands still</a></li><li><a href="#when-a-parachute-opens">When a parachute opens</a></li></ul></li>
+<ul><li><a href="#a-spirit-level">A spirit level</a></li><li><a href="#a-compass">A compass</a></li><li><a href="#a-motor-needs-a-permission">A motor needs a permission</a></li><li><a href="#a-wheel-that-holds-its-speed">A wheel that holds its speed</a></li><li><a href="#a-stepper-motor">A stepper motor</a></li><li><a href="#two-motors-on-a-straight-line">Two motors on a straight line</a></li><li><a href="#why-a-drone-stands-still">Why a drone stands still</a></li><li><a href="#when-a-parachute-opens">When a parachute opens</a></li></ul></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -81,6 +84,17 @@
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -119,7 +133,7 @@
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Motor</code></td>
-<td data-in="What it does">Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller, and moves a stepper motor from place to place.</td>
+<td data-in="What it does">Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also holds the speed of a geared motor, speaks DShot to a speed controller, and moves stepper motors.</td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Lidar</code></td>
@@ -127,7 +141,7 @@
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Sensor</code></td>
-<td data-in="What it does">Reads the MPU-6050, ICM-42688-P, BMP388, MS5611 and AS5047P.</td>
+<td data-in="What it does">Reads the MPU-6050, ICM-42688-P and LIS3DH for motion, the BMP280, BMP388 and MS5611 for air pressure, the AS5047P for the angle of a shaft, and the QMC5883 for a compass. It also counts the steps of an encoder.</td>
 </tr>
 <tr>
 <td data-in="Module"><code class="s">Rocket</code></td>
@@ -176,6 +190,112 @@
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 36 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">Placing::flat</code> says how the sensor sits in the machine. For another way, name the two printed axes that point to the front and to the ground. The build stops if both are the same.</p>
 <p>A broken wire gives <code class="s">Nothing</code>, and never a machine that lies still. <code class="s">sensor.trouble</code> says why no measurement comes.</p>
+<h2 id="a-compass"><a href="#a-compass">A compass</a></h2>
+<p>An MPU-6050 and a GY-271 board on GP4 and GP5 find north, also while they lean. The first sensor tells where down is, and the second one measures the magnetic field.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Flight</span><span class="op">::</span><span class="type">Motion</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Compass</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Compass</span><span class="op">::</span><span class="type">Correction</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Compass</span><span class="op">::</span><span class="type">Learning</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Field</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">MPU6050</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">OverI2C</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Placing</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">QMC5883</span>
+</span><span class="ln">
+</span><span class="ln">sensor_bus<span class="op">:</span> <span class="type">I2C</span> <span class="op">=</span> i2c0 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> gp4<span class="op">,</span> gp5
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> bus<span class="op">:</span> <span class="type">I2C</span> <span class="op">=</span> sensor_bus
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> weight<span class="op">:</span> <span class="type">MPU6050</span><span class="op">::</span><span class="type">Sensor</span> <span class="op">=</span> <span class="type">MPU6050</span><span class="op">::</span><span class="fn">make_sensor</span><span class="op">(</span><span class="type">Placing</span><span class="op">::</span>flat<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> compass<span class="op">:</span> <span class="type">QMC5883</span><span class="op">::</span><span class="type">Sensor</span> <span class="op">=</span> <span class="type">QMC5883</span><span class="op">::</span><span class="fn">make_sensor</span><span class="op">(</span><span class="type">Placing</span><span class="op">::</span>flat<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> down<span class="op">:</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Motion</span><span class="op">::</span><span class="type">Down</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> learning<span class="op">:</span> <span class="type">Learning</span><span class="op">::</span><span class="type">Learning</span> <span class="op">=</span> <span class="type">Learning</span><span class="op">::</span><span class="fn">make_learning</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> correction<span class="op">:</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Correction</span><span class="op">::</span><span class="type">Correction</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> view<span class="op">:</span> <span class="type">Compass</span><span class="op">::</span><span class="type">View</span> <span class="op">=</span> <span class="type">Unclear</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        bus <span class="op">=</span> <span class="type">I2C</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>bus<span class="op">,</span> clock<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">5ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="fn">ask_weight</span><span class="op">(</span>bus<span class="op">,</span> weight<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>motion<span class="op">)</span> <span class="op">-&gt;</span> down <span class="op">=</span> <span class="type">Compass</span><span class="op">::</span><span class="fn">find_down</span><span class="op">(</span>motion<span class="op">.</span>push<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span><span class="fn">ask_compass</span><span class="op">(</span>bus<span class="op">,</span> compass<span class="op">,</span> now<span class="op">)</span><span class="op">,</span> down<span class="op">,</span> correction<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Some</span><span class="op">(</span>field<span class="op">)</span><span class="op">,</span> <span class="type">Some</span><span class="op">(</span>ground<span class="op">)</span><span class="op">,</span> <span class="type">Some</span><span class="op">(</span>known<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                view <span class="op">=</span> <span class="type">Compass</span><span class="op">::</span><span class="fn">find_heading</span><span class="op">(</span>known<span class="op">,</span> field<span class="op">,</span> ground<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Some</span><span class="op">(</span>field<span class="op">)</span><span class="op">,</span> <span class="type">Some</span><span class="op">(</span>ground<span class="op">)</span><span class="op">,</span> <span class="type">Nothing</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                correction <span class="op">=</span> <span class="fn">learn</span><span class="op">(</span>learning<span class="op">,</span> field<span class="op">,</span> ground<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1s</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="op">(</span>correction<span class="op">,</span> view<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Nothing</span><span class="op">,</span> _<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"turn the board around in all directions"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Some</span><span class="op">(</span>_<span class="op">)</span><span class="op">,</span> <span class="type">Toward</span><span class="op">(</span>heading<span class="op">)</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                degrees <span class="op">=</span> heading <span class="kw">as</span> <span class="type">u16</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{degrees}</span><span class="str"> degrees"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Some</span><span class="op">(</span>_<span class="op">)</span><span class="op">,</span> <span class="type">Disturbed</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"iron or a magnet is near"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">(</span><span class="type">Some</span><span class="op">(</span>_<span class="op">)</span><span class="op">,</span> <span class="type">Unclear</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">warn</span><span class="op">(</span><span class="str">"the board points up or down"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">ask_weight</span><span class="op">(</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> bus<span class="op">:</span> <span class="type">I2C</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> weight<span class="op">:</span> <span class="type">MPU6050</span><span class="op">::</span><span class="type">Sensor</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Motion</span><span class="op">::</span><span class="type">Motion</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    order <span class="op">=</span> <span class="type">MPU6050</span><span class="op">::</span><span class="fn">find_order</span><span class="op">(</span>weight<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="type">MPU6050</span><span class="op">::</span><span class="fn">hear</span><span class="op">(</span>weight<span class="op">,</span> <span class="type">OverI2C</span><span class="op">::</span><span class="fn">obey</span><span class="op">(</span>bus<span class="op">,</span> <span class="type">MPU6050</span><span class="op">::</span>usual_address<span class="op">,</span> order<span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">ask_compass</span><span class="op">(</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> bus<span class="op">:</span> <span class="type">I2C</span> <span class="kw">in</span> <span class="type">On</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> compass<span class="op">:</span> <span class="type">QMC5883</span><span class="op">::</span><span class="type">Sensor</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    now<span class="op">:</span> <span class="type">u32</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Field</span><span class="op">::</span><span class="type">Field</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    order <span class="op">=</span> <span class="type">QMC5883</span><span class="op">::</span><span class="fn">find_order</span><span class="op">(</span>compass<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="type">QMC5883</span><span class="op">::</span><span class="fn">hear</span><span class="op">(</span>compass<span class="op">,</span> <span class="type">OverI2C</span><span class="op">::</span><span class="fn">obey</span><span class="op">(</span>bus<span class="op">,</span> <span class="type">QMC5883</span><span class="op">::</span><span class="fn">find_address</span><span class="op">(</span>compass<span class="op">)</span><span class="op">,</span> order<span class="op">)</span><span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">learn</span><span class="op">(</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">change</span> learning<span class="op">:</span> <span class="type">Learning</span><span class="op">::</span><span class="type">Learning</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    field<span class="op">:</span> <span class="type">Field</span><span class="op">::</span><span class="type">Field</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    down<span class="op">:</span> <span class="type">Motion</span><span class="op">::</span><span class="type">Down</span><span class="op">,</span>
+</span><span class="ln"><span class="op">)</span> <span class="op">=</span> <span class="type">Maybe</span><span class="op">&lt;</span><span class="type">Correction</span><span class="op">::</span><span class="type">Correction</span><span class="op">&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> <span class="type">Learning</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>learning<span class="op">,</span> field<span class="op">,</span> down<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Learned</span><span class="op">(</span>found<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">Some</span><span class="op">(</span>found<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">WrongPlacing</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"the X arrows of the two sensors differ"</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">-&gt;</span> <span class="type">Nothing</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 95 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>Lay both sensors flat, with their X arrows pointing the same way. Every machine has iron in it that turns the needle, so the program learns that first. Point each side of the board to the ground in turn, and turn it around slowly there. That takes two or three minutes. Then it prints where the front points:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">turn the board around in all directions
+</span><span class="ln">0 degrees
+</span><span class="ln">90 degrees
+</span><span class="ln">225 degrees
+</span></code></pre></figure>
+<p><code class="s">find_heading</code> gives <code class="s">Disturbed</code> when the field is stronger, weaker or steeper than that of the Earth. A magnet that changes only the direction goes unnoticed. The degrees count from magnetic north, and <code>Compass::find_true_heading</code> turns them into those of a map.</p>
+<p><code class="s">Correction::pack</code> makes ten numbers of the lesson, which a <a href="journals.html">journal</a> can keep. A cart or a boat that nobody can lift learns in one turn on flat ground, with <code class="s">Compass::GroundLearning</code>.</p>
 <h2 id="a-motor-needs-a-permission"><a href="#a-motor-needs-a-permission">A motor needs a permission</a></h2>
 <p><code class="s">Motor::Guard</code> looks at the current, the supply and the encoder before each step. When all is well it gives a permission, and <code class="s">Bridge::find_shares</code> uses it up. No program can make one itself:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Bridge</span>
@@ -187,6 +307,87 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0218">V0218</a>]: Permission is linear, so only the module that declares it builds or changes one</span><span class="tl">help: the functions of its module Motor::Guard build and change it</span></code></pre></div></figure>
 <p>After a fault the motor stays off until somebody has switched it off once. <code class="s">drive.reason</code> says what was wrong.</p>
+<h2 id="a-wheel-that-holds-its-speed"><a href="#a-wheel-that-holds-its-speed">A wheel that holds its speed</a></h2>
+<p>A geared motor with an encoder turns at 1,500 steps a second here, whatever the load. The encoder is on GP10 and GP11, and a motor driver such as the DRV8833 takes the pulses of GP2 and GP3.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Geared</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Encoder</span>
+</span><span class="ln">
+</span><span class="ln">encoder_a<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp10 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">input</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> a_moved <span class="claim">both</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">encoder_b<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp11 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">input</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> b_moved <span class="claim">both</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">wheel_pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> gp2<span class="op">,</span> gp3
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">pace<span class="op">:</span> <span class="type">PWM</span><span class="op">::</span><span class="type">Period</span> <span class="op">=</span> <span class="num">50us</span>
+</span><span class="ln">
+</span><span class="ln">wheel_kind<span class="op">:</span> <span class="type">Geared</span><span class="op">::</span><span class="type">Kind</span> <span class="op">=</span> <span class="type">Geared</span><span class="op">::</span><span class="type">Kind</span> <span class="op">{</span> top_speed <span class="op">=</span> <span class="num">3000.0</span><span class="op">,</span> lag <span class="op">=</span> <span class="num">0.1</span><span class="op">,</span> play <span class="op">=</span> <span class="num">4</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Wheel</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> pwm<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> wheel_pwm
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> first<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> encoder_a
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> second<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> encoder_b
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> encoder<span class="op">:</span> <span class="type">Encoder</span><span class="op">::</span><span class="type">Encoder</span> <span class="op">=</span> <span class="type">Encoder</span><span class="op">::</span><span class="fn">make_encoder</span><span class="op">(</span><span class="kw">false</span><span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> motor<span class="op">:</span> <span class="type">Geared</span><span class="op">::</span><span class="type">Motor</span> <span class="op">=</span> <span class="type">Geared</span><span class="op">::</span><span class="fn">make_motor</span><span class="op">(</span>wheel_kind<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> is_on<span class="op">:</span> <span class="type">bool</span> <span class="op">=</span> <span class="kw">true</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">PWM</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>pwm<span class="op">,</span> pace<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        encoder <span class="op">=</span> <span class="type">Encoder</span><span class="op">::</span><span class="fn">make_encoder</span><span class="op">(</span><span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>first<span class="op">)</span><span class="op">,</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>second<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> a_moved <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Encoder</span><span class="op">::</span><span class="fn">note</span><span class="op">(</span>encoder<span class="op">,</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>first<span class="op">)</span><span class="op">,</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>second<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">interrupt</span> b_moved <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Encoder</span><span class="op">::</span><span class="fn">note</span><span class="op">(</span>encoder<span class="op">,</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>first<span class="op">)</span><span class="op">,</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>second<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">10ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        _ <span class="op">=</span> <span class="type">Geared</span><span class="op">::</span><span class="fn">look</span><span class="op">(</span>motor<span class="op">,</span> encoder<span class="op">.</span>count<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> is_on <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="fn">turn</span><span class="op">(</span>pwm<span class="op">,</span> <span class="type">Geared</span><span class="op">::</span><span class="fn">hold</span><span class="op">(</span>motor<span class="op">,</span> <span class="num">1500.0</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">ret</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Geared</span><span class="op">::</span><span class="fn">find_fault</span><span class="op">(</span>motor<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>fault<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                <span class="fn">turn</span><span class="op">(</span>pwm<span class="op">,</span> <span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                is_on <span class="op">=</span> <span class="kw">false</span>
+</span><span class="ln" style="--in: 16">                <span class="fn">tell</span><span class="op">(</span>fault<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Nothing</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Pulse</span><span class="op">:</span> <span class="type">u32</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">50_000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">turn</span><span class="op">(</span><span class="kw">change</span> pwm<span class="op">:</span> <span class="type">PWM</span><span class="op">,</span> power<span class="op">:</span> <span class="type">Geared</span><span class="op">::</span><span class="type">Power</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    whole<span class="op">:</span> <span class="type">i32</span> <span class="op">=</span> power
+</span><span class="ln" style="--in: 4">    forward<span class="op">:</span> <span class="type">Pulse</span> <span class="op">=</span> <span class="fn">max</span><span class="op">(</span><span class="op">[</span>whole<span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="num">50</span>
+</span><span class="ln" style="--in: 4">    backward<span class="op">:</span> <span class="type">Pulse</span> <span class="op">=</span> <span class="fn">max</span><span class="op">(</span><span class="op">[</span><span class="num">0</span> <span class="op">-</span> whole<span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">)</span> <span class="op">*</span> <span class="num">50</span>
+</span><span class="ln" style="--in: 4">    <span class="type">PWM</span><span class="op">::</span><span class="fn">set_both_pulses</span><span class="op">(</span>pwm<span class="op">,</span> pace<span class="op">,</span> forward<span class="op">,</span> backward<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">tell</span><span class="op">(</span>fault<span class="op">:</span> <span class="type">Geared</span><span class="op">::</span><span class="type">Fault</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> fault <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Held</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"something holds the wheel"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Backward</span> <span class="op">-&gt;</span> <span class="type">Log</span><span class="op">::</span><span class="fn">error</span><span class="op">(</span><span class="str">"two wires of the motor or the encoder are crossed"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 76 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">wheel_kind</code> describes the motor: steps a second at full power, seconds until it’s near its speed, and how many steps it can tremble while something holds it. Rough numbers are enough.</p>
+<p><code class="s">Geared::find_fault</code> names two faults. <code class="s">Held</code> means that the wheel stands with much power on it for 0.3 seconds. <code class="s">Backward</code> means that the encoder counts against the power, so two wires are crossed. The program takes the power away and says which one it was.</p>
 <h2 id="a-stepper-motor"><a href="#a-stepper-motor">A stepper motor</a></h2>
 <p>A stepper motor loses steps when they come unevenly. <code class="s">Ramp</code> works out the pause before each step, so the motor speeds up and slows down gently.</p>
 <p>This turns a shaft once every 4 seconds. The driver, such as an A4988, a DRV8825 or a TMC2209, makes 3,200 steps of a turn:</p>
@@ -230,6 +431,74 @@
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 37 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">make_stepper(1600, 3200)</code> allows 1,600 steps a second and adds 3,200 to the speed in each second. A turn takes 2.5 seconds that way.</p>
 <p>A stepper motor can’t tell when something holds it. <code class="s">Motor::Home</code> finds a switch at the end of the way, and <code class="s">Ramp::go_to</code> does nothing before that. A second search says how many steps were lost.</p>
+<h2 id="two-motors-on-a-straight-line"><a href="#two-motors-on-a-straight-line">Two motors on a straight line</a></h2>
+<p>The axes of a plotter or a mill have to begin and arrive together, or the line gets a bend. <code class="s">Motor::Line</code> moves any number of stepper motors that way. This one draws a triangle:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Line</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Ramp</span>
+</span><span class="ln">
+</span><span class="ln">step_x<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp2 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">direction_x<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp3 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">step_y<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp4 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">direction_y<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp5 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">output</span> low
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">corners<span class="op">:</span> <span class="op">[</span><span class="op">[</span><span class="type">Ramp</span><span class="op">::</span><span class="type">Place</span><span class="op">;</span> <span class="num">2</span><span class="op">]</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="op">[</span><span class="num">3200</span><span class="op">,</span> <span class="num">1200</span><span class="op">]</span><span class="op">,</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">2400</span><span class="op">]</span><span class="op">,</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln">home<span class="op">:</span> <span class="op">[</span><span class="type">Ramp</span><span class="op">::</span><span class="type">Place</span><span class="op">;</span> <span class="num">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">[</span><span class="num">0</span><span class="op">,</span> <span class="num">0</span><span class="op">]</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Next</span><span class="op">:</span> <span class="type">usize</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">3</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Plotter</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> x_step<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> step_x
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> x_direction<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> direction_x
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> y_step<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> step_y
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> y_direction<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> direction_y
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> line<span class="op">:</span> <span class="type">Line</span><span class="op">::</span><span class="type">Line</span><span class="op">&lt;</span><span class="num">2</span><span class="op">&gt;</span> <span class="op">=</span> <span class="type">Line</span><span class="op">::</span><span class="fn">make_line</span><span class="op">(</span><span class="num">1600</span><span class="op">,</span> <span class="num">3200</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> next<span class="op">:</span> <span class="type">Next</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Line</span><span class="op">::</span><span class="fn">stand_at</span><span class="op">(</span>line<span class="op">,</span> home<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">50us</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="op">[</span>x<span class="op">,</span> y<span class="op">]</span> <span class="op">=</span> <span class="type">Line</span><span class="op">::</span><span class="fn">update</span><span class="op">(</span>line<span class="op">,</span> <span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>x_direction<span class="op">,</span> x<span class="op">.</span>forward<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>y_direction<span class="op">,</span> y<span class="op">.</span>forward<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>x_step<span class="op">,</span> x<span class="op">.</span>step<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">set_level</span><span class="op">(</span>y_step<span class="op">,</span> y<span class="op">.</span>step<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">drop</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">100ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Line</span><span class="op">::</span><span class="fn">is_resting</span><span class="op">(</span>line<span class="op">)</span> <span class="kw">and</span> next <span class="op">&lt;</span> <span class="num">3</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">true</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                _ <span class="op">=</span> <span class="type">Line</span><span class="op">::</span><span class="fn">go_to</span><span class="op">(</span>line<span class="op">,</span> corners<span class="op">[</span>next<span class="op">]</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                next <span class="op">=</span> next <span class="op">+</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="kw">false</span> <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">set_level</span><span class="op">(</span><span class="kw">change</span> pin<span class="op">:</span> <span class="type">Pin</span><span class="op">,</span> is_high<span class="op">:</span> <span class="type">bool</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">when</span> is_high <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">true</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>pin<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">false</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>pin<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 64 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>The motor with the longest way sets the pace, and each step of the others falls where the line is nearest to it. <code class="s">go_to</code> answers <code class="s">IsMoving</code> while the motors are on their way, and <code class="s">IsUnknown</code> when nobody has said where they stand.</p>
 <h2 id="why-a-drone-stands-still"><a href="#why-a-drone-stands-still">Why a drone stands still</a></h2>
 <p>The propellers turn once the switch was off and then on, with the throttle down, and with a sensor that answers from a machine that lies level. <code class="s">flight.reason</code> says what’s missing:</p>
 <div class="scroll"><table>
@@ -281,13 +550,13 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 
@@ -304,6 +573,7 @@
 <a href="../math.html">Math results</a></nav>
 <nav aria-label="Developers"><p>Developers</p>
 
+<a href="../guide/install.html">Install</a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>

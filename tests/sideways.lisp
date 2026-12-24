@@ -2,9 +2,9 @@
 
 (defpackage #:ves-website/tests/sideways
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select-all)
-  (:import-from #:ves-website/tests/page #:*phone* #:check-pages #:make-size)
-  (:import-from #:ves-website/tests/site-pages #:*all-pages* #:*main-pages*)
+  (:import-from #:ves-website/builder/browser/browser-forms #:select-all)
+  (:import-from #:ves-website/tests/browser/page #:*phone* #:check-pages #:make-size)
+  (:import-from #:ves-website/tests/browser/site-pages #:*all-pages* #:*main-pages*)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/sideways)

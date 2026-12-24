@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Adding a program of your own to the editor, and seeing where a program spends its time.">
+<meta property="og:title" content="Plugins and profiles, Ves guide">
+<meta property="og:description" content="Adding a program of your own to the editor, and seeing where a program spends its time.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Plugins and profiles, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details open><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html" aria-current="page">Plugins and profiles</a>
+<ul><li><a href="#plugins">Plugins</a></li><li><a href="#a-profile">A profile</a></li></ul></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Plugins and profiles</h1>
+<p class="about">Adding a program of your own to the editor, and seeing where a program spends its time.</p>
+<h2 id="plugins"><a href="#plugins">Plugins</a></h2>
+<p>A plugin is a folder with a file <code class="s">plugin.json</code> and a program in any language. <a href="editor-write-plugin.html">Write a plugin</a> has a complete one to copy, every field of <code class="s">plugin.json</code> and every message.</p>
+<p>Put the folder of a plugin here:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">~/.config/editor/plugins
+</span></code></pre></figure>
+<p>“Show plugins” in the command list opens the pane that lists them, and “Reload plugins” there finds a folder that you add while the editor is open. The editor asks before a plugin runs for the first time.</p>
+<p>A plugin has the rights of your account. It can read, change and delete your files and use the network, so read it before you allow it. The editor asks again when <code class="s">plugin.json</code> changes, or a file that its <code class="s">program</code> names. It doesn’t ask when another file of the plugin changes.</p>
+<h2 id="a-profile"><a href="#a-profile">A profile</a></h2>
+<p>A profile is a record of where a program spent its time. “Open profile” in the command list reads three kinds:</p>
+<ul>
+<li>What <code class="s">perf script</code> prints.</li>
+<li>One stack on each line, such as <code class="s">main;work;read 12</code>.</li>
+<li>What <code>valgrind <span class="s">--tool</span>=callgrind</code> writes.</li>
+</ul>
+<p>On many computers <code class="s">perf</code> needs admin rights, and valgrind doesn’t:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">valgrind --tool=callgrind --callgrind-out-file=callgrind.out ./program
+</span></code></pre></figure>
+<p>The pane lists the functions by time beside a flame graph, and each line of the code has its share. A file from callgrind has the cost of each function and each call, without whole stacks. So the flame graph splits the cost of a function among its callers in proportion.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="editor.html"><span>Previous</span>The Ves editor</a>
+<a class="next" href="editor-write-plugin.html"><span>Next</span>Write a plugin</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

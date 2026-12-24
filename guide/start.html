@@ -20,13 +20,15 @@
 <a href="../ecosystem.html">Ecosystem</a>
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../sponsor.html">Sponsor</a></nav>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
 <ol id="side-found"></ol>
 <details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details open><summary>Start</summary>
 <ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
 <li><a href="start.html" aria-current="page">The first ten minutes</a>
 <ul><li><a href="#make-a-project">Make a project</a></li><li><a href="#add-a-line">Add a line</a></li><li><a href="#run-it">Run it</a></li><li><a href="#change-it">Change it</a></li><li><a href="#get-it-wrong">Get it wrong</a></li><li><a href="#if-it-doesn-t-go-through">If it doesn’t go through</a></li><li><a href="#with-no-board">With no board</a></li><li><a href="#in-the-editor">In the editor</a></li><li><a href="#next">Next</a></li></ul></li>
 <li><a href="reading.html">Reading Ves</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -81,6 +84,17 @@
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -99,8 +113,8 @@
 </aside>
 <main id="main"><h1>The first ten minutes</h1>
 <p class="about">From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.</p>
-<p>You need a Linux PC, a Pico 2 and a USB cable. Ves doesn’t run on Windows or a Mac. There’s no release of Ves yet, so today this page shows how it goes. We followed it word for word with a simulated Pico 2. No physical board has seen it yet.</p>
-<p>For the first Pico, write <code class="s">Pico</code> in place of <code class="s">Pico2</code>, and <code class="s">ves put . listen</code> in place of <code class="s">ves run</code>. Its drive is called RPI-RP2. <a href="boards.html#the-first-raspberry-pi-pico">Chips and boards</a> says what else differs.</p>
+<p>You need a Linux PC with <a href="install.html">Ves on it</a>, a Pico 2 and a USB cable. Ves doesn’t run on Windows or a Mac. We followed this page word for word with a simulated Pico 2. No physical board has seen it yet.</p>
+<p>For the first Pico, write <code class="s">Pico</code> in place of <code class="s">Pico2</code>. Its drive is called RPI-RP2. <a href="boards.html#the-first-raspberry-pi-pico">Chips and boards</a> says what else differs.</p>
 <h2 id="make-a-project"><a href="#make-a-project">Make a project</a></h2>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">blinky</span> <span class="arg">Pico2</span>
 </span><span class="ln">cd blinky
@@ -203,20 +217,20 @@
 <figure class="code output"><pre tabindex="0"><code><span class="ln">Hello from Ves.
 </span></code></pre></figure>
 <h2 id="in-the-editor"><a href="#in-the-editor">In the editor</a></h2>
-<p>The Ves editor does the same with one key. Make a project on the start screen, type, and press F5. It asks for the button the first time, and what the board prints stands below your code. The editor isn’t out yet either.</p>
+<p><a href="editor.html">The Ves editor</a> does the same with one key. Make a project on the start page, type, and press F5. It asks for the button the first time, and what the board prints stands below your code.</p>
 <h2 id="next"><a href="#next">Next</a></h2>
-<p><a href="reading.html">Reading Ves</a> explains the signs. <a href="first-program.html">A first program</a> goes through a program line by line and then talks to a serial port. <a href="best.html">Best features</a> has what the build finds for you.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="index.html"><span>Previous</span>Introduction</a>
+<p><a href="reading.html">Reading Ves</a> explains the signs. <a href="first-program.html">A first program</a> goes through a program line by line and then talks to a serial port. <a href="best.html">Best features</a> has what the build finds for you.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="install.html"><span>Previous</span>Install Ves</a>
 <a class="next" href="reading.html"><span>Next</span>Reading Ves</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 
@@ -233,6 +247,7 @@
 <a href="../math.html">Math results</a></nav>
 <nav aria-label="Developers"><p>Developers</p>
 
+<a href="../guide/install.html">Install</a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>

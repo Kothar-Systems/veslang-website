@@ -1,0 +1,11 @@
+flash: Region = Region { start = 0x0200_0000, size = 4MiB }
+sram: Region = Region { start = 0x0240_0000, size = 16MiB }
+hole: Region = Region { start = 0, size = 4KiB }
+
+build: Project = Project {
+    entry = "src/main.ves",
+    board = QemuPC,
+    regions = [flash, sram, hole],
+    proof = Errors,
+    faults = Restart { limit = 10, within = 1s, then = Exit },
+}

@@ -3,12 +3,13 @@
 (defpackage #:ves-website/tools/reports
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:all-matches-as-strings #:register-groups-bind)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/matches #:find-matches #:found-groups)
-  (:import-from #:ves-website/builder/programs #:read-program)
-  (:import-from #:ves-website/builder/texts #:holds #:replace-text #:split-lines)
-  (:import-from #:ves-website/tools/commands #:run-or-stop #:with-work-folder)
-  (:import-from #:ves-website/tools/ves-projects #:find-compiler #:write-project)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/matches #:find-matches #:found-groups)
+  (:import-from #:ves-website/builder/common/texts #:holds #:replace-text #:split-lines)
+  (:import-from #:ves-website/builder/guide/sources #:locate-chapter)
+  (:import-from #:ves-website/builder/listings/programs #:read-program)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop #:with-work-folder)
+  (:import-from #:ves-website/tools/running/ves-projects #:find-compiler #:write-project)
   (:export #:main))
 
 (in-package #:ves-website/tools/reports)
@@ -17,7 +18,7 @@
   "(?m)^ +(\\d+) +(\\d+)  \\w+ +(\\d+|unknown)(?:  (proven|untested))? +(\\S.*)$")
 
 (defun read-chapter (name)
-  (read-text (locate "guide/" name ".md")))
+  (read-text (locate-chapter name)))
 
 (defun read-blinky ()
   "The listing of the guide with a deadline that it can keep."

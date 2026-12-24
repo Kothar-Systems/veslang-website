@@ -1,0 +1,76 @@
+use Motor::Geared
+use Sensor::Encoder
+
+encoder_a: Pin = gp10 $ {
+    input
+    interrupt a_moved both
+}
+
+encoder_b: Pin = gp11 $ {
+    input
+    interrupt b_moved both
+}
+
+wheel_pwm: PWM = pwm1 $ {
+    pins gp2, gp3
+}
+
+pace: PWM::Period = 50us
+
+wheel_kind: Geared::Kind = Geared::Kind { top_speed = 3000.0, lag = 0.1, play = 4 }
+
+reactor Wheel {
+    owns pwm: PWM = wheel_pwm
+    owns first: Pin = encoder_a
+    owns second: Pin = encoder_b
+    var encoder: Encoder::Encoder = Encoder::make_encoder(false, false)
+    var motor: Geared::Motor = Geared::make_motor(wheel_kind)
+    var is_on: bool = true
+
+    on start {
+        PWM::start(pwm, pace)
+        encoder = Encoder::make_encoder(GPIO::read(first), GPIO::read(second))
+    }
+
+    on interrupt a_moved {
+        Encoder::note(encoder, GPIO::read(first), GPIO::read(second))
+    }
+
+    on interrupt b_moved {
+        Encoder::note(encoder, GPIO::read(first), GPIO::read(second))
+    }
+
+    on every 10ms {
+        _ = Geared::look(motor, encoder.count)
+
+        when is_on {
+            true -> turn(pwm, Geared::hold(motor, 1500.0))
+            false -> ret
+        }
+
+        when Geared::find_fault(motor) {
+            Some(fault) -> {
+                turn(pwm, 0)
+                is_on = false
+                tell(fault)
+            }
+            Nothing -> none
+        }
+    }
+}
+
+type Pulse: u32 ? 0..50_000
+
+turn(change pwm: PWM, power: Geared::Power) = none {
+    whole: i32 = power
+    forward: Pulse = max([whole, 0]) * 50
+    backward: Pulse = max([0 - whole, 0]) * 50
+    PWM::set_both_pulses(pwm, pace, forward, backward)
+}
+
+tell(fault: Geared::Fault) = none {
+    when fault {
+        Held -> Log::error("something holds the wheel")
+        Backward -> Log::error("two wires of the motor or the encoder are crossed")
+    }
+}

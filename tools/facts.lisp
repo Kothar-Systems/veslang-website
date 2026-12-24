@@ -1,15 +1,16 @@
-;;;; Tries the sentences in guide/facts, or only those of the chapters that the words name.
+;;;; Tries the sentences in tools/facts, or only those of the chapters that the words name.
 
 (defpackage #:ves-website/tools/facts
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:register-groups-bind)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/texts
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/texts
                 #:cut-start #:holds #:join-texts #:replace-text #:split-at-first #:split-lines
                 #:starts-with)
-  (:import-from #:ves-website/tools/commands #:with-work-folder)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
-  (:import-from #:ves-website/tools/ves-projects
+  (:import-from #:ves-website/builder/guide/sources #:locate-chapter)
+  (:import-from #:ves-website/tools/running/commands #:with-work-folder)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
+  (:import-from #:ves-website/tools/running/ves-projects
                 #:*board-build* #:*linux-build* #:build-error-code #:build-error-line
                 #:build-error-text #:build-listings #:build-project #:read-sample #:run-project
                 #:write-project)
@@ -83,13 +84,15 @@
 
 (defun find-fault (fact)
   "What is wrong with a sentence, or NIL if it holds."
-  (let ((chapter (read-text (locate "guide/" (fact-chapter fact) ".md"))))
+  (let ((chapter (read-text (locate-chapter (fact-chapter fact)))))
     (cond ((not (holds (fact-sentence fact) chapter)) "is not in the chapter")
           ((starts-with "prints" (fact-wanted fact)) (find-print-fault fact))
           (t (find-build-fault fact)))))
 
 (defun list-facts (chapters)
-  (loop for path in (sort (directory (locate "guide/facts/*.txt")) #'string< :key #'pathname-name)
+  (loop for path in (sort (directory (locate "tools/facts/**/*.txt"))
+                         #'string<
+                         :key #'pathname-name)
         when (or (null chapters)
                  (member (pathname-name path) chapters :test #'string=))
           append (read-facts path)))

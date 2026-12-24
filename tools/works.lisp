@@ -4,10 +4,10 @@
 (defpackage #:ves-website/tools/works
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:create-scanner #:scan #:split)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/json #:field #:list-values #:make-object #:read-json
-                #:write-json)
-  (:import-from #:ves-website/builder/texts
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/json
+                #:field #:list-values #:make-object #:read-json #:write-json)
+  (:import-from #:ves-website/builder/common/texts
                 #:holds #:join-texts #:split-lines #:starts-with)
   (:export #:main))
 

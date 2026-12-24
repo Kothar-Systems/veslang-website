@@ -2,10 +2,10 @@
 
 (defpackage #:ves-website/cases/other-languages
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/json #:make-object)
-  (:import-from #:ves-website/builder/texts #:holds #:replace-text)
-  (:import-from #:ves-website/tools/commands #:run-command)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/json #:make-object)
+  (:import-from #:ves-website/builder/common/texts #:holds #:replace-text)
+  (:import-from #:ves-website/tools/running/commands #:run-command)
   (:export #:*endings* #:record-bug))
 
 (in-package #:ves-website/cases/other-languages)

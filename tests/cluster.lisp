@@ -2,9 +2,10 @@
 
 (defpackage #:ves-website/tests/cluster
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select-all)
+  (:import-from #:ves-website/builder/browser/browser-forms #:select-all)
+  (:import-from #:ves-website/tests/browser/page
+                #:ask #:click #:open-page #:rest-in-page #:wait-until)
   (:import-from #:ves-website/tests/faults #:compare)
-  (:import-from #:ves-website/tests/page #:ask #:click #:open-page #:rest-in-page #:wait-until)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/cluster)

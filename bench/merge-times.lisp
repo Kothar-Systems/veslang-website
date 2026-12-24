@@ -1,12 +1,12 @@
-;;;; Writes bench/time.json with the best time of several passes, and prints how far they lie
-;;;; apart. The word is a folder with the files time-1.json, time-2.json and so on.
+;;;; Writes bench/numbers/time.json with the best time of several passes, and prints how far they
+;;;; lie apart. The word is a folder with the files time-1.json, time-2.json and so on.
 
 (defpackage #:ves-website/bench/merge-times
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json
                 #:field #:list-keys #:make-object #:read-json #:write-json)
-  (:import-from #:ves-website/builder/numbers #:format-fixed)
+  (:import-from #:ves-website/builder/common/numbers #:format-fixed)
   (:export #:main))
 
 (in-package #:ves-website/bench/merge-times)
@@ -61,6 +61,6 @@
 (defun main (words)
   (let ((passes (read-passes (uiop:ensure-directory-pathname (first words)))))
     (print-gaps (find-gaps passes))
-    (write-json (locate "bench/time.json") (pick-best-times passes))
+    (write-json (locate "bench/numbers/time.json") (pick-best-times passes))
 
     t))

@@ -2,12 +2,12 @@
 
 (defpackage #:ves-website/tests/parts
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select #:select-all)
-  (:import-from #:ves-website/builder/json #:make-object)
-  (:import-from #:ves-website/tests/browser #:send-command)
-  (:import-from #:ves-website/tests/faults #:compare)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:select #:select-all)
+  (:import-from #:ves-website/builder/common/json #:make-object)
+  (:import-from #:ves-website/tests/browser/devtools #:send-command)
+  (:import-from #:ves-website/tests/browser/page
                 #:*phone* #:ask #:click #:open-page #:page-browser #:scroll-to #:wait-until)
+  (:import-from #:ves-website/tests/faults #:compare)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/parts)

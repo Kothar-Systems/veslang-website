@@ -3,11 +3,11 @@
 
 (defpackage #:ves-website/tools/logo
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:write-text)
-  (:import-from #:ves-website/builder/html #:element #:open-tag)
-  (:import-from #:ves-website/builder/json #:field #:read-json)
-  (:import-from #:ves-website/builder/numbers #:format-fixed)
-  (:import-from #:ves-website/builder/texts #:join-texts)
+  (:import-from #:ves-website/builder/common/files #:locate #:write-text)
+  (:import-from #:ves-website/builder/common/json #:field #:read-json)
+  (:import-from #:ves-website/builder/common/numbers #:format-fixed)
+  (:import-from #:ves-website/builder/common/texts #:join-texts)
+  (:import-from #:ves-website/builder/html/html #:element #:open-tag)
   (:export #:main))
 
 (in-package #:ves-website/tools/logo)

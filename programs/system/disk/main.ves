@@ -1,0 +1,97 @@
+use ATADisk::Files
+use Commands
+use Pages
+use Pages::Frames
+use Storage
+use SystemMemory
+use Text
+
+var tables_memory: Pages::Tables<16> $ {
+    zeroed
+}
+
+var frames_memory: Frames::Frames<512> $ {
+    zeroed
+}
+
+var storage_memory: ATADisk::Files::Storage $ {
+    zeroed
+}
+
+reactor System {
+    owns core: Core = main_core
+    owns ports: IOPorts = io_ports
+    owns port: SerialPort = serial0
+    owns empty: Region = hole
+    owns tables: Pages::Tables<16> = tables_memory
+    owns frames: Frames::Frames<512> = frames_memory
+    owns storage: ATADisk::Files::Storage = storage_memory
+    var line: Bounded<u8, 64> = Bounded()
+    var asked: Bounded<u8, 64> = Bounded()
+
+    on start {
+        SystemMemory::find_free(frames)
+
+        when SystemMemory::map_all(tables) {
+            true -> Pages::use_now(core, tables)
+            false -> Log::error("the map has no room")
+        }
+
+        when Storage::start(ports, storage) {
+            true -> Log::info("the disk is there")
+            false -> Log::warn("there is no disk")
+        }
+
+        Bounded::clear(asked)
+        Serial::listen(port)
+        Log::info("ready, type help")
+    }
+
+    on interrupt serial0 {
+        for _ in 1..16 {
+            byte = when Serial::take_byte(port) {
+                Some(byte) -> byte
+                Nothing -> ret
+            }
+
+            when Text::receive(line, byte) {
+                true -> {
+                    asked = line
+                    Bounded::clear(line)
+                }
+                false -> none
+            }
+        }
+    } $ {
+        priority 4
+    }
+
+    on every 10ms {
+        _ = length(asked) > 0 or ret
+        command = Commands::read(asked)
+        name = Text::word(asked, 1)
+        Bounded::clear(asked)
+
+        when command {
+            Help -> Log::info("help, memory, time, crash, files, show NAME, note WORD, off")
+            Memory -> show_memory(frames)
+            Time -> show_time()
+            Crash -> Memory::write(empty, 0x10, 1 as u32)
+            Files -> Storage::list(ports, port, storage)
+            Show -> Storage::show(ports, port, storage, name)
+            Note -> Storage::add_note(ports, storage, name)
+            Off -> Bare::exit(0)
+            Unknown -> Log::warn("no such command, type help")
+        }
+    }
+}
+
+show_memory(frames: Frames::Frames<512>) = none {
+    count: u64 = Frames::count_free(frames)
+    Log::info("{count} frames of 4 KiB are free")
+}
+
+show_time() = none {
+    seconds: u64 = Bare::time_now() / 1_000_000_000
+    Log::info("up for {seconds} s")
+}

@@ -1,16 +1,16 @@
 ;;;; Measures a program whose job does nothing, in Ves and in C, and writes the bytes to
-;;;; bench/fixed_part.json. The word is the folder for the programs.
+;;;; bench/numbers/fixed_part.json. The word is the folder for the programs.
 
 (defpackage #:ves-website/bench/fixed-part
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/builds
+  (:import-from #:ves-website/bench/build/builds
                 #:*kinds* #:build-image #:build-start #:name-kind)
-  (:import-from #:ves-website/bench/image-size #:read-loaded-size)
-  (:import-from #:ves-website/bench/platforms #:find-platform)
-  (:import-from #:ves-website/bench/projects #:build-program #:write-job-project)
-  (:import-from #:ves-website/bench/version6 #:*platforms*)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:make-object #:write-json)
+  (:import-from #:ves-website/bench/build/image-size #:read-loaded-size)
+  (:import-from #:ves-website/bench/build/platforms #:find-platform)
+  (:import-from #:ves-website/bench/build/projects #:build-program #:write-job-project)
+  (:import-from #:ves-website/bench/instructions #:*platforms*)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:make-object #:write-json)
   (:export #:main))
 
 (in-package #:ves-website/bench/fixed-part)
@@ -39,7 +39,7 @@
 
 (defun main (words)
   (let ((work-folder (uiop:ensure-directory-pathname (first words))))
-    (write-json (locate "bench/fixed_part.json")
+    (write-json (locate "bench/numbers/fixed_part.json")
                 (apply #'make-object
                        (loop for (platform-name target) in *platforms*
                              collect platform-name

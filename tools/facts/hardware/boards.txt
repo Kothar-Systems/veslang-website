@@ -1,0 +1,11 @@
+=== Each pin needs a mode such as `input` or `output`, and each serial port, bus and PWM needs its pins, or the build stops with [V0915](errors.html#V0915).
+stops V0915
+lamp: Pin = pa0
+
+reactor Blinky {
+    owns led: Pin = lamp
+
+    on every 1s {
+        GPIO::toggle(led)
+    }
+}

@@ -1,0 +1,89 @@
+@module """
+The files on the first disk, for the console.
+"""
+module Storage {
+    use ATADisk
+    use ATADisk::Files
+    use FAT
+
+    @function """
+    Finds the volume on the first disk.
+    """
+    start(change ports: IOPorts, change storage: ATADisk::Files::Storage) = bool {
+        ATADisk::Files::start(ports, storage, ATADisk::first_channel, false) == Finished
+    } $ {
+        public
+    }
+
+    @function """
+    Prints the name of each file in the outermost folder.
+    """
+    list(
+        change ports: IOPorts,
+        change port: SerialPort,
+        change storage: ATADisk::Files::Storage,
+    ) = none {
+        FAT::list(storage.volume, "")
+        _ = ATADisk::Files::finish(ports, storage) == Finished or ret Log::warn("there is no disk")
+
+        for _ in 1..1000 {
+            FAT::read_name(storage.volume)
+            _ = ATADisk::Files::finish(ports, storage) == Finished or ret
+            print(port, storage.volume.text)
+            print(port, "\n")
+        }
+    } $ {
+        public
+    }
+
+    @function """
+    Prints a file.
+    """
+    show(
+        change ports: IOPorts,
+        change port: SerialPort,
+        change storage: ATADisk::Files::Storage,
+        name: [u8; ..64],
+    ) = none {
+        FAT::open(storage.volume, name, ToRead)
+
+        _ = (ATADisk::Files::finish(ports, storage) == Finished or
+            ret Log::warn("there is no such file"))
+
+        for _ in 1..10_000 {
+            FAT::read(storage.volume)
+            _ = ATADisk::Files::finish(ports, storage) == Finished or ret
+            print(port, storage.volume.text)
+        }
+    } $ {
+        public
+    }
+
+    @function """
+    Adds a line to notes.txt and makes the disk keep it.
+    """
+    add_note(
+        change ports: IOPorts,
+        change storage: ATADisk::Files::Storage,
+        line: [u8; ..64],
+    ) = none {
+        var note: Bounded<u8, 65> = Bounded()
+        Bounded::append_all(note, line)
+        Bounded::append(note, 0x0A)
+
+        added = ATADisk::Files::add(ports, storage, "notes.txt", note)
+
+        when added == Finished and ATADisk::Files::save_all(ports, storage) {
+            true -> Log::info("kept")
+            false -> Log::warn("the disk did not keep it")
+        }
+    } $ {
+        public
+    }
+
+    print(change port: SerialPort, bytes: [u8; ..512]) = none {
+        for byte in bytes {
+            _ = Serial::send(port, byte) or ret
+        }
+    }
+}

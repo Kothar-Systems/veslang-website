@@ -32,7 +32,9 @@
      (:code "-Wextra")
      " and "
      (:code "-Wconversion")
-     ", Rust 1.100, GNAT 14 with its warnings on, all release builds, and Ves version 6 with "
+     ", Rust 1.100, GNAT 14 with its warnings on, all release builds, and "
+     (version)
+     " with "
      (:code "proof = Errors")
      ", which "
      (:code "ves new")

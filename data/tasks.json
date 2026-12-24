@@ -3,13 +3,15 @@
   ["Blink a light and read a button", "guide/program-button.html", "GPIO Button"],
   ["Read a sensor", "guide/program-sensor.html", "I2C BMP280"],
   ["Read a motion sensor", "guide/motion.html#a-spirit-level", "Sensor::MPU6050"],
+  ["Find north", "guide/motion.html#a-compass", "Sensor::Compass"],
   ["Read a voltage", "guide/program-analog.html", "ADC"],
   ["Read a GPS receiver", "guide/control.html#satellite-receivers", "NMEA"],
   ["Smooth a jumpy reading", "guide/control.html#filters", "Filter"],
   ["Turn a servo", "guide/pins.html#pulses", "PWM"],
-  ["Hold a motor at a speed", "guide/control.html#a-control-loop", "PID PWM Encoder"],
+  ["Hold a wheel at a speed", "guide/motion.html#a-wheel-that-holds-its-speed", "Motor::Geared Sensor::Encoder"],
   ["Turn a brushless motor", "guide/motion.html#a-motor-needs-a-permission", "Motor::Drive"],
   ["Move a stepper motor", "guide/motion.html#a-stepper-motor", "Motor::Stepper Motor::Ramp"],
+  ["Move two motors on a straight line", "guide/motion.html#two-motors-on-a-straight-line", "Motor::Line"],
   ["Fly a drone", "guide/motion.html#why-a-drone-stands-still", "Flight RadioControl"],
   ["Receive data while the processor works", "guide/dma.html", "DMA Pool UART"],
   ["Keep settings through a power cut", "guide/journals.html", "Journal"],
@@ -38,7 +40,16 @@
   ["Seal and sign messages", "guide/crypto.html", "Crypto"],
   ["Encrypt a drive", "guide/crypto.html#encrypted-drives", "Crypto::XTS Crypto::KeyWrap"]
  ]},
+ {"title": "Build a system for a PC", "tasks": [
+  ["Start with no operating system", "guide/kernel.html", "Bare Firmware"],
+  ["Take commands over a serial port", "guide/kernel-console.html", "Serial"],
+  ["Map memory", "guide/kernel-memory.html", "Pages Pages::Frames"],
+  ["Keep files on a disk", "guide/kernel-disk.html", "ATADisk::Files FAT"],
+  ["Run programs that you don't trust", "guide/kernel-programs.html", "UserMode Pages::UserSpace"],
+  ["Write a boot loader", "guide/kernel-loader.html", "ELF Boot"]
+ ]},
  {"title": "Write and check code", "tasks": [
+  ["Install Ves and its editor", "guide/install.html", "$ves-setup"],
   ["Start a project and run it", "guide/start.html", "$ves new $ves run"],
   ["Bring firmware over from C", "guide/translate.html", "$ves translate"],
   ["Get help with an error", "guide/commands.html#reading-an-error", "$ves explain"],

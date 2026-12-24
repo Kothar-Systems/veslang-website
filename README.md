@@ -9,7 +9,7 @@ fetches the libraries that `ves-website.asd` names.
 
 ## Example
 
-Change a text in `pages/` or `guide/`, build the site and open it:
+Change a text in `pages/` or `chapters/`, build the site and open it:
 
 ```sh
 sbcl --script site.lisp
@@ -22,4 +22,4 @@ file in `tests/`, `tools/`, `cases/` and `bench/` that has a function `main` run
 
 ## Licences
 
-`web/README.md` names the licence of each font, picture and film. Ves itself is closed source.
+`web/README.md` names the licence of each font, picture and film. Ves itself is invite only.

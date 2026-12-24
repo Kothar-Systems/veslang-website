@@ -105,7 +105,7 @@
   "All "
   (math-count)
   " results are in "
-  (:a :href "https://github.com/Kothar-Systems/veslang-website/blob/main/bench/math.json"
+  (:a :href "https://github.com/Kothar-Systems/veslang-website/blob/main/bench/numbers/math.json"
    "one file")
   ", with what each was judged on. The count of "
   (:a :href "https://github.com/Kothar-Systems/veslang-website/tree/main/bench/math_work"

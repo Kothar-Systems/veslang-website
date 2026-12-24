@@ -20,13 +20,15 @@
 <a href="../ecosystem.html">Ecosystem</a>
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
-<a href="../sponsor.html">Sponsor</a></nav>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
 <ol id="side-found"></ol>
 <details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
 <ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
 <li><a href="start.html">The first ten minutes</a></li>
 <li><a href="reading.html">Reading Ves</a></li>
 <li><a href="first-program.html">A first program</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
 <li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -81,6 +84,17 @@
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -123,7 +137,7 @@
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
 <p><code class="s">build.ves</code> picks the board with <code class="s">board = FeatherF405</code>, and code reaches it as <code class="s">Board</code>. A program that uses <code class="s">Board::led</code> builds for every board that names a <code class="s">led</code>.</p>
-<p>The library has the boards <code class="s">FeatherF405</code>, <code class="s">Pico2</code> and <code class="s">Pico</code>. Three more are virtual, for work without a board: <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> with a <span class="unbroken">RISC-V</span> core, and <code class="s">QemuMicrobit</code> with a Cortex-M0.</p>
+<p>The library has the boards <code class="s">FeatherF405</code>, <code class="s">Pico2</code> and <code class="s">Pico</code>. Four more are virtual, for work without a board: <code class="s">QemuVirt</code> and <code class="s">QemuVirt64</code> with a <span class="unbroken">RISC-V</span> core, <code class="s">QemuMicrobit</code> with a Cortex-M0, and <code class="s">QemuPC</code> for <a href="kernel.html">a PC without a system</a>.</p>
 <p>At boot, before any <code class="s">on start</code> runs, the build turns on the clock of each device the program uses, sets the mode of each pin and joins each pin to its device. No program writes a clock or pin register.</p>
 <h2 id="the-pins-of-the-feather"><a href="#the-pins-of-the-feather">The pins of the Feather</a></h2>
 <p>The code uses the names of the chip, and the board has other names printed on it. This is <a target="_blank" rel="noopener" href="https://learn.adafruit.com/adafruit-stm32f405-feather-express/pinouts">Adafruit’s list</a>:</p>
@@ -171,7 +185,7 @@
 </table></div>
 <p>Pin 13 is also the red LED.</p>
 <h2 id="the-first-raspberry-pi-pico"><a href="#the-first-raspberry-pi-pico">The first Raspberry Pi Pico</a></h2>
-<p><code class="s">ves new blinky Pico</code> makes a project for it, and <code class="s">ves put</code> copies the program onto the board. It has run in our simulator of the chip, and on no physical Pico yet.</p>
+<p><code class="s">ves new blinky Pico</code> makes a project for it, and <code class="s">ves run</code> copies the program onto the board and shows its log. It has run in our simulator of the chip, and on no physical Pico yet.</p>
 <p>Most programs for the Pico 2 build for it once <code class="s">build.ves</code> names the board <code class="s">Pico</code>, 2 MiB of flash and 256 KiB of memory. Its core is a Cortex-M0+, which has fewer instructions, so some things differ:</p>
 <div class="scroll"><table>
 <thead>
@@ -194,8 +208,8 @@
 <td data-in="What it means">The core has no vector instructions, so it stops the build with <a href="errors.html#V0421">V0421</a>.</td>
 </tr>
 <tr>
-<td data-in="On the Pico"><code class="s">ves run</code>, <code class="s">ves debug</code> and <code class="s">ves trace</code></td>
-<td data-in="What it means">They don’t know the Pico. <code class="s">ves put . listen</code> copies the program and shows its log.</td>
+<td data-in="On the Pico">Priorities</td>
+<td data-in="What it means">The core has 4 of them, so interrupts and timers with five different ones stop the build with <a href="errors.html#V1514">V1514</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -215,7 +229,7 @@
 </span><span class="ln" style="--in: 4">    <span class="claim">interrupt</span> tach <span class="claim">rising</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. A register block that the chip module leaves out gets a <a href="registers.html">layout</a> and an address of your own. The build turns on no clock for it, so your program has to. There’s no pull-up setting yet. An input of a Pico or a Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.</p>
+<p>Each pin needs a mode such as <code class="s">input</code> or <code class="s">output</code>, and each serial port, bus and PWM needs its pins, or the build stops with <a href="errors.html#V0915">V0915</a>. <code class="s">interrupt tach rising</code> names an interrupt line called <code class="s">tach</code> for the rising edges of <code class="s">pa0</code>. A reaction then says <code class="s">on interrupt tach</code>. A register block that the chip module leaves out gets a <a href="registers.html">layout</a> and an address of your own. The build turns on no clock for it, so your program has to. There’s no pull-up setting yet. An input of a Pico or a Pico 2 has its pull-up on, and one of the Feather has none, so a button there needs its own resistor.</p>
 <h2 id="a-board-of-your-own"><a href="#a-board-of-your-own">A board of your own</a></h2>
 <p>Describe your board once, and every program for it uses the same names. Write <code class="s">board = Rover</code> in <code class="s">build.ves</code>, and put the module in <code class="s">src/boards/rover.ves</code>:</p>
 <figure class="code"><figcaption>src/boards/rover.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Boards</span><span class="op">::</span><span class="type">Rover</span> <span class="op">{</span>
@@ -290,13 +304,13 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=05a99929" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 
@@ -313,6 +327,7 @@
 <a href="../math.html">Math results</a></nav>
 <nav aria-label="Developers"><p>Developers</p>
 
+<a href="../guide/install.html">Install</a>
 <a href="../guide/index.html">Guide</a>
 <a href="../guide/start.html">The first ten minutes</a>
 <a href="../guide/best.html">Best features</a>

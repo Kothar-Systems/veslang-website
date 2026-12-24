@@ -5,23 +5,23 @@
 
 (defpackage #:ves-website/bench/run
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/builds
+  (:import-from #:ves-website/bench/build/builds
                 #:*kinds* #:build-image #:build-start #:is-with-clang #:kind-language #:kind-mode
                 #:name-kind)
-  (:import-from #:ves-website/bench/expect #:*job-names* #:format-answer)
-  (:import-from #:ves-website/bench/image-size #:read-loaded-size)
-  (:import-from #:ves-website/bench/machines
+  (:import-from #:ves-website/bench/build/image-size #:read-loaded-size)
+  (:import-from #:ves-website/bench/build/machines
                 #:run-by-steps #:run-in-avr-simulator #:run-in-emulator)
-  (:import-from #:ves-website/bench/platforms
+  (:import-from #:ves-website/bench/build/platforms
                 #:*platforms* #:is-avr #:is-board #:is-this-machine #:platform-clang
                 #:platform-machine #:platform-name)
-  (:import-from #:ves-website/bench/projects #:count-traced-run)
-  (:import-from #:ves-website/bench/runtimes #:build-rust-cores #:write-ada-runtimes)
-  (:import-from #:ves-website/builder/files #:read-text)
-  (:import-from #:ves-website/builder/json #:field #:make-object #:read-json #:write-json)
-  (:import-from #:ves-website/builder/listings #:read-option)
-  (:import-from #:ves-website/builder/texts #:join-texts #:read-options)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
+  (:import-from #:ves-website/bench/build/projects #:count-traced-run)
+  (:import-from #:ves-website/bench/build/runtimes #:build-rust-cores #:write-ada-runtimes)
+  (:import-from #:ves-website/bench/expected/answers #:*job-names* #:format-answer)
+  (:import-from #:ves-website/builder/common/files #:read-text)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object #:read-json #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:join-texts #:read-options)
+  (:import-from #:ves-website/builder/listings/listings #:read-option)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
   (:export #:main))
 
 (in-package #:ves-website/bench/run)

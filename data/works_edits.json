@@ -188,13 +188,13 @@
  {
   "part": "Vector loops",
   "field": "proven by",
-  "was": "`tests/programs/random/lanes.py`: 1,987 random programs, each built at 128, 256 and 512 bits, and 420 on the emulated STM32F405, 0 wrong. In the run of 07:41 254 programs on x86-64, 0 wrong. An earlier large run had 2,913 programs on x86-64, 554 on the emulated Feather and 3,313 on the other four processors, 0 wrong",
+  "was": "`tests/programs/random/lanes.py`: 1,987 random programs, each built at 128, 256 and 512 bits, and 420 on the emulated STM32F405, 0 wrong. Each full test runs them on x86-64 and Arm 64, 0 wrong. In the run of 07:41 254 programs on x86-64, 0 wrong. An earlier large run had 2,913 programs on x86-64, 554 on the emulated Feather and 3,313 on the other four processors, 0 wrong",
   "now": "1,987 random programs, each built at 128, 256 and 512 bits, and then 2,913 on x86-64, 554 on the emulated STM32F405 and 3,313 on the other four processors, 0 wrong"
  },
  {
   "part": "Vector loops",
   "field": "missing",
-  "was": "Arm 64 and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 254 programs of 07:41 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M",
+  "was": "Arm 64 without an operating system and RISC-V have no vector loops, and `vectorized` stops there with V0421. Of these counts only the 254 programs of 07:41 have a log. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M",
   "now": "RISC-V has no vector loops, and Arm 64 has them only under Linux. Elsewhere `vectorized` stops with V0421. We kept no record of the runs behind most of these counts. No random loop ran on a Cortex-M7 or M33, and nothing ran on a physical Cortex-M"
  },
  {
@@ -266,8 +266,8 @@
  {
   "part": "Types with rules, proofs, `when`, loops, promises",
   "field": "proven by",
-  "was": "in the full test 281 of 281 programs on x86-64 and 276 of 276 on each of the other four processors, 4,764 of 4,764 cases of the reference, 672 of 672 programs that have to be refused, 326 of 326 documented cases and 24 of 24 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
-  "now": "281 programs on x86-64 and 276 on each of the other four processors, 4,764 cases of the reference, 672 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
+  "was": "in the full test 301 of 301 programs on x86-64 and 301 of 301 on each of the other four processors, 5,123 of 5,123 cases of the reference, 681 of 681 programs that have to be refused, 326 of 326 documented cases and 24 of 24 examples. In the run of 07:41, 11,400 random functions of shifts and masks gave the answers that Python worked out, and so did each of 768 random programs that ran",
+  "now": "301 programs on each of the five processors, 5,123 cases of the reference, 681 programs that have to be refused, 326 documented cases and 24 examples. 11,400 random functions of shifts and masks and 768 random programs gave the answers that Python worked out"
  },
  {
   "part": "Units and frames of reference, `Transform` between frames",
@@ -310,6 +310,12 @@
   "field": "proven by",
   "was": "the parts of tests/live/trace.py, in every full test",
   "now": "its own tests"
+ },
+ {
+  "part": "GPU kernels, page tables",
+  "field": "missing",
+  "was": "No target has them. `kernel` stops the build with V1401, and there is no module MMU",
+  "now": "No target has GPU kernels, and `kernel` stops the build with V1401. Page tables are there for the PC alone, in the module `Pages`. No physical PC has run them"
  },
  {
   "part": "`ves costs`, `ves import`, `ves export`",

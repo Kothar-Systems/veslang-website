@@ -5,15 +5,16 @@
 (defpackage #:ves-website/tools/picture
   (:use #:common-lisp #:parenscript)
   (:import-from #:cl-base64 #:base64-string-to-usb8-array)
-  (:import-from #:ves-website/builder/browser-forms #:select)
-  (:import-from #:ves-website/builder/files #:write-bytes)
-  (:import-from #:ves-website/builder/json #:field #:make-object)
-  (:import-from #:ves-website/builder/texts #:make-slug #:split-at-first)
-  (:import-from #:ves-website/tests/browser #:start-browser #:stop-browser)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:select)
+  (:import-from #:ves-website/builder/common/files #:write-bytes)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object)
+  (:import-from #:ves-website/builder/common/texts #:make-slug #:split-at-first)
+  (:import-from #:ves-website/tests/browser/devtools #:start-browser #:stop-browser)
+  (:import-from #:ves-website/tests/browser/page
                 #:click #:fill-in #:make-site #:make-size #:open-page #:rest-in-page #:run-forms
                 #:send-to-page)
-  (:import-from #:ves-website/tests/site-server #:find-address #:start-server #:stop-server)
+  (:import-from #:ves-website/tests/browser/site-server
+                #:find-address #:start-server #:stop-server)
   (:export #:main))
 
 (in-package #:ves-website/tools/picture)

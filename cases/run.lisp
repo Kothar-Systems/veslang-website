@@ -3,11 +3,11 @@
 (defpackage #:ves-website/cases/run
   (:use #:common-lisp)
   (:import-from #:com.inuoe.jzon #:parse)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:field #:list-pairs #:make-object #:write-json)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:field #:list-pairs #:make-object #:write-json)
   (:import-from #:ves-website/cases/other-languages #:*endings* #:record-bug)
   (:import-from #:ves-website/cases/ves-programs #:record-program)
-  (:import-from #:ves-website/tools/commands #:with-work-folder)
+  (:import-from #:ves-website/tools/running/commands #:with-work-folder)
   (:export #:main))
 
 (in-package #:ves-website/cases/run)

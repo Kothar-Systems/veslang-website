@@ -2,10 +2,10 @@
 
 (defpackage #:ves-website/tests/results
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select #:select-all)
-  (:import-from #:ves-website/builder/texts #:replace-text)
+  (:import-from #:ves-website/builder/browser/browser-forms #:select #:select-all)
+  (:import-from #:ves-website/builder/common/texts #:replace-text)
+  (:import-from #:ves-website/tests/browser/page #:ask #:click #:fill-in #:open-page)
   (:import-from #:ves-website/tests/faults #:compare #:expect)
-  (:import-from #:ves-website/tests/page #:ask #:click #:fill-in #:open-page)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/results)

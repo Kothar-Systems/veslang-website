@@ -3,12 +3,12 @@
 (defpackage #:ves-website/cases/ves-programs
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:register-groups-bind #:scan)
-  (:import-from #:ves-website/builder/files #:read-text)
-  (:import-from #:ves-website/builder/json #:make-object)
-  (:import-from #:ves-website/builder/texts #:holds #:split-lines)
+  (:import-from #:ves-website/builder/common/files #:read-text)
+  (:import-from #:ves-website/builder/common/json #:make-object)
+  (:import-from #:ves-website/builder/common/texts #:holds #:split-lines)
   (:import-from #:ves-website/cases/machine-code #:read-loop-code)
-  (:import-from #:ves-website/tools/commands #:run-command #:run-or-stop)
-  (:import-from #:ves-website/tools/ves-projects
+  (:import-from #:ves-website/tools/running/commands #:run-command #:run-or-stop)
+  (:import-from #:ves-website/tools/running/ves-projects
                 #:*linux-build* #:find-compiler #:run-project #:write-project)
   (:export #:record-program))
 

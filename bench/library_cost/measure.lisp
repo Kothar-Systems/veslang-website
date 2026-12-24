@@ -1,14 +1,14 @@
 ;;;; Reads the cycles and the stack of common library calls from what the build says about them,
-;;;; and writes bench/library_cost.json. The word is an empty folder for the projects.
+;;;; and writes bench/numbers/library_cost.json. The word is an empty folder for the projects.
 
 (defpackage #:ves-website/bench/library_cost/measure
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/projects #:fill-program)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/json #:field #:make-object #:write-json)
-  (:import-from #:ves-website/builder/matches #:find-matches #:found-groups)
-  (:import-from #:ves-website/tools/commands #:run-command)
-  (:import-from #:ves-website/tools/ves-projects #:find-compiler #:write-project)
+  (:import-from #:ves-website/bench/build/projects #:fill-program)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object #:write-json)
+  (:import-from #:ves-website/builder/common/matches #:find-matches #:found-groups)
+  (:import-from #:ves-website/tools/running/commands #:run-command)
+  (:import-from #:ves-website/tools/running/ves-projects #:find-compiler #:write-project)
   (:export #:main))
 
 (in-package #:ves-website/bench/library_cost/measure)
@@ -69,7 +69,7 @@
                                           "about" about
                                           "cycles" (find-cost cycles "cycles" name)
                                           "stack" (find-cost stacks "stack" name)))))
-    (write-json (locate "bench/library_cost.json") rows)
+    (write-json (locate "bench/numbers/library_cost.json") rows)
 
     (dolist (row rows)
       (format t "~20a ~8:d cycles ~4d bytes~%"

@@ -1,0 +1,76 @@
+use ground;
+
+data [uint8; 128];
+coded [uint8; 130];
+decoded [uint8; 128];
+
+encode() = address
+    mark = address(0);
+    run = uint8(1);
+    i = address(0);
+    while i < 128
+        data[i] == 0 ->
+            coded[mark] = run;
+            mark = i + 1;
+            run = 1;
+        |
+            coded[i + 1] = data[i];
+            run = run + 1;
+        i = i + 1;
+    coded[mark] = run;
+    coded[129] = 0;
+    129;
+
+decode() = address
+    from = address(0);
+    to = address(0);
+    while coded[from] != 0
+        run = coded[from];
+        from = from + 1;
+        i = uint8(1);
+        while i < run
+            decoded[to] = coded[from];
+            to = to + 1;
+            from = from + 1;
+            i = i + 1;
+        coded[from] != 0 ->
+            decoded[to] = 0;
+            to = to + 1;
+    to;
+
+bench(rounds uint32) = uint32
+    seed = uint32(1);
+    sum = uint32(0);
+    r = uint32(0);
+    while r < rounds
+        i = address(0);
+        while i < 128
+            seed = uint32.wrap(seed * 1103515245 + 12345);
+            data[i] = uint8(seed >> 16 & 0xF);
+            i = i + 1;
+        sum = uint32.wrap(sum * 31 + uint32(encode()));
+        sum = uint32.wrap(sum * 31 + uint32(decode()));
+        i = 0;
+        while i < 128
+            sum = uint32.wrap(sum + uint32(coded[i] ^ decoded[i]));
+            i = i + 1;
+        r = r + 1;
+    sum;
+
+reps uint32 = 1;
+
+show(v uint32) =
+    line = [uint8; 9].zero;
+    i = address(0);
+    while i < 8
+        digit = uint8(v >> (28 - uint32(i) * 4) & 15);
+        letter =
+            digit < 10 -> digit + 48;
+            digit + 55;
+        line[i] = letter;
+        i = i + 1;
+    line[8] = 10;
+    ground.put(addr(line), 9);
+
+main() =
+    show(bench(reps));

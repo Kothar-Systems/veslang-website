@@ -1,0 +1,39 @@
+@module """
+The commands of the console.
+"""
+module Commands {
+    use Text
+
+    type Command: choice -> u8 {
+        Help
+        Memory
+        Time
+        Crash
+        Files
+        Show
+        Note
+        Off
+        Unknown
+    } $ {
+        public
+    }
+
+    @function """
+    Finds the command that a line begins with.
+    """
+    read(line: Bounded<u8, 64>) = Command {
+        word = Text::word(line, 0)
+        _ = word != "help" or ret Help
+        _ = word != "memory" or ret Memory
+        _ = word != "time" or ret Time
+        _ = word != "crash" or ret Crash
+        _ = word != "files" or ret Files
+        _ = word != "show" or ret Show
+        _ = word != "note" or ret Note
+        _ = word != "off" or ret Off
+
+        Unknown
+    } $ {
+        public
+    }
+}

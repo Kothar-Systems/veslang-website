@@ -1,0 +1,64 @@
+use Motor::Line
+use Motor::Ramp
+
+step_x: Pin = gp2 $ {
+    output low
+}
+
+direction_x: Pin = gp3 $ {
+    output low
+}
+
+step_y: Pin = gp4 $ {
+    output low
+}
+
+direction_y: Pin = gp5 $ {
+    output low
+}
+
+corners: [[Ramp::Place; 2]; 3] = [[3200, 1200], [0, 2400], [0, 0]]
+
+home: [Ramp::Place; 2] = [0, 0]
+
+type Next: usize ? 0..3
+
+reactor Plotter {
+    owns x_step: Pin = step_x
+    owns x_direction: Pin = direction_x
+    owns y_step: Pin = step_y
+    owns y_direction: Pin = direction_y
+    var line: Line::Line<2> = Line::make_line(1600, 3200)
+    var next: Next = 0
+
+    on start {
+        Line::stand_at(line, home)
+    }
+
+    on every 50us {
+        [x, y] = Line::update(line, Bare::time_now())
+        set_level(x_direction, x.forward)
+        set_level(y_direction, y.forward)
+        set_level(x_step, x.step)
+        set_level(y_step, y.step)
+    } $ {
+        overrun drop
+    }
+
+    on every 100ms {
+        when Line::is_resting(line) and next < 3 {
+            true -> {
+                _ = Line::go_to(line, corners[next])
+                next = next + 1
+            }
+            false -> none
+        }
+    }
+}
+
+set_level(change pin: Pin, is_high: bool) = none {
+    when is_high {
+        true -> GPIO::high(pin)
+        false -> GPIO::low(pin)
+    }
+}

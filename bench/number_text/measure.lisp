@@ -1,20 +1,19 @@
 ;;;; Counts the instructions that turn numbers into text and back in four languages, and writes
-;;;; bench/number_text.json. The word is an empty folder for the programs.
+;;;; bench/numbers/number_text.json. The word is an empty folder for the programs.
 
 (defpackage #:ves-website/bench/number_text/measure
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/image-size #:read-loaded-size)
-  (:import-from #:ves-website/bench/number_text/decimals
-                #:*double* #:*single* #:read-float-bits)
+  (:import-from #:ves-website/bench/build/image-size #:read-loaded-size)
+  (:import-from #:ves-website/bench/build/projects #:*arm-emulator* #:count-instructions)
+  (:import-from #:ves-website/bench/number_text/decimals #:*double* #:*single* #:read-float-bits)
   (:import-from #:ves-website/bench/number_text/inputs
                 #:read-inputs #:take-first-inputs #:write-inputs)
   (:import-from #:ves-website/bench/number_text/programs
                 #:*languages* #:build-text-program #:find-write-job)
-  (:import-from #:ves-website/bench/projects #:*arm-emulator* #:count-instructions)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:field #:make-object #:write-json)
-  (:import-from #:ves-website/builder/texts #:split-words)
-  (:import-from #:ves-website/tools/commands #:run-or-stop)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:split-words)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop)
   (:export #:main))
 
 (in-package #:ves-website/bench/number_text/measure)
@@ -110,7 +109,7 @@
          (rows (append (measure-set work-folder "any") (measure-set work-folder "short")))
          (sizes (measure-sizes work-folder)))
     (cond ((every (lambda (row) (field row "right")) rows)
-           (write-json (locate "bench/number_text.json") (append rows sizes))
+           (write-json (locate "bench/numbers/number_text.json") (append rows sizes))
            t)
 
           (t

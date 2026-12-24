@@ -4,12 +4,12 @@
 
 (defpackage #:ves-website/tools/stdlib
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/json #:field #:list-values #:make-object #:read-json
-                #:write-json)
-  (:import-from #:ves-website/builder/texts #:join-texts #:make-title-case #:split-words)
-  (:import-from #:ves-website/tools/library-modules #:list-committed-names #:list-draft-names)
-  (:import-from #:ves-website/tools/library-plan
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/json
+                #:field #:list-values #:make-object #:read-json #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:join-texts #:make-title-case #:split-words)
+  (:import-from #:ves-website/tools/library/modules #:list-committed-names #:list-draft-names)
+  (:import-from #:ves-website/tools/library/plan
                 #:find-plan-faults #:plan-row-planned-names #:plan-row-present-names
                 #:plan-row-purpose #:read-families)
   (:export #:main))

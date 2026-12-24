@@ -1,0 +1,66 @@
+use Commands
+use Text
+
+reactor System {
+    owns port: SerialPort = serial0
+    owns empty: Region = hole
+    var line: Bounded<u8, 64> = Bounded()
+    var asked: Bounded<u8, 64> = Bounded()
+
+    on start {
+        Bounded::clear(asked)
+        Serial::listen(port)
+        Log::info("ready, type help")
+    }
+
+    on interrupt serial0 {
+        for _ in 1..16 {
+            byte = when Serial::take_byte(port) {
+                Some(byte) -> byte
+                Nothing -> ret
+            }
+
+            when Text::receive(line, byte) {
+                true -> {
+                    asked = line
+                    Bounded::clear(line)
+                }
+                false -> none
+            }
+        }
+    } $ {
+        priority 4
+    }
+
+    on every 10ms {
+        _ = length(asked) > 0 or ret
+        command = Commands::read(asked)
+        Bounded::clear(asked)
+
+        when command {
+            Help -> Log::info("help, memory, time, crash, off")
+            Memory -> show_memory()
+            Time -> show_time()
+            Crash -> Memory::write(empty, 0x10, 1 as u32)
+            Off -> Bare::exit(0)
+            Unknown -> Log::warn("no such command, type help")
+        }
+    }
+}
+
+show_memory() = none {
+    total: u64 = for number in 1..Firmware::range_count(), reduce sum: u64 = 0 {
+        when Firmware::range(number - 1) {
+            Some(range) if range.is_free -> sum +| range.size
+            _ -> sum
+        }
+    }
+
+    size: u64 = total / 1MiB
+    Log::info("{size} MiB are free")
+}
+
+show_time() = none {
+    seconds: u64 = Bare::time_now() / 1_000_000_000
+    Log::info("up for {seconds} s")
+}

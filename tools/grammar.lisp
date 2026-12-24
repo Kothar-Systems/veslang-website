@@ -3,17 +3,18 @@
 (defpackage #:ves-website/tools/grammar
   (:use #:common-lisp)
   (:import-from #:cl-ppcre #:count-matches #:regex-replace-all)
-  (:import-from #:ves-website/builder/files #:locate #:read-text)
-  (:import-from #:ves-website/builder/texts
+  (:import-from #:ves-website/builder/code/tokens #:token-text)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text)
+  (:import-from #:ves-website/builder/common/texts
                 #:join-lines #:join-texts #:split-lines #:split-words #:trim-line-ends)
-  (:import-from #:ves-website/builder/tokens #:token-text)
-  (:import-from #:ves-website/tools/grammar-parser #:follow-rules)
-  (:import-from #:ves-website/tools/grammar-rules #:read-rules)
-  (:import-from #:ves-website/tools/grammar-tokens #:read-tokens)
-  (:import-from #:ves-website/tools/guide-listings
-                #:find-chapters #:is-empty #:listing-name #:listing-source #:make-listing
-                #:read-listings #:read-stop)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
+  (:import-from #:ves-website/builder/guide/sources #:list-chapter-files #:locate-chapter)
+  (:import-from #:ves-website/tools/grammar/parser #:follow-rules)
+  (:import-from #:ves-website/tools/grammar/rules #:read-rules)
+  (:import-from #:ves-website/tools/grammar/tokens #:read-tokens)
+  (:import-from #:ves-website/tools/listings/guide-listings
+                #:is-empty #:listing-name #:listing-source #:make-listing #:read-listings
+                #:read-stop)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
   (:export #:main))
 
 (in-package #:ves-website/tools/grammar)
@@ -21,7 +22,7 @@
 (defparameter *threads* 4)
 (defparameter *form-error* "V0110")
 (defparameter *refused-programs* '("cases/thruster/stop.ves"))
-(defparameter *rules* (read-rules (read-text (locate "guide/grammar.md"))))
+(defparameter *rules* (read-rules (read-text (locate-chapter "grammar"))))
 
 (defun find-programs ()
   (loop for places in '("programs/**/*.ves" "cases/**/*.ves" "bench/**/six.ves")
@@ -31,7 +32,7 @@
                                            :source (trim-line-ends (read-text path))))))
 
 (defun find-all-listings ()
-  (append (remove-if #'is-empty (mapcan #'read-listings (find-chapters)))
+  (append (remove-if #'is-empty (mapcan #'read-listings (list-chapter-files)))
           (find-programs)))
 
 (defun is-refused (listing)

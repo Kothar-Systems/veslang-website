@@ -1,0 +1,19 @@
+reactor System {
+    on start {
+        Log::info("the system is up")
+        show_memory()
+        Bare::exit(0)
+    }
+}
+
+show_memory() = none {
+    total: u64 = for number in 1..Firmware::range_count(), reduce sum: u64 = 0 {
+        when Firmware::range(number - 1) {
+            Some(range) if range.is_free -> sum +| range.size
+            _ -> sum
+        }
+    }
+
+    size: u64 = total / 1MiB
+    Log::info("{size} MiB are free")
+}

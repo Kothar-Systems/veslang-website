@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Start a program of your own on a PC, with no operating system below it.">
+<meta property="og:title" content="A program without a system, Ves guide">
+<meta property="og:description" content="Start a program of your own on a PC, with no operating system below it.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>A program without a system, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
+<details open><summary>Kernels</summary>
+<ul><li><a href="kernel.html" aria-current="page">A program without a system</a>
+<ul><li><a href="#make-the-project">Make the project</a></li><li><a href="#ask-which-memory-is-there">Ask which memory is there</a></li><li><a href="#what-runs-before-your-first-line">What runs before your first line</a></li><li><a href="#start-it-from-uefi">Start it from UEFI</a></li><li><a href="#on-risc-v">On <span class="unbroken">RISC-V</span></a></li><li><a href="#in-the-editor">In the editor</a></li></ul></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>A program without a system</h1>
+<p class="about">Start a program of your own on a PC, with no operating system below it.</p>
+<p>These six pages build a small system for a PC: a console, a map of memory, files on a disk, and programs in memory of their own. Each page prints every file it needs, so you can copy them and go on from there. The last page has the parts of a boot loader, for you to put together.</p>
+<p>It all runs in the emulator QEMU, which you install first. On Debian and Ubuntu:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">sudo apt install qemu-system-x86 ovmf dosfstools
+</span></code></pre></figure>
+<p>On Fedora:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">sudo dnf install qemu-system-x86 edk2-ovmf dosfstools
+</span></code></pre></figure>
+<p><code class="s">ovmf</code> is firmware with UEFI for the emulator, and <code class="s">dosfstools</code> has the command that formats a disk. Nobody has run these programs on a physical PC yet.</p>
+<h2 id="make-the-project"><a href="#make-the-project">Make the project</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">new</span> <span class="arg">system</span> <span class="arg">QemuPC</span>
+</span><span class="ln">cd system
+</span><span class="ln"><span class="fn">ves</span> <span class="kw">run</span>
+</span></code></pre></figure>
+<p>The new program prints <code class="s">light 1</code> and <code class="s">light 0</code> in turn. Ctrl+C ends it.</p>
+<p><code class="s">build.ves</code> says where the program lies in memory. The code goes to <code class="s">flash</code>, and the values and the stack go to <code class="s">sram</code>. A PC has no flash, so both are RAM, 32 MiB up, where the firmware leaves room:</p>
+<figure class="code"><figcaption>build.ves</figcaption><pre tabindex="0"><code><span class="ln">flash<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0200_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">4MiB</span> <span class="op">}</span>
+</span><span class="ln">sram<span class="op">:</span> <span class="type">Region</span> <span class="op">=</span> <span class="type">Region</span> <span class="op">{</span> start <span class="op">=</span> <span class="num">0x0240_0000</span><span class="op">,</span> size <span class="op">=</span> <span class="num">16MiB</span> <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">build<span class="op">:</span> <span class="type">Project</span> <span class="op">=</span> <span class="type">Project</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    entry <span class="op">=</span> <span class="str">"src/main.ves"</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    board <span class="op">=</span> <span class="type">QemuPC</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    regions <span class="op">=</span> <span class="op">[</span>flash<span class="op">,</span> sram<span class="op">]</span><span class="op">,</span>
+</span><span class="ln" style="--in: 4">    proof <span class="op">=</span> <span class="type">Errors</span><span class="op">,</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="ask-which-memory-is-there"><a href="#ask-which-memory-is-there">Ask which memory is there</a></h2>
+<p>Put this in <code class="s">src/main.ves</code>:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">System</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"the system is up"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="fn">show_memory</span><span class="op">(</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Bare</span><span class="op">::</span><span class="fn">exit</span><span class="op">(</span><span class="num">0</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">show_memory</span><span class="op">(</span><span class="op">)</span> <span class="op">=</span> <span class="kw">none</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    total<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="kw">for</span> number <span class="kw">in</span> <span class="num">1</span><span class="op">..</span><span class="type">Firmware</span><span class="op">::</span><span class="fn">range_count</span><span class="op">(</span><span class="op">)</span><span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">Firmware</span><span class="op">::</span><span class="fn">range</span><span class="op">(</span>number <span class="op">-</span> <span class="num">1</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>range<span class="op">)</span> <span class="kw">if</span> range<span class="op">.</span>is_free <span class="op">-&gt;</span> sum <span class="op">+|</span> range<span class="op">.</span>size
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> sum
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    size<span class="op">:</span> <span class="type">u64</span> <span class="op">=</span> total <span class="op">/</span> <span class="num">1MiB</span>
+</span><span class="ln" style="--in: 4">    <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"</span><span class="hole">{size}</span><span class="str"> MiB are free"</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">ves run</code> starts it and ends with it:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">the system is up
+</span><span class="ln">127 MiB are free
+</span></code></pre></figure>
+<p>The firmware of a PC keeps a list of the memory it found. <code class="s">Firmware::range</code> reads it, one stretch at a time. After a start from UEFI, <code class="s">Firmware::screen</code> also tells where the picture lies in memory, and <code class="s">Firmware::acpi_tables</code> where the tables that describe the machine begin.</p>
+<p><code class="s">Bare::exit</code> ends the emulator. On a physical machine it puts the processor to sleep.</p>
+<h2 id="what-runs-before-your-first-line"><a href="#what-runs-before-your-first-line">What runs before your first line</a></h2>
+<ol>
+<li>QEMU or UEFI puts the program into memory and jumps to its first instruction.</li>
+<li>The program notes what the firmware knows, and ends the firmware.</li>
+<li>It gives every value its first value, and turns on 64 bit mode where that is still off.</li>
+<li>It makes a map of memory, in which each address leads to the place with the same number. Address 0 and the 4,095 bytes behind it are left out, and nothing can write over the code.</li>
+<li>It turns on the clock and the interrupts.</li>
+<li><code class="s">on start</code> runs in each reactor.</li>
+</ol>
+<p>The build adds all of this. You write no assembly and no linker script. Only the first core of the processor runs.</p>
+<h2 id="start-it-from-uefi"><a href="#start-it-from-uefi">Start it from UEFI</a></h2>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">ves</span> <span class="kw">run</span> <span class="arg">.</span> <span class="num">--uefi</span>
+</span></code></pre></figure>
+<p>The build writes two files. <code class="s">build/program</code> is for QEMU, and for <a href="kernel-loader.html">a boot loader</a> of your own. UEFI starts <code class="s">build/program.efi</code>. It prints 101 MiB this way, since UEFI keeps some memory for itself.</p>
+<p>A disk that UEFI can start holds that file as <code class="s">EFI/BOOT/BOOTX64.EFI</code>, in a FAT volume. The file has no signature, so Secure Boot has to be off.</p>
+<h2 id="on-risc-v"><a href="#on-risc-v">On <span class="unbroken">RISC-V</span></a></h2>
+<p><code>ves new system QemuVirt64</code> makes the same project for <span class="unbroken">RISC-V</span> with 64 bits, and <code class="s">QemuVirt</code> for 32. The program above and <a href="kernel-console.html">the console</a> run there without a change. The pages after that need the processor of a PC. The emulator is in the package <code class="s">qemu-system-riscv</code> on Debian 13 and Fedora, and in <code class="s">qemu-system-misc</code> on Ubuntu 24.04.</p>
+<h2 id="in-the-editor"><a href="#in-the-editor">In the editor</a></h2>
+<ol>
+<li>Choose “New project” on the start page, and the board QemuPC.</li>
+<li>Press <code class="s">F5</code>. The lines of the program appear below, and it takes what you type from the line under them.</li>
+<li><code class="s">F9</code> sets a breakpoint, as in any other program.</li>
+<li>“Program arguments” under Debug takes the words that stand behind <code class="s">ves run .</code>, such as <code class="s">--uefi</code>. A path in them starts at the folder of the project.</li>
+</ol>
+<p><a href="editor.html">The Ves editor</a> has the rest.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="editor-write-plugin.html"><span>Previous</span>Write a plugin</a>
+<a class="next" href="kernel-console.html"><span>Next</span>A console</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

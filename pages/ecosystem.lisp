@@ -98,7 +98,10 @@
   (:div :class "lede"
    (:h2 "Editors")
    (:p
-    "Any editor with a language server can use "
+    (:a :href "guide/editor.html" "The Ves editor")
+    " builds, runs and debugs a program while you write it.")
+   (:p
+    "Any other editor with a language server can use "
     (:code "ves serve")
     ". You get errors as you type, names and types on hover, and a name changed through a whole
      project. Move a file, and its module gets the new name everywhere.")
@@ -108,6 +111,6 @@
   (:div :class "lede"
    (:h2 "What's missing")
    (:p
-    "No part of the library has run on a physical board. Nobody outside the project has audited
-     Crypto. The TLS client knows a server by its key and reads no certificate. A web page of a
+    "No part of the library has run on a physical board. Crypto and Math have not been
+     professionally audited. The TLS client knows a server by its key and reads no certificate. A web page of a
      board has no TLS, so it belongs on a line you trust."))))

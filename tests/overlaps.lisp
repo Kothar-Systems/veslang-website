@@ -2,9 +2,9 @@
 
 (defpackage #:ves-website/tests/overlaps
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:do-each #:select-all)
-  (:import-from #:ves-website/tests/page #:*desktop* #:*phone* #:check-pages #:make-size)
-  (:import-from #:ves-website/tests/site-pages #:*main-pages*)
+  (:import-from #:ves-website/builder/browser/browser-forms #:do-each #:select-all)
+  (:import-from #:ves-website/tests/browser/page #:*desktop* #:*phone* #:check-pages #:make-size)
+  (:import-from #:ves-website/tests/browser/site-pages #:*main-pages*)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/overlaps)

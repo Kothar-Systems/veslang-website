@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="The files, the messages, the rights and the limits.">
+<meta property="og:title" content="Write a plugin, Ves guide">
+<meta property="og:description" content="The files, the messages, the rights and the limits.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Write a plugin, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=db89fe09">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="../guide/install.html">Invite only</a></nav>
+</div>
+</header>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="install.html">Install Ves</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-kernels.html">Kernel calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details open><summary>Editor</summary>
+<ul><li><a href="editor.html">The Ves editor</a></li>
+<li><a href="editor-plugins.html">Plugins and profiles</a></li>
+<li><a href="editor-write-plugin.html" aria-current="page">Write a plugin</a>
+<ul><li><a href="#a-small-plugin">A small plugin</a></li><li><a href="#the-file-plugin-json">The file plugin.json</a></li><li><a href="#messages-from-the-editor">Messages from the editor</a></li><li><a href="#messages-to-the-editor">Messages to the editor</a></li><li><a href="#calls-that-need-a-right">Calls that need a right</a></li><li><a href="#what-a-pane-shows">What a pane shows</a></li><li><a href="#limits">Limits</a></li><li><a href="#finding-a-fault">Finding a fault</a></li></ul></li></ul></details>
+<details><summary>Kernels</summary>
+<ul><li><a href="kernel.html">A program without a system</a></li>
+<li><a href="kernel-console.html">A console</a></li>
+<li><a href="kernel-memory.html">Memory and pages</a></li>
+<li><a href="kernel-disk.html">Files on a disk</a></li>
+<li><a href="kernel-programs.html">Programs and system calls</a></li>
+<li><a href="kernel-loader.html">A boot loader</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Write a plugin</h1>
+<p class="about">The files, the messages, the rights and the limits.</p>
+<p>A plugin is a program that the editor starts. It reads messages from its standard input and writes messages to its standard output, one on each line. Any language that can do this will do.</p>
+<p>It runs with the rights of your account. The rights in <code class="s">plugin.json</code> limit only what the editor does for it.</p>
+<h2 id="a-small-plugin"><a href="#a-small-plugin">A small plugin</a></h2>
+<p>This one adds a command that counts the lines of the file in view. It needs SBCL, a Common Lisp compiler. Make a folder for it:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">mkdir -p ~/.config/editor/plugins/line_count
+</span></code></pre></figure>
+<p>Save three files there. The first is <code class="s">plugin.json</code>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">{
+</span><span class="ln" style="--in: 2">  "name": "line_count",
+</span><span class="ln" style="--in: 2">  "version": "1.0",
+</span><span class="ln" style="--in: 2">  "description": "Says how many lines the file in view has.",
+</span><span class="ln" style="--in: 2">  "program": ["sbcl", "--script", "line_count.lisp"],
+</span><span class="ln" style="--in: 2">  "commands": [{ "id": "count", "title": "Count the lines" }],
+</span><span class="ln" style="--in: 2">  "allows": ["read_text"]
+</span><span class="ln">}
+</span></code></pre></figure>
+<p>The second is <code class="s">line_count.lisp</code>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">;;;; Says how many lines the file in view has.
+</span><span class="ln">
+</span><span class="ln">(load (merge-pathnames "json.lisp" *load-truename*))
+</span><span class="ln">
+</span><span class="ln">(defun send-message (&amp;rest names-and-values)
+</span><span class="ln" style="--in: 2">  (write-line (json:print-to-text (apply #'json:object "jsonrpc" "2.0" names-and-values)))
+</span><span class="ln" style="--in: 2">  (finish-output))
+</span><span class="ln">
+</span><span class="ln">(defun count-lines (text)
+</span><span class="ln" style="--in: 2">  (with-input-from-string (lines text)
+</span><span class="ln" style="--in: 4">    (loop while (read-line lines nil)
+</span><span class="ln" style="--in: 10">          count t)))
+</span><span class="ln">
+</span><span class="ln">(defun show-text (text)
+</span><span class="ln" style="--in: 2">  (send-message "method" "message/show" "params" (json:object "text" text)))
+</span><span class="ln">
+</span><span class="ln">(defun answer-request (message method)
+</span><span class="ln" style="--in: 2">  (send-message "id" (json:find-member message "id") "result" :null)
+</span><span class="ln">
+</span><span class="ln" style="--in: 2">  (when (string= method "command")
+</span><span class="ln" style="--in: 4">    (send-message "id" "text" "method" "editor/text" "params" (json:object))))
+</span><span class="ln">
+</span><span class="ln">(defun take-answer (message)
+</span><span class="ln" style="--in: 2">  (show-text (if (json:has-member message "error")
+</span><span class="ln" style="--in: 17">                 (json:find-member message "error" "message")
+</span><span class="ln" style="--in: 17">                 (format nil "Lines in this file: ~d"
+</span><span class="ln" style="--in: 25">                         (count-lines (json:find-member message "result" "text"))))))
+</span><span class="ln">
+</span><span class="ln">(loop for line = (read-line *standard-input* nil)
+</span><span class="ln" style="--in: 6">      while line
+</span><span class="ln" style="--in: 6">      do (let* ((message (json:parse line))
+</span><span class="ln" style="--in: 16">                (method (json:find-member message "method")))
+</span><span class="ln" style="--in: 11">           (cond
+</span><span class="ln" style="--in: 13">             ((equal method "stop") (return))
+</span><span class="ln" style="--in: 13">             (method (answer-request message method))
+</span><span class="ln" style="--in: 13">             (t (take-answer message)))))
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 36 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p>The third is <a href="../web/plugins/line_count/json.lisp">json.lisp</a>, which reads and writes the messages.</p>
+<p>Choose “Show plugins” in the command list, “Reload plugins” in the pane, and then “Allow”. “Count the lines” is now in the command list, and the number appears in the last row of the window.</p>
+<h2 id="the-file-plugin-json"><a href="#the-file-plugin-json">The file plugin.json</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Field"><code class="s">name</code></td>
+<td data-in="What it holds">Up to 64 letters, digits, dots, hyphens and underscores. Every plugin needs one.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">version</code></td>
+<td data-in="What it holds">Any text that isn’t empty. Every plugin needs one.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">program</code></td>
+<td data-in="What it holds">The program and its arguments. It starts in the folder of the plugin. Every plugin needs one.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">description</code></td>
+<td data-in="What it holds">A text for the pane that lists the plugins.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">commands</code></td>
+<td data-in="What it holds">An <code class="s">id</code> and a <code class="s">title</code> for each command. The editor reads a <code class="s">key</code> too and doesn’t use it yet.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">files</code></td>
+<td data-in="What it holds">Patterns such as <code class="s">*.ves</code> or <code class="s">src/**/*.c</code>. A file that matches sends <code class="s">file_opened</code> when it comes into view.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">events</code></td>
+<td data-in="What it holds"><code class="s">saved</code> is the one event to ask for.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">panes</code></td>
+<td data-in="What it holds">An <code class="s">id</code>, a <code class="s">title</code> and a <code class="s">side</code> for each pane. The side is <code class="s">left</code>, <code class="s">right</code> or <code class="s">bottom</code>.</td>
+</tr>
+<tr>
+<td data-in="Field"><code class="s">allows</code></td>
+<td data-in="What it holds">The rights that the plugin asks for.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pane that lists the plugins has each mistake in the file with its line.</p>
+<p>The program starts when there is work for it: a command, a pane on the screen, a file that matches or an event. The editor never loads a plugin from the project that is open.</p>
+<h2 id="messages-from-the-editor"><a href="#messages-from-the-editor">Messages from the editor</a></h2>
+<p>The messages follow JSON-RPC 2.0. One with an <code class="s">id</code> wants an answer with the same <code class="s">id</code>, and <code class="s">null</code> is enough:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">{"jsonrpc": "2.0", "id": 1, "result": null}
+</span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When it comes</th>
+<th>What <code class="s">params</code> holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Method"><code class="s">start</code></td>
+<td data-in="When it comes">First, each time the program starts</td>
+<td data-in="What params holds"><code class="s">folder</code>, <code class="s">theme</code>, <code class="s">language</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">command</code></td>
+<td data-in="When it comes">Somebody runs your command</td>
+<td data-in="What params holds"><code class="s">id</code>, and <code class="s">context</code> with the <code class="s">path</code> of the file in view</td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">event</code></td>
+<td data-in="When it comes">A file was opened or saved</td>
+<td data-in="What params holds"><code class="s">name</code>, and <code class="s">details</code> with the <code class="s">path</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">pane/show</code></td>
+<td data-in="When it comes">Your pane is on the screen</td>
+<td data-in="What params holds"><code class="s">pane</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">pane/hide</code></td>
+<td data-in="When it comes">Your pane has left the screen</td>
+<td data-in="What params holds"><code class="s">pane</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">pane/action</code></td>
+<td data-in="When it comes">Somebody used your pane</td>
+<td data-in="What params holds"><code class="s">pane</code>, <code class="s">node</code>, <code class="s">action</code>, <code class="s">value</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">stop</code></td>
+<td data-in="When it comes">The program has to end</td>
+<td data-in="What params holds">Nothing, and it wants no answer</td>
+</tr>
+</tbody>
+</table></div>
+<p>An <code class="s">action</code> is <code class="s">press</code>, <code class="s">change</code> or <code class="s">enter</code>.</p>
+<p>A command that failed answers with an error, and the editor shows its message:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">{"jsonrpc": "2.0", "id": 3, "error": {"code": 1, "message": "There is nothing to count"}}
+</span></code></pre></figure>
+<h2 id="messages-to-the-editor"><a href="#messages-to-the-editor">Messages to the editor</a></h2>
+<p>These need no right. Send them without an <code class="s">id</code>, or with one to learn whether they were taken.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>What <code class="s">params</code> holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Method"><code class="s">message/show</code></td>
+<td data-in="What it does">Shows a sentence.</td>
+<td data-in="What params holds"><code class="s">text</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">status/set</code></td>
+<td data-in="What it does">Puts a text under the name of the plugin in the list.</td>
+<td data-in="What params holds"><code class="s">text</code></td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">marks/set</code></td>
+<td data-in="What it does">Puts marks beside lines of a file.</td>
+<td data-in="What params holds"><code class="s">path</code>, and <code class="s">marks</code> with a <code class="s">line</code> and a <code class="s">text</code> each</td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">notes/set</code></td>
+<td data-in="What it does">Puts notes beside lines of a file.</td>
+<td data-in="What params holds"><code class="s">path</code>, and <code class="s">notes</code> with a <code class="s">line</code> and a <code class="s">text</code> each</td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">pane/set</code></td>
+<td data-in="What it does">Replaces what a pane shows.</td>
+<td data-in="What params holds"><code class="s">pane</code>, <code class="s">tree</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lines count from 1. New marks or notes replace the earlier ones of that file.</p>
+<h2 id="calls-that-need-a-right"><a href="#calls-that-need-a-right">Calls that need a right</a></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Right</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Method"><code class="s">editor/text</code></td>
+<td data-in="Right"><code class="s">read_text</code></td>
+<td data-in="What it does">Gives the <code class="s">path</code> and <code class="s">text</code> of the file in view, with the <code class="s">start</code> and <code class="s">end</code> of the selection in bytes.</td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">editor/replace</code></td>
+<td data-in="Right"><code class="s">change_text</code></td>
+<td data-in="What it does">Puts a <code class="s">text</code> in place of the selection, as one step to undo.</td>
+</tr>
+<tr>
+<td data-in="Method"><code class="s">editor/open</code></td>
+<td data-in="Right"><code class="s">open_files</code></td>
+<td data-in="What it does">Shows the file <code class="s">path</code> at a <code class="s">line</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Send them with an <code class="s">id</code> that you choose, and the answer has the same one. The editor asks once for all the rights of a plugin.</p>
+<p>A call works only for files in the folder that is open. <code class="s">editor/replace</code> also needs a file that you read or got a command for, with no change since.</p>
+<p>An error has one of these codes:</p>
+<ul>
+<li><code class="s">-32000</code> says that the editor refused the call.</li>
+<li><code class="s">-32001</code> says that a right is missing, or that too many calls are open.</li>
+<li><code class="s">-32601</code> says that there is no such call.</li>
+<li><code class="s">-32602</code> says that the content is wrong.</li>
+</ul>
+<h2 id="what-a-pane-shows"><a href="#what-a-pane-shows">What a pane shows</a></h2>
+<p>A pane shows a tree of nodes, and each node has a <code class="s">kind</code>:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">{"kind": "column", "children": [
+</span><span class="ln" style="--in: 2">  {"kind": "heading", "text": "Build"},
+</span><span class="ln" style="--in: 2">  {"kind": "bar", "value": 0.4},
+</span><span class="ln" style="--in: 2">  {"kind": "choice", "id": "mode", "options": ["debug", "release"], "value": "debug"},
+</span><span class="ln" style="--in: 2">  {"kind": "button", "id": "run", "text": "Run"}
+</span><span class="ln">]}
+</span></code></pre></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Its own fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Kind"><code class="s">column</code>, <code class="s">list</code>, <code class="s">row</code></td>
+<td data-in="Its own fields"><code class="s">children</code></td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">text</code>, <code class="s">heading</code>, <code class="s">code</code></td>
+<td data-in="Its own fields"><code class="s">text</code>. With an <code class="s">id</code> it can be pressed.</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">button</code></td>
+<td data-in="Its own fields"><code class="s">text</code></td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">field</code></td>
+<td data-in="Its own fields"><code class="s">value</code>, and <code class="s">text</code> as the hint in an empty one</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">check</code></td>
+<td data-in="Its own fields"><code class="s">text</code>, and <code class="s">value</code> as <code class="s">true</code> or <code class="s">false</code></td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">choice</code></td>
+<td data-in="Its own fields"><code class="s">options</code> and <code class="s">value</code></td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">table</code></td>
+<td data-in="Its own fields"><code class="s">columns</code>, and one <code class="s">row</code> in <code class="s">children</code> for each line</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">bar</code></td>
+<td data-in="Its own fields"><code class="s">value</code> from 0 to 1</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">line_chart</code></td>
+<td data-in="Its own fields"><code class="s">points</code> with a <code class="s">text</code>, or <code class="s">lines</code> with a <code class="s">name</code> and <code class="s">points</code> each</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">image</code></td>
+<td data-in="Its own fields"><code class="s">path</code>. The editor shows the path as text for now.</td>
+</tr>
+<tr>
+<td data-in="Kind"><code class="s">spacer</code>, <code class="s">separator</code></td>
+<td data-in="Its own fields">None</td>
+</tr>
+</tbody>
+</table></div>
+<p>A node without an <code class="s">id</code> sends nothing when it is used, and no two nodes of a tree share one. <code class="s">color</code> gives a text one of the colors <code class="s">plain</code>, <code class="s">link</code>, <code class="s">value</code>, <code class="s">quiet</code>, <code class="s">error</code>, <code class="s">removed</code>, <code class="s">added</code> or <code class="s">good</code>.</p>
+<h2 id="limits"><a href="#limits">Limits</a></h2>
+<ul>
+<li>A plugin and all it starts have 512 MiB of memory.</li>
+<li>It ends after 300 seconds without work, an open request or a pane on the screen.</li>
+<li>A request without an answer counts as a failure after 5 seconds. After 5 failures in a row the editor stops the plugin.</li>
+<li>After <code class="s">stop</code> it has 500 milliseconds to end.</li>
+<li>A tree has at most 5,000 nodes and 1 MiB.</li>
+<li><code class="s">editor/text</code> gives files of up to 4 MiB.</li>
+</ul>
+<h2 id="finding-a-fault"><a href="#finding-a-fault">Finding a fault</a></h2>
+<p>The pane that lists the plugins says why one stopped or didn’t start. After an exit code above 0 it has the last line of the standard error.</p>
+<p>You can also start the program by hand and give it a message:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln">cd ~/.config/editor/plugins/line_count
+</span><span class="ln">echo '{"jsonrpc":"2.0","id":1,"method":"command","params":{"id":"count"}}' \
+</span><span class="ln" style="--in: 2">  | sbcl --script line_count.lisp
+</span></code></pre></figure>
+<p>It answers with two messages:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">{"jsonrpc":"2.0","id":1,"result":null}
+</span><span class="ln">{"jsonrpc":"2.0","id":"text","method":"editor/text","params":{}}
+</span></code></pre></figure>
+<p>Write only messages to the standard output, and a log to a file. The editor can’t read any other line there.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="editor-plugins.html"><span>Previous</span>Plugins and profiles</a>
+<a class="next" href="kernel.html"><span>Next</span>A program without a system</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
+<script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Home</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/install.html">Install</a>
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

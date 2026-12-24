@@ -1,17 +1,17 @@
 ;;;; Times how long six compilers take to build all jobs, in seconds of the processor, and writes
-;;;; them to bench/buildtime.json. The word is an empty folder for the builds.
+;;;; them to bench/numbers/buildtime.json. The word is an empty folder for the builds.
 
 (defpackage #:ves-website/bench/buildtime
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/builds #:build-start #:name-kind)
-  (:import-from #:ves-website/bench/compilers
+  (:import-from #:ves-website/bench/build/builds #:build-start #:name-kind)
+  (:import-from #:ves-website/bench/build/compilers
                 #:build-for-this-machine #:pick-kinds #:write-ves-job)
-  (:import-from #:ves-website/bench/expect #:*job-names*)
-  (:import-from #:ves-website/bench/platforms #:find-platform)
-  (:import-from #:ves-website/bench/projects #:build-program)
-  (:import-from #:ves-website/bench/runtimes #:write-ada-runtimes)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:make-object #:write-json)
+  (:import-from #:ves-website/bench/build/platforms #:find-platform)
+  (:import-from #:ves-website/bench/build/projects #:build-program)
+  (:import-from #:ves-website/bench/build/runtimes #:write-ada-runtimes)
+  (:import-from #:ves-website/bench/expected/answers #:*job-names*)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:make-object #:write-json)
   (:export #:main))
 
 (in-package #:ves-website/bench/buildtime)
@@ -66,6 +66,6 @@
                            collect name
                            collect (find-best-time name turns))))
     (format t "~{~20a ~5,3f s~%~}" best-times)
-    (write-json (locate "bench/buildtime.json") (apply #'make-object best-times))
+    (write-json (locate "bench/numbers/buildtime.json") (apply #'make-object best-times))
 
     t))

@@ -3,8 +3,8 @@
 
 (defpackage #:ves-website/bench/number_text/inputs
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:write-text)
-  (:import-from #:ves-website/builder/json
+  (:import-from #:ves-website/builder/common/files #:locate #:write-text)
+  (:import-from #:ves-website/builder/common/json
                 #:field #:list-pairs #:make-object #:quote-json #:read-json)
   (:export #:make-ves-inputs #:read-inputs #:take-first-inputs #:write-inputs))
 

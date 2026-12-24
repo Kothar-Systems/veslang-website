@@ -2,14 +2,14 @@
 
 (defpackage #:ves-website/tests/stillness
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:do-each)
-  (:import-from #:ves-website/builder/json #:field #:make-object)
-  (:import-from #:ves-website/tests/browser #:send-command #:take-event)
-  (:import-from #:ves-website/tests/faults #:expect)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:do-each)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object)
+  (:import-from #:ves-website/tests/browser/devtools #:send-command #:take-event)
+  (:import-from #:ves-website/tests/browser/page
                 #:*desktop* #:*phone* #:add-script #:ask #:close-page #:open-tab #:page-browser
                 #:page-session #:rest-in-page #:send-to-page #:site-address #:site-browser
                 #:size-width #:visit)
+  (:import-from #:ves-website/tests/faults #:expect)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/stillness)

@@ -1,15 +1,15 @@
 ;;;; Counts the instructions of the f32 functions in Ves and in newlib, and writes them into
-;;;; bench/math.json. The word is a folder for the programs.
+;;;; bench/numbers/math.json. The word is a folder for the programs.
 
 (defpackage #:ves-website/bench/math_work/measure
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/projects
+  (:import-from #:ves-website/bench/build/projects
                 #:build-target-project #:count-instructions #:fill-program)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:field #:read-json #:write-json)
-  (:import-from #:ves-website/builder/texts #:cut-end #:cut-start #:holds #:starts-with)
-  (:import-from #:ves-website/tools/commands #:run-or-stop)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:field #:read-json #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:cut-end #:cut-start #:holds #:starts-with)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
   (:export #:main))
 
 (in-package #:ves-website/bench/math_work/measure)
@@ -141,7 +141,7 @@
 
 (defun main (words)
   (let* ((work-folder (uiop:ensure-directory-pathname (first words)))
-         (path (locate "bench/math.json"))
+         (path (locate "bench/numbers/math.json"))
          (rows (read-json path))
          (counted-rows (remove-if-not (lambda (row) (field row "instructions")) rows)))
     (ensure-directories-exist work-folder)

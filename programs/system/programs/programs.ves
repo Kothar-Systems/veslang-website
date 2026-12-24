@@ -1,0 +1,122 @@
+@module """
+Runs a program from the disk in memory of its own, and answers its system calls.
+"""
+module Programs {
+    use ELF
+    use Pages
+    use Pages::Frames
+    use Pages::UserMemory
+    use Pages::UserSpace
+    use SystemMemory
+
+    stack_start: u64 = 0x7000_0000
+
+    stack_size: u64 = 64KiB
+
+    @doc """
+    How many times the clock may stop a program before it has to go.
+    """
+    most_pauses: u32 = 20
+
+    @doc """
+    Two system calls with their numbers on Linux, and what Linux answers to a wrong one.
+    """
+    write_call: u64 = 1
+
+    exit_call: u64 = 231
+
+    bad_address: u64 = 0xFFFF_FFFF_FFFF_FFF2
+
+    no_such_call: u64 = 0xFFFF_FFFF_FFFF_FFDA
+
+    @function """
+    Gives a program its memory and its stack, and sets it to its first instruction.
+    """
+    load(
+        change space: UserSpace::Space<16, 256>,
+        change frames: Frames::Frames<512>,
+        change program: UserMode::Program,
+        file: [u8; ..65_536],
+    ) = bool {
+        UserSpace::empty(space, frames)
+        _ = SystemMemory::map_system(space.tables) or ret false
+        _ = UserSpace::load(space, frames, file) == Finished or ret false
+        _ = UserSpace::add(space, frames, stack_start, stack_size, Data) == Finished or ret false
+
+        when ELF::read_head(file) {
+            Some(head) -> {
+                top: u64 = stack_start + stack_size - 64
+                UserMode::start_at(program, space.tables.start, head.entry, top)
+
+                true
+            }
+            Nothing -> false
+        }
+    } $ {
+        public
+    }
+
+    @function """
+    Runs a program to its end, or stops it when it breaks a rule or takes too long.
+    """
+    run(
+        change core: Core,
+        change port: SerialPort,
+        change program: UserMode::Program,
+        space: UserSpace::Space<16, 256>,
+    ) = none {
+        var pauses: u32 = 0
+
+        for _ in 1..1_000_000 {
+            when UserMode::run(core, program) {
+                Asks -> {
+                    call = UserMode::call_of(program)
+                    _ = validate(call.number) != exit_call or ret Log::info("the program ended")
+                    UserMode::answer(program, carry_out(port, space, call))
+                }
+                Paused -> {
+                    pauses = pauses +| 1
+                    _ = pauses < most_pauses or ret Log::warn("the program took too long")
+                }
+                Broke(fault) -> {
+                    number = fault.number
+
+                    ret Log::warn("the processor stopped it with exception {number}")
+                }
+            }
+        }
+    } $ {
+        public
+    }
+
+    carry_out(
+        change port: SerialPort,
+        space: UserSpace::Space<16, 256>,
+        call: UserMode::Call,
+    ) = u64 {
+        when validate(call.number) {
+            ^write_call -> write(port, space, call.values[1], call.values[2])
+            _ -> no_such_call
+        }
+    }
+
+    @function """
+    Prints bytes of a program. The program chose the address, so it is looked up in its own map.
+    """
+    write(
+        change port: SerialPort,
+        space: UserSpace::Space<16, 256>,
+        address: untrusted u64,
+        size: untrusted u64,
+    ) = u64 {
+        var bytes: Bounded<u8, 256> = Bounded()
+        count = min([validate(size), 256])
+        _ = UserMemory::read_into(space.tables, address, count, bytes) or ret bad_address
+
+        for byte in bytes {
+            _ = Serial::send(port, byte) or ret bad_address
+        }
+
+        count
+    }
+}

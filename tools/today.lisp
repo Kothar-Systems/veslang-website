@@ -1,23 +1,25 @@
 ;;;; Builds each listing of the guide and each program that a page shows as refused, and writes
-;;;; what the compiler says of them to guide/today.json.
+;;;; what the compiler says of them to data/today.json.
 
 (defpackage #:ves-website/tools/today
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate #:read-text #:write-text)
-  (:import-from #:ves-website/builder/json #:field #:list-values #:make-object #:write-json)
-  (:import-from #:ves-website/builder/listings #:read-option)
-  (:import-from #:ves-website/builder/programs #:read-program)
-  (:import-from #:ves-website/builder/texts #:holds #:read-options #:split-lines)
-  (:import-from #:ves-website/builder/verdicts #:make-listing-key)
-  (:import-from #:ves-website/tools/commands #:with-work-folder)
-  (:import-from #:ves-website/tools/guide-listings
-                #:find-chapters #:has-word #:is-empty #:listing-name #:listing-options
-                #:listing-source #:make-listing #:read-listings #:read-stop)
-  (:import-from #:ves-website/tools/listing-verdicts
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text #:write-text)
+  (:import-from #:ves-website/builder/common/json
+                #:field #:list-values #:make-object #:write-json)
+  (:import-from #:ves-website/builder/common/texts #:holds #:read-options #:split-lines)
+  (:import-from #:ves-website/builder/guide/sources #:list-chapter-files)
+  (:import-from #:ves-website/builder/listings/listings #:read-option)
+  (:import-from #:ves-website/builder/listings/programs #:read-program)
+  (:import-from #:ves-website/builder/listings/verdicts #:make-listing-key)
+  (:import-from #:ves-website/tools/listings/guide-listings
+                #:has-word #:is-empty #:listing-name #:listing-options #:listing-source
+                #:make-listing #:read-listings #:read-stop)
+  (:import-from #:ves-website/tools/listings/page-programs #:find-page-programs)
+  (:import-from #:ves-website/tools/listings/verdicts
                 #:judge-listing #:verdict-kind #:verdict-message #:verdict-needs)
-  (:import-from #:ves-website/tools/page-programs #:find-page-programs)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
-  (:import-from #:ves-website/tools/ves-projects
+  (:import-from #:ves-website/tools/running/commands #:with-work-folder)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
+  (:import-from #:ves-website/tools/running/ves-projects
                 #:*board-build* #:*linux-build* #:build-error-code #:build-error-text
                 #:build-listings #:build-project #:run-project #:write-project)
   (:export #:main))
@@ -166,7 +168,7 @@
 (defun judge-everything ()
   (let ((refused-programs (remove-if-not #'read-stop (find-page-programs))))
     (append (mapcar #'judge-refused-program refused-programs)
-            (apply #'append (map-in-parallel *threads* #'judge-chapter (find-chapters))))))
+            (apply #'append (map-in-parallel *threads* #'judge-chapter (list-chapter-files))))))
 
 (defun gather-entries (pairs)
   (let ((entries (make-object)))
@@ -191,7 +193,7 @@
   (declare (ignore words))
   (let* ((entries-by-key (gather-entries (judge-everything)))
          (entries (list-values entries-by-key)))
-    (write-json (locate "guide/today.json") entries-by-key)
+    (write-json (locate "data/today.json") entries-by-key)
     (mapc #'print-entry entries)
 
     (format t "~d build, ~d stop, ~d not yet, ~d with a gap~%"

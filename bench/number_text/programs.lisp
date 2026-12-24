@@ -2,11 +2,11 @@
 
 (defpackage #:ves-website/bench/number_text/programs
   (:use #:common-lisp)
+  (:import-from #:ves-website/bench/build/projects #:build-target-project #:fill-program)
   (:import-from #:ves-website/bench/number_text/inputs #:make-ves-inputs)
-  (:import-from #:ves-website/bench/projects #:build-target-project #:fill-program)
-  (:import-from #:ves-website/builder/files #:locate #:read-text #:write-text)
-  (:import-from #:ves-website/builder/texts #:replace-text)
-  (:import-from #:ves-website/tools/commands #:run-or-stop #:write-word)
+  (:import-from #:ves-website/builder/common/files #:locate #:read-text #:write-text)
+  (:import-from #:ves-website/builder/common/texts #:replace-text)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop #:write-word)
   (:export #:*languages* #:build-text-program #:find-write-job))
 
 (in-package #:ves-website/bench/number_text/programs)

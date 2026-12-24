@@ -3,14 +3,15 @@
 (defpackage #:ves-website/tools/stills
   (:use #:common-lisp #:parenscript)
   (:import-from #:cl-base64 #:base64-string-to-usb8-array)
-  (:import-from #:ves-website/builder/browser-forms #:select)
-  (:import-from #:ves-website/builder/files #:locate #:write-bytes)
-  (:import-from #:ves-website/builder/texts #:split-at-first)
-  (:import-from #:ves-website/tests/browser #:start-browser #:stop-browser)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:select)
+  (:import-from #:ves-website/builder/common/files #:locate #:write-bytes)
+  (:import-from #:ves-website/builder/common/texts #:split-at-first)
+  (:import-from #:ves-website/tests/browser/devtools #:start-browser #:stop-browser)
+  (:import-from #:ves-website/tests/browser/page
                 #:close-page #:make-site #:make-size #:open-page #:run-forms #:scroll-to
                 #:wait-until)
-  (:import-from #:ves-website/tests/site-server #:find-address #:start-server #:stop-server)
+  (:import-from #:ves-website/tests/browser/site-server
+                #:find-address #:start-server #:stop-server)
   (:export #:main))
 
 (in-package #:ves-website/tools/stills)

@@ -3,11 +3,11 @@
 
 (defpackage #:ves-website/bench/cluster/record
   (:use #:common-lisp)
-  (:import-from #:ves-website/bench/projects #:build-target-project #:fill-program)
-  (:import-from #:ves-website/builder/files #:locate #:write-text)
-  (:import-from #:ves-website/builder/texts #:split-lines #:split-words)
-  (:import-from #:ves-website/tools/commands #:run-or-stop)
-  (:import-from #:ves-website/tools/threads #:map-in-parallel)
+  (:import-from #:ves-website/bench/build/projects #:build-target-project #:fill-program)
+  (:import-from #:ves-website/builder/common/files #:locate #:write-text)
+  (:import-from #:ves-website/builder/common/texts #:split-lines #:split-words)
+  (:import-from #:ves-website/tools/running/commands #:run-or-stop)
+  (:import-from #:ves-website/tools/running/threads #:map-in-parallel)
   (:export #:main))
 
 (in-package #:ves-website/bench/cluster/record)
@@ -50,7 +50,7 @@
          (records (map-in-parallel *threads*
                                    (lambda (change) (record-change work-folder change))
                                    (list-changes))))
-    (write-text (locate "bench/cluster/cluster.json")
+    (write-text (locate "bench/numbers/cluster.json")
                 (format nil "[~%~{~a~^,~%~}~%]~%" records))
 
     t))

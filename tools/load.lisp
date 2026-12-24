@@ -2,7 +2,7 @@
 
 (defpackage #:ves-website/tools/load
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate)
+  (:import-from #:ves-website/builder/common/files #:locate)
   (:export #:main))
 
 (in-package #:ves-website/tools/load)

@@ -2,10 +2,10 @@
 
 (defpackage #:ves-website/tests/menu
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select #:select-all)
-  (:import-from #:ves-website/tests/faults #:compare #:expect)
-  (:import-from #:ves-website/tests/page
+  (:import-from #:ves-website/builder/browser/browser-forms #:select #:select-all)
+  (:import-from #:ves-website/tests/browser/page
                 #:*phone* #:ask #:check-pages #:click #:make-size #:open-page #:wait-until)
+  (:import-from #:ves-website/tests/faults #:compare #:expect)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/menu)
@@ -47,7 +47,7 @@
 
     (append (compare "the links in the open menu"
                      (ask page '(length (select-all "#menu:popover-open a")))
-                     7)
+                     8)
             (progn
               (click page ".menu-button")
               (expect (ask page '(not (select "#menu:popover-open")))

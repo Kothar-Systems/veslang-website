@@ -2,9 +2,9 @@
 
 (defpackage #:ves-website/tests/links
   (:use #:common-lisp #:parenscript)
-  (:import-from #:ves-website/builder/browser-forms #:select-all)
-  (:import-from #:ves-website/tests/page #:*desktop* #:*phone* #:check-pages)
-  (:import-from #:ves-website/tests/site-pages #:*main-pages*)
+  (:import-from #:ves-website/builder/browser/browser-forms #:select-all)
+  (:import-from #:ves-website/tests/browser/page #:*desktop* #:*phone* #:check-pages)
+  (:import-from #:ves-website/tests/browser/site-pages #:*main-pages*)
   (:export #:*tests*))
 
 (in-package #:ves-website/tests/links)

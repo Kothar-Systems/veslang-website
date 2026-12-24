@@ -3,9 +3,9 @@
 
 (defpackage #:ves-website/tools/functions
   (:use #:common-lisp)
-  (:import-from #:ves-website/builder/files #:locate)
-  (:import-from #:ves-website/builder/json #:field #:make-object #:write-json)
-  (:import-from #:ves-website/tools/library-documents #:read-document)
+  (:import-from #:ves-website/builder/common/files #:locate)
+  (:import-from #:ves-website/builder/common/json #:field #:make-object #:write-json)
+  (:import-from #:ves-website/tools/library/documents #:read-document)
   (:export #:main))
 
 (in-package #:ves-website/tools/functions)
@@ -42,6 +42,10 @@
                    :about "Drones, radios, motors, lidars, sensors of motion and rockets."
                    :sources '(("flight.md") ("radio_control.md") ("motor.md") ("lidar.md")
                               ("sensor.md") ("rocket.md")))
+        (make-book :slug "calls-kernels"
+                   :title "Kernel calls"
+                   :about "Disks, pages of memory, programs of users and what the firmware tells."
+                   :sources '(("library.md" "Storage and pages of a kernel")))
         (make-book :slug "calls-crypto"
                    :title "Crypto calls"
                    :about "Each module of the crypto library."
