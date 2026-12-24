@@ -39,6 +39,7 @@ uint32_t bench(uint32_t rounds)
             for (uint8_t j = 0; j < SIDE; j++) {
                 right[i][j] = product[i][j] + (i == j ? 65536 : 0);
                 answer = answer * 31 + (uint32_t)product[i][j];
+                left[i][j] = (int32_t)(answer & 0x3FFF) - 0x2000;
             }
         }
     }

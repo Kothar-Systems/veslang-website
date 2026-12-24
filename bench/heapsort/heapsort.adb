@@ -1,10 +1,10 @@
 package body Heapsort is
 
-   Data : array (Unsigned_8 range 0 .. 127) of Unsigned_16;
+   Data : array (Natural range 0 .. 127) of Unsigned_16;
 
-   procedure Sift_Down (First, Last : Unsigned_8) is
-      Root  : Unsigned_8 := First;
-      Child : Unsigned_8;
+   procedure Sift_Down (First, Last : Natural) is
+      Root  : Natural := First;
+      Child : Natural;
       Value : constant Unsigned_16 := Data (First);
    begin
       while Root * 2 + 1 <= Last loop
@@ -26,11 +26,11 @@ package body Heapsort is
    procedure Sort_Data is
       Largest : Unsigned_16;
    begin
-      for I in reverse Unsigned_8 range 0 .. 63 loop
+      for I in reverse 0 .. 63 loop
          Sift_Down (I, 127);
       end loop;
 
-      for Last in reverse Unsigned_8 range 1 .. 127 loop
+      for Last in reverse 1 .. Data'Last loop
          Largest := Data (0);
          Data (0) := Data (Last);
          Data (Last) := Largest;
@@ -51,7 +51,7 @@ package body Heapsort is
 
          Sort_Data;
 
-         for I in Unsigned_8 range 0 .. 7 loop
+         for I in 0 .. 7 loop
             Answer := Answer * 31 + Unsigned_32 (Data (I * 16));
          end loop;
       end loop;

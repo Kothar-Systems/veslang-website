@@ -53,7 +53,7 @@ uint32_t bench(uint32_t rounds)
             uint8_t *packet = packets[i];
 
             for (uint8_t j = 0; j < 20; j++) {
-                packet[j] = (uint8_t)(j * 13 + i);
+                packet[j] = (uint8_t)(j * 13 + i + answer);
             }
 
             packet[0] = 0x45;

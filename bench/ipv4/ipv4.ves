@@ -48,7 +48,7 @@ bench(rounds uint32) = uint32
             at = addr(packets) + i * packet.size;
             j = address(0);
             while j < 20
-                uint8.at(at + j) = uint8.wrap(j * 13 + i);
+                uint8.at(at + j) = uint8.wrap(uint32(j * 13 + i) + (sum & 0xFF));
                 j = j + 1;
             uint8.at(at) = 0x45;
             packet.at(at).id = uint16.wrap(sum);

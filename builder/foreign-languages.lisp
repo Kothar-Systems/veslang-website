@@ -16,7 +16,7 @@
 (defparameter *c-comment* "//.*|/\\*.*?\\*/")
 
 (defparameter *c-number*
-  "\\b0x[0-9A-Fa-f_]+u?\\b|\\b\\d[\\d_]*(?:[iu]\\d+)?\\b")
+  "\\b0x[0-9A-Fa-f_]+[uUlL]*\\b|\\b\\d[\\d_]*(?:[iu]\\d+|[uUlL]+)?\\b")
 
 (defparameter *c-directive* '("kw" "^\\s*#\\w+"))
 

@@ -201,10 +201,12 @@
       "The size, the deepest stack and the longest time of every function. "
       (:a :href "guide/proofs.html#the-report" "Read one")))
     (:li
-     (:h3 "Your C stays")
+     (:h3 "Your C comes along")
      (:p
-      "Link your C archives and move one part of a product at a time. "
-      (:a :href "guide/cpu.html#c" "How to")))
+      "Link your C archives as they are, or let "
+      (:code "ves translate")
+      " write the C in Ves. It runs both and compares the answers. "
+      (:a :href "guide/translate.html" "How to")))
     (:li
      (:h3 "One tool")
      (:p
@@ -220,8 +222,10 @@
       (:a :href "ecosystem.html#alph" "Boards that share work")
       ", "
       (:a :href "ecosystem.html#crypto" "crypto")
-      " and "
+      ", "
       (:a :href "ecosystem.html#math" "exact math")
+      " and controllers for "
+      (:a :href "guide/motion.html" "drones and motors")
       " come with it."))
     (:li
      (:h3 "Speed beside C")

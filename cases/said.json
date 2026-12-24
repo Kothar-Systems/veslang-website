@@ -98,7 +98,7 @@
   },
   "rs": {
    "code": -6,
-   "output": "thread 'main' (2070333) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
+   "output": "thread 'main' (456817) has overflowed its stack\nfatal runtime error: stack overflow, aborting",
    "verdict": "Crashes",
    "warnings": ""
   },
@@ -212,7 +212,7 @@
     "smlad  r0, r3, r2, r0",
     "adds   r1, r1, #1",
     "cmp    r1, #16",
-    "bcc    loop",
+    "bne    loop",
     "b      end",
     "end:",
     "ssat   r0, #12, r0",
@@ -394,7 +394,7 @@
   "stop": {
    "code": 1,
    "says": [
-    "error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts",
+    "error[V1502]: hits can change, and a raw interrupt touches only atomic values and its layouts",
     "at src/main.ves:4"
    ]
   }
@@ -555,7 +555,7 @@
    "code": 0,
    "report": {
     "flash": 1572,
-    "longest": 1229,
+    "longest": 1223,
     "stack": 144
    },
    "says": []
@@ -572,7 +572,7 @@
   "time": {
    "code": 1,
    "says": [
-    "error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800",
+    "error[V0427]: Rover on input gaps can end 1223 cycles after its trigger, and its deadline leaves 800",
     "at src/main.ves:29",
     "The longest wait is 77us at 16 MHz. It adds up from:"
    ]
@@ -617,7 +617,7 @@
   },
   "rs": {
    "code": 101,
-   "output": "thread 'main' (2098083) panicked at cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+   "output": "thread 'main' (459405) panicked at cases/server/bug.rs:2:13:\nrange end index 32 out of range for slice of length 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
    "verdict": "Stops as it runs",
    "warnings": ""
   },

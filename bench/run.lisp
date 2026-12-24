@@ -14,7 +14,8 @@
                 #:run-by-steps #:run-in-avr-simulator #:run-in-emulator)
   (:import-from #:ves-website/bench/platforms
                 #:*platforms* #:is-avr #:is-board #:is-this-machine #:platform-clang
-                #:platform-name)
+                #:platform-machine #:platform-name)
+  (:import-from #:ves-website/bench/projects #:count-traced-run)
   (:import-from #:ves-website/bench/runtimes #:build-rust-cores #:write-ada-runtimes)
   (:import-from #:ves-website/builder/files #:read-text)
   (:import-from #:ves-website/builder/json #:field #:make-object #:read-json #:write-json)
@@ -40,12 +41,17 @@
     (let ((answer (run-in-emulator platform image note)))
       (values answer (parse-integer (read-text note) :junk-allowed t)))))
 
+(defun run-under-linux (platform image)
+  (multiple-value-bind (output count)
+      (count-traced-run (platform-machine platform) (merge-pathnames "trace" image) (list image))
+    (values (string-trim '(#\Newline) output) count)))
+
 (defun run-image (platform image)
-  "Gives the answer, and the instructions or cycles where something counts them."
+  "Gives the answer, and the instructions or cycles that it took."
   (cond ((is-this-machine platform) (run-by-steps (list image)))
         ((is-avr platform) (run-in-avr-simulator platform image))
         ((is-board platform) (run-on-board platform image))
-        (t (values (run-in-emulator platform image) nil))))
+        (t (run-under-linux platform image))))
 
 (defun count-work (platform image job rounds)
   "The work of a run, which has to give the right answer."
@@ -134,7 +140,8 @@
       (build-start work-folder platform rounds))))
 
 (defun make-row-key (row)
-  (join-texts "|" (loop for name in '("job" "platform" "language" "mode")
+  "A space sorts before every letter, so C stands before C++."
+  (join-texts " " (loop for name in '("job" "platform" "language" "mode")
                         collect (field row name))))
 
 (defun write-rows (path rows)

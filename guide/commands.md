@@ -25,6 +25,7 @@ These work today. Leave the folder out to use the one you're in.
 | `ves value limits.ves` | Prints the values of a file as JSON. `limit: u16 = 1000` gives `{"limit":1000}`. |
 | `ves report blinky` | Prints memory, stack, and the bytes and cycles of each function. |
 | `ves new blinky FeatherF405` | Makes a project that builds at once. |
+| `ves translate firmware` | Writes the C files of a folder in Ves, and compares both. See [Firmware in C](translate.html). |
 | `ves explain V0302` | Says what an error code means. |
 | `ves serve` | Answers an editor. |
 | `ves version` | Names the compiler you have. |

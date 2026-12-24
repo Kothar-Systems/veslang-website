@@ -21,7 +21,7 @@
 (defparameter *platforms*
   '(("x86-64" "LinuxX86_64" nil) ("rv64" "LinuxRISCV64" "qemu-riscv64")
     ("sifive" "LinuxRISCV32" "qemu-riscv32") ("stm32f405" "LinuxThumb" "qemu-arm")
-    ("raspi4" "LinuxArm64" "qemu-aarch64")))
+    ("aarch64" "LinuxArm64" "qemu-aarch64")))
 
 (defun count-run (program emulator rounds)
   "Gives the answer and the instructions of a run.

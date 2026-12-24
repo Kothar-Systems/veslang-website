@@ -49,6 +49,7 @@
 <details><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -62,6 +63,7 @@
 <li><a href="control.html">Control and time</a></li>
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -71,6 +73,7 @@
 <li><a href="calls-math.html">Math calls</a></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -79,7 +82,8 @@
 <li><a href="proofs.html" aria-current="page">Proof levels</a>
 <ul><li><a href="#the-four-levels">The four levels</a></li><li><a href="#what-happens-below-a-level">What happens below a level</a></li><li><a href="#limits">Limits</a></li><li><a href="#the-report">The report</a></li></ul></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li></ul></details>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -199,17 +203,17 @@
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
-</span><span class="ln" style="--in: 5">     3456 of 1048576 bytes of flash for code, constants and first values
+</span><span class="ln" style="--in: 5">     3616 of 1048576 bytes of flash for code, constants and first values
 </span><span class="ln" style="--in: 6">      256 of 114688 bytes of sram for values
 </span><span class="ln">
 </span><span class="ln">Stack at its worst
-</span><span class="ln" style="--in: 6">      200 bytes for the schedule and all it runs
-</span><span class="ln" style="--in: 7">       52 bytes for interrupt line 12, which runs Receiver on dma half receive
+</span><span class="ln" style="--in: 6">      228 bytes for the schedule and all it runs
+</span><span class="ln" style="--in: 7">       76 bytes for interrupt line 12, which runs Receiver on dma half receive
 </span><span class="ln" style="--in: 8">        0 bytes for the interrupt nothing holds back, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        0 bytes for a hard fault, which runs Bare::take_exception on a stack of its own
 </span><span class="ln" style="--in: 8">        8 bytes for the tick of the clock, which runs Bare::count_tick
-</span><span class="ln" style="--in: 6">      404 bytes in all, with 36 for the registers each interrupt saves
-</span><span class="ln" style="--in: 3">   114144 bytes are left for it
+</span><span class="ln" style="--in: 6">      456 bytes in all, with 36 for the registers each interrupt saves
+</span><span class="ln" style="--in: 3">   114112 bytes are left for it
 </span></code></pre></figure>
 <p>Then come all functions, the largest first. These are some of them:</p>
 <div class="scroll"><table>
@@ -224,42 +228,43 @@
 <tbody>
 <tr>
 <td data-in="Function">the schedule</td>
-<td data-in="Bytes">930</td>
-<td data-in="Stack">200</td>
+<td data-in="Bytes">1166</td>
+<td data-in="Stack">228</td>
 <td data-in="Cycles">unknown</td>
 </tr>
 <tr>
 <td data-in="Function"><code>Receiver on dma half receive</code></td>
-<td data-in="Bytes">232</td>
-<td data-in="Stack">52</td>
+<td data-in="Bytes">228</td>
+<td data-in="Stack">76</td>
 <td data-in="Cycles">4335, untested</td>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">Bare::count_tick</code></td>
-<td data-in="Bytes">212</td>
+<td data-in="Bytes">200</td>
 <td data-in="Stack">8</td>
-<td data-in="Cycles">372, untested</td>
-</tr>
-<tr>
-<td data-in="Function"><code class="s">Faults::may_restart</code></td>
-<td data-in="Bytes">126</td>
-<td data-in="Stack">32</td>
-<td data-in="Cycles">222, proven</td>
+<td data-in="Cycles">402, untested</td>
 </tr>
 <tr>
 <td data-in="Function"><code class="s">DMA::facts_of</code></td>
-<td data-in="Bytes">54</td>
+<td data-in="Bytes">56</td>
 <td data-in="Stack">12</td>
-<td data-in="Cycles">1757, proven</td>
+<td data-in="Cycles">2029, proven</td>
+</tr>
+<tr>
+<td data-in="Function"><code class="s">Registers::write_all</code></td>
+<td data-in="Bytes">48</td>
+<td data-in="Stack">16</td>
+<td data-in="Cycles">668, untested</td>
 </tr>
 </tbody>
 </table></div>
+<p>The build often puts a function into the code that calls it. The report measures such a function alone, and names the code that holds it.</p>
 <p><code class="s">untested</code> means that the function reaches a device, and no manual gives the time of that. <code class="s">unknown</code> means that the build can’t tell. The report also lists each <code class="s">validate</code> and <code class="s">declassify</code>, each release the build added, and each <code class="s">clamp</code> that can lose a value, with the values it loses.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="build-time.html"><span>Previous</span>Build time</a>
 <a class="next" href="tests.html"><span>Next</span>Tests</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=372032ba" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

@@ -50,6 +50,7 @@
 <details><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -63,6 +64,7 @@
 <li><a href="control.html">Control and time</a></li>
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-math.html">Math calls</a></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -79,7 +82,8 @@
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li></ul></details>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -241,6 +245,7 @@
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln hit"><span class="fn">total</span><span class="op">(</span>count<span class="op">:</span> <span class="type">u8</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="op">-&gt;</span> count <span class="op">+%</span> <span class="num">200</span>
 </span></code></pre><div class="said"><b>The build stops on line 1.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0507">V0507</a>]: count +% 200 wraps at 8 bits before it goes into u16</span><span class="tl">help: the wrap stays at 8 bits, and the result is a u16</span><span class="tl way">    (count +% 200) as u16</span><span class="tl">help: nothing wraps, and every bit stays</span><span class="tl way">    count + 200</span></code></pre></div></figure>
 <p>Write <code class="s">count + 200</code> to keep every bit, or <code class="s">(count +% 200) as u16</code> if you want the wrap at 8 bits.</p>
+<p>A type with a range wraps at the ends of its range, so the same rule holds there. With <code class="s">type Line: usize ? 0..3</code>, <code class="s">line *% 16</code> is always 0. Write <code class="s">(line as usize) *% 16</code>.</p>
 <p>The difference of two counters that wrap can go either way, as it does for an encoder on a motor. <code class="s">bits</code> reads it as a signed number:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">moved</span><span class="op">(</span>earlier<span class="op">:</span> <span class="type">u16</span><span class="op">,</span> later<span class="op">:</span> <span class="type">u16</span><span class="op">)</span> <span class="op">=</span> <span class="type">i16</span> <span class="op">-&gt;</span> <span class="fn">bits</span><span class="op">(</span>later <span class="op">-%</span> earlier<span class="op">,</span> <span class="type">i16</span><span class="op">)</span>
 </span></code></pre></figure>
@@ -266,7 +271,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=372032ba" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

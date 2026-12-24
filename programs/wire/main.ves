@@ -1,0 +1,26 @@
+data_line: Pin = gp15 $ {
+    two_way
+}
+
+type Tick: u8 ? 0..99
+
+reactor Bus {
+    owns data: Pin = data_line
+    var tick: Tick = 0
+
+    on every 1ms {
+        when tick {
+            0 -> {
+                wire = GPIO::drive(data, false)
+                data = GPIO::listen(wire)
+            }
+            1 -> {
+                is_there = not GPIO::read(data)
+                Log::info("a device answers: {is_there}")
+            }
+            _ -> none
+        }
+
+        tick = tick +% 1
+    }
+}

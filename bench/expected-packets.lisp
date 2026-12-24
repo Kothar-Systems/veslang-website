@@ -51,7 +51,7 @@
 
 (defun make-ipv4-packet (number total)
   "One of eight packets. The time to live of the sixth ends."
-  (let ((packet (make-bytes 20 (lambda (i) (+ (* i 13) number)))))
+  (let ((packet (make-bytes 20 (lambda (i) (+ (* i 13) number total)))))
     (setf (aref packet 0) #x45
           (aref packet 8) (if (= number 5) 1 64))
 
@@ -60,9 +60,14 @@
 
     packet))
 
+(defun is-long-enough (packet)
+  "Whether the length in a header has room for the header."
+  (or (plusp (aref packet 2))
+      (>= (aref packet 3) 20)))
+
 (defun forward-packet (packet)
-  "Gives 1 for a packet that goes on, and 0 for one whose time is over."
-  (cond ((> (aref packet 8) 1)
+  "Gives 1 for a packet that goes on, and 0 for one that is too short or whose time is over."
+  (cond ((and (is-long-enough packet) (> (aref packet 8) 1))
          (decf (aref packet 8))
          (write-checksum packet)
          1)

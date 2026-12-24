@@ -24,7 +24,7 @@
   },
   "GPIO": {
    "link": "program-button.html",
-   "functions": "high low toggle read take_interrupt"
+   "functions": "high low toggle read drive listen take_interrupt"
   },
   "UART": {
    "link": "first-program.html#echo",
@@ -38,10 +38,11 @@
   },
   "I2C": {
    "link": "program-sensor.html",
-   "functions": "start read write write_read"
+   "functions": "start read write write_read free_lines"
   },
   "SPI": {
-   "functions": "transfer"
+   "link": "pins.html#a-bus-that-frees-itself",
+   "functions": "transfer set_speed set_mode"
   },
   "DMA": {
    "link": "dma.html",
@@ -104,8 +105,8 @@
    "does": "Sealed messages, signatures, keys, hashes and signed boot"
   },
   "PWM": {
-   "link": "program-motor.html",
-   "functions": ""
+   "link": "pins.html#pulses",
+   "functions": "start set_pulse pulse_reached"
   },
   "Memory": {
    "link": "memory.html",
@@ -190,6 +191,30 @@
     "name": "Appliance",
     "does": "Doors, heaters, mains power, keys and digits for ovens and washing machines",
     "link": "appliance.html",
+    "functions": ""
+   },
+   {
+    "name": "Flight RadioControl",
+    "does": "Fly a drone with four motors, and read the sticks and switches of its radio",
+    "link": "motion.html#why-a-drone-stands-still",
+    "functions": ""
+   },
+   {
+    "name": "Motor",
+    "does": "Holds the torque or the speed of a brushless motor, on your own bridge or through a speed controller",
+    "link": "motion.html#a-motor-needs-a-permission",
+    "functions": ""
+   },
+   {
+    "name": "Sensor Lidar",
+    "does": "Turns, pushes, air pressure, angles and distances, from nine sensors",
+    "link": "motion.html#a-spirit-level",
+    "functions": ""
+   },
+   {
+    "name": "Rocket",
+    "does": "Knows the parts of a flight, and opens two parachutes at the right height",
+    "link": "motion.html#when-a-parachute-opens",
     "functions": ""
    },
    {

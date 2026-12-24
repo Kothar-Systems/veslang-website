@@ -67,7 +67,8 @@
     (loop repeat rounds
           do (let ((product (make-matrix (lambda (i j) (multiply-item left right i j)))))
                (dotimes (i 36)
-                 (setf total (add-to-total total (row-major-aref product i))))
+                 (setf total (add-to-total total (row-major-aref product i))
+                       (row-major-aref left i) (- (mod total #x4000) #x2000)))
 
                (setf right (make-matrix (lambda (i j)
                                           (+ (aref product i j) (find-identity i j)))))))

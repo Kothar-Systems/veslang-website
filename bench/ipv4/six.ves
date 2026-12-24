@@ -60,7 +60,7 @@ module Job {
         for _ in 1..rounds, reduce answer: u32 = 0 {
             for number in 0..7 {
                 for index in 0..19 {
-                    state.packets[number][index] = wrap((index * 13) + number, u8)
+                    state.packets[number][index] = wrap((index * 13) + number, u8) +% wrap(answer, u8)
                 }
 
                 state.packets[number][0] = 0x45

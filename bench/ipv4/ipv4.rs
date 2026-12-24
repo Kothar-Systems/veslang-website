@@ -55,7 +55,7 @@ pub extern "C" fn bench(rounds: u32) -> u32 {
     for _ in 0..rounds {
         for (number, packet) in packets.iter_mut().enumerate() {
             for (place, byte) in packet.0.iter_mut().enumerate() {
-                *byte = (place * 13 + number) as u8;
+                *byte = ((place * 13 + number) as u8).wrapping_add(answer as u8);
             }
 
             packet.0[0] = 0x45;

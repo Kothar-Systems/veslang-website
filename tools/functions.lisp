@@ -36,6 +36,11 @@
                    :sources '(("library.md" "On a chip" "The STM32F405" "The RP2350" "Sensors"
                                "Files on a card" "A Linux process" "Instructions")
                               ("nmea.md") ("appliance.md")))
+        (make-book :slug "calls-motion"
+                   :title "Motion calls"
+                   :about "Drones, radios, motors, lidars, sensors of motion and rockets."
+                   :sources '(("flight.md") ("radio_control.md") ("motor.md") ("lidar.md")
+                              ("sensor.md") ("rocket.md")))
         (make-book :slug "calls-crypto"
                    :title "Crypto calls"
                    :about "Each module of the crypto library."

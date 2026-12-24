@@ -54,6 +54,7 @@ A `$` block follows a body, a type, a value or a placement. It holds one entry o
 | `linear` | It can't be copied. |
 | `little` | Its low byte comes first in memory, as on every target. |
 | `output` `input` `analog` | The mode of a pin. `output high` sets its level at boot. |
+| `open_drain` `two_way` | The mode of a pin on a wire that [another device drives too](pins.html#a-wire-that-two-devices-drive). |
 | `fault high` `fault low` | The level of an output pin after its reactor faults. |
 | `interrupt tach rising` | Names an interrupt line for the edges of a pin. `falling` and `both` also work. |
 | `pins pb6, pb7` | Joins those pins to a device. |

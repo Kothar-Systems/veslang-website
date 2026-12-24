@@ -48,7 +48,11 @@ module Job {
                     value = state.product[row][column]
                     state.right[row][column] = value +% find_identity_cell(row, column)
 
-                    (cell_answer *% 31) +% wrap(value, u32)
+                    next_answer = (cell_answer *% 31) +% wrap(value, u32)
+                    low_bits: i32 = next_answer & 0x3FFF
+                    state.left[row][column] = low_bits - 0x2000
+
+                    next_answer
                 }
             }
         }

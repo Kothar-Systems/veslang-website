@@ -45,6 +45,7 @@ package body Matrix is
             for J in Index loop
                Right (I, J) := Product (I, J) + (if I = J then One else 0);
                Answer := Answer * 31 + Unsigned_32'Mod (Product (I, J));
+               Left (I, J) := Fixed (Answer and 16#3FFF#) - 16#2000#;
             end loop;
          end loop;
       end loop;

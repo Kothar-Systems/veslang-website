@@ -81,7 +81,7 @@ extern "C" uint32_t bench(uint32_t rounds)
             uint8_t *bytes = reinterpret_cast<uint8_t *>(&packet);
 
             for (uint8_t j = 0; j < 20; j++) {
-                bytes[j] = static_cast<uint8_t>(j * 13 + i);
+                bytes[j] = static_cast<uint8_t>(j * 13 + i + answer);
             }
 
             packet.version_and_length = 0x45;

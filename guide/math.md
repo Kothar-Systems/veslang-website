@@ -6,7 +6,7 @@ The math library is written in Ves and uses whole numbers inside, so it needs no
 | Module | What it holds |
 |---|---|
 | `Math::Float32` | 24 functions of one `f32`, `length` of a pair and `angle_of`. |
-| `Math::Float64` | e, 2 and 10 to the power x. |
+| `Math::Float64` | e, 2 and 10 to the power x, square roots and cube roots. |
 | `Math::Fixed32` `Math::Fraction16` `Math::Fraction32` | Fixed point, for chips and filters with no floats. |
 | `Math::Turn` | Angles as parts of a turn, which wrap by themselves. |
 | `Math::Whole` | Roots, powers and divisors of whole numbers. |

@@ -49,6 +49,7 @@
 <details><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -62,6 +63,7 @@
 <li><a href="control.html">Control and time</a></li>
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -71,6 +73,7 @@
 <li><a href="calls-math.html">Math calls</a></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html" aria-current="page">Link and Alph calls</a>
 <ul><li><a href="#alph-cluster">Alph::Cluster</a></li><li><a href="#alph-cluster-plan">Alph::Cluster::Plan</a></li><li><a href="#alph-cluster-notes">Alph::Cluster::Notes</a></li><li><a href="#alph-cluster-work">Alph::Cluster::Work</a></li><li><a href="#alph-cluster-ring">Alph::Cluster::Ring</a></li><li><a href="#alph-command">Alph::Command</a></li><li><a href="#alph-command-kept">Alph::Command::Kept</a></li><li><a href="#alph-once">Alph::Once</a></li><li><a href="#alph-watch">Alph::Watch</a></li><li><a href="#alph-startup">Alph::Startup</a></li><li><a href="#alph-recovery">Alph::Recovery</a></li><li><a href="#time">Time</a></li><li><a href="#link">Link</a></li><li><a href="#link-frame">Link::Frame</a></li><li><a href="#link-parcel">Link::Parcel</a></li><li><a href="#link-seal">Link::Seal</a></li><li><a href="#readings">Readings</a></li><li><a href="#readings-kept">Readings::Kept</a></li></ul></li>
@@ -79,7 +82,8 @@
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li></ul></details>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -501,7 +505,7 @@
 </span></code></dt></div></dl><h2 id="time"><a href="#time">Time</a></h2><p>Moments and spans in milliseconds.</p><dl class="entries"><div id="time-moment"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Moment</span><span class="op">:</span> <span class="type">u32</span>
 </span></code></dt><dd>A clock that counts milliseconds and never goes back. It wraps to 0 after 49 days, so compare two moments with count_passed or is_over and never with &lt; or &gt;.</dd></div><div id="time-span"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Span</span><span class="op">:</span> <span class="type">u32</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">2_147_483_647</span>
 </span></code></dt><dd>Milliseconds, up to 24 days.</dd></div><div id="time-count-passed"><dt><code><span class="ln"><span class="fn">count_passed</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> now<span class="op">:</span> <span class="type">Moment</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span>
-</span></code></dt><dd>The elapsed milliseconds from one moment to a later one.</dd></div><div id="time-is-over"><dt><code><span class="ln"><span class="fn">is_over</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> now<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> span<span class="op">:</span> <span class="type">Span</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
+</span></code></dt><dd>The elapsed milliseconds from one moment to a later one, and 0 for one that is a little ahead.</dd></div><div id="time-is-over"><dt><code><span class="ln"><span class="fn">is_over</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> now<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> span<span class="op">:</span> <span class="type">Span</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span>
 </span></code></dt></div><div id="time-count-left"><dt><code><span class="ln"><span class="fn">count_left</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> now<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> span<span class="op">:</span> <span class="type">Span</span><span class="op">)</span> <span class="op">=</span> <span class="type">Span</span>
 </span></code></dt><dd>How much of a span is left, or 0 when it is over.</dd></div><div id="time-make-aged"><dt><code><span class="ln"><span class="fn">make_aged</span><span class="op">(</span>from<span class="op">:</span> <span class="type">Moment</span><span class="op">,</span> now<span class="op">:</span> <span class="type">Moment</span><span class="op">)</span> <span class="op">=</span> <span class="type">Moment</span>
 </span></code></dt><dd>The same moment, or one that is 24 days old when it is older. Put it in the place of a moment that is kept for longer, at least once in 24 days, or it looks new again after 49.</dd></div></dl><h2 id="link"><a href="#link">Link</a></h2><p>Carries messages in order between two boards over a line that loses and damages bytes.</p><dl class="entries"><div id="link-board"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Board</span><span class="op">:</span> <span class="type">u8</span>
@@ -778,7 +782,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=372032ba" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

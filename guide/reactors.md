@@ -186,7 +186,9 @@ connect Motor.reports -> Display.reports
 
 ## Priority and deadlines
 
-Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. `on every` and `on input` can do the same to an interrupt, and a program may use four such levels. Reactions of one reactor wait for each other.
+Priority 0 is the most urgent. An interrupt, a timer or an input with a smaller number interrupts a reaction of another reactor with a larger one. A timer or an input without a number is less urgent than all that have one. Reactions of one reactor wait for each other. Timers and inputs may use four such levels in a program.
+
+A timer that interrupts others costs more. On the Pico 2 each beat takes 800 to 1,100 cycles, and one without a number takes about 90. Under Linux the numbers only put timers and inputs in order.
 
 `deadline` limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:
 
@@ -206,9 +208,9 @@ With `deadline 500us` it builds, and `ves report` lists where the time goes:
 
 ```text
 Deadlines, from the trigger to the end
-    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
+    Blinky on every 10ms: 620 cycles of the 8000 that 500us leaves, untested
     the time of a device access is printed nowhere and was not measured
-    313  what is left of the start of the program
+    307  what is left of the start of the program
     74  Blinky on every 10ms
     166  a round of the schedule that moves the time on
     73  the interrupt of the clock

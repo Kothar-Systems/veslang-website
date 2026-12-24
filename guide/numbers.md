@@ -110,6 +110,8 @@ total(count: u8) = u16 -> count +% 200
 
 Write `count + 200` to keep every bit, or `(count +% 200) as u16` if you want the wrap at 8 bits.
 
+A type with a range wraps at the ends of its range, so the same rule holds there. With `type Line: usize ? 0..3`, `line *% 16` is always 0. Write `(line as usize) *% 16`.
+
 The difference of two counters that wrap can go either way, as it does for an encoder on a motor. `bits` reads it as a signed number:
 
 ```ves

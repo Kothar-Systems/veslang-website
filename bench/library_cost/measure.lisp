@@ -21,7 +21,6 @@
     ("find_in_16" "Map::find" "Finds a value among 16 keys")
     ("has_in_16" "Set::has" "Looks for an item among 16")
     ("smooth_one" "Filter::smooth" "Smooths one reading")
-    ("median_of_5" "Filter::median" "Gives the middle of 5 readings")
     ("pid_step" "PID::step" "Works out the next output")
     ("date_of" "Date::from_seconds" "Turns seconds into a date")
     ("number_to_line" "Text::add_number" "Writes a number into a line of text")
@@ -47,11 +46,18 @@
           collect (destructuring-bind (name count) (found-groups match)
                     (cons name (parse-integer (remove #\, count)))))))
 
+;; No call here takes a tenth of a second. A larger bound is a fault of the compiler.
+(defparameter *largest-cost* 1000000)
+
 (defun find-cost (costs limit name)
   "The build accepts a call that needs no stack, so it says nothing about it."
-  (or (cdr (assoc name costs :test #'string=))
-      (and (string= limit "stack") 0)
-      (error "the build says nothing about the ~a of ~a" limit name)))
+  (let ((cost (or (cdr (assoc name costs :test #'string=))
+                  (and (string= limit "stack") 0)
+                  (error "the build says nothing about the ~a of ~a" limit name))))
+    (when (> cost *largest-cost*)
+      (error "~a can't take ~:d ~a" name cost limit))
+
+    cost))
 
 (defun main (words)
   (let* ((work-folder (uiop:ensure-directory-pathname (first words)))

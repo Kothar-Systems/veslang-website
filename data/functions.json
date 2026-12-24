@@ -173,8 +173,8 @@
       "The rotation of a frame From that is turned around the third axis of the frame To."
      ],
      [
-      "from_quaternion(w: Cosine, x: Cosine, y: Cosine, z: Cosine) = Maybe<Transform<From, To>>",
-      "The rotation of a quaternion with the real part w, whatever its length."
+      "from_quaternion(real: Cosine, first: Cosine, second: Cosine, third: Cosine) = Maybe<Transform<From, To>>",
+      "The rotation of a quaternion of any length: its real part, then its parts along the three axes."
      ],
      [
       "turn(by: Transform<From, To>, vector: vector3 of U in From) = vector3 of U in To",
@@ -1093,6 +1093,18 @@
     "name": "Math::Float64",
     "about": "Functions on f64. Each gives the f64 nearest to the true result, ties to even, with the same bits on every chip. The rule of a function says which inputs it takes, and the build proves it at each call.",
     "entries": [
+     [
+      "square_root(value: f64) = f64 ? value >= 0.0",
+      "Gives the square root of value."
+     ],
+     [
+      "inverse_square_root(value: f64) = f64 ? value > 0.0",
+      "Gives 1 / sqrt(value)."
+     ],
+     [
+      "cube_root(value: f64) = f64",
+      "Gives the cube root of value, with the sign of value."
+     ],
      [
       "exponential(value: f64) = f64 ? value <= 709.782712893383973",
       "Gives e^value."
@@ -3114,6 +3126,36 @@
     ]
    },
    {
+    "name": "PWM",
+    "about": "Pulses with their times in nanoseconds, so 20ms and 1500us go in as they stand and no program works out a divider. The module PulseCounter of the chip knows how its counters run.",
+    "entries": [
+     [
+      "type Period: u32 ? 1_000..PulseCounter::longest_period",
+      "The time from the start of a pulse to the start of the next one, in nanoseconds, from 1 microsecond on."
+     ],
+     [
+      "start(change pwm: PWM, period: Period) = none",
+      "Starts the pulses anew, one in each period."
+     ],
+     [
+      "set_pulse(change pwm: PWM, period: Period, high: u32) = none ? high <= period",
+      "Sets for how many nanoseconds of each period the pin is high, from the next period on."
+     ],
+     [
+      "compare_for(period: Period, high: u32) = u16 ? high <= period",
+      "Gives the compare value for a pulse, as an item of a buffer that DMA sends to the field compare."
+     ],
+     [
+      "pulse_reached(period: Period, high: u32) = u32 ? high <= period",
+      "Gives the length of a pulse in nanoseconds that set_pulse reaches when it is asked for high."
+     ],
+     [
+      "period_reached(period: Period) = u32",
+      "Gives the length of a period in nanoseconds that start reaches when it is asked for period."
+     ]
+    ]
+   },
+   {
     "name": "Chips::STM32F405",
     "about": "The STM32F405: its devices, pins, clocks and DMA streams. Its names are visible in every file of a project whose board carries this chip.",
     "entries": [
@@ -3186,7 +3228,7 @@
       "Sends a byte and gives the one that came back in the same 8 clocks."
      ],
      [
-      "type PWM: layout { compare: u16 }",
+      "type PWM: layout { renew: bool, divider: u16, last_step: u32, compare: u16 }",
       "Channel 1 of a timer that makes pulses."
      ],
      [
@@ -3298,7 +3340,7 @@
      ],
      [
       "high(change pin: Pin) = none",
-      "Drives a pin high."
+      "Drives a pin high, or lets go of the line of an open_drain pin."
      ],
      [
       "low(change pin: Pin) = none",
@@ -3311,6 +3353,22 @@
      [
       "read(pin: Pin) = bool",
       "Says whether the level at a pin is high."
+     ],
+     [
+      "type Driven: record { pin: Pin }",
+      "A two_way pin that the program drives."
+     ],
+     [
+      "drive(take pin: Pin, is_high: bool) = Driven",
+      "Begins to drive a pin whose $ block says two_way, with this level from the first moment on."
+     ],
+     [
+      "set_level(change driven: Driven, is_high: bool) = none",
+      "Sets the level of a pin that the program drives."
+     ],
+     [
+      "listen(take driven: Driven) = Pin",
+      "Lets go of a line and gives the pin back, which listens from here on."
      ],
      [
       "line_of(pin: Pin) = u32",
@@ -3392,7 +3450,7 @@
    },
    {
     "name": "I2C",
-    "about": "A bus of two wires, driven by this chip. Each function gives false when a device does not answer or the bus does not get on within its time, and then leaves the bus free.",
+    "about": "A bus of two wires, driven by this chip. Each function gives false when a device does not answer or the bus does not get on within its time, and then leaves the bus free. A device may hold the clock line for up to 20 ms in front of each byte, or for as long as I2C::set_longest_wait says.",
     "entries": [
      [
       "type Address: u8 ? 0..127",
@@ -3401,6 +3459,14 @@
      [
       "start(take bus: I2C in Off, clock: Clock) = I2C in On",
       "Turns a bus on at 100 kilobits a second."
+     ],
+     [
+      "free_lines(change bus: I2C in On) = bool",
+      "Frees a bus after a device was cut off in a transfer and holds the data line low: up to nine pulses of the clock, and a stop."
+     ],
+     [
+      "set_longest_wait(change bus: I2C in On, span: BusWaits::Span) = none",
+      "Sets how long a device may hold the clock line in front of each byte."
      ],
      [
       "write(change bus: I2C in On, address: Address, sent: [u8; ..256]) = bool",
@@ -3413,6 +3479,33 @@
      [
       "write_read(change bus: I2C in On, address: Address, sent: [u8; ..256], change received: untrusted [u8; ..256]) = bool",
       "Sends bytes to a device and then fills a list from it, with no stop in between."
+     ]
+    ],
+    "chip": "STM32F405"
+   },
+   {
+    "name": "SPI",
+    "about": "The speed and the mode of an SPI bus. A bus starts at 1 MHz in mode 0. SPI::set_speed changes the speed at any time, so an SD card can begin at 250 kHz and go on faster.",
+    "entries": [
+     [
+      "type Speed: u32 ? 62_500..100_000_000",
+      "A speed in bits a second."
+     ],
+     [
+      "type Mode: u8 ? 0..3",
+      "How the clock rests and which edge reads a bit."
+     ],
+     [
+      "speed_reached(speed: Speed) = u32",
+      "Gives the speed in bits a second that set_speed reaches: the fastest that is not above speed."
+     ],
+     [
+      "set_speed(change bus: SPI, speed: Speed) = none",
+      "Sets the speed of a bus to the fastest one that is not above speed."
+     ],
+     [
+      "set_mode(change bus: SPI, mode: Mode) = none",
+      "Sets the mode of a bus, which the data sheet of the device names."
      ]
     ],
     "chip": "STM32F405"
@@ -3584,6 +3677,14 @@
       "Sets both compare values in one store, so no period runs with one of them new and the other old."
      ],
      [
+      "PWM::set_second_pulse(change pwm: PWM, period: PWM::Period, high: u32) = none ? high <= period",
+      "Does for the odd pin of a pair what PWM::set_pulse does for the even one."
+     ],
+     [
+      "PWM::set_both_pulses(change pwm: PWM, period: PWM::Period, high: u32, second: u32) = none ? high <= period and second <= period",
+      "Sets the pulses of the even and of the odd pin for the same period."
+     ],
+     [
       "type ADC: layout { control: ADCControl, data: untrusted u16, samples: untrusted u16, pause: u32 }",
       "The converter from a voltage to a number: 0 is ground and 4095 the supply of 3.3 V."
      ],
@@ -3660,7 +3761,7 @@
      ],
      [
       "high(change pin: Pin) = none",
-      "Drives a pin high."
+      "Drives a pin high, or lets go of the line of an open_drain pin."
      ],
      [
       "low(change pin: Pin) = none",
@@ -3669,6 +3770,22 @@
      [
       "toggle(change pin: Pin) = none",
       "Drives a pin to the opposite level."
+     ],
+     [
+      "type Driven: record { pin: Pin }",
+      "A two_way pin that the program drives."
+     ],
+     [
+      "drive(take pin: Pin, is_high: bool) = Driven",
+      "Begins to drive a pin whose $ block says two_way, with this level from the first moment on."
+     ],
+     [
+      "set_level(change driven: Driven, is_high: bool) = none",
+      "Sets the level of a pin that the program drives."
+     ],
+     [
+      "listen(take driven: Driven) = Pin",
+      "Lets go of a line and gives the pin back, which listens from here on."
      ],
      [
       "read(pin: Pin) = bool",
@@ -3754,7 +3871,7 @@
    },
    {
     "name": "I2C",
-    "about": "I2C buses with this chip as the one that asks. An address has 7 bits. Each byte may take 3,000,000 cycles, 20 ms at 150 MHz, so a device that holds the clock line is waited for.",
+    "about": "I2C buses with this chip as the one that asks. An address has 7 bits. A device may hold the clock line for up to 20 ms in front of each byte, or for as long as I2C::set_longest_wait says.",
     "entries": [
      [
       "type Address: u8 ? 0..127",
@@ -3763,6 +3880,14 @@
      [
       "start(take bus: I2C in Off, clock: Clock) = I2C in On",
       "Turns a bus on at 100 kilobits a second."
+     ],
+     [
+      "free_lines(change bus: I2C in On) = bool",
+      "Frees a bus after a device was cut off in a transfer and holds the data line low: up to nine pulses of the clock, and a stop."
+     ],
+     [
+      "set_longest_wait(change bus: I2C in On, span: BusWaits::Span) = none",
+      "Sets how long a device may hold the clock line in front of each byte."
      ],
      [
       "write(change bus: I2C in On, address: Address, sent: [u8; ..256]) = bool",
@@ -3775,6 +3900,33 @@
      [
       "write_read(change bus: I2C in On, address: Address, sent: [u8; ..256], change received: untrusted [u8; ..256]) = bool",
       "Sends bytes and reads the answer in one transfer, as devices with registers ask for it."
+     ]
+    ],
+    "chip": "RP2350"
+   },
+   {
+    "name": "SPI",
+    "about": "The speed and the mode of an SPI bus. A bus starts at 1 MHz in mode 0. SPI::set_speed changes the speed at any time, so an SD card can begin at 400 kHz and go on faster.",
+    "entries": [
+     [
+      "type Speed: u32 ? 10_000..100_000_000",
+      "A speed in bits a second."
+     ],
+     [
+      "type Mode: u8 ? 0..3",
+      "How the clock rests and which edge reads a bit."
+     ],
+     [
+      "speed_reached(speed: Speed) = u32",
+      "Gives the speed in bits a second that set_speed reaches: the fastest that is not above speed."
+     ],
+     [
+      "set_speed(change bus: SPI, speed: Speed) = none",
+      "Sets the speed of a bus to the fastest one that is not above speed."
+     ],
+     [
+      "set_mode(change bus: SPI, mode: Mode) = none",
+      "Sets the mode of a bus, which the data sheet of the device names."
      ]
     ],
     "chip": "RP2350"
@@ -3844,7 +3996,7 @@
    },
    {
     "name": "USBSerial",
-    "about": "A serial port over the USB cable. Output waits in a ring of 4096 bytes until a program on the host opens the port. When the ring is full, the oldest bytes give way, so a program never waits for the host. Input waits in a ring of 256 bytes, and the host waits while it is full. Opening and closing the port at 1200 baud starts the USB loader of the chip, which shows the drive RP2350.",
+    "about": "A serial port over the USB cable. Output waits in a ring of 4096 bytes until a program on the host opens the port. When the ring is full, the oldest lines give way, so a program never waits for the host, and the host reads how many are lost. Input waits in a ring of 256 bytes, and the host waits while it is full. Opening and closing the port at 1200 baud starts the USB loader of the chip, which shows the drive RP2350.",
     "entries": [
      [
       "serve() = none",
@@ -4162,7 +4314,7 @@
      ],
      [
       "replace_file(disk: Files, path: [u8; ..4096], contents: [u8; ..1_073_741_824], runs: bool) = bool",
-      "Puts a whole file in the place of the one at a path."
+      "Puts a whole file in the place of the one at a path, with the same rights."
      ],
      [
       "can_open(disk: Files, path: [u8; ..4096]) = bool",
@@ -4579,8 +4731,8 @@
       "A clock that counts microseconds and wraps after 71 minutes."
      ],
      [
-      "type Mains: record {\n    crossed_at: Moment\n    half_wave: u32\n    count: u8\n}",
-      "half_wave is the mean time between two crossings in microseconds, such as 10,000 at 50 hertz."
+      "type Mains: record {\n    counted_from: Moment\n    half_wave: u32\n    shaking: u32\n    count: u8\n}",
+      "half_wave is the mean time between two crossings in microseconds, such as 10,000 at 50 hertz. counted_from is where the crossing before the last one belongs by that mean. So it lies in the past, also when the last edge came early or an interrupt noted it after somebody read the clock. shaking is 16 times the mean distance of the last edges from their place."
      ],
      [
       "make_mains() = Mains",
@@ -4634,7 +4786,7 @@
      ],
      [
       "find_time_on(period: Period, percent: Percent) = Time::Span",
-      "Gives how long the relay stays on in each period. No power is never on, and full power never off."
+      "Gives how long the relay stays on in each period. No power is never on, and full power never off. Between the longest time with a pause and always on it takes the nearer one."
      ],
      [
       "is_on(period: Period, percent: Percent, passed: u32) = bool",
@@ -4757,6 +4909,1755 @@
      [
       "update(change beeper: Beeper, now: Time::Moment) = bool",
       "Tells whether the buzzer sounds at this moment. Call it at least every few milliseconds."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "calls-motion",
+  "title": "Motion calls",
+  "about": "Drones, radios, motors, lidars, sensors of motion and rockets.",
+  "modules": [
+   {
+    "name": "Flight",
+    "about": "A flight controller for a machine with four motors: from its sensor and its radio to the motors.",
+    "entries": [
+     [
+      "type Settings: record {\n    pilot: Pilot::Settings\n    hold: Hold::Settings\n    largest_jump: Motion::Rate\n}",
+      "largest_jump is by how many degrees a second the turning can change in a millisecond at most. Full power on one side of a drone of half a kilogram makes 21, and propellers that are out of balance shake the sensor by up to 170."
+     ],
+     [
+      "type Period: u64 ? 125us..5ms",
+      "The time from one step to the next. A slower loop can't hold a machine in the air."
+     ],
+     [
+      "type Flight: record {\n    settings: Settings\n    seconds: Attitude::Period\n    sensing: Sensing\n    listening: Listening\n    attitude: Attitude::Attitude\n    ground: Ground::Ground\n    arming: Arming::Arming\n    hold: Hold::Hold\n    motors: Motors::Motors\n    reason: Maybe<Arming::Reason>\n}",
+      "reason tells why the propellers stand still."
+     ],
+     [
+      "usual: Settings = Settings {\n    pilot = Pilot::usual,\n    hold = Hold::usual,\n    largest_jump = 300.0,\n}",
+      ""
+     ],
+     [
+      "make_flight(settings: Settings, period: Period) = Flight",
+      "period is the time from one step to the next, as in on every 1ms."
+     ],
+     [
+      "hear(change flight: Flight, channels: RadioControl::Channels) = none",
+      "Takes the channels of the radio. The next step notes when they came."
+     ],
+     [
+      "step(\n    change flight: Flight,\n    motion: Maybe<Motion::Motion>,\n    now: Time::Moment,\n) = [Mixer::Power; 4]",
+      "Takes a measurement, or Nothing when the sensor did not answer, and gives the power of each motor. Call it at the pace of make_flight, and hand the power to the pulses. now is in milliseconds."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Pilot",
+    "about": "What the machine shall do: what the sticks of the radio say, or a level descent without them.",
+    "entries": [
+     [
+      "type Settings: record {\n    most_lean: Lean\n    most_turn: f32 ? 0.0..720.0\n    hover: Hover\n    patience: Time::Span\n    sinking: Time::Span\n}",
+      "What a stick at its end does, in degrees and in degrees a second. hover is about the throttle that holds the height. After patience a silent radio is lost, and sinking ends a descent."
+     ],
+     [
+      "type Hover: i32 ? 100..900",
+      ""
+     ],
+     [
+      "type Lean: f32 ? 0.0..60.0",
+      ""
+     ],
+     [
+      "type Angle: f32 ? -60.0..60.0",
+      ""
+     ],
+     [
+      "type Turn: f32 ? -720.0..720.0",
+      ""
+     ],
+     [
+      "type Order: record {\n    is_wanted: bool\n    throttle: Mixer::Throttle\n    roll: Angle\n    pitch: Angle\n    yaw: Turn\n}",
+      "The angles to hold, in degrees, and the turn around the vertical axis in degrees a second."
+     ],
+     [
+      "usual: Settings = Settings {\n    most_lean = 30.0,\n    most_turn = 180.0,\n    hover = 400,\n    patience = 500,\n    sinking = 300_000,\n}",
+      "Calm settings: 30 degrees, half a turn in a second, and after half a second of silence a descent that ends on the ground, or after five minutes."
+     ],
+     [
+      "off: Order = Order { is_wanted = false, throttle = 0, roll = 0.0, pitch = 0.0, yaw = 0.0 }",
+      ""
+     ],
+     [
+      "read_order(channels: RadioControl::Channels, settings: Settings) = Order",
+      "Channels 1 to 4 are roll, pitch, throttle and yaw, and channel 5 is the switch that lets the propellers turn. A pitch stick that is pushed forward lowers the nose."
+     ],
+     [
+      "sink(hover: Mixer::Throttle, share: Descent::Share) = Order",
+      "The order for a descent without a radio: level, with a part of the throttle that holds the height. The last word of the sticks counts for nothing, since it may have been far from that."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Hold",
+    "about": "Holds the angles that the pilot asks for: a missing angle becomes a turn, and a missing turn a push.",
+    "entries": [
+     [
+      "type Stiffness: f32 ? 0.0..30.0",
+      ""
+     ],
+     [
+      "type Settings: record {\n    lean: PID::Gains\n    yaw: PID::Gains\n    stiffness: Stiffness\n    calm: Smoothing::Hertz\n}",
+      "stiffness is the turn in degrees a second for each degree that is missing, and calm the shaking that the loops still follow."
+     ],
+     [
+      "type Hold: record {\n    roll: PID::Loop<Mixer::Turn>\n    pitch: PID::Loop<Mixer::Turn>\n    yaw: PID::Loop<Mixer::Turn>\n    stiffness: Stiffness\n    smoothing: Smoothing::Smoothing\n}",
+      ""
+     ],
+     [
+      "usual: Settings = Settings {\n    lean = PID::Gains { proportional = 2.0, integral = 5.0, derivative = 0.015 },\n    yaw = PID::Gains { proportional = 2.0, integral = 2.0, derivative = 0.0 },\n    stiffness = 7.0,\n    calm = 60.0,\n}",
+      "For a machine of about half a kilogram whose motors stand 11 centimetres from its middle. Try another one without propellers first, and then on a string."
+     ],
+     [
+      "make_hold(settings: Settings, period: PID::Period) = Hold",
+      "period is the time from one step to the next, as in on every 1ms."
+     ],
+     [
+      "forget_sums(change hold: Hold) = none",
+      "Forgets what the loops have gathered. Call it while the propellers stand still."
+     ],
+     [
+      "find_wish(\n    change hold: Hold,\n    order: Pilot::Order,\n    angles: Attitude::Angles,\n    turning: [Motion::Rate; 3],\n) = Mixer::Wish",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Motion",
+    "about": "What a flight sensor measures, in the axes of the machine: forward, to the right, and down.",
+    "entries": [
+     [
+      "type Rate: f32 ? -4000.0..4000.0",
+      "Degrees a second. Roll to the right, pitch up and yaw to the right are above zero."
+     ],
+     [
+      "type Push: f32 ? -64.0..64.0",
+      "In g. A machine that stands still is pushed up by the ground, so it measures -1 downward."
+     ],
+     [
+      "type Motion: record {\n    turning: [Rate; 3]\n    push: [Push; 3]\n}",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Arming",
+    "about": "Decides whether the propellers may turn. Nothing else can make the value that Motors::spin needs.",
+    "entries": [
+     [
+      "type Permission: record {\n    given_at: Time::Moment\n}",
+      "Says that all checks held a moment ago. Only look makes one, and nobody can copy it."
+     ],
+     [
+      "type Checks: record {\n    is_wanted: bool\n    is_throttle_down: bool\n    is_level: bool\n    is_sound: bool\n    has_tipped: bool\n    has_sensors: bool\n    has_radio: bool\n}",
+      "is_level means that the machine leans less than its limit for the start, is_sound that the sensor has said nothing impossible for a while, has_tipped that the machine lies on its side, and has_sensors that they answer and have found their rest values."
+     ],
+     [
+      "type Reason: choice -> u8 {\n    SwitchedOff\n    SwitchWasOn\n    ThrottleIsUp\n    NotLevel\n    NoSensors\n    NoRadio\n    TippedOver\n    LooseWire\n}",
+      "Why the propellers stand still, so a light or a display can say it."
+     ],
+     [
+      "type Look: choice -> u8 {\n    MayTurn: Permission\n    MustRest: Reason\n}",
+      ""
+     ],
+     [
+      "type Arming: record {\n    is_armed: bool\n    was_off: bool\n    refusal: Reason\n}",
+      "was_off means that the radio has said off since the last flight. refusal is why the last start or flight ended, and stays until the switch goes off, so a person can read it."
+     ],
+     [
+      "make_arming() = Arming",
+      ""
+     ],
+     [
+      "look(change arming: Arming, checks: Checks, now: Time::Moment) = Look",
+      "Call it in each round of the loop. In the air only the switch, the sensors and a machine on its side count: one that has lost its radio lands first, and a program says so with is_wanted."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Attitude",
+    "about": "How a machine lies in the air, from what turns it and from where down is (the filter of Mahony).",
+    "entries": [
+     [
+      "type Attitude: record {\n    real: Part\n    turn: [Part; 3]\n    drift: [Drift; 3]\n}",
+      "The turn from the ground to the machine as a quaternion, which has no angle where it fails."
+     ],
+     [
+      "type Angle: f32 ? -180.0..180.0",
+      ""
+     ],
+     [
+      "type Angles: record {\n    roll: Angle\n    pitch: Angle\n    yaw: Angle\n}",
+      "In degrees. A roll to the right, a nose above the horizon and a turn to the right are above 0."
+     ],
+     [
+      "type Period: f32 ? 0.0001..0.05",
+      "The time from one measurement to the next, in seconds."
+     ],
+     [
+      "make_attitude() = Attitude",
+      ""
+     ],
+     [
+      "follow(change attitude: Attitude, motion: Motion::Motion, period: Period) = none",
+      "Takes one measurement. The push says where down is only while the machine is neither thrown nor falling, so it counts from 0.85 to 1.15 g."
+     ],
+     [
+      "settle(change attitude: Attitude, push: [Motion::Push; 3]) = none",
+      "Points the machine to where the push says that down is, at once. Call it with the mean of a machine that stands still, before the first follow."
+     ],
+     [
+      "find_down(attitude: Attitude) = [Part; 3]",
+      "Where down is, seen from the machine: a list of how much of each axis points there."
+     ],
+     [
+      "find_angles(attitude: Attitude) = Angles",
+      ""
+     ],
+     [
+      "is_within(attitude: Attitude, cosine: Part) = bool",
+      "Tells whether the machine leans less than an angle whose cosine this is, such as 0.9 for 26 degrees."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Mixer",
+    "about": "The power of four motors in an X, from the throttle and three turns.",
+    "entries": [
+     [
+      "type Throttle: i32 ? 0..1000",
+      "In thousandths of what the motors have together."
+     ],
+     [
+      "type Turn: i32 ? -500..500",
+      "How strongly to turn. Roll to the right, pitch up and yaw to the right are above zero."
+     ],
+     [
+      "type Power: i32 ? 0..1000",
+      ""
+     ],
+     [
+      "type Wish: record {\n    throttle: Throttle\n    roll: Turn\n    pitch: Turn\n    yaw: Turn\n}",
+      ""
+     ],
+     [
+      "idle: i32 = 50",
+      "A motor in the air never stands below this, since a propeller that has stopped starts too late."
+     ],
+     [
+      "mix(wish: Wish) = [Power; 4]",
+      "Front left, front right, rear left, rear right, of which the first and the last turn right. When the motors can't do it all, yaw gives way first, then the height, and at last roll and pitch."
+     ],
+     [
+      "find_power(throttle: Throttle) = Power",
+      "What each motor gets for a throttle while nothing turns the machine."
+     ],
+     [
+      "find_throttle(power: Power) = Throttle",
+      "The throttle for which find_power gives this power, or 0 for one below the idle."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Motors",
+    "about": "What the motors get. They stop by themselves unless somebody has looked at the checks a moment ago.",
+    "entries": [
+     [
+      "type Motors: record {\n    power: [Mixer::Power; 4]\n    given_at: Time::Moment\n}",
+      ""
+     ],
+     [
+      "make_motors() = Motors",
+      ""
+     ],
+     [
+      "spin(\n    change motors: Motors,\n    take permission: Arming::Permission,\n    power: [Mixer::Power; 4],\n    now: Time::Moment,\n) = none",
+      "Uses up a permission. One that is older than 50 milliseconds counts for nothing."
+     ],
+     [
+      "stop(change motors: Motors) = none",
+      ""
+     ],
+     [
+      "update(change motors: Motors, now: Time::Moment) = [Mixer::Power; 4]",
+      "Gives the power for each motor at this moment. Hand it to the pulses in each round."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Rest",
+    "about": "What a flight sensor says while the machine lies still, as the mean of 256 measurements in a row.",
+    "entries": [
+     [
+      "type Rest: record {\n    count: u16 ? 0..256\n    turning: [Sum; 3]\n    push: [Sum; 3]\n    lowest: [Motion::Rate; 3]\n    highest: [Motion::Rate; 3]\n}",
+      "lowest and highest are the ends of what has come since the count began."
+     ],
+     [
+      "make_rest() = Rest",
+      ""
+     ],
+     [
+      "add(change rest: Rest, motion: Motion::Motion) = Maybe<Motion::Motion>",
+      "Takes one measurement. Gives the means with the last one that is needed, and begins again when the machine moves."
+     ],
+     [
+      "correct(motion: Motion::Motion, means: Motion::Motion) = Motion::Motion",
+      "Takes the rest values of the turning axes out of a measurement. Those of the push stay, since they are the weight of the machine."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Ground",
+    "about": "What the sensor says about the ground: whether it carries the machine, and how the machine lies.",
+    "entries": [
+     [
+      "type Ground: record {\n    weight: Motion::Push\n    belly: Motion::Push\n    upright_at: Time::Moment\n    has_lifted: bool\n}",
+      "weight is the push straight up and belly the one against the underside, both in g over the last 50 milliseconds. has_lifted means that the throttle has been up since the propellers turn."
+     ],
+     [
+      "make_ground(now: Time::Moment) = Ground",
+      ""
+     ],
+     [
+      "feel(\n    change ground: Ground,\n    push: [Motion::Push; 3],\n    attitude: Attitude::Attitude,\n    period: Attitude::Period,\n    now: Time::Moment,\n) = none",
+      ""
+     ],
+     [
+      "is_carried(ground: Ground) = bool",
+      "Tells whether something carries the machine. With little throttle that can only be the ground, or the air after some seconds of falling."
+     ],
+     [
+      "has_tipped(ground: Ground, now: Time::Moment) = bool",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Descent",
+    "about": "Comes down without a radio. Once a second the motors give less for a moment, and a machine that feels no lighter then has landed.",
+    "entries": [
+     [
+      "type Descent: record {\n    second: u32\n    full: Window\n    less: Window\n    agreed: u8 ? 0..3\n    lift: Lift::Lift\n}",
+      "full and less are what came with the usual power and with less. agreed counts the seconds in a row in which the machine felt the same in both."
+     ],
+     [
+      "type Share: i32 ? 0..1000",
+      "A part of the throttle that holds the height, in thousandths."
+     ],
+     [
+      "make_descent(hover: Mixer::Throttle) = Descent",
+      "hover is about the throttle that holds the height."
+     ],
+     [
+      "feel(\n    change descent: Descent,\n    weight: Motion::Push,\n    powers: [Mixer::Power; 4],\n    late: u32,\n) = none",
+      "Takes what the machine feels, in g, and the powers that its motors have had, so many milliseconds after the descent has begun."
+     ],
+     [
+      "find_share(descent: Descent, late: u32) = Share",
+      "A tenth less than what holds the height, and a fortieth more each 10 seconds, since find_hover may give too much. At the end of each second it is a fifth less, or a third near the ground."
+     ],
+     [
+      "find_hover(descent: Descent) = Mixer::Throttle",
+      "The throttle that holds the height, as far as the descent has found it."
+     ],
+     [
+      "may_be_down(descent: Descent) = bool",
+      "Tells whether the last second felt like the ground."
+     ],
+     [
+      "has_landed(descent: Descent) = bool",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Lift",
+    "about": "Finds the throttle that holds the height, from how much lighter a machine feels with less power.",
+    "entries": [
+     [
+      "type Square: f32 ? 0.0..1.0",
+      "The mean of the squares of the four powers. The thrust of a propeller grows with that square."
+     ],
+     [
+      "type Difference: f32 ? -100.0..100.0",
+      ""
+     ],
+     [
+      "type Lift: record {\n    lighter: Difference\n    weaker: Difference\n}",
+      "How much weight, in g, and how much power the last seconds took away. Older ones count less."
+     ],
+     [
+      "make_lift(hover: Mixer::Throttle) = Lift",
+      ""
+     ],
+     [
+      "find_square(powers: [Mixer::Power; 4]) = Square",
+      ""
+     ],
+     [
+      "is_same(lift: Lift, lighter: Difference, weaker: Difference) = bool",
+      "Tells whether a machine felt no lighter with less power, as on the ground."
+     ],
+     [
+      "learn(change lift: Lift, lighter: Difference, weaker: Difference) = none",
+      "Takes what one second of a descent has shown. A gust or the touchdown can spoil it, and a machine that believed it at once would lift off again, or fall."
+     ],
+     [
+      "find_hover(lift: Lift) = Mixer::Throttle",
+      "The power whose square takes away the whole weight carries it."
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Smoothing",
+    "about": "Takes the shaking of the propellers out of the turn rates, before the loops make power of it.",
+    "entries": [
+     [
+      "type Hertz: f32 ? 10.0..500.0",
+      "Shaking above this many turns a second fades, to a tenth at three times as many."
+     ],
+     [
+      "type Smoothing: record {\n    share: Share\n    first: [Motion::Rate; 3]\n    second: [Motion::Rate; 3]\n}",
+      "Two low passes for each axis, one behind the other."
+     ],
+     [
+      "make_smoothing(limit: Hertz, period: PID::Period) = Smoothing",
+      ""
+     ],
+     [
+      "smooth(change smoothing: Smoothing, turning: [Motion::Rate; 3]) = [Motion::Rate; 3]",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Flight::Jumps",
+    "about": "Refuses turns that no machine can make. A loose wire between the sensor and the chip gives such ones, since most sensors send no check with their bytes.",
+    "entries": [
+     [
+      "type Jumps: record {\n    mean: [Motion::Rate; 3]\n    refused: [Motion::Rate; 3]\n    alike: Alike\n    last: [Motion::Rate; 3]\n    repeats: [Repeats; 3]\n}",
+      "mean is that of the last turnings that counted, so one wrong turning which was just possible does not refuse the right ones after it. refused is the last one that did not count, and alike how many of those in a row were close to each other. last is the measurement before this one, and repeats how often in a row each axis has said the same."
+     ],
+     [
+      "make_jumps() = Jumps",
+      ""
+     ],
+     [
+      "is_possible(change jumps: Jumps, turning: [Motion::Rate; 3], largest: Motion::Rate) = bool",
+      "largest is by how much the turning may change from one measurement to the next."
+     ]
+    ]
+   },
+   {
+    "name": "RadioControl",
+    "about": "What the sticks and switches of a radio say, the same for each kind of receiver.",
+    "entries": [
+     [
+      "type Channel: u16 ? 0..2047",
+      "A channel as it comes over the air: 172 at one end, 992 in the middle and 1811 at the other end."
+     ],
+     [
+      "type Channels: [Channel; 16]",
+      "Most radios send roll, pitch, throttle and yaw in the first four, and switches behind them."
+     ],
+     [
+      "type Stick: i16 ? -1000..1000",
+      "A stick that springs back to its middle, in thousandths of its way."
+     ],
+     [
+      "type Lever: u16 ? 0..1000",
+      "A lever that stays where it is, such as the throttle, in thousandths of its way."
+     ],
+     [
+      "type Switch: choice -> u8 {\n    Low\n    Middle\n    High\n}",
+      ""
+     ],
+     [
+      "type Pulse: u16 ? 880..2159",
+      "The length of the pulse that a servo would get, in microseconds."
+     ],
+     [
+      "read_stick(channel: Channel) = Stick",
+      "Counts a stick within a hundredth of its middle as 0, since no hand and no spring is exact."
+     ],
+     [
+      "read_lever(channel: Channel) = Lever",
+      ""
+     ],
+     [
+      "read_switch(channel: Channel) = Switch",
+      ""
+     ],
+     [
+      "find_pulse(channel: Channel) = Pulse",
+      ""
+     ],
+     [
+      "unpack(bytes: [u8; 22]) = Channels",
+      "Takes 16 channels of 11 bits out of 22 bytes, the lowest bit first. CRSF and SBUS both pack them this way."
+     ]
+    ]
+   },
+   {
+    "name": "RadioControl::CRSF",
+    "about": "Receivers that speak CRSF, such as Crossfire and ExpressLRS, on a serial port at 420,000 baud.",
+    "entries": [
+     [
+      "type Reader: record {\n    frame: Bounded<u8, 64>\n    heard_at: Time::Moment\n}",
+      "A frame that is coming in. Zeroed memory is a reader that waits for its first one."
+     ],
+     [
+      "type Link: record {\n    quality: u8\n    strength: i16\n    noise_distance: i8\n}",
+      "How well the receiver hears the radio. quality is the part of the frames that arrive, in percent, and strength is in dBm, such as -60."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Sticks: RadioControl::Channels\n    LinkState: Link\n    Damaged\n}",
+      ""
+     ],
+     [
+      "make_reader() = Reader",
+      ""
+     ],
+     [
+      "receive(change reader: Reader, byte: untrusted u8, now: Time::Moment) = News",
+      "Takes one byte from the serial port. now is in milliseconds."
+     ],
+     [
+      "write_battery(\n    change line: Bounded<u8, room>,\n    millivolts: u32,\n    milliamperes: u32,\n    used: u32,\n    percent: u8,\n) = bool",
+      "Writes a frame for the radio, which shows the battery to the pilot. Send it right behind the sticks. The line needs room for 12 bytes."
+     ],
+     [
+      "write_frame(change line: Bounded<u8, room>, kind: u8, payload: [u8; ..60]) = bool",
+      "Gives false, and writes nothing, when the line has no room."
+     ]
+    ]
+   },
+   {
+    "name": "RadioControl::SBUS",
+    "about": "Receivers that speak SBUS, such as those of Futaba and FrSky, at 100,000 baud on an inverted line.",
+    "entries": [
+     [
+      "type Reader: record {\n    frame: Bounded<u8, 25>\n    heard_at: Time::Moment\n}",
+      ""
+     ],
+     [
+      "type Sticks: record {\n    channels: RadioControl::Channels\n    first_switch: bool\n    second_switch: bool\n    is_lost: bool\n}",
+      "is_lost says that the receiver has missed this frame and repeats the last one."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Came: Sticks\n    LostRadio\n    Damaged\n}",
+      "A receiver that has lost its radio goes on sending sticks, which are its own invention. They come as LostRadio, so nobody flies by them."
+     ],
+     [
+      "make_reader() = Reader",
+      ""
+     ],
+     [
+      "receive(change reader: Reader, byte: untrusted u8, now: Time::Moment) = News",
+      "Takes one byte from the serial port, which has 8 bits, an even parity and two stop bits. now is in milliseconds."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Drive",
+    "about": "Drives a brushless motor with an encoder: it holds a torque or a speed, and takes the power away when something is wrong.",
+    "entries": [
+     [
+      "type Period: u32 ? 20_000..100_000",
+      "In nanoseconds from one step to the next. The windings are too quick for a slower loop."
+     ],
+     [
+      "type Settings: record {\n    plate: Plate::Plate\n    mounting: Rotor::Mounting\n    limits: Guard::Limits\n    torque_limit: Field::Current\n    pickup: Steady::Pickup\n}",
+      "Survey finds the mounting. No motor gets more current than torque_limit, which its windings have to bear for long, and limits are where the guard takes the power away."
+     ],
+     [
+      "type Measured: record {\n    currents: [Field::Current; 2]\n    angle: Maybe<Turn::Turn16>\n    supply: Field::Voltage\n}",
+      "angle is Nothing when the encoder did not answer."
+     ],
+     [
+      "type Order: choice -> u8 {\n    Rest\n    Torque: Field::Current\n    Speed: Rotor::Speed\n}",
+      "Torque is in amperes. Above 0 the encoder counts up."
+     ],
+     [
+      "type Drive: record {\n    guard: Guard::Guard\n    field: Field::Field\n    model: Model::Model\n    health: Health::Health\n    rotor: Rotor::Rotor\n    steady: Steady::Steady\n    shaft: Shaft\n    torque_limit: Field::Current\n    steps_of_round: Count\n    count: Count\n    held: u32\n    way: fixed32\n    wanted: Field::Pair\n    reason: Maybe<Guard::Reason>\n    has_speed: bool\n}",
+      "count goes round once in about a millisecond. held counts the rounds in which the motor pushes with all its torque, and way how far it turned in them, in thousandths of a turn."
+     ],
+     [
+      "make_drive(settings: Settings, period: Period) = Drive",
+      ""
+     ],
+     [
+      "step(change drive: Drive, measured: Measured, order: Order) = Maybe<[Bridge::Share; 3]>",
+      "Gives how long each half bridge is on in the next period, or Nothing when the whole bridge has to be off. Call it once in each period of the PWM."
+     ],
+     [
+      "find_speed(drive: Drive) = Rotor::Speed",
+      "The speed in turns a second, above 0 when the encoder counts up."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Survey",
+    "about": "Turns an unknown motor slowly there and back and measures it: the resistance of a winding, its pairs of poles, and how the encoder sits. The shaft has to be free, and turns twice at most.",
+    "entries": [
+     [
+      "type Found: record {\n    resistance: Plate::Resistance\n    pole_pairs: Plate::PolePairs\n    mounting: Rotor::Mounting\n}",
+      ""
+     ],
+     [
+      "nothing_found: Found = Found {\n    resistance = 1.0,\n    pole_pairs = 1,\n    mounting = Rotor::Mounting { offset = 0, is_reversed = false },\n}",
+      "What a survey has found before it begins."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoCurrent\n    WrongSensor\n    NotTurning\n    NotFree\n    Refused: Guard::Reason\n}",
+      "NoCurrent stands for a loose wire or a bridge that is off, WrongSensor for a second current sensor that does not fit the first, NotTurning for a shaft that is held or an encoder that sits loose, and NotFree for a belt or a load on the shaft, or an encoder that loses counts."
+     ],
+     [
+      "type Outcome: choice -> u8 {\n    Waiting\n    Measured: Found\n    Failed: Trouble\n}",
+      ""
+     ],
+     [
+      "type Survey: record {\n    guard: Guard::Guard\n    current: Field::Current\n    steps_of_second: u32\n    stage: Stage\n    step: u32\n    voltage: Field::Voltage\n    field: Turn::Turn16\n    last: Turn::Turn16\n    moved: i32\n    sum: i64\n    second_sum: i64\n    there: Turn::Turn16\n    found: Found\n    outcome: Outcome\n    reason: Maybe<Guard::Reason>\n}",
+      "The field presses along its own angle with voltage until current flows. moved adds up what the encoder has turned, and step counts the steps of the stage. reason is why the motor has no power."
+     ],
+     [
+      "make_survey(limits: Guard::Limits, current: Field::Current, period: Drive::Period) = Survey",
+      "current is what the windings get, such as a third of what they bear for long."
+     ],
+     [
+      "step(\n    change survey: Survey,\n    measured: Drive::Measured,\n    is_wanted: bool,\n) = Maybe<[Bridge::Share; 3]>",
+      "Call it once in each period of the PWM until outcome is no longer Waiting. It takes about six seconds. is_wanted has to be false first and then true, as for a drive."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Plate",
+    "about": "What has to be known of a brushless motor. Survey measures all of it but the inductance and KV.",
+    "entries": [
+     [
+      "type Resistance: f32 ? 0.001..50.0",
+      "In ohms: half of what a meter reads between two wires of the motor."
+     ],
+     [
+      "type Inductance: f32 ? 0.000_001..0.1",
+      "In henries, and also half of what a meter reads."
+     ],
+     [
+      "type KV: f32 ? 1.0..30_000.0",
+      "Turns a minute for each volt, as it stands on most motors of drones."
+     ],
+     [
+      "type PolePairs: u16 ? 1..50",
+      "Count the magnets of the rotor and take half of them."
+     ],
+     [
+      "type Plate: record {\n    resistance: Resistance\n    inductance: Inductance\n    kv: KV\n    pole_pairs: PolePairs\n}",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Guard",
+    "about": "Decides whether a motor may get power. Nothing else can make the value that Bridge::find_shares needs.",
+    "entries": [
+     [
+      "type Permission: record {\n    is_given: bool\n}",
+      "Says that all checks held in this step. Only look makes one, and nobody can copy it."
+     ],
+     [
+      "type Limits: record {\n    current: Field::Current\n    longest_hold: u32 ? 1..60_000\n    lowest_supply: Field::Voltage\n    highest_supply: Field::Voltage\n}",
+      "longest_hold is how many milliseconds the motor may push with all its torque and not turn. A machine with a load that hangs needs a brake, since any fault lets the shaft go."
+     ],
+     [
+      "type Checks: record {\n    is_wanted: bool\n    has_angle: bool\n    is_sound: bool\n    held: u32\n    currents: [Field::Current; 2]\n    supply: Field::Voltage\n}",
+      "has_angle means that the encoder answers, is_sound that the voltage is that of such a motor, and held is for how many milliseconds it has pushed without turning."
+     ],
+     [
+      "type Reason: choice -> u8 {\n    SwitchedOff\n    SwitchWasOn\n    TooMuchCurrent\n    NoAngle\n    SupplyTooLow\n    SupplyTooHigh\n    DoesNotFit\n    HeldFast\n}",
+      ""
+     ],
+     [
+      "type Look: choice -> u8 {\n    MayDrive: Permission\n    MustRest: Reason\n}",
+      ""
+     ],
+     [
+      "type Guard: record {\n    limits: Limits\n    was_off: bool\n    refusal: Reason\n}",
+      "refusal is why the motor stands still, and stays until somebody switches off."
+     ],
+     [
+      "make_guard(limits: Limits) = Guard",
+      ""
+     ],
+     [
+      "look(change guard: Guard, checks: Checks) = Look",
+      "Call it in each step, before the bridge. A fault ends the power until the switch has been off."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Pulse",
+    "about": "The pulses that tell the speed controller of a brushless motor how fast to turn it.",
+    "entries": [
+     [
+      "type Power: i32 ? 0..1000",
+      "In thousandths of what the motor has."
+     ],
+     [
+      "type Length: u32 ? 1_000_000..2_000_000",
+      "Nanoseconds, from 1 to 2 milliseconds, as servos and every speed controller understand them."
+     ],
+     [
+      "type ShortLength: u32 ? 125_000..250_000",
+      "Nanoseconds, from 125 to 250 microseconds. Speed controllers for drones call it OneShot125."
+     ],
+     [
+      "pace: u64 = 2500us",
+      "The shortest time from one long pulse to the next that every speed controller takes."
+     ],
+     [
+      "find_length(power: Power) = Length",
+      "A power of 0 gives a pulse too, since a speed controller without pulses doesn't start."
+     ],
+     [
+      "find_short_length(power: Power) = ShortLength",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::DShot",
+    "about": "DShot, which tells the speed controller of a brushless motor its power as a number with a check, so nothing has to be calibrated. A PWM sends a packet of 16 bits by DMA, one bit in each period.",
+    "entries": [
+     [
+      "dshot300: u32 = 3_333",
+      "The time of one bit in nanoseconds. DShot300 runs over longer wires than DShot600."
+     ],
+     [
+      "dshot600: u32 = 1_667",
+      ""
+     ],
+     [
+      "type Command: choice -> u8 {\n    Beep = 1\n    TurnNormal = 20\n    TurnReversed = 21\n    SaveSettings = 12\n}",
+      "What a speed controller does while its motor stands still. It wants most of them ten times in a row, and TurnNormal and TurnReversed take SaveSettings behind them."
+     ],
+     [
+      "type Value: u16 ? 0..2047",
+      "0 stops the motor, 1 to 47 are commands, and 48 to 2047 the power."
+     ],
+     [
+      "make_packet(power: Pulse::Power, wants_answer: bool) = u16",
+      "The packet for a power. wants_answer asks the controller for its temperature, voltage and current on a wire of their own."
+     ],
+     [
+      "make_command(command: Command) = u16",
+      ""
+     ],
+     [
+      "type Place: usize ? 0..15",
+      ""
+     ],
+     [
+      "is_long(packet: u16, place: Place) = bool",
+      "Whether the bit at a place is a long pulse. The highest bit goes first, at place 0."
+     ],
+     [
+      "find_long(bit_time: u32) = u32",
+      "How long a pulse is, in nanoseconds: three quarters of the time of a bit, or three eighths."
+     ],
+     [
+      "find_short(bit_time: u32) = u32",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Bridge",
+    "about": "Turns the voltages of three windings into how long each half bridge is on.",
+    "entries": [
+     [
+      "type Share: fixed32 ? 0.0..1.0",
+      "The part of a period in which a winding lies at the supply."
+     ],
+     [
+      "type Pulse: u32 ? 0..1_000_000",
+      "Nanoseconds, at most a millisecond."
+     ],
+     [
+      "find_shares(\n    take permission: Guard::Permission,\n    voltages: [Field::Level; 3],\n    supply: Field::Voltage,\n) = [Share; 3]",
+      "Uses up a permission. The three windings float around the middle of the supply, which gives them a seventh more voltage than a fixed middle would."
+     ],
+     [
+      "resting: [Share; 3] = [0.0, 0.0, 0.0]",
+      "All three windings at the same level, so no current is driven. It brakes a motor that turns, so turn the bridge off as well."
+     ],
+     [
+      "find_pulse(share: Share, period: Pulse) = Pulse ! result <= period",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Field",
+    "about": "Holds the current in the windings of a brushless motor as its turning rotor sees it, which is called field oriented control.",
+    "entries": [
+     [
+      "type Current: fixed32 ? -200.0..200.0",
+      "In amperes."
+     ],
+     [
+      "type Voltage: fixed32 ? -60.0..60.0",
+      ""
+     ],
+     [
+      "type Level: fixed32 ? -800.0..800.0",
+      ""
+     ],
+     [
+      "type Pair: record {\n    along: Level\n    across: Level\n}",
+      "Amperes or volts. along lies along the magnet of the rotor and makes no torque, and across makes all of it."
+     ],
+     [
+      "type Field: record {\n    along: PID::Loop<Voltage>\n    across: PID::Loop<Voltage>\n    proportional: fixed32\n    limit: Voltage\n    angle: Turn::Turn16\n    seen: Pair\n    given: Pair\n}",
+      "seen is the current of the last step, given the voltage that it led to, and angle where the rotor stood."
+     ],
+     [
+      "make_field(plate: Plate::Plate, period: PID::Period) = Field",
+      "period is the time from one step to the next. No gain has to be tuned, since the motor says them all."
+     ],
+     [
+      "still: Pair = Pair { along = 0.0, across = 0.0 }",
+      ""
+     ],
+     [
+      "step(\n    change field: Field,\n    currents: [Current; 2],\n    angle: Turn::Turn16,\n    wanted: Pair,\n    turning: Pair,\n    supply: Voltage,\n) = [Level; 3]",
+      "Takes the currents into the first two windings, and turning, the voltage that Model finds for a motor that turns. Gives the voltages of the three windings around their middle."
+     ],
+     [
+      "forget_sums(change field: Field, angle: Turn::Turn16) = none",
+      "Forgets what the loops have gathered. Call it while the motor gets no power."
+     ],
+     [
+      "turn_to_rotor(currents: [Current; 2], angle: Turn::Turn16) = Pair",
+      "The third current is what the first two leave, since the windings meet in the middle."
+     ],
+     [
+      "turn_to_windings(pair: Pair, angle: Turn::Turn16) = [Level; 3]",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Health",
+    "about": "Compares the voltage that a motor gets with the one that such a motor needs. A sensor that lies, a wrong offset, an encoder that loses counts and wrong settings all make them differ.",
+    "entries": [
+     [
+      "type Health: record {\n    sum: Sum\n    steps: u32 ? 0..100\n    bad_rounds: Rounds\n    enough: Rounds\n}",
+      "sum adds up the differences of a round of a millisecond, and enough bad rounds in a row end the power."
+     ],
+     [
+      "make_health(plate: Plate::Plate) = Health",
+      "A step of the current upsets the rounds until it is over, which takes three times the inductance by the resistance."
+     ],
+     [
+      "watch(\n    change health: Health,\n    given: Field::Pair,\n    needed: Field::Pair,\n    resisted: Field::Level,\n) = none",
+      "Takes the voltage that the motor got, the one that it needs for its current, and the part of it that the resistance takes, in each step."
+     ],
+     [
+      "end_round(change health: Health, limit: Field::Voltage) = none",
+      "Call it once in a millisecond, with the highest voltage that a winding can get."
+     ],
+     [
+      "is_sound(health: Health) = bool",
+      ""
+     ],
+     [
+      "forget(change health: Health) = none",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Model",
+    "about": "Which voltage a motor needs for a current while it turns.",
+    "entries": [
+     [
+      "type Model: record {\n    resistance: fixed32\n    coupling: fixed32\n    pull: fixed32\n}",
+      "pull is what the magnet makes, in volts for each turn a second, and coupling what the inductance makes, in volts for each ampere and turn a second."
+     ],
+     [
+      "make_model(plate: Plate::Plate) = Model",
+      ""
+     ],
+     [
+      "find_turning(model: Model, current: Field::Pair, speed: Rotor::Speed) = Field::Pair",
+      "The part that comes from turning alone."
+     ],
+     [
+      "find_resisted(model: Model, current: Field::Pair) = Field::Level",
+      "How much voltage the resistance takes from both parts of the current."
+     ],
+     [
+      "find_needed(model: Model, current: Field::Pair, speed: Rotor::Speed) = Field::Pair",
+      "All of it, for a current that stays as it is."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Rotor",
+    "about": "Where a rotor stands and how fast it turns, from an encoder on its shaft.",
+    "entries": [
+     [
+      "type Speed: fixed32 ? -480.0..480.0",
+      "Turns a second. A faster rotor would turn by half of a turn from one measurement to the next."
+     ],
+     [
+      "type Mounting: record {\n    offset: Turn::Turn16\n    is_reversed: bool\n}",
+      "offset is the electric angle at which the encoder says 0, and is_reversed means that it counts down while the field goes forward, as with two wires of the motor swapped."
+     ],
+     [
+      "type Rotor: record {\n    pole_pairs: Plate::PolePairs\n    mounting: Mounting\n    last: Turn::Turn16\n    speed: Speed\n    turns_of_step: fixed32\n}",
+      ""
+     ],
+     [
+      "make_rotor(pole_pairs: Plate::PolePairs, mounting: Mounting, period: PID::Period) = Rotor",
+      "period is the time from one measure_speed to the next, about a millisecond."
+     ],
+     [
+      "find_shaft(rotor: Rotor, angle: Turn::Turn16) = Turn::Turn16",
+      "The angle of the shaft in the direction in which the field goes forward."
+     ],
+     [
+      "find_electric(rotor: Rotor, shaft: Turn::Turn16) = Turn::Turn16",
+      ""
+     ],
+     [
+      "measure_speed(change rotor: Rotor, shaft: Turn::Turn16) = Speed",
+      "Takes the angle of the shaft at a steady pace."
+     ],
+     [
+      "start(change rotor: Rotor, shaft: Turn::Turn16) = none",
+      "Begins at an angle, so the first speed is that of a rotor that stood there."
+     ]
+    ]
+   },
+   {
+    "name": "Motor::Steady",
+    "about": "Holds the speed of a brushless motor by asking Field for more or less torque.",
+    "entries": [
+     [
+      "type Steady: record {\n    loop: PID::Loop<Field::Current>\n    limit: Field::Current\n    goal: Rotor::Speed\n    softness: fixed32\n    proportional: fixed32\n}",
+      "goal goes softly to the speed that is wanted, so the motor does not run past it."
+     ],
+     [
+      "type Pickup: f32 ? 0.01..100_000.0",
+      "How many turns a second faster the motor gets in a second with one ampere, with all that it turns. Measure it with Torque."
+     ],
+     [
+      "make_steady(pickup: Pickup, period: PID::Period, limit: Field::Current) = Steady",
+      "The motor never gets more current than the limit, so one that is held fast pushes with that and no more."
+     ],
+     [
+      "step(change steady: Steady, wanted: Rotor::Speed, speed: Rotor::Speed) = Field::Pair",
+      "Gives the current to ask for. Call it at the pace of measure_speed."
+     ],
+     [
+      "begin(change steady: Steady, speed: Rotor::Speed) = none",
+      "Begins at the speed that the motor has. Call it while it gets no power."
+     ]
+    ]
+   },
+   {
+    "name": "Lidar",
+    "about": "What a lidar sees, the same for each kind of sensor.",
+    "entries": [
+     [
+      "type Distance: u16 ? 1..65_535",
+      "In millimetres."
+     ],
+     [
+      "type Angle: u16 ? 0..35_999",
+      "In hundredths of a degree, clockwise from the front of the sensor."
+     ],
+     [
+      "type Sight: choice -> u8 {\n    Unseen\n    Seen: Distance\n}",
+      "Unseen says that no light came back, or too little or too much. A black or a shining thing may stand there, or nothing at all, so it never means that the way is free."
+     ],
+     [
+      "type Point: record {\n    angle: Angle\n    sight: Sight\n}",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Lidar::Surroundings",
+    "about": "What stands around a machine: the nearest thing in each part of the circle, and where the sensor could not see. The sensor has to give a point at least every 2 degrees.",
+    "entries": [
+     [
+      "type Part: usize ? 0..35",
+      "Parts of 10 degrees each. Part 0 is the one from the front to 10 degrees to the right."
+     ],
+     [
+      "type Surroundings: record {\n    sectors: [Sector; 36]\n    part: Part\n    was_dark: bool\n}",
+      "was_dark says that the last point sent no light back."
+     ],
+     [
+      "type Thing: record {\n    distance: Lidar::Distance\n    may_hide: bool\n}",
+      "The nearest thing that was seen. With may_hide some of the light did not come back, so a black or a shining thing may stand nearer."
+     ],
+     [
+      "type Way: choice -> u8 {\n    Free\n    Blocked: Thing\n    Hidden\n    Unknown\n}",
+      "Blocked says that something was seen nearer than asked. Hidden says that nothing was, but that some of the light did not come back, from a black or a shining thing or from too far away. Unknown says that nobody has looked everywhere for too long, so stop as before a thing."
+     ],
+     [
+      "make_surroundings() = Surroundings",
+      ""
+     ],
+     [
+      "add(change surroundings: Surroundings, point: Lidar::Point, now: Time::Moment) = none",
+      "Takes one point. The points have to come in the order in which the sensor turns."
+     ],
+     [
+      "look(\n    change surroundings: Surroundings,\n    first: Part,\n    count: PartCount,\n    distance: Lidar::Distance,\n    now: Time::Moment,\n) = Way",
+      "Looks at so many parts from the first one on, clockwise, for things nearer than the distance."
+     ],
+     [
+      "type PartCount: usize ? 1..36",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Lidar::LD19",
+    "about": "The LD19 and the LD06, which turn 10 times a second and measure 4500 points in it, on a serial port at 230,400 baud. They send by themselves, and nothing has to be sent to them.",
+    "entries": [
+     [
+      "type Reader: record {\n    bytes: Bounded<u8, 47>\n}",
+      "bytes are the packet that is coming in. Zeroed memory is a reader that waits for its first one."
+     ],
+     [
+      "type Sweep: record {\n    speed: u16\n    points: [Lidar::Point; 12]\n}",
+      "speed is in degrees a second, and the points stand in the order in which the sensor turns."
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Swept: Sweep\n    Damaged\n}",
+      ""
+     ],
+     [
+      "make_reader() = Reader",
+      ""
+     ],
+     [
+      "receive(change reader: Reader, byte: untrusted u8) = News",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Lidar::TFLuna",
+    "about": "The TF-Luna, the TFmini and their kin, which look at one spot 100 times a second, on a serial port at 115,200 baud. They send by themselves.",
+    "entries": [
+     [
+      "type Reader: record {\n    bytes: Bounded<u8, 9>\n}",
+      ""
+     ],
+     [
+      "type News: choice -> u8 {\n    NoNews\n    Measured: Lidar::Sight\n    Damaged\n}",
+      ""
+     ],
+     [
+      "make_reader() = Reader",
+      ""
+     ],
+     [
+      "receive(change reader: Reader, byte: untrusted u8) = News",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::MPU6050",
+    "about": "The MPU-6050, a cheap sensor that measures turns and pushes over I2C.",
+    "entries": [
+     [
+      "usual_address: u8 = 0x68",
+      "The address while the pin AD0 is low or joined to nothing on the board."
+     ],
+     [
+      "other_address: u8 = 0x69",
+      "The address while AD0 is high."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoAnswer\n    OtherChip: u8\n}",
+      "NoAnswer stands for a wire, the supply, or the other address. OtherChip holds what the chip says in place of 0x68."
+     ],
+     [
+      "type Sensor: record {\n    placing: Placing::Placing\n    stage: Stage\n    since: Time::Moment\n    setting: SettingNumber\n    trouble: Maybe<Trouble>\n}",
+      "since is the moment in which the stage began, or in which the sensor last said that it is on. trouble says why no measurement comes."
+     ],
+     [
+      "make_sensor(placing: Placing::Placing) = Sensor ? Placing::is_possible(placing)",
+      "placing says how the chip sits in the machine, such as Placing::flat."
+     ],
+     [
+      "find_order(sensor: Sensor, now: Time::Moment) = Order::Order",
+      "Says what to do on the bus. Give the answer to hear."
+     ],
+     [
+      "hear(change sensor: Sensor, answer: Order::Answer, now: Time::Moment) = Maybe<Motion::Motion>",
+      "Takes the answer to the last order. now has to be the moment that find_order got."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::ICM42688P",
+    "about": "The ICM-42688-P, a sensor for flight that measures turns and pushes 1000 times a second over SPI.",
+    "entries": [
+     [
+      "type Sensor: record {\n    placing: Placing::Placing\n    stage: Stage\n    since: Time::Moment\n    warmth: Maybe<Reading::Warmth>\n}",
+      "since is the moment in which the stage began, or in which the sensor was last asked who it is. warmth is that of the last measurement since then."
+     ],
+     [
+      "make_sensor(placing: Placing::Placing) = Sensor ? Placing::is_possible(placing)",
+      "placing says how the chip sits in the machine, such as Placing::flat."
+     ],
+     [
+      "read(\n    change sensor: Sensor,\n    change bus: SPI,\n    change select: Pin,\n    now: Time::Moment,\n) = Maybe<Motion::Motion>",
+      "Call it once a millisecond. It wakes the sensor first, and again after a loss of power, and gives Nothing until the sensor measures. The bus may run at up to 24 MHz."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::BMP388",
+    "about": "The BMP388 and the BMP390, barometers that measure 50 times a second over I2C or SPI. Over SPI they send one byte before the first register.",
+    "entries": [
+     [
+      "usual_address: u8 = 0x76",
+      "The address while the pin SDO is low."
+     ],
+     [
+      "other_address: u8 = 0x77",
+      "The address while SDO is high."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoAnswer\n    OtherChip: u8\n    Damaged\n    Impossible\n}",
+      "NoAnswer stands for a wire, the supply, or the other address. OtherChip holds what the chip says in place of 0x50 or 0x60. Damaged means that its numbers from the factory can't be right, and Impossible that the last value was one which no air has."
+     ],
+     [
+      "type Sensor: record {\n    stage: Stage\n    since: Time::Moment\n    setting: SettingNumber\n    numbers: Numbers::Numbers\n    trouble: Maybe<Trouble>\n}",
+      "since is the moment in which the stage began, or in which the last measurement came. trouble says why none comes."
+     ],
+     [
+      "make_sensor() = Sensor",
+      ""
+     ],
+     [
+      "find_order(sensor: Sensor, now: Time::Moment) = Order::Order",
+      "Says what to do on the bus. Give the answer to hear."
+     ],
+     [
+      "hear(change sensor: Sensor, answer: Order::Answer, now: Time::Moment) = Maybe<Air::Air>",
+      "Takes the answer to the last order, and gives each measurement once. Call both every 10 milliseconds or more often."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::MS5611",
+    "about": "The MS5611, a barometer that takes commands over I2C or SPI and measures 45 times a second.",
+    "entries": [
+     [
+      "usual_address: u8 = 0x77",
+      "The address while the pin CSB is high, as on most boards."
+     ],
+     [
+      "other_address: u8 = 0x76",
+      "The address while CSB is low."
+     ],
+     [
+      "type Trouble: choice -> u8 {\n    NoAnswer\n    Damaged\n    Impossible\n}",
+      "NoAnswer stands for a wire, the supply, or the other address. Damaged means that the sum over the numbers from the factory is wrong, and Impossible that the last value was one which no air has. The chip has no name that a program could ask for."
+     ],
+     [
+      "type Sensor: record {\n    stage: Stage\n    since: Time::Moment\n    place: Numbers::WordNumber\n    numbers: Numbers::Numbers\n    warmth: Numbers::Raw\n    trouble: Maybe<Trouble>\n}",
+      "since is the moment in which the stage began. trouble says why no measurement comes."
+     ],
+     [
+      "make_sensor() = Sensor",
+      ""
+     ],
+     [
+      "find_order(sensor: Sensor, now: Time::Moment) = Order::Order",
+      "Says what to do on the bus. Give the answer to hear."
+     ],
+     [
+      "hear(change sensor: Sensor, answer: Order::Answer, now: Time::Moment) = Maybe<Air::Air>",
+      "Takes the answer to the last order, and gives each measurement once. Call both every millisecond or two."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Air",
+    "about": "The air around a barometer, and the height that its pressure stands for.",
+    "entries": [
+     [
+      "type Pressure: f32 ? 1000.0..130_000.0",
+      "In pascals. At sea level it is about 101,325, and at 16 kilometres about 10,000."
+     ],
+     [
+      "type Warmth: f32 ? -100.0..200.0",
+      "In degrees Celsius, of the chip."
+     ],
+     [
+      "type Air: record {\n    pressure: Pressure\n    warmth: Warmth\n}",
+      ""
+     ],
+     [
+      "type Height: f32 ? -100_000.0..100_000.0",
+      "In metres."
+     ],
+     [
+      "find_height(pressure: Pressure, ground: Pressure) = Height",
+      "How far one place lies above another, by the pressure at both. These are the numbers of the standard atmosphere, which hold up to 11 kilometres. On a hot day the true height is a few percent larger."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::AS5047P",
+    "about": "The AS5047P and the AS5048A, which feel how a magnet on the end of a shaft is turned, over SPI.",
+    "entries": [
+     [
+      "type Encoder: record {\n    has_asked: bool\n}",
+      "has_asked says that the last order asked for the angle, so the next answer holds one."
+     ],
+     [
+      "make_encoder() = Encoder",
+      ""
+     ],
+     [
+      "read(change encoder: Encoder, change bus: SPI, change select: Pin) = Maybe<Turn::Turn16>",
+      "Gives the angle that the shaft had at the last call, or Nothing when the sensor does not answer. The bus has to run in mode 1, at 10 MHz at most."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Placing",
+    "about": "How a sensor sits in a machine, so that its axes become forward, right and down.",
+    "entries": [
+     [
+      "type Axis: choice -> u8 {\n    X\n    Y\n    Z\n    AgainstX\n    AgainstY\n    AgainstZ\n}",
+      "An axis that is printed on the chip, or the way against it."
+     ],
+     [
+      "type Placing: record {\n    forward: Axis\n    down: Axis\n}",
+      "How the chip sits in the machine: which axis points to the front, and which one to the ground."
+     ],
+     [
+      "flat: Placing = Placing { forward = X, down = AgainstZ }",
+      "A chip that lies on its back like on a table, with X to the front of the machine."
+     ],
+     [
+      "type Direction: [Part; 3]",
+      "How much of each axis of the chip points one way."
+     ],
+     [
+      "type Directions: [Direction; 3]",
+      "One way of the machine in each row: forward, right and down."
+     ],
+     [
+      "is_possible(placing: Placing) = bool",
+      "One axis can't point to the front and to the ground, or away from it, at once."
+     ],
+     [
+      "find_directions(placing: Placing) = Directions",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Order",
+    "about": "What a program sends to a sensor, and what comes back. A driver makes the orders, and OverI2C or OverSPI carries them out.",
+    "entries": [
+     [
+      "type Place: record {\n    first: u8\n    count: Count\n}",
+      "count bytes that begin at a register, or that follow a command."
+     ],
+     [
+      "type Order: choice -> u8 {\n    Wait\n    Write: [u8; 2]\n    Read: Place\n    Tell: u8\n    Ask: Place\n}",
+      "Write holds a register and its new value, Tell a command alone, and Ask a command with bytes behind it."
+     ],
+     [
+      "type Bytes: [u8; 24]",
+      "Only the first bytes count, as many as the order asked for."
+     ],
+     [
+      "type Answer: choice -> u8 {\n    Unasked\n    Silent\n    Taken\n    Heard: Bytes\n}",
+      "Unasked is the answer to Wait, and Silent says that nobody answered on the bus."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::OverI2C",
+    "about": "Carries the orders of a sensor over I2C.",
+    "entries": [
+     [
+      "obey(change bus: I2C in On, address: I2C::Address, order: Order::Order) = Order::Answer",
+      "24 bytes take 2.6 milliseconds at 100 kilobits a second."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::OverSPI",
+    "about": "Carries the orders of a sensor over SPI, in mode 0. The highest bit of a register says that it is read.",
+    "entries": [
+     [
+      "type Lead: u8 ? 0..1",
+      "How many bytes a sensor sends before the first register: 1 for those of Bosch from the BMP388 on, and 0 for most others."
+     ],
+     [
+      "obey(change bus: SPI, change select: Pin, order: Order::Order, lead: Lead) = Order::Answer",
+      "Nobody notices on this bus when the sensor is gone. The bytes are all ones or zeros then, and the drivers look for that."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::MPU6050::Reading",
+    "about": "What the 14 bytes of a measurement say, and whether a sensor in order can have sent them.",
+    "entries": [
+     [
+      "type Bytes: [u8; 14]",
+      ""
+     ],
+     [
+      "is_dead(bytes: Bytes) = bool",
+      "True for a broken wire, and for a sensor that sleeps after a loss of power."
+     ],
+     [
+      "turn_to_machine(placing: Placing::Placing, bytes: Bytes) = Motion::Motion",
+      "The three pushes come first, then the warmth of the chip, and then the three turns."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::ICM42688P::Reading",
+    "about": "What the 14 bytes of a measurement say, and whether a sensor in order can have sent them.",
+    "entries": [
+     [
+      "type Bytes: [u8; 14]",
+      "The warmth of the chip, its three pushes and its three turns, with two bytes for each."
+     ],
+     [
+      "type Warmth: Axes::Word",
+      "132.48 steps for each degree, and 0 at 25 degrees Celsius."
+     ],
+     [
+      "is_dead(bytes: Bytes) = bool",
+      "True for a broken wire, and for a sensor that has restarted, which gives 0x8000 for each axis."
+     ],
+     [
+      "find_warmth(bytes: Bytes) = Warmth",
+      ""
+     ],
+     [
+      "is_in_place(warmth: Warmth, last: Maybe<Warmth>) = bool",
+      "False when the bytes come from other registers, as with a select line that is stuck to ground: then the first two are not the warmth. last is that of the measurement before. Most of those registers hold 0, which a chip at 25 degrees says only now and then."
+     ],
+     [
+      "turn_to_machine(placing: Placing::Placing, bytes: Bytes) = Motion::Motion",
+      ""
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::AS5047P::Answer",
+    "about": "What an AS5047P says in the 16 bits of an answer.",
+    "entries": [
+     [
+      "find_angle(answer: u16) = Maybe<Turn::Turn16>",
+      "Gives the angle in steps of a 16,384th of a turn, or Nothing for a damaged answer and for a wire that is cut, on which all bits are 1."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::Axes",
+    "about": "Turns the words of a sensor with six axes to the directions of its machine.",
+    "entries": [
+     [
+      "type Word: i32 ? -32_768..32_767",
+      ""
+     ],
+     [
+      "type Words: [Word; 3]",
+      "What the sensor says along X, Y and Z."
+     ],
+     [
+      "make_word(high: u8, low: u8) = Word",
+      ""
+     ],
+     [
+      "is_stuck(bytes: [u8; ..64]) = bool",
+      "A broken wire reads as all ones or all zeros, which a machine that flies level could believe."
+     ],
+     [
+      "turn_to_machine(placing: Placing::Placing, push: Words, turning: Words) = Motion::Motion",
+      "Takes 2048 steps for each g, and 16.4 steps for each degree a second. Those are the ranges of 16 g and of 2000 degrees a second."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::BMP388::Numbers",
+    "about": "The numbers that each BMP388 got at the factory, and the sums of Bosch that turn a measurement into pascals with them.",
+    "entries": [
+     [
+      "type Numbers: record {\n    warmth: [Word; 3]\n    pressure: [Word; 11]\n}",
+      "By their place in the data sheet, which counts from 1."
+     ],
+     [
+      "unknown: Numbers = Numbers { warmth = map(0..2, (_) -> 0), pressure = map(0..10, (_) -> 0) }",
+      ""
+     ],
+     [
+      "type Raw: i64 ? 0..16_777_215",
+      "24 bits, as the converter of the chip gives them."
+     ],
+     [
+      "join_bytes(low: u8, middle: u8, high: u8) = Raw",
+      ""
+     ],
+     [
+      "read_numbers(bytes: Order::Bytes) = Maybe<Numbers>",
+      "Takes the 21 bytes that begin at register 0x31. A bus that drops out gives 21 bytes that are the same."
+     ],
+     [
+      "convert(numbers: Numbers, pressure: Raw, warmth: Raw) = Maybe<Air::Air>",
+      "Gives Nothing outside of what the sensor can measure: 300 to 1250 hectopascals, and -40 to 85 degrees."
+     ]
+    ]
+   },
+   {
+    "name": "Sensor::MS5611::Numbers",
+    "about": "The numbers that each MS5611 got at the factory, and the sums of its data sheet that turn a measurement into pascals with them.",
+    "entries": [
+     [
+      "type WordNumber: usize ? 0..7",
+      ""
+     ],
+     [
+      "type Numbers: [u16; 8]",
+      "Words 1 to 6 are C1 to C6 of the data sheet. The last 4 bits of word 7 are a code over all of them."
+     ],
+     [
+      "unknown: Numbers = map(0..7, (_) -> 0)",
+      ""
+     ],
+     [
+      "type Raw: i64 ? 0..16_777_215",
+      "24 bits, as the converter of the chip gives them."
+     ],
+     [
+      "join_bytes(high: u8, middle: u8, low: u8) = Raw",
+      "The highest byte comes first."
+     ],
+     [
+      "is_empty(numbers: Numbers) = bool",
+      "A wire that is cut reads as all ones or all zeros."
+     ],
+     [
+      "is_whole(numbers: Numbers) = bool",
+      ""
+     ],
+     [
+      "find_code(numbers: Numbers) = u8",
+      "The CRC of 4 bits from the application note AN520. The low byte of the last word counts as 0."
+     ],
+     [
+      "convert(numbers: Numbers, pressure: Raw, warmth: Raw) = Maybe<Air::Air>",
+      "Gives Nothing outside of what the sensor can measure: 10 to 1200 hectopascals, and -40 to 85 degrees."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket",
+    "about": "The computer of a hobby rocket: it knows the parts of a flight, finds the highest point, and releases a small parachute there and a large one low above the ground. It does not steer.",
+    "entries": [
+     [
+      "type Settings: record {\n    opening_height: Climb::Height\n    falling_speed: f32 ? 1.0..100.0\n    earliest: Time::Span\n    latest: Time::Span\n}",
+      "opening_height is where the large parachute opens, in metres above the pad, and falling_speed how fast the rocket comes down under the small one, in metres a second, rather too fast than too slow. No charge fires before earliest, which is longer than the motor burns. At latest the clock says that the rocket is past its highest point: the time that a simulation of your rocket gives, and two seconds more. Both count from the launch."
+     ],
+     [
+      "type Stage: choice -> u8 {\n    OnPad\n    Boosting\n    Coasting\n    FallingFast\n    FallingSlowly\n    Landed\n}",
+      ""
+     ],
+     [
+      "type Reason: choice -> u8 {\n    SwitchedOff\n    NoPush\n    NoAir\n    NotStill\n    NotUpright\n    NoCharge\n}",
+      "Why a rocket on the pad is not ready. With NoPush, NoAir or NoCharge it still does what it can when somebody launches it, since one parachute is better than none."
+     ],
+     [
+      "type Measured: record {\n    motion: Maybe<Motion::Motion>\n    air: Maybe<Air::Air>\n    has_charges: bool\n    is_on: bool\n}",
+      "The axes are those of a machine that stands on its fins, so down points out of its motor. has_charges says that both charges let a small current through."
+     ],
+     [
+      "type Rocket: record {\n    settings: Settings\n    seconds: Attitude::Period\n    stage: Stage\n    reason: Maybe<Reason>\n    pushing: Pushing::Pushing\n    pressing: Pressing::Pressing\n    climb: Climb::Climb\n    fall: Fall::Fall\n    charges: Charges::Charges\n    launched_at: Time::Moment\n    greatest_height: Climb::Height\n    resting_height: Climb::Height\n    resting_since: Time::Moment\n    has_height: bool\n    is_confirmed: bool\n}",
+      "is_confirmed says that a second sign has shown the launch. has_height is false until climb and fall have begun at a measured height, and resting_height and resting_since watch for the landing."
+     ],
+     [
+      "type Period: u64 ? 200us..5ms",
+      ""
+     ],
+     [
+      "make_rocket(settings: Settings, period: Period) = Rocket",
+      "period is the time from one step to the next."
+     ],
+     [
+      "step(change rocket: Rocket, measured: Measured, now: Time::Moment) = Charges::Outputs",
+      "Takes what the sensors say, or Nothing from one that has nothing new, and gives the outputs for the charges. Call it at the pace of make_rocket. now is in milliseconds."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Restart",
+    "about": "Lets a rocket go on after its computer has started again in the air, as a weak battery or the watchdog can bring about.",
+    "entries": [
+     [
+      "type Page: record {\n    turn: u32\n    stage: u32\n    age: u32\n    ground: u32\n    greatest: u32\n    first: u32\n    second: u32\n    since_first: u32\n    sum: u32\n}",
+      "Plain numbers, since memory holds any bits after the power was off. turn is 0 on a page without a flight. ground is in hundredths of a pascal, or 0 for a barometer that never spoke, and greatest is a height in centimetres."
+     ],
+     [
+      "type Pages: record {\n    pages: [Page; 2]\n}",
+      "Put it in a region named noinit. note writes the older page, so a restart in the middle of that leaves the other one whole."
+     ],
+     [
+      "blank: Page = Page {\n    turn = 0,\n    stage = 0,\n    age = 0,\n    ground = 0,\n    greatest = 0,\n    first = 0,\n    second = 0,\n    since_first = 0,\n    sum = 0,\n}",
+      ""
+     ],
+     [
+      "note(change pages: Pages, rocket: Rocket::Rocket, now: Time::Moment) = none",
+      "Call it after each step. A rocket that does not fly leaves nothing behind."
+     ],
+     [
+      "go_on(\n    change pages: Pages,\n    change rocket: Rocket::Rocket,\n    is_on: bool,\n    now: Time::Moment,\n) = bool",
+      "Call it once at the start, before the first step. Gives true when the rocket flies. With the switch off somebody stands beside it, and it forgets the flight."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Witnesses",
+    "about": "Decides whether a charge may fire. Nothing else can make the value that Charges::fire needs, and no sensor can bring it about alone.",
+    "entries": [
+     [
+      "type Permission: record {\n    is_given: bool\n}",
+      "Says that the witnesses agreed in this step. Only this module makes one, and nobody can copy it."
+     ],
+     [
+      "type Words: record {\n    is_flying: bool\n    air: bool\n    push: bool\n    clock: bool\n}",
+      "Who says that the rocket is past its highest point: the barometer, the push alone, and a clock that counts from the launch. is_flying says that a second sign has confirmed the launch, since a clock that a wrong push has started is no witness."
+     ],
+     [
+      "type Descent: record {\n    since_first: Time::Span\n    longest_fall: Time::Span\n    height: Maybe<Climb::Height>\n    opening_height: Climb::Height\n}",
+      "height is Nothing while the barometer is silent. The rocket is low after longest_fall, whatever the barometer says."
+     ],
+     [
+      "allow_first(words: Words) = Maybe<Permission>",
+      "Two of the three have to agree, so one sensor that lies fires nothing, and one that is dead keeps no parachute in the rocket."
+     ],
+     [
+      "allow_second(descent: Descent) = Maybe<Permission>",
+      "The large parachute opens low, so the wind does not carry the rocket away. Without a barometer it opens soon after the first one."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Charges",
+    "about": "The two charges that release the parachutes. Each one gets current for a second, and never both at the same time, since a small battery can't fire two.",
+    "entries": [
+     [
+      "type Charges: record {\n    first: Charge\n    second: Charge\n}",
+      ""
+     ],
+     [
+      "type Outputs: record {\n    first: bool\n    second: bool\n}",
+      "Which outputs have to be on."
+     ],
+     [
+      "type Past: record {\n    first: u32\n    second: u32\n    since_first: u32\n}",
+      "Both charges as numbers, for a computer that starts again in the air."
+     ],
+     [
+      "make_charges() = Charges",
+      ""
+     ],
+     [
+      "fire_first(change charges: Charges, take permission: Witnesses::Permission) = none",
+      "Uses up a permission. A charge that has fired stays as it is."
+     ],
+     [
+      "fire_second(change charges: Charges, take permission: Witnesses::Permission) = none",
+      ""
+     ],
+     [
+      "update(change charges: Charges, now: Time::Moment) = Outputs",
+      "Call it in each step, and hand the result to the pins."
+     ],
+     [
+      "has_first_fired(charges: Charges) = bool",
+      ""
+     ],
+     [
+      "count_since_first(charges: Charges, now: Time::Moment) = Time::Span",
+      "Milliseconds since the first charge began to burn, or 0 before that."
+     ],
+     [
+      "note_past(charges: Charges, now: Time::Moment) = Past",
+      ""
+     ],
+     [
+      "take_up(past: Past, now: Time::Moment) = Charges",
+      "A charge that burned as the computer stopped gets current once more. It gets none a third time, since a weak battery stops the computer with each try."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Pushing",
+    "about": "What the push sensor of a rocket tells: how hard something pushes it upward, and how fast it climbs by the sum of that.",
+    "entries": [
+     [
+      "type Pushing: record {\n    rest: Rest::Rest\n    means: Maybe<Motion::Motion>\n    attitude: Attitude::Attitude\n    speed: Climb::Speed\n    fastest: Climb::Speed\n    gain: Climb::Gain\n    hearing: Hearing\n    feeling: Feeling\n}",
+      "means is what the sensor says at rest, and Nothing until that is known or after a silence. speed is the sum of the push since the launch, and fastest the most that it has been."
+     ],
+     [
+      "type Hearing: record {\n    push: [Motion::Push; 3]\n    changed_at: Time::Moment\n    is_heard: bool\n}",
+      "changed_at is when the sensor last said another push than before."
+     ],
+     [
+      "type Feeling: record {\n    heavy_at: Time::Moment\n    moving_at: Time::Moment\n}",
+      "heavy_at is when the rocket last felt half of its weight or more, and moving_at when something last pushed it out of its rest."
+     ],
+     [
+      "leaving_gain: f32 = 5.0",
+      "A push above the weight from which on a rocket is no longer at rest."
+     ],
+     [
+      "make_pushing() = Pushing",
+      ""
+     ],
+     [
+      "feel(\n    change pushing: Pushing,\n    motion: Maybe<Motion::Motion>,\n    is_on_pad: bool,\n    seconds: Attitude::Period,\n    now: Time::Moment,\n) = none",
+      "On the pad the sensor learns what it says at rest. In the air only its turning tells where up is, since a rocket that coasts feels no weight."
+     ],
+     [
+      "is_known(pushing: Pushing) = bool",
+      "Tells whether the sensor speaks and knows its rest."
+     ],
+     [
+      "is_weightless(pushing: Pushing, now: Time::Moment) = bool",
+      ""
+     ],
+     [
+      "is_thrown(pushing: Pushing, now: Time::Moment) = bool",
+      "Tells whether the push looks like that of a whole launch: a high speed, and then two seconds without weight."
+     ],
+     [
+      "forget_speed(change pushing: Pushing) = none",
+      "Begins the sum of the push again."
+     ],
+     [
+      "is_calm(pushing: Pushing, now: Time::Moment) = bool",
+      "Tells whether the rocket has felt its weight for a while and nothing else."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Pressing",
+    "about": "What the barometer of a rocket tells: how high it is above the pad.",
+    "entries": [
+     [
+      "type Pressing: record {\n    ground: Maybe<Air::Pressure>\n    before: [Air::Pressure; 2]\n    height: Climb::Height\n    heard: u8 ? 0..2\n    same: u8 ? 0..10\n    higher: u8 ? 0..5\n    heard_at: Time::Moment\n}",
+      "ground is the pressure at the pad. same counts how many pressures in a row were alike, higher how many heights in a row were those of a rocket that flies, and heard those since a silence."
+     ],
+     [
+      "make_pressing(ground: Maybe<Air::Pressure>) = Pressing",
+      ""
+     ],
+     [
+      "hear(\n    change pressing: Pressing,\n    air: Maybe<Air::Air>,\n    is_on_pad: bool,\n    now: Time::Moment,\n) = Maybe<Climb::Time>",
+      "Gives the seconds since the last height when there is a new one. Each height comes from the middle one of three pressures, so a single wrong number does nothing."
+     ],
+     [
+      "is_heard(pressing: Pressing) = bool",
+      ""
+     ],
+     [
+      "is_high(pressing: Pressing) = bool",
+      "Tells whether five heights in a row were those of a rocket that flies."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Climb",
+    "about": "How high a rocket is and how fast it climbs. The push tells every change at once, and the barometer keeps the sum of it from drifting away.",
+    "entries": [
+     [
+      "type Height: f32 ? -100_000.0..100_000.0",
+      "In metres above the pad."
+     ],
+     [
+      "type Speed: f32 ? -5000.0..5000.0",
+      "In metres a second, above 0 on the way up."
+     ],
+     [
+      "type Gain: f32 ? -2000.0..2000.0",
+      "By how many metres a second the climb gets faster in a second."
+     ],
+     [
+      "type Time: f32 ? 0.0..10.0",
+      "In seconds."
+     ],
+     [
+      "type Climb: record {\n    height: Height\n    speed: Speed\n    fault: Fault\n}",
+      "fault is what the push says too much, as from a sensor that sits a little askew."
+     ],
+     [
+      "begin_climb(height: Height) = Climb",
+      ""
+     ],
+     [
+      "rise(change climb: Climb, gain: Gain, seconds: Time) = none",
+      "Goes on by the push alone."
+     ],
+     [
+      "believe(change climb: Climb, height: Height, seconds: Time) = none",
+      "Takes a height of the barometer. seconds is the time since the last one."
+     ]
+    ]
+   },
+   {
+    "name": "Rocket::Fall",
+    "about": "Tells from the barometer alone that a rocket is past its highest point.",
+    "entries": [
+     [
+      "type Fall: record {\n    mean: Climb::Height\n    highest: Climb::Height\n    lower: Lower\n}",
+      "mean smooths the noise of the barometer, and lower counts how many heights in a row were below the highest mean."
+     ],
+     [
+      "begin_fall(height: Climb::Height) = Fall",
+      ""
+     ],
+     [
+      "add(change fall: Fall, height: Climb::Height) = none",
+      ""
+     ],
+     [
+      "is_falling(fall: Fall) = bool",
+      ""
      ]
     ]
    }
@@ -7688,7 +9589,7 @@
      ],
      [
       "count_passed(from: Moment, now: Moment) = u32",
-      "The elapsed milliseconds from one moment to a later one."
+      "The elapsed milliseconds from one moment to a later one, and 0 for one that is a little ahead."
      ],
      [
       "is_over(from: Moment, now: Moment, span: Span) = bool",

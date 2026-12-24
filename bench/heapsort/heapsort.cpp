@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdint.h>
 
 template <typename Item>
@@ -10,22 +11,18 @@ static void swap_items(Item &first, Item &second)
 }
 
 template <typename Item>
-static void sift_down(Item *heap, uint8_t root, uint8_t count)
+static void sift_down(Item *heap, size_t root, size_t count)
 {
     Item value = heap[root];
 
-    for (;;) {
-        uint8_t child = static_cast<uint8_t>(root * 2 + 1);
+    while (root * 2 + 1 < count) {
+        size_t child = root * 2 + 1;
 
-        if (child >= count) {
-            break;
-        }
-
-        if (child + 1 < count && heap[child] < heap[child + 1]) {
+        if (child + 1 < count && heap[child + 1] > heap[child]) {
             child++;
         }
 
-        if (!(value < heap[child])) {
+        if (heap[child] <= value) {
             break;
         }
 
@@ -36,14 +33,14 @@ static void sift_down(Item *heap, uint8_t root, uint8_t count)
     heap[root] = value;
 }
 
-template <typename Item, uint8_t Count>
+template <typename Item, size_t Count>
 static void sort_heap(Item (&heap)[Count])
 {
-    for (uint8_t i = Count / 2; i-- > 0;) {
+    for (size_t i = Count / 2; i-- > 0;) {
         sift_down(heap, i, Count);
     }
 
-    for (uint8_t last = Count; --last > 0;) {
+    for (size_t last = Count; --last > 0;) {
         swap_items(heap[0], heap[last]);
         sift_down(heap, 0, last);
     }
@@ -64,7 +61,7 @@ extern "C" uint32_t bench(uint32_t rounds)
 
         sort_heap(data);
 
-        for (uint8_t i = 0; i < 128; i += 16) {
+        for (size_t i = 0; i < 128; i += 16) {
             answer = answer * 31 + data[i];
         }
     }

@@ -57,6 +57,7 @@ extern "C" uint32_t bench(uint32_t rounds)
             for (uint8_t j = 0; j < 6; j++) {
                 right.cells[i][j] = product.cells[i][j] + Fixed::from_whole(i == j);
                 answer = answer * 31 + static_cast<uint32_t>(product.cells[i][j].raw);
+                left.cells[i][j] = { static_cast<int32_t>(answer & 0x3FFF) - 0x2000 };
             }
         }
     }

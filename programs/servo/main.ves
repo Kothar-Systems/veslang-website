@@ -1,0 +1,25 @@
+steering: PWM = pwm0 $ {
+    pins gp0
+}
+
+pace: PWM::Period = 20ms
+
+type Degrees: i32 ? -90..90
+
+type Pulse: u32 ? 1_000_000..2_000_000
+
+pulse_for(angle: Degrees) = Pulse -> 1_500_000 + (angle * 50_000) / 9
+
+reactor Steering {
+    owns servo: PWM = steering
+    var angle: Degrees = -90
+
+    on start {
+        PWM::start(servo, pace)
+    }
+
+    on every 20ms {
+        PWM::set_pulse(servo, pace, pulse_for(angle))
+        angle = angle +% 1
+    }
+}

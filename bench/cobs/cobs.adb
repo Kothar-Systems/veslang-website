@@ -1,14 +1,14 @@
 package body Cobs is
 
-   type Bytes is array (Unsigned_8 range <>) of Unsigned_8;
+   type Bytes is array (Natural range <>) of Unsigned_8;
 
    Data    : Bytes (0 .. 127);
    Coded   : Bytes (0 .. 129);
    Decoded : Bytes (0 .. 127);
 
-   function Encode_Data return Unsigned_8 is
-      Count_Place : Unsigned_8 := 0;
-      Write_Place : Unsigned_8 := 1;
+   function Encode_Data return Natural is
+      Count_Place : Natural := 0;
+      Write_Place : Natural := 1;
       Count       : Unsigned_8 := 1;
    begin
       for Byte of Data loop
@@ -30,9 +30,9 @@ package body Cobs is
       return Write_Place;
    end Encode_Data;
 
-   function Decode_Data return Unsigned_8 is
-      Read_Place  : Unsigned_8 := 0;
-      Write_Place : Unsigned_8 := 0;
+   function Decode_Data return Natural is
+      Read_Place  : Natural := 0;
+      Write_Place : Natural := 0;
       Count       : Unsigned_8;
    begin
       while Coded (Read_Place) /= 0 loop
@@ -62,7 +62,7 @@ package body Cobs is
          First := Unsigned_8 (Answer and 16#FF#);
 
          for I in Data'Range loop
-            Data (I) := (I * 37 + First) and 16#1F#;
+            Data (I) := (Unsigned_8 (I) * 37 + First) and 16#1F#;
          end loop;
 
          Answer := Answer * 31 + Unsigned_32 (Encode_Data);

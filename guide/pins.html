@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Pulses for a servo, a wire that two devices drive, and a bus that frees itself.">
+<meta property="og:title" content="Pins, pulses and buses, Ves guide">
+<meta property="og:description" content="Pulses for a servo, a wire that two devices drive, and a bus that frees itself.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Pins, pulses and buses, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=317d712d">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a></nav>
+<button class="search-button" type="button" aria-label="Search the site"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><span>Search</span></button></div>
+</header>
+<dialog id="site-search" aria-label="Search the site"><div class="asking"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="find" type="search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search"><button class="close" type="button">Close</button></div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details open><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html" aria-current="page">Pins, pulses and buses</a>
+<ul><li><a href="#pulses">Pulses</a></li><li><a href="#a-wire-that-two-devices-drive">A wire that two devices drive</a></li><li><a href="#a-bus-that-frees-itself">A bus that frees itself</a></li></ul></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Pins, pulses and buses</h1>
+<p class="about">Pulses for a servo, a wire that two devices drive, and a bus that frees itself.</p>
+<h2 id="pulses"><a href="#pulses">Pulses</a></h2>
+<p><code class="s">PWM</code> takes times, so nobody works out a divider. This turns a servo on GP0 of a Pico 2 from one end to the other. The pulse lasts 1 to 2 ms, once every 20 ms.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">steering<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm0 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> gp0
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">pace<span class="op">:</span> <span class="type">PWM</span><span class="op">::</span><span class="type">Period</span> <span class="op">=</span> <span class="num">20ms</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Degrees</span><span class="op">:</span> <span class="type">i32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">90</span><span class="op">..</span><span class="num">90</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Pulse</span><span class="op">:</span> <span class="type">u32</span> <span class="mark">?</span> <span class="num">1_000_000</span><span class="op">..</span><span class="num">2_000_000</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">pulse_for</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">Degrees</span><span class="op">)</span> <span class="op">=</span> <span class="type">Pulse</span> <span class="op">-&gt;</span> <span class="num">1_500_000</span> <span class="op">+</span> <span class="op">(</span>angle <span class="op">*</span> <span class="num">50_000</span><span class="op">)</span> <span class="op">/</span> <span class="num">9</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Steering</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> servo<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> steering
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> angle<span class="op">:</span> <span class="type">Degrees</span> <span class="op">=</span> <span class="op">-</span><span class="num">90</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">PWM</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>servo<span class="op">,</span> pace<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">20ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">PWM</span><span class="op">::</span><span class="fn">set_pulse</span><span class="op">(</span>servo<span class="op">,</span> pace<span class="op">,</span> <span class="fn">pulse_for</span><span class="op">(</span>angle<span class="op">)</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        angle <span class="op">=</span> angle <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">angle +% 1</code> goes round the range of <code class="s">Degrees</code>, so -90 comes after 90.</p>
+<p>A pulse that is longer than its period stops the build. This one is for the Feather:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln">steering<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> pwm1 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> pa8
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Steering</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> servo<span class="op">:</span> <span class="type">PWM</span> <span class="op">=</span> steering
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">20ms</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        <span class="type">PWM</span><span class="op">::</span><span class="fn">set_pulse</span><span class="op">(</span>servo<span class="op">,</span> <span class="num">20ms</span><span class="op">,</span> <span class="num">21ms</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 9.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0413">V0413</a>]: PWM::set_pulse(servo, 20ms, 21ms) breaks ? high &lt;= period on line 70 of targets/Bare/pwm.ves</span></code></pre></div></figure>
+<p>A timer counts in steps, so not every time comes out exactly. <code>PWM::pulse_reached(20ms, 1500us)</code> says how long the pulse gets.</p>
+<h2 id="a-wire-that-two-devices-drive"><a href="#a-wire-that-two-devices-drive">A wire that two devices drive</a></h2>
+<p>Some sensors answer on the wire on which they were asked. If both sides drive it at once, one of them can break. Two claims on a pin deal with that:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Claim"><code class="s">open_drain</code></td>
+<td data-in="What it does">The pin pulls the wire low or lets it go, and never drives it high. 1-Wire and a DHT22 work that way. The wire needs a resistor to the supply.</td>
+</tr>
+<tr>
+<td data-in="Claim"><code class="s">two_way</code></td>
+<td data-in="What it does">The pin listens until <code class="s">GPIO::drive</code> takes it, and listens again after <code class="s">GPIO::listen</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This asks on GP15 and looks for an answer a millisecond later:</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln">data_line<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> gp15 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    two_way
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">type</span> <span class="type">Tick</span><span class="op">:</span> <span class="type">u8</span> <span class="mark">?</span> <span class="num">0</span><span class="op">..</span><span class="num">99</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Bus</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> data<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> data_line
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> tick<span class="op">:</span> <span class="type">Tick</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> tick <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="num">0</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                wire <span class="op">=</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">drive</span><span class="op">(</span>data<span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln" style="--in: 16">                data <span class="op">=</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">listen</span><span class="op">(</span>wire<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            <span class="num">1</span> <span class="op">-&gt;</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 16">                is_there <span class="op">=</span> <span class="kw">not</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>data<span class="op">)</span>
+</span><span class="ln" style="--in: 16">                <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"a device answers: </span><span class="hole">{is_there}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 12">            <span class="op">}</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="kw">none</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        tick <span class="op">=</span> tick <span class="op">+%</span> <span class="num">1</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>While the program drives the wire, the name <code class="s">data</code> is gone, so nothing can read the answer too early:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln">data_line<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> pb5 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    two_way
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Bus</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> data<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> data_line
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">1ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        wire <span class="op">=</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">drive</span><span class="op">(</span>data<span class="op">,</span> <span class="kw">false</span><span class="op">)</span>
+</span><span class="ln hit" style="--in: 8">        is_there <span class="op">=</span> <span class="kw">not</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">read</span><span class="op">(</span>data<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        data <span class="op">=</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">listen</span><span class="op">(</span>wire<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="type">Log</span><span class="op">::</span><span class="fn">info</span><span class="op">(</span><span class="str">"a device answers: </span><span class="hole">{is_there}</span><span class="str">"</span><span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 10.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0521">V0521</a>]: data was moved away by take, so its name has ended</span><span class="tl">data goes into drive on line 9, and that call keeps it.</span><span class="tl">help: the lines before line 9 can still use data</span></code></pre></div></figure>
+<p>A pin with either claim listens at boot and after a fault.</p>
+<h2 id="a-bus-that-frees-itself"><a href="#a-bus-that-frees-itself">A bus that frees itself</a></h2>
+<p>When a board restarts in the middle of a byte, an I2C sensor can go on holding the data line low. Then no device on the bus can talk. <code class="s">I2C::start</code> frees the bus with up to nine pulses of the clock and a stop.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Call"><code class="s">I2C::free_lines(bus)</code></td>
+<td data-in="What it does">Frees the bus later on, and says whether both lines are high again.</td>
+</tr>
+<tr>
+<td data-in="Call"><code>I2C::set_longest_wait(bus, 5ms)</code></td>
+<td data-in="What it does">Sets how long a device may hold the clock line. It’s 20 ms at first.</td>
+</tr>
+<tr>
+<td data-in="Call"><code>SPI::set_speed(bus, 400_000)</code></td>
+<td data-in="What it does">Sets the fastest speed that is not above 400,000 bits a second. A bus starts at 1 MHz.</td>
+</tr>
+<tr>
+<td data-in="Call"><code class="s">SPI::set_mode(bus, 1)</code></td>
+<td data-in="What it does">Sets one of the modes 0 to 3. The data sheet of a device names the one it needs.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="calls-chips.html">Chip calls</a> has all of them for both boards. They’ve run in simulators, and nobody has tried them on a physical board yet.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>
+<a class="next" href="reactors.html"><span>Next</span>Reactors</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
+<script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/side_search.js?v=f6631bbd" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

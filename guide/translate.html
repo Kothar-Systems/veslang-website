@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="`ves translate` writes C in Ves, runs both versions and compares their answers.">
+<meta property="og:title" content="Firmware in C, Ves guide">
+<meta property="og:description" content="`ves translate` writes C in Ves, runs both versions and compares their answers.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Firmware in C, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=317d712d">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a></nav>
+<button class="search-button" type="button" aria-label="Search the site"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><span>Search</span></button></div>
+</header>
+<dialog id="site-search" aria-label="Search the site"><div class="asking"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="find" type="search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search"><button class="close" type="button">Close</button></div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details open><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html" aria-current="page">Firmware in C</a>
+<ul><li><a href="#two-functions">Two functions</a></li><li><a href="#proofs-for-the-translated-code">Proofs for the translated code</a></li><li><a href="#registers-and-the-main-loop">Registers and the main loop</a></li><li><a href="#gaps">Gaps</a></li></ul></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Firmware in C</h1>
+<p class="about"><code class="s">ves translate</code> writes C in Ves, runs both versions and compares their answers.</p>
+<h2 id="two-functions"><a href="#two-functions">Two functions</a></h2>
+<p>This C adds up readings and finds their mean:</p>
+<figure class="code"><figcaption>readings/readings.c</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">#include</span> <span class="str">&lt;stdint.h&gt;</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">uint32_t</span> <span class="fn">add_all</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint16_t</span> <span class="op">*</span>data<span class="op">,</span> <span class="kw">int</span> count<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">uint32_t</span> total <span class="op">=</span> <span class="num">0</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> <span class="op">(</span><span class="kw">int</span> i <span class="op">=</span> <span class="num">0</span><span class="op">;</span> i <span class="op">&lt;</span> count<span class="op">;</span> i<span class="op">+</span><span class="op">+</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        total <span class="op">+</span><span class="op">=</span> data<span class="op">[</span>i<span class="op">]</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> total<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln"><span class="type">uint16_t</span> <span class="fn">find_mean</span><span class="op">(</span><span class="kw">const</span> <span class="type">uint16_t</span> <span class="op">*</span>data<span class="op">,</span> <span class="kw">int</span> count<span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">return</span> <span class="fn">add_all</span><span class="op">(</span>data<span class="op">,</span> count<span class="op">)</span> <span class="op">/</span> count<span class="op">;</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">ves translate</code> leaves the C files as they are, and writes a project beside them:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">$ ves translate /home/me/readings
+</span><span class="ln">2 of 2 functions translated, in 1 module under /home/me/readings_ves/
+</span><span class="ln">
+</span><span class="ln">2 lists that may hold 4096 items, since no call says how many there are:
+</span><span class="ln" style="--in: 2">  readings.c:3: data
+</span><span class="ln" style="--in: 2">  readings.c:14: data
+</span><span class="ln">
+</span><span class="ln">C and Ves give the same answers in 2 of 2 functions, each run on up to 200 inputs.
+</span></code></pre></figure>
+<p>The comparison needs a C compiler named <code class="s">cc</code>. <code class="s">--no-compare</code> leaves it out.</p>
+<h2 id="proofs-for-the-translated-code"><a href="#proofs-for-the-translated-code">Proofs for the translated code</a></h2>
+<p>The new project builds with <code class="s">proof = Flow</code>, which leaves checks in the running program. Set it to <code class="s">Errors</code>, and the build asks for proofs:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="fn">add_all</span><span class="op">(</span>data<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="op">..</span><span class="num">4096</span><span class="op">]</span><span class="op">,</span> count<span class="op">:</span> <span class="type">i32</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> i <span class="kw">in</span> <span class="num">0</span><span class="op">..</span><span class="op">(</span>count <span class="op">-</span> <span class="num">1</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 8">        total <span class="op">=</span> total <span class="op">+%</span> data<span class="op">[</span>i<span class="op">]</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    total
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 5.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0504">V0504</a>]: i may be outside the list</span><span class="tl">i can be anything from 0 to 2147483646 after some rounds of the loop on line 4.</span><span class="tl">data has room for at most 4096.</span><span class="tl">help: total is 0 when i is outside data</span><span class="tl way">    total = when i &lt; length(data) {</span><span class="tl way">        true -&gt; total +% data[i]</span><span class="tl way">        false -&gt; 0</span><span class="tl way">    }</span></code></pre></div></figure>
+<p><code class="s">count</code> can be larger than the list. The C then reads past its end, and GCC and Clang say nothing, even with <code class="s">-Wall -Wextra</code>. <code class="s">find_mean</code> stops the build as well, since <code class="s">count</code> may be 0:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln"><span class="err">error[V0502]</span>: wrap(count, u32) may be zero, and nothing divides by zero
+</span></code></pre></figure>
+<p>In Ves a list knows its length, so <code class="s">count</code> isn’t needed at all. The rule after <code class="s">?</code> asks every caller for at least one reading:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">find_mean</span><span class="op">(</span>data<span class="op">:</span> <span class="op">[</span><span class="type">u16</span><span class="op">;</span> <span class="op">..</span><span class="num">4096</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u16</span> <span class="mark">?</span> <span class="fn">length</span><span class="op">(</span>data<span class="op">)</span> <span class="op">&gt;</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    total <span class="op">=</span> <span class="kw">for</span> one <span class="kw">in</span> data<span class="op">,</span> <span class="kw">reduce</span> sum<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        sum <span class="op">+|</span> one
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="fn">clamp</span><span class="op">(</span>total <span class="op">/</span> <span class="fn">length</span><span class="op">(</span>data<span class="op">)</span><span class="op">,</span> <span class="type">u16</span><span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<h2 id="registers-and-the-main-loop"><a href="#registers-and-the-main-loop">Registers and the main loop</a></h2>
+<p>Firmware works too. Registers at fixed addresses become a <a href="registers.html">layout</a>, so a function that touches one says so in its first line. The endless loop of <code class="s">main</code> becomes a reaction, and the core sleeps through each <code class="s">HAL_Delay</code>:</p>
+<figure class="code"><figcaption>firmware/light.c</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">#define</span> <span class="type">GPIOA_BASE</span> <span class="num">0x40020000UL</span>
+</span><span class="ln"><span class="kw">#define</span> <span class="type">GPIOA_MODER</span> <span class="op">(</span><span class="op">*</span><span class="op">(</span><span class="kw">volatile</span> <span class="type">uint32_t</span> <span class="op">*</span><span class="op">)</span><span class="op">(</span><span class="type">GPIOA_BASE</span> <span class="op">+</span> <span class="num">0x00</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln"><span class="kw">#define</span> <span class="type">GPIOA_BSRR</span> <span class="op">(</span><span class="op">*</span><span class="op">(</span><span class="kw">volatile</span> <span class="type">uint32_t</span> <span class="op">*</span><span class="op">)</span><span class="op">(</span><span class="type">GPIOA_BASE</span> <span class="op">+</span> <span class="num">0x18</span><span class="op">)</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">int</span> <span class="fn">main</span><span class="op">(</span><span class="kw">void</span><span class="op">)</span>
+</span><span class="ln"><span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="type">GPIOA_MODER</span> <span class="op">|</span><span class="op">=</span> <span class="num">1u</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">10</span><span class="op">;</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">while</span> <span class="op">(</span><span class="num">1</span><span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIOA_BSRR</span> <span class="op">=</span> <span class="num">1u</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">5</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="type">HAL_Delay</span><span class="op">(</span><span class="num">50</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="type">GPIOA_BSRR</span> <span class="op">=</span> <span class="num">1u</span> <span class="op">&lt;</span><span class="op">&lt;</span> <span class="num">21</span><span class="op">;</span>
+</span><span class="ln" style="--in: 8">        <span class="type">HAL_Delay</span><span class="op">(</span><span class="num">150</span><span class="op">)</span><span class="op">;</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>This is the module with the registers:</p>
+<figure class="code"><figcaption>firmware_ves/src/devices.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">module</span> <span class="type">Devices</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">type</span> <span class="type">GpioaRegisters</span><span class="op">:</span> <span class="kw">layout</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        moder<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">0</span> <span class="lay">read</span> <span class="lay">write</span>
+</span><span class="ln" style="--in: 8">        bsrr<span class="op">:</span> <span class="type">u32</span> <span class="lay">at</span> <span class="lay">byte</span> <span class="num">24</span> <span class="lay">read</span> <span class="lay">write</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    gpioa<span class="op">:</span> <span class="type">GpioaRegisters</span> <span class="kw">at</span> <span class="num">0x4002_0000</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        <span class="claim">public</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p><code class="s">USART1_IRQHandler</code> becomes <code class="s">on interrupt usart1</code>, and <code class="s">SysTick_Handler</code> becomes <code class="s">on every</code>.</p>
+<h2 id="gaps"><a href="#gaps">Gaps</a></h2>
+<p>What has no counterpart in Ves becomes a gap, and the build stops there with <a href="errors.html#V0225">V0225</a> until you write that part:</p>
+<figure class="code output"><pre tabindex="0"><code><span class="ln">gap("board.c:38: this line calls HAL_UART_Transmit, which is not in this folder")
+</span></code></pre></figure>
+<p>Memory from the heap, unions, functions kept as values and most assembly end that way, and so do calls of functions that are not in the folder. The command lists every gap. To keep a C library as it is, <a href="cpu.html#c">link it</a>.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="commands.html"><span>Previous</span>Commands</a>
+<a class="next" href="program-button.html"><span>Next</span>A button and a light</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
+<script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/side_search.js?v=f6631bbd" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

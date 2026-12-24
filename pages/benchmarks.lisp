@@ -3,9 +3,9 @@
 (:main :id "main" :class "wrap plain"
  (:h1 "Benchmarks")
  (:p :class "about"
-  "Twelve firmware jobs in Ves, C, C++, Rust and Ada. That's "
+  "Twelve firmware jobs in Ves, C, C++, Rust and Ada. All "
   (count)
-  " results, and every one gave the right answer.")
+  " results are right.")
  (:p :class "go"
   (:a :class "button" :href "results.html" "Search every result")
   " "
@@ -26,12 +26,15 @@
  (:h2 :id "work" "Speed on other processors")
  (:p :class "say"
   "We have no chips to time yet, so this counts instructions in an emulator. The Ves programs run
-   on Linux there, and the others on a simulated board with the same instruction set. 1.1× means
-   1.1 times as many as GCC at "
+   on Linux there. So do the others on x86-64 and 64 bit Arm, and the rest of theirs run on a
+   simulated board with the same instruction set. 1.1× means 1.1 times as many as GCC at "
   (:code "-O2")
   ", over all twelve jobs. Without the space packets Ves takes "
   (work-without "ccsds")
   " times as many. Less is better, and the best in each row is marked.")
+ (:p :class "say"
+  "Ves proves while it builds that every index is in range. Rust and Ada check an index at run time
+   when their compilers can't prove it, and C and C++ check none.")
  (speed)
 
  (:h2 :id "size" "Size")
@@ -102,14 +105,16 @@
    "Every program prints an answer. A separate version in Common Lisp works out what it should be,
     and a result only counts when they match after one round and again after several.")
   (:li
+   "The input of each round comes from the round before it, so no compiler can work out a part of
+    the answer while it builds.")
+  (:li
    "Work is the number of instructions in one round, counted one by one. The start-up code and the
     printing are left out. Flash wait states and caches aren't counted.")
   (:li
    "Version 6 runs these as Linux programs on all five instruction sets. C, C++, Rust and Ada run
-    on a simulated board with the same instruction set, except on x86-64.")
+    on Linux too for x86-64 and 64 bit Arm, and on a simulated board for the other three.")
   (:li "Size is every byte that gets loaded, with the start-up code and the code that prints.")
   (:li "A figure with × is the geometric mean of the twelve jobs.")
-  (:li "Rust and Ada keep the run-time checks they have by default.")
   (:li
    "Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of 18. The six
     compilers took turns, since other programs were running.")

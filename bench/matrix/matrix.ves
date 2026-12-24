@@ -43,6 +43,7 @@ bench(rounds uint32) = uint32
             while j < 6
                 b[i][j] = c[i][j] + one(i, j);
                 sum = uint32.wrap(sum * 31 + uint32.wrap(c[i][j]));
+                a[i][j] = int32(sum & 0x3FFF) - 0x2000;
                 j = j + 1;
             i = i + 1;
         r = r + 1;

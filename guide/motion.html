@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080a">
+<meta name="description" content="Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.">
+<meta property="og:title" content="Drones, motors and rockets, Ves guide">
+<meta property="og:description" content="Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.">
+<meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
+<title>Drones, motors and rockets, Ves guide</title>
+<link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../web/style.css?v=317d712d">
+</head>
+<body class="page-guide with-copy"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="../why.html">Why Ves</a>
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../guide/index.html" aria-current="page">Guide</a>
+<a href="../sponsor.html">Sponsor</a></nav>
+<button class="search-button" type="button" aria-label="Search the site"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><span>Search</span></button></div>
+</header>
+<dialog id="site-search" aria-label="Search the site"><div class="asking"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="find" type="search" placeholder="Search the site" autocomplete="off" spellcheck="false" aria-label="Search"><button class="close" type="button">Close</button></div>
+<div id="hints">Try <button type="button">pattern</button><button type="button">register</button><button type="button">DMA</button><button type="button">GPIO::high</button><button type="button">V0501</button></div>
+<ol id="found"></ol>
+</dialog>
+<div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
+<ol id="side-found"></ol>
+<details class="toc" open><summary>Contents</summary><nav aria-label="Guide"><details><summary>Start</summary>
+<ul><li><a href="index.html">Introduction</a></li>
+<li><a href="start.html">The first ten minutes</a></li>
+<li><a href="reading.html">Reading Ves</a></li>
+<li><a href="first-program.html">A first program</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="first-mistakes.html">First mistakes</a></li>
+<li><a href="best.html">Best features</a></li></ul></details>
+<details><summary>Language</summary>
+<ul><li><a href="values.html">Values</a></li>
+<li><a href="numbers.html">Numbers</a></li>
+<li><a href="types.html">Types</a></li>
+<li><a href="functions.html">Functions</a></li>
+<li><a href="contracts.html">Contracts</a></li>
+<li><a href="branching.html">Branching and patterns</a></li>
+<li><a href="repetition.html">Repetition</a></li>
+<li><a href="modules.html">Modules</a></li>
+<li><a href="practice.html">Practice</a></li></ul></details>
+<details><summary>Hardware</summary>
+<ul><li><a href="registers.html">Registers</a></li>
+<li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
+<li><a href="reactors.html">Reactors</a></li>
+<li><a href="dma.html">DMA</a></li>
+<li><a href="memory.html">Memory</a></li>
+<li><a href="outside-data.html">Outside data and secrets</a></li>
+<li><a href="units.html">Units, frames and age</a></li>
+<li><a href="journals.html">Journals</a></li>
+<li><a href="cpu.html">The CPU, C and the GPU</a></li></ul></details>
+<details open><summary>Standard library</summary>
+<ul><li><a href="library.html">The standard library</a></li>
+<li><a href="data.html">Lists and text</a></li>
+<li><a href="control.html">Control and time</a></li>
+<li><a href="cards.html">Files on an SD card</a></li>
+<li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html" aria-current="page">Drones, motors and rockets</a>
+<ul><li><a href="#a-spirit-level">A spirit level</a></li><li><a href="#a-motor-needs-a-permission">A motor needs a permission</a></li><li><a href="#why-a-drone-stands-still">Why a drone stands still</a></li><li><a href="#when-a-parachute-opens">When a parachute opens</a></li></ul></li>
+<li><a href="math.html">Math</a></li>
+<li><a href="network.html">Networks</a></li>
+<li><a href="alph.html">Boards that work together</a></li>
+<li><a href="crypto.html">Crypto</a></li></ul></details>
+<details><summary>Every call</summary>
+<ul><li><a href="calls-basics.html">Basic calls</a></li>
+<li><a href="calls-math.html">Math calls</a></li>
+<li><a href="calls-signals.html">Signal and data calls</a></li>
+<li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
+<li><a href="calls-crypto.html">Crypto calls</a></li>
+<li><a href="calls-alph.html">Link and Alph calls</a></li>
+<li><a href="calls-network.html">Network calls</a></li></ul></details>
+<details><summary>Build</summary>
+<ul><li><a href="build-time.html">Build time</a></li>
+<li><a href="proofs.html">Proof levels</a></li>
+<li><a href="tests.html">Tests</a></li>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
+<details><summary>Programs</summary>
+<ul><li><a href="program-button.html">A button and a light</a></li>
+<li><a href="program-sensor.html">A weather sensor</a></li>
+<li><a href="program-motor.html">A motor loop</a></li>
+<li><a href="program-console.html">A serial receiver by DMA</a></li>
+<li><a href="program-analog.html">An analog input module</a></li>
+<li><a href="program-hex.html">A Linux program</a></li></ul></details>
+<details><summary>Reference</summary>
+<ul><li><a href="keywords.html">Keywords</a></li>
+<li><a href="operators.html">Operators</a></li>
+<li><a href="claims.html">Claims</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="grammar.html">Grammar</a></li></ul></details></nav>
+</details>
+<script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
+</aside>
+<main id="main"><h1>Drones, motors and rockets</h1>
+<p class="about">Controllers for a drone, a brushless motor and a rocket, with the sensors and receivers they need.</p>
+<p>The library holds whole controllers, and each one says why it stands still.</p>
+<p>Nobody has flown or driven anything with them yet. They’ve run in simulators only. Take the propellers off before you try a drone, and tie it down for its first start.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Module"><code class="s">Flight</code></td>
+<td data-in="What it does">Flies a drone with four motors. It holds the angle that the sticks ask for, and comes down by itself when the radio falls silent.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">RadioControl</code></td>
+<td data-in="What it does">Reads the sticks and switches of a CRSF, ExpressLRS or SBUS receiver.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Motor</code></td>
+<td data-in="What it does">Holds the torque or the speed of a brushless motor, and measures an unknown one first. It also speaks DShot to a speed controller.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Lidar</code></td>
+<td data-in="What it does">Reads the LD19, LD06, TF-Luna and TFmini, and says whether the way is free.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Sensor</code></td>
+<td data-in="What it does">Reads the MPU-6050, ICM-42688-P, BMP388, MS5611 and AS5047P.</td>
+</tr>
+<tr>
+<td data-in="Module"><code class="s">Rocket</code></td>
+<td data-in="What it does">Knows the parts of a flight, and opens a small parachute at the top and a large one near the ground. It doesn’t steer.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-spirit-level"><a href="#a-spirit-level">A spirit level</a></h2>
+<p>The light of a Pico 2 is on while the board lies flat. An MPU-6050 on GP4 and GP5 measures the pull of the Earth.</p>
+<figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Flight</span><span class="op">::</span><span class="type">Motion</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">MPU6050</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">OverI2C</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Sensor</span><span class="op">::</span><span class="type">Placing</span>
+</span><span class="ln">
+</span><span class="ln">sensor_bus<span class="op">:</span> <span class="type">I2C</span> <span class="op">=</span> i2c0 <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">pins</span> gp4<span class="op">,</span> gp5
+</span><span class="ln"><span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln">steepest<span class="op">:</span> <span class="type">Motion</span><span class="op">::</span><span class="type">Push</span> <span class="op">=</span> <span class="num">0.05</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">is_flat</span><span class="op">(</span>push<span class="op">:</span> <span class="type">Motion</span><span class="op">::</span><span class="type">Push</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">-&gt;</span> <span class="fn">max</span><span class="op">(</span><span class="op">[</span>push<span class="op">,</span> <span class="num">0.0</span> <span class="op">-</span> push<span class="op">]</span><span class="op">)</span> <span class="op">&lt;</span> steepest
+</span><span class="ln">
+</span><span class="ln"><span class="fn">lies_level</span><span class="op">(</span>motion<span class="op">:</span> <span class="type">Motion</span><span class="op">::</span><span class="type">Motion</span><span class="op">)</span> <span class="op">=</span> <span class="type">bool</span> <span class="op">-&gt;</span> <span class="fn">is_flat</span><span class="op">(</span>motion<span class="op">.</span>push<span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">)</span> <span class="kw">and</span> <span class="fn">is_flat</span><span class="op">(</span>motion<span class="op">.</span>push<span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln"><span class="kw">reactor</span> <span class="type">Level</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> bus<span class="op">:</span> <span class="type">I2C</span> <span class="op">=</span> sensor_bus
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> clock<span class="op">:</span> <span class="type">Clock</span> <span class="op">=</span> core_clock
+</span><span class="ln" style="--in: 4">    <span class="kw">owns</span> light<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> sensor<span class="op">:</span> <span class="type">MPU6050</span><span class="op">::</span><span class="type">Sensor</span> <span class="op">=</span> <span class="type">MPU6050</span><span class="op">::</span><span class="fn">make_sensor</span><span class="op">(</span><span class="type">Placing</span><span class="op">::</span>flat<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">start</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        bus <span class="op">=</span> <span class="type">I2C</span><span class="op">::</span><span class="fn">start</span><span class="op">(</span>bus<span class="op">,</span> clock<span class="op">)</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">on</span> <span class="kw">every</span> <span class="num">5ms</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        now <span class="op">=</span> <span class="fn">wrap</span><span class="op">(</span><span class="type">Bare</span><span class="op">::</span><span class="fn">time_now</span><span class="op">(</span><span class="op">)</span> <span class="op">/</span> <span class="num">1_000_000</span><span class="op">,</span> <span class="type">u32</span><span class="op">)</span>
+</span><span class="ln" style="--in: 8">        order <span class="op">=</span> <span class="type">MPU6050</span><span class="op">::</span><span class="fn">find_order</span><span class="op">(</span>sensor<span class="op">,</span> now<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        answer <span class="op">=</span> <span class="type">OverI2C</span><span class="op">::</span><span class="fn">obey</span><span class="op">(</span>bus<span class="op">,</span> <span class="type">MPU6050</span><span class="op">::</span>usual_address<span class="op">,</span> order<span class="op">)</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 8">        <span class="kw">when</span> <span class="type">MPU6050</span><span class="op">::</span><span class="fn">hear</span><span class="op">(</span>sensor<span class="op">,</span> answer<span class="op">,</span> now<span class="op">)</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 12">            <span class="type">Some</span><span class="op">(</span>motion<span class="op">)</span> <span class="kw">if</span> <span class="fn">lies_level</span><span class="op">(</span>motion<span class="op">)</span> <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">high</span><span class="op">(</span>light<span class="op">)</span>
+</span><span class="ln" style="--in: 12">            _ <span class="op">-&gt;</span> <span class="type">GPIO</span><span class="op">::</span><span class="fn">low</span><span class="op">(</span>light<span class="op">)</span>
+</span><span class="ln" style="--in: 8">        <span class="op">}</span>
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 36 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
+<p><code class="s">Placing::flat</code> says how the sensor sits in the machine. For another way, name the two printed axes that point to the front and to the ground. The build stops if both are the same.</p>
+<p>A broken wire gives <code class="s">Nothing</code>, and never a machine that lies still. <code class="s">sensor.trouble</code> says why no measurement comes.</p>
+<h2 id="a-motor-needs-a-permission"><a href="#a-motor-needs-a-permission">A motor needs a permission</a></h2>
+<p><code class="s">Motor::Guard</code> looks at the current, the supply and the encoder before each step. When all is well it gives a permission, and <code class="s">Bridge::find_shares</code> uses it up. No program can make one itself:</p>
+<figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Bridge</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Field</span>
+</span><span class="ln"><span class="kw">use</span> <span class="type">Motor</span><span class="op">::</span><span class="type">Guard</span>
+</span><span class="ln">
+</span><span class="ln"><span class="fn">push_on</span><span class="op">(</span>levels<span class="op">:</span> <span class="op">[</span><span class="type">Field</span><span class="op">::</span><span class="type">Level</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span><span class="op">,</span> supply<span class="op">:</span> <span class="type">Field</span><span class="op">::</span><span class="type">Voltage</span><span class="op">)</span> <span class="op">=</span> <span class="op">[</span><span class="type">Bridge</span><span class="op">::</span><span class="type">Share</span><span class="op">;</span> <span class="num">3</span><span class="op">]</span> <span class="op">{</span>
+</span><span class="ln hit" style="--in: 4">    <span class="type">Bridge</span><span class="op">::</span><span class="fn">find_shares</span><span class="op">(</span><span class="type">Guard</span><span class="op">::</span><span class="type">Permission</span> <span class="op">{</span> is_given <span class="op">=</span> <span class="kw">true</span> <span class="op">}</span><span class="op">,</span> levels<span class="op">,</span> supply<span class="op">)</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre><div class="said"><b>The build stops on line 6.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0218">V0218</a>]: Permission is linear, so only the module that declares it builds or changes one</span><span class="tl">help: the functions of its module Motor::Guard build and change it</span></code></pre></div></figure>
+<p>After a fault the motor stays off until somebody has switched it off once. <code class="s">drive.reason</code> says what was wrong.</p>
+<h2 id="why-a-drone-stands-still"><a href="#why-a-drone-stands-still">Why a drone stands still</a></h2>
+<p>The propellers turn once the switch was off and then on, with the throttle down, and with a sensor that answers from a machine that lies level. <code class="s">flight.reason</code> says what’s missing:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Reason"><code class="s">SwitchedOff</code></td>
+<td data-in="What it means">The switch is off.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">SwitchWasOn</code></td>
+<td data-in="What it means">The switch was on already when the radio came.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">ThrottleIsUp</code></td>
+<td data-in="What it means">The throttle is up.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">NotLevel</code></td>
+<td data-in="What it means">The drone doesn’t lie level.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">NoSensors</code></td>
+<td data-in="What it means">The sensor doesn’t answer.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">NoRadio</code></td>
+<td data-in="What it means">There’s no radio.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">TippedOver</code></td>
+<td data-in="What it means">The drone has tipped over.</td>
+</tr>
+<tr>
+<td data-in="Reason"><code class="s">LooseWire</code></td>
+<td data-in="What it means">The turning changed faster than a drone can turn, so a wire is loose.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-a-parachute-opens"><a href="#when-a-parachute-opens">When a parachute opens</a></h2>
+<p><code class="s">Rocket</code> asks the barometer, the push sensor and a clock. A charge fires only when two of them agree. In our simulated flight the rocket climbed 488 metres. The small parachute opened 479 metres high, and the large one at 149.</p>
+<p><a href="calls-motion.html">Motion calls</a> lists every call of these modules.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="appliance.html"><span>Previous</span>Ovens and washing machines</a>
+<a class="next" href="math.html"><span>Next</span>Math</a></nav>
+</main>
+</div>
+<script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
+<script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
+<script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
+<script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
+<script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
+<script src="../web/scripts/side_search.js?v=f6631bbd" defer></script>
+<script src="../web/scripts/copy.js?v=36366f10" defer></script>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s closed source and there’s no release yet.</p>
+</div>
+<nav aria-label="Ves"><p>Ves</p>
+
+<a href="../index.html">Front page</a>
+<a href="../why.html">Why Ves</a>
+<a href="../sponsor.html">Sponsor</a>
+<a href="https://github.com/Kothar-Systems/veslang-website/issues" target="_blank" rel="noopener">Contact</a></nav>
+<nav aria-label="Technical"><p>Technical</p>
+
+<a href="../benchmarks.html">Benchmarks</a>
+<a href="../ecosystem.html">Ecosystem</a>
+<a href="../targets.html">Targets</a>
+<a href="../works.html">What works</a>
+<a href="../math.html">Math results</a></nav>
+<nav aria-label="Developers"><p>Developers</p>
+
+<a href="../guide/index.html">Guide</a>
+<a href="../guide/start.html">The first ten minutes</a>
+<a href="../guide/best.html">Best features</a>
+<a href="../guide/library.html">Standard library</a>
+<a href="../guide/errors.html">Error codes</a></nav>
+</div>
+</footer>
+</body>
+</html>

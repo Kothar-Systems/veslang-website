@@ -25,7 +25,7 @@ fn find_identity_cell(row: usize, column: usize) -> i32 {
 
 #[no_mangle]
 pub extern "C" fn bench(rounds: u32) -> u32 {
-    let left: Matrix = core::array::from_fn(|row| {
+    let mut left: Matrix = core::array::from_fn(|row| {
         core::array::from_fn(|column| ((row * 5 + column * 3) as i32 % 11 - 5) * 1800)
     });
     let mut right: Matrix = core::array::from_fn(|row| {
@@ -40,6 +40,7 @@ pub extern "C" fn bench(rounds: u32) -> u32 {
             for j in 0..SIDE {
                 right[i][j] = product[i][j] + find_identity_cell(i, j);
                 answer = answer.wrapping_mul(31).wrapping_add(product[i][j] as u32);
+                left[i][j] = (answer & 0x3FFF) as i32 - 0x2000;
             }
         }
     }

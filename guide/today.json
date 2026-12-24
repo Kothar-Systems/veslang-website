@@ -626,6 +626,20 @@
   "verdict": "builds",
   "first": ""
  },
+ "95d32e223817": {
+  "chapter": "motion",
+  "verdict": "builds",
+  "first": ""
+ },
+ "11debfad8533": {
+  "chapter": "motion",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0218]: Permission is linear, so only the module that declares it builds or changes one",
+   "help: the functions of its module Motor::Guard build and change it"
+  ]
+ },
  "847b2d905092": {
   "chapter": "network",
   "verdict": "builds",
@@ -777,6 +791,34 @@
   "chapter": "outside-data",
   "verdict": "builds",
   "first": ""
+ },
+ "36a1fd85130f": {
+  "chapter": "pins",
+  "verdict": "builds",
+  "first": ""
+ },
+ "5badaf9e34c8": {
+  "chapter": "pins",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0413]: PWM::set_pulse(servo, 20ms, 21ms) breaks ? high <= period on line 70 of targets/Bare/pwm.ves"
+  ]
+ },
+ "814f7f2eeb37": {
+  "chapter": "pins",
+  "verdict": "builds",
+  "first": ""
+ },
+ "52a7d0ef1d99": {
+  "chapter": "pins",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0521]: data was moved away by take, so its name has ended",
+   "data goes into drive on line 9, and that call keeps it.",
+   "help: the lines before line 9 can still use data"
+  ]
  },
  "8eba1bc3defb": {
   "chapter": "practice",
@@ -1209,6 +1251,26 @@
   "needs": [
    "Pressure"
   ]
+ },
+ "42ba394a254a": {
+  "chapter": "translate",
+  "verdict": "stops",
+  "first": "",
+  "says": [
+   "error[V0504]: i may be outside the list",
+   "i can be anything from 0 to 2147483646 after some rounds of the loop on line 4.",
+   "data has room for at most 4096.",
+   "help: total is 0 when i is outside data",
+   "    total = when i < length(data) {",
+   "        true -> total +% data[i]",
+   "        false -> 0",
+   "    }"
+  ]
+ },
+ "70cc953ab4bb": {
+  "chapter": "translate",
+  "verdict": "builds",
+  "first": ""
  },
  "20c4476ed353": {
   "chapter": "types",

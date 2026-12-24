@@ -433,13 +433,13 @@
 </span><span class="ln" style="--in: 8">        <span class="claim">overrun</span> <span class="claim">latest</span>
 </span><span class="ln" style="--in: 4">    <span class="op">}</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1229 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div><dl class="facts"><div><dt>4,001</dt>
+</span></code></pre><div class="said"><b>It won’t build. The longest way takes more cycles.</b><pre><code><span class="tl bad">error[V0427]: Rover on input gaps can end 1223 cycles after its trigger, and its deadline leaves 800</span><span class="tl">The longest wait is 77us at 16 MHz. It adds up from:</span></code></pre></div></figure></div></div><dl class="facts"><div><dt>4,001</dt>
 <dd>distances tried in every build. Below 300 mm the power is 0 for each of them.</dd>
 </div>
 <div><dt>20 ms</dt>
 <dd>is the oldest a distance may be. An older one can’t reach the wheels.</dd>
 </div>
-<div><dt>1,229</dt>
+<div><dt>1,223</dt>
 <dd>cycles at most from a new distance to the wheels, by the build’s own count. We haven’t timed it on a chip.</dd>
 </div>
 <div><dt>144</dt>
@@ -544,7 +544,7 @@
 </span><span class="ln"><span class="kw">smlad</span>  <span class="type">r0</span>, <span class="type">r3</span>, <span class="type">r2</span>, <span class="type">r0</span>
 </span><span class="ln"><span class="kw">adds</span>   <span class="type">r1</span>, <span class="type">r1</span>, <span class="num">#1</span>
 </span><span class="ln"><span class="kw">cmp</span>    <span class="type">r1</span>, <span class="num">#16</span>
-</span><span class="ln"><span class="kw">bcc</span>    loop
+</span><span class="ln"><span class="kw">bne</span>    loop
 </span><span class="ln"><span class="kw">b</span>      end
 </span><span class="ln"><span class="fn">end</span>:
 </span><span class="ln"><span class="kw">ssat</span>   <span class="type">r0</span>, <span class="num">#12</span>, <span class="type">r0</span>
@@ -563,14 +563,14 @@
 <li><h3>A report with every build</h3>
 <p>The size, the deepest stack and the longest time of every function. <a href="guide/proofs.html#the-report">Read one</a></p>
 </li>
-<li><h3>Your C stays</h3>
-<p>Link your C archives and move one part of a product at a time. <a href="guide/cpu.html#c">How to</a></p>
+<li><h3>Your C comes along</h3>
+<p>Link your C archives as they are, or let <code class="s">ves translate</code> write the C in Ves. It runs both and compares the answers. <a href="guide/translate.html">How to</a></p>
 </li>
 <li><h3>One tool</h3>
-<p>7.0 MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in 0.22 s. <a href="benchmarks.html#build">Build times</a></p>
+<p>8.4 MB with the whole library, and no LLVM, assembler, linker or libc. It builds twelve programs in 0.22 s. <a href="benchmarks.html#build">Build times</a></p>
 </li>
 <li><h3>The hard parts are written</h3>
-<p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a> and <a href="ecosystem.html#math">exact math</a> come with it.</p>
+<p><a href="ecosystem.html#alph">Boards that share work</a>, <a href="ecosystem.html#crypto">crypto</a>, <a href="ecosystem.html#math">exact math</a> and controllers for <a href="guide/motion.html">drones and motors</a> come with it.</p>
 </li>
 <li><h3>Speed beside C</h3>
 <p>We’re timing our twelve firmware jobs again, because a mistake of ours slowed the C programs down. <a href="benchmarks.html#speed">What went wrong</a></p>
@@ -622,7 +622,7 @@
 </section>
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="web/scripts/search_index.js?v=06ac2dfe" data-index="web/scripts/search_data.js?v=372032ba" data-up="" defer></script>
+<script src="web/scripts/search_index.js?v=06ac2dfe" data-index="web/scripts/search_data.js?v=38f4ac0c" data-up="" defer></script>
 <script src="web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="web/scripts/motion.js?v=69ef3b5c" defer></script>

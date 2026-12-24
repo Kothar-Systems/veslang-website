@@ -1,0 +1,36 @@
+use Flight::Motion
+use Sensor::MPU6050
+use Sensor::OverI2C
+use Sensor::Placing
+
+sensor_bus: I2C = i2c0 $ {
+    pins gp4, gp5
+}
+
+steepest: Motion::Push = 0.05
+
+is_flat(push: Motion::Push) = bool -> max([push, 0.0 - push]) < steepest
+
+lies_level(motion: Motion::Motion) = bool -> is_flat(motion.push[0]) and is_flat(motion.push[1])
+
+reactor Level {
+    owns bus: I2C = sensor_bus
+    owns clock: Clock = core_clock
+    owns light: Pin = Board::led
+    var sensor: MPU6050::Sensor = MPU6050::make_sensor(Placing::flat)
+
+    on start {
+        bus = I2C::start(bus, clock)
+    }
+
+    on every 5ms {
+        now = wrap(Bare::time_now() / 1_000_000, u32)
+        order = MPU6050::find_order(sensor, now)
+        answer = OverI2C::obey(bus, MPU6050::usual_address, order)
+
+        when MPU6050::hear(sensor, answer, now) {
+            Some(motion) if lies_level(motion) -> GPIO::high(light)
+            _ -> GPIO::low(light)
+        }
+    }
+}

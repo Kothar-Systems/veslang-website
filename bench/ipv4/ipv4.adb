@@ -56,7 +56,7 @@ package body Ipv4 is
       for Round in 1 .. Rounds loop
          for I in Packets'Range loop
             for J in Packet_Bytes'Range loop
-               Packets (I) (J) := J * 13 + I;
+               Packets (I) (J) := J * 13 + I + Unsigned_8 (Answer and 16#FF#);
             end loop;
 
             Packets (I) (0) := 16#45#;

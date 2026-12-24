@@ -49,6 +49,7 @@
 <details open><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
 <li><a href="reactors.html" aria-current="page">Reactors</a>
 <ul><li><a href="#what-goes-wrong-in-c">What goes wrong in C</a></li><li><a href="#the-parts-of-a-reactor">The parts of a reactor</a></li><li><a href="#reactions">Reactions</a></li><li><a href="#ports">Ports</a></li><li><a href="#priority-and-deadlines">Priority and deadlines</a></li><li><a href="#when-a-reaction-faults">When a reaction faults</a></li><li><a href="#raw-interrupts">Raw interrupts</a></li></ul></li>
 <li><a href="dma.html">DMA</a></li>
@@ -63,6 +64,7 @@
 <li><a href="control.html">Control and time</a></li>
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -72,6 +74,7 @@
 <li><a href="calls-math.html">Math calls</a></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -79,7 +82,8 @@
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li></ul></details>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -124,7 +128,7 @@
 </span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
-</span></code></pre><div class="said"><b>It won’t build. An interrupt can’t touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its own layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span></code></pre><div class="said"><b>It won’t build. An interrupt can’t touch a plain variable.</b><pre><code><span class="tl bad">error[V1502]: hits can change, and a raw interrupt touches only atomic values and its layouts</span></code></pre></div></figure></div><div class="pane"><figure class="code fixed"><pre tabindex="0" role="region" aria-label="Ves code, corrected"><code><span class="ln">hits<span class="op">:</span> <span class="kw">atomic</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
 </span><span class="ln">
 </span><span class="ln"><span class="kw">interrupt</span> usart2 <span class="op">{</span>
 </span><span class="ln hit" style="--in: 4">    <span class="type">Atomic</span><span class="op">::</span><span class="fn">add</span><span class="op">(</span>hits<span class="op">,</span> <span class="num">1</span><span class="op">)</span>
@@ -340,7 +344,8 @@
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Motor</span><span class="op">.</span>reports <span class="op">-&gt;</span> <span class="type">Display</span><span class="op">.</span>reports
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 31 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <h2 id="priority-and-deadlines"><a href="#priority-and-deadlines">Priority and deadlines</a></h2>
-<p>Priority 0 is the most urgent. An interrupt with a smaller number interrupts a reaction with a larger one. <code class="s">on every</code> and <code class="s">on input</code> can do the same to an interrupt, and a program may use four such levels. Reactions of one reactor wait for each other.</p>
+<p>Priority 0 is the most urgent. An interrupt, a timer or an input with a smaller number interrupts a reaction of another reactor with a larger one. A timer or an input without a number is less urgent than all that have one. Reactions of one reactor wait for each other. Timers and inputs may use four such levels in a program.</p>
+<p>A timer that interrupts others costs more. On the Pico 2 each beat takes 800 to 1,100 cycles, and one without a number takes about 90. Under Linux the numbers only put timers and inputs in order.</p>
 <p><code class="s">deadline</code> limits the time from the trigger of a reaction to its end. The build adds the longest way through the reaction to everything that can run before it ends. If that takes too long, the build stops:</p>
 <figure class="code stopped"><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Blinky</span> <span class="op">{</span>
 </span><span class="ln" style="--in: 4">    <span class="kw">owns</span> led<span class="op">:</span> <span class="type">Pin</span> <span class="op">=</span> <span class="type">Board</span><span class="op">::</span>led
@@ -354,9 +359,9 @@
 </span></code></pre><div class="said"><b>The build stops on line 7.</b><pre><code><span class="tl bad">error[<a href="../guide/errors.html#V0427">V0427</a>]: Blinky on every 10ms can take 34 cycles by itself, and its deadline leaves 16</span><span class="tl">This adds the longest time of each instruction on the longest way.</span></code></pre></div></figure>
 <p>With <code class="s">deadline 500us</code> it builds, and <code class="s">ves report</code> lists where the time goes:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Deadlines, from the trigger to the end
-</span><span class="ln" style="--in: 4">    Blinky on every 10ms: 626 cycles of the 8000 that 500us leaves, untested
+</span><span class="ln" style="--in: 4">    Blinky on every 10ms: 620 cycles of the 8000 that 500us leaves, untested
 </span><span class="ln" style="--in: 4">    the time of a device access is printed nowhere and was not measured
-</span><span class="ln" style="--in: 4">    313  what is left of the start of the program
+</span><span class="ln" style="--in: 4">    307  what is left of the start of the program
 </span><span class="ln" style="--in: 4">    74  Blinky on every 10ms
 </span><span class="ln" style="--in: 4">    166  a round of the schedule that moves the time on
 </span><span class="ln" style="--in: 4">    73  the interrupt of the clock
@@ -411,12 +416,12 @@
 </span><span class="ln" style="--in: 4">    <span class="claim">priority</span> <span class="num">0</span>
 </span><span class="ln"><span class="op">}</span>
 </span></code></pre></figure>
-<p>The build turns the line on at boot, and it clears the edge each time the interrupt runs. <code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>. To work with a device, let a reaction read what the interrupt counted.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="boards.html"><span>Previous</span>Chips and boards</a>
+<p>The build turns the line on at boot, and it clears the edge each time the interrupt runs. <code class="s">atomic</code> is the one kind of value that two pieces of code may share. A raw interrupt that touches a plain <code class="s">var</code> stops the build with <a href="errors.html#V1502">V1502</a>. To work with a device, let a reaction read what the interrupt counted.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="pins.html"><span>Previous</span>Pins, pulses and buses</a>
 <a class="next" href="dma.html"><span>Next</span>DMA</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=372032ba" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

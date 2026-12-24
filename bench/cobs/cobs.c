@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdint.h>
 
 #define DATA_SIZE 128
@@ -6,13 +7,13 @@ static uint8_t data[DATA_SIZE];
 static uint8_t coded[DATA_SIZE + 2];
 static uint8_t decoded[DATA_SIZE];
 
-static uint8_t encode_data(void)
+static size_t encode_data(void)
 {
-    uint8_t count_place = 0;
-    uint8_t write_place = 1;
+    size_t count_place = 0;
+    size_t write_place = 1;
     uint8_t count = 1;
 
-    for (uint8_t i = 0; i < DATA_SIZE; i++) {
+    for (size_t i = 0; i < DATA_SIZE; i++) {
         if (data[i] == 0) {
             coded[count_place] = count;
             count_place = write_place;
@@ -31,10 +32,10 @@ static uint8_t encode_data(void)
     return write_place;
 }
 
-static uint8_t decode_data(void)
+static size_t decode_data(void)
 {
-    uint8_t read_place = 0;
-    uint8_t write_place = 0;
+    size_t read_place = 0;
+    size_t write_place = 0;
 
     while (coded[read_place] != 0) {
         uint8_t count = coded[read_place];
@@ -65,8 +66,8 @@ uint32_t bench(uint32_t rounds)
             data[i] = (uint8_t)((i * 37 + (answer & 0xFF)) & 0x1F);
         }
 
-        answer = answer * 31 + encode_data();
-        answer = answer * 31 + decode_data();
+        answer = answer * 31 + (uint32_t)encode_data();
+        answer = answer * 31 + (uint32_t)decode_data();
 
         for (uint8_t i = 0; i < DATA_SIZE; i++) {
             answer += (uint8_t)(coded[i] ^ decoded[i]);

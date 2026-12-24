@@ -49,6 +49,7 @@
 <details><summary>Hardware</summary>
 <ul><li><a href="registers.html">Registers</a></li>
 <li><a href="boards.html">Chips and boards</a></li>
+<li><a href="pins.html">Pins, pulses and buses</a></li>
 <li><a href="reactors.html">Reactors</a></li>
 <li><a href="dma.html">DMA</a></li>
 <li><a href="memory.html">Memory</a></li>
@@ -62,6 +63,7 @@
 <li><a href="control.html">Control and time</a></li>
 <li><a href="cards.html">Files on an SD card</a></li>
 <li><a href="appliance.html">Ovens and washing machines</a></li>
+<li><a href="motion.html">Drones, motors and rockets</a></li>
 <li><a href="math.html">Math</a></li>
 <li><a href="network.html">Networks</a></li>
 <li><a href="alph.html">Boards that work together</a></li>
@@ -72,6 +74,7 @@
 <ul><li><a href="#math-bits">Math::Bits</a></li><li><a href="#math-divisor">Math::Divisor</a></li><li><a href="#math-exact">Math::Exact</a></li><li><a href="#math-exactfunctions">Math::ExactFunctions</a></li><li><a href="#math-fixed32">Math::Fixed32</a></li><li><a href="#math-float32">Math::Float32</a></li><li><a href="#math-float64">Math::Float64</a></li><li><a href="#math-fraction16">Math::Fraction16</a></li><li><a href="#math-fraction32">Math::Fraction32</a></li><li><a href="#math-turn">Math::Turn</a></li><li><a href="#math-whole">Math::Whole</a></li><li><a href="#text-numbertext">Text::NumberText</a></li><li><a href="#random-carry">Random::Carry</a></li><li><a href="#random-exponential">Random::Exponential</a></li><li><a href="#random-keys">Random::Keys</a></li><li><a href="#random-noise">Random::Noise</a></li><li><a href="#random-normal">Random::Normal</a></li><li><a href="#random-philox">Random::Philox</a></li><li><a href="#random-range">Random::Range</a></li><li><a href="#random-real">Random::Real</a></li><li><a href="#random-source">Random::Source</a></li><li><a href="#random-supply">Random::Supply</a></li><li><a href="#random-xoshiro">Random::Xoshiro</a></li></ul></li>
 <li><a href="calls-signals.html">Signal and data calls</a></li>
 <li><a href="calls-chips.html">Chip calls</a></li>
+<li><a href="calls-motion.html">Motion calls</a></li>
 <li><a href="calls-crypto.html">Crypto calls</a></li>
 <li><a href="calls-alph.html">Link and Alph calls</a></li>
 <li><a href="calls-network.html">Network calls</a></li></ul></details>
@@ -79,7 +82,8 @@
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html">Proof levels</a></li>
 <li><a href="tests.html">Tests</a></li>
-<li><a href="commands.html">Commands</a></li></ul></details>
+<li><a href="commands.html">Commands</a></li>
+<li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details><summary>Programs</summary>
 <ul><li><a href="program-button.html">A button and a light</a></li>
 <li><a href="program-sensor.html">A weather sensor</a></li>
@@ -200,7 +204,10 @@
 </span></code></dt><dd>Gives 1 / sqrt(value).</dd></div><div id="math-float32-cube-root"><dt><code><span class="ln"><span class="fn">cube_root</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f32</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span>
 </span></code></dt><dd>Gives the cube root of value, with the sign of value.</dd></div><div id="math-float32-length"><dt><code><span class="ln"><span class="fn">length</span><span class="op">(</span>across<span class="op">:</span> <span class="type">Side</span><span class="op">,</span> up<span class="op">:</span> <span class="type">Side</span><span class="op">)</span> <span class="op">=</span> <span class="type">f32</span>
 </span></code></dt><dd>Gives sqrt(across * across + up * up), with no loss when a square alone would be too large or too small.</dd></div><div id="math-float32-side"><dt><code><span class="ln"><span class="kw">type</span> <span class="type">Side</span><span class="op">:</span> <span class="type">f32</span> <span class="mark">?</span> <span class="op">-</span><span class="num">2</span><span class="op">.</span>4061594e38<span class="op">..</span><span class="num">2</span><span class="op">.</span>4061594e38
-</span></code></dt><dd>One side of a right triangle whose longest side fits in an f32.</dd></div></dl><h2 id="math-float64"><a href="#math-float64">Math::<wbr>Float64</a></h2><p>Functions on f64. Each gives the f64 nearest to the true result, ties to even, with the same bits on every chip. The rule of a function says which inputs it takes, and the build proves it at each call.</p><dl class="entries"><div id="math-float64-exponential"><dt><code><span class="ln"><span class="fn">exponential</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&lt;=</span> <span class="num">709.782712893383973</span>
+</span></code></dt><dd>One side of a right triangle whose longest side fits in an f32.</dd></div></dl><h2 id="math-float64"><a href="#math-float64">Math::<wbr>Float64</a></h2><p>Functions on f64. Each gives the f64 nearest to the true result, ties to even, with the same bits on every chip. The rule of a function says which inputs it takes, and the build proves it at each call.</p><dl class="entries"><div id="math-float64-square-root"><dt><code><span class="ln"><span class="fn">square_root</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&gt;=</span> <span class="num">0.0</span>
+</span></code></dt><dd>Gives the square root of value.</dd></div><div id="math-float64-inverse-square-root"><dt><code><span class="ln"><span class="fn">inverse_square_root</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&gt;</span> <span class="num">0.0</span>
+</span></code></dt><dd>Gives 1 / sqrt(value).</dd></div><div id="math-float64-cube-root"><dt><code><span class="ln"><span class="fn">cube_root</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span>
+</span></code></dt><dd>Gives the cube root of value, with the sign of value.</dd></div><div id="math-float64-exponential"><dt><code><span class="ln"><span class="fn">exponential</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&lt;=</span> <span class="num">709.782712893383973</span>
 </span></code></dt><dd>Gives e^value.</dd></div><div id="math-float64-exponential-two"><dt><code><span class="ln"><span class="fn">exponential_two</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&lt;</span> <span class="num">1024.0</span>
 </span></code></dt><dd>Gives 2^value.</dd></div><div id="math-float64-exponential-ten"><dt><code><span class="ln"><span class="fn">exponential_ten</span><span class="op">(</span>value<span class="op">:</span> <span class="type">f64</span><span class="op">)</span> <span class="op">=</span> <span class="type">f64</span> <span class="mark">?</span> value <span class="op">&lt;=</span> <span class="num">308.254715559916718</span>
 </span></code></dt><dd>Gives 10^value.</dd></div></dl><h2 id="math-fraction16"><a href="#math-fraction16">Math::<wbr>Fraction16</a></h2><p>Functions on fraction16 for every chip, with products of at most 32 bits. Every result is the fraction16 nearest to the true one, and a result of 1 or more becomes the largest fraction16.</p><dl class="entries"><div id="math-fraction16-sine"><dt><code><span class="ln"><span class="fn">sine</span><span class="op">(</span>angle<span class="op">:</span> <span class="type">Turn</span><span class="op">::</span><span class="type">Turn16</span><span class="op">)</span> <span class="op">=</span> <span class="type">fraction16</span>
@@ -382,7 +389,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=372032ba" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=38f4ac0c" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=2d7c89c6" defer></script>
 <script src="../web/scripts/search_box.js?v=f049aa37" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
