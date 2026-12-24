@@ -108,9 +108,6 @@
   (listen (@ search input) "keydown" (lambda (event) (handle-key search event)))
   (listen (@ search answers) "click" (lambda (event) (handle-click search event))))
 
-(var search-list (create make-element make-element
-                         make-heading make-heading
-                         join-field join-field
-                         show-answers show-answers))
+(var search-list (create make-heading make-heading join-field join-field))
 
 (share search-list)

@@ -112,10 +112,6 @@
             return handleClick(search, event);
         });
     };
-    var searchList = { makeElement : makeElement,
-                       makeHeading : makeHeading,
-                       joinField : joinField,
-                       showAnswers : showAnswers
-                     };
+    var searchList = { makeHeading : makeHeading, joinField : joinField };
     return window.searchList = searchList;
 })();

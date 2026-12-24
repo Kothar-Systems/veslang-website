@@ -52,7 +52,7 @@ Ten steps teach the language, and each uses only what stands before it.
 | 9. [Chips and boards](boards.html) and [Registers](registers.html) | Use pins and devices, and describe one yourself. |
 | 10. [Practice](practice.html) | Look at a program and tell if it builds. |
 
-Everything else is for looking up. The search at the top of each page finds any chapter, function or error code.
+Everything else is for looking up. The search above the contents finds any chapter, function or error code.
 
 ## The three marks
 

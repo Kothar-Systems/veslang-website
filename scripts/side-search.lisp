@@ -19,7 +19,22 @@
     (chain event (prevent-default))
     (leave)))
 
+(defun is-typing ()
+  (chain document active-element (matches "input, textarea, select")))
+
+(defun is-shortcut (event)
+  (or (and (= (@ event key) "/")
+           (not (is-typing)))
+      (and (= (chain event key (to-lower-case)) "k")
+           (or (@ event ctrl-key) (@ event meta-key)))))
+
+(defun handle-shortcut (event)
+  (when (is-shortcut event)
+    (chain event (prevent-default))
+    (chain input (focus))))
+
 (listen input "keydown" handle-escape)
+(listen document "keydown" handle-shortcut)
 
 (chain search-list (join-field (create input input
                                        answers (find-by-id "side-found")

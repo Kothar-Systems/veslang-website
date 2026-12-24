@@ -12,21 +12,16 @@
 (defun find-script (name path-to-root)
   (uiop:strcat path-to-root (stamp-file (format nil "scripts/~a.js" name))))
 
-(defun make-script-tag (name path-to-root)
-  (format nil "~a~%" (element "script" (list :src (find-script name path-to-root) :defer t))))
+(defun list-index-places (path-to-root)
+  "The search loads its rows from here when a reader first comes to the field."
+  (list :data-index (find-script "search_data" path-to-root) :data-up path-to-root))
 
-(defun make-search-index-tag (path-to-root)
-  "The script loads the rows of the index only when a reader comes to a field."
-  (format nil "~a~%"
-          (element "script"
-                   (list :src (find-script "search_index" path-to-root)
-                         :data-index (find-script "search_data" path-to-root)
-                         :data-up path-to-root
-                         :defer t))))
+(defun make-script-tag (name path-to-root)
+  (let ((places (and (string= name "search_index") (list-index-places path-to-root))))
+    (format nil "~a~%"
+            (element "script"
+                     `(:src ,(find-script name path-to-root) ,@places :defer t)))))
 
 (defun make-script-tags (names path-to-root)
-  (flet ((make-tag (name)
-           (make-script-tag name path-to-root)))
-    (join-texts "" (append (list (make-tag "menu") (make-search-index-tag path-to-root))
-                           (mapcar #'make-tag '("search_list" "search_box"))
-                           (mapcar #'make-tag names)))))
+  (join-texts "" (loop for name in (cons "menu" names)
+                       collect (make-script-tag name path-to-root))))

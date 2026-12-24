@@ -18,7 +18,20 @@
             return leave();
         };
     };
+    function isTyping() {
+        return document.activeElement.matches('input, textarea, select');
+    };
+    function isShortcut(event) {
+        return event.key === '/' && !isTyping() || event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
+    };
+    function handleShortcut(event) {
+        if (isShortcut(event)) {
+            event.preventDefault();
+            return input.focus();
+        };
+    };
     input.addEventListener('keydown', handleEscape);
+    document.addEventListener('keydown', handleShortcut);
     return searchList.joinField({ input : input,
                                   answers : document.getElementById('side-found'),
                                   mostRows : 14,

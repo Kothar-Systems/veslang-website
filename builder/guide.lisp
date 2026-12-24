@@ -9,13 +9,13 @@
   (:import-from #:ves-website/builder/forms #:render)
   (:import-from #:ves-website/builder/frame #:frame-page)
   (:import-from #:ves-website/builder/html #:element #:mark-code)
-  (:import-from #:ves-website/builder/page-top #:*lens*)
   (:import-from #:ves-website/builder/texts #:join-lines)
   (:export #:list-chapters #:write-guide))
 
 (in-package #:ves-website/builder/guide)
 
-(defparameter *scripts* '("guide_contents" "guide_tables" "side_search" "copy"))
+(defparameter *scripts*
+  '("search_index" "search_list" "side_search" "guide_contents" "guide_tables" "copy"))
 
 ;; Runs before the page is drawn, so the contents never fold in front of the reader.
 (defparameter *fold-contents*
@@ -61,6 +61,11 @@
                (element "span" nil label)
                (chapter-title chapter))
       "<span></span>"))
+
+(defparameter *lens*
+  `(:svg :|viewBox| "0 0 18 18" :aria-hidden "true"
+    (:path :d ,(uiop:strcat "M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 "
+                            "6.5 6.5 0 0 1 0 13z"))))
 
 (defparameter *side-field*
   `(:div :class "seek"
