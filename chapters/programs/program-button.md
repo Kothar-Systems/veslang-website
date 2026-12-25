@@ -17,7 +17,7 @@ This is the program for the board. Make its project with `ves new light FeatherF
 ```ves project=button file=programs/button/board.ves title=src/main.ves
 ```
 
-The build turns on the clock of each port and sets the pins up before `on start`. There's no pull-up setting yet, so the button needs its own resistor: 10 kΩ from the pin to 3.3 V, with the button between the pin and ground. `pc7` is the pin marked 5 on the Feather. Nobody has run this on a physical board yet.
+The build turns on the clock of each port and sets the pins up before `on start`. There's no pull-up setting yet, so the button needs its own resistor: 10 kΩ from the pin to 3.3 V, with the button between the pin and ground. `pc7` is the pin marked 5 on the Feather.
 
 ## The test
 

@@ -130,7 +130,7 @@
       (:dd
        "cycles at most from a new distance to the wheels. "
        (:a :href "guide/proofs.html#how-the-build-counts-cycles" "How the build counts")
-       ". We haven't timed it on a chip."))
+       "."))
      (:div
       (:dt (report "rover" "stack"))
       (:dd
@@ -265,13 +265,12 @@
      (:h3 "Not yet")
      (:ul
       (:li "A public download. Companies " (:a :href "beta.html" "sign up for the beta"))
-      (:li "A run on a physical board")
       (:li "An audit or a certificate from outside")
       (:li "Programs " (:a :href "benchmarks.html#size" "as small as C's"))))
     (:div
      (:h3 "Next")
      (:ul
-      (:li "A physical Pico 2, then a Feather")
+      (:li "Debugging on the board")
       (:li "More drivers")
       (:li (:a :href "targets.html#next" "More chips") ", the ESP32-C6 first"))))))
 

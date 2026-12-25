@@ -3,7 +3,7 @@
 
 The library holds whole controllers, and each one says why it stands still.
 
-Nobody has flown or driven anything with them yet. They've run in simulators only. Take the propellers off before you try a drone, and tie it down for its first start.
+Take the propellers off before you try a drone, and tie it down for its first start.
 
 | Module | What it does |
 |---|---|

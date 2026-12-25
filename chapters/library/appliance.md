@@ -43,4 +43,4 @@ heat_twice(change heater: Heater::Heater, take shut: Door::Shut, now: u32) = non
 
 `fault low` on the relay turns the heat off when the program itself fails.
 
-These modules don't replace the switches that cut the power by themselves in a machine that is sold. A whole microwave oven runs on the simulated Pico 2, with its keypad, digits, relay and buzzer. Nobody has built it with parts yet.
+These modules don't replace the switches that cut the power by themselves in a machine that is sold. A whole microwave oven runs on the simulated Pico 2, with its keypad, digits, relay and buzzer.

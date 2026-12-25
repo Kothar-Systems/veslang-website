@@ -152,7 +152,7 @@
 <p>To load it on a board, connect a debug probe such as an ST-Link to the two SWD pads under the Feather, and give the file to the program OpenOCD:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
 </span></code></pre></figure>
-<p>Nobody has done this on a physical Feather yet. Don’t turn the file into a <code class="s">.bin</code> with <code class="s">objcopy</code> for the USB loader. The table of addresses that the chip starts from gets lost, and it won’t start. <a href="projects.html">Projects</a> explains each line of <code class="s">build.ves</code>.</p>
+<p>Don’t turn the file into a <code class="s">.bin</code> with <code class="s">objcopy</code> for the USB loader. The table of addresses that the chip starts from gets lost, and it won’t start. <a href="projects.html">Projects</a> explains each line of <code class="s">build.ves</code>.</p>
 <h2 id="echo"><a href="#echo">Echo</a></h2>
 <p>A serial port, or UART, sends bytes over one wire and gets them over another. This reactor sends back every byte it receives, at 115,200 bits per second. Make a second project for it with <code class="s">ves new echo FeatherF405</code>. In <code class="s">ves run</code>, what you type goes to the UART, and what comes back is on your screen.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Echo</span> <span class="op">{</span>
@@ -189,7 +189,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

@@ -1,7 +1,7 @@
 # The first ten minutes
 > From an empty folder to a light and a line of text on a Raspberry Pi Pico 2.
 
-You need a Linux PC with [Ves on it](install.html), a Pico 2 and a USB cable. Ves doesn't run on Windows or a Mac. We followed this page word for word with a simulated Pico 2. No physical board has seen it yet.
+You need a Linux PC with [Ves on it](install.html), a Pico 2 and a USB cable. Ves doesn't run on Windows or a Mac.
 
 For the first Pico, write `Pico` in place of `Pico2`. Its drive is called RPI-RP2. [Chips and boards](boards.html#the-first-raspberry-pi-pico) says what else differs.
 

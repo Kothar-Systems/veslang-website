@@ -164,4 +164,3 @@ A place is two whole numbers in ten millionths of a degree, which is about a cen
 
 Receivers send places that they've only guessed as well, so ask `is_measured` first. A damaged sentence comes back as `Damaged`.
 
-So far a simulated Pico 2 has read such lines, and no receiver has been on the other end.

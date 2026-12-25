@@ -47,8 +47,6 @@ A Pico 2 has no socket for a network cable and no radio, so a second chip lends 
 
 Your WiFi password goes over the wires between the two chips as it is. WiFi seals what goes through the air, and only [TLS](#ask-a-server-over-tls) or [Seal](alph.html#sealed-messages) seals the rest of the way.
 
-Both ran on the simulated Pico 2 with a model of the other chip, and nobody has tried them with parts yet.
-
 ## MQTT
 
 This program joins a broker, says every second that the rover is driving, and prints the orders that come:
@@ -211,5 +209,3 @@ The last line tries all 65,536 TCP ports from one address outside. Let one of th
 
 - `MQTT` sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven't tried Mosquitto yet.
 - `Net::TCP` moved 2,100 streams between two boards over a line that damaged, lost, doubled or swapped a fifth of the packets. All of them arrived whole.
-
-None of it has run on a physical board.

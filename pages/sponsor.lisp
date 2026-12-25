@@ -20,15 +20,13 @@
   (:h2 :id "boards" "Boards")
   (:p
    (version)
-   " builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405 Express.
-    Nobody has run a program on a physical board yet.")
+   " builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405 Express.")
   (:p
    "The ESP32-C6 is the next chip we add, and then the ESP32-C3.")
 
   (:h2 :id "next" "What comes next")
   (:ol
-   (:li "A program on a physical Pico 2, then on a Feather.")
-   (:li "Drivers for both.")
+   (:li "More drivers for the Pico 2 and the Feather.")
    (:li "Programs for the ESP32-C6.")
    (:li "Deadlines on more chips than the STM32F405.")
    (:li "Debugging on the board.")

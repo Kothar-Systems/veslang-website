@@ -52,9 +52,9 @@
 
  (:h2 :id "work" "Instructions on a chip")
  (:p :class "say"
-  "We haven't timed a chip yet, so this counts the instructions that a Cortex-M4 runs for one round
-   of each job. Fewer is better, and the fewest in each row is marked. Some instructions take
-   longer than others, so the times on a chip can come out in another order.")
+  "This counts the instructions that a Cortex-M4 runs for one round of each job. Fewer is better,
+   and the fewest in each row is marked. Some instructions take longer than others, so the times on
+   a chip can come out in another order.")
  (:p :class "say"
   "On average, Ves runs "
   (work-beside "GCC -O2")
@@ -103,8 +103,7 @@
  (:h2 :id "library" "What the library costs on a chip")
  (:p :class "say"
   "The most that one call can ever take on an STM32F405. The build works this out, so you can plan
-   with it. A Ves program runs that chip at 16 MHz so far. Nobody has measured these cycles on a
-   physical chip yet.")
+   with it. A Ves program runs that chip at 16 MHz so far.")
  (library-cost)
 
  (:h2 :id "build" "Build time")

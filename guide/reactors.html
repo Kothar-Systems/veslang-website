@@ -381,7 +381,7 @@
 </span><span class="ln" style="--in: 4">    166  a round of the schedule that moves the time on
 </span><span class="ln" style="--in: 4">    73  the interrupt of the clock
 </span></code></pre></figure>
-<p>74 is the whole of <code class="s">on every 10ms</code>, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven’t measured one on a chip. A program that writes its flash can’t have one yet. The time a failed check takes isn’t counted.</p>
+<p>74 is the whole of <code class="s">on every 10ms</code>, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet. A program that writes its flash can’t have one yet. The time a failed check takes isn’t counted.</p>
 <p><code class="s">gap 1ms</code> states the least time between two interrupts. <code class="s">overrun drop</code>, <code class="s">overrun latest</code> and <code class="s">overrun fault</code> say what happens to a trigger that arrives while its reaction still runs.</p>
 <h2 id="when-a-reaction-faults"><a href="#when-a-reaction-faults">When a reaction faults</a></h2>
 <p>A reaction works on a copy of its state and commits at the end. If a rule breaks inside it, the copy is thrown away, no message is sent, and the reactor restarts: its DMA stops, <code class="s">on start</code> runs again and its journal is read back. The other reactors keep running.</p>
@@ -437,7 +437,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

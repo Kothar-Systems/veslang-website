@@ -167,5 +167,3 @@ start part 2
 - We reset an emulated Feather 268 times at random moments while a computer gave it commands. 908 commands ran, and none ran twice.
 - Clusters went through 6,000 random worlds with 26,438 restarts and beats that were lost, late or repeated. No motor had two boards.
 - We played 118,168 old messages at `Link::Seal`. It took none of them.
-
-None of it has run on a physical board.

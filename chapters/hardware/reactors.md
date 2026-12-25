@@ -220,7 +220,7 @@ Deadlines, from the trigger to the end
     73  the interrupt of the clock
 ```
 
-74 is the whole of `on every 10ms`, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet, and we haven't measured one on a chip. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.
+74 is the whole of `on every 10ms`, with what the build adds around your lines. Deadlines work on the STM32F405 only. The build has no table of cycles for other processors yet. A program that writes its flash can't have one yet. The time a failed check takes isn't counted.
 
 `gap 1ms` states the least time between two interrupts. `overrun drop`, `overrun latest` and `overrun fault` say what happens to a trigger that arrives while its reaction still runs.
 

@@ -48,7 +48,7 @@ These are on the way:
 
 ## The debugger
 
-It works for programs on Linux, and in the emulator for the Feather, a PC and a RISC-V board. It can't hold a program on a physical board yet.
+It works for programs on Linux, and in the emulator for the Feather, a PC and a RISC-V board. It can't hold a program on a board yet.
 
 `ves debug` builds a program and holds it before its first statement. Here it goes through the brake program of [Tests](tests.html):
 
@@ -87,7 +87,7 @@ The program ended with 0.
 | `values` | Lists what the reactors keep between reactions. |
 | `calls` | Lists the calls that lead here. |
 
-`ves debug system --disk disk --uefi` takes the same words as `ves run`. A Pico or a Pico 2 needs a debug server in between, and so far we've only tried that with a simulated one.
+`ves debug system --disk disk --uefi` takes the same words as `ves run`. A Pico or a Pico 2 needs a debug server in between.
 
 ## Recording a run
 
@@ -142,7 +142,7 @@ The output differs from the trace, first at 0.022963146 s, line 24:
   this time     "no speed"
 ```
 
-`ves replay turns --debug` goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a physical board.
+`ves replay turns --debug` goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.
 
 ## Logs
 

@@ -56,7 +56,7 @@ Pin 13 is also the red LED.
 
 ## The first Raspberry Pi Pico
 
-`ves new blinky Pico` makes a project for it, and `ves run` copies the program onto the board and shows its log. It has run in our simulator of the chip, and on no physical Pico yet.
+`ves new blinky Pico` makes a project for it, and `ves run` copies the program onto the board and shows its log.
 
 Most programs for the Pico 2 build for it once `build.ves` names the board `Pico`, 2 MiB of flash and 256 KiB of memory. Its core is a Cortex-M0+, which has fewer instructions, so some things differ:
 

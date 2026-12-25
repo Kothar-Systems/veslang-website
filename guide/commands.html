@@ -255,7 +255,7 @@
 </tbody>
 </table></div>
 <h2 id="the-debugger"><a href="#the-debugger">The debugger</a></h2>
-<p>It works for programs on Linux, and in the emulator for the Feather, a PC and a <span class="unbroken">RISC-V</span> board. It can’t hold a program on a physical board yet.</p>
+<p>It works for programs on Linux, and in the emulator for the Feather, a PC and a <span class="unbroken">RISC-V</span> board. It can’t hold a program on a board yet.</p>
 <p><code class="s">ves debug</code> builds a program and holds it before its first statement. Here it goes through the brake program of <a href="tests.html">Tests</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">$ ves debug brake
 </span><span class="ln">src/main.ves:7 in Main on start
@@ -315,7 +315,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>ves debug system <span class="s">--disk</span> disk --uefi</code> takes the same words as <code class="s">ves run</code>. A Pico or a Pico 2 needs a debug server in between, and so far we’ve only tried that with a simulated one.</p>
+<p><code>ves debug system <span class="s">--disk</span> disk --uefi</code> takes the same words as <code class="s">ves run</code>. A Pico or a Pico 2 needs a debug server in between.</p>
 <h2 id="recording-a-run"><a href="#recording-a-run">Recording a run</a></h2>
 <p>A bug that shows up once in a hundred runs is hard to catch. <code class="s">ves trace</code> keeps everything a program reads: the keyboard, files, connections and the clock. This one reads turns per minute:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">reactor</span> <span class="type">Main</span> <span class="op">{</span>
@@ -360,7 +360,7 @@
 </span><span class="ln" style="--in: 2">  in the trace  "one turn takes "
 </span><span class="ln" style="--in: 2">  this time     "no speed"
 </span></code></pre></figure>
-<p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a physical board.</p>
+<p><code class="s">ves replay turns --debug</code> goes through the run in the debugger. Both commands work for programs on Linux, and not yet for a board.</p>
 <h2 id="logs"><a href="#logs">Logs</a></h2>
 <p><code>Log::info("speed {speed}")</code> may stand anywhere, in a pure function too. It writes numbers and truth values, and a <code class="s">bool</code> comes out as 1 or 0. For a choice, write a line in each row of a <code class="s">when</code>. The text is stored in flash with your code. On Linux the lines go to standard error, on a Pico 2 over the USB cable, and on the Feather to a debugger that listens.</p>
 <h2 id="reading-an-error"><a href="#reading-an-error">Reading an error</a></h2>
@@ -382,7 +382,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

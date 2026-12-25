@@ -80,4 +80,4 @@ Each command and each block carries a sum. A job that came to harm on the wires 
 - It doesn't read exFAT, which cards of 64 GB and more come with. Format them as FAT32.
 - One file is open at a time.
 
-A simulated Pico 2 has written such files, and a computer read them back. Nobody has tried it with a card yet.
+A simulated Pico 2 has written such files, and a computer read them back.

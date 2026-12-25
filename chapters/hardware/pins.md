@@ -74,4 +74,4 @@ When a board restarts in the middle of a byte, an I2C sensor can go on holding t
 | `SPI::set_speed(bus, 400_000)` | Sets the fastest speed that is not above 400,000 bits a second. A bus starts at 1 MHz. |
 | `SPI::set_mode(bus, 1)` | Sets one of the modes 0 to 3. The data sheet of a device names the one it needs. |
 
-[Chip calls](calls-chips.html) has all of them for each chip. They've run in simulators, and nobody has tried them on a physical board yet.
+[Chip calls](calls-chips.html) has all of them for each chip.

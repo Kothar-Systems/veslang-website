@@ -15,7 +15,7 @@ On Fedora:
 sudo dnf install qemu-system-x86 edk2-ovmf dosfstools
 ```
 
-`ovmf` is firmware with UEFI for the emulator, and `dosfstools` has the command that formats a disk. Nobody has run these programs on a physical PC yet.
+`ovmf` is firmware with UEFI for the emulator, and `dosfstools` has the command that formats a disk.
 
 ## Make the project
 

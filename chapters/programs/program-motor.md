@@ -21,7 +21,7 @@ Make the project with `ves new motor FeatherF405`, and put `drive.ves` beside `m
 
 `encoder3` is timer 3 of the chip, counting the steps of a wheel from two signals. `wheel` gives it the pins for them, and the build stops with [V0915](errors.html#V0915) when a pin can't carry its signal. `Commander` stands in for whatever sends the speeds.
 
-`compare` counts thousandths of a period. The STM32F405 makes 16,000 periods a second, and there's no way to change that yet. The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.
+`compare` counts thousandths of a period. The STM32F405 makes 16,000 periods a second, and there's no way to change that yet. The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can't take the old duty in the new direction needs the duty at 0 first.
 
 ## The test
 

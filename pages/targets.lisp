@@ -6,7 +6,7 @@
    (:p
     (version)
     " builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V and a 64 bit PC
-     with no operating system. No program has run on a physical board yet.")
+     with no operating system.")
    (:p :class "go"
     (:a :href "#boards" "Find your board")
     (:a :href "#next" "What comes next"))
@@ -15,14 +15,6 @@
  (:div :class "wrap plain"
   (:h2 :id "today" "Works today")
   (today-targets)
-
-  (:h2 :id "first-run" "The first run on a board")
-  (:p
-   "A first run can still show a clock that's set wrong or a wire that's too slow. Our tests of the
-    STM32F405 can't reach its pins or its DMA.")
-  (:p
-   "RISC-V with no operating system runs on a virtual machine. The first RISC-V chip we add is the
-    ESP32-C6.")
 
   (:h2 :id "boards" "Find your board")
   (:p "Look for its processor.")

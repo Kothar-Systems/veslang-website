@@ -203,13 +203,13 @@
 <h2 id="the-time-it-takes"><a href="#the-time-it-takes">The time it takes</a></h2>
 <p>On the STM32F405 the program stands still while its flash works: up to 100 µs for a word, up to 500 ms to erase 16 KiB and up to 2 s for 128 KiB. On the Pico 2 it’s up to 2 ms for 16 bytes and 240 ms for a sector. A commit never erases. <code class="s">Journal::prepare</code> does, so call it at a moment that can wait.</p>
 <h2 id="tests"><a href="#tests">Tests</a></h2>
-<p>We cut the power at each step of a write and an erase, in simulators of the STM32F405 and the Pico 2 and in a model of flash on Linux. Nobody has tried a journal in the flash of a physical chip.</p>
+<p>We cut the power at each step of a write and an erase, in simulators of the STM32F405 and the Pico 2 and in a model of flash on Linux.</p>
 <p>After many power cuts in a row, two starts can give different values, each the last one kept or a newer one. We saw it in 1 of 2,412 histories with a region that can’t be erased any more, and in 1 of 69,710 with two versions of a program in turn. A <code class="s">secret</code> field stays in the flash as it is until its sector is erased.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="units.html"><span>Previous</span>Units, frames and age</a>
 <a class="next" href="cpu.html"><span>Next</span>The CPU, C and the GPU</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

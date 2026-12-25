@@ -285,7 +285,7 @@
 </span><span class="ln"><span class="kw">connect</span> <span class="type">Commander</span><span class="op">.</span>speeds <span class="op">-&gt;</span> <span class="type">Motor</span><span class="op">.</span>targets
 </span></code></pre><label class="whole"><input type="checkbox"><span class="more-lines">Show all 68 lines</span><span class="fewer-lines">Show fewer lines</span></label></figure>
 <p><code class="s">encoder3</code> is timer 3 of the chip, counting the steps of a wheel from two signals. <code class="s">wheel</code> gives it the pins for them, and the build stops with <a href="errors.html#V0915">V0915</a> when a pin can’t carry its signal. <code class="s">Commander</code> stands in for whatever sends the speeds.</p>
-<p><code class="s">compare</code> counts thousandths of a period. The STM32F405 makes 16,000 periods a second, and there’s no way to change that yet. The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can’t take the old duty in the new direction needs the duty at 0 first. Nobody has run this on a physical board yet.</p>
+<p><code class="s">compare</code> counts thousandths of a period. The STM32F405 makes 16,000 periods a second, and there’s no way to change that yet. The direction pin switches at once, and a new duty waits for the next PWM period. A bridge that can’t take the old duty in the new direction needs the duty at 0 first.</p>
 <h2 id="the-test"><a href="#the-test">The test</a></h2>
 <p>This runs the same <code class="s">drive.ves</code> on Linux against a simulated motor. Type <code class="s">ves new motor_test</code>, copy <code class="s">drive.ves</code> into its <code class="s">src</code>, and put this in its <code class="s">src/main.ves</code>. After three seconds the motor jams.</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">Drive</span>
@@ -348,7 +348,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

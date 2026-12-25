@@ -79,8 +79,6 @@ With no sensor on the bus it says so once a second and goes on:
 no sensor at 0x76
 ```
 
-Nobody has run it on a physical board yet.
-
 ## When it finds no sensor
 
 - Many small boards put the sensor at `0x77`. Try that address in both places.

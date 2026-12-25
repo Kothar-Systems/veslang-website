@@ -16,7 +16,7 @@
 
 A build that can't reach its level stops. Start at `Flow` while the program takes shape, and raise it.
 
-At `Timing`, a program for the STM32F405 with a `deadline` needs the line `costs = STM32F405` in `build.ves`. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip, and nobody has measured it.
+At `Timing`, a program for the STM32F405 with a `deadline` needs the line `costs = STM32F405` in `build.ves`. With it you take our table of cycles as it is. No manual gives the longest time of a device access on this chip.
 
 A rule that holds an `or` needs the same test in front of the call, word for word. Say it another way, and the build refuses a call that is right. A `when` with a row for each side builds too.
 

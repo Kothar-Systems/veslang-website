@@ -25,7 +25,6 @@
   (:li
    "The language and the library still change. Code you write today may need changes for the next
     version.")
-  (:li "Nothing has run on a physical board yet.")
   (:li
    "The crypto and math libraries have not been professionally audited. Have them reviewed before
     you rely on them for safety, money or secrets. An audit is planned before version 1.0.")

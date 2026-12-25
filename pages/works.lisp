@@ -16,7 +16,7 @@
     (works-count-gap)
     " work with a gap and "
     (works-count-none)
-    " don't work yet. Nothing has run on a physical board yet."))
+    " don't work yet."))
   (works-figure))
  (works-jump)
  (works-list))

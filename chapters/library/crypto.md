@@ -170,4 +170,3 @@ Know this before you use it:
 
 - The tests live with the compiler, so you can't run them yet.
 - It has not been professionally audited, and it may hold mistakes that its tests do not find. Have it reviewed before you rely on it for safety, money or secrets.
-- It hasn't run on a physical chip.

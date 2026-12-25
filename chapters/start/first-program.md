@@ -58,7 +58,7 @@ To load it on a board, connect a debug probe such as an ST-Link to the two SWD p
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program build/program verify reset exit"
 ```
 
-Nobody has done this on a physical Feather yet. Don't turn the file into a `.bin` with `objcopy` for the USB loader. The table of addresses that the chip starts from gets lost, and it won't start. [Projects](projects.html) explains each line of `build.ves`.
+Don't turn the file into a `.bin` with `objcopy` for the USB loader. The table of addresses that the chip starts from gets lost, and it won't start. [Projects](projects.html) explains each line of `build.ves`.
 
 ## Echo
 

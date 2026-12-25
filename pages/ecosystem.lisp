@@ -111,6 +111,6 @@
   (:div :class "lede"
    (:h2 "What's missing")
    (:p
-    "No part of the library has run on a physical board. Crypto and Math have not been
+    "Crypto and Math have not been
      professionally audited. The TLS client knows a server by its key and reads no certificate. A web page of a
      board has no TLS, so it belongs on a line you trust."))))

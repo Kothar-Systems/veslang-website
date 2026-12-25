@@ -283,7 +283,6 @@
 <li>An ESP32 joins it to WiFi over a serial port. It runs ESP-Hosted 3, a program by Espressif. A W5500 or an ESP32 that hangs gets started again.</li>
 </ul>
 <p>Your WiFi password goes over the wires between the two chips as it is. WiFi seals what goes through the air, and only <a href="#ask-a-server-over-tls">TLS</a> or <a href="alph.html#sealed-messages">Seal</a> seals the rest of the way.</p>
-<p>Both ran on the simulated Pico 2 with a model of the other chip, and nobody has tried them with parts yet.</p>
 <h2 id="mqtt"><a href="#mqtt">MQTT</a></h2>
 <p>This program joins a broker, says every second that the rover is driving, and prints the orders that come:</p>
 <figure class="code"><figcaption>src/main.ves</figcaption><pre tabindex="0"><code><span class="ln"><span class="kw">use</span> <span class="type">MQTT</span>
@@ -426,13 +425,12 @@
 <ul>
 <li><code class="s">MQTT</code> sent 57,000 messages and got 48,000 while we cut the line 12,000 times. Every message arrived, in order. Both of our test brokers are small ones, and we haven’t tried Mosquitto yet.</li>
 <li><code class="s">Net::TCP</code> moved 2,100 streams between two boards over a line that damaged, lost, doubled or swapped a fifth of the packets. All of them arrived whole.</li>
-</ul>
-<p>None of it has run on a physical board.</p><nav class="turn" aria-label="Chapters"><a class="prev" href="math.html"><span>Previous</span>Math</a>
+</ul><nav class="turn" aria-label="Chapters"><a class="prev" href="math.html"><span>Previous</span>Math</a>
 <a class="next" href="alph.html"><span>Next</span>Boards that work together</a></nav>
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=4b28a351" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

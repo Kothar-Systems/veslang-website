@@ -11,7 +11,7 @@ The editor builds, runs and debugs a Ves program while you write it. It runs on 
 
 `Ctrl+C` or a right click copies a line of the output or of the list of problems. The menu of the right click copies all of them.
 
-On a Raspberry Pi Pico 2 the first `F5` asks you to hold BOOTSEL while you plug the board in. After that, a program that prints can be replaced without the button. No program has run on a physical Pico 2 yet. We tried it on a simulated one.
+On a Raspberry Pi Pico 2 the first `F5` asks you to hold BOOTSEL while you plug the board in. After that, a program that prints can be replaced without the button.
 
 ## Keys
 
