@@ -50,17 +50,9 @@
 (defun make-chip-cell (target)
   (element "td" nil (keep-names-whole (field target "chip"))))
 
-(defun make-old-run-cell (target)
-  (if (has-value target "state" "ran")
-      (element "td" nil "Built and ran")
-      (element "td" '(:class "never") "Built, never run")))
-
 (defparameter *columns*
   (list (make-column :heading "Target" :make-cell #'make-name-cell)
         (make-column :heading "Processor" :make-cell #'make-chip-cell)))
-
-(defparameter *old-run-column*
-  (make-column :heading "Our first compiler" :make-cell #'make-old-run-cell))
 
 (defun make-target-row (target columns)
   (element "tr" nil
@@ -96,7 +88,7 @@
   (make-table #'is-today *columns*))
 
 (defun make-coming-table ()
-  (make-table (complement #'is-today) (append *columns* (list *old-run-column*))))
+  (make-table (complement #'is-today) *columns*))
 
 (defun make-planned-section (title anchor rows)
   (element "section" nil

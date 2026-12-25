@@ -12,7 +12,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=db89fe09">
+<link rel="stylesheet" href="web/style.css?v=b3478d81">
 </head>
 <body class="page-benchmarks"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="index.html">Home</a>
 <a href="why.html">Why Ves</a>
@@ -25,7 +25,7 @@
 </div>
 </header>
 <canvas id="stars" data-src="web/img/stars.bin" aria-hidden="true"></canvas><main id="main" class="wrap plain"><h1>Benchmarks</h1>
-<p class="about">Twelve firmware jobs in Ves, C, C++, Rust and Ada. All 3,180 results are right.</p>
+<p class="about">Twelve firmware jobs in Ves, C, C++, Rust and Ada. All 780 results are right.</p>
 <p class="go"><a class="button" href="results.html">Search every result</a> <a href="#code">See the code</a></p>
 <h2 id="speed">Speed on a PC</h2>
 <p class="say">Ves beside the fastest of the other six builds, on one core of a Ryzen 7 8845HS. Each bar is the time of one round, so shorter is faster. On average, Ves takes 10 % less time than GCC at <code class="s">-O2</code>, 15 % more than Clang at <code class="s">-O3</code> and 25 % more than Rust. It takes 47 % more than the fastest build of each job.</p>
@@ -74,7 +74,6 @@
 <li>An average is the geometric mean of the twelve jobs, so each job counts the same, whether it’s short or long.</li>
 <li>Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of 18. The six compilers took turns.</li>
 <li>Times in ns come from the same computer. All builds ran the same number of rounds on the same core, one after the other, and each run lasted 15 to 230 ms. The time to start a program is taken off.</li>
-<li>The index also holds every result of our first compiler, on 19 platforms.</li>
 <li>The sources, the runners and the raw numbers of the twelve jobs are in <a target="_blank" rel="noopener" href="https://github.com/Kothar-Systems/veslang-website/tree/main/bench">one folder</a>.</li>
 </ul>
 </main>

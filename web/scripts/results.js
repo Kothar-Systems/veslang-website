@@ -1,13 +1,14 @@
 (function () {
     var rowsAtFirst = 60;
     var rowsPerClick = 200;
-    var columns = ['Program', 'Platform', 'Language', 'Build', 'Size', 'Work', 'Vs the best'];
-    var filterNames = ['program', 'platform', 'language'];
+    var columns = ['Program', 'Platform', 'Language', 'Build', 'Size', 'Instructions', 'Beside the best'];
+    var filterNames = ['program', 'platform'];
     var results = window.VES_RESULTS;
     var body = document.querySelector('#index tbody');
     var counter = document.getElementById('count');
     var moreButton = document.getElementById('more');
     var search = document.getElementById('search');
+    var languageBoxes = Array.from(Array.from(document.querySelectorAll('#languages input')));
     var headButtons = Array.from(document.querySelectorAll('#index th button'));
     var state = { shown : rowsAtFirst,
                   sortKey : 'program',
@@ -33,7 +34,6 @@
                  bytes : bytes,
                  work : work,
                  timesBest : timesBest,
-                 isInCycles : results.cycles.includes(platformPlace),
                  order : programPlace * 100 + platformPlace,
                  text : words.join(' ').toLowerCase()
                };
@@ -50,8 +50,19 @@
         var wanted = document.getElementById(name).value;
         return !wanted || row[name] === wanted;
     };
-    function matchesFilters(row, words) {
-        return filterNames.every(function (name) {
+    function listPickedLanguages() {
+        return languageBoxes.filter(function (box) {
+            return box.checked;
+        }).map(function (box) {
+            return box.value;
+        });
+    };
+    /** No language picked means all of them. */
+    function hasPickedLanguage(row, languages) {
+        return languages.length === 0 || languages.includes(row.language);
+    };
+    function matchesFilters(row, words, languages) {
+        return hasPickedLanguage(row, languages) && filterNames.every(function (name) {
             return isPicked(row, name);
         }) && words.every(function (word) {
             return row.text.includes(word);
@@ -95,18 +106,16 @@
         return number.toLocaleString('en');
     };
     function formatWork(row) {
-        if (row.work) {
-            return formatNumber(row.work) + (row.isInCycles ? ' cycles' : ' instr.');
-        } else {
-            return '';
-        };
+        return row.work ? formatNumber(row.work) : '';
     };
     function formatTimes(row) {
         var times = row.timesBest;
-        if (times) {
-            return times.toFixed(times < 10 ? 2 : 0) + '×';
-        } else {
+        if (!times) {
             return '';
+        } else if (times === 1) {
+            return 'fewest';
+        } else {
+            return formatNumber(Math.round((times - 1) * 100)) + ' % more';
         };
     };
     function makeProgramLink(row) {
@@ -149,8 +158,9 @@
     };
     function findHits() {
         var words = readSearchWords();
+        var languages = listPickedLanguages();
         return rows.filter(function (row) {
-            return matchesFilters(row, words);
+            return matchesFilters(row, words, languages);
         }).sort(compareRows);
     };
     function showRows() {
@@ -173,14 +183,21 @@
             var wanted = document.getElementById(name).value;
             return wanted ? query.set(name, wanted) : null;
         });
+        listPickedLanguages().forEach(function (language) {
+            return query.append('language', language);
+        });
         var text = query.toString();
         return history.replaceState(null, '', location.pathname + (text ? '?' + text : ''));
     };
     function restoreFilters() {
         var query = new URLSearchParams(location.search);
         search.value = query.get('q') || '';
-        return filterNames.forEach(function (name) {
+        filterNames.forEach(function (name) {
             return document.getElementById(name).value = query.get(name) || '';
+        });
+        var languages = query.getAll('language');
+        return languageBoxes.forEach(function (box) {
+            return box.checked = languages.includes(box.value);
         });
     };
     function applyFilters() {
@@ -197,22 +214,16 @@
         state.shown += rowsPerClick;
         return showRows();
     };
-    function listLanguages() {
-        var names = results.kinds.map(function (kind) {
-            return kind[0];
-        });
-        return Array.from(new Set(names)).map(function (name) {
-            return [name, name];
-        });
-    };
     fillFilter('program', results.jobs);
     fillFilter('platform', results.platforms);
-    fillFilter('language', listLanguages());
     restoreFilters();
     search.addEventListener('input', applyFilters);
     moreButton.addEventListener('click', showMore);
     filterNames.forEach(function (name) {
         return document.getElementById(name).addEventListener('change', applyFilters);
+    });
+    languageBoxes.forEach(function (box) {
+        return box.addEventListener('change', applyFilters);
     });
     headButtons.forEach(function (button) {
         return button.addEventListener('click', function () {

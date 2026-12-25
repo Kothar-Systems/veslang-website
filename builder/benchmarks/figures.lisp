@@ -9,8 +9,6 @@
 
 (in-package #:ves-website/builder/benchmarks/figures)
 
-(defparameter *cycle-platforms* '("uno" "mega"))
-
 (defun add-unit (text unit)
   (format nil "~a ~a" text (element "span" '(:class "unit") unit)))
 
@@ -21,10 +19,9 @@
          (add-unit (format-fixed (divide count 1000) (if (< count 100000) 1 0)) "KB"))
         (t (add-unit (format-fixed (divide count 1000000) (if (< count 100000000) 1 0)) "MB"))))
 
-(defun format-steps (count &optional (platform ""))
-  "A count of instructions, or of cycles on the two Arduinos."
-  (add-unit (format-count count)
-            (if (member platform *cycle-platforms* :test #'string=) "cycles" "instr.")))
+(defun format-steps (count)
+  "A count of instructions."
+  (add-unit (format-count count) "instr."))
 
 (defun format-measure (value unit)
   (cond ((string= unit "bytes") (format-bytes value))

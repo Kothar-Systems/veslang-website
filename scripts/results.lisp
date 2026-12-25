@@ -2,16 +2,17 @@
 
 (var rows-at-first 60)
 (var rows-per-click 200)
-(var columns (list "Program" "Platform" "Language" "Build" "Size" "Work" "Vs the best"))
+(var columns (list "Program" "Platform" "Language" "Build" "Size" "Instructions" "Beside the best"))
 
 ;; Each is a field of a row and the id of the menu that filters by it.
-(var filter-names (list "program" "platform" "language"))
+(var filter-names (list "program" "platform"))
 
 (var results (@ window +ves_results+))
 (var body (select "#index tbody"))
 (var counter (find-by-id "count"))
 (var more-button (find-by-id "more"))
 (var search (find-by-id "search"))
+(var language-boxes (chain *array (from (select-all "#languages input"))))
 (var head-buttons (select-all "#index th button"))
 (var state (create shown rows-at-first sort-key "program" is-rising t))
 
@@ -30,7 +31,6 @@
               bytes bytes
               work work
               times-best times-best
-              is-in-cycles (chain results cycles (includes platform-place))
               order (+ (* program-place 100) platform-place)
               text (chain words (join " ") (to-lower-case))))))
 
@@ -46,8 +46,19 @@
     (or (not wanted)
         (= (getprop row name) wanted))))
 
-(defun matches-filters (row words)
-  (and (chain filter-names (every (lambda (name) (is-picked row name))))
+(defun list-picked-languages ()
+  (chain language-boxes
+         (filter (lambda (box) (@ box checked)))
+         (map (lambda (box) (@ box value)))))
+
+(defun has-picked-language (row languages)
+  "No language picked means all of them."
+  (or (= (length languages) 0)
+      (chain languages (includes (@ row language)))))
+
+(defun matches-filters (row words languages)
+  (and (has-picked-language row languages)
+       (chain filter-names (every (lambda (name) (is-picked row name))))
        (chain words (every (lambda (word) (chain row text (includes word)))))))
 
 (defun read-sort-value (row)
@@ -80,14 +91,14 @@
 
 (defun format-work (row)
   (if (@ row work)
-      (+ (format-number (@ row work)) (if (@ row is-in-cycles) " cycles" " instr."))
+      (format-number (@ row work))
       ""))
 
 (defun format-times (row)
   (let ((times (@ row times-best)))
-    (if times
-        (+ (chain times (to-fixed (if (< times 10) 2 0))) "×")
-        "")))
+    (cond ((not times) "")
+          ((= times 1) "fewest")
+          (t (+ (format-number (chain *math (round (* (- times 1) 100)))) " % more")))))
 
 (defun make-program-link (row)
   (let ((link (chain document (create-element "a"))))
@@ -132,8 +143,11 @@
   (chain search value (to-lower-case) (split (regex "/\\s+/")) (filter *boolean)))
 
 (defun find-hits ()
-  (let ((words (read-search-words)))
-    (chain rows (filter (lambda (row) (matches-filters row words))) (sort compare-rows))))
+  (let ((words (read-search-words))
+        (languages (list-picked-languages)))
+    (chain rows
+           (filter (lambda (row) (matches-filters row words languages)))
+           (sort compare-rows))))
 
 (defun show-rows ()
   (let ((hits (find-hits))
@@ -160,6 +174,9 @@
         (when wanted
           (chain query (set name wanted)))))
 
+    (do-each (language (list-picked-languages))
+      (chain query (append "language" language)))
+
     (let ((text (chain query (to-string))))
       (chain history (replace-state nil "" (+ (@ location pathname)
                                               (if text (+ "?" text) "")))))))
@@ -169,7 +186,11 @@
     (setf (@ search value) (or (chain query (get "q")) ""))
 
     (do-each (name filter-names)
-      (setf (@ (find-by-id name) value) (or (chain query (get name)) "")))))
+      (setf (@ (find-by-id name) value) (or (chain query (get name)) "")))
+
+    (let ((languages (chain query (get-all "language"))))
+      (do-each (box language-boxes)
+        (setf (@ box checked) (chain languages (includes (@ box value))))))))
 
 (defun apply-filters ()
   (setf (@ state shown) rows-at-first)
@@ -188,13 +209,8 @@
 
   (show-rows))
 
-(defun list-languages ()
-  (let ((names (chain results kinds (map (lambda (kind) (aref kind 0))))))
-    (chain *array (from (new (*set names))) (map (lambda (name) (list name name))))))
-
 (fill-filter "program" (@ results jobs))
 (fill-filter "platform" (@ results platforms))
-(fill-filter "language" (list-languages))
 (restore-filters)
 
 (listen search "input" apply-filters)
@@ -202,6 +218,9 @@
 
 (do-each (name filter-names)
   (listen (find-by-id name) "change" apply-filters))
+
+(do-each (box language-boxes)
+  (listen box "change" apply-filters))
 
 (do-each (button head-buttons)
   (listen button "click" (lambda () (sort-by (@ button dataset key)))))

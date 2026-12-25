@@ -13,19 +13,17 @@
 (in-package #:ves-website/builder/benchmarks/job-tables)
 
 (defstruct column
-  heading language is-current)
+  heading language)
 
 (defparameter *columns*
-  (list (make-column :heading "Ves" :language "Ves" :is-current t)
-        (make-column :heading "Ves, old" :language "Ves")
+  (list (make-column :heading "Ves" :language "Ves")
         (make-column :heading "C" :language "C")
         (make-column :heading "C++" :language "C++")
         (make-column :heading "Rust" :language "Rust")
         (make-column :heading "Ada" :language "Ada")))
 
 (defun is-in-column (build column)
-  (and (has-value build "language" (column-language column))
-       (eq (has-value build "mode" "current") (column-is-current column))))
+  (has-value build "language" (column-language column)))
 
 (defun find-least-figure (builds column measure-build)
   "Gives NIL where no build of the column has a figure."
@@ -35,10 +33,10 @@
                          collect figure)))
     (and figures (reduce #'min figures))))
 
-(defun make-cells (figures platform format-figure)
+(defun make-cells (figures format-figure)
   (let ((best (reduce #'min (remove nil figures))))
     (loop for figure in figures
-          collect (make-figure-cell (if figure (funcall format-figure figure platform) "")
+          collect (make-figure-cell (if figure (funcall format-figure figure) "")
                                     (eql figure best)))))
 
 (defun make-platform-row (job platform name measure-build format-figure)
@@ -47,7 +45,7 @@
          (figures (loop for column in *columns*
                         collect (find-least-figure builds column measure-build))))
     (when (some #'identity figures)
-      (make-figure-row name (make-cells figures platform format-figure)))))
+      (make-figure-row name (make-cells figures format-figure)))))
 
 (defun make-job-table (job measure-build format-figure)
   (make-figure-table '("Platform")
@@ -60,8 +58,4 @@
   (make-job-table job #'count-work #'format-steps))
 
 (defun make-job-sizes (job)
-  (make-job-table job
-                  #'count-bytes
-                  (lambda (size platform)
-                    (declare (ignore platform))
-                    (format-bytes size))))
+  (make-job-table job #'count-bytes #'format-bytes))

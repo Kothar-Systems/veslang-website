@@ -12,7 +12,7 @@
 <link rel="preload" href="web/fonts/GeistSerifVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="web/fonts/RobotoVF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="web/style.css?v=db89fe09">
+<link rel="stylesheet" href="web/style.css?v=b3478d81">
 </head>
 <body class="page-results"><a class="skip" href="#main">Skip to the text</a><header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="web/logo/ves-word.svg" alt="Ves" width="88" height="40"></a><button class="menu-button" type="button" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 26 18" width="26" height="18" aria-hidden="true"><path class="closed" d="M0 1h26M0 9h26M0 17h26"></path><path class="opened" d="M9 1l16 16M25 1L9 17"></path></svg></button><nav id="menu" popover aria-label="Site"><a href="index.html">Home</a>
 <a href="why.html">Why Ves</a>
@@ -26,24 +26,23 @@
 </header>
 <main id="main" class="wrap plain"><p class="back"><a href="benchmarks.html">Benchmarks</a></p>
 <h1>Every result</h1>
-<p class="about">Twelve programs, five languages, 19 platforms. Type what you’re looking for, such as <b>rust sha-256 cortex-m4</b>, or pick from the lists.</p>
+<p class="about">Twelve programs, five languages, five platforms. Type what you’re looking for, such as <b>rust sha-256 cortex-m4</b>, or pick from the lists. Pick two or more languages to compare them.</p>
 <div class="filters"><div class="wide-field"><label for="search">Search</label><input id="search" type="search" autocomplete="off" spellcheck="false"></div>
 <div><label for="program">Program</label><select id="program"><option value="">All programs</option></select></div>
 <div><label for="platform">Platform</label><select id="platform"><option value="">All platforms</option></select></div>
-<div><label for="language">Language</label><select id="language"><option value="">All languages</option></select></div>
-</div>
+<fieldset id="languages"><legend>Languages</legend><label><input type="checkbox" value="Ves">Ves</label><label><input type="checkbox" value="C">C</label><label><input type="checkbox" value="C++">C++</label><label><input type="checkbox" value="Rust">Rust</label><label><input type="checkbox" value="Ada">Ada</label></fieldset></div>
 <p id="count" aria-live="polite"></p>
-<div class="scroll"><table id="index"><thead><tr><th><button type="button" data-key="program">Program</button></th><th><button type="button" data-key="platform">Platform</button></th><th><button type="button" data-key="language">Language</button></th><th>Build</th><th class="num"><button type="button" data-key="bytes">Size</button></th><th class="num"><button type="button" data-key="work">Work</button></th><th class="num"><button type="button" data-key="times">Vs the best</button></th></tr>
+<div class="scroll"><table id="index"><thead><tr><th><button type="button" data-key="program">Program</button></th><th><button type="button" data-key="platform">Platform</button></th><th><button type="button" data-key="language">Language</button></th><th>Build</th><th class="num"><button type="button" data-key="bytes">Size</button></th><th class="num"><button type="button" data-key="work">Instructions</button></th><th class="num"><button type="button" data-key="times">Beside the best</button></th></tr>
 </thead>
 <tbody></tbody>
 </table>
 </div>
 <p><button type="button" id="more" class="button">Show more</button></p>
-<p class="say">Size is the whole image. Work is the instructions (instr.) in one round, or clock cycles on the Arduinos. “Vs the best” is how many times the work of the fastest build of the same program on the same platform. The four Linux platforms for Arm and <span class="unbroken">RISC-V</span> have sizes only. Their work stands under the boards with the same instruction set.</p>
+<p class="say">Size is the whole image. Instructions are those of one round. “Beside the best” says how many more a build takes than the one with the fewest, for the same program on the same platform.</p>
 </main>
 <script src="web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="web/scripts/results_data.js?v=9fc189d1" defer></script>
-<script src="web/scripts/results.js?v=9017dd2a" defer></script>
+<script src="web/scripts/results_data.js?v=d45e6e5e" defer></script>
+<script src="web/scripts/results.js?v=cc62afae" defer></script>
 <footer class="foot"><div class="wrap"><div><img src="web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s a beta, and companies and other interested parties can <a href="beta.html">sign up</a>.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>

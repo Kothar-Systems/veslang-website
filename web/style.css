@@ -2267,10 +2267,6 @@ pre code{
     font: 1rem/1.6 var(--small);
 }
 
-.kinds .never{
-    color: var(--sand);
-}
-
 .planned-lists dl{
     margin: 0;
 }
@@ -2559,7 +2555,7 @@ pre code{
 
 .filters{
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.125rem var(--gap);
     margin: 0 0 1.75rem;
 }
@@ -2580,6 +2576,47 @@ pre code{
     background: var(--panel);
     color: var(--ink);
     font: 1rem/1.2 var(--small);
+}
+
+#languages{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#languages legend{
+    margin-bottom: 0.5rem;
+    padding: 0;
+    color: var(--dim);
+}
+
+#languages label{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 3rem;
+    margin: 0;
+    padding: 0 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 0.75rem;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+#languages label:has(:checked){
+    border-color: var(--blue);
+}
+
+#languages input{
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--blue);
 }
 
 #count{
@@ -2635,6 +2672,9 @@ pre code{
 @media (max-width: 1080px){
     .filters{
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .filters .wide-field{
+        grid-column: 1 / -1;
     }
 }
 

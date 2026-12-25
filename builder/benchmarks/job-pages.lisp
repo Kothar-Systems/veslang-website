@@ -84,14 +84,11 @@
     (:raw ,(make-job-times job))))
 
 (defun make-work-part (job)
-  `((:h2 "Work for one round")
+  `((:h2 "Instructions for one round")
     (:p :class "say"
-     "Instructions for the fastest build in each language, counted one by one. On the two Arduinos
-      it's clock cycles, at 16 MHz. Less is better. "
+     "The build with the fewest in each language, counted one by one. Fewer is better. "
      (:b "Ves")
      " ran as a Linux program with the instruction set of that row. "
-     (:b "Ves, old")
-     " is our first compiler. An empty place means that we have no number. "
      (:a :href "../benchmarks.html#how" "How we measured"))
     (:raw ,(make-job-work job))))
 

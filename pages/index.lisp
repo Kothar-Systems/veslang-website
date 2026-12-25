@@ -273,7 +273,7 @@
      (:ul
       (:li "A physical Pico 2, then a Feather")
       (:li "More drivers")
-      (:li "The rest of our " (:a :href "targets.html" "32 targets")))))))
+      (:li (:a :href "targets.html#next" "More chips") ", the ESP32-C6 first"))))))
 
  (:section :class "room" :id "closer"
   (:div :class "wrap doors"

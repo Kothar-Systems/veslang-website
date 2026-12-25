@@ -14,8 +14,7 @@
 (in-package #:ves-website/builder/benchmarks/results-index)
 
 (defparameter *modes*
-  `(("current" . ,(uiop:strcat "version " *version*)) ("release" . "first compiler")
-    ("release --keep-rules" . "first compiler, run-time checks kept")
+  `(("current" . ,(uiop:strcat "version " *version*))
     ("opt-level=3" . "rustc opt-level=3") ("opt-level=z" . "rustc opt-level=z")))
 
 (defparameter *opening*
@@ -45,11 +44,13 @@ window.VES_RESULTS = ")
     least-work))
 
 (defun compare-with-best (result least-work)
-  "How many hundredths of the least work the build takes, or NIL where nobody counted."
-  (let ((work (count-work result)))
-    (when work
-      (let ((ratio (divide work (gethash (make-place-key result) least-work))))
-        (nth-value 0 (round (* (rational ratio) 100)))))))
+  "How many hundredths of the least work the build takes, or NIL where nobody counted. Only the
+least itself gives 100."
+  (let ((work (count-work result))
+        (least (gethash (make-place-key result) least-work)))
+    (cond ((null work) nil)
+          ((= work least) 100)
+          (t (max 101 (nth-value 0 (round (* (rational (divide work least)) 100))))))))
 
 (defun write-hundredths (hundredths)
   "The number as JSON writes it, with no zero at its end but the first behind the point."
@@ -73,10 +74,10 @@ window.VES_RESULTS = ")
 (defun find-place (name pairs)
   (position name pairs :key #'car :test #'string=))
 
-(defun make-result-row (result jobs builds least-work)
+(defun make-result-row (result jobs platforms builds least-work)
   "The places of its names in the lists, so the file holds a name once, and its figures."
   (list (find-place (field result "job") jobs)
-        (find-place (field result "platform") *platforms*)
+        (find-place (field result "platform") platforms)
         (position (cons (field result "language") (field result "mode")) builds :test #'equal)
         (count-bytes result)
         (or (count-work result) 0)
@@ -90,10 +91,10 @@ window.VES_RESULTS = ")
         when (> (or number 0) (or other-number 0))
           return nil))
 
-(defun list-result-rows (jobs builds)
+(defun list-result-rows (jobs platforms builds)
   (let ((least-work (find-least-work)))
     (stable-sort (loop for result in *results*
-                       collect (make-result-row result jobs builds least-work))
+                       collect (make-result-row result jobs platforms builds least-work))
                  #'is-row-before)))
 
 (defun write-row (row)
@@ -104,21 +105,28 @@ window.VES_RESULTS = ")
   (loop for (language . mode) in builds
         collect (cons language (or (cdr (assoc mode *modes* :test #'string=)) mode))))
 
-(defun write-names (jobs builds)
+(defun list-platforms ()
+  "Pairs of a platform with results and its name."
+  (remove-if-not (lambda (pair)
+                   (find (car pair) *results*
+                         :key (lambda (result) (field result "platform"))
+                         :test #'string=))
+                 *platforms*))
+
+(defun write-names (jobs platforms builds)
   "The lists of names, up to the bracket that would close them."
-  (format nil "{\"jobs\":~a,\"platforms\":~a,\"kinds\":~a,\"cycles\":[~d,~d]"
+  (format nil "{\"jobs\":~a,\"platforms\":~a,\"kinds\":~a"
           (write-pairs jobs)
-          (write-pairs *platforms*)
-          (write-pairs (name-kinds builds))
-          (find-place "uno" *platforms*)
-          (find-place "mega" *platforms*)))
+          (write-pairs platforms)
+          (write-pairs (name-kinds builds))))
 
 (defun write-results-index ()
   (let ((jobs (loop for job in *jobs*
                     collect (cons (job-name job) (job-title job))))
+        (platforms (list-platforms))
         (builds (list-builds)))
     (write-text (locate "web/scripts/results_data.js")
                 (format nil "~a~a,\"rows\":[~%~{~a~^,~%~}~%]};~%"
                         *opening*
-                        (write-names jobs builds)
-                        (mapcar #'write-row (list-result-rows jobs builds))))))
+                        (write-names jobs platforms builds)
+                        (mapcar #'write-row (list-result-rows jobs platforms builds))))))

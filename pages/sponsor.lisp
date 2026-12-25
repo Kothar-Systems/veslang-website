@@ -23,8 +23,7 @@
    " builds for the Raspberry Pi Pico and Pico 2 and for the Adafruit Feather STM32F405 Express.
     Nobody has run a program on a physical board yet.")
   (:p
-   "Our first compiler also writes images for the ESP32-C3 and the ESP32-C6. Nobody has run those
-    either.")
+   "The ESP32-C6 is the next chip we add, and then the ESP32-C3.")
 
   (:h2 :id "next" "What comes next")
   (:ol
@@ -47,7 +46,6 @@
     (:a :href "works.html" "What works")
     " lists each part and how we checked it.")
    (:li "Programs for Linux on x86-64, Arm and RISC-V, with no LLVM, assembler, linker or libc.")
-   (:li "Our first compiler, with images for " (:a :href "targets.html" "32 targets") ".")
    (:li
     (:a :href "benchmarks.html" "Benchmarks")
     " against C, C++, Rust and Ada, including the ones we lose."))))

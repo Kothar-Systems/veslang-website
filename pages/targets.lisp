@@ -5,8 +5,8 @@
    (:h1 (today-count) " targets today")
    (:p
     (version)
-    " builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V with no operating
-     system. No program has run on a physical board yet.")
+    " builds for three boards, for Linux on x86, Arm and RISC-V, and for RISC-V and a 64 bit PC
+     with no operating system. No program has run on a physical board yet.")
    (:p :class "go"
     (:a :href "#boards" "Find your board")
     (:a :href "#next" "What comes next"))
@@ -69,7 +69,7 @@
     (:tr
      (:td "AVR")
      (:td "Arduino Uno, Mega and Nano")
-     (:td "Not yet. Our first compiler built for the Uno and the Mega."))))
+     (:td "Not yet."))))
 
   (:section :class "split" :id "board"
    (:div
@@ -97,9 +97,8 @@
 
   (:h2 :id "next" "What comes next")
   (:p
-   "Our first compiler built for these, and "
    (version)
-   " can't yet. The ESP32-C6 comes first, then the ESP32-C3.")
+   " doesn't build for these yet. The ESP32-C6 comes first, then the ESP32-C3.")
   (coming-targets)
 
   (planned-targets)

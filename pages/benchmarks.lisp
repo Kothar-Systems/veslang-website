@@ -167,7 +167,6 @@
    "Times in ns come from the same computer. All builds ran the same number of rounds on the same
     core, one after the other, and each run lasted 15 to 230 ms. The time to start a program is
     taken off.")
-  (:li "The index also holds every result of our first compiler, on 19 platforms.")
   (:li
    "The sources, the runners and the raw numbers of the twelve jobs are in "
    (:a :href "https://github.com/Kothar-Systems/veslang-website/tree/main/bench" "one folder")

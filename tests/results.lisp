@@ -24,10 +24,23 @@
 (defun check-filters (site)
   (let ((page (open-page site "results.html")))
     (fill-in page "#search" "sha-256")
-    (fill-in page "#language" "Rust")
+    (click page "#languages input[value=Rust]")
 
     (append (compare "the programs" (list-different (read-column page 1)) '("SHA-256"))
             (compare "the languages" (list-different (read-column page 3)) '("Rust")))))
+
+(defun check-comparison (site)
+  (let ((page (open-page site "results.html?program=sha256")))
+    (click page "#languages input[value=Ves]")
+    (click page "#languages input[value='C++']")
+    (click page "#languages input[value=Rust]")
+
+    (append (compare "the languages"
+                     (sort (list-different (read-column page 3)) #'string<)
+                     '("C++" "Rust" "Ves"))
+            (compare "the address"
+                     (ask page '(@ location search))
+                     "?program=sha256&language=Ves&language=C%2B%2B&language=Rust"))))
 
 (defun check-address (site)
   (let ((page (open-page site "results.html?q=sha-256&language=Rust")))
@@ -54,6 +67,7 @@
 
 (defparameter *tests*
   '(("words and lists narrow the results down" . check-filters)
+    ("several languages stand side by side" . check-comparison)
     ("the address keeps what a reader asked for" . check-address)
     ("a click on a column sorts by it" . check-order)
     ("more rows come with a click" . check-more)))

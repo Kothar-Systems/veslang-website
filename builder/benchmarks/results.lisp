@@ -13,20 +13,39 @@
 (defun read-rows (name)
   (read-json (locate "bench/numbers/" name)))
 
-(defparameter *results* (append (read-rows "results.json") (read-rows "instructions.json")))
+(defun has-value (row name value)
+  (equal (field row name) value))
+
+(defun is-old-ves (row)
+  "The raw numbers also hold the builds of an earlier compiler."
+  (and (has-value row "language" "Ves")
+       (not (has-value row "mode" "current"))))
+
+(defun list-ves-platforms (rows)
+  (loop for row in rows
+        when (has-value row "mode" "current")
+          collect (field row "platform")))
+
+(defun list-comparable-rows (rows)
+  "The results on the platforms that Ves has one for."
+  (let ((platforms (list-ves-platforms rows)))
+    (remove-if-not (lambda (row)
+                     (and (not (is-old-ves row))
+                          (member (field row "platform") platforms :test #'string=)))
+                   rows)))
+
+(defparameter *results*
+  (list-comparable-rows (append (read-rows "results.json") (read-rows "instructions.json"))))
 
 (defun count-results ()
   (format-count (length *results*)))
 
 (defun count-work (row)
-  "Instructions, or clock cycles on the two Arduinos. NIL for a build that nobody counted."
-  (or (field row "instructions") (field row "cycles")))
+  "Instructions. NIL for a build that nobody counted."
+  (field row "instructions"))
 
 (defun count-bytes (row)
   (field row "bytes"))
-
-(defun has-value (row name value)
-  (equal (field row name) value))
 
 (defun pick-rows (&key job platform language mode)
   "The results of a job on a platform, or only those of one build."
