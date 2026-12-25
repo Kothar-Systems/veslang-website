@@ -14,19 +14,19 @@
  (:h2 :id "speed" "Speed on a PC")
  (:p :class "say"
   "Ves beside the fastest of the other six builds, on one core of a Ryzen 7 8845HS. Each bar is
-   the time of one round, so shorter is faster. Over all twelve, Ves takes "
+   the time of one round, so shorter is faster. On average, Ves takes "
   (time-mean "C" "GCC -O2")
-  " times as long as GCC at "
+  " time than GCC at "
   (:code "-O2")
   ", "
   (time-mean "C" "Clang -O3")
-  " times as long as Clang at "
+  " than Clang at "
   (:code "-O3")
   " and "
   (time-mean "Rust" "opt-level=3")
-  " times as long as Rust. Beside the fastest build of each job it takes "
+  " than Rust. It takes "
   (time-mean-best)
-  " times as long.")
+  " than the fastest build of each job.")
  (time-pairs)
  (:details :class "more"
   (:summary "All seven builds in ns")
@@ -46,27 +46,41 @@
   (:code "-O2")
   ". Without this job Ves takes "
   (time-mean-without "ccsds")
-  " times as long as GCC at "
+  " time than GCC at "
   (:code "-O2")
   ".")
 
- (:h2 :id "work" "Speed on other processors")
+ (:h2 :id "work" "Instructions on a chip")
  (:p :class "say"
-  "We have no chips to time yet, so this counts instructions. 1.1× means 1.1 times as many as GCC
-   at "
+  "We haven't timed a chip yet, so this counts the instructions that a Cortex-M4 runs for one round
+   of each job. Fewer is better, and the fewest in each row is marked. Some instructions take
+   longer than others, so the times on a chip can come out in another order.")
+ (:p :class "say"
+  "On average, Ves runs "
+  (work-beside "GCC -O2")
+  " instructions than GCC at "
   (:code "-O2")
-  ", over all twelve jobs. Without the space packets Ves takes "
-  (work-without "ccsds")
-  " times as many. Less is better, and the best in each row is marked.")
- (:p :class "say"
+  ", "
+  (work-beside "Clang -O3")
+  " than Clang at "
+  (:code "-O3")
+  " and "
+  (work-beside "Rust")
+  " than Rust. Most of the lead over GCC comes from the space packets. Without them it's "
+  (work-beside "GCC -O2" "ccsds")
+  ".")
+ (work)
+ (:details :class "more"
+  (:summary "The other four instruction sets")
+  (work-others))
+ (:p :class "say after"
   "Ves proves while it builds that every index is in range. Rust and Ada check an index at run time
    when their compilers can't prove it, and C and C++ check none.")
- (:p :class "say"
+ (:p :class "say after"
   "Ves runs the FIR filter with "
   (:a :href "guide/cpu.html#simd" "SIMD")
   ". One round takes 2,197 instructions on x86-64, and 7,631 with SIMD turned off. On the Cortex-M4
    it takes 3,469 and 6,608, and on Arm 64 1,741 and 6,349.")
- (speed)
 
  (:h2 :id "size" "Size")
  (:p :class "say"
@@ -76,9 +90,12 @@
   (fixed-part "Ves")
   " bytes in Ves and "
   (fixed-part "C")
-  " in C, and these twelve small programs carry it twelve times. Without it, Ves takes "
-  (job-code)
-  " times the bytes of GCC at "
+  " in C, and these twelve small programs carry it twelve times. On 32 bit Arm the jobs without it
+   take "
+  (job-code "Ves")
+  " in Ves and "
+  (job-code "C")
+  " in C from GCC at "
   (:code "-Os")
   ". The smallest in each row is marked.")
  (program-size)
@@ -89,15 +106,6 @@
    with it. A Ves program runs that chip at 16 MHz so far. Nobody has measured these cycles on a
    physical chip yet.")
  (library-cost)
-
- (:h2 :id "since" "Since our first compiler")
- (:p :class "say"
-  "How many instructions Ves takes for the same jobs, with GCC at "
-  (:code "-O2")
-  " as 1×. Our first compiler did its sums in 64 bits on every chip. "
-  (version)
-  " uses the registers the chip has.")
- (since)
 
  (:h2 :id "build" "Build time")
  (:p :class "say"
@@ -113,13 +121,6 @@
   (:code "rustc")
   " with the LLVM it ships with. Shorter is smaller.")
  (compiler-size)
-
- (:h2 :id "hello" "A program that prints one line")
- (:p :class "say"
-  "On x86-64 Linux, with whatever each language needs to run already inside the file. You can make
-   C this small too, if you throw out its library and write the start-up code yourself. Shorter is
-   smaller here too.")
- (hello-size)
 
  (:h2 :id "code" "The programs")
  (:p :class "say"
@@ -149,14 +150,16 @@
    "The input of each round comes from the round before it, so no compiler can work out a part of
     the answer while it builds.")
   (:li
-   "Work is the number of instructions in one round, counted one by one. The start-up code and the
-    printing are left out. Flash wait states and caches aren't counted.")
+   "Instructions are counted one by one, for one round. The start-up code and the printing are left
+    out. Flash wait states and caches aren't counted.")
   (:li
    (version)
    " runs these as Linux programs on all five instruction sets. C, C++, Rust and Ada run on Linux
     too for x86-64 and 64 bit Arm, and on a simulated board for the other three.")
   (:li "Size is every byte that gets loaded, with the start-up code and the code that prints.")
-  (:li "A figure with × is the geometric mean of the twelve jobs.")
+  (:li
+   "An average is the geometric mean of the twelve jobs, so each job counts the same, whether it's
+    short or long.")
   (:li
    "Build time is processor time on a Ryzen 7 8845HS under Debian 13, best of 18. The six
     compilers took turns.")

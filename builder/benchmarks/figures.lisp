@@ -4,15 +4,12 @@
   (:use #:common-lisp)
   (:import-from #:ves-website/builder/common/numbers #:divide #:format-count #:format-fixed)
   (:import-from #:ves-website/builder/html/html #:element)
-  (:export #:add-unit #:format-bytes #:format-steps #:format-times #:make-bars
+  (:export #:add-unit #:format-bytes #:format-steps #:make-bars
            #:make-figure-cell #:make-figure-row #:make-figure-table))
 
 (in-package #:ves-website/builder/benchmarks/figures)
 
 (defparameter *cycle-platforms* '("uno" "mega"))
-
-(defun format-times (factor)
-  (format nil "~a×" (format-fixed factor (if (< factor 10) 1 0))))
 
 (defun add-unit (text unit)
   (format nil "~a ~a" text (element "span" '(:class "unit") unit)))

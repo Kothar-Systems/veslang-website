@@ -8,7 +8,7 @@
   (:import-from #:ves-website/builder/benchmarks/results #:read-rows)
   (:import-from #:ves-website/builder/common/json #:field #:list-keys #:list-pairs #:list-values)
   (:import-from #:ves-website/builder/common/numbers
-                #:divide #:find-geometric-mean #:format-count #:format-fixed)
+                #:describe-difference #:divide #:find-geometric-mean #:format-count)
   (:import-from #:ves-website/builder/common/texts #:split-at-first)
   (:import-from #:ves-website/builder/html/html #:element)
   (:export #:find-mean-behind-best #:find-mean-time #:find-mean-time-without #:find-ves-time
@@ -53,25 +53,27 @@
   (divide (field times "Ves") (field times build)))
 
 (defun find-mean-time (language mode)
-  "How many times as long as another build Ves takes, as the mean over the programs."
+  "How much more or less time than another build Ves takes, as the mean over the programs."
   (let ((build (format nil "~a ~a" language mode)))
-    (format-fixed (find-geometric-mean (mapcar (lambda (times) (compare-times times build))
-                                               (list-values *times*)))
-                  2)))
+    (describe-difference (find-geometric-mean (mapcar (lambda (times) (compare-times times build))
+                                                      (list-values *times*)))
+                         "less")))
 
 (defun find-mean-time-without (left-out-job)
   "The mean time against GCC at -O2 when one of the programs does not count."
-  (format-fixed (find-geometric-mean (loop for (job . times) in (list-pairs *times*)
-                                           unless (string= job left-out-job)
-                                             collect (compare-times times "C GCC -O2")))
-                2))
+  (describe-difference (find-geometric-mean
+                        (loop for (job . times) in (list-pairs *times*)
+                              unless (string= job left-out-job)
+                                collect (compare-times times "C GCC -O2")))
+                       "less"))
 
 (defun find-mean-behind-best ()
-  "How many times as long as the fastest build Ves takes, as the mean over the programs."
-  (format-fixed (find-geometric-mean (loop for times in (list-values *times*)
-                                           for best = (reduce #'min (list-values times))
-                                           collect (divide (field times "Ves") best)))
-                1))
+  "How much more time than the fastest build Ves takes, as the mean over the programs."
+  (describe-difference (find-geometric-mean
+                        (loop for times in (list-values *times*)
+                              for best = (reduce #'min (list-values times))
+                              collect (divide (field times "Ves") best)))
+                       "less"))
 
 (defun make-time-cells (job)
   (let* ((times (loop for (nil . build) in *builds*

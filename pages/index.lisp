@@ -235,9 +235,9 @@
     (:li
      (:h3 "About as fast as C")
      (:p
-      "On a PC, twelve firmware jobs take "
+      "On a PC, Ves takes "
       (time-mean "C" "GCC -O2")
-      " times as long as with GCC at "
+      " time for twelve firmware jobs than GCC at "
       (:code "-O2")
       ", on average. Rust is still faster. "
       (:a :href "benchmarks.html#speed" "All seven builds"))))))

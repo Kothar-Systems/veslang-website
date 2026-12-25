@@ -39,8 +39,8 @@
 
  (:h2 :id "desktop" "Speed on x86-64")
  (:p :class "say"
-  "How many times as long as glibc 2.41 Ves takes for one call, on a Ryzen 7 8845HS. Below 1× Ves
-   is faster. One by one means that each call waits for the answer of the last. Overlapped means
+  "How much more or less time than glibc 2.41 Ves takes for one call, on a Ryzen 7 8845HS. One by
+   one means that each call waits for the answer of the last. Overlapped means
    that the calls don't need each other, so the processor works on several at once.")
  (:p :class "say" (math-time-said))
  (math-time)

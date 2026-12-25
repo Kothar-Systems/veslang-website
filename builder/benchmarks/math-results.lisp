@@ -8,7 +8,8 @@
                 #:make-figure-table)
   (:import-from #:ves-website/builder/benchmarks/results #:count-work #:has-value #:read-rows)
   (:import-from #:ves-website/builder/common/json #:field #:list-pairs)
-  (:import-from #:ves-website/builder/common/numbers #:divide #:format-count #:format-fixed)
+  (:import-from #:ves-website/builder/common/numbers
+                #:describe-difference #:divide #:format-count #:format-fixed)
   (:import-from #:ves-website/builder/common/texts
                 #:cut-start #:holds #:join-texts #:replace-text #:split-at-first)
   (:import-from #:ves-website/builder/html/html #:element)
@@ -140,11 +141,11 @@
            (element "td" nil (field row "title"))
            (element "td" '(:class "num call") (field row "call"))
            (loop for (way) in *timed-ways*
-                 collect (make-figure-cell (format nil "~a×" (format-fixed (field row way) 2))
+                 collect (make-figure-cell (describe-difference (field row way) "less")
                                            (is-always-faster row way)))))
 
 (defun make-math-times ()
-  "How many times as long as glibc one call takes on this computer."
+  "How much more or less time than glibc one call takes on this computer."
   (make-figure-table '("Function" "In C")
                      (mapcar #'cdr *timed-ways*)
                      (mapcar #'make-time-row *times*)))

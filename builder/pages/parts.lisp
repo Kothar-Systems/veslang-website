@@ -4,7 +4,7 @@
   (:use #:common-lisp)
   (:import-from #:ves-website/builder/benchmarks/compiler-figures
                 #:format-compiler-megabytes #:format-ves-build-time #:make-build-time-bars
-                #:make-compiler-size-bars #:make-hello-size-bars)
+                #:make-compiler-size-bars)
   (:import-from #:ves-website/builder/benchmarks/job-times
                 #:find-mean-behind-best #:find-mean-time #:find-mean-time-without
                 #:make-time-pairs #:make-time-table)
@@ -15,8 +15,8 @@
                 #:make-math-work #:make-short-math-table #:make-text-sizes #:make-text-table)
   (:import-from #:ves-website/builder/benchmarks/results #:count-results)
   (:import-from #:ves-website/builder/benchmarks/work-tables
-                #:describe-fixed-part #:describe-job-code #:describe-work-without
-                #:make-since-table #:make-size-table #:make-speed-table)
+                #:describe-fixed-part #:describe-job-code #:describe-work
+                #:make-other-work-tables #:make-size-table #:make-work-table)
   (:import-from #:ves-website/builder/common/files #:locate)
   (:import-from #:ves-website/builder/library/call-costs #:make-cost-table)
   (:import-from #:ves-website/builder/library/directory #:count-modules)
@@ -53,7 +53,7 @@
     ("compiler-mb" format-compiler-megabytes)
     ("compiler-size" make-compiler-size-bars) ("count" count-results) ("exhibit" make-exhibit)
     ("film" show-film) ("fixed-part" describe-fixed-part) ("globe" show-globe)
-    ("hello-size" make-hello-size-bars) ("job-code" describe-job-code) ("jobs" make-job-list)
+    ("job-code" describe-job-code) ("jobs" make-job-list)
     ("library-cost" make-cost-table) ("library-count" count-modules)
     ("machine" show-machine-code) ("machine-bytes" count-code-bytes)
     ("math-c-faster" count-faster-c)
@@ -63,8 +63,7 @@
     ("math-work" make-math-work) ("picture" show-picture)
     ("planned-targets" make-planned-lists) ("program-size" make-size-table)
     ("refused-count" count-refused) ("report" read-report) ("shown" show-program)
-    ("sign-up" make-sign-up-button) ("since" make-since-table) ("slip" show-mistake)
-    ("speed" make-speed-table)
+    ("sign-up" make-sign-up-button) ("slip" show-mistake)
     ("tasks" make-task-list) ("text-any" make-text-table "any")
     ("text-short" make-text-table "short") ("text-size" make-text-sizes)
     ("time" make-time-table) ("time-mean" find-mean-time)
@@ -72,7 +71,8 @@
     ("time-pairs" make-time-pairs) ("today-count" spell-today-count)
     ("today-targets" make-today-table) ("verdicts" make-verdict-table)
     ("version" name-version)
-    ("work-without" describe-work-without) ("works-count" count-parts)
+    ("work" make-work-table) ("work-beside" describe-work)
+    ("work-others" make-other-work-tables) ("works-count" count-parts)
     ("works-count-gap" count-parts "gap") ("works-count-none" count-parts "none")
     ("works-count-whole" count-parts "whole") ("works-figure" make-figure)
     ("works-jump" make-jump-list) ("works-list" make-part-list)
