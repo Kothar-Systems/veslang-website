@@ -1,7 +1,7 @@
 # The Ves editor
-> Making a project, finding your way, running it, tests, breakpoints and Git.
+> Making a project, finding your way, running it here or on a board, tests, breakpoints and Git.
 
-The editor builds, runs and debugs a Ves program while you write it. It runs on Linux and uses the `ves` that you installed. The start page names its version, or says what is missing. Every command is in the menu bar with its keys, and `Ctrl+Shift+P` searches them. In a terminal, `ves-editor --help` lists the options.
+The editor builds, runs and debugs a Ves program while you write it. It runs on Linux and uses the `ves` that you installed. The start page names its version, or says what is missing. It links to the guides, and "Use your own picture" changes its photo. Every command is in the menu bar with its keys, and `Ctrl+Shift+P` searches them. In a terminal, `ves-editor --help` lists the options.
 
 ## A first program in the editor
 
@@ -12,6 +12,28 @@ The editor builds, runs and debugs a Ves program while you write it. It runs on 
 `Ctrl+C` or a right click copies a line of the output or of the list of problems. The menu of the right click copies all of them.
 
 On a Raspberry Pi Pico 2 the first `F5` asks you to hold BOOTSEL while you plug the board in. After that, a program that prints can be replaced without the button.
+
+## Choosing where it runs
+
+The name beside Run is the place where the next program runs. A click on it opens the list:
+
+| Group | What it has |
+|---|---|
+| Local | This computer. |
+| Emulated | PCs, boards and other processors that [QEMU](#programs-without-a-board) runs here. |
+| Network connected | The computers you added, and "Add a device". |
+| Serial | Boards on USB, each with "Plugged in" or "Not plugged in". |
+
+The editor finds a Raspberry Pi Pico or Pico 2 on USB by itself. A project for a board takes it at once, unless you picked another place.
+
+## Running on another computer
+
+A program for Linux can run on any Linux computer that you reach over SSH:
+
+1. Choose "Add a device" in the list beside Run, and enter its address, such as `user@192.168.1.20`, or a name from your SSH settings.
+2. Press `F5`. The editor builds for the processor of that computer, copies the program there and shows what it prints.
+
+SSH has to work with a key, without asking for a password. The program gets no arguments. It lies in your home folder there as `ves_program`, and the next run replaces it. The computer needs an x86-64, Arm or 64 bit RISC-V processor.
 
 ## Keys
 
@@ -32,6 +54,8 @@ On a Raspberry Pi Pico 2 the first `F5` asks you to hold BOOTSEL while you plug 
 | Zoom the whole window | `Ctrl+Alt+=`, `Ctrl+Alt+-` |
 | Open the settings, with the keys of every command | `Ctrl+,` |
 | Open help | `F1` |
+
+`Ctrl+T` finds the calls of Ves by what they do as well. `print` leads to `Log::info`.
 
 `Enter` ends the line while the completions are open. It takes a row only after you moved in the list or opened it with `Ctrl+Space`. The list shows the signature and the text of the chosen row.
 
@@ -73,15 +97,15 @@ sudo apt install qemu-system-x86 qemu-system-riscv qemu-system-arm ovmf
 sudo dnf install qemu-system-x86 qemu-system-riscv qemu-system-arm edk2-ovmf
 ```
 
-Then choose one of these boards for a new project, or in the bar for one you have:
+Then choose one of these boards for a new project, or in the list beside Run for one you have:
 
 | Board | Program of QEMU |
 |---|---|
 | PC with x86-64 | `qemu-system-x86_64` |
-| RISC-V with 32 bits | `qemu-system-riscv32` |
-| RISC-V with 64 bits | `qemu-system-riscv64` |
+| RISC-V, 32 bits | `qemu-system-riscv32` |
+| RISC-V, 64 bits | `qemu-system-riscv64` |
 | BBC micro:bit | `qemu-system-arm` |
-| Adafruit Feather STM32F405 | `qemu-system-arm` |
+| Feather STM32F405 | `qemu-system-arm` |
 
 Without QEMU the editor still builds the program, and the output names what is missing.
 
@@ -101,6 +125,10 @@ You can start QEMU with a command of your own, such as one with more devices. Na
   "languages": [{ "name": "ves", "run": ["make", "-C", "{project_folder}", "run"] }]
 }
 ```
+
+## Translating C
+
+An open C file gets the offer "Translate to Ves". It translates every file of the folder, runs both versions and says whether their answers are the same. "Open the result" shows the Ves, which lies beside the C in a folder with `_ves` at the end of its name. [Firmware in C](translate.html) has an example and the [gaps](translate.html#gaps).
 
 ## Running the tests
 

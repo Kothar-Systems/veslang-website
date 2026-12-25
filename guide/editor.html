@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="Making a project, finding your way, running it, tests, breakpoints and Git.">
+<meta name="description" content="Making a project, finding your way, running it here or on a board, tests, breakpoints and Git.">
 <meta property="og:title" content="The Ves editor, Ves guide">
-<meta property="og:description" content="Making a project, finding your way, running it, tests, breakpoints and Git.">
+<meta property="og:description" content="Making a project, finding your way, running it here or on a board, tests, breakpoints and Git.">
 <meta property="og:image" content="https://kothar-systems.github.io/veslang-website/web/img/card.jpg">
 <title>The Ves editor, Ves guide</title>
 <link rel="icon" href="../web/logo/favicon.svg" type="image/svg+xml">
@@ -85,7 +85,7 @@
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
 <details open><summary>Editor</summary>
 <ul><li><a href="editor.html" aria-current="page">The Ves editor</a>
-<ul><li><a href="#a-first-program-in-the-editor">A first program in the editor</a></li><li><a href="#keys">Keys</a></li><li><a href="#what-the-program-takes-of-the-chip">What the program takes of the chip</a></li><li><a href="#changing-a-program-while-it-runs">Changing a program while it runs</a></li><li><a href="#programs-without-a-board">Programs without a board</a></li><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#breakpoints-and-steps">Breakpoints and steps</a></li><li><a href="#the-terminal">The terminal</a></li><li><a href="#arranging-the-window">Arranging the window</a></li><li><a href="#changes-and-commits">Changes and commits</a></li><li><a href="#files-the-editor-keeps-safe">Files the editor keeps safe</a></li></ul></li>
+<ul><li><a href="#a-first-program-in-the-editor">A first program in the editor</a></li><li><a href="#choosing-where-it-runs">Choosing where it runs</a></li><li><a href="#running-on-another-computer">Running on another computer</a></li><li><a href="#keys">Keys</a></li><li><a href="#what-the-program-takes-of-the-chip">What the program takes of the chip</a></li><li><a href="#changing-a-program-while-it-runs">Changing a program while it runs</a></li><li><a href="#programs-without-a-board">Programs without a board</a></li><li><a href="#translating-c">Translating C</a></li><li><a href="#running-the-tests">Running the tests</a></li><li><a href="#breakpoints-and-steps">Breakpoints and steps</a></li><li><a href="#the-terminal">The terminal</a></li><li><a href="#arranging-the-window">Arranging the window</a></li><li><a href="#changes-and-commits">Changes and commits</a></li><li><a href="#files-the-editor-keeps-safe">Files the editor keeps safe</a></li></ul></li>
 <li><a href="editor-plugins.html">Plugins and profiles</a></li>
 <li><a href="editor-write-plugin.html">Write a plugin</a></li></ul></details>
 <details><summary>Kernels</summary>
@@ -112,8 +112,8 @@
 <script>document.querySelector('.toc').open = !matchMedia('(max-width: 1000px)').matches;</script>
 </aside>
 <main id="main"><h1>The Ves editor</h1>
-<p class="about">Making a project, finding your way, running it, tests, breakpoints and Git.</p>
-<p>The editor builds, runs and debugs a Ves program while you write it. It runs on Linux and uses the <code class="s">ves</code> that you installed. The start page names its version, or says what is missing. Every command is in the menu bar with its keys, and <code class="s">Ctrl+Shift+P</code> searches them. In a terminal, <code class="s">ves-editor --help</code> lists the options.</p>
+<p class="about">Making a project, finding your way, running it here or on a board, tests, breakpoints and Git.</p>
+<p>The editor builds, runs and debugs a Ves program while you write it. It runs on Linux and uses the <code class="s">ves</code> that you installed. The start page names its version, or says what is missing. It links to the guides, and “Use your own picture” changes its photo. Every command is in the menu bar with its keys, and <code class="s">Ctrl+Shift+P</code> searches them. In a terminal, <code class="s">ves-editor --help</code> lists the options.</p>
 <h2 id="a-first-program-in-the-editor"><a href="#a-first-program-in-the-editor">A first program in the editor</a></h2>
 <ol>
 <li>Choose “New project” on the start page. Enter a name, check the location, choose the board and press <code class="s">Enter</code>.</li>
@@ -122,6 +122,42 @@
 </ol>
 <p><code class="s">Ctrl+C</code> or a right click copies a line of the output or of the list of problems. The menu of the right click copies all of them.</p>
 <p>On a Raspberry Pi Pico 2 the first <code class="s">F5</code> asks you to hold BOOTSEL while you plug the board in. After that, a program that prints can be replaced without the button.</p>
+<h2 id="choosing-where-it-runs"><a href="#choosing-where-it-runs">Choosing where it runs</a></h2>
+<p>The name beside Run is the place where the next program runs. A click on it opens the list:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What it has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Group">Local</td>
+<td data-in="What it has">This computer.</td>
+</tr>
+<tr>
+<td data-in="Group">Emulated</td>
+<td data-in="What it has">PCs, boards and other processors that <a href="#programs-without-a-board">QEMU</a> runs here.</td>
+</tr>
+<tr>
+<td data-in="Group">Network connected</td>
+<td data-in="What it has">The computers you added, and “Add a device”.</td>
+</tr>
+<tr>
+<td data-in="Group">Serial</td>
+<td data-in="What it has">Boards on USB, each with “Plugged in” or “Not plugged in”.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The editor finds a Raspberry Pi Pico or Pico 2 on USB by itself. A project for a board takes it at once, unless you picked another place.</p>
+<h2 id="running-on-another-computer"><a href="#running-on-another-computer">Running on another computer</a></h2>
+<p>A program for Linux can run on any Linux computer that you reach over SSH:</p>
+<ol>
+<li>Choose “Add a device” in the list beside Run, and enter its address, such as <code class="s">user@192.168.1.20</code>, or a name from your SSH settings.</li>
+<li>Press <code class="s">F5</code>. The editor builds for the processor of that computer, copies the program there and shows what it prints.</li>
+</ol>
+<p>SSH has to work with a key, without asking for a password. The program gets no arguments. It lies in your home folder there as <code class="s">ves_program</code>, and the next run replaces it. The computer needs an x86-64, Arm or 64 bit <span class="unbroken">RISC-V</span> processor.</p>
 <h2 id="keys"><a href="#keys">Keys</a></h2>
 <div class="scroll"><table>
 <thead>
@@ -193,6 +229,7 @@
 </tr>
 </tbody>
 </table></div>
+<p><code class="s">Ctrl+T</code> finds the calls of Ves by what they do as well. <code class="s">print</code> leads to <code class="s">Log::info</code>.</p>
 <p><code class="s">Enter</code> ends the line while the completions are open. It takes a row only after you moved in the list or opened it with <code class="s">Ctrl+Space</code>. The list shows the signature and the text of the chosen row.</p>
 <p><code class="s">(</code> and <code class="s">,</code> show the parameters of the call and mark the one you are at. <code class="s">Escape</code> closes the box.</p>
 <p>“Replace all” in all files changes them without saving, and one <code class="s">Ctrl+Z</code> takes all of it back.</p>
@@ -213,7 +250,7 @@
 <p><code class="s">ovmf</code> is the UEFI of a PC. On Ubuntu 24.04 the package for <span class="unbroken">RISC-V</span> is <code class="s">qemu-system-misc</code>. On Fedora it’s:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">sudo dnf install qemu-system-x86 qemu-system-riscv qemu-system-arm edk2-ovmf
 </span></code></pre></figure>
-<p>Then choose one of these boards for a new project, or in the bar for one you have:</p>
+<p>Then choose one of these boards for a new project, or in the list beside Run for one you have:</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -227,11 +264,11 @@
 <td data-in="Program of QEMU"><code class="s">qemu-system-x86_64</code></td>
 </tr>
 <tr>
-<td data-in="Board"><span class="unbroken">RISC-V</span> with 32 bits</td>
+<td data-in="Board"><span class="unbroken">RISC-V</span>, 32 bits</td>
 <td data-in="Program of QEMU"><code class="s">qemu-system-riscv32</code></td>
 </tr>
 <tr>
-<td data-in="Board"><span class="unbroken">RISC-V</span> with 64 bits</td>
+<td data-in="Board"><span class="unbroken">RISC-V</span>, 64 bits</td>
 <td data-in="Program of QEMU"><code class="s">qemu-system-riscv64</code></td>
 </tr>
 <tr>
@@ -239,7 +276,7 @@
 <td data-in="Program of QEMU"><code class="s">qemu-system-arm</code></td>
 </tr>
 <tr>
-<td data-in="Board">Adafruit Feather STM32F405</td>
+<td data-in="Board">Feather STM32F405</td>
 <td data-in="Program of QEMU"><code class="s">qemu-system-arm</code></td>
 </tr>
 </tbody>
@@ -255,6 +292,8 @@
 </span><span class="ln" style="--in: 2">  "languages": [{ "name": "ves", "run": ["make", "-C", "{project_folder}", "run"] }]
 </span><span class="ln">}
 </span></code></pre></figure>
+<h2 id="translating-c"><a href="#translating-c">Translating C</a></h2>
+<p>An open C file gets the offer “Translate to Ves”. It translates every file of the folder, runs both versions and says whether their answers are the same. “Open the result” shows the Ves, which lies beside the C in a folder with <code class="s">_ves</code> at the end of its name. <a href="translate.html">Firmware in C</a> has an example and the <a href="translate.html#gaps">gaps</a>.</p>
 <h2 id="running-the-tests"><a href="#running-the-tests">Running the tests</a></h2>
 <p>“Test” in the bar, or <code class="s">Ctrl+Shift+T</code>, runs the <a href="tests.html">tests</a> of the project. The panel “Tests” names each one that is wrong, with the smallest values that break it. A click on its place goes there. A program that runs goes on meanwhile.</p>
 <h2 id="breakpoints-and-steps"><a href="#breakpoints-and-steps">Breakpoints and steps</a></h2>
@@ -312,7 +351,7 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=b437d821" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=afba3049" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>

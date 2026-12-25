@@ -77,7 +77,7 @@ A disk that UEFI can start holds that file as `EFI/BOOT/BOOTX64.EFI`, in a FAT v
 
 ## In the editor
 
-1. Choose "New project" on the start page, and the board QemuPC.
+1. Choose "New project" on the start page, and the board "Emulated PC with x86-64".
 2. Press `F5`. The lines of the program appear below, and it takes what you type from the line under them.
 3. `F9` sets a breakpoint, as in any other program.
 4. "Program arguments" under Debug takes the words that stand behind `ves run .`, such as `--uefi`. A path in them starts at the folder of the project.
