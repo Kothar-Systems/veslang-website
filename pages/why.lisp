@@ -18,10 +18,13 @@
    (:div :class "intro"
     (:h2 "Thirteen bugs in five languages")
     (:p
-     "We built each one, ran what a PC can run and wrote down what happened. \"Builds\" means
-      nothing stopped it and nothing warned us. The code and the script are "
+     "We built each one, ran what a PC can run and wrote down who catches the bug. Blue is best,
+      since the bug never gets past the build. \"Missed\" means that nothing stopped it and nothing
+      warned us. The code and the script are "
      (:a :href "https://github.com/kothar-systems/veslang-website/tree/main/cases" "on GitHub")
-     "."))
+     ". We chose the bugs, and Ves was made to stop all thirteen. It misses others, and "
+     (:a :href "works.html" "What works")
+     " names the wrong programs we know of that still build."))
    (verdicts "why")
    (:details :class "more"
     (:summary "How we ran them")
@@ -170,14 +173,14 @@
       (:a :href "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html"
        "Leveson and Turner")
       ").")
-     (:td "Won't build"))
+     (:td "Caught in the build"))
     (:tr
      (:td "Ariane 5")
      (:td
       "A number too big for 16 bits. The first one blew up about 40 seconds in ("
       (:a :href "https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf" "inquiry board")
       ").")
-     (:td "Won't build"))
+     (:td "Caught in the build"))
     (:tr
      (:td "CrowdStrike")
      (:td
@@ -188,7 +191,7 @@
       (:a :href "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/"
        "Microsoft")
       ").")
-     (:td "Won't build"))
+     (:td "Caught in the build"))
     (:tr
      (:td "Swiss railways")
      (:td
@@ -197,11 +200,11 @@
       (:a :href "https://community.sbb.ch/d/13053-stimmt-es-dass-in-der-schweiz-keine-zuege-mit-genau-256-achsen-verkehren-duerfen"
        "SBB community")
       ").")
-     (:td "A one byte count won't build"))
+     (:td "A one byte count is caught in the build"))
     (:tr
      (:td "HPE drives")
      (:td
       "Some solid state drives died at 32,768 hours switched on ("
       (:a :href "https://www.hpe.com/us/en/services/sas-ssd-advisory.html" "HPE")
       "). They don't say why. A signed 16 bit number ends at 32,767.")
-     (:td "A 16 bit count won't build"))))))
+     (:td "A 16 bit count is caught in the build"))))))
