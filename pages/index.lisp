@@ -10,13 +10,10 @@
      Here are six of them, and what Ves does about each one.")
    (:p
     (version)
-    " is invite only. An invited GitHub account can read the source and download the setup. To ask
-     for an invitation, "
-    (:a :href "https://github.com/Kothar-Systems/veslang-website/issues"
-     "open a public issue on GitHub")
-    " with your GitHub name and what you want to build.")
+    " is a beta. Companies and other interested parties can sign up, read the source and try it on
+     firmware of their own.")
    (:p :class "go"
-    (:a :class "button" :href "guide/install.html" "Install Ves")
+    (:a :class "button" :href "beta.html" "Join the beta")
     " "
     (:a :href "guide/index.html" "Read the guide"))
    (:button :class "halt" :type "button" :hidden t "Stop the motion"))
@@ -131,8 +128,9 @@
      (:div
       (:dt (report "rover" "longest"))
       (:dd
-       "cycles at most from a new distance to the wheels, by the build's own count. We haven't
-        timed it on a chip."))
+       "cycles at most from a new distance to the wheels. "
+       (:a :href "guide/proofs.html#how-the-build-counts-cycles" "How the build counts")
+       ". We haven't timed it on a chip."))
      (:div
       (:dt (report "rover" "stack"))
       (:dd
@@ -250,7 +248,7 @@
     (:h2 "Where it's at")
     (:p
      (:a :href "https://github.com/Kothar-Systems" "Kothar Systems")
-     " makes Ves. "
+     " makes Ves. It's a beta, and the language still changes before version 1.0. "
      (:a :href "works.html" "What works")
      " has every part and how we checked it, and you can "
      (:a :href "https://github.com/Kothar-Systems/veslang-website/issues" "ask us on GitHub")
@@ -266,10 +264,10 @@
     (:div
      (:h3 "Not yet")
      (:ul
-      (:li "A public download. Ves is invite only")
+      (:li "A public download. Companies " (:a :href "beta.html" "sign up for the beta"))
       (:li "A run on a physical board")
       (:li "An audit or a certificate from outside")
-      (:li (:a :href "benchmarks.html" "Speed and size") " like C")))
+      (:li "Programs " (:a :href "benchmarks.html#size" "as small as C's"))))
     (:div
      (:h3 "Next")
      (:ul
@@ -291,8 +289,11 @@
       (:span "The chips and boards, and what ran on each"))
      (:li (:a :href "works.html" "What works") (:span "Every part, its test and what's missing"))))
    (:div
-    (:h2 "For developers")
+    (:h2 "For your team")
     (:ul
+     (:li
+      (:a :href "beta.html" "Join the beta")
+      (:span "What your company gets, and how to sign up"))
      (:li (:a :href "guide/install.html" "Install") (:span "One file, and what it changes"))
      (:li (:a :href "guide/index.html" "Guide") (:span "From a first LED to a proven deadline"))
      (:li

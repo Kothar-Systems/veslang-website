@@ -1,13 +1,11 @@
 # Install Ves
 > One file with the compiler, the standard library, the tools and the editor.
 
-Ves is invite only. An invited GitHub account can read all of its source and download the setup. There is no public download, and GitHub shows others a missing page in place of the repositories.
+TODAY_VERSION is a beta for companies and other interested parties. [Sign up](../beta.html), and we invite the GitHub accounts you name. They can read all of its source and download the setup. There is no public download, and GitHub shows others a missing page in place of the repositories.
 
-To ask for an invitation, [open an issue on GitHub](https://github.com/Kothar-Systems/veslang-website/issues) with your GitHub name and what you want to build. Everyone can read the issue.
+TODAY_VERSION runs on Linux with an x86-64 processor. Once your account is invited:
 
-TODAY_VERSION runs on Linux with an x86-64 processor. With an invitation:
-
-1. Sign in to GitHub and accept it. The account needs two factor sign in.
+1. Sign in to GitHub and accept the invitation. The account needs two factor sign in.
 2. Download `ves-setup` from the releases of `veslang-installer`, or fetch it with the GitHub program `gh`. The first line below does that.
 3. Start it in the folder with the file:
 

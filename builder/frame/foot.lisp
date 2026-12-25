@@ -43,9 +43,9 @@
       (:img :src ,(uiop:strcat path-to-root "web/logo/ves-seal.svg")
             :alt "" :width 150 :height 150)
       (:p "Ves is made by " ,(make-link *maker* "Kothar Systems" path-to-root)
-       ". It's "
-       ,(make-link "guide/install.html" "invite only" path-to-root)
-       ", and an invited GitHub account can read its source.")
+       ". It's a beta, and companies and other interested parties can "
+       ,(make-link "beta.html" "sign up" path-to-root)
+       ".")
       ,(and has-stars
             '(:p :class "source" "Stars: Yale Bright Star Catalogue")))
      ,@(loop for (label title . links) in *lists*

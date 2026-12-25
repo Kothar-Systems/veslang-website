@@ -21,7 +21,7 @@
 <a href="../targets.html">Targets</a>
 <a href="../guide/index.html" aria-current="page">Guide</a>
 <a href="../sponsor.html">Sponsor</a>
-<a href="../guide/install.html">Invite only</a></nav>
+<a href="../beta.html">Join the beta</a></nav>
 </div>
 </header>
 <div class="book wrap"><aside class="side"><div class="seek"><label><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 12.5L17 17M7.5 14a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13z"></path></svg><input id="side-find" type="search" placeholder="Search titles, calls, errors" autocomplete="off" spellcheck="false" aria-label="Search the guide"></label></div>
@@ -80,7 +80,7 @@
 <details open><summary>Build</summary>
 <ul><li><a href="build-time.html">Build time</a></li>
 <li><a href="proofs.html" aria-current="page">Proof levels</a>
-<ul><li><a href="#the-four-levels">The four levels</a></li><li><a href="#what-happens-below-a-level">What happens below a level</a></li><li><a href="#limits">Limits</a></li><li><a href="#the-report">The report</a></li></ul></li>
+<ul><li><a href="#the-four-levels">The four levels</a></li><li><a href="#what-happens-below-a-level">What happens below a level</a></li><li><a href="#limits">Limits</a></li><li><a href="#how-the-build-counts-cycles">How the build counts cycles</a></li><li><a href="#the-report">The report</a></li></ul></li>
 <li><a href="tests.html">Tests</a></li>
 <li><a href="commands.html">Commands</a></li>
 <li><a href="translate.html">Firmware in C</a></li></ul></details>
@@ -211,6 +211,49 @@
 </tbody>
 </table></div>
 <p>The cycle count adds the longest time of each instruction on the longest path. <code class="s">deadline</code> uses the same table of cycles, and <a href="reactors.html#priority-and-deadlines">Priority and deadlines</a> has an example. The time that a failed check takes isn’t counted. Cycles are counted for the Cortex-M4 only, so a limit on them stops the build for other chips. The prover has had faults of its own, and <a href="../works.html">What works</a> has the wrong programs that still build.</p>
+<h2 id="how-the-build-counts-cycles"><a href="#how-the-build-counts-cycles">How the build counts cycles</a></h2>
+<p>No tool can tell for every program whether it ends. This is the halting problem, and Ves doesn’t solve it. It takes only code that has a limit on each repetition:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Its limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-in="Code"><code class="s">for</code></td>
+<td data-in="Its limit">The items or the range it goes through.</td>
+</tr>
+<tr>
+<td data-in="Code">A function that calls itself</td>
+<td data-in="Its limit"><code class="s">decreases</code> names a number that falls on each call.</td>
+</tr>
+<tr>
+<td data-in="Code"><code class="s">wait</code></td>
+<td data-in="Its limit"><code class="s">within</code> gives the most cycles it may wait.</td>
+</tr>
+<tr>
+<td data-in="Code">A reactor</td>
+<td data-in="Its limit">It runs for as long as the chip does, and each reaction has to end.</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no <code class="s">while</code>. The build refuses a repetition without a limit, even in a program that would end.</p>
+<p>So the longest path is a sum. This loop takes 11 cycles for each sample and 6 around it, which makes 8 × 11 + 6 = 94:</p>
+<figure class="code"><pre tabindex="0"><code><span class="ln"><span class="fn">add_all</span><span class="op">(</span>samples<span class="op">:</span> <span class="op">[</span><span class="type">u32</span><span class="op">;</span> <span class="num">8</span><span class="op">]</span><span class="op">)</span> <span class="op">=</span> <span class="type">u32</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="kw">var</span> total<span class="op">:</span> <span class="type">u32</span> <span class="op">=</span> <span class="num">0</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    <span class="kw">for</span> sample <span class="kw">in</span> samples <span class="op">{</span>
+</span><span class="ln" style="--in: 8">        total <span class="op">=</span> total <span class="op">+%</span> sample
+</span><span class="ln" style="--in: 4">    <span class="op">}</span>
+</span><span class="ln">
+</span><span class="ln" style="--in: 4">    total
+</span><span class="ln"><span class="op">}</span> <span class="mark">$</span> <span class="op">{</span>
+</span><span class="ln" style="--in: 4">    <span class="claim">cycles</span> <span class="num">94</span>
+</span><span class="ln"><span class="op">}</span>
+</span></code></pre></figure>
+<p>With 16 samples the build counts 182.</p>
 <h2 id="the-report"><a href="#the-report">The report</a></h2>
 <p><code class="s">ves report</code> prints what the build knows about a program. This is the start of the one for <a href="program-console.html">the serial receiver</a>:</p>
 <figure class="code"><pre tabindex="0"><code><span class="ln">Memory
@@ -275,13 +318,13 @@
 </main>
 </div>
 <script src="../web/scripts/menu.js?v=6bf75d3a" defer></script>
-<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=19504c03" data-up="../" defer></script>
+<script src="../web/scripts/search_index.js?v=06ac2dfe" data-index="../web/scripts/search_data.js?v=c70b878b" data-up="../" defer></script>
 <script src="../web/scripts/search_list.js?v=5da4c395" defer></script>
 <script src="../web/scripts/side_search.js?v=af1e39ce" defer></script>
 <script src="../web/scripts/guide_contents.js?v=07e0076c" defer></script>
 <script src="../web/scripts/guide_tables.js?v=37d13b13" defer></script>
 <script src="../web/scripts/copy.js?v=36366f10" defer></script>
-<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s <a href="../guide/install.html">invite only</a>, and an invited GitHub account can read its source.</p>
+<footer class="foot"><div class="wrap"><div><img src="../web/logo/ves-seal.svg" alt="" width="150" height="150"><p>Ves is made by <a href="https://github.com/Kothar-Systems" target="_blank" rel="noopener">Kothar Systems</a>. It’s a beta, and companies and other interested parties can <a href="../beta.html">sign up</a>.</p>
 </div>
 <nav aria-label="Ves"><p>Ves</p>
 

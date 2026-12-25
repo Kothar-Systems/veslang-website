@@ -79,6 +79,37 @@ error[V0420]: scale can take 18 cycles, and its limit is 12
 
 The cycle count adds the longest time of each instruction on the longest path. `deadline` uses the same table of cycles, and [Priority and deadlines](reactors.html#priority-and-deadlines) has an example. The time that a failed check takes isn't counted. Cycles are counted for the Cortex-M4 only, so a limit on them stops the build for other chips. The prover has had faults of its own, and [What works](../works.html) has the wrong programs that still build.
 
+## How the build counts cycles
+
+No tool can tell for every program whether it ends. This is the halting problem, and Ves doesn't solve it. It takes only code that has a limit on each repetition:
+
+| Code | Its limit |
+|---|---|
+| `for` | The items or the range it goes through. |
+| A function that calls itself | `decreases` names a number that falls on each call. |
+| `wait` | `within` gives the most cycles it may wait. |
+| A reactor | It runs for as long as the chip does, and each reaction has to end. |
+
+There is no `while`. The build refuses a repetition without a limit, even in a program that would end.
+
+So the longest path is a sum. This loop takes 11 cycles for each sample and 6 around it, which makes 8 × 11 + 6 = 94:
+
+```ves
+add_all(samples: [u32; 8]) = u32 {
+    var total: u32 = 0
+
+    for sample in samples {
+        total = total +% sample
+    }
+
+    total
+} $ {
+    cycles 94
+}
+```
+
+With 16 samples the build counts 182.
+
 ## The report
 
 `ves report` prints what the build knows about a program. This is the start of the one for [the serial receiver](program-console.html):

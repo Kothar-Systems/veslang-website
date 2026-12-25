@@ -1,7 +1,7 @@
 # Repetition
 > Library functions, `for`, recursion that must end, and waiting on hardware.
 
-Ves has no `while`. Every loop has a bound the build can see.
+Ves has no `while`. Every loop has a bound the build can see, and [that lets it count cycles](proofs.html#how-the-build-counts-cycles).
 
 ## What goes wrong in C
 

@@ -32,6 +32,7 @@
   (:import-from #:ves-website/builder/pages/cluster #:make-cluster)
   (:import-from #:ves-website/builder/pages/pictures
                 #:credit-picture #:show-film #:show-globe #:show-picture)
+  (:import-from #:ves-website/builder/pages/sign-up #:make-sign-up-button)
   (:import-from #:ves-website/builder/pages/targets
                 #:make-coming-table #:make-planned-lists #:make-today-table #:spell-today-count)
   (:import-from #:ves-website/builder/pages/works
@@ -62,7 +63,8 @@
     ("math-work" make-math-work) ("picture" show-picture)
     ("planned-targets" make-planned-lists) ("program-size" make-size-table)
     ("refused-count" count-refused) ("report" read-report) ("shown" show-program)
-    ("since" make-since-table) ("slip" show-mistake) ("speed" make-speed-table)
+    ("sign-up" make-sign-up-button) ("since" make-since-table) ("slip" show-mistake)
+    ("speed" make-speed-table)
     ("tasks" make-task-list) ("text-any" make-text-table "any")
     ("text-short" make-text-table "short") ("text-size" make-text-sizes)
     ("time" make-time-table) ("time-mean" find-mean-time)

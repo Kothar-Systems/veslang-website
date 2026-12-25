@@ -3,7 +3,7 @@
 
 Ves is a language for firmware, the programs inside things with a chip. It suits drivers, kernels and boot code too.
 
-TODAY_VERSION runs on Linux with an x86-64 processor. It's [invite only](install.html), and an invited GitHub account can read all of its source. [Kothar Systems](https://github.com/Kothar-Systems) makes it. [Ask us on GitHub](https://github.com/Kothar-Systems/veslang-website/issues) if you have a question. This guide has the whole language.
+TODAY_VERSION runs on Linux with an x86-64 processor. It's a beta before version 1.0, and companies and other interested parties can [sign up](../beta.html). [Kothar Systems](https://github.com/Kothar-Systems) makes it. [Ask us on GitHub](https://github.com/Kothar-Systems/veslang-website/issues) if you have a question. This guide has the whole language.
 
 This program flips the red LED of an Adafruit Feather STM32F405 every 500 ms.
 

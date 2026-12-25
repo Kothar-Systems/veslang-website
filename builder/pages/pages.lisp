@@ -26,6 +26,7 @@
     ("ecosystem" "The ecosystem of Ves" ,@*sky* "ecosystem" "copy")
     ("targets" "Targets of Ves" "motion" ,@*scenes*)
     ("sponsor" "Sponsor Ves" ,@*sky* "globe" ,@*scenes*)
+    ("beta" "Join the beta of Ves" ,@*sky*)
     ("results" "Every benchmark result of Ves" "results_data" "results")
     ("works" "What works in Ves" ,@*sky* "works")
     ("math" "The math library of Ves" ,@*sky* "race")))

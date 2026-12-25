@@ -22,4 +22,4 @@ file in `tests/`, `tools/`, `cases/` and `bench/` that has a function `main` run
 
 ## Licences
 
-`web/README.md` names the licence of each font, picture and film. Ves itself is invite only.
+`web/README.md` names the licence of each font, picture and film. Ves itself is a beta that companies sign up for.

@@ -11,7 +11,7 @@
   '(("index" "index.html" "Home") ("why" "why.html" "Why Ves")
     ("benchmarks" "benchmarks.html" "Benchmarks") ("ecosystem" "ecosystem.html" "Ecosystem")
     ("targets" "targets.html" "Targets") ("guide" "guide/index.html" "Guide")
-    ("sponsor" "sponsor.html" "Sponsor") ("install" "guide/install.html" "Invite only")))
+    ("sponsor" "sponsor.html" "Sponsor") ("beta" "beta.html" "Join the beta")))
 
 (defparameter *menu-button*
   '(:button :class "menu-button" :type "button" :popovertarget "menu" :aria-label "Menu"
